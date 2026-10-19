@@ -24,7 +24,8 @@
   },
   "input": {
     "tapMaxTicks": 5,
-    "doubleJumpWindowTicks": 7
+    "doubleJumpWindowTicks": 7,
+    "defaultMaxChargeTicks": 40
   },
   "stamina": {
     "max": 100.0,

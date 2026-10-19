@@ -10,6 +10,7 @@ import java.util.Map;
 import com.avatarbending.ability.AbilityDef.ActivationType;
 import com.avatarbending.ability.AbilityDef.BaseInput;
 import com.avatarbending.ability.AbilityDef.WaterskinUse;
+import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.SubElement;
 
@@ -164,6 +165,41 @@ public final class Abilities {
 			AbilityDef def = number(e, number);
 			if (def != null) out.add(def);
 			if (slot == 7 && e == Element.AIR) out.add(number(Element.AIR, 9));
+		}
+		return out;
+	}
+
+	/** Base slot abilities [tap, hold] of a player (avatar: of the main element; [null, null] before it is chosen). */
+	public static AbilityDef[] baseFor(BenderData d) {
+		Element e = d.mainElement();
+		return e == null || e == Element.AVATAR ? new AbilityDef[2] : baseOf(e);
+	}
+
+	/** Abilities of the 2-slot sub-element hotbar (empty without a sub-element). */
+	public static List<AbilityDef> subAbilitiesFor(BenderData d) {
+		for (SubElement s : SubElement.values()) {
+			if (d.hasSub(s)) return ofSub(s);
+		}
+		return List.of();
+	}
+
+	/**
+	 * Abilities a player may put into fighting slots 2-7: unlocked slot abilities of their element, or for the avatar
+	 * the abilities chosen for avatar slots 2-7.
+	 */
+	public static List<AbilityDef> slottableFor(BenderData d) {
+		List<AbilityDef> out = new ArrayList<>();
+		if (d.element() == null) return out;
+		if (d.element() == Element.AVATAR) {
+			for (int slot = 2; slot <= BenderData.SLOTS; slot++) {
+				String id = d.avatarChoice(slot);
+				AbilityDef def = id == null ? null : byId(id);
+				if (def != null) out.add(def);
+			}
+			return out;
+		}
+		for (AbilityDef def : slotAbilities(d.element())) {
+			if (d.isUnlocked(def.id())) out.add(def);
 		}
 		return out;
 	}

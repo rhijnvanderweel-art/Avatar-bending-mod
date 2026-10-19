@@ -16,6 +16,8 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pixelart import Canvas, hexc, outline, save, shade  # noqa: E402
+import ability_icons  # noqa: E402
+import ui_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -117,7 +119,10 @@ def gen_element_symbols() -> None:
     for el, fn in SYMBOLS.items():
         path = TEX / f"gui/sprites/element/{el}.png"
         save(fn(), path)
-        register(path, "Element symbols", f"32x32 {el} element symbol (element selection, skill tree header, HUD badge)")
+        register(path, "Element symbols", f"32x32 {el} element symbol (element selection, skill tree header)")
+        small = TEX / f"gui/sprites/element/{el}_small.png"
+        save(ability_icons.small_symbol(fn()), small)
+        register(small, "Element symbols", f"16x16 {el} element symbol (HUD badge, avatar skill tree nodes)")
 
 
 # ---------------------------------------------------------------- mod icon
@@ -385,11 +390,23 @@ def gen_effect_icons() -> None:
     register(path, "Status effects", "18x18 icon of the Wet effect")
 
 
+def check_ability_icons(done: list[str]) -> None:
+    """Every ability in the Java catalog must have a symbol."""
+    import re
+    src = (ROOT / "src/main/java/com/avatarbending/ability/Abilities.java").read_text()
+    ids = re.findall(r'\(\s*(?:new AbilityDef\()?"([a-z_]+\.[a-z_]+)"', src)
+    missing = sorted(set(ids) - set(done))
+    assert not missing, f"abilities without a symbol: {missing}"
+
+
 def main() -> None:
     gen_mod_icon()
     gen_element_symbols()
     gen_achievement_icons()
     gen_effect_icons()
+    ui_textures.generate(TEX, register)
+    icons = ability_icons.generate(TEX, register)
+    check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"
     out.write_text(json.dumps(sorted(MANIFEST, key=lambda e: e["path"]), indent=1) + "\n")
     print(f"generated {len(MANIFEST)} textures")

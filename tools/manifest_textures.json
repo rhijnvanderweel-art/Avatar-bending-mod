@@ -10,29 +10,439 @@
   "description": "16x16 tiled background of the Bending advancement tab"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.air_scooter (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.gale_slash (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.gust (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.light_step (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/tailwind.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.tailwind (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.twister (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of blood.disarm (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.grounded (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.fireball (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of lightning.redirect (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.icefall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.tide_shield (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.water_bond (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.water_spout (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.water_whip (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png",
   "category": "Element symbols",
-  "description": "32x32 air element symbol (element selection, skill tree header, HUD badge)"
+  "description": "32x32 air element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air_small.png",
+  "category": "Element symbols",
+  "description": "16x16 air element symbol (HUD badge, avatar skill tree nodes)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar.png",
   "category": "Element symbols",
-  "description": "32x32 avatar element symbol (element selection, skill tree header, HUD badge)"
+  "description": "32x32 avatar element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar_small.png",
+  "category": "Element symbols",
+  "description": "16x16 avatar element symbol (HUD badge, avatar skill tree nodes)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png",
   "category": "Element symbols",
-  "description": "32x32 earth element symbol (element selection, skill tree header, HUD badge)"
+  "description": "32x32 earth element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth_small.png",
+  "category": "Element symbols",
+  "description": "16x16 earth element symbol (HUD badge, avatar skill tree nodes)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png",
   "category": "Element symbols",
-  "description": "32x32 fire element symbol (element selection, skill tree header, HUD badge)"
+  "description": "32x32 fire element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire_small.png",
+  "category": "Element symbols",
+  "description": "16x16 fire element symbol (HUD badge, avatar skill tree nodes)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png",
   "category": "Element symbols",
-  "description": "32x32 water element symbol (element selection, skill tree header, HUD badge)"
+  "description": "32x32 water element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/water_small.png",
+  "category": "Element symbols",
+  "description": "16x16 water element symbol (HUD badge, avatar skill tree nodes)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/ability_bar.png",
+  "category": "HUD",
+  "description": "142x22 fighting hotbar frame with 7 slot wells"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/active_glow.png",
+  "category": "HUD",
+  "description": "18x18 ring over an active toggle (tinted, pulsing)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/charge_frame.png",
+  "category": "HUD",
+  "description": "18x4 charge meter frame inside the selected slot"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png",
+  "category": "HUD",
+  "description": "22x22 medallion behind the element symbol left of the ability bar"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png",
+  "category": "HUD",
+  "description": "24x24 corner-bracket selection frame (tinted with the element color)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/single_slot.png",
+  "category": "HUD",
+  "description": "22x22 single slot frame (offhand slot next to the vertical hotbar)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png",
+  "category": "HUD",
+  "description": "142x7 stamina bar track"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_fill.png",
+  "category": "HUD",
+  "description": "140x5 stamina bar fill (grey gradient, tinted with the element color)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_overlay.png",
+  "category": "HUD",
+  "description": "142x7 stamina bar segment ticks and end caps"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_tab.png",
+  "category": "HUD",
+  "description": "20x9 raised tab above the stamina bar that shows the number"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png",
+  "category": "HUD",
+  "description": "42x22 sub-element hotbar frame (2 wells, violet trim)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/vertical_hotbar.png",
+  "category": "HUD",
+  "description": "22x182 vertical frame for the normal hotbar while fighting"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (disabled)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_hover.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (hover)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_normal.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (normal)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_pressed.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (pressed)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice element card"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card_glow.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice card highlight (tinted with the element color)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/check.png",
+  "category": "Screens",
+  "description": "8x7 check glyph (ability is in the fighting hotbar)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/close.png",
+  "category": "Screens",
+  "description": "9x9 close button of the info panel"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/connector_dot.png",
+  "category": "Screens",
+  "description": "4x4 junction dot of skill tree connectors (tinted)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_background.png",
+  "category": "Screens",
+  "description": "32x7 nine-slice bending exp bar track"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_fill.png",
+  "category": "Screens",
+  "description": "30x5 bending exp bar fill (tinted gold)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/inset.png",
+  "category": "Screens",
+  "description": "16x16 nine-slice recessed area (info panel, lists)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/lock.png",
+  "category": "Screens",
+  "description": "7x8 lock glyph (locked node, fixed base slot)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png",
+  "category": "Screens",
+  "description": "22x22 skill tree node (unlocked)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png",
+  "category": "Screens",
+  "description": "22x22 skill tree node (locked)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png",
+  "category": "Screens",
+  "description": "26x26 ring around a selected / available node (tinted)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice window frame (skill tree, element selection)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png",
+  "category": "Screens",
+  "description": "8x20 slider handle"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle_hover.png",
+  "category": "Screens",
+  "description": "8x20 slider handle (hover)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_track.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice slider track"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_hover.png",
+  "category": "Screens",
+  "description": "32x22 nine-slice tab (hover)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_normal.png",
+  "category": "Screens",
+  "description": "32x22 nine-slice tab (normal)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_selected.png",
+  "category": "Screens",
+  "description": "32x22 nine-slice tab (selected)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png",
+  "category": "Toasts",
+  "description": "160x32 background of the ability unlocked / avatar slot toast"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png",

@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 
-import com.avatarbending.config.BendingConfig;
 import com.avatarbending.sound.ModSounds;
 
 /** Client-only sounds: UI, status and failure sounds, and looping sounds that follow an entity. */
@@ -21,10 +20,6 @@ public final class ClientSounds {
 	private static final Map<String, Loop> LOOPS = new HashMap<>();
 
 	private ClientSounds() {
-	}
-
-	public static float master() {
-		return (float) BendingConfig.local().d("client.masterVolume");
 	}
 
 	/** Plays a UI/status sound for the local player only. */
@@ -36,7 +31,8 @@ public final class ClientSounds {
 		Holder<SoundEvent> h = ModSounds.get(id);
 		if (h == null) return;
 		float p = pitch * (1f + (RANDOM.nextFloat() * 2f - 1f) * 0.04f);
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(h.value(), p, master()));
+		// the mod volume is applied to every avatarbending sound by AbstractSoundInstanceMixin
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(h.value(), p, 1f));
 	}
 
 	/** Starts (or keeps) a loop that follows an entity; key identifies it so it can be stopped. */
@@ -45,7 +41,7 @@ public final class ClientSounds {
 		if (existing != null && !existing.isStopped()) return;
 		Holder<SoundEvent> h = ModSounds.get(soundId);
 		if (h == null) return;
-		Loop loop = new Loop(h.value(), entity, volume * master(), pitch);
+		Loop loop = new Loop(h.value(), entity, volume, pitch);
 		LOOPS.put(key, loop);
 		Minecraft.getInstance().getSoundManager().play(loop);
 	}

@@ -11,6 +11,7 @@ import java.util.function.Consumer;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -31,6 +32,8 @@ public final class BendingConfig {
 	private static JsonObject defaults;
 	private static Path file;
 	private static Consumer<String> log = msg -> { };
+	private static boolean dirty;
+	private static long lastChange;
 
 	private BendingConfig() {
 	}
@@ -130,5 +133,42 @@ public final class BendingConfig {
 
 	public static Path file() {
 		return file;
+	}
+
+	/**
+	 * Client side: changes one value of the local file (used by the settings tab and the volume slider). The change is
+	 * live at once; the file is written by {@link #saveIfDirty()}, so dragging a slider does not write on every step.
+	 */
+	public static synchronized void setLocal(String path, JsonElement value) {
+		JsonObject obj = local.root();
+		String[] parts = path.split("\\.");
+		for (int k = 0; k < parts.length - 1; k++) {
+			JsonElement next = obj.get(parts[k]);
+			if (next == null || !next.isJsonObject()) {
+				JsonObject created = new JsonObject();
+				obj.add(parts[k], created);
+				next = created;
+			}
+			obj = next.getAsJsonObject();
+		}
+		obj.add(parts[parts.length - 1], value);
+		dirty = true;
+		lastChange = System.currentTimeMillis();
+	}
+
+	/** Writes the local file if {@link #setLocal} changed it and nothing changed for half a second. */
+	public static synchronized void saveIfDirty() {
+		if (System.currentTimeMillis() - lastChange >= 500) saveNow();
+	}
+
+	/** Writes pending {@link #setLocal} changes right away (game closing). */
+	public static synchronized void saveNow() {
+		if (!dirty || file == null) return;
+		dirty = false;
+		try {
+			Files.writeString(file, pretty(local.root()), StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			log.accept("Could not write " + file + ": " + e.getMessage());
+		}
 	}
 }

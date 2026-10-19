@@ -35,6 +35,7 @@ public final class FightingInput {
 
 	private static final Map<String, Boolean> KEY_STATE = new HashMap<>();
 	private static boolean useDown;
+	private static long useDownSince = -1;
 	private static boolean attackDown;
 	private static boolean sneakDown;
 	private static boolean jumpDown;
@@ -69,6 +70,7 @@ public final class FightingInput {
 		boolean use = mc.options.keyUse.isDown() && !hasOwnUse(player.getMainHandItem());
 		if (use != useDown) {
 			useDown = use;
+			useDownSince = use ? mc.level.getGameTime() : -1;
 			send(use ? InputAction.RIGHT_PRESS : InputAction.RIGHT_RELEASE, player.isShiftKeyDown());
 		}
 		boolean attack = mc.options.keyAttack.isDown();
@@ -91,6 +93,13 @@ public final class FightingInput {
 			}
 		}
 		jumpDown = jump;
+	}
+
+	/** Ticks the right button has been held for an ability (charge meter), or -1 when it is up. */
+	public static int rightHeldTicks() {
+		Minecraft mc = Minecraft.getInstance();
+		if (!useDown || useDownSince < 0 || mc.level == null) return -1;
+		return (int) (mc.level.getGameTime() - useDownSince);
 	}
 
 	/** Items with their own right-click use (food, shield, bow ...) keep working in fighting mode. */
@@ -164,6 +173,7 @@ public final class FightingInput {
 	private static void releaseAll() {
 		if (useDown) {
 			useDown = false;
+			useDownSince = -1;
 			send(InputAction.RIGHT_RELEASE, false);
 		}
 		if (attackDown) {

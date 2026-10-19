@@ -13,21 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Placeholders that later phases will generate. Moved out of this list automatically once they exist.
 PLANNED = {
-    "Ability symbols (16x16, one palette per element)": [
-        "Air: Light Step, Gust, Vortex Beam, Air Scooter, Gale Slash, Stomp Burst, Twister, Wind Sphere, Sky Tempest, Tailwind",
-        "Water: Water Bond, Water Spout, Tide Shield, Water Whip, Deep Freeze, Crashing Wave, Icefall, Frost Barrage, Puppet Master, Disarm",
-        "Fire: Ember Skin, Fireball, Flame Stream, Crescent Kick, Flame Guard, Rising Slash, Fire Slam, Fire Daggers, Inferno Blast, Lightning Strike, Redirect",
-        "Earth: Grounded, Stone Wall, Boulder Throw, Rising Pillar, Stone Armor, Stone Fists, Dust Veil, Sky Crash, Earth Wave",
-        "Avatar: Avatar State",
-    ],
     "UI": [
-        "Fighting HUD frame, ability slot, selected-slot highlight, sub-hotbar frame, vertical hotbar frame",
-        "Stamina bar frame + fill (per element tint), cooldown overlay, locked-slot overlay",
-        "Element selection cards, skill tree background, node frames (locked/unlocked/available), branch lines, info panel, tabs, pixel buttons",
         "Spirit World mini-game bar, marker, target zone; dialogue box, speaker portraits for Tui and La",
-    ],
-    "Achievements": [
-        "24 achievement icons (one per achievement) and the Bending tab background",
     ],
     "Items": [
         "Waterskin (empty / full), Wind Staff GUI icon, Wind Staff 3D hand model texture (closed and open wings)",
@@ -45,8 +32,7 @@ PLANNED = {
         "Spirit oasis stone, spirit oasis water, spirit grass (Spirit World island)",
     ],
     "Synthesized sounds": [
-        "UI: tab, open/close screen, fighting mode on/off, slot switch, sub-hotbar switch, unlock, keybind set, achievement toast",
-        "Status: stamina low/empty, cooldown ready, burn-out start/end, avatar state start/end, failure sounds",
+        "Status: avatar state start/end",
         "Spirit World: enter, leave, ambience loop, mini-game tick/success/fail, dialogue open/close, option hover/choose, trade confirm",
         "Ability layers vanilla cannot cover (per element, added with each element phase)",
     ],

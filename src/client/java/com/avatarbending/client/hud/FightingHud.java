@@ -1,33 +1,49 @@
 package com.avatarbending.client.hud;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Element;
+import com.avatarbending.bender.KeyBindings;
+import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.ClientState;
+import com.avatarbending.client.gui.Sprites;
+import com.avatarbending.client.gui.Ui;
+import com.avatarbending.client.input.FightingInput;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 
 /**
- * Fighting-mode HUD (replaces the vanilla hotbar while fighting): 7 ability slots where the hotbar normally is, the
- * stamina bar above them, the normal hotbar drawn vertically on the left. Phase 2 draws it with plain shapes; the
- * pixel-art frame comes in phase 3.
+ * Fighting-mode HUD (layout idea from reference img. 1, original art): 7 ability slots where the hotbar normally is,
+ * the element medallion to their left, the 2-slot sub-element hotbar to their right, and the normal hotbar drawn
+ * vertically on the left edge of the screen. The stamina bar is {@link StaminaHud}.
  */
 public final class FightingHud {
-	private static final int SLOT = 22;
+	public static final int BAR_W = 142;
+	public static final int BAR_H = 22;
+	public static final int CELL = 20;
+	private static final Map<String, String> KEY_LABELS = new HashMap<>();
 
 	private FightingHud() {
 	}
 
 	public static boolean active() {
 		Minecraft mc = Minecraft.getInstance();
-		return ClientState.fighting && mc.player != null && !mc.player.isSpectator();
+		return ClientState.fighting && mc.player != null && !mc.player.isSpectator() && ClientState.data() != null;
 	}
 
 	public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
@@ -39,67 +55,157 @@ public final class FightingHud {
 		Font font = mc.font;
 		int w = g.guiWidth();
 		int h = g.guiHeight();
-		Element element = data.element() == Element.AVATAR && data.mainElement() != null ? data.mainElement() : data.element();
-		int accent = 0xFF000000 | (element == null ? 0x888888 : element.color());
+		int accent = Ui.accent(data);
+		ConfigTree cfg = BendingConfig.local();
+		PublicBenderState pub = ClientState.publicState();
 
-		// ability slots
-		int total = BenderData.SLOTS * SLOT;
-		int x0 = w / 2 - total / 2;
-		int y0 = h - SLOT - 2;
+		int x0 = w / 2 - BAR_W / 2;
+		int y0 = h - BAR_H;
+		Ui.sprite(g, Sprites.ABILITY_BAR, x0, y0, BAR_W, BAR_H);
 		for (int i = 0; i < BenderData.SLOTS; i++) {
-			int x = x0 + i * SLOT;
+			int cx = x0 + 1 + i * CELL;
+			AbilityDef[] defs = slotDefs(data, i);
 			boolean selected = !ClientState.subActive && ClientState.slot == i;
-			g.fill(x, y0, x + SLOT - 2, y0 + SLOT - 2, 0xC0101018);
-			if (selected) g.outline(x - 1, y0 - 1, SLOT, SLOT, accent);
-			String id = i == 0 ? baseLabel(data) : data.layout().get(i);
-			AbilityDef def = i == 0 ? null : Abilities.byId(id);
-			String label = i == 0 ? id : def == null ? "" : shortName(def);
-			if (!label.isEmpty()) g.centeredText(font, label, x + SLOT / 2 - 1, y0 + 6, 0xFFE8E8E8);
-			if (def != null) {
-				float cd = ClientState.cooldownFraction(def.id(), pt);
-				if (cd > 0) g.fill(x, y0 + (int) ((SLOT - 2) * (1 - cd)), x + SLOT - 2, y0 + SLOT - 2, 0x90000000);
+			drawSlot(g, font, data, pub, defs, cx, y0, accent, selected, pt, cfg);
+			if (i == 0 && defs[0] == null && data.element() == Element.AVATAR) {
+				// avatar before choosing a main element in the skill tree
+				Ui.sprite(g, Sprites.elementSmall(Element.AVATAR), cx + 2, y0 + 3, 16, 16, 0x80FFFFFF);
 			}
-			g.text(font, Integer.toString(i + 1), x + 1, y0 + SLOT - 10, 0xFFAAAAAA, true);
+			if (cfg.b("client.hud.showSlotNumbers")) {
+				String label = keyLabel(KeyBindings.keyOf(data, KeyBindings.SLOT_BINDINGS.get(i)));
+				g.text(font, label, cx + 2, y0 + 12, 0xFFD8D2C4, true);
+			}
+		}
+		if (!ClientState.subActive) {
+			Ui.sprite(g, Sprites.SELECTION, x0 - 1 + ClientState.slot * CELL, y0 - 1, 24, 24, Ui.opaque(accent));
 		}
 
-		// sub-element slots
-		if (!data.subElements().isEmpty()) {
-			int sx = x0 + total + 6;
+		// element medallion
+		int bx = x0 - 24;
+		Ui.sprite(g, Sprites.ELEMENT_BADGE, bx, y0, 22, 22);
+		Element shown = data.element() == Element.AVATAR && data.mainElement() != null && data.mainElement() != Element.AVATAR
+				? data.mainElement() : data.element();
+		if (shown != null) Ui.sprite(g, Sprites.elementSmall(shown), bx + 3, y0 + 3, 16, 16);
+		if (pub.avatarState()) {
+			Ui.sprite(g, Sprites.ACTIVE_GLOW, bx + 2, y0 + 2, 18, 18, Ui.alpha(0x9FE7FF, 0.5f + 0.5f * Ui.pulse(700)));
+		}
+
+		// sub-element hotbar
+		List<AbilityDef> subs = Abilities.subAbilitiesFor(data);
+		if (!subs.isEmpty()) {
+			int sx = x0 + BAR_W + 4;
+			int subAccent = subs.getFirst().sub() == com.avatarbending.bender.SubElement.LIGHTNING ? 0x9FD8FF : 0xD4344F;
+			Ui.sprite(g, Sprites.SUB_BAR, sx, y0, 42, BAR_H, ClientState.subActive ? Ui.WHITE : 0xFFA0A0A0);
 			for (int k = 0; k < 2; k++) {
-				int x = sx + k * SLOT;
-				g.fill(x, y0, x + SLOT - 2, y0 + SLOT - 2, 0xC0201010);
-				if (ClientState.subActive && ClientState.subSlot == k) g.outline(x - 1, y0 - 1, SLOT, SLOT, 0xFFFFD166);
-				g.centeredText(font, k == 0 ? "S1" : "S2", x + SLOT / 2 - 1, y0 + 6, 0xFFE8E8E8);
+				AbilityDef def = k < subs.size() ? subs.get(k) : null;
+				drawSlot(g, font, data, pub, new AbilityDef[] {def, null}, sx + 1 + k * CELL, y0, subAccent,
+						ClientState.subActive && ClientState.subSlot == k, pt, cfg);
+				if (!ClientState.subActive) g.fill(sx + 2 + k * CELL, y0 + 2, sx + 20 + k * CELL, y0 + 20, 0x70000000);
+			}
+			if (ClientState.subActive) {
+				Ui.sprite(g, Sprites.SELECTION, sx - 1 + ClientState.subSlot * CELL, y0 - 1, 24, 24, Ui.opaque(subAccent));
+			} else if (cfg.b("client.hud.showSlotNumbers")) {
+				g.text(font, keyLabel(KeyBindings.keyOf(data, KeyBindings.SUB_UP)), sx + 44, y0 + 12, 0xFFD8D2C4, true);
 			}
 		}
 
-		// stamina bar
-		float frac = ClientState.maxStamina <= 0 ? 0 : Math.max(0, ClientState.stamina) / ClientState.maxStamina;
-		int barY = y0 - 8;
-		g.fill(x0, barY, x0 + total - 2, barY + 5, 0xC0000000);
-		g.fill(x0 + 1, barY + 1, x0 + 1 + (int) ((total - 4) * frac), barY + 4, accent);
+		drawVerticalHotbar(g, font, player, h);
+	}
 
-		// vertical normal hotbar on the left
-		int vy = h / 2 - 9 * 20 / 2;
-		int selectedItem = player.getInventory().getSelectedSlot();
+	/** [primary, secondary] icons of a fighting slot: slot 1 shows the tap ability with the hold ability small. */
+	public static AbilityDef[] slotDefs(BenderData data, int slot) {
+		if (slot == 0) {
+			AbilityDef[] base = Abilities.baseFor(data);
+			return base[0] != null ? new AbilityDef[] {base[0], base[1]} : new AbilityDef[] {base[1], null};
+		}
+		String id = data.layout().get(slot);
+		return new AbilityDef[] {id.isEmpty() ? null : Abilities.byId(id), null};
+	}
+
+	private static void drawSlot(GuiGraphicsExtractor g, Font font, BenderData data, PublicBenderState pub, AbilityDef[] defs,
+			int cx, int y0, int accent, boolean selected, float pt, ConfigTree cfg) {
+		int ix = cx + 2;
+		int iy = y0 + 3;
+		AbilityDef main = defs[0];
+		if (main == null) return;
+		Ui.sprite(g, Sprites.ability(main), ix, iy, 16, 16);
+		if (defs[1] != null) {
+			g.fill(ix + 8, iy + 8, ix + 17, iy + 17, 0xFF0F0E13);
+			Ui.sprite(g, Sprites.ability(defs[1]), ix + 9, iy + 9, 8, 8);
+		}
+		// active toggle / running hold
+		boolean running = pub.visual(main.id()) != 0 || (defs[1] != null && pub.visual(defs[1].id()) != 0);
+		if (running) {
+			Ui.sprite(g, Sprites.ACTIVE_GLOW, cx + 1, y0 + 2, 18, 18, Ui.alpha(accent, 0.55f + 0.45f * Ui.pulse(900)));
+		}
+		// cooldown: dark curtain from the top, seconds left in the middle
+		float cd = ClientState.cooldownFraction(main.id(), pt);
+		float secs = ClientState.cooldownSecondsLeft(main.id());
+		if (defs[1] != null) {
+			float cd2 = ClientState.cooldownFraction(defs[1].id(), pt);
+			if (cd2 > cd) {
+				cd = cd2;
+				secs = ClientState.cooldownSecondsLeft(defs[1].id());
+			}
+		}
+		if (cd > 0) {
+			int top = iy + Math.round(16 * (1 - cd));
+			g.fill(ix, iy, ix + 16, iy + 16, 0x60000000);
+			g.fill(ix, top, ix + 16, iy + 16, 0x80000000);
+			if (cfg.b("client.hud.showCooldownSeconds") && secs >= 0.05f) {
+				g.centeredText(font, Integer.toString((int) Math.ceil(secs)), ix + 8, iy + 4, 0xFFFFFFFF);
+			}
+		}
+		// charge meter while the right button is held on a charge ability
+		if (selected && main.activation() == AbilityDef.ActivationType.CHARGE) {
+			int held = FightingInput.rightHeldTicks();
+			if (held >= 0) {
+				ConfigTree shared = BendingConfig.get();
+				String path = main.configSection() + ".maxChargeTicks";
+				int max = Math.max(1, shared.has(path) ? shared.i(path) : shared.i("input.defaultMaxChargeTicks"));
+				float f = Math.min(1f, held / (float) max);
+				Ui.sprite(g, Sprites.CHARGE_FRAME, cx + 1, y0 + 16, 18, 4);
+				int color = f >= 1f ? Ui.lerp(Ui.opaque(accent), Ui.WHITE, Ui.pulse(300)) : Ui.opaque(Ui.shade(accent, 0.25f));
+				g.fill(cx + 2, y0 + 17, cx + 2 + Math.round(16 * f), y0 + 19, color);
+			}
+		}
+	}
+
+	private static void drawVerticalHotbar(GuiGraphicsExtractor g, Font font, LocalPlayer player, int h) {
+		int x = 2;
+		int y = h / 2 - 91;
+		Ui.sprite(g, Sprites.VERTICAL_HOTBAR, x, y, 22, 182);
+		Inventory inv = player.getInventory();
 		for (int i = 0; i < 9; i++) {
-			int y = vy + i * 20;
-			g.fill(2, y, 22, y + 20, 0x90000000);
-			if (i == selectedItem) g.outline(2, y, 20, 20, 0xFFFFFFFF);
-			ItemStack stack = player.getInventory().getItem(i);
+			ItemStack stack = inv.getItem(i);
 			if (!stack.isEmpty()) {
-				g.item(stack, 4, y + 2);
-				g.itemDecorations(font, stack, 4, y + 2);
+				g.item(player, stack, x + 3, y + 3 + i * CELL, i + 1);
+				g.itemDecorations(font, stack, x + 3, y + 3 + i * CELL);
 			}
+		}
+		Ui.sprite(g, Sprites.SELECTION, x - 1, y - 1 + inv.getSelectedSlot() * CELL, 24, 24, 0xFFFFFFFF);
+		ItemStack off = player.getOffhandItem();
+		if (!off.isEmpty()) {
+			int oy = y + 182 + 4;
+			Ui.sprite(g, Sprites.SINGLE_SLOT, x, oy, 22, 22);
+			g.item(player, off, x + 3, oy + 3, 10);
+			g.itemDecorations(font, off, x + 3, oy + 3);
 		}
 	}
 
-	private static String baseLabel(BenderData data) {
-		return "B";
-	}
-
-	private static String shortName(AbilityDef def) {
-		String name = Component.translatable(def.translationKey()).getString();
-		return name.length() <= 3 ? name : name.substring(0, 3);
+	/** Short label for a key name: "1", "Z", "↑" ... (cached). */
+	public static String keyLabel(String keyName) {
+		return KEY_LABELS.computeIfAbsent(keyName, n -> {
+			InputConstants.Key key = InputConstants.getKey(n);
+			if (key == InputConstants.UNKNOWN) return "";
+			String name = switch (n) {
+				case "key.keyboard.up" -> "↑";
+				case "key.keyboard.down" -> "↓";
+				case "key.keyboard.left" -> "←";
+				case "key.keyboard.right" -> "→";
+				default -> key.getDisplayName().getString();
+			};
+			return name.length() <= 2 ? name : name.substring(0, 2);
+		});
 	}
 }

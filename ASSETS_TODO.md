@@ -10,6 +10,52 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 ## Generated placeholders
 
+### Ability symbols
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png` | 16x16 symbol of air.air_scooter (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png` | 16x16 symbol of air.gale_slash (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 16x16 symbol of air.gust (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png` | 16x16 symbol of air.light_step (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 16x16 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 16x16 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/tailwind.png` | 16x16 symbol of air.tailwind (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png` | 16x16 symbol of air.twister (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png` | 16x16 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png` | 16x16 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png` | 16x16 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png` | 16x16 symbol of blood.disarm (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png` | 16x16 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png` | 16x16 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 16x16 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 16x16 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 16x16 symbol of earth.grounded (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 16x16 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png` | 16x16 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png` | 16x16 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png` | 16x16 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 16x16 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png` | 16x16 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 16x16 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 16x16 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 16x16 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png` | 16x16 symbol of fire.fireball (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png` | 16x16 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 16x16 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 16x16 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png` | 16x16 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 16x16 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 16x16 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png` | 16x16 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 16x16 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png` | 16x16 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 16x16 symbol of water.icefall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png` | 16x16 symbol of water.tide_shield (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png` | 16x16 symbol of water.water_bond (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png` | 16x16 symbol of water.water_spout (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png` | 16x16 symbol of water.water_whip (hotbar, skill tree, info panel, toast) |
+
 ### Achievement icons
 
 | File | What it is |
@@ -44,11 +90,16 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png` | 32x32 air element symbol (element selection, skill tree header, HUD badge) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar.png` | 32x32 avatar element symbol (element selection, skill tree header, HUD badge) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png` | 32x32 earth element symbol (element selection, skill tree header, HUD badge) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png` | 32x32 fire element symbol (element selection, skill tree header, HUD badge) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png` | 32x32 water element symbol (element selection, skill tree header, HUD badge) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png` | 32x32 air element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/air_small.png` | 16x16 air element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar.png` | 32x32 avatar element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar_small.png` | 16x16 avatar element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png` | 32x32 earth element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth_small.png` | 16x16 earth element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png` | 32x32 fire element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire_small.png` | 16x16 fire element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png` | 32x32 water element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water_small.png` | 16x16 water element symbol (HUD badge, avatar skill tree nodes) |
 
 ### Failure
 
@@ -61,11 +112,56 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/fail/no_water.ogg` | No water source in reach: dry hiss |
 | `src/main/resources/assets/avatarbending/sounds/fail/stamina.ogg` | Not enough stamina: two weak thuds |
 
+### HUD
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/ability_bar.png` | 142x22 fighting hotbar frame with 7 slot wells |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/active_glow.png` | 18x18 ring over an active toggle (tinted, pulsing) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/charge_frame.png` | 18x4 charge meter frame inside the selected slot |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png` | 22x22 medallion behind the element symbol left of the ability bar |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png` | 24x24 corner-bracket selection frame (tinted with the element color) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/single_slot.png` | 22x22 single slot frame (offhand slot next to the vertical hotbar) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png` | 142x7 stamina bar track |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_fill.png` | 140x5 stamina bar fill (grey gradient, tinted with the element color) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_overlay.png` | 142x7 stamina bar segment ticks and end caps |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_tab.png` | 20x9 raised tab above the stamina bar that shows the number |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png` | 42x22 sub-element hotbar frame (2 wells, violet trim) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/vertical_hotbar.png` | 22x182 vertical frame for the normal hotbar while fighting |
+
 ### Mod icon
 
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/icon.png` | 128x128 mod icon (mod menu / launcher) |
+
+### Screens
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png` | 40x20 nine-slice button (disabled) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_hover.png` | 40x20 nine-slice button (hover) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_normal.png` | 40x20 nine-slice button (normal) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_pressed.png` | 40x20 nine-slice button (pressed) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card.png` | 32x32 nine-slice element card |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card_glow.png` | 32x32 nine-slice card highlight (tinted with the element color) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/check.png` | 8x7 check glyph (ability is in the fighting hotbar) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/close.png` | 9x9 close button of the info panel |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/connector_dot.png` | 4x4 junction dot of skill tree connectors (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_background.png` | 32x7 nine-slice bending exp bar track |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_fill.png` | 30x5 bending exp bar fill (tinted gold) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/inset.png` | 16x16 nine-slice recessed area (info panel, lists) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/lock.png` | 7x8 lock glyph (locked node, fixed base slot) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png` | 22x22 skill tree node (unlocked) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png` | 22x22 skill tree node (locked) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png` | 26x26 ring around a selected / available node (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png` | 32x32 nine-slice window frame (skill tree, element selection) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png` | 8x20 slider handle |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle_hover.png` | 8x20 slider handle (hover) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_track.png` | 40x20 nine-slice slider track |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_hover.png` | 32x22 nine-slice tab (hover) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_normal.png` | 32x22 nine-slice tab (normal) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_selected.png` | 32x22 nine-slice tab (selected) |
 
 ### Spirit World dialogue
 
@@ -90,6 +186,12 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png` | 18x18 icon of the Burn-out effect |
 | `src/main/resources/assets/avatarbending/textures/mob_effect/wet.png` | 18x18 icon of the Wet effect |
 
+### Toasts
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png` | 160x32 background of the ability unlocked / avatar slot toast |
+
 ### UI
 
 | File | What it is |
@@ -110,24 +212,9 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 ## Still to come (generated in later phases)
 
-### Ability symbols (16x16, one palette per element)
-
-- Air: Light Step, Gust, Vortex Beam, Air Scooter, Gale Slash, Stomp Burst, Twister, Wind Sphere, Sky Tempest, Tailwind
-- Water: Water Bond, Water Spout, Tide Shield, Water Whip, Deep Freeze, Crashing Wave, Icefall, Frost Barrage, Puppet Master, Disarm
-- Fire: Ember Skin, Fireball, Flame Stream, Crescent Kick, Flame Guard, Rising Slash, Fire Slam, Fire Daggers, Inferno Blast, Lightning Strike, Redirect
-- Earth: Grounded, Stone Wall, Boulder Throw, Rising Pillar, Stone Armor, Stone Fists, Dust Veil, Sky Crash, Earth Wave
-- Avatar: Avatar State
-
 ### UI
 
-- Fighting HUD frame, ability slot, selected-slot highlight, sub-hotbar frame, vertical hotbar frame
-- Stamina bar frame + fill (per element tint), cooldown overlay, locked-slot overlay
-- Element selection cards, skill tree background, node frames (locked/unlocked/available), branch lines, info panel, tabs, pixel buttons
 - Spirit World mini-game bar, marker, target zone; dialogue box, speaker portraits for Tui and La
-
-### Achievements
-
-- 24 achievement icons (one per achievement) and the Bending tab background
 
 ### Items
 
@@ -149,7 +236,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 ### Synthesized sounds
 
-- UI: tab, open/close screen, fighting mode on/off, slot switch, sub-hotbar switch, unlock, keybind set, achievement toast
-- Status: stamina low/empty, cooldown ready, burn-out start/end, avatar state start/end, failure sounds
+- Status: avatar state start/end
 - Spirit World: enter, leave, ambience loop, mini-game tick/success/fail, dialogue open/close, option hover/choose, trade confirm
 - Ability layers vanilla cannot cover (per element, added with each element phase)

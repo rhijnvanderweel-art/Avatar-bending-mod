@@ -92,11 +92,10 @@ public final class ServerNetworking {
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.SetLayout.TYPE, (p, ctx) -> {
 			ServerPlayer player = ctx.player();
 			BenderData d = Benders.data(player);
-			if (d.element() == Element.AVATAR) return; // the avatar's layout follows its skill tree choices
 			if (p.slot() < 1 || p.slot() >= BenderData.SLOTS) return;
 			if (!p.abilityId().isEmpty()) {
 				var def = com.avatarbending.ability.Abilities.byId(p.abilityId());
-				if (def == null || !d.isUnlocked(def.id()) || def.isBase() || def.element() != d.element()) return;
+				if (def == null || !com.avatarbending.ability.Abilities.slottableFor(d).contains(def)) return;
 				for (int k = 1; k < BenderData.SLOTS; k++) {
 					if (d.layout().get(k).equals(def.id())) d.setSlot(k, "");
 				}

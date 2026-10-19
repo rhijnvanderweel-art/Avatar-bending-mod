@@ -160,7 +160,8 @@ public final class Progression {
 			if (def == null || !Abilities.avatarOptions(slot).contains(def)) return "bad_choice";
 			d.setAvatarChoice(slot, def.id());
 			d.unlocked().add(def.id());
-			d.setSlot(slot - 1, def.id());
+			if (d.layout().get(slot - 1).isEmpty()) d.setSlot(slot - 1, def.id());
+			else autoPlace(d, def);
 		}
 		fireUnlockAchievements(player, d);
 		Benders.syncData(player);

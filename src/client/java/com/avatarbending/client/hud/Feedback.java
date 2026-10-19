@@ -4,12 +4,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.Component;
 
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.bender.Element;
 import com.avatarbending.client.ClientState;
+import com.avatarbending.client.gui.Sprites;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.sound.ModSounds;
@@ -32,17 +33,18 @@ public final class Feedback {
 	public static void onUnlock(String kind, String id) {
 		ClientSounds.ui("ui.unlock");
 		ClientSounds.ui("ui.unlock_level");
-		Component title;
-		Component body;
+		UnlockToast toast;
 		if (kind.equals("avatar_slot")) {
-			title = Component.translatable("toast.avatarbending.avatar_slot.title");
-			body = Component.translatable("toast.avatarbending.avatar_slot.body", id);
+			toast = new UnlockToast(Component.translatable("toast.avatarbending.avatar_slot.title"),
+					Component.translatable("toast.avatarbending.avatar_slot.body", id),
+					Sprites.elementSmall(Element.AVATAR), Element.AVATAR.color());
 		} else {
-			title = Component.translatable("toast.avatarbending.unlock.title");
-			body = abilityName(id);
+			AbilityDef def = Abilities.byId(id);
+			toast = new UnlockToast(Component.translatable("toast.avatarbending.unlock.title"), abilityName(id),
+					def == null ? Sprites.elementSmall(Element.AVATAR) : Sprites.ability(def),
+					def == null ? Element.AVATAR.color() : def.element().color());
 		}
-		Minecraft mc = Minecraft.getInstance();
-		SystemToast.add(mc.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, title, body);
+		Minecraft.getInstance().gui.toastManager().addToast(toast);
 	}
 
 	public static void onStaminaChanged(float before, float now, float max) {

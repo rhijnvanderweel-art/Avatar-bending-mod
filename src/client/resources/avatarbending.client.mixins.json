@@ -3,11 +3,13 @@
 	"package": "com.avatarbending.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractSoundInstanceMixin",
 		"AvatarRendererMixin",
 		"HumanoidModelMixin",
 		"LivingEntityRendererMixin",
 		"MinecraftMixin",
-		"MouseHandlerMixin"
+		"MouseHandlerMixin",
+		"SoundOptionsScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

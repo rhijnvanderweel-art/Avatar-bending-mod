@@ -167,7 +167,7 @@ There are 7 ability slots. **Slot 1 is the element's permanent base slot** and c
 | Air | 1 Gust | 2 Vortex Beam | – | 3–9 (7 abilities for 6 slots: pick 6) |
 | Water | – | 2 Tide Shield | 1 Water Spout: double-jump in a big body of water, works in any slot | 3–7 (5 abilities, 6 slots: one stays empty) |
 | Fire | 1 Fireball | 2 Flame Stream | – | 3–8 (exactly 6) |
-| Earth | – (tap does nothing) | 1 Stone Wall | – | 2–8 (7 abilities for 6 slots: pick 6) |
+| Earth | 2 Boulder Throw (tap raises the boulder; left click on it throws) | 1 Stone Wall | – | 3–8 (exactly 6) |
 | Avatar | main element 1 | main element 2 | Water Spout if water is main element | avatar slots 2–7, as chosen in the skill tree |
 
 Abilities in slots 2–7 use the activation their spec describes: tap (right click), hold/charge (hold right click, release fires), toggle (right click toggles on/off; while on, left click is the toggle's attack and holding left click blocks for Stone Fists). Secondary inputs: Boulder Throw (right click raises, left click throws), Wind Sphere (sneak + right click while looking at an entity within 7 blocks gives the bubble; sneak dismisses), Air Scooter (sneak + jump dismounts).
