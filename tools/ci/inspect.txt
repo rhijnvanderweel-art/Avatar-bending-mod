@@ -1,12 +1,22 @@
-grep SoundOptionsScreen|OptionsSubScreen|OptionsList|OptionInstance
-res assets/minecraft/textures/gui/sprites/widget/button.png.mcmeta
-res assets/minecraft/textures/gui/sprites/hud/hotbar.png.mcmeta
-lsres assets/minecraft/textures/gui/sprites/hud/
-javap net.minecraft.client.input.KeyEvent
-javap net.minecraft.client.input.MouseButtonEvent
-javap net.minecraft.client.input.InputWithModifiers
-javapg net.minecraft.client.gui.components.events.GuiEventListener mouse|key|char
-javapg net.minecraft.client.gui.components.AbstractWidget playDownSound|playButtonClickSound
-src net.minecraft.client.sounds.SoundEngine
-src net.minecraft.client.gui.components.toasts.AdvancementToast
-javapg net.minecraft.client.OptionInstance static|create|createSlider|UnitDouble|percentValueLabel
+javap net.minecraft.client.OptionInstance
+javap net.minecraft.client.OptionInstance$UnitDouble
+javap net.minecraft.client.OptionInstance$CaptionBasedToString
+javapg net.minecraft.client.Options percentValueLabel|genericValueLabel|keyMappings|save\(
+javapg net.minecraft.client.gui.components.OptionsList addBig|addSmall|addHeader
+javapg net.minecraft.client.gui.screens.options.OptionsSubScreen list|addOptions|OptionsSubScreen\(|options|lastScreen
+javap net.minecraft.client.resources.sounds.AbstractSoundInstance
+javapg net.minecraft.client.KeyMapping saveString|getTranslatedKeyMessage|getName|same|getDefaultKey|isUnbound|matches|getCategory
+javapg net.minecraft.client.gui.screens.Screen extract|init|renderables|addRenderableWidget|addWidget|clearWidgets|keyPressed|mouse|onClose|shouldCloseOnEsc|font|minecraft|rebuildWidgets|removeWidget|width|height|isPauseScreen
+javapg net.minecraft.client.gui.GuiGraphicsExtractor tooltip|Tooltip|guiWidth|guiHeight
+javapg net.minecraft.client.gui.components.AbstractWidget extract|isHovered|active|visible|setTooltip|setX|setY|getX|getY|getWidth|setMessage|isMouseOver|onClick|playDownSound|AbstractWidget\(
+javapg net.minecraft.client.gui.components.AbstractButton extract|AbstractButton\(|onPress
+javapg net.minecraft.client.gui.components.Tooltip create
+javapg net.minecraft.client.gui.components.AbstractSliderButton AbstractSliderButton\(|updateMessage|applyValue|value|extract
+src net.minecraft.client.gui.components.AbstractSliderButton
+javapg net.minecraft.client.gui.components.Button builder|Builder|bounds|build
+javapg net.minecraft.client.gui.Font width|lineHeight|split|plainSubstrByWidth|substrByWidth
+javapg org.joml.Matrix3x2fStack pushMatrix|popMatrix|translate|scale
+javapg net.minecraft.client.gui.navigation.ScreenRectangle ScreenRectangle\(
+javapg net.minecraft.client.gui.components.toasts.Toast$Visibility HIDE|SHOW
+javapg net.minecraft.util.ARGB color|white|multiply|lerp|scaleRGB|alpha|opaque
+src net.minecraft.client.gui.Hud
