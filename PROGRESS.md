@@ -61,7 +61,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 3 — UI
 
-**Done**
+**Done** (build green on GitHub Actions)
 
 - **Fighting HUD** (layout idea from img. 1, all art original): stone-and-bronze ability bar with 7 slots where the hotbar is; each slot shows its ability symbol (slot 1 shows the tap ability with the hold ability small in the corner), the key label, a cooldown curtain with seconds left, a pulsing glow while a toggle is on, and a charge meter while a charge ability is held. Corner-bracket selection frame in the element color (blue for blue-fire firebenders). Element medallion left of the bar (glows during avatar state), 2-slot sub-element bar right of it (only once a sub-element is learned, dimmed until `↑` activates it). The normal hotbar is drawn vertically on the left edge with its own frame, the offhand slot under it.
 - **Stamina bar** only in fighting mode: segmented bar in the element color directly above the ability slots (in the experience bar's place), the number in a raised tab between hearts and food, a pale "ghost" that drains after a loss, and a red pulse below the low-stamina threshold.
@@ -92,7 +92,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 4 — Air (CHECKPOINT)
 
-**Done**
+**Done** (build green on GitHub Actions, run 16; download the `avatarbending-jar` artifact from that run)
 
 - **All nine air abilities and the passive**, built on the shared framework (same code path for players and, later, NPC benders):
   - *Light Step* (passive): fall damage × 0.3 for airbenders and air-main avatars through the vanilla fall-damage-multiplier attribute (transient, re-checked every second); a soft "cushion" sound when it softens a landing.
