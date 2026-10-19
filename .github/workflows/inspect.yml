@@ -26,5 +26,5 @@ jobs:
         run: chmod +x ./gradlew && ./gradlew compileJava --no-daemon -q || true
       - name: inspect
         run: bash tools/ci/inspect.sh tools/ci/inspect.txt > inspect-output.txt 2>&1 || true
-      - name: print output
-        run: cat inspect-output.txt
+      - name: print output (30 lines folded per log line, separator U+2424)
+        run: python3 -c "import sys; L=open('inspect-output.txt',encoding='utf-8',errors='replace').read().split('\n'); [print('\u2424'.join(L[i:i+30])) for i in range(0,len(L),30)]"
