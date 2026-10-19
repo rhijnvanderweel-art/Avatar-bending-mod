@@ -276,7 +276,8 @@ public final class BendingCommands {
 	/**
 	 * Runs a real ability on the player in a loop, harmless (no damage, knockback, cost, cooldown or exp): holds and
 	 * charges are released after {@code debug.animtestHoldTicks}, toggles switched off after
-	 * {@code debug.animtestToggleTicks}, then it starts again after the usual gap.
+	 * {@code debug.animtestToggleTicks} (toggles that attack with left click strike every 9 ticks meanwhile), then it
+	 * starts again after the usual gap.
 	 */
 	private static void loopAbility(ServerPlayer p, AbilityDef def, int token) {
 		if (p.isRemoved() || ANIMTEST.getOrDefault(p.getUUID(), 0) != token) return;
@@ -287,9 +288,22 @@ public final class BendingCommands {
 			case HOLD, CHARGE -> Scheduler.later(cfg.i("debug.animtestHoldTicks"), () -> {
 				if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
 			});
-			case TOGGLE -> Scheduler.later(cfg.i("debug.animtestToggleTicks"), () -> {
-				if (!a.ended()) AbilityRunner.debugToggleOff(a);
-			});
+			case TOGGLE -> {
+				int toggleTicks = cfg.i("debug.animtestToggleTicks");
+				if (a.wantsLeftClick()) {
+					// toggles with attacks (Fire Daggers): show the strikes and the combo too
+					for (int t = 16; t < toggleTicks - 8; t += 9) {
+						Scheduler.later(t, () -> {
+							if (a.ended()) return;
+							AbilityRunner.debugInput(a, InputAction.LEFT_PRESS);
+							AbilityRunner.debugInput(a, InputAction.LEFT_RELEASE);
+						});
+					}
+				}
+				Scheduler.later(toggleTicks, () -> {
+					if (!a.ended()) AbilityRunner.debugToggleOff(a);
+				});
+			}
 			default -> {
 			}
 		}

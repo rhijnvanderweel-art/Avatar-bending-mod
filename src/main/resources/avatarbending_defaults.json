@@ -58,9 +58,19 @@
     "defaultDurationTicks": 900
   },
   "fire": {
+    "_comment": "Fire bending in general. Ember Skin = fire benders (and fire-main avatars) never burn; enemy fire bending still hurts them.",
     "blueFireChance": 0.1,
     "blueFireForAvatars": false,
-    "blueFireDamageMultiplier": 1.0
+    "blueFireDamageMultiplier": 1.0,
+    "igniteSecondsDefault": 4.0,
+    "blockHardnessLimit": 3.0,
+    "meltsSnowAndIce": true,
+    "lightLevel": 13,
+    "emberSkinSoundIntervalTicks": 40
+  },
+  "air": {
+    "_comment": "Air in general. Air feeds fire: a burning target hit by an air ability burns this many ticks longer.",
+    "feedsFireTicks": 60
   },
   "avatar": {
     "mainElementDamageBonus": 1.2,
@@ -83,7 +93,10 @@
       "lifetimeTicks": 6
     },
     "nightStart": 13000,
-    "nightEnd": 23000
+    "nightEnd": 23000,
+    "bendingBlockDrops": false,
+    "protectBlockEntities": true,
+    "lightsPerSourceTicks": 4
   },
   "water": {
     "sourceRange": 8,
@@ -219,6 +232,158 @@
         "radius": 24.0,
         "withBonus": 0.8,
         "againstPenalty": 0.55
+      }
+    },
+    "fire": {
+      "fireball": {
+        "_comment": "Fire 1: tap right click (base slot). A fireball from alternating fists that sets what it hits on fire.",
+        "cooldown": 30,
+        "staminaCost": 7.0,
+        "speed": 1.7,
+        "radius": 0.45,
+        "damage": 5.0,
+        "igniteSeconds": 4.0,
+        "knockback": 0.35,
+        "knockbackUp": 0.1,
+        "range": 36.0
+      },
+      "flame_stream": {
+        "_comment": "Fire 2: hold right click (base slot). A flamethrower from the fists for up to 5 s: damage per hit interval, sets entities on fire (not blocks).",
+        "cooldown": 200,
+        "staminaCost": 6.0,
+        "staminaPerTick": 0.3,
+        "maxTicks": 100,
+        "range": 7.5,
+        "coneRadius": 1.5,
+        "damage": 1.6,
+        "hitInterval": 5,
+        "igniteSeconds": 3.0,
+        "push": 0.06
+      },
+      "crescent_kick": {
+        "_comment": "Fire 3: tap. A spinning kick sends a horizontal crescent of fire that cuts through soft blocks and lights wood.",
+        "cooldown": 70,
+        "staminaCost": 18.0,
+        "speed": 1.35,
+        "width": 3.4,
+        "damage": 6.0,
+        "igniteSeconds": 4.0,
+        "knockback": 0.6,
+        "knockbackUp": 0.2,
+        "range": 22.0,
+        "cutsBlocks": true,
+        "maxBlocksCut": 48
+      },
+      "flame_guard": {
+        "_comment": "Fire 4: tap at the right moment. Blocks every firebending attack completely for a short window (not Lightning Strike).",
+        "cooldown": 60,
+        "staminaCost": 10.0,
+        "guardTicks": 14,
+        "blockStaminaRefund": 4.0
+      },
+      "rising_slash": {
+        "_comment": "Fire 5: tap. An upward arm slash sends a tall (5 block), slightly crooked wall of fire that carves a thin cut into the terrain.",
+        "cooldown": 50,
+        "staminaCost": 15.0,
+        "speed": 1.15,
+        "height": 5.0,
+        "damage": 7.0,
+        "igniteSeconds": 4.0,
+        "knockback": 0.35,
+        "knockbackUp": 0.55,
+        "range": 18.0,
+        "cutsBlocks": true,
+        "cutDepth": 2,
+        "leanDegrees": 14.0,
+        "maxBlocksCut": 90
+      },
+      "fire_slam": {
+        "_comment": "Fire 6: tap. Gather a fireball overhead and slam it into the ground in front: an explosion that breaks blocks and starts fires.",
+        "cooldown": 160,
+        "staminaCost": 26.0,
+        "reach": 3.0,
+        "radius": 3.6,
+        "damage": 9.0,
+        "igniteSeconds": 5.0,
+        "knockback": 1.3,
+        "knockbackUp": 0.6,
+        "destroyBlocks": true,
+        "fireChance": 0.35
+      },
+      "fire_daggers": {
+        "_comment": "Fire 7: toggle. A fire dagger in each hand; left click strikes in a 3-hit combo (the third hit is a double thrust with more knockback).",
+        "cooldown": 100,
+        "staminaCost": 10.0,
+        "staminaPerSecond": 0.8,
+        "strikeCost": 2.5,
+        "damage": 4.0,
+        "finisherDamage": 6.5,
+        "reach": 3.3,
+        "arcDegrees": 110.0,
+        "knockback": 0.45,
+        "finisherKnockback": 1.0,
+        "igniteSeconds": 3.0,
+        "strikeTicks": 7,
+        "comboResetTicks": 26,
+        "maxTicks": 1200
+      },
+      "inferno_blast": {
+        "_comment": "Fire 8: hold. Plant your feet and blast fire from both fists: much stronger than Flame Stream, sets blocks on fire, you cannot move.",
+        "cooldown": 400,
+        "staminaCost": 20.0,
+        "staminaPerTick": 0.75,
+        "maxTicks": 80,
+        "range": 14.0,
+        "coneRadius": 3.0,
+        "damage": 4.0,
+        "hitInterval": 4,
+        "igniteSeconds": 6.0,
+        "push": 0.12,
+        "fireBlockChance": 0.12,
+        "fireBlocksPerTick": 3,
+        "destroyBlocks": false,
+        "noon": {
+          "_comment": "Inferno Blast (Noon): with the sun's advantage at noon (6000 +- world.noonWindow). An enormous blast about 40 blocks long and 20 wide at the far end that burns and destroys terrain (spread over several ticks).",
+          "cooldown": 1200,
+          "staminaCost": 30.0,
+          "staminaPerTick": 0.9,
+          "maxTicks": 100,
+          "range": 40.0,
+          "coneRadius": 10.0,
+          "damage": 6.0,
+          "hitInterval": 4,
+          "igniteSeconds": 8.0,
+          "push": 0.2,
+          "fireBlockChance": 0.35,
+          "fireBlocksPerTick": 24,
+          "destroyBlocks": true,
+          "hardnessLimit": 4.0,
+          "destroySlicesPerTick": 2
+        }
+      }
+    },
+    "lightning": {
+      "lightning_strike": {
+        "_comment": "Lightning 1 (sub-element hotbar): hold right click to gather energy, release to fire lightning from the fingertips. Nothing can block it.",
+        "cooldown": 200,
+        "staminaCost": 34.0,
+        "maxChargeTicks": 30,
+        "minChargeTicks": 12,
+        "range": 40.0,
+        "minDamage": 7.0,
+        "maxDamage": 15.0,
+        "igniteSeconds": 2.0,
+        "knockback": 0.7,
+        "knockbackUp": 0.3,
+        "hitRadius": 0.6
+      },
+      "redirect": {
+        "_comment": "Lightning 2 (sub-element hotbar): tap just before lightning hits you to send it where you look. No cooldown, but using it when no lightning comes stuns you.",
+        "cooldown": 0,
+        "staminaCost": 12.0,
+        "windowTicks": 12,
+        "stunTicks": 40,
+        "range": 40.0
       }
     }
   }

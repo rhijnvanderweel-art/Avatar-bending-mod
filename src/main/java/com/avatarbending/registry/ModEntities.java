@@ -10,6 +10,7 @@ import net.minecraft.world.entity.MobCategory;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.entity.AirProjectile;
+import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.entity.TailwindEntity;
 import com.avatarbending.entity.TwisterEntity;
 
@@ -21,6 +22,9 @@ public final class ModEntities {
 	public static final EntityType<TwisterEntity> TWISTER = register("twister",
 			EntityType.Builder.<TwisterEntity>of(TwisterEntity::new, MobCategory.MISC).sized(2.0f, 6.0f).clientTrackingRange(10)
 					.updateInterval(2).noSave().fireImmune());
+	public static final EntityType<FireProjectile> FIRE_PROJECTILE = register("fire_projectile",
+			EntityType.Builder.<FireProjectile>of(FireProjectile::new, MobCategory.MISC).sized(0.6f, 0.6f).clientTrackingRange(8)
+					.updateInterval(1).noSave().fireImmune());
 	public static final EntityType<TailwindEntity> TAILWIND = register("tailwind",
 			EntityType.Builder.<TailwindEntity>of(TailwindEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
 					.updateInterval(20).noSave().fireImmune());

@@ -1,22 +1,21 @@
-package com.avatarbending.ability.air;
+package com.avatarbending.ability;
 
-import com.avatarbending.ability.AbilityDef;
-import com.avatarbending.ability.ActiveAbility;
-import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 
 /**
- * Shared flow of the charge abilities: a held charge pose, release on button up (or automatically after
+ * Shared flow of the charge abilities (Gale Slash, Stomp Burst, Lightning Strike): a held charge pose, release on button up (or automatically after
  * {@code input.maxChargeHoldTicks}), stamina paid on release scaled by the charge (at least
  * {@code stamina.chargeMinFraction} of the cost), then the release animation whose "release" frame does the work.
  */
-abstract class ChargedAirAbility extends ActiveAbility {
+public abstract class ChargedAbility extends ActiveAbility {
 	protected float power;
-	private boolean released;
+	/** Set by {@link #unleash()} when the attack hit a living target (exp hit bonus). */
+	protected boolean hitSomething;
+	protected boolean released;
 
-	ChargedAirAbility(Bender bender, AbilityDef def) {
+	protected ChargedAbility(Bender bender, AbilityDef def) {
 		super(bender, def);
 	}
 
@@ -60,7 +59,7 @@ abstract class ChargedAirAbility extends ActiveAbility {
 	protected void onEvent(String event) {
 		if (!released || !event.equals("release")) return;
 		unleash();
-		fired(false);
+		fired(hitSomething);
 		startCooldown();
 		finish(EndReason.FINISHED);
 	}

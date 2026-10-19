@@ -23,6 +23,7 @@ import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.combat.BendingDamage;
+import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Fx;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
@@ -138,6 +139,10 @@ public class AirProjectile extends BendingEffectEntity {
 		BendingSounds.play(level, at, "air.impact", 1f);
 		if (harmless) return;
 		float dealt = BendingDamage.hurt(owner, target, ability, BendingDamage.Kind.AIR, damage);
+		if (dealt > 0 && target.isOnFire()) {
+			// air feeds fire: a burning target hit by wind burns longer
+			target.setRemainingFireTicks(target.getRemainingFireTicks() + BendingConfig.get().i("air.feedsFireTicks"));
+		}
 		if (dealt > 0) {
 			BendingDamage.knockback(owner, target, v, knockback, knockbackUp);
 			if (owner.player() != null && hit.size() == 1) Progression.awardHit(owner.player(), ability);

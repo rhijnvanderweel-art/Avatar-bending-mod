@@ -24,7 +24,8 @@ import com.avatarbending.config.BendingConfig;
  * Every bending hit goes through here. The damage types are tagged {@code bypasses_armor},
  * {@code bypasses_enchantments}, {@code no_knockback} and {@code bypasses_cooldown}: armor points, toughness and armor
  * enchantments never reduce bending damage, and knockback is applied by us with a fixed strength that ignores
- * knockback resistance. Ability-based defenses (shields, walls, stone armor, Wind Sphere) are checked first.
+ * knockback resistance. Ability-based defenses (shields, walls, stone armor, Wind Sphere, Flame Guard) are checked
+ * first, except against lightning, which nothing blocks.
  */
 public final class BendingDamage {
 	public static final TagKey<DamageType> BENDING_TAG = TagKey.create(Registries.DAMAGE_TYPE, AvatarBending.id("bending"));
@@ -75,9 +76,11 @@ public final class BendingDamage {
 		ServerLevel level = attacker.level();
 		float amount = base * Modifiers.damage(attacker, ability);
 		Vec3 from = attacker.entity().position();
-		for (Defense d : DEFENSES) {
-			amount = d.apply(target, attacker, ability, kind, amount, from);
-			if (amount <= 0) return 0;
+		if (kind != Kind.LIGHTNING) { // Lightning Strike goes through every shield, sphere and guard
+			for (Defense d : DEFENSES) {
+				amount = d.apply(target, attacker, ability, kind, amount, from);
+				if (amount <= 0) return 0;
+			}
 		}
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());

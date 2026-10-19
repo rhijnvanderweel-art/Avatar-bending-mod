@@ -5,13 +5,14 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.ChargedAbility;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
 
 /** Air 5 (charge): stamp the ground; everything within the (charge-scaled) radius is blasted away and hurt. */
-final class StompBurst extends ChargedAirAbility {
+final class StompBurst extends ChargedAbility {
 	StompBurst(Bender bender) {
 		super(bender, Abilities.STOMP_BURST);
 	}

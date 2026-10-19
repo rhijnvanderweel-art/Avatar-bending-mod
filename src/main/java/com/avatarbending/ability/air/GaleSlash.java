@@ -1,12 +1,13 @@
 package com.avatarbending.ability.air;
 
 import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.ChargedAbility;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.AirProjectile;
 
 /** Air 4 (charge): a horizontal blade of air; longer charge = wider, faster and stronger. */
-final class GaleSlash extends ChargedAirAbility {
+final class GaleSlash extends ChargedAbility {
 	GaleSlash(Bender bender) {
 		super(bender, Abilities.GALE_SLASH);
 	}

@@ -11,6 +11,8 @@ import org.slf4j.LoggerFactory;
 
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.air.AirAbilities;
+import com.avatarbending.ability.fire.FireAbilities;
+import com.avatarbending.ability.lightning.LightningAbilities;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.command.BendingCommands;
 import com.avatarbending.config.BendingConfig;
@@ -39,6 +41,8 @@ public class AvatarBending implements ModInitializer {
 		ModEntities.init();
 		ModParticles.init();
 		AirAbilities.register();
+		FireAbilities.register();
+		LightningAbilities.register();
 		Achievements.init();
 		ServerNetworking.register();
 		ServerEvents.register();

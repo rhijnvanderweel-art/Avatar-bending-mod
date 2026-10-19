@@ -18,6 +18,8 @@ import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
 import com.avatarbending.ability.air.SkyTempest;
 import com.avatarbending.ability.air.WindSpheres;
+import com.avatarbending.ability.fire.FlameGuards;
+import com.avatarbending.ability.lightning.Redirects;
 import com.avatarbending.anim.AnimationRegistry;
 import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.Bender;
@@ -33,7 +35,9 @@ import com.avatarbending.net.ServerNet;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
+import com.avatarbending.world.BlockJobs;
 import com.avatarbending.world.Scheduler;
+import com.avatarbending.world.TempLights;
 
 /** Server-side event wiring: ticking, joins and leaves, death, reloads, passives that Fabric events can express. */
 public final class ServerEvents {
@@ -41,7 +45,10 @@ public final class ServerEvents {
 	}
 
 	public static void register() {
-		ServerLifecycleEvents.SERVER_STARTED.register(ServerEvents::loadData);
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			loadData(server);
+			TempLights.removeLeftovers(server);
+		});
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, manager, success) -> {
 			if (!success) return;
 			loadData(server);
@@ -55,6 +62,10 @@ public final class ServerEvents {
 			Scheduler.clear();
 			Restraints.clear();
 			FallGuard.clear();
+			FlameGuards.clear();
+			Redirects.clear();
+			BlockJobs.clear();
+			TempLights.clearAll(server);
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -71,6 +82,7 @@ public final class ServerEvents {
 			AnimationSync.forget(player);
 			Progression.forget(player.getUUID());
 			FallGuard.forget(player.getUUID());
+			Passives.forget(player.getUUID());
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
@@ -111,6 +123,8 @@ public final class ServerEvents {
 	private static void tick(MinecraftServer server) {
 		Scheduler.tick(server);
 		AbilityRunner.tick(server);
+		BlockJobs.tick(server);
+		TempLights.tick(server);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			PlayerBender b = new PlayerBender(p);
 			Stamina.tick(b);
