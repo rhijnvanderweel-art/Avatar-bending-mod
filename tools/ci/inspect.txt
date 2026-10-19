@@ -1,35 +1,32 @@
-findjars
-jars
-version
-lsres data/minecraft/tags/damage_type/
-res data/minecraft/tags/damage_type/bypasses_armor.json
-res data/minecraft/tags/damage_type/bypasses_enchantments.json
-res data/minecraft/damage_type/magic.json
-javap net.minecraft.network.protocol.common.custom.CustomPacketPayload
-javapg net.minecraft.network.codec.StreamCodec composite|static
-javapg net.minecraft.network.codec.ByteBufCodecs public static final
-javap net.minecraft.commands.CommandSourceStack
-javapg net.minecraft.commands.Commands static
-javap net.minecraft.world.effect.MobEffect
-javapg net.minecraft.sounds.SoundEvent static
-javap net.minecraft.advancements.criterion.SimpleCriterionTrigger
-grep SimpleCriterionTrigger|CriteriaTriggers|PlayerTrigger|ContextAwarePredicate
-javapg net.minecraft.server.level.ServerPlayer Message|Notify|connection|sendSystem|hurtServer|die\(|restoreFrom|getAdvancements|teleport
-javapg net.minecraft.world.level.Level playSound|getGameTime|getDayTime|isRain|Moon|moon|getGameRules|isClientSide|explode
-javapg net.minecraft.server.level.ServerLevel Moon|moon|DayTime|dayTime|getGameRules|sendParticles|playSeededSound|isRaining|environment
-javapg net.minecraft.world.entity.LivingEntity hurt|addEffect|hasEffect|getEffect|removeEffect|setHealth|getMaxHealth|causeFallDamage|knockback|checkTotem|die\(|isDeadOrDying|getArmorValue|onEquip|canGlide|isFallFlying|jumpFromGround|travel|aiStep|calculateFallDamage|actuallyHurt|getDamageAfter
-javapg net.minecraft.world.entity.Entity setDeltaMovement|getDeltaMovement|hurtMarked|getLookAngle|getViewVector|igniteForSeconds|setRemainingFireTicks|clearFire|isInWater|isInLava|isOnFire|fireImmune|getEyePosition|level\(\)|onGround|resetFallDistance|fallDistance|setPos|teleportTo|isShiftKeyDown|isSprinting|isSwimming|setGlowing|isCurrentlyGlowing
-javapg net.minecraft.world.level.GameRules MOB_GRIEFING|static|get\(|getBoolean
-grep gamerules?/
-grep world/level/gamerules
-javap net.minecraft.client.KeyMapping
-javapg net.minecraft.client.Minecraft startUseItem|startAttack|continueAttack|handleKeybinds|options|player|gameMode|hitResult|setScreen|getInstance|level
-javapg net.minecraft.client.gui.Gui extract|Hotbar|hotbar|Slot
-javap net.minecraft.client.model.HumanoidModel
-javap net.minecraft.client.renderer.entity.state.HumanoidRenderState
-javap net.minecraft.client.renderer.entity.state.LivingEntityRenderState
-javapg net.minecraft.client.model.geom.ModelPart Rot|Pose|x;|y;|z;|resetPose|getInitialPose|storePose|loadPose|xScale|visible
-javapg net.minecraft.client.renderer.ItemInHandRenderer renderPlayerArm|submit|Arm|render
-javapg net.minecraft.client.renderer.entity.player.AvatarRenderer Hand|Arm|extract|submit
-javapg net.minecraft.client.renderer.entity.LivingEntityRenderer extractRenderState|submit|setupRotations
-javap net.minecraft.client.gui.GuiGraphicsExtractor
+javap net.minecraft.world.level.gamerules.GameRules
+javap net.minecraft.world.level.gamerules.GameRule
+grep Clock|Timeline|MoonPhase|EnvironmentAttribute|DayTime|WorldClock
+javapg net.minecraft.server.level.ServerLevel Time|time|Clock|clock|Moon|moon
+javapg net.minecraft.world.level.Level Time|time|Clock|clock|Moon|moon|Brightness
+javap net.minecraft.world.attribute.EnvironmentAttributes
+javap net.minecraft.world.attribute.EnvironmentAttributeReader
+grep ItemInHandRenderer|PlayerModel|ClientInput|KeyboardInput|SDLScancode|InputConstants
+javap net.minecraft.client.KeyMapping$Category
+javapg net.minecraft.client.Options key[A-Z]
+javapg net.minecraft.core.registries.BuiltInRegistries public static final
+javapg net.minecraft.core.Registry static
+javap net.minecraft.world.damagesource.DamageSource
+javapg net.minecraft.world.damagesource.DamageSources public
+javap net.minecraft.client.resources.sounds.AbstractTickableSoundInstance
+javap net.minecraft.client.resources.sounds.AbstractSoundInstance
+javapg net.minecraft.client.player.LocalPlayer input|jump|Jump|aiStep|isUsingItem|getPermission
+javap net.minecraft.client.gui.screens.Screen
+javap net.minecraft.client.gui.components.AbstractWidget
+javap net.minecraft.client.gui.components.Button
+javapg net.minecraft.world.entity.player.Player attack|isSpectator|isCreative|getAbilities|getInventory|jumpFromGround|causeFallDamage|hurtServer|getMainHandItem|isSecondaryUseActive
+src net.minecraft.advancements.triggers.SimpleCriterionTrigger
+src net.minecraft.advancements.triggers.PlayerTrigger
+javapg net.minecraft.advancements.triggers.CriteriaTriggers register|PLAYER_|LOCATION
+src net.minecraft.client.model.HumanoidModel
+src net.minecraft.client.renderer.entity.player.AvatarRenderer
+src net.minecraft.client.gui.Gui
+src net.minecraft.client.Minecraft
+src net.minecraft.world.entity.LivingEntity
+javapg net.minecraft.core.particles.ParticleTypes public static final
+javapg net.minecraft.sounds.SoundEvents public static final
+assets ^minecraft/sounds/(mob/breeze|item/trident|random/explode|mob/blaze|liquid|fire/|dig/stone|block/stone|mob/ghast/fireball|random/fizz|ambient/weather|entity/wind_charge|random/whoosh|item/elytra|mob/warden/sonic|block/respawn_anchor|block/amethyst|random/levelup|random/orb|ui/|mob/guardian|block/beacon|block/conduit|portal|block/powder_snow|random/glass|block/pointed_dripstone|mob/turtle|item/bucket|block/bubble_column|random/splash|mob/skeleton|random/bow|item/crossbow|block/anvil|mob/irongolem|random/break|random/pop|block/gravel|block/sand|step/stone|block/deepslate|block/basalt|block/tuff|mob/ravager|item/mace|item/totem|mob/evocation|mob/illusion|block/sculk)

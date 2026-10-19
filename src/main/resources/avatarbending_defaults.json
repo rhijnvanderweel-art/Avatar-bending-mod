@@ -1,0 +1,83 @@
+{
+  "_comment": "Avatar Bending config. Every tunable number of the mod lives here. Times are in ticks (20 ticks = 1 second) unless the name says Seconds. Delete a key to get its default back.",
+  "client": {
+    "effectQuality": "normal",
+    "masterVolume": 1.0,
+    "maxParticlesPerTick": { "low": 60, "normal": 160, "high": 360 },
+    "particleMultiplier": { "low": 0.35, "normal": 1.0, "high": 1.8 },
+    "fxCullDistance": 48.0,
+    "hud": { "showSlotNumbers": true, "showCooldownSeconds": true },
+    "animation": { "firstPersonArmScale": 0.75 }
+  },
+  "input": {
+    "tapMaxTicks": 5,
+    "doubleJumpWindowTicks": 7
+  },
+  "stamina": {
+    "max": 100.0,
+    "regenPerSecond": 9.0,
+    "regenDelayTicks": 30,
+    "lowThreshold": 0.2,
+    "avatarStateRegenMultiplier": 2.0
+  },
+  "exp": {
+    "expPerStamina": 0.25,
+    "minExpPerUse": 0.5,
+    "hitBonus": 1.5,
+    "spamWindowTicks": 200,
+    "spamFactor": 0.7,
+    "spamMin": 0.1,
+    "thresholds": {
+      "air": [0, 40, 120, 250, 420, 650, 950, 1300, 1750],
+      "water": [0, 40, 140, 300, 550, 900, 1350],
+      "fire": [0, 40, 130, 280, 480, 750, 1100, 1550],
+      "earth": [0, 40, 130, 280, 480, 750, 1100, 1550]
+    },
+    "avatarSlotThresholds": [0, 150, 400, 750, 1150, 1650, 2250]
+  },
+  "cooldowns": {
+    "failSoundIntervalTicks": 10
+  },
+  "burnOut": {
+    "defaultDurationTicks": 900
+  },
+  "fire": {
+    "blueFireChance": 0.1,
+    "blueFireForAvatars": false,
+    "blueFireDamageMultiplier": 1.0
+  },
+  "avatar": {
+    "mainElementDamageBonus": 1.2,
+    "stateDurationTicks": 3600,
+    "stateCooldownTicks": 120000,
+    "stateDamageMultiplier": 1.5,
+    "stateKnockbackMultiplier": 1.3
+  },
+  "passives": {
+    "lightStepFallDamageMultiplier": 0.3
+  },
+  "world": {
+    "noonCenterTime": 6000,
+    "noonWindow": 1000,
+    "fullMoonPhase": 0,
+    "bendingGriefing": true,
+    "blockChangesPerTick": 256,
+    "tempLight": { "level": 13, "lifetimeTicks": 6 }
+  },
+  "water": {
+    "sourceRange": 8,
+    "spoutMinBodySize": 64,
+    "coldBiomeMaxTemperature": 0.3
+  },
+  "animation": {
+    "maxArmPitchDegrees": 200.0,
+    "maxBodyYawDegrees": 75.0
+  },
+  "sound": {
+    "fxRange": 32.0
+  },
+  "debug": {
+    "animtestRepeatGapTicks": 20
+  },
+  "abilities": {}
+}

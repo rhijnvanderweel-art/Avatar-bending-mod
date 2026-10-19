@@ -7,6 +7,7 @@
 #   javap <class>           member signatures (public, protected, private) of a class
 #   javapg <class> <regex>  only the members matching a regex
 #   src <class>             decompiled source of a class and its inner classes (Vineflower)
+#   srcpkg <package/path>   decompiled source of every class directly in a package
 #   ls <package/prefix>     list classes under a package path, e.g. net/minecraft/client/gui
 #   grep <regex>            class files whose path matches a regex
 #   res <path>              print a resource file from the jar
@@ -56,10 +57,18 @@ while IFS= read -r line || [ -n "$line" ]; do
 			fetch_vineflower
 			rm -rf "$WORK/in" "$WORK/out"; mkdir -p "$WORK/in" "$WORK/out"
 			(cd "$WORK/in" && unzip -q "$j" "$cls.class" "$cls\$*.class" 2>/dev/null; true)
-			(cd "$WORK/in" && zip -qr ../one.jar .)
+			(cd "$WORK/in" && rm -f ../one.jar && zip -qr ../one.jar .)
 			java -jar "$VF" -e="$CP" "$WORK/one.jar" "$WORK/out" >/dev/null 2>&1
 			(cd "$WORK/out" && unzip -qo ./*.jar 2>/dev/null; true)
-			find "$WORK/out" -name '*.java' -exec cat {} \; ;;
+			find "$WORK/out" -name '*.java' | sort | while read -r f; do echo "----- FILE ${f#$WORK/out/}"; cat "$f"; done ;;
+		srcpkg)
+			fetch_vineflower
+			rm -rf "$WORK/in" "$WORK/out"; mkdir -p "$WORK/in" "$WORK/out"
+			for j in "${JARS[@]}"; do (cd "$WORK/in" && unzip -qo "$j" "$1/*.class" 2>/dev/null; true); done
+			(cd "$WORK/in" && rm -f ../one.jar && zip -qr ../one.jar .)
+			java -jar "$VF" -e="$CP" "$WORK/one.jar" "$WORK/out" >/dev/null 2>&1
+			(cd "$WORK/out" && unzip -qo ./*.jar 2>/dev/null; true)
+			find "$WORK/out" -name '*.java' | sort | while read -r f; do echo "----- FILE ${f#$WORK/out/}"; cat "$f"; done ;;
 		ls)
 			for j in "${JARS[@]}"; do unzip -Z1 "$j"; done | grep -E "^$1/[^/]*\.class$" | grep -v '\$' | sort -u ;;
 		grep)
