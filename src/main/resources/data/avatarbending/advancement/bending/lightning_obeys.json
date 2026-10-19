@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/choose_your_path",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "lightning_obeys"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.lightning_obeys.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.lightning_obeys.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "learn": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "lightning_learned"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

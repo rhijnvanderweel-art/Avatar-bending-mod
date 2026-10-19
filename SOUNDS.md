@@ -85,6 +85,57 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:air.v_smash` | Vanilla layer: mace ground smash | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_ground1`, vanilla `item/mace/smash_ground2`, vanilla `item/mace/smash_ground3`, vanilla `item/mace/smash_ground4` | implemented, not heard |
 | `avatarbending:air.v_elytra` | Vanilla layer: elytra wind (Sky Tempest hover loop, Tailwind loop at a lower pitch) | 0.35 | 1 ± 0.05 | vanilla `item/elytra/elytra_loop` | implemented, not heard |
 
+## Fire
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:fire.fireball` | Fireball leaves the fist | 0.8 | 1 ± 0.05 | synth `fire/fireball` | implemented, not heard |
+| `avatarbending:fire.impact` | Fireball, slash or dagger hits something | 0.75 | 1 ± 0.05 | synth `fire/impact` | implemented, not heard |
+| `avatarbending:fire.stream_start` | Flame Stream ignites | 0.8 | 1 ± 0.05 | synth `fire/stream_start` | implemented, not heard |
+| `avatarbending:fire.stream_loop` | Flame Stream pouring (client loop on the bender) | 0.55 | 1 ± 0.05 | synth `fire/stream_loop` | implemented, not heard |
+| `avatarbending:fire.stream_end` | Flame Stream / Inferno Blast stops | 0.6 | 1 ± 0.05 | synth `fire/stream_end` | implemented, not heard |
+| `avatarbending:fire.kick` | Crescent Kick: the crescent leaves the foot | 0.85 | 1 ± 0.05 | synth `fire/kick` | implemented, not heard |
+| `avatarbending:fire.guard` | Flame Guard flares up | 0.8 | 1 ± 0.05 | synth `fire/guard` | implemented, not heard |
+| `avatarbending:fire.guard_block` | Flame Guard swallows a fire attack | 0.8 | 1 ± 0.05 | synth `fire/guard_block` | implemented, not heard |
+| `avatarbending:fire.rising_slash` | Rising Slash: the wall of fire leaves | 0.85 | 1 ± 0.05 | synth `fire/rising_slash` | implemented, not heard |
+| `avatarbending:fire.slam_gather` | Fire Slam: fireball gathers overhead | 0.75 | 1 ± 0.05 | synth `fire/slam_gather` | implemented, not heard |
+| `avatarbending:fire.slam_throw` | Fire Slam: the fireball is slammed down | 0.7 | 1 ± 0.05 | synth `fire/slam_throw` | implemented, not heard |
+| `avatarbending:fire.explosion` | Fire Slam explodes | 1 | 1 ± 0.05 | synth `fire/explosion` | implemented, not heard |
+| `avatarbending:fire.daggers_on` | Fire Daggers ignite in the hands | 0.7 | 1 ± 0.05 | synth `fire/daggers_on` | implemented, not heard |
+| `avatarbending:fire.daggers_loop` | Fire Daggers burning (client loop on the bender) | 0.3 | 1 ± 0.05 | synth `fire/daggers_loop` | implemented, not heard |
+| `avatarbending:fire.daggers_off` | Fire Daggers put out | 0.6 | 1 ± 0.05 | synth `fire/daggers_off` | implemented, not heard |
+| `avatarbending:fire.dagger_swing` | A fire dagger strike swings | 0.7 | 1 ± 0.05 | synth `fire/dagger_swing` | implemented, not heard |
+| `avatarbending:fire.inferno_start` | Inferno Blast erupts | 1 | 1 ± 0.05 | synth `fire/inferno_start` | implemented, not heard |
+| `avatarbending:fire.inferno_loop` | Inferno Blast roaring (client loop on the bender; noon: louder, lower) | 0.8 | 1 ± 0.05 | synth `fire/inferno_loop` | implemented, not heard |
+| `avatarbending:fire.projectile_loop` | A fireball or fire slash in flight (client loop on the projectile) | 0.45 | 1 ± 0.05 | synth `fire/projectile_loop` | implemented, not heard |
+| `avatarbending:fire.ember_skin` | Ember Skin: fire or lava touches a firebender (rate limited) | 0.4 | 1 ± 0.05 | synth `fire/ember_skin` | implemented, not heard |
+| `avatarbending:fire.v_fireball` | Vanilla layer: ghast/blaze fireball | 0.6 | 1 ± 0.05 | vanilla `mob/ghast/fireball4` | implemented, not heard |
+| `avatarbending:fire.v_ignite` | Vanilla layer: flint and steel ignite | 0.6 | 1 ± 0.05 | vanilla `fire/ignite` | implemented, not heard |
+| `avatarbending:fire.v_fire` | Vanilla layer: burning fire | 0.6 | 1 ± 0.05 | vanilla `fire/fire` | implemented, not heard |
+| `avatarbending:fire.v_crackle` | Vanilla layer: campfire / furnace crackle | 0.6 | 1 ± 0.05 | vanilla `block/campfire/crackle1`, vanilla `block/campfire/crackle2`, vanilla `block/campfire/crackle3`, vanilla `block/furnace/fire_crackle1`, vanilla `block/furnace/fire_crackle2` | implemented, not heard |
+| `avatarbending:fire.v_explode` | Vanilla layer: explosion | 0.7 | 1 ± 0.05 | vanilla `random/explode1`, vanilla `random/explode2`, vanilla `random/explode3`, vanilla `random/explode4` | implemented, not heard |
+| `avatarbending:fire.v_fizz` | Vanilla layer: fizz | 0.5 | 1 ± 0.05 | vanilla `random/fizz` | implemented, not heard |
+| `avatarbending:fire.v_sweep` | Vanilla layer: sweeping attack | 0.6 | 1 ± 0.05 | vanilla `entity/player/attack/sweep1`, vanilla `entity/player/attack/sweep2`, vanilla `entity/player/attack/sweep3`, vanilla `entity/player/attack/sweep4` | implemented, not heard |
+| `avatarbending:fire.v_strong` | Vanilla layer: strong attack | 0.6 | 1 ± 0.05 | vanilla `entity/player/attack/strong1`, vanilla `entity/player/attack/strong2`, vanilla `entity/player/attack/strong3` | implemented, not heard |
+| `avatarbending:fire.v_blaze` | Vanilla layer: blaze breath | 0.5 | 1 ± 0.05 | vanilla `mob/blaze/breathe1`, vanilla `mob/blaze/breathe2`, vanilla `mob/blaze/breathe3`, vanilla `mob/blaze/breathe4` | implemented, not heard |
+| `avatarbending:fire.v_blaze_hit` | Vanilla layer: blaze hit | 0.5 | 1 ± 0.05 | vanilla `mob/blaze/hit1`, vanilla `mob/blaze/hit2`, vanilla `mob/blaze/hit3` | implemented, not heard |
+
+## Lightning
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:lightning.charge` | Lightning Strike starts charging | 0.7 | 1 ± 0.05 | synth `lightning/charge` | implemented, not heard |
+| `avatarbending:lightning.charge_loop` | Lightning Strike charging (client loop on the bender) | 0.45 | 1 ± 0.05 | synth `lightning/charge_loop` | implemented, not heard |
+| `avatarbending:lightning.strike` | Lightning leaves the fingertips (also heard at the impact) | 1 | 1 ± 0.05 | synth `lightning/strike` | implemented, not heard |
+| `avatarbending:lightning.fizzle` | Lightning Strike released too early | 0.6 | 1 ± 0.05 | synth `lightning/fizzle` | implemented, not heard |
+| `avatarbending:lightning.redirect_ready` | Redirect: the bender opens the window | 0.6 | 1 ± 0.05 | synth `lightning/redirect_ready` | implemented, not heard |
+| `avatarbending:lightning.redirect` | Redirect catches a bolt and sends it on | 0.9 | 1 ± 0.05 | synth `lightning/redirect` | implemented, not heard |
+| `avatarbending:lightning.stunned` | Redirect with no lightning coming: the bender is stunned | 0.8 | 1 ± 0.05 | synth `lightning/stunned` | implemented, not heard |
+| `avatarbending:lightning.v_thunder` | Vanilla layer: thunder | 0.5 | 1 ± 0.05 | vanilla `ambient/weather/thunder1`, vanilla `ambient/weather/thunder2`, vanilla `ambient/weather/thunder3` | implemented, not heard |
+| `avatarbending:lightning.v_trident` | Vanilla layer: channeling trident thunder | 0.7 | 1 ± 0.05 | vanilla `item/trident/thunder1`, vanilla `item/trident/thunder2` | implemented, not heard |
+| `avatarbending:lightning.v_charge` | Vanilla layer: respawn anchor charge | 0.5 | 1 ± 0.05 | vanilla `block/respawn_anchor/charge1`, vanilla `block/respawn_anchor/charge2`, vanilla `block/respawn_anchor/charge3` | implemented, not heard |
+| `avatarbending:lightning.v_deplete` | Vanilla layer: respawn anchor deplete | 0.5 | 1 ± 0.05 | vanilla `block/respawn_anchor/deplete1`, vanilla `block/respawn_anchor/deplete2` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -117,3 +168,30 @@ and the subtitle strings). One line per sound event and per cue.
 | `air.tempest_end` | Sky Tempest ends (the bender starts falling) | `air.puff_end` × 1, 1, +0 | implemented, not heard |
 | `air.tailwind` | Tailwind release frame | `air.tailwind` × 1, 1, +0; `air.v_whirl` × 0.5, 0.75, +2 | implemented, not heard |
 | `air.light_step` | Light Step reduces fall damage | `air.light_step` × 1, 1, +0 | implemented, not heard |
+| `fire.fireball` | Fireball release frame | `fire.fireball` × 1, 1, +0; `fire.v_fireball` × 0.5, 1.3, +0 | implemented, not heard |
+| `fire.impact` | A fire projectile hits | `fire.impact` × 1, 1, +0; `fire.v_ignite` × 0.6, 1.2, +0 | implemented, not heard |
+| `fire.stream_start` | Flame Stream start | `fire.stream_start` × 1, 1, +0; `fire.v_blaze` × 0.5, 1.4, +0 | implemented, not heard |
+| `fire.stream_end` | Flame Stream / Inferno Blast end | `fire.stream_end` × 1, 1, +0; `fire.v_fizz` × 0.4, 1.3, +2 | implemented, not heard |
+| `fire.kick_windup` | Crescent Kick wind-up (the foot ignites) | `fire.v_ignite` × 0.7, 0.9, +0 | implemented, not heard |
+| `fire.kick` | Crescent Kick release frame | `fire.kick` × 1, 1, +0; `fire.v_fireball` × 0.4, 0.9, +0; `fire.v_sweep` × 0.5, 0.7, +0 | implemented, not heard |
+| `fire.guard` | Flame Guard raised | `fire.guard` × 1, 1, +0; `fire.v_blaze` × 0.4, 1, +0 | implemented, not heard |
+| `fire.guard_block` | Flame Guard blocks a fire attack | `fire.guard_block` × 1, 1, +0; `fire.v_fizz` × 0.6, 1, +0; `fire.v_blaze_hit` × 0.4, 1.3, +0 | implemented, not heard |
+| `fire.rising_slash` | Rising Slash release frame | `fire.rising_slash` × 1, 1, +0; `fire.v_sweep` × 0.6, 0.9, +0 | implemented, not heard |
+| `fire.slam_gather` | Fire Slam gather frame | `fire.slam_gather` × 1, 1, +0; `fire.v_blaze` × 0.5, 0.7, +0 | implemented, not heard |
+| `fire.slam_throw` | Fire Slam release frame (slammed down) | `fire.slam_throw` × 1, 1, +0 | implemented, not heard |
+| `fire.slam` | Fire Slam explosion | `fire.explosion` × 1, 1, +0; `fire.v_explode` × 0.8, 1.1, +0; `fire.v_fire` × 0.6, 1, +4 | implemented, not heard |
+| `fire.daggers_on` | Fire Daggers toggled on | `fire.daggers_on` × 1, 1, +0; `fire.v_ignite` × 0.6, 1.3, +0 | implemented, not heard |
+| `fire.daggers_off` | Fire Daggers toggled off | `fire.daggers_off` × 1, 1, +0; `fire.v_fizz` × 0.4, 1.6, +0 | implemented, not heard |
+| `fire.dagger_swing` | Dagger combo strikes 1 and 2 | `fire.dagger_swing` × 1, 1, +0; `fire.v_sweep` × 0.45, 1.2, +0 | implemented, not heard |
+| `fire.dagger_finisher` | Dagger combo finisher (double thrust) | `fire.dagger_swing` × 1, 0.8, +0; `fire.v_strong` × 0.6, 1, +0 | implemented, not heard |
+| `fire.dagger_hit` | A dagger strike hits | `fire.impact` × 0.7, 1.3, +0; `fire.v_blaze_hit` × 0.3, 1.5, +0 | implemented, not heard |
+| `fire.inferno_start` | Inferno Blast start | `fire.inferno_start` × 1, 1, +0; `fire.v_fireball` × 0.6, 0.7, +8 | implemented, not heard |
+| `fire.inferno_noon_start` | Inferno Blast (Noon) start | `fire.inferno_start` × 1.2, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +16; `fire.v_fireball` × 0.8, 0.5, +16 | implemented, not heard |
+| `fire.ember_skin` | Ember Skin protects from fire or lava | `fire.ember_skin` × 1, 1, +0; `fire.v_fizz` × 0.25, 1.5, +0 | implemented, not heard |
+| `lightning.charge` | Lightning Strike charge starts | `lightning.charge` × 1, 1, +0; `lightning.v_charge` × 0.5, 1.5, +0 | implemented, not heard |
+| `lightning.strike` | Lightning leaves the fingertips | `lightning.strike` × 1, 1, +0; `lightning.v_trident` × 0.8, 1.2, +0; `lightning.v_thunder` × 0.6, 1.3, +2 | implemented, not heard |
+| `lightning.impact` | Lightning hits | `lightning.strike` × 0.6, 0.8, +0; `fire.v_explode` × 0.3, 1.7, +0 | implemented, not heard |
+| `lightning.redirect_ready` | Redirect window opens | `lightning.redirect_ready` × 1, 1, +0 | implemented, not heard |
+| `lightning.redirect` | Redirect catches and sends a bolt | `lightning.redirect` × 1, 1, +0; `lightning.v_charge` × 0.5, 1.8, +0 | implemented, not heard |
+| `lightning.fizzle` | Lightning Strike fizzles | `lightning.fizzle` × 1, 1, +0; `fire.v_fizz` × 0.3, 1.8, +0 | implemented, not heard |
+| `lightning.stunned` | Failed Redirect stuns the bender | `lightning.stunned` × 1, 1, +0; `lightning.v_deplete` × 0.5, 1.4, +0 | implemented, not heard |

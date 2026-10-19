@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/sparks_fly",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "high_noon"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.high_noon.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.high_noon.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "noon": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "noon_blast"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

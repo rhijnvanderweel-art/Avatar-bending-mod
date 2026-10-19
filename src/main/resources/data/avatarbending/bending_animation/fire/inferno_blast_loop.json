@@ -1,0 +1,184 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Inferno Blast loop: rooted wide stance, both fists forward, shaking with the force of the blast.",
+  "length": 12,
+  "loop": true,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          -8,
+          -3
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -93,
+          -6,
+          -5
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -88,
+          -9,
+          -2
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -92,
+          -7,
+          -4
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -90,
+          -8,
+          -3
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          8,
+          3
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -88,
+          9,
+          2
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -93,
+          6,
+          5
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -89,
+          8,
+          3
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -90,
+          8,
+          3
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          9,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          11,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          9,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -4,
+          0,
+          11
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -4,
+          0,
+          11
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          0,
+          -11
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          4,
+          0,
+          -11
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -30,
+          -6,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -33,
+          -5,
+          2
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -30,
+          -6,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "fire.dagger_swing",
+      "volume": 1.0,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_strong",
+      "volume": 0.6,
+      "pitch": 1.0,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

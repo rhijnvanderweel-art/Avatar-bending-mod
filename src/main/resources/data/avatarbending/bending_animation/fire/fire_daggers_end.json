@@ -1,0 +1,66 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Daggers off: a flick of both wrists out to the sides puts the flames out, arms drop.",
+  "length": 8,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "cues": {
+    "start": "fire.daggers_off"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          -15,
+          10
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -30,
+          0,
+          40
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -30,
+          0,
+          -40
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

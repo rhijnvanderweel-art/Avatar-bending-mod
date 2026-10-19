@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "fire.kick",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fireball",
+      "volume": 0.4,
+      "pitch": 0.9,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_sweep",
+      "volume": 0.5,
+      "pitch": 0.7,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

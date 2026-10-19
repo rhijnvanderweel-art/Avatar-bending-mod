@@ -1,0 +1,148 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Lightning Strike release: the pointing arm snaps fully straight as the bolt leaves the fingertips ('release'), the back hand whips further back; the arms then relax.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 5,
+  "events": {
+    "release": 2
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -82,
+          -15,
+          8
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -94,
+          -5,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -90,
+          -6,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          12,
+          0,
+          -26
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          28,
+          0,
+          -32
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          16,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          3,
+          20,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          -12,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -30,
+          -6,
+          2
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -36,
+          -2,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

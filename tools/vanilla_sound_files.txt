@@ -84,6 +84,9 @@ block/bubble_column/whirlpool_ambient3
 block/bubble_column/whirlpool_ambient4
 block/bubble_column/whirlpool_ambient5
 block/bubble_column/whirlpool_inside
+block/campfire/crackle1
+block/campfire/crackle2
+block/campfire/crackle3
 block/conduit/activate
 block/conduit/ambient
 block/conduit/attack1
@@ -126,6 +129,8 @@ block/deepslate_bricks/step2
 block/deepslate_bricks/step3
 block/deepslate_bricks/step4
 block/deepslate_bricks/step5
+block/furnace/fire_crackle1
+block/furnace/fire_crackle2
 block/pointed_dripstone/drip_lava1
 block/pointed_dripstone/drip_lava2
 block/pointed_dripstone/drip_lava3
@@ -337,6 +342,13 @@ dig/stone1
 dig/stone2
 dig/stone3
 dig/stone4
+entity/player/attack/strong1
+entity/player/attack/strong2
+entity/player/attack/strong3
+entity/player/attack/sweep1
+entity/player/attack/sweep2
+entity/player/attack/sweep3
+entity/player/attack/sweep4
 entity/wind_charge/wind_burst1
 entity/wind_charge/wind_burst2
 entity/wind_charge/wind_burst3

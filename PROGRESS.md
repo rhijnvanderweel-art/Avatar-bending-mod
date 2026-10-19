@@ -153,3 +153,47 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Not done / known issues**
 
 - Tailwind is still drawn with streaks only (it is a large zone, not an object).
+
+## Phase 5 — Fire and lightning
+
+**Done** (build result below)
+
+- **All eight fire abilities, the passive and lightning bending**, on the shared framework (players and later NPC firebenders):
+  - *Ember Skin* (passive): fire benders and fire-main avatars are fire immune like a blaze: lava, fire blocks and flint and steel never set them alight or hurt them. Fire bending has its own damage type, so other firebenders' attacks still hurt them; they are just not set on fire. A soft sizzle plays when fire or lava touches them.
+  - *Fireball* (slot 1 tap): from alternating fists on the punch's release frame; damage, sets the target on fire ("Sparks Fly"), 1.5 s cooldown.
+  - *Flame Stream* (slot 1 hold): a flamethrower from both fists for up to 5 s; damage every 5 ticks, burns entities (not blocks), 10 s cooldown after it ends.
+  - *Crescent Kick*: a spinning kick sends a horizontal crescent of fire that cuts a slot through soft blocks (up to 48, hardness up to 3), lights wood and stops at hard blocks.
+  - *Flame Guard*: a 0.7 s window in which every firebending hit is blocked completely (no damage, burning or knockback), from players and NPCs alike. Lightning goes through.
+  - *Rising Slash*: an upward arm slash sends a five-block wall of fire that follows the ground, leans a little and sways, carving a thin, crooked cut 2 blocks into the terrain (no explosion), burning entities and lighting wood.
+  - *Fire Slam*: a fireball gathered overhead and slammed onto the ground 3 blocks ahead: an explosion with falloff damage, burning and knockback, a crater of broken soft blocks and scattered fires.
+  - *Fire Daggers* (toggle): a blade of fire in each hand; left click (or hold) strikes a 3-hit combo (right slash, left slash, double-thrust finisher with more damage and knockback); hits burn.
+  - *Inferno Blast* (hold): feet planted (cannot walk or jump), a big blast from both fists that burns entities and sets blocks on fire. **Noon** (with the sun's advantage, day time 6000 ± 1000): an enormous cone about 40 blocks long and 20 wide that burns and carves the terrain slab by slab through the block queue ("High Noon").
+  - *Lightning Strike* (sub-element hotbar, charge): arcs crackle around the fingers while charging; released, a bolt flies from the fingertips. Damage scales with the charge; releasing too early fizzles. Nothing blocks it: Wind Sphere, Flame Guard and later shields are skipped.
+  - *Redirect* (sub-element hotbar, tap): a 0.6 s window; a bolt that would hit you is caught and sent on where you look (up to 3 redirects in a row). Used with no lightning coming, you are stunned for 2 s (cannot bend, barely move). No cooldown.
+- **Blue fire**: every fire visual (3D flames, particles, daggers, explosion, blasts) and the lightning (blue-violet) use the blue palette for blue-fire benders; everyone sees it. Placed fire blocks stay vanilla fire (the brief says not to recolour vanilla fire).
+- **Light from fire and lightning**: temporary invisible light blocks follow fireballs, slashes, streams, blasts, explosions and bolts, expire a few ticks after their source moves on, are all removed when the server stops, and positions are saved so a crash leaves nothing behind (removed on the next start).
+- **Block changes** (cutting, burning, melting, blasting) go through one queue with a per-tick budget (`world.blockChangesPerTick`), only with `mobGriefing` and `world.bendingGriefing` on; no drops by default (`world.bendingBlockDrops`), chests and other block entities are never broken (`world.protectBlockEntities`), unbreakable and hard blocks stay (hardness limit `fire.blockHardnessLimit`).
+- **Element logic**: fire melts snow and ice it touches; air feeds fire (a burning target hit by an air ability burns 3 s longer).
+- **3D visuals**: fireballs with a comet tail and glow, crescent and upright slash blades, flowing flame cones for Flame Stream and Inferno Blast, the Flame Guard disc, the fireball held for Fire Slam, fire daggers on the hands (also in first person), explosion fireballs and fire rings, and jagged, forked, flickering lightning bolts. Original textures (rising flame tongues in orange and blue, lightning filaments), translucent flames with an additive glow pass, fully lit. Particles: flames, embers, smoke and sparks (orange or blue).
+- **23 animations** (`data/avatarbending/bending_animation/fire/` and `lightning/`), each with wind-up, release frame and recovery; start → loop → end for Flame Stream, Inferno Blast (with its own longer noon wind-up) and Fire Daggers; the dagger combo strikes play on the overlay channel over the guard loop.
+- **Sounds**: 20 synthesized fire and 7 lightning placeholders plus 14 vanilla layers (ghast fireball, ignite, campfire crackle, explosions, sweeps, blaze, thunder, trident thunder, respawn anchor) in 27 cues; loops for Flame Stream, Inferno Blast, Fire Daggers, fireballs in flight and the lightning charge. See `SOUNDS.md`.
+- **Achievements**: "Sparks Fly", "High Noon" and "Lightning Obeys" (earned with `/max` until the scroll exists in phase 10) are active.
+- `animtest` also strikes with toggles that attack (Fire Daggers shows the combo).
+- Config: every number in `abilities.fire.*`, `abilities.lightning.*`, `fire.*`, `air.feedsFireTicks`, and `world.bendingBlockDrops`, `world.protectBlockEntities`, `world.lightsPerSourceTicks`.
+
+**Animations:** all 23 fire and lightning animations — implemented, not visually verified.
+
+**Sounds:** all fire and lightning sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- The lightning scroll comes with the items in phase 10; until then `/max @s` (as a fire bender) teaches lightning bending.
+- The avatar's sun upgrade comes from the Fire Temple (phase 11). Fire benders have the sun advantage built in; `/bending debug noon force` makes it noon.
+- Water against fire (Tide Shield wearing out faster against fire, water putting out fires and burning targets) comes with water in phase 7.
+- Fire Daggers in first person: the dagger is drawn on the visible (right) arm only, like vanilla's first-person hand.
+
+**Deviations**
+
+- Fireball and Flame Stream set entities on fire but not blocks (the spec only mentions entities); Crescent Kick, Rising Slash, Fire Slam and Inferno Blast light blocks.
+- Lightning Strike is a charge ability (the classic circular gathering stance); a release before 12 ticks fizzles with a short 1 s cooldown.
+- Redirect's "no cooldown, but can't spam" is the stun on a miss; while its window is open it cannot be started again.

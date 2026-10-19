@@ -352,6 +352,210 @@ def air_light_step():
     return s.fade(s.lowpass(s.white(0.3), 1200) * s.env_swell(0.3, 0.15, 1.5) * 0.8)
 
 
+# =================================================================== fire and lightning (phase 5)
+
+def flame_bed(dur, lo=120, hi=900, crackles=40.0):
+    """Roaring fire: low rumbling noise plus scattered crackles (for loops and bursts)."""
+    roar = s.lowpass(s.brown(dur), hi) * 0.8 + s.bandpass(s.pink(dur), lo, hi * 2.2) * 0.35
+    crack = s.highpass(s.crackle(dur, crackles, 0.003), 1500) * 0.5
+    return s.mix((roar, 1.0, 0), (crack, 1.0, 0))
+
+
+def zap(dur, density=120.0):
+    """Electric crackle: dense sharp clicks with a buzzing band."""
+    clicks = s.highpass(s.crackle(dur, density, 0.0015), 2500)
+    t = s.t_axis(dur)
+    buzz = s.bandpass(s.white(dur), 1800, 6000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 120 * t))) * 0.35
+    return s.mix((clicks, 1.0, 0), (buzz, 1.0, 0))
+
+
+@sound("fire/fireball", "Fire", "Fireball: a punchy whoomp of flame with crackles")
+def fire_fireball():
+    whoomp = s.lowpass(s.white(0.45), 900) * s.env_exp(0.45, 0.004, 0.09)
+    w = whoosh(0.4, 500, 1800, q=1.2, peak=0.25) * 0.8
+    crack = s.highpass(s.crackle(0.4, 50, 0.003), 1800) * s.env_exp(0.4, 0.01, 0.15) * 0.5
+    return s.fade(s.mix((whoomp, 1.0, 0), (w, 0.6, 0.0), (crack, 1.0, 0.03)))
+
+
+@sound("fire/impact", "Fire", "Fire hits: dull thump, burst of crackle and a hiss")
+def fire_impact():
+    thump = s.lowpass(s.white(0.25), 400) * s.env_exp(0.25, 0.002, 0.05)
+    crack = s.highpass(s.crackle(0.5, 80, 0.003), 1500) * s.env_exp(0.5, 0.005, 0.12)
+    hiss = s.highpass(s.white(0.5), 3500) * s.env_exp(0.5, 0.01, 0.15) * 0.25
+    return s.fade(s.mix((thump, 1.0, 0), (crack, 0.7, 0.01), (hiss, 1.0, 0.02)))
+
+
+@sound("fire/stream_start", "Fire", "Flame Stream ignition: rising whoosh into a roar")
+def fire_stream_start():
+    bed = flame_bed(0.7) * s.env_swell(0.7, 0.35, 1.4)
+    w = whoosh(0.5, 300, 1400, q=1.2, peak=0.3)
+    return s.fade(s.mix((bed, 1.0, 0), (w, 0.5, 0)))
+
+
+@sound("fire/stream_loop", "Fire", "Flame Stream loop: steady roaring flamethrower (loops)")
+def fire_stream_loop():
+    dur = 2.0
+    t = s.t_axis(dur)
+    bed = flame_bed(dur, 150, 1100, 55) * (0.85 + 0.15 * np.sin(2 * np.pi * 3.0 * t))
+    return s.loopable(s.normalize(bed), 0.25)
+
+
+@sound("fire/stream_end", "Fire", "Flames die down: falling whoosh and sputter")
+def fire_stream_end():
+    w = whoosh(0.5, 1200, 250, q=1.2, peak=0.2)
+    sputter = s.highpass(s.crackle(0.5, 25, 0.004), 1200) * s.env_exp(0.5, 0.01, 0.2) * 0.6
+    return s.fade(s.mix((w, 1.0, 0), (sputter, 1.0, 0.05)))
+
+
+@sound("fire/kick", "Fire", "Crescent Kick: heavy swoosh with a trailing arc of flame")
+def fire_kick():
+    w = whoosh(0.5, 2200, 400, q=1.6, peak=0.25)
+    flame = flame_bed(0.5, 200, 1000, 60) * s.env_exp(0.5, 0.02, 0.18) * 0.7
+    return s.fade(s.mix((w, 1.0, 0), (flame, 1.0, 0.03)))
+
+
+@sound("fire/guard", "Fire", "Flame Guard: a sudden flare of flame")
+def fire_guard():
+    flare = flame_bed(0.55, 200, 1400, 70) * s.env_exp(0.55, 0.005, 0.2)
+    w = whoosh(0.3, 400, 2400, q=1.4, peak=0.6) * 0.7
+    return s.fade(s.mix((flare, 1.0, 0), (w, 0.7, 0)))
+
+
+@sound("fire/guard_block", "Fire", "Flame Guard blocks: a fiery deflection burst")
+def fire_guard_block():
+    burst = s.bandpass(s.white(0.3), 300, 2500) * s.env_exp(0.3, 0.001, 0.05)
+    crack = s.highpass(s.crackle(0.45, 120, 0.002), 2000) * s.env_exp(0.45, 0.005, 0.1)
+    return s.fade(s.mix((burst, 1.0, 0), (crack, 0.8, 0.01)))
+
+
+@sound("fire/rising_slash", "Fire", "Rising Slash: tearing upward whoosh of fire")
+def fire_rising_slash():
+    w = s.sweep_bandpass(s.pink(0.55), 300, 3000, q=2.2) * s.env_exp(0.55, 0.02, 0.2)
+    flame = flame_bed(0.55, 250, 1200, 70) * s.env_exp(0.55, 0.02, 0.2) * 0.6
+    return s.fade(s.mix((w, 1.0, 0), (flame, 1.0, 0.02)))
+
+
+@sound("fire/slam_gather", "Fire", "Fire Slam: flames swell into a ball overhead")
+def fire_slam_gather():
+    bed = flame_bed(0.9, 120, 900, 40) * s.env_swell(0.9, 0.85, 1.6)
+    return s.fade(bed)
+
+
+@sound("fire/slam_throw", "Fire", "Fire Slam: the fireball is hurled down")
+def fire_slam_throw():
+    return s.fade(whoosh(0.35, 1600, 250, q=1.3, peak=0.2))
+
+
+@sound("fire/explosion", "Fire", "Fire Slam explosion: deep boom with a long crackling tail")
+def fire_explosion():
+    boom = s.osc(0.9, 70, 32, "sine") * s.env_exp(0.9, 0.003, 0.25)
+    blast = s.lowpass(s.white(1.2), 1200) * s.env_exp(1.2, 0.004, 0.25)
+    tail = flame_bed(1.6, 150, 900, 50) * s.env_exp(1.6, 0.05, 0.6) * 0.5
+    return s.fade(s.mix((boom, 1.0, 0), (blast, 0.8, 0.0), (tail, 1.0, 0.05)))
+
+
+@sound("fire/daggers_on", "Fire", "Fire Daggers ignite: two quick fwip-ignitions")
+def fire_daggers_on():
+    a = s.bandpass(s.white(0.2), 400, 3000) * s.env_exp(0.2, 0.002, 0.05)
+    b = flame_bed(0.4, 300, 1500, 60) * s.env_exp(0.4, 0.01, 0.12) * 0.6
+    return s.fade(s.mix((a, 1.0, 0), (a, 0.8, 0.09), (b, 1.0, 0.02)))
+
+
+@sound("fire/daggers_loop", "Fire", "Fire Daggers loop: soft crackling hum (loops)")
+def fire_daggers_loop():
+    dur = 1.8
+    bed = flame_bed(dur, 300, 1400, 30) * 0.6
+    hum = s.osc(dur, 110, kind="sine") * 0.12
+    return s.loopable(s.normalize(s.mix((bed, 1.0, 0), (hum, 1.0, 0))), 0.2)
+
+
+@sound("fire/daggers_off", "Fire", "Fire Daggers go out: a snap and fizz")
+def fire_daggers_off():
+    snap = s.highpass(s.white(0.06), 2000) * s.env_exp(0.06, 0.0005, 0.01)
+    fizz = s.highpass(s.white(0.5), 3000) * s.env_exp(0.5, 0.01, 0.15) * 0.4
+    return s.fade(s.mix((snap, 1.0, 0), (fizz, 1.0, 0.02)))
+
+
+@sound("fire/dagger_swing", "Fire", "Fire dagger swing: short flaming swish")
+def fire_dagger_swing():
+    w = whoosh(0.22, 3000, 900, q=2.4, peak=0.25)
+    flame = s.highpass(s.crackle(0.22, 60, 0.002), 1500) * s.env_exp(0.22, 0.01, 0.06) * 0.5
+    return s.fade(s.mix((w, 1.0, 0), (flame, 1.0, 0)))
+
+
+@sound("fire/inferno_start", "Fire", "Inferno Blast erupts: huge ignition boom into a roar")
+def fire_inferno_start():
+    boom = s.lowpass(s.white(0.7), 700) * s.env_exp(0.7, 0.01, 0.2)
+    bed = flame_bed(1.2, 100, 1000, 60) * s.env_swell(1.2, 0.3, 1.3)
+    return s.fade(s.mix((boom, 1.0, 0), (bed, 0.9, 0.05)))
+
+
+@sound("fire/inferno_loop", "Fire", "Inferno Blast loop: massive roaring fire (loops)")
+def fire_inferno_loop():
+    dur = 2.4
+    t = s.t_axis(dur)
+    bed = flame_bed(dur, 80, 900, 90) * (0.85 + 0.15 * np.sin(2 * np.pi * 1.7 * t))
+    sub = s.lowpass(s.brown(dur), 160) * 0.6
+    return s.loopable(s.normalize(s.mix((bed, 1.0, 0), (sub, 1.0, 0))), 0.3)
+
+
+@sound("fire/projectile_loop", "Fire", "Fire in flight: fluttering flame (loops, follows the projectile)")
+def fire_projectile_loop():
+    dur = 1.2
+    t = s.t_axis(dur)
+    bed = flame_bed(dur, 250, 1600, 35) * (0.75 + 0.25 * np.sin(2 * np.pi * 9.0 * t))
+    return s.loopable(s.normalize(bed), 0.15)
+
+
+@sound("fire/ember_skin", "Fire", "Ember Skin: soft sizzle when fire or lava touches a firebender")
+def fire_ember_skin():
+    return s.fade(s.highpass(s.white(0.5), 2500) * s.env_swell(0.5, 0.2, 1.2) * 0.6)
+
+
+@sound("lightning/charge", "Lightning", "Lightning gathers: rising electric whine with crackles")
+def lightning_charge():
+    whine = s.osc(1.0, 300, 1400, "saw") * s.env_swell(1.0, 0.9, 1.5) * 0.25
+    crack = zap(1.0, 60) * s.env_swell(1.0, 0.8, 1.2)
+    return s.fade(s.mix((s.lowpass(whine, 3000), 1.0, 0), (crack, 1.0, 0)))
+
+
+@sound("lightning/charge_loop", "Lightning", "Lightning charging loop: buzzing crackle (loops)")
+def lightning_charge_loop():
+    return s.loopable(s.normalize(zap(1.5, 90)), 0.15)
+
+
+@sound("lightning/strike", "Lightning", "Lightning strike: sharp crack with a ripping tail")
+def lightning_strike():
+    crack = s.white(0.05) * s.env_exp(0.05, 0.0002, 0.008)
+    rip = zap(0.6, 260) * s.env_exp(0.6, 0.002, 0.12)
+    low = s.lowpass(s.white(0.8), 300) * s.env_exp(0.8, 0.005, 0.3) * 0.6
+    return s.fade(s.mix((crack, 1.0, 0), (rip, 0.9, 0.0), (low, 1.0, 0.01)))
+
+
+@sound("lightning/fizzle", "Lightning", "Lightning fizzles: weak sputtering zap")
+def lightning_fizzle():
+    return s.fade(zap(0.35, 40) * s.env_exp(0.35, 0.005, 0.1) * 0.7)
+
+
+@sound("lightning/redirect_ready", "Lightning", "Redirect ready: a short tense crackle")
+def lightning_redirect_ready():
+    return s.fade(zap(0.25, 70) * s.env_swell(0.25, 0.6, 1.5) * 0.6)
+
+
+@sound("lightning/redirect", "Lightning", "Redirect: the bolt is swallowed and spat out again")
+def lightning_redirect():
+    swoop = s.sweep_bandpass(s.pink(0.6), 3000, 600, q=2.0) * s.env_swell(0.6, 0.4, 1.3)
+    out = zap(0.4, 200) * s.env_exp(0.4, 0.002, 0.1)
+    return s.fade(s.mix((swoop, 0.8, 0), (out, 1.0, 0.35)))
+
+
+@sound("lightning/stunned", "Lightning", "Stunned: a nasty buzzing jolt")
+def lightning_stunned():
+    t = s.t_axis(0.8)
+    buzz = s.osc(0.8, 90, kind="square") * 0.2 * (0.5 + 0.5 * np.sin(2 * np.pi * 14 * t))
+    return s.fade(s.mix((s.lowpass(buzz, 2000), 1.0, 0), (zap(0.8, 80) * s.env_exp(0.8, 0.01, 0.3), 1.0, 0)))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

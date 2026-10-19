@@ -134,3 +134,48 @@ Setup: creative world with cheats, `/element @s air`, `/bending debug unlockall`
 **Animation review**
 
 - Unchanged since Phase 4; check that the scooter pose sits on top of the new ball (feet inside the top half of the ball).
+
+## Phase 5 — Fire and lightning
+
+Setup: creative world with cheats, `/element @s fire`, `/max @s` (all fire abilities + lightning), `R`. For survival checks `/gamerule mobGriefing true` (default) and `/gamerule doFireTick true`. Targets: `/summon zombie ~ ~ ~6 {NoAI:1b}`. Lightning lives in the sub-element hotbar: `↑` to switch to it, `←`/`→` for Lightning Strike / Redirect, `↓` back. For blue fire: `/bending debug bluefire true`.
+
+- [ ] **Ember Skin**: walk into lava and fire, use flint and steel on yourself: no burning, no damage, a soft sizzle. A second fire bender's Fireball still hurts you but does not set you on fire.
+- [ ] **Fireball** (slot 1, tap right click): punches alternate between fists, a fireball with a comet tail and glow flies out, the zombie burns ("Sparks Fly"). Spamming is limited to one every 1.5 s. At night the fireball lights up its surroundings as it flies.
+- [ ] **Flame Stream** (slot 1, hold): both fists forward, a flowing cone of flames with embers and smoke and a roaring loop; mobs in it burn and take damage; blocks are not set alight; snow melts. Stops after 5 s or on release, then 10 s cooldown.
+- [ ] **Crescent Kick**: a spinning kick, a horizontal crescent of fire flies forward at waist height, cuts a slot through dirt/stone/wood (not obsidian), lights wood; mobs in its path burn.
+- [ ] **Flame Guard**: forearms cross and a ring of fire flares in front. Right then, a second fire bender's Fireball/Flame Stream/Fire Slam is swallowed completely (burst of flame, no damage, no burning). Lightning Strike still hits.
+- [ ] **Rising Slash**: an upward arm slash, a tall (5 block) leaning wall of fire runs along the ground, leaving a thin, slightly crooked cut in the terrain (like a knife, no crater), cutting through a small wall in its way and lighting wood.
+- [ ] **Fire Slam**: arms up with a fireball overhead, slammed down 3 blocks ahead: a big fireball blast, a ring of fire, a crater, scattered fires, mobs thrown back and burning.
+- [ ] **Fire Daggers** (toggle): a blade of fire appears in each hand (also on your arm in first person), guard pose; left click: right slash, left slash, double thrust (3-hit combo, the finisher knocks back further); holding left keeps striking; targets burn. Toggle off: the blades go out with a flick.
+- [ ] **Inferno Blast** (hold): feet plant wide, you cannot walk or jump, a much bigger cone of fire from both fists, blocks it hits catch fire.
+- [ ] **Inferno Blast (Noon)**: `/time set 6000` (or `/bending debug noon force`): a longer wind-up (arms to the sky), then an enormous blast ~40 blocks long and ~20 wide that burns and carves the terrain over a second or two without freezing the game ("High Noon").
+- [ ] **Lightning Strike** (sub slot 1, hold then release): hands circle, arcs crackle around the fingers; on release a jagged, forked bolt flickers to the target with a thunder crack; it goes straight through a Wind Sphere and a Flame Guard. Releasing very early only fizzles.
+- [ ] **Redirect** (sub slot 2, tap): with a second player striking you with lightning, tap just before: the bolt is caught and goes where you look (back at them, or at a mob). Tapping with no lightning coming: you are stunned for 2 s (twitching, sparks, cannot bend).
+- [ ] **Blue fire** (`/bending debug bluefire true`): every flame, ember, dagger, explosion and blast is blue; lightning is blue-violet. Fire blocks placed in the world stay normal fire.
+- [ ] **Light**: in a dark cave every fire ability and lightning bolt lights up the area; afterwards no light blocks are left behind (check with a light block in hand to see them).
+- [ ] **Griefing off**: `/gamerule mobGriefing false`: slashes, Fire Slam and Inferno Blast still hurt and burn mobs but do not change any block.
+- [ ] Air feeds fire: set a zombie on fire, hit it with Gust: it keeps burning longer.
+- [ ] `/bending debug animtest fire.fire_daggers` shows the toggle, three strikes and the toggle off; every other fire and lightning id loops too.
+
+**2 players**
+
+- [ ] Player B sees and hears every fire ability of player A: fireballs, flame cones, the kick crescent, the guard ring, the rising wall, the slam fireball and blast, the daggers in A's hands (and the strikes), Inferno Blast (and the noon blast), the lightning charge arcs and bolts, and the stun.
+- [ ] B is a fire bender too: A's Fireball hurts B but does not set B on fire; B's Flame Guard blocks A's Fireball and Flame Stream.
+- [ ] A strikes B with lightning while B taps Redirect: the bolt bounces back towards where B looks; B sees and hears the redirect.
+- [ ] A with blue fire: B sees A's fire blue.
+- [ ] B joins while A holds Fire Daggers / Inferno Blast: B sees the daggers / blast right away.
+
+**Animation review** (third person front, side, back; also as seen by player B; slow down with `/bending debug slowmo 0.25` + `animtest`)
+
+- `fire/fireball_r` / `fireball_l`: fist cocks back with a body twist, straight punch exactly when the fireball leaves, other hand pulls back; throws alternate.
+- `fire/flame_stream_start` → `_loop` → `_end`: fists chamber at the hips then drive forward; in the loop they shake with the recoil; at the end they pull back with a shake-off.
+- `fire/crescent_kick`: body coils, the right leg sweeps up and across in a wide arc, arms out for balance, clean recovery (no leg through the body).
+- `fire/flame_guard`: forearms snap into an X in front of the chest, braced, then open.
+- `fire/rising_slash`: dip with the arm low behind, whip up to high front exactly when the wall leaves.
+- `fire/fire_slam`: arms rise overhead with the fireball, body arches back, hammers down with a lunge.
+- `fire/fire_daggers_start` → `_loop` (+ `_combo_1/2/3`) → `_end`: flick out and up into a guard; strikes blend over the guard and return to it; the finisher is a two-handed thrust.
+- `fire/inferno_blast_start` / `_noon_start` → `_loop` → `_end`: wide planted stance (legs apart), chamber at the hips (noon: arms to the sky first), both fists forward shaking, then straighten up.
+- `lightning/lightning_strike_charge` → `_release`: hands trace circles, side stance, pointing fingers; the arm snaps straight on release.
+- `lightning/redirect`: left fingers catch, the hands sweep down past the stomach, right arm shoots out.
+- `lightning/stunned`: twitching torso, limp arms, head down, fading out over two seconds.
+- First person: the right arm movement is visible but small for every ability; the fire dagger sits in the fist.

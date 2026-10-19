@@ -27,6 +27,11 @@ L["element.avatarbending.water.desc"] = (
     "Push and pull, like the tides. Waterbenders need water nearby (rain and snow help), whip, shield and freeze "
     "their foes, and ride waves across the sea. Under a full moon they grow far stronger, and some say an old "
     "technique lets them bend more than just water...")
+# effect entity names (shown by commands and the debug screen)
+L["entity.avatarbending.air_projectile"] = "Wind Blast"
+L["entity.avatarbending.twister"] = "Twister"
+L["entity.avatarbending.tailwind"] = "Tailwind"
+L["entity.avatarbending.fire_projectile"] = "Fire Blast"
 L["element.avatarbending.fire.desc"] = (
     "Power and drive. Firebenders hit hard and fast with fireballs, flames and blades of fire. Ember Skin: "
     "flames and lava cannot burn you. The sun at its highest fuels your greatest attack, and the most skilled "

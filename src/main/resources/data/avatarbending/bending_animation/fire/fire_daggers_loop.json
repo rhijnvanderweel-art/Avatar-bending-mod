@@ -1,0 +1,116 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Daggers guard (loop): blades up in front, a slow breathing bob.",
+  "length": 30,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          -15,
+          10
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -58,
+          -13,
+          12
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -55,
+          -15,
+          10
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -58,
+          13,
+          -12
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -24,
+          -5,
+          5
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      }
+    ]
+  }
+}

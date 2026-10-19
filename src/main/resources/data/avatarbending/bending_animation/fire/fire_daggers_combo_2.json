@@ -1,0 +1,122 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Dagger combo 2: the left blade slashes back the other way ('hit'), the body untwisting.",
+  "length": 9,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 3,
+  "events": {
+    "hit": 4
+  },
+  "cues": {
+    "hit": "fire.dagger_swing"
+  },
+  "bones": {
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -80,
+          -40,
+          -30
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -85,
+          52,
+          5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -80,
+          56,
+          5
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          2,
+          -20,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          5,
+          25,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -12,
+          -2,
+          2
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      }
+    ]
+  }
+}

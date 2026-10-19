@@ -115,6 +115,9 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+| `src/main/resources/assets/avatarbending/textures/entity/fire/fire.png` | 64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
+| `src/main/resources/assets/avatarbending/textures/entity/fire/fire_blue.png` | 64x64 seamless blue flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
+| `src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png` | 64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs |
 
 ### Element symbols
 
@@ -142,6 +145,31 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/fail/no_water.ogg` | No water source in reach: dry hiss |
 | `src/main/resources/assets/avatarbending/sounds/fail/stamina.ogg` | Not enough stamina: two weak thuds |
 
+### Fire
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg` | Fire dagger swing: short flaming swish |
+| `src/main/resources/assets/avatarbending/sounds/fire/daggers_loop.ogg` | Fire Daggers loop: soft crackling hum (loops) |
+| `src/main/resources/assets/avatarbending/sounds/fire/daggers_off.ogg` | Fire Daggers go out: a snap and fizz |
+| `src/main/resources/assets/avatarbending/sounds/fire/daggers_on.ogg` | Fire Daggers ignite: two quick fwip-ignitions |
+| `src/main/resources/assets/avatarbending/sounds/fire/ember_skin.ogg` | Ember Skin: soft sizzle when fire or lava touches a firebender |
+| `src/main/resources/assets/avatarbending/sounds/fire/explosion.ogg` | Fire Slam explosion: deep boom with a long crackling tail |
+| `src/main/resources/assets/avatarbending/sounds/fire/fireball.ogg` | Fireball: a punchy whoomp of flame with crackles |
+| `src/main/resources/assets/avatarbending/sounds/fire/guard.ogg` | Flame Guard: a sudden flare of flame |
+| `src/main/resources/assets/avatarbending/sounds/fire/guard_block.ogg` | Flame Guard blocks: a fiery deflection burst |
+| `src/main/resources/assets/avatarbending/sounds/fire/impact.ogg` | Fire hits: dull thump, burst of crackle and a hiss |
+| `src/main/resources/assets/avatarbending/sounds/fire/inferno_loop.ogg` | Inferno Blast loop: massive roaring fire (loops) |
+| `src/main/resources/assets/avatarbending/sounds/fire/inferno_start.ogg` | Inferno Blast erupts: huge ignition boom into a roar |
+| `src/main/resources/assets/avatarbending/sounds/fire/kick.ogg` | Crescent Kick: heavy swoosh with a trailing arc of flame |
+| `src/main/resources/assets/avatarbending/sounds/fire/projectile_loop.ogg` | Fire in flight: fluttering flame (loops, follows the projectile) |
+| `src/main/resources/assets/avatarbending/sounds/fire/rising_slash.ogg` | Rising Slash: tearing upward whoosh of fire |
+| `src/main/resources/assets/avatarbending/sounds/fire/slam_gather.ogg` | Fire Slam: flames swell into a ball overhead |
+| `src/main/resources/assets/avatarbending/sounds/fire/slam_throw.ogg` | Fire Slam: the fireball is hurled down |
+| `src/main/resources/assets/avatarbending/sounds/fire/stream_end.ogg` | Flames die down: falling whoosh and sputter |
+| `src/main/resources/assets/avatarbending/sounds/fire/stream_loop.ogg` | Flame Stream loop: steady roaring flamethrower (loops) |
+| `src/main/resources/assets/avatarbending/sounds/fire/stream_start.ogg` | Flame Stream ignition: rising whoosh into a roar |
+
 ### HUD
 
 | File | What it is |
@@ -158,6 +186,18 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_tab.png` | 20x9 raised tab above the stamina bar that shows the number |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png` | 42x22 sub-element hotbar frame (2 wells, violet trim) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/vertical_hotbar.png` | 22x182 vertical frame for the normal hotbar while fighting |
+
+### Lightning
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/lightning/charge.ogg` | Lightning gathers: rising electric whine with crackles |
+| `src/main/resources/assets/avatarbending/sounds/lightning/charge_loop.ogg` | Lightning charging loop: buzzing crackle (loops) |
+| `src/main/resources/assets/avatarbending/sounds/lightning/fizzle.ogg` | Lightning fizzles: weak sputtering zap |
+| `src/main/resources/assets/avatarbending/sounds/lightning/redirect.ogg` | Redirect: the bolt is swallowed and spat out again |
+| `src/main/resources/assets/avatarbending/sounds/lightning/redirect_ready.ogg` | Redirect ready: a short tense crackle |
+| `src/main/resources/assets/avatarbending/sounds/lightning/strike.ogg` | Lightning strike: sharp crack with a ripping tail |
+| `src/main/resources/assets/avatarbending/sounds/lightning/stunned.ogg` | Stunned: a nasty buzzing jolt |
 
 ### Mod icon
 
@@ -180,6 +220,25 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_2.png` | air_ring particle, frame 2 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_3.png` | air_ring particle, frame 3 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_4.png` | air_ring particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_0.png` | ember particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_1.png` | ember particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_2.png` | ember particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_3.png` | ember particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_0.png` | flame particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_1.png` | flame particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_2.png` | flame particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_3.png` | flame particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_4.png` | flame particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_5.png` | flame particle, frame 5 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_0.png` | smoke particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_1.png` | smoke particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_2.png` | smoke particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_3.png` | smoke particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_4.png` | smoke particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_5.png` | smoke particle, frame 5 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/spark_0.png` | spark particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/spark_1.png` | spark particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/spark_2.png` | spark particle, frame 2 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png` | wind_streak particle, frame 0 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png` | wind_streak particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png` | wind_streak particle, frame 2 (white, tinted in code) |

@@ -1,0 +1,160 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Flame Stream start: both fists chamber at the hips, then drive forward; the fire starts pouring on 'release'.",
+  "length": 6,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "release": 4
+  },
+  "cues": {
+    "start": "fire.stream_start"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          28,
+          0,
+          14
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -92,
+          -12,
+          -5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -88,
+          -12,
+          -4
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          28,
+          0,
+          -14
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -92,
+          12,
+          5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -88,
+          12,
+          4
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          7,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          10,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -30,
+          -6,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -28,
+          -6,
+          0
+        ]
+      }
+    ]
+  }
+}

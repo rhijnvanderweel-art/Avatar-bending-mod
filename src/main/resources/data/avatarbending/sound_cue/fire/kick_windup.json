@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "fire.v_ignite",
+      "volume": 0.7,
+      "pitch": 0.9,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

@@ -156,6 +156,168 @@
   "seconds": 0.23
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg",
+  "category": "Fire",
+  "description": "Fire dagger swing: short flaming swish",
+  "seconds": 0.22
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/daggers_loop.ogg",
+  "category": "Fire",
+  "description": "Fire Daggers loop: soft crackling hum (loops)",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/daggers_off.ogg",
+  "category": "Fire",
+  "description": "Fire Daggers go out: a snap and fizz",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/daggers_on.ogg",
+  "category": "Fire",
+  "description": "Fire Daggers ignite: two quick fwip-ignitions",
+  "seconds": 0.42
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/ember_skin.ogg",
+  "category": "Fire",
+  "description": "Ember Skin: soft sizzle when fire or lava touches a firebender",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/explosion.ogg",
+  "category": "Fire",
+  "description": "Fire Slam explosion: deep boom with a long crackling tail",
+  "seconds": 1.65
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/fireball.ogg",
+  "category": "Fire",
+  "description": "Fireball: a punchy whoomp of flame with crackles",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/guard.ogg",
+  "category": "Fire",
+  "description": "Flame Guard: a sudden flare of flame",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/guard_block.ogg",
+  "category": "Fire",
+  "description": "Flame Guard blocks: a fiery deflection burst",
+  "seconds": 0.46
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/impact.ogg",
+  "category": "Fire",
+  "description": "Fire hits: dull thump, burst of crackle and a hiss",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/inferno_loop.ogg",
+  "category": "Fire",
+  "description": "Inferno Blast loop: massive roaring fire (loops)",
+  "seconds": 2.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/inferno_start.ogg",
+  "category": "Fire",
+  "description": "Inferno Blast erupts: huge ignition boom into a roar",
+  "seconds": 1.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/kick.ogg",
+  "category": "Fire",
+  "description": "Crescent Kick: heavy swoosh with a trailing arc of flame",
+  "seconds": 0.53
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/projectile_loop.ogg",
+  "category": "Fire",
+  "description": "Fire in flight: fluttering flame (loops, follows the projectile)",
+  "seconds": 1.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/rising_slash.ogg",
+  "category": "Fire",
+  "description": "Rising Slash: tearing upward whoosh of fire",
+  "seconds": 0.57
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/slam_gather.ogg",
+  "category": "Fire",
+  "description": "Fire Slam: flames swell into a ball overhead",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/slam_throw.ogg",
+  "category": "Fire",
+  "description": "Fire Slam: the fireball is hurled down",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/stream_end.ogg",
+  "category": "Fire",
+  "description": "Flames die down: falling whoosh and sputter",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/stream_loop.ogg",
+  "category": "Fire",
+  "description": "Flame Stream loop: steady roaring flamethrower (loops)",
+  "seconds": 1.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/stream_start.ogg",
+  "category": "Fire",
+  "description": "Flame Stream ignition: rising whoosh into a roar",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/charge.ogg",
+  "category": "Lightning",
+  "description": "Lightning gathers: rising electric whine with crackles",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/charge_loop.ogg",
+  "category": "Lightning",
+  "description": "Lightning charging loop: buzzing crackle (loops)",
+  "seconds": 1.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/fizzle.ogg",
+  "category": "Lightning",
+  "description": "Lightning fizzles: weak sputtering zap",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/redirect.ogg",
+  "category": "Lightning",
+  "description": "Redirect: the bolt is swallowed and spat out again",
+  "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/redirect_ready.ogg",
+  "category": "Lightning",
+  "description": "Redirect ready: a short tense crackle",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/strike.ogg",
+  "category": "Lightning",
+  "description": "Lightning strike: sharp crack with a ripping tail",
+  "seconds": 0.81
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/stunned.ogg",
+  "category": "Lightning",
+  "description": "Stunned: a nasty buzzing jolt",
+  "seconds": 0.8
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg",
   "category": "Status",
   "description": "Burn-out ends: rising airy sparkle",

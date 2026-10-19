@@ -1,0 +1,118 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Daggers on: the hands flick out to the sides as the blades ignite, then come up into a guard ('ready' starts the guard loop).",
+  "length": 8,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "ready": 8
+  },
+  "cues": {
+    "start": "fire.daggers_on"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          26
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -55,
+          -15,
+          10
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          -26
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -55,
+          15,
+          -10
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          8,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      }
+    ]
+  }
+}

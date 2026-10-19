@@ -1,0 +1,175 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Dagger combo 3 (finisher): both blades pull back to the hips and thrust straight forward together ('hit'), body lunging, then back to guard.",
+  "length": 13,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 3,
+  "events": {
+    "hit": 6
+  },
+  "cues": {
+    "hit": "fire.dagger_finisher"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          -15,
+          10
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          32,
+          -10,
+          10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -96,
+          -5,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -94,
+          -6,
+          0
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          -55,
+          -15,
+          10
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          32,
+          10,
+          -10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -96,
+          5,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -94,
+          6,
+          0
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          -55,
+          15,
+          -10
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          14,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 13,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          10,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -40,
+          -4,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -22,
+          -6,
+          4
+        ]
+      }
+    ]
+  }
+}

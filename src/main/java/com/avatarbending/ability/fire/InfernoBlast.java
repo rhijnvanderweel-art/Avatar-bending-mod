@@ -136,6 +136,7 @@ final class InfernoBlast extends ActiveAbility {
 		stopAnim("full");
 		playAnim("fire/inferno_blast_end");
 		if (blasting) {
+			cue("fire.stream_end");
 			fired(hitAny);
 			Fx.send(level(), "fire.fade", handPos(1.0), look(), noon ? 3f : 1.5f, FireCombat.color(bender));
 		}
