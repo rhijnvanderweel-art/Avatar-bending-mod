@@ -1,24 +1,21 @@
-grep client/gui/[A-Za-z]*Hud|client/gui/components/toasts/
-src net.minecraft.client.MouseHandler
+javap net.minecraft.client.gui.Hud
+javapg net.minecraft.client.resources.sounds.SimpleSoundInstance static
+javapg net.minecraft.client.player.LocalPlayer Message|message|Overlay|sendOpenInventory|connection
+javapg net.minecraft.world.entity.player.Player Message|message|Overlay
+javapg net.minecraft.client.Minecraft isLocalServer|getSoundManager|getWindow|font|getToastManager|toastManager|getDeltaTracker|isPaused|isWindowActive|options
+javapg net.minecraft.client.gui.Font width|lineHeight|split
+javapg net.minecraft.world.item.ItemStack getUseAnimation|isEmpty|getItem\(|getUseDuration|has\(|get\(
+javap net.minecraft.world.item.ItemUseAnimation
+javapg net.minecraft.client.sounds.SoundEngine calculateVolume|play|getVolume|tick
+javap net.minecraft.sounds.SoundSource
+javapg net.minecraft.client.Options getSoundSourceVolume|getSoundSourceOptionInstance|soundSourceVolumes|getFinalSoundSourceVolume
+src net.minecraft.client.gui.screens.options.SoundOptionsScreen
+javap net.minecraft.core.particles.DustParticleOptions
+javap net.minecraft.core.particles.ColorParticleOption
+javapg net.minecraft.client.Camera getPosition|position|getEntity
+javapg net.minecraft.client.renderer.GameRenderer getMainCamera|mainCamera
+javapg net.minecraft.client.KeyboardHandler keyPress
+javapg com.mojang.blaze3d.platform.Window getWindow|handle|getGuiScaledWidth
 src net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
-javap net.minecraft.client.renderer.SubmitNodeCollector
-javapg net.minecraft.client.renderer.RenderPipelines public static final
-javapg net.minecraft.world.entity.projectile.ProjectileUtil static
-javap net.minecraft.world.level.ClipContext
-javapg net.minecraft.world.level.BlockGetter clip|getBlockState
-javap net.minecraft.world.phys.EntityHitResult
-javapg net.minecraft.world.phys.AABB public
-javapg net.minecraft.world.level.EntityGetter getEntities|getEntitiesOfClass|getNearestPlayer|players
-javapg net.minecraft.world.entity.Entity getBoundingBox|getId|getUUID|blockPosition|getX|position\(|tickCount|isAlive|discard|getYRot|getXRot|setYRot|getBbHeight|getBbWidth|distanceTo|push\(|isPassenger|startRiding|stopRiding|getVehicle|setNoGravity|isNoGravity|addTag|hasPose
-javapg net.minecraft.world.entity.player.Player getGameProfile|getName|displayClientMessage|isLocalPlayer|getCooldowns|swing
-javapg net.minecraft.world.entity.LivingEntity getHealth|swing|getMainHandItem|getItemInHand|isUsingItem|getItemBySlot|getArmorValue|setSprinting|getAttribute|isBlocking|getLastHurtByMob|lastHurtByPlayer|getKillCredit
-javap net.minecraft.world.entity.LivingEntity$Fallsounds
-src net.minecraft.client.gui.components.toasts.SystemToast
-javap net.minecraft.client.gui.components.toasts.Toast
-javap net.minecraft.client.gui.components.toasts.ToastManager
-javapg net.minecraft.client.multiplayer.ClientLevel getGameTime|getEntity|entitiesForRendering|addParticle|playLocalSound
-javapg net.minecraft.world.level.Level getGameTime|addParticle|addAlwaysVisibleParticle|getEntity\(|random
-javap net.minecraft.client.player.AbstractClientPlayer
-javapg net.minecraft.server.level.ServerEntity sendPairingData|broadcast
-javapg net.minecraft.server.level.ChunkMap broadcast
-javapg net.minecraft.server.level.ServerChunkCache broadcast|sendToTrackingPlayers
+javapg net.minecraft.server.ServerTickRateManager setTickRate|tickrate
+javapg net.minecraft.server.MinecraftServer tickRateManager
