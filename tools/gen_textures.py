@@ -489,11 +489,103 @@ def particle_air_ring(frame: int) -> Image.Image:
     return img
 
 
-PARTICLES = {"air_puff": (particle_air_puff, 6), "wind_streak": (particle_wind_streak, 4), "air_ring": (particle_air_ring, 5)}
+def particle_flame(frame: int) -> Image.Image:
+    """16x16 flame tongue (white/grey, tinted orange or blue in code): a bright core, a flickering pointed top; it
+    shrinks, leans and splits into licks over 6 frames."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    top = 1.0 + frame * 1.5
+    bottom = 14.5 - frame * 0.6
+    for y in range(16):
+        if y < top or y > bottom:
+            continue
+        t = (y - top) / max(1.0, bottom - top)          # 0 at the tip, 1 at the base
+        half = 5.2 * (math.sin(math.pi * min(1.0, t * 0.95 + 0.05)) ** 0.75) * (1 - frame * 0.08)
+        sway = math.sin(y * 0.7 + frame * 1.3) * (0.6 + frame * 0.25) * (1 - t)
+        cx = 7.5 + sway
+        for x in range(16):
+            d = abs(x - cx) / max(0.6, half)
+            if d > 1.0:
+                continue
+            if frame >= 3 and (x * 5 + y * 3 + frame) % 7 == 0 and d > 0.4:
+                continue  # splitting into separate licks
+            core = (1 - d) * (0.45 + 0.55 * t)
+            v = int(170 + 85 * min(1.0, core * 1.6))
+            a = int(255 * min(1.0, 0.35 + core * 1.4) * (1 - frame * 0.1))
+            px[x, y] = (v, v, v, a)
+    return img
+
+
+def particle_ember(frame: int) -> Image.Image:
+    """16x16 glowing ember: a bright dot with a soft glow that shrinks over 4 frames (tinted in code)."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    size = [3, 2, 2, 1][frame]
+    glow = [5, 4, 3, 2][frame]
+    c = 8
+    for y in range(16):
+        for x in range(16):
+            d = max(abs(x + 0.5 - c), abs(y + 0.5 - c))
+            if d <= size / 2 + 0.01:
+                _px_alpha(img, x, y, 255 - frame * 30)
+            elif math.hypot(x + 0.5 - c, y + 0.5 - c) <= glow:
+                _px_alpha(img, x, y, 70 - frame * 12, (235, 235, 235))
+    return img
+
+
+def particle_smoke(frame: int) -> Image.Image:
+    """16x16 soft grey smoke puff, lumpy edge, growing and thinning over 6 frames."""
+    import random
+    rnd = random.Random(900 + frame)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    r = 3.2 + frame * 0.75
+    for y in range(16):
+        for x in range(16):
+            ang = math.atan2(y - 7.5, x - 7.5)
+            edge = r * (1 + 0.18 * math.sin(ang * 3 + frame) + 0.1 * math.sin(ang * 5 - frame * 0.7))
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d > edge:
+                continue
+            v = int(150 + 50 * (1 - d / edge) + rnd.randint(-12, 12))
+            a = int((150 - frame * 18) * (0.55 + 0.45 * (1 - d / edge)))
+            img.putpixel((x, y), (v, v, v, max(0, a)))
+    return img
+
+
+def particle_spark(frame: int) -> Image.Image:
+    """16x16 lightning spark: a jagged bright filament with a fork, shorter each of 3 frames (tinted in code)."""
+    import random
+    rnd = random.Random(77 + frame)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    length = [7, 5, 3][frame]
+    x, y = 8.0, 8.0
+    ang = -0.6
+    pts = [(x, y)]
+    for _ in range(length):
+        ang += rnd.uniform(-0.9, 0.9)
+        x += math.cos(ang) * 1.3
+        y += math.sin(ang) * 1.3
+        pts.append((x, y))
+    _stroke(img, pts, 255, 200 - frame * 40, (255, 255, 255), 1)
+    if frame == 0:
+        fork = [pts[3]]
+        fx, fy = pts[3]
+        for k in range(3):
+            fx += math.cos(ang + 1.4) * 1.2
+            fy += math.sin(ang + 1.4) * 1.2
+            fork.append((fx, fy))
+        _stroke(img, fork, 220, 120, (235, 240, 255), 1)
+    return img
+
+
+PARTICLES = {"air_puff": (particle_air_puff, 6), "wind_streak": (particle_wind_streak, 4), "air_ring": (particle_air_ring, 5),
+             "flame": (particle_flame, 6), "ember": (particle_ember, 4), "smoke": (particle_smoke, 6),
+             "spark": (particle_spark, 3)}
+
+PARTICLE_ALIASES = {"flame_blue": "flame", "ember_blue": "ember", "spark_blue": "spark"}
 
 
 def gen_effect_textures() -> None:
-    """64x64 seamless wind texture for the 3D wind models (scrolled sideways by the wind render type)."""
+    """64x64 seamless textures for the 3D effect models: wind (air), flame (orange and blue) and lightning."""
     import random
     rnd = random.Random(20261019)
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
@@ -524,6 +616,62 @@ def gen_effect_textures() -> None:
     save(img, path)
     register(path, "Effects", "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)")
 
+    # fire: tongues of flame rising (seamless in both directions, scrolled upwards by the renderer)
+    ramps = {
+        "fire": [(0.0, (0, 0, 0, 0)), (0.28, (150, 30, 8, 110)), (0.45, (220, 70, 12, 200)), (0.62, (255, 140, 25, 235)),
+                 (0.8, (255, 210, 80, 250)), (1.0, (255, 250, 210, 255))],
+        "fire_blue": [(0.0, (0, 0, 0, 0)), (0.28, (20, 30, 140, 110)), (0.45, (35, 80, 220, 200)), (0.62, (60, 140, 255, 235)),
+                      (0.8, (140, 210, 255, 250)), (1.0, (235, 250, 255, 255))],
+    }
+    q1, q2, q3, q4 = (rnd.uniform(0, math.tau) for _ in range(4))
+    field = []
+    for y in range(64):
+        row = []
+        for x in range(64):
+            u, v = x / 64 * math.tau, y / 64 * math.tau
+            # rising tongues: each repeats every 32 pixels upwards, brightest at its base and thinning to a tip;
+            # neighbouring columns are offset and waver sideways, so the licks look like flames, not stripes
+            wav = 0.9 * math.sin(2 * v + q1) + 0.5 * math.sin(3 * v + u + q2)
+            column = 0.5 + 0.5 * math.sin(5 * u + wav)
+            phase = (y / 32.0 + 0.25 * math.sin(2 * u + q3) + 0.15 * math.sin(5 * u + q4)) % 1.0
+            up = 1 - phase                    # 0 at the bottom of a tongue, 1 at its tip (image y grows downwards)
+            tongue = min(1.0, up * 5) * (1 - up) ** 1.3
+            n = column ** 1.6 * (0.35 + 0.65 * tongue) + 0.18 * tongue
+            row.append(n)
+        field.append(row)
+    for name, ramp in ramps.items():
+        fimg = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        for y in range(64):
+            for x in range(64):
+                t = max(0.0, min(1.0, field[y][x]))
+                for (t0, c0), (t1, c1) in zip(ramp, ramp[1:]):
+                    if t0 <= t <= t1:
+                        k = (t - t0) / (t1 - t0)
+                        fimg.putpixel((x, y), tuple(int(c0[i] + (c1[i] - c0[i]) * k) for i in range(4)))
+                        break
+        fpath = TEX / f"entity/fire/{name}.png"
+        save(fimg, fpath)
+        register(fpath, "Effects", f"64x64 seamless {'blue ' if 'blue' in name else ''}flame texture for the 3D fire effects "
+                 "(fireballs, slashes, streams, daggers, guard), scrolled upwards")
+    # lightning: bright jagged filaments on black (drawn additively, tinted in code)
+    limg = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for _ in range(14):
+        x0, y0 = rnd.uniform(0, 64), rnd.uniform(0, 64)
+        y = y0
+        pts = []
+        for i in range(48):
+            y += rnd.uniform(-1.4, 1.4)
+            pts.append(((x0 + i) % 64, y % 64))
+        for (x1, y1) in pts:
+            for dx, dy, a in ((0, 0, 255), (0, 1, 90), (0, -1, 90)):
+                xx, yy = int(x1) % 64, int(y1 + dy) % 64
+                old = limg.getpixel((xx, yy))
+                if old[3] < a:
+                    limg.putpixel((xx, yy), (255, 255, 255, a))
+    lpath = TEX / "entity/fire/lightning.png"
+    save(limg, lpath)
+    register(lpath, "Effects", "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs")
+
 
 def gen_particles() -> None:
     for name, (fn, frames) in PARTICLES.items():
@@ -536,6 +684,10 @@ def gen_particles() -> None:
         defn = ASSETS / f"particles/{name}.json"
         defn.parent.mkdir(parents=True, exist_ok=True)
         defn.write_text(json.dumps({"textures": textures}, indent=2) + "\n")
+        # the blue variants of the fire particles share the white sprites; only the tint in code differs
+        for alias, of in PARTICLE_ALIASES.items():
+            if of == name:
+                (ASSETS / f"particles/{alias}.json").write_text(json.dumps({"textures": textures}, indent=2) + "\n")
 
 
 def check_ability_icons(done: list[str]) -> None:

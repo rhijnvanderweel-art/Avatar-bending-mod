@@ -286,7 +286,8 @@ public final class AirClientFx {
 		}
 	}
 
-	private static void spawn(ClientLevel level, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz) {
+	/** Spawns one particle if the per-tick budget (shared by all elements) allows it. */
+	static void spawn(ClientLevel level, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz) {
 		if (budget <= 0) return;
 		budget--;
 		level.addParticle(type, x, y, z, vx, vy, vz);

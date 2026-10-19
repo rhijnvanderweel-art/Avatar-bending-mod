@@ -21,9 +21,10 @@ import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModAttachments;
 
 /**
- * 3D wind drawn around benders from their public visual flags, in world space so it also shows in first person:
- * the Air Scooter ball the bender rides, the Wind Sphere shell, and the rings of the Vortex Beam. Also short-lived
- * shockwave rings (Air Stomp, Wind Sphere pop) started by server bursts. Particles from AirClientFx add detail on top.
+ * 3D effects drawn around benders from their public visual flags, in world space so they also show in first person:
+ * the Air Scooter ball the bender rides, the Wind Sphere shell, and the rings of the Vortex Beam (fire and lightning:
+ * {@link FireVisualsRenderer}). Also short-lived shockwave rings (Air Stomp, Wind Sphere pop) started by server bursts.
+ * Particles from AirClientFx and FireClientFx add detail on top.
  */
 public final class BenderVisualsRenderer {
 	private static final List<Shockwave> SHOCKWAVES = new ArrayList<>();
@@ -48,6 +49,7 @@ public final class BenderVisualsRenderer {
 		ClientLevel level = mc.level;
 		if (level == null) {
 			SHOCKWAVES.clear();
+			FireVisualsRenderer.clear();
 			return;
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -68,8 +70,11 @@ public final class BenderVisualsRenderer {
 			int sphere = pub.visual("air.wind_sphere");
 			if (sphere != 0) sphere(pose, collector, state(age), at.add(0, e.getBbHeight() * 0.5, 0).subtract(cam), sphere / 100f, self);
 			if (pub.visual("air.vortex_beam") != 0) vortex(pose, collector, state(age), le, cam, pt, self);
+			FireVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 		}
-		shockwaves(pose, collector, level.getGameTime() + (double) pt, cam);
+		double now = level.getGameTime() + (double) pt;
+		shockwaves(pose, collector, now, cam);
+		FireVisualsRenderer.transients(pose, collector, now, cam);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

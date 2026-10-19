@@ -5,16 +5,20 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.fx.AirClientFx;
 import com.avatarbending.client.fx.AirParticle;
+import com.avatarbending.client.fx.FireClientFx;
+import com.avatarbending.client.fx.FireParticle;
 import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.hud.StaminaHud;
 import com.avatarbending.client.input.FightingInput;
@@ -22,10 +26,13 @@ import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.net.ClientNetworking;
 import com.avatarbending.client.render.AirProjectileRenderer;
 import com.avatarbending.client.render.BenderVisualsRenderer;
+import com.avatarbending.client.render.DaggerLayer;
+import com.avatarbending.client.render.FireProjectileRenderer;
 import com.avatarbending.client.render.TwisterRenderer;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
 import com.avatarbending.entity.ClientBridge;
+import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModParticles;
 
@@ -53,6 +60,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
 		ClientTickEvents.START_CLIENT_TICK.register(AirClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(FireClientFx::tick); // after AirClientFx reset the shared particle budget
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
@@ -63,18 +71,32 @@ public class AvatarBendingClient implements ClientModInitializer {
 		particles.register(ModParticles.AIR_PUFF, sprites -> AirParticle.provider(sprites, AirParticle.Style.PUFF));
 		particles.register(ModParticles.WIND_STREAK, sprites -> AirParticle.provider(sprites, AirParticle.Style.STREAK));
 		particles.register(ModParticles.AIR_RING, sprites -> AirParticle.provider(sprites, AirParticle.Style.RING));
-		// gusts, blades and twisters are 3D wind models; the tailwind zone is only streaks around the viewer (AirClientFx)
+		particles.register(ModParticles.FLAME, sprites -> FireParticle.provider(sprites, FireParticle.Style.FLAME, false));
+		particles.register(ModParticles.FLAME_BLUE, sprites -> FireParticle.provider(sprites, FireParticle.Style.FLAME, true));
+		particles.register(ModParticles.EMBER, sprites -> FireParticle.provider(sprites, FireParticle.Style.EMBER, false));
+		particles.register(ModParticles.EMBER_BLUE, sprites -> FireParticle.provider(sprites, FireParticle.Style.EMBER, true));
+		particles.register(ModParticles.SMOKE, sprites -> FireParticle.provider(sprites, FireParticle.Style.SMOKE, false));
+		particles.register(ModParticles.SPARK, sprites -> FireParticle.provider(sprites, FireParticle.Style.SPARK, false));
+		particles.register(ModParticles.SPARK_BLUE, sprites -> FireParticle.provider(sprites, FireParticle.Style.SPARK, true));
+		// gusts, blades, twisters and fire projectiles are 3D models; the tailwind zone is only streaks around the viewer
 		EntityRendererRegistry.register(ModEntities.AIR_PROJECTILE, AirProjectileRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TWISTER, TwisterRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, FireProjectileRenderer::new);
+		// fire daggers in the hands of players (NPC benders register theirs with their renderer)
+		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new DaggerLayer<>(avatar));
+		});
 		EntityRendererRegistry.register(ModEntities.TAILWIND, NoopRenderer::new);
 		// scooter ball, wind sphere, vortex rings and shockwaves around benders, in world space (shows in first person too)
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> BenderVisualsRenderer.submit(ctx.poseStack(), ctx.submitNodeCollector()));
 		ClientBridge.install(new ClientBridge() {
 			@Override
 			public void effectTick(BendingEffectEntity entity) {
-				AirClientFx.effectTick(entity);
+				if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
+				else AirClientFx.effectTick(entity);
 			}
 		});
 		AirClientFx.register();
+		FireClientFx.register();
 	}
 }

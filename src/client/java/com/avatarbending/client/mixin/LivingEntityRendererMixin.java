@@ -10,14 +10,19 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.LivingEntity;
 
+import com.avatarbending.bender.Benders;
 import com.avatarbending.client.anim.PoseLayer;
+import com.avatarbending.client.render.DaggerLayer;
 
-/** Samples the entity's bending animation once per frame and stores it on the render state for the model. */
+/** Samples the entity's bending animation once per frame and stores it (and the public bender state) on the render state. */
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
 			at = @At("TAIL"))
 	private void avatarbending$samplePose(LivingEntity entity, LivingEntityRenderState state, float partialTick, CallbackInfo ci) {
-		if (state instanceof HumanoidRenderState) state.setData(PoseLayer.POSE, PoseLayer.sample(entity, partialTick));
+		if (state instanceof HumanoidRenderState) {
+			state.setData(PoseLayer.POSE, PoseLayer.sample(entity, partialTick));
+			state.setData(DaggerLayer.PUBLIC, Benders.publicState(entity));
+		}
 	}
 }

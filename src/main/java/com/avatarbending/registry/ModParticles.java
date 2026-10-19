@@ -16,6 +16,17 @@ public final class ModParticles {
 	public static final SimpleParticleType WIND_STREAK = register("wind_streak");
 	/** Flat ring that expands (stomp burst shock ring, sphere pop). */
 	public static final SimpleParticleType AIR_RING = register("air_ring");
+	/** Rising tongue of flame (orange / blue fire): trails, streams, explosions. */
+	public static final SimpleParticleType FLAME = register("flame");
+	public static final SimpleParticleType FLAME_BLUE = register("flame_blue");
+	/** Glowing ember that drifts up and flickers. */
+	public static final SimpleParticleType EMBER = register("ember");
+	public static final SimpleParticleType EMBER_BLUE = register("ember_blue");
+	/** Grey smoke puff that rises and grows (after fire). */
+	public static final SimpleParticleType SMOKE = register("smoke");
+	/** Short lightning spark (white-blue / blue-violet for blue-fire benders). */
+	public static final SimpleParticleType SPARK = register("spark");
+	public static final SimpleParticleType SPARK_BLUE = register("spark_blue");
 
 	private ModParticles() {
 	}
