@@ -89,3 +89,44 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - The "separate sound category" from the sound rules is an extra slider backed by the mod config, not a new vanilla `SoundSource` (Fabric cannot add enum values). It sits in the vanilla Music & Sounds screen and behaves like a category slider for the mod's sounds.
 - While fighting, the vanilla experience bar and level number are hidden (the stamina bar takes their place); riding a horse in fighting mode also hides its jump bar.
+
+## Phase 4 — Air (CHECKPOINT)
+
+**Done**
+
+- **All nine air abilities and the passive**, built on the shared framework (same code path for players and, later, NPC benders):
+  - *Light Step* (passive): fall damage × 0.3 for airbenders and air-main avatars through the vanilla fall-damage-multiplier attribute (transient, re-checked every second); a soft "cushion" sound when it softens a landing.
+  - *Gust* (slot 1 tap, empty hand): a fast wave of air from the palm on the animation's release frame; damage + fixed knockback that ignores armor and knockback resistance and is boosted in water and lava so it travels the same distance.
+  - *Vortex Beam* (slot 1 hold, empty hand): pulls creatures and items in the beam to ~2.5 blocks in front; caught ones follow the aim; drains stamina per tick.
+  - *Air Scooter* (toggle, start on the ground): ridden ball of air: speed, jump and step-height bonuses (attributes), no fall damage, ends on hit, sneak + jump, toggle or time-out; counts blocks ridden for "Wind at Your Back".
+  - *Gale Slash* (charge): horizontal air blade; width, speed and damage scale with charge; cuts through every entity on its path.
+  - *Stomp Burst* (charge, on the ground): radial blast; radius and damage scale with charge.
+  - *Twister* (tap): drifting tornado entity; pulls, spins and hurts; the grip weakens over time and lets go after ~6.5 s; the bender and other airbenders are not pulled; the bender walking in is launched without fall damage.
+  - *Wind Sphere* (toggle; sneak + right click on an entity within 7 blocks gives it to them): absorbs bending and ordinary damage by shrinking (earth ×2), pops when too small or in lava, never blocks fall/void/starvation/drowning/suffocation, stops projectiles and anyone walking in, endless air underwater, holder sneaks to dismiss.
+  - *Sky Tempest* (tap, on the ground): launch ~14 blocks, hover unable to move, alternating left/right slices (horizontal, vertical, diagonal) where you look for 5 s, then a fall without damage. Players hover through temporary flight with zero flying speed, restored on every end path and repaired on the next join if the server stopped mid-hover.
+  - *Tailwind* (tap): wind zone in the facing direction; others moving with it +80 % speed, against it −55 % (attribute modifiers, removed when they leave or the wind ends); the bender is not affected.
+- **Effect entities** (air projectile, twister, tailwind): never saved, move identically on server and client, hits decided on the server; their visuals are particles drawn by every client.
+- **Client visuals**: three original particle types (air puff, wind streak, air ring), trails, impact bursts, stomp ring with dust of the block below, scooter ball, sphere shell, vortex beam, twister funnel with ground dust, tailwind streaks, hover wind. All scaled by the effect-quality setting, capped per tick, culled beyond `client.fxCullDistance`.
+- **21 animations** (data files in `data/avatarbending/bending_animation/air/`), each with wind-up, release frame and recovery; start → loop → end for holds and toggles; held charge poses (new `"hold": true` flag); slices alternate hands. Stacked animations now blend into each other instead of snapping (e.g. Gust while riding the scooter).
+- **Sounds**: 19 synthesized air placeholders plus 10 vanilla layers (breeze, wind charge, mace, elytra) in 20 cues; loops (vortex, scooter, sphere, twister, hover) follow their entity and stop with the visual for every listener. See `SOUNDS.md`.
+- **Achievements**: "Armor Is Optional" (bending hit on an armored target) and "Wind at Your Back" (200 blocks on the Air Scooter, counted across rides) are active.
+- **animtest** now takes ability ids: `/bending debug animtest air.twister` loops the real ability with effects and sounds, harmless (no damage, knockback, cost, cooldown or exp), releasing holds/charges and toggles by itself.
+- Exp: delayed hits (projectiles, stomp) add the hit bonus when they land.
+- Config: every number in `abilities.air.*`, plus `input.maxChargeHoldTicks`, `input.defaultMaxChargeTicks`, `debug.animtestHoldTicks`, `debug.animtestToggleTicks`.
+
+**Animations:** all 21 air animations — implemented, not visually verified.
+
+**Sounds:** all air sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- Effect entities have no 3D model; they are drawn with particles only. A modelled wind blade / tornado mesh can replace them later without gameplay changes.
+- `animtest` plays on your own character (use `F5` front view or a second player to watch); a separate dummy in front of you comes with the humanoid NPC model in phase 9.
+- Sky Tempest hover on a dedicated server relies on temporary flight; it is restored on every end path, but other mods that also grant flight at the same time could be overridden.
+- Air Scooter is drawn as particles around the feet; the rider stays at normal height (no actual vehicle).
+
+**Deviations**
+
+- "Can't activate mid-air" is also applied to Stomp Burst and Sky Tempest (a stomp and a launch need ground).
+- Twister: "after 6-7 seconds the user is immune" is read as: an entity caught for ~6.5 s is no longer pulled (it can walk out); the bender and other airbenders are never pulled.
+- Tailwind is a zone (24-block radius) around where it was called, not a wind that follows the bender.

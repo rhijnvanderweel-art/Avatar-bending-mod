@@ -241,6 +241,7 @@ public final class AirClientFx {
 			if (p.distanceToSqr(w.position().x, p.y, w.position().z) > r * r) continue;
 			spawn(level, ModParticles.WIND_STREAK, p.x, p.y, p.z, dir.x * 0.8, 0, dir.z * 0.8);
 		}
+		ClientSounds.loop("tailwind:" + w.getId(), w, "air.v_elytra", 0.8f, 0.7f);
 	}
 
 	// ================================================================== bursts from the server

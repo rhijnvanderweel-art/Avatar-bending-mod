@@ -133,7 +133,7 @@ SOUNDS: list[S] = [
                                                             van("mob/breeze/slide4")], 0.5),
     S("air.v_smash", "Air", "Vanilla layer: mace ground smash", [van("item/mace/smash_ground1"), van("item/mace/smash_ground2"),
                                                                  van("item/mace/smash_ground3"), van("item/mace/smash_ground4")], 0.6),
-    S("air.v_elytra", "Air", "Vanilla layer: elytra wind (Sky Tempest hover loop)", [van("item/elytra/elytra_loop")], 0.35),
+    S("air.v_elytra", "Air", "Vanilla layer: elytra wind (Sky Tempest hover loop, Tailwind loop at a lower pitch)", [van("item/elytra/elytra_loop")], 0.35),
     # ---------------------------------------------------------------- spirit world (registered now, used in phase 11)
     S("dialogue.blip", "Spirit World", "Each letter of spirit dialogue (Tui pitch 0.75, La pitch 1.35, +-0.06)", [synth("dialogue/blip")], 0.5),
 ]

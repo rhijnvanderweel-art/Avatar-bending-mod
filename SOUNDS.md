@@ -83,7 +83,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:air.v_deflect` | Vanilla layer: breeze deflect | 0.6 | 1 ± 0.05 | vanilla `mob/breeze/deflect1`, vanilla `mob/breeze/deflect2`, vanilla `mob/breeze/deflect3` | implemented, not heard |
 | `avatarbending:air.v_slide` | Vanilla layer: breeze slide | 0.5 | 1 ± 0.05 | vanilla `mob/breeze/slide1`, vanilla `mob/breeze/slide2`, vanilla `mob/breeze/slide3`, vanilla `mob/breeze/slide4` | implemented, not heard |
 | `avatarbending:air.v_smash` | Vanilla layer: mace ground smash | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_ground1`, vanilla `item/mace/smash_ground2`, vanilla `item/mace/smash_ground3`, vanilla `item/mace/smash_ground4` | implemented, not heard |
-| `avatarbending:air.v_elytra` | Vanilla layer: elytra wind (Sky Tempest hover loop) | 0.35 | 1 ± 0.05 | vanilla `item/elytra/elytra_loop` | implemented, not heard |
+| `avatarbending:air.v_elytra` | Vanilla layer: elytra wind (Sky Tempest hover loop, Tailwind loop at a lower pitch) | 0.35 | 1 ± 0.05 | vanilla `item/elytra/elytra_loop` | implemented, not heard |
 
 ## Spirit World
 

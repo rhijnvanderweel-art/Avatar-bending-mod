@@ -72,3 +72,42 @@ Creative world with cheats, then once in survival for the hearts/food layout. Tr
 **Animation review**
 
 - No new animations in this phase.
+
+## Phase 4 — Air (CHECKPOINT)
+
+Setup: creative world with cheats, `/element @s air`, `/bending debug unlockall`, `R`. For survival checks use `/gamemode survival` (hearts, fall damage). Spawn targets with `/summon zombie ~ ~ ~5 {NoAI:1b}` (and a zombie in armor: `/summon zombie ~ ~ ~5 {NoAI:1b,equipment:{chest:{id:"netherite_chestplate"}}}`). Abilities sit in slots 2-7 by default; Sky Tempest or Tailwind may need moving there in the Fighting hotbar tab (`K`) because Air has 7 abilities for 6 slots.
+
+- [ ] **Light Step** (passive): jump off a 10-block tower in survival: you take about 3/10 of the usual damage and hear a soft cushion of air. A fire bender (`/element @s fire`) takes full damage from the same height.
+- [ ] **Gust** (slot 1, tap right click, empty hand): the right palm thrusts forward and a puffy wave of air flies out at the release frame; it hurts and pushes back the zombie, the armored zombie just as far ("Armor Is Optional" pops on the first armored hit), also when the target stands in water. With an item that has no use (a sword) in hand: "Gust needs an empty hand." + buzz.
+- [ ] **Vortex Beam** (slot 1, hold right click, empty hand): both hands reach forward, a swirling particle beam flows towards you, nearby mobs and dropped items get dragged to about 2.5 blocks in front of you; turn around while holding and they swing along. Stamina drains while held; release (or running dry) ends it with hands pulling in and a falling puff.
+- [ ] **Air Scooter** (toggle): only works standing on the ground ("Stand on solid ground ..."). A small spinning ball of air under your feet, knees tucked, arms out; much faster, higher jumps, rolls up single blocks, dust kicks up from the ground; whirring loop sound. No fall damage while riding (and just after). Ends when toggled again, after 20 s, when you take damage, or on sneak + jump. Ride 200 blocks in total → "Wind at Your Back".
+- [ ] **Gale Slash** (charge): hold right click: the hand draws back across the chest, rising "gathering" sound; the charge meter fills in the slot. Release: a flat sweeping cut sends a crescent blade of air; a short tap gives a small slow blade, a full charge a wide fast one. The blade cuts through several mobs in a line and stops at walls.
+- [ ] **Stomp Burst** (charge, on the ground): the right knee lifts high while charging; release slams the foot down: shock ring + dust of the block below, everything around is blasted away (bigger radius and damage with longer charge).
+- [ ] **Twister** (tap): arms circle overhead, a tornado (particle funnel + roaring loop) forms 5 blocks ahead and drifts the way you faced. Mobs are pulled in, spin up and take damage each second; after about 6-7 s inside they are no longer held. Walk into your own twister: you are launched high and land without fall damage. A second airbender is not pulled.
+- [ ] **Wind Sphere** (toggle): arms rise and open, a shell of swirling air forms around you (soft hum). Arrows from a skeleton bounce off, zombies cannot walk in, hits make the shell shrink with a muffled thud until it bursts. Underwater you keep full air. Lava bursts it at once. Sneak to dismiss. Sneak + right click while looking at another mob or player (within 7 blocks): the sphere forms around them instead; a player inside can sneak to pop it.
+- [ ] **Sky Tempest** (tap, on the ground): quick crouch, then you shoot about 14 blocks up, hang there (you cannot move), arms spread, and fire alternating left/right air slices (horizontal, vertical, diagonal) wherever you look for 5 s. Afterwards you fall with no fall damage. Double-jumping to stop flying ends it early. In survival you can not keep flying afterwards.
+- [ ] **Tailwind** (tap): arms sweep forward; wind streaks blow the way you faced for 20 s. Others walking with the wind are much faster, against it much slower, you are not affected.
+- [ ] HUD: cooldown curtains with seconds count down after each use; toggles (Scooter, Sphere) glow in their slot while active; the charge meter fills for Gale Slash and Stomp Burst; stamina drops and regenerates.
+- [ ] Exp: using abilities raises bending exp (`K`); hits add a bonus; spamming the same ability gives less.
+- [ ] `/bending debug animtest air.gust` (and every other air id: tab completion lists them) loops the real ability with effects and sounds but without damage, cost or cooldown; holds and charges release by themselves, toggles switch off by themselves. `/bending debug animtest stop` ends it.
+
+**2 players**
+
+- [ ] Player B sees and hears every air ability of player A: gust trail and impact puff, the vortex beam and things being pulled, the scooter ball and its whirr under A, A's sphere shell, the twister funnel and roar, A hovering during Sky Tempest with the slices flying, the tailwind streaks.
+- [ ] A hits B with Gust while B wears full netherite: same knockback as without armor, damage not reduced by armor.
+- [ ] A gives B a Wind Sphere (sneak + right click looking at B): B sees the shell around themselves, can sneak to pop it, and B's arrows/hits from A are absorbed.
+- [ ] B (not an airbender) walking with A's tailwind is fast, against it slow; A's twister pulls B but not A.
+- [ ] B joins (or comes into view) while A rides the scooter / holds a sphere / hovers: B sees the ball / shell / hover pose right away.
+
+**Animation review** (third person front `F5`×2, side, back; also as seen by player B; slow down with `/bending debug slowmo 0.25` + `animtest`)
+
+- `air/gust`: wind-up (palm pulls back, body twists), thrust exactly when the wave leaves, follow-through, settle. Left arm counter-swings.
+- `air/vortex_beam_start` → `_loop` → `_end`: hands come forward and keep circling slightly, body leans back as if pulling; on release the hands pull to the chest.
+- `air/air_scooter_start` → `_loop` → `_end`: hop with knees tucked, arms out balancing with a gentle sway; walking legs must not show through. Gust/other abilities while riding should blend over the arms without snapping.
+- `air/gale_slash_charge` → `_release`: hand held back across the chest (slight tremble), then a flat fast sweep to the other side.
+- `air/stomp_burst_charge` → `_release`: knee high, arms up for balance, then a hard stamp with the body dropping forward.
+- `air/twister`: arms circle up and around, pointing down-forward when the tornado appears.
+- `air/wind_sphere_start` / `_give` / `_end`: arms overhead then open wide / both palms push towards the target / arms flick out to burst it.
+- `air/sky_tempest_launch` → `_loop` (+ `_slice_r` / `_slice_l`) → `_end`: crouch, launch with arms up, spread hover pose with a slow bob; each slice a quick cut that returns to the spread pose.
+- `air/tailwind`: arms sweep from behind to pointing forward together.
+- First person: the right arm movement should be visible but small for every ability.
