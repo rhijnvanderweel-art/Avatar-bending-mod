@@ -12,6 +12,7 @@ import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.InputAction;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.anim.AnimationRegistry;
+import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.KeyBindings;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
@@ -127,6 +128,7 @@ public final class ServerNetworking {
 		RuntimeState r = Benders.runtime(player);
 		r.setFighting(on);
 		Benders.setPublic(player, Benders.publicState(player).withFighting(on));
+		AnimationSync.play(player, on ? "common/stance_enter" : "common/stance_exit");
 		if (on) Achievements.fire(player, Achievements.FIGHTING_MODE);
 	}
 

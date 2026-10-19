@@ -23,10 +23,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-read-only: false
+          add-job-summary: never
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build --no-daemon
+        run: ./gradlew build --no-daemon > build.log 2>&1 || (tail -40 build.log; exit 1)
+      - name: error summary
+        if: failure()
+        run: grep -E -A2 "error:|What went wrong|Caused by|Exception" build.log | head -200 || true
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

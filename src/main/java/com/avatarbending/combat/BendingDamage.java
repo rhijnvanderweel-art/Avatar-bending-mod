@@ -1,0 +1,105 @@
+package com.avatarbending.combat;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.advancement.Achievements;
+import com.avatarbending.bender.Bender;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.Element;
+import com.avatarbending.config.BendingConfig;
+
+/**
+ * Every bending hit goes through here. The damage types are tagged {@code bypasses_armor},
+ * {@code bypasses_enchantments}, {@code no_knockback} and {@code bypasses_cooldown}: armor points, toughness and armor
+ * enchantments never reduce bending damage, and knockback is applied by us with a fixed strength that ignores
+ * knockback resistance. Ability-based defenses (shields, walls, stone armor, Wind Sphere) are checked first.
+ */
+public final class BendingDamage {
+	public static final TagKey<DamageType> BENDING_TAG = TagKey.create(Registries.DAMAGE_TYPE, AvatarBending.id("bending"));
+
+	public enum Kind {
+		AIR, WATER, FIRE, EARTH, LIGHTNING, ICE, BLOOD;
+
+		public ResourceKey<DamageType> key() {
+			return ResourceKey.create(Registries.DAMAGE_TYPE, AvatarBending.id(name().toLowerCase(java.util.Locale.ROOT)));
+		}
+
+		public static Kind of(Element element) {
+			return switch (element) {
+				case AIR -> AIR;
+				case WATER -> WATER;
+				case FIRE -> FIRE;
+				case EARTH, AVATAR -> EARTH;
+			};
+		}
+	}
+
+	/** A pluggable defense (shield, wall, armor). Returns the damage left after the defense (0 = fully blocked). */
+	public interface Defense {
+		float apply(LivingEntity target, Bender attacker, AbilityDef ability, Kind kind, float amount, Vec3 from);
+	}
+
+	private static final List<Defense> DEFENSES = new ArrayList<>();
+
+	private BendingDamage() {
+	}
+
+	public static void addDefense(Defense d) {
+		DEFENSES.add(d);
+	}
+
+	/**
+	 * Damages {@code target} with a bending ability. Applies avatar/main-element/blue-fire multipliers, runs ability
+	 * defenses, then deals armor-ignoring damage. Returns the damage dealt (0 if blocked or the target was immune).
+	 */
+	public static float hurt(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
+		if (target == attacker.entity() || !target.isAlive()) return 0;
+		ServerLevel level = attacker.level();
+		float amount = base * Modifiers.damage(attacker, ability);
+		Vec3 from = attacker.entity().position();
+		for (Defense d : DEFENSES) {
+			amount = d.apply(target, attacker, ability, kind, amount, from);
+			if (amount <= 0) return 0;
+		}
+		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
+				attacker.entity(), attacker.entity());
+		boolean hadArmor = target.getArmorValue() > 0;
+		if (!target.hurtServer(level, source, amount)) return 0;
+		if (hadArmor) Achievements.fire(attacker.player(), Achievements.ARMOR_HIT);
+		return amount;
+	}
+
+	/** Sets a target on fire, unless it has Ember Skin (fire benders and fire-main avatars only burn from damage). */
+	public static void ignite(LivingEntity target, float seconds) {
+		Bender b = Benders.of(target);
+		if (b != null && b.hasPassive(Element.FIRE)) return;
+		target.igniteForSeconds(seconds);
+	}
+
+	/**
+	 * Fixed knockback: the same push for everyone (armor and knockback resistance ignored), boosted in water and
+	 * lava so it travels the same distance there.
+	 */
+	public static void knockback(Bender attacker, LivingEntity target, Vec3 direction, double strength, double lift) {
+		double s = strength * Modifiers.knockback(attacker);
+		if (target.isInWater() || target.isInLava()) s *= BendingConfig.get().d("combat.fluidKnockbackCompensation");
+		Vec3 flat = new Vec3(direction.x, 0, direction.z);
+		if (flat.lengthSqr() < 1e-6) flat = new Vec3(0, 0, 0);
+		else flat = flat.normalize();
+		Vec3 push = flat.scale(s).add(0, lift, 0);
+		target.setDeltaMovement(target.getDeltaMovement().scale(0.25).add(push));
+		target.hurtMarked = true;
+	}
+}

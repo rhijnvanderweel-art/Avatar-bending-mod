@@ -99,5 +99,8 @@
   "debug": {
     "animtestRepeatGapTicks": 20
   },
+  "combat": {
+    "fluidKnockbackCompensation": 2.2
+  },
   "abilities": {}
 }

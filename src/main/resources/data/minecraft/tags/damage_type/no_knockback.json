@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "avatarbending:air",
+    "avatarbending:water",
+    "avatarbending:fire",
+    "avatarbending:earth",
+    "avatarbending:lightning",
+    "avatarbending:ice",
+    "avatarbending:blood"
+  ]
+}

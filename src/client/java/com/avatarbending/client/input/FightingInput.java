@@ -175,7 +175,7 @@ public final class FightingInput {
 
 	private static boolean isDown(String keyName) {
 		InputConstants.Key key = InputConstants.getKey(keyName);
-		return key != InputConstants.UNKNOWN && key.getType() == InputConstants.Type.KEYSYM && InputConstants.isKeyDown(key.getValue());
+		return key != InputConstants.UNKNOWN && InputConstants.isKeyDown(key.getValue());
 	}
 
 	/** Rising edge of a named keyboard key. */
