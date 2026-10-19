@@ -20,7 +20,7 @@ WORK="$(mktemp -d)"
 
 mapfile -t JARS < <(find "$HOME/.gradle/caches" .gradle -type f -name '*.jar' 2>/dev/null \
 	| grep -E 'minecraft-(common|clientOnly|client-only|merged|client|server|clientonly)[^/]*\.jar$' \
-	| grep -v sources | sort -u)
+	| grep -v sources | xargs -r -n1 realpath | sort -u)
 CP="$(IFS=:; echo "${JARS[*]}")"
 
 VF="$WORK/vineflower.jar"

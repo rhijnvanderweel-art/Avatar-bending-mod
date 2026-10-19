@@ -1,32 +1,31 @@
-javap net.minecraft.world.level.gamerules.GameRules
-javap net.minecraft.world.level.gamerules.GameRule
-grep Clock|Timeline|MoonPhase|EnvironmentAttribute|DayTime|WorldClock
-javapg net.minecraft.server.level.ServerLevel Time|time|Clock|clock|Moon|moon
-javapg net.minecraft.world.level.Level Time|time|Clock|clock|Moon|moon|Brightness
-javap net.minecraft.world.attribute.EnvironmentAttributes
-javap net.minecraft.world.attribute.EnvironmentAttributeReader
-grep ItemInHandRenderer|PlayerModel|ClientInput|KeyboardInput|SDLScancode|InputConstants
-javap net.minecraft.client.KeyMapping$Category
-javapg net.minecraft.client.Options key[A-Z]
-javapg net.minecraft.core.registries.BuiltInRegistries public static final
-javapg net.minecraft.core.Registry static
-javap net.minecraft.world.damagesource.DamageSource
-javapg net.minecraft.world.damagesource.DamageSources public
-javap net.minecraft.client.resources.sounds.AbstractTickableSoundInstance
-javap net.minecraft.client.resources.sounds.AbstractSoundInstance
-javapg net.minecraft.client.player.LocalPlayer input|jump|Jump|aiStep|isUsingItem|getPermission
-javap net.minecraft.client.gui.screens.Screen
-javap net.minecraft.client.gui.components.AbstractWidget
-javap net.minecraft.client.gui.components.Button
-javapg net.minecraft.world.entity.player.Player attack|isSpectator|isCreative|getAbilities|getInventory|jumpFromGround|causeFallDamage|hurtServer|getMainHandItem|isSecondaryUseActive
+javap net.minecraft.world.level.MoonPhase
+javap net.minecraft.client.player.ClientInput
+javap net.minecraft.world.entity.player.Input
+javapg com.mojang.blaze3d.platform.InputConstants static|getKey|Key
+javap com.mojang.blaze3d.platform.InputConstants$Key
+grep client/renderer/.*(Hand|FirstPerson|ItemInHand)
+grep ContextAwarePredicate|EntityPredicate|LocationPredicate|criterion/
+javap net.minecraft.server.packs.resources.ResourceManager
+javap net.minecraft.server.packs.resources.ResourceProvider
+javapg net.minecraft.server.packs.resources.Resource open|Reader
+javap net.minecraft.world.effect.MobEffectCategory
+javap net.minecraft.client.renderer.entity.state.EntityRenderState
+javap net.minecraft.client.renderer.entity.state.AvatarRenderState
+javap net.minecraft.client.model.player.PlayerModel
+javapg net.minecraft.client.sounds.SoundManager play|stop|isActive|queue
+javap net.minecraft.client.resources.sounds.SoundInstance
+javap net.minecraft.client.gui.components.AbstractButton
+javapg net.minecraft.server.MinecraftServer getPlayerList|getAllLevels|overworld|getResourceManager|getTickCount|isDedicated|getLevel\(|execute
+javapg net.minecraft.server.players.PlayerList getPlayers|getPlayer|broadcast
+javapg net.minecraft.server.level.ServerPlayer getAdvancements|awardStat|gameMode|isSpectator|isCreative|getRespawn|level\(\)|getCamera
+javapg net.minecraft.server.PlayerAdvancements award|getOrStart|revoke
+javapg net.minecraft.world.entity.player.Abilities flying|mayfly|invulnerable|instabuild
 src net.minecraft.advancements.triggers.SimpleCriterionTrigger
 src net.minecraft.advancements.triggers.PlayerTrigger
-javapg net.minecraft.advancements.triggers.CriteriaTriggers register|PLAYER_|LOCATION
 src net.minecraft.client.model.HumanoidModel
+src net.minecraft.client.model.player.PlayerModel
 src net.minecraft.client.renderer.entity.player.AvatarRenderer
+src net.minecraft.client.player.KeyboardInput
 src net.minecraft.client.gui.Gui
 src net.minecraft.client.Minecraft
 src net.minecraft.world.entity.LivingEntity
-javapg net.minecraft.core.particles.ParticleTypes public static final
-javapg net.minecraft.sounds.SoundEvents public static final
-assets ^minecraft/sounds/(mob/breeze|item/trident|random/explode|mob/blaze|liquid|fire/|dig/stone|block/stone|mob/ghast/fireball|random/fizz|ambient/weather|entity/wind_charge|random/whoosh|item/elytra|mob/warden/sonic|block/respawn_anchor|block/amethyst|random/levelup|random/orb|ui/|mob/guardian|block/beacon|block/conduit|portal|block/powder_snow|random/glass|block/pointed_dripstone|mob/turtle|item/bucket|block/bubble_column|random/splash|mob/skeleton|random/bow|item/crossbow|block/anvil|mob/irongolem|random/break|random/pop|block/gravel|block/sand|step/stone|block/deepslate|block/basalt|block/tuff|mob/ravager|item/mace|item/totem|mob/evocation|mob/illusion|block/sculk)
