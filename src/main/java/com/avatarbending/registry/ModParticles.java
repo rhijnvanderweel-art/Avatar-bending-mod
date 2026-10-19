@@ -27,6 +27,8 @@ public final class ModParticles {
 	/** Short lightning spark (white-blue / blue-violet for blue-fire benders). */
 	public static final SimpleParticleType SPARK = register("spark");
 	public static final SimpleParticleType SPARK_BLUE = register("spark_blue");
+	/** Sandy dust puff that billows out and settles (earthbending). */
+	public static final SimpleParticleType DUST = register("dust");
 
 	private ModParticles() {
 	}

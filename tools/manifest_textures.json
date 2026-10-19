@@ -10,6 +10,21 @@
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/dust.png",
+  "category": "Effects",
+  "description": "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/rock.png",
+  "category": "Effects",
+  "description": "64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png",
+  "category": "Effects",
+  "description": "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/fire/fire.png",
   "category": "Effects",
   "description": "64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards"

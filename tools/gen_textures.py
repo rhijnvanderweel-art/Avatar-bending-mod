@@ -581,7 +581,7 @@ PARTICLES = {"air_puff": (particle_air_puff, 6), "wind_streak": (particle_wind_s
              "flame": (particle_flame, 6), "ember": (particle_ember, 4), "smoke": (particle_smoke, 6),
              "spark": (particle_spark, 3)}
 
-PARTICLE_ALIASES = {"flame_blue": "flame", "ember_blue": "ember", "spark_blue": "spark"}
+PARTICLE_ALIASES = {"flame_blue": "flame", "ember_blue": "ember", "spark_blue": "spark", "dust": "smoke"}
 
 
 def gen_effect_textures() -> None:
@@ -671,6 +671,62 @@ def gen_effect_textures() -> None:
     lpath = TEX / "entity/fire/lightning.png"
     save(limg, lpath)
     register(lpath, "Effects", "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs")
+
+    # rock: grey-brown stone with darker cracks and lighter chips (boulders, gauntlets, rock chunks, the earth wave)
+    rock = Image.new("RGBA", (64, 64), (0, 0, 0, 255))
+    q5, q6 = rnd.uniform(0, math.tau), rnd.uniform(0, math.tau)
+    for y in range(64):
+        for x in range(64):
+            u, v = x / 64 * math.tau, y / 64 * math.tau
+            n = 0.5 + 0.22 * math.sin(3 * u + 2 * v + q5) + 0.16 * math.sin(5 * v - u + q6) + 0.1 * math.sin(9 * u + 7 * v)
+            n += rnd.uniform(-0.06, 0.06)
+            g = int(96 + 70 * n)
+            rock.putpixel((x, y), (g + 6, g, g - 10, 255))
+    for _ in range(18):  # cracks
+        x, y = rnd.uniform(0, 64), rnd.uniform(0, 64)
+        ang = rnd.uniform(0, math.tau)
+        for _ in range(rnd.randint(6, 16)):
+            ang += rnd.uniform(-0.7, 0.7)
+            x, y = (x + math.cos(ang)) % 64, (y + math.sin(ang)) % 64
+            r, g, b, a = rock.getpixel((int(x), int(y)))
+            rock.putpixel((int(x), int(y)), (int(r * 0.55), int(g * 0.55), int(b * 0.55), 255))
+    for _ in range(40):  # chips
+        x, y = rnd.randrange(64), rnd.randrange(64)
+        r, g, b, a = rock.getpixel((x, y))
+        rock.putpixel((x, y), (min(255, r + 40), min(255, g + 38), min(255, b + 30), 255))
+    rpath = TEX / "entity/earth/rock.png"
+    save(rock, rpath)
+    register(rpath, "Effects", "64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave")
+
+    # dust: soft sandy cloud wisps, mostly see-through (dust cloud volume)
+    dust = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    q7, q8 = rnd.uniform(0, math.tau), rnd.uniform(0, math.tau)
+    for y in range(64):
+        for x in range(64):
+            u, v = x / 64 * math.tau, y / 64 * math.tau
+            n = 0.5 + 0.3 * math.sin(2 * u + v + q7) + 0.2 * math.sin(3 * v - 2 * u + q8) + 0.12 * math.sin(6 * u + 5 * v)
+            a = int(max(0.0, min(1.0, n)) * 170)
+            dust.putpixel((x, y), (196, 172, 132, a))
+    dpath = TEX / "entity/earth/dust.png"
+    save(dust, dpath)
+    register(dpath, "Effects", "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)")
+
+    # stone armour in the vanilla 64x32 armour layout: plated rock all over, an eye slit in the helmet front
+    arm = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    for y in range(32):
+        for x in range(64):
+            base = rock.getpixel((x, y))
+            plate = (x // 4 + y // 4) % 2 == 0
+            k = 1.0 if plate else 0.86
+            edge = (x % 4 == 0 or y % 4 == 0)
+            if edge:
+                k *= 0.7
+            arm.putpixel((x, y), (int(base[0] * k), int(base[1] * k), int(base[2] * k), 255))
+    for x in range(9, 15):  # helmet front face is (8..16, 8..16); the eyes sit on row 12
+        arm.putpixel((x, 12), (0, 0, 0, 0))
+    apath = TEX / "entity/earth/stone_armor.png"
+    save(arm, apath)
+    register(apath, "Effects", "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit")
 
 
 def gen_particles() -> None:

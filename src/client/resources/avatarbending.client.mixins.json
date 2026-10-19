@@ -5,6 +5,8 @@
 	"client": [
 		"AbstractSoundInstanceMixin",
 		"AvatarRendererMixin",
+		"EntityRendererMixin",
+		"FogRendererMixin",
 		"HumanoidModelMixin",
 		"LivingEntityRendererMixin",
 		"MinecraftMixin",

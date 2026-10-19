@@ -50,6 +50,7 @@ public final class BenderVisualsRenderer {
 		if (level == null) {
 			SHOCKWAVES.clear();
 			FireVisualsRenderer.clear();
+			EarthVisualsRenderer.clear();
 			return;
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -71,10 +72,12 @@ public final class BenderVisualsRenderer {
 			if (sphere != 0) sphere(pose, collector, state(age), at.add(0, e.getBbHeight() * 0.5, 0).subtract(cam), sphere / 100f, self);
 			if (pub.visual("air.vortex_beam") != 0) vortex(pose, collector, state(age), le, cam, pt, self);
 			FireVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
+			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 		}
 		double now = level.getGameTime() + (double) pt;
 		shockwaves(pose, collector, now, cam);
 		FireVisualsRenderer.transients(pose, collector, now, cam);
+		EarthVisualsRenderer.transients(pose, collector, now, cam, level);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

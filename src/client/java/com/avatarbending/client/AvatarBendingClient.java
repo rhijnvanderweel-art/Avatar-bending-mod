@@ -17,6 +17,8 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.fx.AirClientFx;
 import com.avatarbending.client.fx.AirParticle;
+import com.avatarbending.client.fx.DustClouds;
+import com.avatarbending.client.fx.EarthClientFx;
 import com.avatarbending.client.fx.FireClientFx;
 import com.avatarbending.client.fx.FireParticle;
 import com.avatarbending.client.hud.FightingHud;
@@ -26,12 +28,17 @@ import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.net.ClientNetworking;
 import com.avatarbending.client.render.AirProjectileRenderer;
 import com.avatarbending.client.render.BenderVisualsRenderer;
+import com.avatarbending.client.render.BoulderRenderer;
+import com.avatarbending.client.render.DustCloudRenderer;
+import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.FireProjectileRenderer;
 import com.avatarbending.client.render.TwisterRenderer;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
 import com.avatarbending.entity.ClientBridge;
+import com.avatarbending.entity.DustCloud;
+import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModParticles;
@@ -61,6 +68,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		});
 		ClientTickEvents.START_CLIENT_TICK.register(AirClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(FireClientFx::tick); // after AirClientFx reset the shared particle budget
+		ClientTickEvents.START_CLIENT_TICK.register(EarthClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(DustClouds::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
@@ -78,13 +87,19 @@ public class AvatarBendingClient implements ClientModInitializer {
 		particles.register(ModParticles.SMOKE, sprites -> FireParticle.provider(sprites, FireParticle.Style.SMOKE, false));
 		particles.register(ModParticles.SPARK, sprites -> FireParticle.provider(sprites, FireParticle.Style.SPARK, false));
 		particles.register(ModParticles.SPARK_BLUE, sprites -> FireParticle.provider(sprites, FireParticle.Style.SPARK, true));
+		particles.register(ModParticles.DUST, sprites -> FireParticle.provider(sprites, FireParticle.Style.DUST, false));
 		// gusts, blades, twisters and fire projectiles are 3D models; the tailwind zone is only streaks around the viewer
 		EntityRendererRegistry.register(ModEntities.AIR_PROJECTILE, AirProjectileRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TWISTER, TwisterRenderer::new);
 		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, FireProjectileRenderer::new);
-		// fire daggers in the hands of players (NPC benders register theirs with their renderer)
+		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, BoulderRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, DustCloudRenderer::new);
+		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
-			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new DaggerLayer<>(avatar));
+			if (renderer instanceof AvatarRenderer<?> avatar) {
+				helper.register(new DaggerLayer<>(avatar));
+				helper.register(new EarthLayers<>(avatar));
+			}
 		});
 		EntityRendererRegistry.register(ModEntities.TAILWIND, NoopRenderer::new);
 		// scooter ball, wind sphere, vortex rings and shockwaves around benders, in world space (shows in first person too)
@@ -93,10 +108,12 @@ public class AvatarBendingClient implements ClientModInitializer {
 			@Override
 			public void effectTick(BendingEffectEntity entity) {
 				if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
+				else if (entity instanceof EarthBoulder || entity instanceof DustCloud) EarthClientFx.effectTick(entity);
 				else AirClientFx.effectTick(entity);
 			}
 		});
 		AirClientFx.register();
 		FireClientFx.register();
+		EarthClientFx.register();
 	}
 }

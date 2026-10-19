@@ -7,8 +7,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Entity;
 
 import com.avatarbending.client.ClientState;
+import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.input.FightingInput;
 
 /** In fighting mode, clicks bend instead of using items or attacking (see FightingInput for the exceptions). */
@@ -33,6 +35,12 @@ public abstract class MinecraftMixin {
 	@Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$blockAttack(CallbackInfoReturnable<Boolean> cir) {
 		if (FightingInput.blocksAttack((Minecraft) (Object) this)) cir.setReturnValue(false);
+	}
+
+	/** Dust Veil: the cloud's owner sees everyone inside it outlined, like the glowing effect, only for them. */
+	@Inject(method = "shouldEntityAppearGlowing", at = @At("HEAD"), cancellable = true)
+	private void avatarbending$dustSight(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+		if (DustClouds.outlined(entity)) cir.setReturnValue(true);
 	}
 
 	@Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)

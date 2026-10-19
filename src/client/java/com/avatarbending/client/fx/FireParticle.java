@@ -10,10 +10,11 @@ import net.minecraft.util.RandomSource;
 /**
  * Fire particles from white sprites, coloured in code so the same sprites serve orange and blue fire: flames that
  * rise, shrink and cool from white-yellow to red (or white-cyan to deep blue); embers that drift up and flicker; smoke
- * that rises, grows and fades; short lightning sparks. Flames, embers and sparks are fully lit, so they glow at night.
+ * that rises, grows and fades; short lightning sparks; sandy earthbending dust that billows out and settles. Flames,
+ * embers and sparks are fully lit, so they glow at night.
  */
 public class FireParticle extends SingleQuadParticle {
-	public enum Style { FLAME, EMBER, SMOKE, SPARK }
+	public enum Style { FLAME, EMBER, SMOKE, SPARK, DUST }
 
 	private static final int FULL_BRIGHT = 0xF000F0;
 	private final SpriteSet sprites;
@@ -52,6 +53,12 @@ public class FireParticle extends SingleQuadParticle {
 				this.friction = 0.9f;
 				this.alpha = 0.45f;
 			}
+			case DUST -> {
+				this.lifetime = 30 + random.nextInt(25);
+				this.quadSize = 0.35f + random.nextFloat() * 0.35f;
+				this.friction = 0.86f;
+				this.alpha = 0.55f;
+			}
 			case SPARK -> {
 				this.lifetime = 4 + random.nextInt(4);
 				this.quadSize = 0.12f + random.nextFloat() * 0.1f;
@@ -60,7 +67,7 @@ public class FireParticle extends SingleQuadParticle {
 			}
 		}
 		this.startSize = this.quadSize;
-		this.spin = style == Style.FLAME || style == Style.SMOKE ? (random.nextFloat() - 0.5f) * 0.12f : 0f;
+		this.spin = style == Style.FLAME || style == Style.SMOKE || style == Style.DUST ? (random.nextFloat() - 0.5f) * 0.12f : 0f;
 		this.roll = random.nextFloat() * (style == Style.FLAME ? 0.5f : (float) Math.PI * 2) - (style == Style.FLAME ? 0.25f : 0f);
 		this.oRoll = this.roll;
 		color(0f);
@@ -82,6 +89,10 @@ public class FireParticle extends SingleQuadParticle {
 			case SMOKE -> {
 				float g = lerp(0.42f, 0.28f, t);
 				set(g, g, g * (blue ? 1.12f : 1f));
+			}
+			case DUST -> {
+				float g = 0.9f + 0.1f * (1f - t);
+				set(0.78f * g, 0.68f * g, 0.52f * g);
 			}
 			case SPARK -> {
 				if (blue) set(0.68f, 0.6f, 1f);
@@ -127,12 +138,17 @@ public class FireParticle extends SingleQuadParticle {
 				alpha = 0.45f * (1f - t);
 			}
 			case SPARK -> alpha = 1f - t;
+			case DUST -> {
+				yd -= 0.002; // dust settles
+				quadSize = startSize * (1f + t * 1.2f);
+				alpha = 0.55f * (1f - t * t);
+			}
 		}
 	}
 
 	@Override
 	protected int getLightCoords(float partialTick) {
-		return style == Style.SMOKE ? super.getLightCoords(partialTick) : FULL_BRIGHT;
+		return style == Style.SMOKE || style == Style.DUST ? super.getLightCoords(partialTick) : FULL_BRIGHT;
 	}
 
 	@Override
