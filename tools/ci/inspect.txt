@@ -1,21 +1,12 @@
-javap net.minecraft.client.gui.Hud
-javapg net.minecraft.client.resources.sounds.SimpleSoundInstance static
-javapg net.minecraft.client.player.LocalPlayer Message|message|Overlay|sendOpenInventory|connection
-javapg net.minecraft.world.entity.player.Player Message|message|Overlay
-javapg net.minecraft.client.Minecraft isLocalServer|getSoundManager|getWindow|font|getToastManager|toastManager|getDeltaTracker|isPaused|isWindowActive|options
-javapg net.minecraft.client.gui.Font width|lineHeight|split
-javapg net.minecraft.world.item.ItemStack getUseAnimation|isEmpty|getItem\(|getUseDuration|has\(|get\(
-javap net.minecraft.world.item.ItemUseAnimation
-javapg net.minecraft.client.sounds.SoundEngine calculateVolume|play|getVolume|tick
-javap net.minecraft.sounds.SoundSource
-javapg net.minecraft.client.Options getSoundSourceVolume|getSoundSourceOptionInstance|soundSourceVolumes|getFinalSoundSourceVolume
-src net.minecraft.client.gui.screens.options.SoundOptionsScreen
-javap net.minecraft.core.particles.DustParticleOptions
-javap net.minecraft.core.particles.ColorParticleOption
-javapg net.minecraft.client.Camera getPosition|position|getEntity
-javapg net.minecraft.client.renderer.GameRenderer getMainCamera|mainCamera
-javapg net.minecraft.client.KeyboardHandler keyPress
-javapg com.mojang.blaze3d.platform.Window getWindow|handle|getGuiScaledWidth
-src net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
-javapg net.minecraft.server.ServerTickRateManager setTickRate|tickrate
-javapg net.minecraft.server.MinecraftServer tickRateManager
+grep SoundOptionsScreen|OptionsSubScreen|OptionsList|OptionInstance
+res assets/minecraft/textures/gui/sprites/widget/button.png.mcmeta
+res assets/minecraft/textures/gui/sprites/hud/hotbar.png.mcmeta
+lsres assets/minecraft/textures/gui/sprites/hud/
+javap net.minecraft.client.input.KeyEvent
+javap net.minecraft.client.input.MouseButtonEvent
+javap net.minecraft.client.input.InputWithModifiers
+javapg net.minecraft.client.gui.components.events.GuiEventListener mouse|key|char
+javapg net.minecraft.client.gui.components.AbstractWidget playDownSound|playButtonClickSound
+src net.minecraft.client.sounds.SoundEngine
+src net.minecraft.client.gui.components.toasts.AdvancementToast
+javapg net.minecraft.client.OptionInstance static|create|createSlider|UnitDouble|percentValueLabel
