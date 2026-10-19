@@ -58,3 +58,34 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - Game rule is `/gamerule avatarbending:do_burn_out` (26.x game rules use lowercase namespaced ids, `DoBurnOut` is not a valid name).
 - Achievement toast sound is played by an advancement reward function (vanilla mechanism; no gameplay reward). Fabric has no "advancement granted" event in 26.3.
+
+## Phase 3 — UI
+
+**Done**
+
+- **Fighting HUD** (layout idea from img. 1, all art original): stone-and-bronze ability bar with 7 slots where the hotbar is; each slot shows its ability symbol (slot 1 shows the tap ability with the hold ability small in the corner), the key label, a cooldown curtain with seconds left, a pulsing glow while a toggle is on, and a charge meter while a charge ability is held. Corner-bracket selection frame in the element color (blue for blue-fire firebenders). Element medallion left of the bar (glows during avatar state), 2-slot sub-element bar right of it (only once a sub-element is learned, dimmed until `↑` activates it). The normal hotbar is drawn vertically on the left edge with its own frame, the offhand slot under it.
+- **Stamina bar** only in fighting mode: segmented bar in the element color directly above the ability slots (in the experience bar's place), the number in a raised tab between hearts and food, a pale "ghost" that drains after a loss, and a red pulse below the low-stamina threshold.
+- **Element selection screen** (`G`): five pixel cards with the element symbols; hover or click a card to read its 2–4 line description; a "Become …" button confirms (two steps, because the choice is permanent).
+- **Skill tree screen** (`K`) with four tabs:
+  - *Skill tree*: header with the element, a short tagline and the bending exp bar (current / next unlock). Single elements get a linear path (passive first, then abilities 1…N with their exp thresholds; it wraps into a snake on narrow screens). The avatar gets a real branching tree: Avatar State as the root, one column per avatar slot with the four choices, branches from the last chosen node, available choices pulsing, other choices of a decided slot greyed out. Sub-element abilities get their own section once learned. Clicking a node covers the bottom of the window with the info panel: the symbol at 2x, name, tags (Tap/Hold/Charge/Toggle, Slot 1, Permanent, Needs water, Waterskin works, Full Moon / Noon variant), the explanation, and the status (unlocked, in hotbar, "needs X more bending exp", avatar slot state). Avatar choices are made with the panel's "Learn" button.
+  - *Fighting hotbar* (the toggle tab): the 7 slots, the list of your abilities (locked ones greyed with their unlock status). Click to add/remove, drag to place or swap, right click a slot to empty it. Works for the avatar too (its chosen abilities).
+  - *Keys*: per-player keys for slots 1–7 and the sub-element bar (click, press a key; Esc cancels, Backspace resets; "Reset all"); duplicate keys are underlined red, keys also used by a vanilla action yellow with a tooltip. Saved with the player on the server.
+  - *Settings*: mod volume slider, effect quality (low/normal/high), key labels and cooldown seconds in the HUD on/off. Written to `config/avatarbending.json`.
+- **Ability symbols**: 41 original 16x16 square symbols (one palette per element, plus lightning, blood and avatar palettes), used in the HUD, the tree, the info panel and the toast. Small 16x16 element symbols for the HUD and the avatar tree.
+- **Unlock toast**: own toast with the ability symbol ("Ability unlocked!" / "Avatar slot available!"), with the unlock sparkle + level-up layer.
+- **UI sounds** everywhere: hover blip on every button/card/tab/node/slot, click, tab switch, screen open/close, element chosen, slot placed, keybind set, locked/failed clicks. All existing sound events from phase 2, so `SOUNDS.md` is unchanged.
+- **Mod volume**: the "Avatar Bending" slider in the vanilla Music & Sounds screen and in the Settings tab; it multiplies every sound of the mod (server cues, UI, loops) through one mixin.
+- Server: the hotbar layout accepts any ability the player may slot (avatar included); an avatar choice no longer overwrites a slot the player rearranged.
+- CI: pull requests from branches of this repository are not built twice (the push build already covers them).
+
+**Not done / known issues**
+
+- No abilities exist yet (air arrives in phase 4), so cooldown curtains, toggle glows and the charge meter can only be seen once abilities are in. Use `/bending debug xp add` and `/bending debug unlockall` to fill the tree and the hotbar.
+- The screens are drawn by the mod itself (no vanilla widgets), so they have no keyboard (Tab) navigation and no narrator support.
+- The Keys tab binds keyboard keys only (mouse buttons are used for bending).
+- Every screen and sprite is laid out from code and checked as a generated mockup only; I could not open them in the game.
+
+**Deviations**
+
+- The "separate sound category" from the sound rules is an extra slider backed by the mod config, not a new vanilla `SoundSource` (Fabric cannot add enum values). It sits in the vanilla Music & Sounds screen and behaves like a category slider for the mod's sounds.
+- While fighting, the vanilla experience bar and level number are hidden (the stamina bar takes their place); riding a horse in fighting mode also hides its jump bar.

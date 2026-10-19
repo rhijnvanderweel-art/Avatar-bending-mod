@@ -1,4 +1,5 @@
-# Builds the mod on every push and pull request and uploads the jar as an artifact.
+# Builds the mod on every push and pull request and uploads the jar as an artifact. A pull request from a branch of
+# this repository is already built by its push, so only pull requests from forks build again (saves Actions minutes).
 # On failure, a small second job prints only the compiler errors (short log for quick reading).
 name: build
 on:
@@ -9,6 +10,7 @@ on:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     steps:
       - name: checkout repository
