@@ -73,7 +73,7 @@
     "feedsFireTicks": 60
   },
   "earth": {
-    "_comment": "Earth bending in general. Temporary earth blocks (walls) are tracked and always removed; they never replace existing blocks.",
+    "_comment": "Earth bending in general. Temporary earth blocks (walls) are tracked and always removed; they never replace existing blocks. tempBlockBlock: the block Rising Pillar is made of and what rises from ground with no earth material of its own.",
     "tempBlockBlock": "minecraft:stone",
     "blockHardnessLimit": 3.0
   },

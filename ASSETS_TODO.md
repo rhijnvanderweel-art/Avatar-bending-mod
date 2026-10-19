@@ -110,11 +110,46 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg` | Twister forms: swirling rise |
 | `src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg` | Vortex Beam loop: swirling suction wind (loops) |
 
+### Earth
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/earth/armor_break.ogg` | Stone Armor shatters: a sharp crack and a burst of rubble |
+| `src/main/resources/assets/avatarbending/sounds/earth/armor_off.ogg` | Stone Armor falls off: plates sliding and dropping |
+| `src/main/resources/assets/avatarbending/sounds/earth/armor_on.ogg` | Stone Armor forms: rocks flying in and locking into place |
+| `src/main/resources/assets/avatarbending/sounds/earth/boulder_fall.ogg` | Sky Crash boulder falling: deep roaring rush of air and rock (loops) |
+| `src/main/resources/assets/avatarbending/sounds/earth/boulder_impact.ogg` | A boulder hits: crunching smash and scattered debris |
+| `src/main/resources/assets/avatarbending/sounds/earth/boulder_throw.ogg` | Boulder Throw: a punch and the heavy whoosh of a rock flying off |
+| `src/main/resources/assets/avatarbending/sounds/earth/dust_loop.ogg` | Inside the dust cloud: soft swirling sand hiss (loops) |
+| `src/main/resources/assets/avatarbending/sounds/earth/dust_off.ogg` | Dust Veil disperses: a long fading hiss of settling dust |
+| `src/main/resources/assets/avatarbending/sounds/earth/dust_on.ogg` | Dust Veil: a billowing burst of dust |
+| `src/main/resources/assets/avatarbending/sounds/earth/fist_finisher.ogg` | Stone fists combo finisher: a double crash |
+| `src/main/resources/assets/avatarbending/sounds/earth/fist_hit.ogg` | Stone fist connects: a crunching thud with chips flying |
+| `src/main/resources/assets/avatarbending/sounds/earth/fist_swing.ogg` | Stone fist punch: short heavy swoosh |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_block.ogg` | Stone Fists raised to block: a stone clack |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_blocked.ogg` | A hit lands on stone gauntlets: a dull stony knock |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_off.ogg` | Stone Fists crumble off the hands |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_on.ogg` | Stone Fists: rock gathers around both hands |
+| `src/main/resources/assets/avatarbending/sounds/earth/pillar_start.ogg` | Rising Pillar: a thump and stone grinding upward |
+| `src/main/resources/assets/avatarbending/sounds/earth/pillar_stop.ogg` | Rising Pillar stops: a heavy stone clunk |
+| `src/main/resources/assets/avatarbending/sounds/earth/sky_call.ogg` | Sky Crash called: a stomp and a deep rumble building from above |
+| `src/main/resources/assets/avatarbending/sounds/earth/sky_crash.ogg` | Sky Crash lands: a huge crash, boom and rolling rubble |
+| `src/main/resources/assets/avatarbending/sounds/earth/stomp.ogg` | Earthbending stomp: a heavy thud that shakes the ground |
+| `src/main/resources/assets/avatarbending/sounds/earth/wall_crumble.ogg` | Stone Wall crumbles: rocks tumbling down and settling |
+| `src/main/resources/assets/avatarbending/sounds/earth/wall_rise.ogg` | Stone Wall rises: grinding rumble that climbs, with falling grit |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_end.ogg` | Earth Wave settles: the rumble dies and rocks come to rest |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_hit.ogg` | The Earth Wave bowls someone over: a rocky thump |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_loop.ogg` | Riding the Earth Wave: rolling rumble and churning rock (loops) |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_start.ogg` | Earth Wave starts: the ground heaves up with a surge |
+
 ### Effects
 
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+| `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
+| `src/main/resources/assets/avatarbending/textures/entity/earth/rock.png` | 64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave |
+| `src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png` | 64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/fire.png` | 64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/fire_blue.png` | 64x64 seamless blue flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png` | 64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs |

@@ -1,0 +1,151 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Boulder Throw: a hard straight push of the right palm (the boulder flies off), body driving forward, left hand back.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          30,
+          10,
+          10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -96,
+          -6,
+          -2
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -15,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -30,
+          -6,
+          -10
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          26,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          0,
+          20,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          8,
+          -16,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          12,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -34,
+          -6,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

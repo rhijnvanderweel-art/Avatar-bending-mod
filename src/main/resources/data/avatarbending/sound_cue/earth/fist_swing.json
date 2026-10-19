@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.fist_swing",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_smash_air",
+      "volume": 0.3,
+      "pitch": 1.2,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

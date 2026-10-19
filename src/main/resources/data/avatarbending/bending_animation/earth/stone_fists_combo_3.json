@@ -1,0 +1,131 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Fists 3 (finisher): a dip and a rising uppercut with the right fist that lifts the target ('hit').",
+  "length": 13,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 3,
+  "events": {
+    "hit": 6
+  },
+  "cues": {
+    "hit": "earth.fist_swing"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          10,
+          -10,
+          20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -160,
+          -10,
+          10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -165,
+          -8,
+          8
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          18,
+          14,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -10,
+          -12,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 13,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          10,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -70,
+          -4,
+          2
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      }
+    ]
+  }
+}

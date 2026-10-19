@@ -179,3 +179,41 @@ Setup: creative world with cheats, `/element @s fire`, `/max @s` (all fire abili
 - `lightning/redirect`: left fingers catch, the hands sweep down past the stomach, right arm shoots out.
 - `lightning/stunned`: twitching torso, limp arms, head down, fading out over two seconds.
 - First person: the right arm movement is visible but small for every ability; the fire dagger sits in the fist.
+
+## Phase 6 — Earth
+
+Setup: creative world with cheats, `/element @s earth`, `/max @s` (all earth abilities), `R`. `/gamerule mobGriefing true` (default) for the block checks. Targets: `/summon zombie ~ ~ ~6 {NoAI:1b}`; for Stone Armor / Stone Fists block tests: `/summon skeleton ~ ~ ~8` (it shoots you) or a second player.
+
+- [ ] **Grounded**: stand where sand falls on you (or `/fill ~ ~1 ~ ~ ~2 ~ sand`): no suffocation damage.
+- [ ] **Stone Wall** (slot 1, hold right click): palms push up and a 5x4 wall rises row by row in front, out of the ground's own material (dirt on grass, sandstone on sand). A skeleton's arrows, a second player's Fireball or Gust and a thrown boulder all stop at it; Lightning Strike goes through. Release: it crumbles top-down, nothing is left. You cannot mine the wall blocks (no drops).
+- [ ] **Boulder Throw** (slot 1, tap right click): a stomp, the boulder bursts out of the ground and floats where you stood while you walk around. Left click while looking at it: it flies exactly where you look and smashes the zombie (knockback, rubble). Tapping again while it floats does nothing (one boulder only). Leave it 10 s: it sinks back into the ground with dust.
+- [ ] **Rising Pillar** (hold): a 2x2 stone pillar rises under you while held, carrying you up; release stops it; the pillar stays. Jump off a cliff and use it mid-air: the pillar starts at the ground below and catches you. Hold long enough for more than 100 blocks: "Skyscraper". It stops at 200 above where it started.
+- [ ] **Stone Armor** (toggle): rock climbs up your body, only an eye slit is open; you are very slow; zombie hits and arrows hurt much less (about a third); after enough hits the armour looks cracked and finally shatters with rubble. Toggle off: it falls off. 45 s cooldown afterwards.
+- [ ] **Stone Fists** (toggle): stone gauntlets on both hands (also on your arm in first person), boxer's guard. Left click: right hook, left hook, uppercut (the third lifts the zombie). Hold left click: fists up in front of the face; hits from the front hurt much less while stamina drains. Toggle off: rocks fall from the arms to the ground.
+- [ ] **Dust Veil** (toggle): a stomp and a sweep, a big dust cloud rises around you. You see the cloud but every creature/player inside has an outline. Toggle off: the cloud is pulled apart and thins out. 60 s cooldown.
+- [ ] **Sky Crash** (tap): arms up, then pull down; a ring of dust appears where you look; a huge boulder falls out of the sky onto it: the zombie under it takes heavy damage, mobs around are thrown back, dust rings, rubble and a crater.
+- [ ] **Earth Wave** (toggle): the ground heaves and you ride a rolling wave of rocks, much faster, up 1-block steps; running into the zombie throws it far and hurts it. Ride into a lake: the wave collapses. Starting it while in water fails with a message.
+- [ ] **Griefing off**: `/gamerule mobGriefing false`: Sky Crash and Boulder Throw still hurt but break no blocks; Rising Pillar crumbles away after release instead of staying; Stone Wall still works (it is temporary).
+- [ ] **Leftovers**: raise a Stone Wall and quit the world while holding it; reload: no wall blocks left. (Optional: kill the game process while holding it; on the next start the blocks are gone too.)
+- [ ] `/bending debug animtest earth.stone_fists` shows the toggle, three strikes and the toggle off; every other earth id loops too.
+
+**2 players**
+
+- [ ] Player B sees and hears every earth ability of player A: the wall rising and crumbling, the floating and flying boulder, the pillar, the stone armour and gauntlets on A (they also crack and fall off for B), the dust cloud, the Sky Crash target ring and falling boulder, A riding the earth wave.
+- [ ] **Dust Veil**: B walks into A's cloud: B sees only about 3 blocks (thick dust), A's and B's name tags are gone for B; A sees B outlined through the dust (B does not see an outline on anyone). B leaves the cloud: normal view again.
+- [ ] B attacks A while A wears Stone Armor: much less damage; B's bending is reduced too. B attacks A from the front while A blocks with Stone Fists: much less damage; from behind: full damage.
+- [ ] B (air bender) holds Wind Sphere; A throws a boulder at B: the sphere shrinks twice as fast as from other attacks.
+- [ ] B joins while A wears Stone Armor / Stone Fists or rides the wave: B sees it right away.
+
+**Animation review** (third person front, side, back; also as seen by player B; slow down with `/bending debug slowmo 0.25` + `animtest`)
+
+- `earth/stone_wall_start` → `_loop` → `_end`: short crouch, both palms drive up and forward as the wall rises; held palms push with a slight strain; on release the hands drop palms-down.
+- `earth/boulder_raise`: the right knee lifts and stomps exactly when the boulder bursts up, then both hands lift palms-up.
+- `earth/boulder_throw`: a hard straight push of the right palm, body driving forward, left hand back.
+- `earth/rising_pillar_start` → `_loop` → `_end`: deep crouch, palms down, fists drive up overhead; held: fists up, legs braced with a strained shake; end: fists come down.
+- `earth/stone_armor_on` / `_off`: stomp, arms sweep up along the body as the rock climbs; off: arms flung out, shaking the rock off.
+- `earth/stone_fists_on` → `_loop` (+ `_combo_1/2/3`, `_block`) → `_off`: fists punch down to the ground and come up into a boxer's guard; hooks alternate with the body turning; the uppercut dips first; block raises both forearms in front of the face; off: arms drop and shake.
+- `earth/dust_veil_on` / `_off`: a stomp and a wide circular sweep of both arms; off: hands come together and tear apart to the sides.
+- `earth/sky_crash`: arms reach to the sky, body arches back, then the arms pull down hard with a crouch exactly when the boulder is called.
+- `earth/earth_wave_start` → `_loop` → `_end`: a stamp into a surfer's stance (side-on, knees bent, arms out), bobbing with the wave, a hop off at the end.
+- First person: the right arm movement is visible but small for every ability; the stone gauntlet sits on the fist.

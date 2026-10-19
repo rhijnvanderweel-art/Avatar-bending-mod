@@ -1,0 +1,81 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Dust Veil off: the hands come together in front, then pull apart sharply to the sides, tearing the cloud open.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -80,
+          -30,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -80,
+          40,
+          60
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -80,
+          30,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -80,
+          -40,
+          -60
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

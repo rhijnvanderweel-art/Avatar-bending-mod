@@ -1,0 +1,111 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Earth Wave start: a stamp, then a surfer's stance on the rising earth: knees bent, feet apart, body side-on, arms out ('ready').",
+  "length": 8,
+  "hold": true,
+  "layer": "lower",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "ready": 8
+  },
+  "cues": {
+    "start": "earth.wave_start"
+  },
+  "bones": {
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -22,
+          0,
+          6
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          18,
+          0,
+          -8
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          10,
+          22,
+          0
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -40,
+          0,
+          45
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -30,
+          0,
+          -55
+        ],
+        "ease": "ease_out_back"
+      }
+    ]
+  }
+}

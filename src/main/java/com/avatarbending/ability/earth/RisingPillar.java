@@ -23,7 +23,7 @@ import com.avatarbending.world.Scheduler;
 import com.avatarbending.world.TempBlocks;
 
 /**
- * Earth 3 (hold): a 2x2 pillar of the ground's material rises under the bender while the button is held, carrying
+ * Earth 3 (hold): a solid 2x2 stone pillar ({@code earth.tempBlockBlock}) rises under the bender while the button is held, carrying
  * them up. It always grows out of real ground: used mid-air, it starts from the ground below and rises until it
  * reaches the bender. At most {@code maxHeight} blocks above its base. The pillar stays (if griefing is allowed and
  * {@code permanent}); otherwise it crumbles away after release.
@@ -62,7 +62,7 @@ final class RisingPillar extends ActiveAbility {
 		int x0 = (int) Math.floor(pos.x - 0.5);
 		int z0 = (int) Math.floor(pos.z - 0.5);
 		base = new BlockPos(x0, ground.getY(), z0);
-		material = EarthCombat.material(level.getBlockState(ground));
+		material = EarthCombat.configuredBlock();
 		top = ground.getY();
 		playAnim("earth/rising_pillar_start");
 		Fx.send(level, "earth.rise", Vec3.atCenterOf(ground.above()), Vec3.ZERO, 2f, EarthCombat.stateId(level.getBlockState(ground)));

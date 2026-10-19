@@ -120,6 +120,168 @@
   "seconds": 0.045
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_break.ogg",
+  "category": "Earth",
+  "description": "Stone Armor shatters: a sharp crack and a burst of rubble",
+  "seconds": 0.91
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_off.ogg",
+  "category": "Earth",
+  "description": "Stone Armor falls off: plates sliding and dropping",
+  "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_on.ogg",
+  "category": "Earth",
+  "description": "Stone Armor forms: rocks flying in and locking into place",
+  "seconds": 0.73
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/boulder_fall.ogg",
+  "category": "Earth",
+  "description": "Sky Crash boulder falling: deep roaring rush of air and rock (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/boulder_impact.ogg",
+  "category": "Earth",
+  "description": "A boulder hits: crunching smash and scattered debris",
+  "seconds": 0.94
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/boulder_throw.ogg",
+  "category": "Earth",
+  "description": "Boulder Throw: a punch and the heavy whoosh of a rock flying off",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/dust_loop.ogg",
+  "category": "Earth",
+  "description": "Inside the dust cloud: soft swirling sand hiss (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/dust_off.ogg",
+  "category": "Earth",
+  "description": "Dust Veil disperses: a long fading hiss of settling dust",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/dust_on.ogg",
+  "category": "Earth",
+  "description": "Dust Veil: a billowing burst of dust",
+  "seconds": 1.02
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fist_finisher.ogg",
+  "category": "Earth",
+  "description": "Stone fists combo finisher: a double crash",
+  "seconds": 0.67
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fist_hit.ogg",
+  "category": "Earth",
+  "description": "Stone fist connects: a crunching thud with chips flying",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fist_swing.ogg",
+  "category": "Earth",
+  "description": "Stone fist punch: short heavy swoosh",
+  "seconds": 0.22
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_block.ogg",
+  "category": "Earth",
+  "description": "Stone Fists raised to block: a stone clack",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_blocked.ogg",
+  "category": "Earth",
+  "description": "A hit lands on stone gauntlets: a dull stony knock",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_off.ogg",
+  "category": "Earth",
+  "description": "Stone Fists crumble off the hands",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_on.ogg",
+  "category": "Earth",
+  "description": "Stone Fists: rock gathers around both hands",
+  "seconds": 0.58
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/pillar_start.ogg",
+  "category": "Earth",
+  "description": "Rising Pillar: a thump and stone grinding upward",
+  "seconds": 0.83
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/pillar_stop.ogg",
+  "category": "Earth",
+  "description": "Rising Pillar stops: a heavy stone clunk",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/sky_call.ogg",
+  "category": "Earth",
+  "description": "Sky Crash called: a stomp and a deep rumble building from above",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/sky_crash.ogg",
+  "category": "Earth",
+  "description": "Sky Crash lands: a huge crash, boom and rolling rubble",
+  "seconds": 2.68
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/stomp.ogg",
+  "category": "Earth",
+  "description": "Earthbending stomp: a heavy thud that shakes the ground",
+  "seconds": 0.62
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wall_crumble.ogg",
+  "category": "Earth",
+  "description": "Stone Wall crumbles: rocks tumbling down and settling",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wall_rise.ogg",
+  "category": "Earth",
+  "description": "Stone Wall rises: grinding rumble that climbs, with falling grit",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_end.ogg",
+  "category": "Earth",
+  "description": "Earth Wave settles: the rumble dies and rocks come to rest",
+  "seconds": 1.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_hit.ogg",
+  "category": "Earth",
+  "description": "The Earth Wave bowls someone over: a rocky thump",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_loop.ogg",
+  "category": "Earth",
+  "description": "Riding the Earth Wave: rolling rumble and churning rock (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_start.ogg",
+  "category": "Earth",
+  "description": "Earth Wave starts: the ground heaves up with a surge",
+  "seconds": 0.8
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/fail/burn_out.ogg",
   "category": "Failure",
   "description": "Tried to bend while burned out: weak sizzle",

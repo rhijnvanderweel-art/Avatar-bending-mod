@@ -556,6 +556,216 @@ def lightning_stunned():
     return s.fade(s.mix((s.lowpass(buzz, 2000), 1.0, 0), (zap(0.8, 80) * s.env_exp(0.8, 0.01, 0.3), 1.0, 0)))
 
 
+# =================================================================== Earth
+
+def rumble(dur, hi=180, lfo_hz=0.0, depth=0.0):
+    """Deep ground rumble: low-passed brown noise, optionally throbbing."""
+    r = s.lowpass(s.brown(dur), hi, order=4)
+    if lfo_hz:
+        t = s.t_axis(dur)
+        r = r * (1 - depth + depth * (0.5 + 0.5 * np.sin(2 * np.pi * lfo_hz * t)))
+    return r
+
+
+def clatter(dur, density=40.0, lo=500, hi=3500, decay=0.012):
+    """Pebbles and rock chips knocking together: band-passed clicks with a short ring."""
+    return s.bandpass(s.crackle(dur, density, decay), lo, hi)
+
+
+def grind(dur, lo=120, hi=900):
+    """Stone scraping on stone: band-passed noise roughened by a fast irregular flutter."""
+    t = s.t_axis(dur)
+    rough = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 23 * t) * np.sin(2 * np.pi * 37 * t + 1.3))
+    return s.bandpass(s.pink(dur), lo, hi) * rough
+
+
+def thud(dur, f0=90, f1=40, tau=0.12):
+    """The body of a heavy impact: a falling low sine with a dull noise attack."""
+    body = s.osc(dur, f0, f1, "sine") * s.env_exp(dur, 0.002, tau)
+    hit = s.lowpass(s.white(dur), 900) * s.env_exp(dur, 0.001, tau * 0.3)
+    return s.mix((body, 1.0, 0), (hit, 0.6, 0))
+
+
+@sound("earth/stomp", "Earth", "Earthbending stomp: a heavy thud that shakes the ground")
+def earth_stomp():
+    return s.fade(s.mix((thud(0.6, 85, 35, 0.14), 1.0, 0), (rumble(0.6, 140) * s.env_exp(0.6, 0.01, 0.2), 0.5, 0.02),
+                        (clatter(0.35, 30) * s.env_exp(0.35, 0.002, 0.1), 0.25, 0.01)))
+
+
+@sound("earth/wall_rise", "Earth", "Stone Wall rises: grinding rumble that climbs, with falling grit")
+def earth_wall_rise():
+    g = s.sweep_bandpass(s.pink(0.9), 120, 520, q=1.2) * s.env_swell(0.9, 0.45, 1.5)
+    r = rumble(0.9, 160) * s.env_swell(0.9, 0.3, 1.5)
+    c = clatter(0.9, 25) * s.env_swell(0.9, 0.7, 2.0) * 0.5
+    return s.fade(s.mix((thud(0.4, 70, 35), 0.7, 0), (g, 0.9, 0.02), (r, 0.8, 0), (c, 0.6, 0.1)))
+
+
+@sound("earth/wall_crumble", "Earth", "Stone Wall crumbles: rocks tumbling down and settling")
+def earth_wall_crumble():
+    c = clatter(1.2, 55, 300, 3000, 0.02) * s.env_exp(1.2, 0.05, 0.45)
+    r = rumble(1.2, 200) * s.env_exp(1.2, 0.02, 0.4)
+    return s.fade(s.mix((c, 1.0, 0), (r, 0.6, 0), (thud(0.3, 70, 40, 0.08), 0.4, 0.05)))
+
+
+@sound("earth/boulder_throw", "Earth", "Boulder Throw: a punch and the heavy whoosh of a rock flying off")
+def earth_boulder_throw():
+    w = whoosh(0.5, 900, 200, q=1.2, peak=0.15)
+    return s.fade(s.mix((thud(0.3, 110, 60, 0.07), 0.8, 0), (w, 0.9, 0.02), (clatter(0.25, 20) * s.env_exp(0.25, 0.002, 0.06), 0.3, 0)))
+
+
+@sound("earth/boulder_impact", "Earth", "A boulder hits: crunching smash and scattered debris")
+def earth_boulder_impact():
+    crunch = s.bandpass(s.white(0.4), 200, 2500) * s.env_exp(0.4, 0.001, 0.05)
+    debris = clatter(0.9, 45, 400, 3200, 0.015) * s.env_exp(0.9, 0.02, 0.3)
+    return s.fade(s.mix((thud(0.7, 80, 30, 0.16), 1.0, 0), (crunch, 0.8, 0), (debris, 0.7, 0.04)))
+
+
+@sound("earth/boulder_fall", "Earth", "Sky Crash boulder falling: deep roaring rush of air and rock (loops)")
+def earth_boulder_fall():
+    rush = wind_bed(3.0, 120, 700, 0.6, depth=0.35)
+    r = rumble(3.0, 120, 1.1, 0.4)
+    return s.loopable(s.mix((rush, 0.9, 0), (r, 0.8, 0)), 0.3)
+
+
+@sound("earth/pillar_start", "Earth", "Rising Pillar: a thump and stone grinding upward")
+def earth_pillar_start():
+    g = grind(0.8, 140, 700) * s.env_swell(0.8, 0.35, 1.4)
+    return s.fade(s.mix((thud(0.5, 90, 40, 0.12), 0.9, 0), (g, 0.9, 0.03), (rumble(0.8, 150) * s.env_swell(0.8, 0.3, 1.4), 0.6, 0)))
+
+
+@sound("earth/pillar_stop", "Earth", "Rising Pillar stops: a heavy stone clunk")
+def earth_pillar_stop():
+    clunk = s.osc(0.25, 160, 110, "tri") * s.env_exp(0.25, 0.001, 0.04)
+    return s.fade(s.mix((thud(0.45, 75, 40, 0.1), 0.9, 0), (s.lowpass(clunk, 1500), 0.6, 0),
+                        (clatter(0.3, 25) * s.env_exp(0.3, 0.005, 0.08), 0.35, 0.02)))
+
+
+@sound("earth/armor_on", "Earth", "Stone Armor forms: rocks flying in and locking into place")
+def earth_armor_on():
+    gather = clatter(0.7, 35, 500, 3500, 0.01) * s.env_swell(0.7, 0.6, 2.0)
+    locks = s.mix(*[(thud(0.15, 160, 90, 0.03), 0.5, 0.25 + k * 0.11) for k in range(4)])
+    return s.fade(s.mix((gather, 0.8, 0), (locks, 1.0, 0), (grind(0.7, 200, 900) * s.env_swell(0.7, 0.5, 1.6), 0.4, 0)))
+
+
+@sound("earth/armor_off", "Earth", "Stone Armor falls off: plates sliding and dropping")
+def earth_armor_off():
+    slide = grind(0.4, 200, 1000) * s.env_exp(0.4, 0.01, 0.12)
+    drops = s.mix(*[(thud(0.2, 120, 70, 0.05), 0.5, 0.1 + k * 0.09) for k in range(4)])
+    return s.fade(s.mix((slide, 0.7, 0), (drops, 1.0, 0), (clatter(0.7, 30) * s.env_exp(0.7, 0.05, 0.25), 0.5, 0.05)))
+
+
+@sound("earth/armor_break", "Earth", "Stone Armor shatters: a sharp crack and a burst of rubble")
+def earth_armor_break():
+    crack = s.highpass(s.white(0.08), 1200) * s.env_exp(0.08, 0.0005, 0.012)
+    rubble = clatter(0.9, 70, 400, 4000, 0.012) * s.env_exp(0.9, 0.005, 0.3)
+    return s.fade(s.mix((crack, 1.0, 0), (thud(0.4, 100, 45, 0.08), 0.8, 0), (rubble, 0.9, 0.01)))
+
+
+@sound("earth/fists_on", "Earth", "Stone Fists: rock gathers around both hands")
+def earth_fists_on():
+    g = clatter(0.5, 30, 600, 3500, 0.01) * s.env_swell(0.5, 0.6, 2.0)
+    return s.fade(s.mix((g, 0.9, 0), (thud(0.2, 140, 80, 0.04), 0.6, 0.3), (thud(0.2, 130, 75, 0.04), 0.6, 0.38)))
+
+
+@sound("earth/fists_off", "Earth", "Stone Fists crumble off the hands")
+def earth_fists_off():
+    return s.fade(s.mix((clatter(0.6, 40, 400, 3000, 0.015) * s.env_exp(0.6, 0.02, 0.2), 1.0, 0),
+                        (thud(0.2, 110, 60, 0.05), 0.4, 0.05)))
+
+
+@sound("earth/fists_block", "Earth", "Stone Fists raised to block: a stone clack")
+def earth_fists_block():
+    clack = s.bandpass(s.white(0.1), 600, 2600) * s.env_exp(0.1, 0.0005, 0.02)
+    return s.fade(s.mix((clack, 0.9, 0), (thud(0.25, 150, 90, 0.05), 0.7, 0)))
+
+
+@sound("earth/fists_blocked", "Earth", "A hit lands on stone gauntlets: a dull stony knock")
+def earth_fists_blocked():
+    knock = s.osc(0.2, 210, 150, "tri") * s.env_exp(0.2, 0.001, 0.035)
+    return s.fade(s.mix((s.lowpass(knock, 1800), 0.8, 0), (thud(0.3, 120, 60, 0.06), 0.8, 0),
+                        (clatter(0.25, 25) * s.env_exp(0.25, 0.002, 0.05), 0.3, 0)))
+
+
+@sound("earth/fist_swing", "Earth", "Stone fist punch: short heavy swoosh")
+def earth_fist_swing():
+    return s.fade(whoosh(0.22, 1200, 300, q=1.3, peak=0.35))
+
+
+@sound("earth/fist_hit", "Earth", "Stone fist connects: a crunching thud with chips flying")
+def earth_fist_hit():
+    crunch = s.bandpass(s.white(0.2), 300, 2800) * s.env_exp(0.2, 0.0005, 0.03)
+    return s.fade(s.mix((thud(0.35, 110, 50, 0.08), 1.0, 0), (crunch, 0.7, 0), (clatter(0.3, 30) * s.env_exp(0.3, 0.003, 0.08), 0.4, 0.01)))
+
+
+@sound("earth/fist_finisher", "Earth", "Stone fists combo finisher: a double crash")
+def earth_fist_finisher():
+    a = earth_fist_hit()
+    b = thud(0.6, 80, 32, 0.15)
+    return s.fade(s.mix((a, 0.8, 0), (a, 0.9, 0.07), (b, 1.0, 0.07)))
+
+
+@sound("earth/dust_on", "Earth", "Dust Veil: a billowing burst of dust")
+def earth_dust_on():
+    puff = s.bandpass(s.pink(1.0), 250, 3500) * s.env_exp(1.0, 0.02, 0.35)
+    sand = s.highpass(s.crackle(1.0, 120, 0.002), 2500) * s.env_exp(1.0, 0.03, 0.4) * 0.4
+    return s.fade(s.mix((thud(0.4, 80, 40, 0.1), 0.6, 0), (puff, 1.0, 0.01), (sand, 1.0, 0.02)))
+
+
+@sound("earth/dust_off", "Earth", "Dust Veil disperses: a long fading hiss of settling dust")
+def earth_dust_off():
+    hiss = s.sweep_bandpass(s.pink(1.0), 2500, 600, q=1.2) * s.env_exp(1.0, 0.05, 0.35)
+    return s.fade(s.mix((hiss, 1.0, 0), (s.highpass(s.crackle(1.0, 60, 0.002), 3000) * s.env_exp(1.0, 0.05, 0.3), 0.3, 0)))
+
+
+@sound("earth/dust_loop", "Earth", "Inside the dust cloud: soft swirling sand hiss (loops)")
+def earth_dust_loop():
+    swirl = wind_bed(3.0, 400, 2600, 0.35, depth=0.4)
+    sand = s.highpass(s.crackle(3.0, 90, 0.002), 3000) * 0.25
+    return s.loopable(s.mix((swirl, 0.8, 0), (sand, 1.0, 0)), 0.3)
+
+
+@sound("earth/sky_call", "Earth", "Sky Crash called: a stomp and a deep rumble building from above")
+def earth_sky_call():
+    build = rumble(1.4, 110, 3.0, 0.3) * s.env_swell(1.4, 0.8, 1.2)
+    rush = wind_bed(1.4, 150, 900, 0.8, depth=0.3) * s.env_swell(1.4, 0.85, 1.5)
+    return s.fade(s.mix((thud(0.5, 90, 40, 0.12), 0.8, 0), (build, 0.9, 0), (rush, 0.5, 0.2)))
+
+
+@sound("earth/sky_crash", "Earth", "Sky Crash lands: a huge crash, boom and rolling rubble")
+def earth_sky_crash():
+    boom = s.osc(1.2, 60, 25, "sine") * s.env_exp(1.2, 0.003, 0.35)
+    blast = s.lowpass(s.white(1.0), 1500) * s.env_exp(1.0, 0.002, 0.18)
+    rubble = clatter(2.0, 60, 300, 3500, 0.02) * s.env_exp(2.0, 0.05, 0.7)
+    return s.fade(s.reverb(s.mix((boom, 1.0, 0), (blast, 0.9, 0), (rumble(2.0, 150) * s.env_exp(2.0, 0.02, 0.7), 0.8, 0.02),
+                                 (rubble, 0.8, 0.08)), wet=0.15, tail=0.6))
+
+
+@sound("earth/wave_start", "Earth", "Earth Wave starts: the ground heaves up with a surge")
+def earth_wave_start():
+    surge = grind(0.8, 100, 600) * s.env_swell(0.8, 0.4, 1.3)
+    return s.fade(s.mix((thud(0.5, 85, 38, 0.12), 0.9, 0), (surge, 0.8, 0), (rumble(0.8, 170) * s.env_swell(0.8, 0.4, 1.3), 0.8, 0),
+                        (clatter(0.8, 35) * s.env_swell(0.8, 0.5, 1.6), 0.4, 0)))
+
+
+@sound("earth/wave_loop", "Earth", "Riding the Earth Wave: rolling rumble and churning rock (loops)")
+def earth_wave_loop():
+    roll = rumble(3.0, 180, 1.6, 0.45)
+    churn = grind(3.0, 120, 700) * 0.5
+    stones = clatter(3.0, 35, 500, 3000, 0.015) * 0.35
+    return s.loopable(s.mix((roll, 1.0, 0), (churn, 0.7, 0), (stones, 1.0, 0)), 0.3)
+
+
+@sound("earth/wave_hit", "Earth", "The Earth Wave bowls someone over: a rocky thump")
+def earth_wave_hit():
+    return s.fade(s.mix((thud(0.4, 95, 45, 0.09), 1.0, 0), (clatter(0.4, 40) * s.env_exp(0.4, 0.003, 0.12), 0.6, 0)))
+
+
+@sound("earth/wave_end", "Earth", "Earth Wave settles: the rumble dies and rocks come to rest")
+def earth_wave_end():
+    r = rumble(1.0, 170) * s.env_exp(1.0, 0.01, 0.3)
+    return s.fade(s.mix((r, 0.9, 0), (thud(0.4, 70, 35, 0.1), 0.6, 0.05), (clatter(1.0, 30) * s.env_exp(1.0, 0.05, 0.3), 0.5, 0.05)))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

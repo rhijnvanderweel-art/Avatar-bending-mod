@@ -1018,6 +1018,530 @@
     ],
     "subtitle": "subtitles.avatarbending.lightning.v_deplete"
   },
+  "earth.stomp": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/stomp",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.stomp"
+  },
+  "earth.wall_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wall_rise",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wall_rise"
+  },
+  "earth.wall_crumble": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wall_crumble",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wall_crumble"
+  },
+  "earth.boulder_throw": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/boulder_throw",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.boulder_throw"
+  },
+  "earth.boulder_impact": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/boulder_impact",
+        "volume": 0.95
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.boulder_impact"
+  },
+  "earth.boulder_fall": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/boulder_fall",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.boulder_fall"
+  },
+  "earth.pillar_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/pillar_start",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.pillar_start"
+  },
+  "earth.pillar_stop": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/pillar_stop",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.pillar_stop"
+  },
+  "earth.armor_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/armor_on",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.armor_on"
+  },
+  "earth.armor_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/armor_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.armor_off"
+  },
+  "earth.armor_break": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/armor_break",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.armor_break"
+  },
+  "earth.fists_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_on",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_on"
+  },
+  "earth.fists_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_off",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_off"
+  },
+  "earth.fists_block": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_block",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_block"
+  },
+  "earth.fists_blocked": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_blocked",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_blocked"
+  },
+  "earth.fist_swing": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fist_swing",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fist_swing"
+  },
+  "earth.fist_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fist_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fist_hit"
+  },
+  "earth.fist_finisher": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fist_finisher",
+        "volume": 0.95
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fist_finisher"
+  },
+  "earth.dust_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/dust_on",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.dust_on"
+  },
+  "earth.dust_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/dust_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.dust_off"
+  },
+  "earth.dust_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/dust_loop",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.dust_loop"
+  },
+  "earth.sky_call": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/sky_call",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.sky_call"
+  },
+  "earth.sky_crash": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/sky_crash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.sky_crash"
+  },
+  "earth.wave_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_start",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_start"
+  },
+  "earth.wave_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_loop"
+  },
+  "earth.wave_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_hit",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_hit"
+  },
+  "earth.wave_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_end",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_end"
+  },
+  "earth.v_stone": {
+    "sounds": [
+      {
+        "name": "minecraft:dig/stone1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:dig/stone2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:dig/stone3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:dig/stone4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_stone"
+  },
+  "earth.v_stone_step": {
+    "sounds": [
+      {
+        "name": "minecraft:step/stone1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone6",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_stone_step"
+  },
+  "earth.v_deepslate": {
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/break4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_deepslate"
+  },
+  "earth.v_deepslate_place": {
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/place1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place5",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place6",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_deepslate_place"
+  },
+  "earth.v_basalt": {
+    "sounds": [
+      {
+        "name": "minecraft:block/basalt/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break5",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_basalt"
+  },
+  "earth.v_tuff": {
+    "sounds": [
+      {
+        "name": "minecraft:block/tuff/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break5",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_tuff"
+  },
+  "earth.v_sand": {
+    "sounds": [
+      {
+        "name": "minecraft:block/sand/sand1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand6",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_sand"
+  },
+  "earth.v_golem_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/throw",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_golem_hit"
+  },
+  "earth.v_golem_damage": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/damage1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/irongolem/damage2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_golem_damage"
+  },
+  "earth.v_golem_repair": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/repair",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_golem_repair"
+  },
+  "earth.v_heavy_step": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step5",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_heavy_step"
+  },
+  "earth.v_smash": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_ground1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_smash"
+  },
+  "earth.v_smash_heavy": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_ground_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_smash_heavy"
+  },
+  "earth.v_smash_air": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_air1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_air2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_air3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_smash_air"
+  },
   "dialogue.blip": {
     "sounds": [
       {

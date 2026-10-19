@@ -1,0 +1,123 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Fists 1: right hook, the body turning into it ('hit'), back to guard.",
+  "length": 9,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 3,
+  "events": {
+    "hit": 4
+  },
+  "cues": {
+    "hit": "earth.fist_swing"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -70,
+          30,
+          40
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -90,
+          -40,
+          10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          6,
+          18,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          8,
+          -24,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -28,
+          14,
+          14
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -36,
+          -18,
+          2
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      }
+    ]
+  }
+}

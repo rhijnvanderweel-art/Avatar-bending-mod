@@ -1,0 +1,39 @@
+{
+  "layers": [
+    {
+      "sound": "earth.sky_crash",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_smash_heavy",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_explode",
+      "volume": 0.5,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_basalt",
+      "volume": 0.7,
+      "pitch": 0.7,
+      "pitch_jitter": 0.1,
+      "delay": 3
+    },
+    {
+      "sound": "earth.v_deepslate",
+      "volume": 0.6,
+      "pitch": 0.6,
+      "pitch_jitter": 0.1,
+      "delay": 6
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Fists off: the arms drop and shake, the rock falls off them to the ground.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          6,
+          0,
+          14
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -6,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          4,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -62,
+          24,
+          -8
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          6,
+          0,
+          -14
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -6,
+          0,
+          -8
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          4,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

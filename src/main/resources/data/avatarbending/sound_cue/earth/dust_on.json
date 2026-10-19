@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "earth.dust_on",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_sand",
+      "volume": 0.6,
+      "pitch": 0.9,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_heavy_step",
+      "volume": 0.4,
+      "pitch": 0.7,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

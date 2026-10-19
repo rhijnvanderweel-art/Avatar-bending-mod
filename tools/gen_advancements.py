@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src/main/resources/data/avatarbending"
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
 NS = "avatarbending"
-ACTIVE_PHASE = 5
+ACTIVE_PHASE = 6
 
 TASK, GOAL, CHALLENGE = "task", "goal", "challenge"
 
@@ -50,7 +50,7 @@ ACHIEVEMENTS: "OrderedDict[str, tuple]" = OrderedDict([
     ("wind_at_your_back", ("first_bend", TASK, False, 4, {"ride": bending("scooter_distance", 200)})),
     ("chill_out", ("first_bend", TASK, False, 7, {"freeze": bending("deep_freeze")})),
     ("sparks_fly", ("first_bend", TASK, False, 5, {"ignite": bending("fireball_ignite")})),
-    ("skyscraper", ("first_bend", GOAL, False, 6, {"pillar": bending("pillar_height", 100)})),
+    ("skyscraper", ("first_bend", GOAL, False, 6, {"pillar": bending("pillar_height", 101)})),
     ("outnumbered", ("duel", GOAL, False, 9, {"five": bending("outnumbered")})),
     ("elemental_master", ("apprentice", CHALLENGE, False, 2, {"master": bending("element_master")})),
     ("moonlit", ("chill_out", GOAL, False, 7, {"moon": bending("full_moon_use")})),

@@ -197,3 +197,44 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Fireball and Flame Stream set entities on fire but not blocks (the spec only mentions entities); Crescent Kick, Rising Slash, Fire Slam and Inferno Blast light blocks.
 - Lightning Strike is a charge ability (the classic circular gathering stance); a release before 12 ticks fizzles with a short 1 s cooldown.
 - Redirect's "no cooldown, but can't spam" is the stun on a miss; while its window is open it cannot be started again.
+
+## Phase 6 — Earth
+
+**Done** (build green on GitHub Actions, run RUN_PENDING; download the `avatarbending-jar` artifact from that run)
+
+- **All eight earth abilities and the passive**, on the shared framework (players and later NPC earthbenders):
+  - *Grounded* (passive, since phase 2): earthbenders and earth-main avatars never take suffocation damage (sand, gravel, any block).
+  - *Stone Wall* (slot 1 hold): both palms push up and a wall 5 wide and 4 tall rises row by row 2.5 blocks in front, out of the ground's own material (dirt from grass, sandstone from sand, the stone itself from natural stone). It is made of real, tracked temporary blocks, so it stops every projectile, blast, wave and walker; only lightning passes through. Released (or after 10 s), it crumbles top-down and every spot is air (or water) again.
+  - *Boulder Throw* (slot 1 tap): a stomp, a boulder bursts out of the ground and floats where you stood (bobbing) while you move around. Left click while looking at it (within 16 blocks, 30° of your aim) throws it exactly where you look; it smashes into the first creature or block (damage, knockback, a few soft blocks broken, rubble). Only one boulder at a time; left alone for 10 s it sinks back into the ground. The 2 s cooldown starts when the boulder is gone.
+  - *Rising Pillar* (hold): a solid 2x2 stone pillar rises under you while held, carrying you up, at most 200 blocks above where it left the ground. Used mid-air, it grows from the real ground below until it reaches you. The pillar stays ("Skyscraper" above 100 blocks).
+  - *Stone Armor* (toggle): rock climbs up the body and covers it completely except a slit at the eyes; −65 % damage from everything (bending too), four times slower. The absorbed damage wears it down (it looks darker and more cracked) and after 40 absorbed damage it shatters. 45 s cooldown.
+  - *Stone Fists* (toggle): stone gauntlets on both hands (also in first person). Left click punches: right hook, left hook, uppercut finisher that lifts the target (3-hit combo). Holding left click raises the fists as a block: hits from the front lose 70 % of their damage while it drains stamina. Toggled off, the rock falls from the arms to the ground.
+  - *Dust Veil* (toggle): a stomp and a sweep of the arms kick up a big dust cloud (radius 9, 6 high). Every other player inside sees no further than 3 blocks (thick dust fog) and everyone inside loses their name tag; the bender sees the cloud too but with an outline around everyone in it (only on the bender's screen). Toggled off, the cloud is torn apart and thins out. 60 s cooldown.
+  - *Sky Crash* (tap): arms reach to the sky and pull down; a dust ring marks the spot you look at (up to 40 blocks) for everyone, and a huge boulder falls out of the sky onto it. Direct hit: heavy damage; everyone within 6 blocks is thrown back and hurt a little; dust rings, rubble and a crater (with griefing on). 45 s cooldown.
+  - *Earth Wave* (toggle): the ground under you heaves into a rolling wave of rocks you ride: much faster, steps up 1.6 blocks, no fall damage. Anyone it runs into takes damage and a big knockback. Cannot be started in water and collapses when you end up in water.
+- **Temporary blocks** (walls, non-permanent pillars) are tracked in saved data: they only go into air, still water or replaceable plants (never over a real block), cannot be mined by players or broken by other bending, are removed when the server stops, and anything left after a crash is removed on the next start.
+- **Damage reduction** (Stone Armor, Stone Fists block) works on every hit through one hook in `LivingEntity.hurtServer`, so ordinary attacks, arrows and all bending are reduced the same way.
+- **3D visuals**: lumpy boulders (rising, floating, tumbling in flight, plummeting from the sky), the stone armour suit and stone gauntlets drawn as body layers for every viewer, the rolling wave of rocks under an Earth Wave rider, flying and falling rock chunks (armour and gauntlets falling off, shattered boulders), dust rings on impacts and the Sky Crash target ring, and a churning dust cloud. Original rock and dust textures; rock is lit by the world (dark at night and in caves). Debris particles use the real block of the ground (grass, sand, deepslate ...).
+- **23 animations** (`data/avatarbending/bending_animation/earth/`): wind-up, release frame and recovery; start → loop → end for Stone Wall, Rising Pillar and Earth Wave; on/off for the toggles; the fist combo strikes and the block play on the overlay channel over the guard loop.
+- **Sounds**: 27 synthesized earth placeholders plus 14 vanilla layers (stone, deepslate, basalt, tuff, sand, iron golem, ravager steps, mace smashes) in 24 cues; loops for the Earth Wave, the dust cloud and the falling Sky Crash boulder. See `SOUNDS.md`.
+- **Achievement**: "Skyscraper" (a Rising Pillar more than 100 blocks high) is active.
+- Config: every number in `abilities.earth.*`, plus `earth.tempBlockBlock` (the pillar block and fallback material, stone) and `earth.blockHardnessLimit`.
+
+**Animations:** all 23 earth animations — implemented, not visually verified.
+
+**Sounds:** all earth sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- Water against earth (earth walls stopping water waves) is automatic once water exists (phase 7): the wall is made of real blocks.
+- Stone Fists in first person: the gauntlet is drawn on the visible (right) arm only, like vanilla's first-person hand.
+- The dust fog, hidden name tags and the outline are drawn on each client from the synced cloud; I could not check them on a real screen.
+
+**Deviations**
+
+- Stone Wall and non-permanent earth are made from the ground's own material; Rising Pillar is always stone (the spec says "a solid stone pillar"; block in config).
+- Rising Pillar stays in the world when `mobGriefing` and `world.bendingGriefing` allow it (config `permanent`); otherwise it crumbles away 2 s after release.
+- Stone Armor also ends after 2 minutes (config `maxTicks`) and drains a little stamina per second, so it cannot be worn forever.
+- Stone Fists block reduces frontal hits by 70 % instead of blocking them completely (holding block would otherwise make an earthbender untouchable from the front).
+- Temporary earth replaces short plants and snow layers in its way; when it goes, the spot becomes air (the plant is not put back).
+- Dust Veil's cloud stays where it was raised (config `followsBender` makes it follow) and lasts at most 30 s.

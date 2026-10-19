@@ -1,0 +1,116 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Fists guard (loop): heavy fists up in a boxer's guard, a slow bounce.",
+  "length": 24,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -65,
+          -22,
+          10
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          -62,
+          -24,
+          8
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -62,
+          24,
+          -8
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -65,
+          22,
+          -10
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          -62,
+          24,
+          -8
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -26,
+          -7,
+          5
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      }
+    ]
+  }
+}

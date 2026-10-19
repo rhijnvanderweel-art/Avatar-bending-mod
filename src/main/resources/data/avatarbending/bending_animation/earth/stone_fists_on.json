@@ -1,0 +1,144 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Fists on: both fists punch down towards the ground, the rock jumps up around them, then they come up into a boxer's guard ('ready').",
+  "length": 10,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "ready": 10
+  },
+  "cues": {
+    "start": "earth.fists_on"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -10,
+          0,
+          10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          24,
+          0,
+          8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -62,
+          -24,
+          8
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -10,
+          0,
+          -10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          24,
+          0,
+          -8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -62,
+          24,
+          -8
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          16,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          10,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -24,
+          -8,
+          4
+        ]
+      }
+    ]
+  }
+}

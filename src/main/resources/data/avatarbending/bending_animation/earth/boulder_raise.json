@@ -1,0 +1,251 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Boulder Throw raise: the right knee lifts, the foot stomps the ground ('release': the boulder bursts up), then both hands lift palms-up to raise it.",
+  "length": 16,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 7
+  },
+  "cues": {
+    "release": "earth.stomp"
+  },
+  "bones": {
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -70,
+          0,
+          5
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          6,
+          0,
+          4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          6,
+          0,
+          -3
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          8,
+          0,
+          -4
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          12,
+          0,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -20,
+          0,
+          30
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          10,
+          0,
+          20
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -70,
+          -8,
+          12
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -40,
+          0,
+          6
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -20,
+          0,
+          -30
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          10,
+          0,
+          -20
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -70,
+          8,
+          -12
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -40,
+          0,
+          -6
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          6,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -30,
+          -4,
+          4
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

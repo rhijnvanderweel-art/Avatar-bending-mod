@@ -1,6 +1,8 @@
 package com.avatarbending.ability.earth;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,7 +33,7 @@ public final class EarthCombat {
 
 	/**
 	 * The block an earthbender pulls up from the ground below: dirt from grass and dirt, sandstone from sand, the stone
-	 * itself from natural stone, otherwise the configured block (stone).
+	 * itself from natural stone, otherwise the configured block ({@link #configuredBlock()}).
 	 */
 	public static BlockState material(BlockState ground) {
 		if (ground.is(Blocks.GRASS_BLOCK) || ground.is(BlockTags.DIRT)) return Blocks.DIRT.defaultBlockState();
@@ -43,7 +45,14 @@ public final class EarthCombat {
 				|| ground.is(Blocks.SANDSTONE) || ground.is(Blocks.RED_SANDSTONE) || ground.is(Blocks.CALCITE)) {
 			return ground.getBlock().defaultBlockState();
 		}
-		return Blocks.STONE.defaultBlockState();
+		return configuredBlock();
+	}
+
+	/** The block of config {@code earth.tempBlockBlock} (stone): earth from unknown ground and every Rising Pillar. */
+	public static BlockState configuredBlock() {
+		Identifier id = Identifier.tryParse(BendingConfig.get().s("earth.tempBlockBlock"));
+		Block block = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
+		return block == null || block == Blocks.AIR ? Blocks.STONE.defaultBlockState() : block.defaultBlockState();
 	}
 
 	/** Top of the solid ground at or below {@code from} (searching {@code depth} blocks down), or null. */

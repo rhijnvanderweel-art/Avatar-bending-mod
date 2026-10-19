@@ -136,6 +136,52 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:lightning.v_charge` | Vanilla layer: respawn anchor charge | 0.5 | 1 ± 0.05 | vanilla `block/respawn_anchor/charge1`, vanilla `block/respawn_anchor/charge2`, vanilla `block/respawn_anchor/charge3` | implemented, not heard |
 | `avatarbending:lightning.v_deplete` | Vanilla layer: respawn anchor deplete | 0.5 | 1 ± 0.05 | vanilla `block/respawn_anchor/deplete1`, vanilla `block/respawn_anchor/deplete2` | implemented, not heard |
 
+## Earth
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:earth.stomp` | Earthbending stomp (Boulder Throw raise, Rising Pillar, Earth Wave start) | 0.85 | 1 ± 0.05 | synth `earth/stomp` | implemented, not heard |
+| `avatarbending:earth.wall_rise` | Stone Wall rises out of the ground | 0.9 | 1 ± 0.05 | synth `earth/wall_rise` | implemented, not heard |
+| `avatarbending:earth.wall_crumble` | Stone Wall crumbles back (top down) | 0.8 | 1 ± 0.05 | synth `earth/wall_crumble` | implemented, not heard |
+| `avatarbending:earth.boulder_throw` | A raised boulder is thrown | 0.85 | 1 ± 0.05 | synth `earth/boulder_throw` | implemented, not heard |
+| `avatarbending:earth.boulder_impact` | A thrown boulder hits and shatters | 0.95 | 1 ± 0.05 | synth `earth/boulder_impact` | implemented, not heard |
+| `avatarbending:earth.boulder_fall` | Sky Crash boulder falling (client loop on the boulder) | 0.8 | 1 ± 0.05 | synth `earth/boulder_fall` | implemented, not heard |
+| `avatarbending:earth.pillar_start` | Rising Pillar starts pushing up | 0.85 | 1 ± 0.05 | synth `earth/pillar_start` | implemented, not heard |
+| `avatarbending:earth.pillar_stop` | Rising Pillar stops (released or full height) | 0.75 | 1 ± 0.05 | synth `earth/pillar_stop` | implemented, not heard |
+| `avatarbending:earth.armor_on` | Stone Armor forms around the bender | 0.8 | 1 ± 0.05 | synth `earth/armor_on` | implemented, not heard |
+| `avatarbending:earth.armor_off` | Stone Armor taken off | 0.7 | 1 ± 0.05 | synth `earth/armor_off` | implemented, not heard |
+| `avatarbending:earth.armor_break` | Stone Armor broken by damage | 0.9 | 1 ± 0.05 | synth `earth/armor_break` | implemented, not heard |
+| `avatarbending:earth.fists_on` | Stone Fists form on the hands | 0.7 | 1 ± 0.05 | synth `earth/fists_on` | implemented, not heard |
+| `avatarbending:earth.fists_off` | Stone Fists crumble off | 0.6 | 1 ± 0.05 | synth `earth/fists_off` | implemented, not heard |
+| `avatarbending:earth.fists_block` | Stone Fists raised to block | 0.7 | 1 ± 0.05 | synth `earth/fists_block` | implemented, not heard |
+| `avatarbending:earth.fists_blocked` | A hit is stopped by the stone gauntlets | 0.8 | 1 ± 0.05 | synth `earth/fists_blocked` | implemented, not heard |
+| `avatarbending:earth.fist_swing` | A stone fist punch swings | 0.7 | 1 ± 0.05 | synth `earth/fist_swing` | implemented, not heard |
+| `avatarbending:earth.fist_hit` | A stone fist punch hits | 0.85 | 1 ± 0.05 | synth `earth/fist_hit` | implemented, not heard |
+| `avatarbending:earth.fist_finisher` | Stone Fists combo finisher hits | 0.95 | 1 ± 0.05 | synth `earth/fist_finisher` | implemented, not heard |
+| `avatarbending:earth.dust_on` | Dust Veil kicks up the cloud | 0.85 | 1 ± 0.05 | synth `earth/dust_on` | implemented, not heard |
+| `avatarbending:earth.dust_off` | Dust Veil disperses | 0.7 | 1 ± 0.05 | synth `earth/dust_off` | implemented, not heard |
+| `avatarbending:earth.dust_loop` | Dust cloud standing (client loop on the cloud) | 0.45 | 1 ± 0.05 | synth `earth/dust_loop` | implemented, not heard |
+| `avatarbending:earth.sky_call` | Sky Crash: the bender calls a boulder down | 0.9 | 1 ± 0.05 | synth `earth/sky_call` | implemented, not heard |
+| `avatarbending:earth.sky_crash` | Sky Crash boulder lands | 1 | 1 ± 0.05 | synth `earth/sky_crash` | implemented, not heard |
+| `avatarbending:earth.wave_start` | Earth Wave rises under the bender | 0.9 | 1 ± 0.05 | synth `earth/wave_start` | implemented, not heard |
+| `avatarbending:earth.wave_loop` | Riding the Earth Wave (client loop on the bender) | 0.6 | 1 ± 0.05 | synth `earth/wave_loop` | implemented, not heard |
+| `avatarbending:earth.wave_hit` | The Earth Wave knocks someone over | 0.8 | 1 ± 0.05 | synth `earth/wave_hit` | implemented, not heard |
+| `avatarbending:earth.wave_end` | Earth Wave settles | 0.7 | 1 ± 0.05 | synth `earth/wave_end` | implemented, not heard |
+| `avatarbending:earth.v_stone` | Vanilla layer: stone dig | 0.7 | 1 ± 0.05 | vanilla `dig/stone1`, vanilla `dig/stone2`, vanilla `dig/stone3`, vanilla `dig/stone4` | implemented, not heard |
+| `avatarbending:earth.v_stone_step` | Vanilla layer: stone step | 0.6 | 1 ± 0.05 | vanilla `step/stone1`, vanilla `step/stone2`, vanilla `step/stone3`, vanilla `step/stone4`, vanilla `step/stone5`, vanilla `step/stone6` | implemented, not heard |
+| `avatarbending:earth.v_deepslate` | Vanilla layer: deepslate break | 0.7 | 1 ± 0.05 | vanilla `block/deepslate/break1`, vanilla `block/deepslate/break2`, vanilla `block/deepslate/break3`, vanilla `block/deepslate/break4` | implemented, not heard |
+| `avatarbending:earth.v_deepslate_place` | Vanilla layer: deepslate place | 0.7 | 1 ± 0.05 | vanilla `block/deepslate/place1`, vanilla `block/deepslate/place2`, vanilla `block/deepslate/place3`, vanilla `block/deepslate/place4`, vanilla `block/deepslate/place5`, vanilla `block/deepslate/place6` | implemented, not heard |
+| `avatarbending:earth.v_basalt` | Vanilla layer: basalt break | 0.7 | 1 ± 0.05 | vanilla `block/basalt/break1`, vanilla `block/basalt/break2`, vanilla `block/basalt/break3`, vanilla `block/basalt/break4`, vanilla `block/basalt/break5` | implemented, not heard |
+| `avatarbending:earth.v_tuff` | Vanilla layer: tuff break | 0.7 | 1 ± 0.05 | vanilla `block/tuff/break1`, vanilla `block/tuff/break2`, vanilla `block/tuff/break3`, vanilla `block/tuff/break4`, vanilla `block/tuff/break5` | implemented, not heard |
+| `avatarbending:earth.v_sand` | Vanilla layer: blowing desert sand | 0.6 | 1 ± 0.05 | vanilla `block/sand/sand1`, vanilla `block/sand/sand2`, vanilla `block/sand/sand3`, vanilla `block/sand/sand4`, vanilla `block/sand/sand5`, vanilla `block/sand/sand6` | implemented, not heard |
+| `avatarbending:earth.v_golem_hit` | Vanilla layer: iron golem attack | 0.6 | 1 ± 0.05 | vanilla `mob/irongolem/throw` | implemented, not heard |
+| `avatarbending:earth.v_golem_damage` | Vanilla layer: iron golem hurt (cracking) | 0.6 | 1 ± 0.05 | vanilla `mob/irongolem/damage1`, vanilla `mob/irongolem/damage2` | implemented, not heard |
+| `avatarbending:earth.v_golem_repair` | Vanilla layer: iron golem repaired | 0.6 | 1 ± 0.05 | vanilla `mob/irongolem/repair` | implemented, not heard |
+| `avatarbending:earth.v_heavy_step` | Vanilla layer: ravager step | 0.7 | 1 ± 0.05 | vanilla `mob/ravager/step1`, vanilla `mob/ravager/step2`, vanilla `mob/ravager/step3`, vanilla `mob/ravager/step4`, vanilla `mob/ravager/step5` | implemented, not heard |
+| `avatarbending:earth.v_smash` | Vanilla layer: mace ground smash | 0.7 | 1 ± 0.05 | vanilla `item/mace/smash_ground1`, vanilla `item/mace/smash_ground2`, vanilla `item/mace/smash_ground3`, vanilla `item/mace/smash_ground4` | implemented, not heard |
+| `avatarbending:earth.v_smash_heavy` | Vanilla layer: heavy mace smash | 0.8 | 1 ± 0.05 | vanilla `item/mace/smash_ground_heavy` | implemented, not heard |
+| `avatarbending:earth.v_smash_air` | Vanilla layer: mace swing | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_air1`, vanilla `item/mace/smash_air2`, vanilla `item/mace/smash_air3` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -195,3 +241,27 @@ and the subtitle strings). One line per sound event and per cue.
 | `lightning.redirect` | Redirect catches and sends a bolt | `lightning.redirect` × 1, 1, +0; `lightning.v_charge` × 0.5, 1.8, +0 | implemented, not heard |
 | `lightning.fizzle` | Lightning Strike fizzles | `lightning.fizzle` × 1, 1, +0; `fire.v_fizz` × 0.3, 1.8, +0 | implemented, not heard |
 | `lightning.stunned` | Failed Redirect stuns the bender | `lightning.stunned` × 1, 1, +0; `lightning.v_deplete` × 0.5, 1.4, +0 | implemented, not heard |
+| `earth.stomp` | Earthbending stomp | `earth.stomp` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.8, +0 | implemented, not heard |
+| `earth.wall_rise` | Stone Wall rises | `earth.wall_rise` × 1, 1, +0; `earth.v_deepslate_place` × 0.6, 0.7, +0; `earth.v_deepslate_place` × 0.5, 0.8, +4; `earth.v_stone` × 0.4, 0.7, +8 | implemented, not heard |
+| `earth.wall_crumble` | Stone Wall crumbles | `earth.wall_crumble` × 1, 1, +0; `earth.v_stone` × 0.6, 0.9, +0; `earth.v_tuff` × 0.5, 0.8, +5 | implemented, not heard |
+| `earth.boulder_throw` | Boulder thrown (release frame) | `earth.boulder_throw` × 1, 1, +0; `earth.v_golem_hit` × 0.5, 0.9, +0 | implemented, not heard |
+| `earth.boulder_impact` | Boulder hits | `earth.boulder_impact` × 1, 1, +0; `earth.v_smash` × 0.6, 0.9, +0; `earth.v_basalt` × 0.6, 0.8, +2 | implemented, not heard |
+| `earth.pillar_start` | Rising Pillar starts | `earth.pillar_start` × 1, 1, +0; `earth.v_deepslate_place` × 0.6, 0.7, +0 | implemented, not heard |
+| `earth.pillar_stop` | Rising Pillar stops | `earth.pillar_stop` × 1, 1, +0; `earth.v_stone_step` × 0.6, 0.6, +0 | implemented, not heard |
+| `earth.armor_on` | Stone Armor on | `earth.armor_on` × 1, 1, +0; `earth.v_golem_repair` × 0.5, 0.8, +6; `earth.v_stone` × 0.4, 1.1, +3 | implemented, not heard |
+| `earth.armor_off` | Stone Armor off | `earth.armor_off` × 1, 1, +0; `earth.v_tuff` × 0.5, 1, +2 | implemented, not heard |
+| `earth.armor_break` | Stone Armor broken | `earth.armor_break` × 1, 1, +0; `earth.v_golem_damage` × 0.6, 0.9, +0; `earth.v_basalt` × 0.5, 1, +2 | implemented, not heard |
+| `earth.fists_on` | Stone Fists on | `earth.fists_on` × 1, 1, +0; `earth.v_stone` × 0.4, 1.2, +4 | implemented, not heard |
+| `earth.fists_off` | Stone Fists off | `earth.fists_off` × 1, 1, +0; `earth.v_tuff` × 0.4, 1.2, +0 | implemented, not heard |
+| `earth.fists_block` | Stone Fists block raised | `earth.fists_block` × 1, 1, +0; `earth.v_stone_step` × 0.5, 1.1, +0 | implemented, not heard |
+| `earth.fists_blocked` | A hit lands on the raised stone fists | `earth.fists_blocked` × 1, 1, +0; `earth.v_golem_damage` × 0.4, 1.2, +0 | implemented, not heard |
+| `earth.fist_swing` | Stone fist punch swings | `earth.fist_swing` × 1, 1, +0; `earth.v_smash_air` × 0.3, 1.2, +0 | implemented, not heard |
+| `earth.fist_hit` | Stone fist punch hits | `earth.fist_hit` × 1, 1, +0; `earth.v_golem_hit` × 0.4, 1.2, +0 | implemented, not heard |
+| `earth.fist_finisher` | Stone Fists combo finisher hits | `earth.fist_finisher` × 1, 1, +0; `earth.v_smash` × 0.7, 1, +0; `earth.v_basalt` × 0.5, 0.9, +2 | implemented, not heard |
+| `earth.dust_on` | Dust Veil cloud kicked up | `earth.dust_on` × 1, 1, +0; `earth.v_sand` × 0.6, 0.9, +0; `earth.v_heavy_step` × 0.4, 0.7, +0 | implemented, not heard |
+| `earth.dust_off` | Dust Veil disperses | `earth.dust_off` × 1, 1, +0; `earth.v_sand` × 0.5, 1.1, +0 | implemented, not heard |
+| `earth.sky_call` | Sky Crash: boulder called | `earth.sky_call` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0 | implemented, not heard |
+| `earth.sky_crash` | Sky Crash boulder lands | `earth.sky_crash` × 1, 1, +0; `earth.v_smash_heavy` × 0.9, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +0; `earth.v_basalt` × 0.7, 0.7, +3; `earth.v_deepslate` × 0.6, 0.6, +6 | implemented, not heard |
+| `earth.wave_start` | Earth Wave starts | `earth.wave_start` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0; `earth.v_deepslate_place` × 0.5, 0.6, +3 | implemented, not heard |
+| `earth.wave_hit` | Earth Wave knocks someone over | `earth.wave_hit` × 1, 1, +0; `earth.v_stone` × 0.5, 0.8, +0 | implemented, not heard |
+| `earth.wave_end` | Earth Wave settles | `earth.wave_end` × 1, 1, +0; `earth.v_stone_step` × 0.5, 0.7, +2 | implemented, not heard |

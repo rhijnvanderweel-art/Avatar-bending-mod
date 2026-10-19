@@ -436,3 +436,11 @@ Defaults chosen where the spec or brief left room (I may change any of these on 
 36. **Inferno Blast (Noon)**: a 40-block cone, 20 wide at the end, whose destruction front advances 2 blocks per tick through the block queue; 60 s cooldown so it stays special.
 37. **Rising Slash** follows the ground height and cuts 2 blocks deep with a sway and a lean, so the cut looks like a knife mark; it ends at cliffs it cannot climb.
 38. **Air feeds fire**: a burning target hit by an air ability burns `air.feedsFireTicks` (60) ticks longer.
+39. **Earth material**: earth rises as the ground's own material (dirt from grass and dirt, sandstone from sand, cobblestone from gravel, the stone itself from natural stone), otherwise `earth.tempBlockBlock` (stone). Rising Pillar is always that block.
+40. **Temporary earth blocks** are real blocks placed only into air, still water or replaceable plants and snow layers (the spot goes back to air or water afterwards), tracked in saved data, unbreakable by players and by other bending, removed on release, on server stop and after a crash on the next start.
+41. **Boulder Throw** keeps the ability active while the boulder floats (one boulder at a time); left click within 16 blocks and 30° of the aim throws it along the look direction; the 2 s cooldown starts once it is thrown or has sunk back.
+42. **Stone Armor** takes 65 % off every hit (bending or not, one hook in `LivingEntity.hurtServer`); the absorbed part counts against 40 armour health; speed × 0.25; 2 min limit; 45 s cooldown.
+43. **Stone Fists** combo: 4.5 / 4.5 / 6.5 damage, the finisher lifts; a strike every 7 ticks, the combo resets after 26 ticks without a strike; holding block takes 70 % off hits from the front at 0.15 stamina per tick.
+44. **Dust Veil** is drawn per client from a synced cloud entity: fog at 3 blocks for players inside except the owner, name tags hidden for everyone inside, an outline (the vanilla glowing outline, on the owner's client only) around everyone inside.
+45. **Sky Crash** drops from 28 blocks above the target; direct hit within 1.8 blocks: 16 damage; splash 5 damage with knockback within 6 blocks; crater radius 3 through the block queue (hardness up to 4).
+46. **Earth Wave**: speed +140 %, step height 1.6, no fall damage while riding and for 2 s after; 6 damage and a big knockback once per second per target.

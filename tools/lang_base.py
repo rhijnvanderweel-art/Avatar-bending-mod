@@ -32,6 +32,8 @@ L["entity.avatarbending.air_projectile"] = "Wind Blast"
 L["entity.avatarbending.twister"] = "Twister"
 L["entity.avatarbending.tailwind"] = "Tailwind"
 L["entity.avatarbending.fire_projectile"] = "Fire Blast"
+L["entity.avatarbending.earth_boulder"] = "Boulder"
+L["entity.avatarbending.dust_cloud"] = "Dust Cloud"
 L["element.avatarbending.fire.desc"] = (
     "Power and drive. Firebenders hit hard and fast with fireballs, flames and blades of fire. Ember Skin: "
     "flames and lava cannot burn you. The sun at its highest fuels your greatest attack, and the most skilled "

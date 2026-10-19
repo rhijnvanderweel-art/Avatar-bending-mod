@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.boulder_throw",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_golem_hit",
+      "volume": 0.5,
+      "pitch": 0.9,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}
