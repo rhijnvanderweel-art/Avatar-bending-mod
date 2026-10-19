@@ -1,0 +1,418 @@
+# Avatar Bending — Implementation Plan
+
+Mod id: `avatarbending` · Root package: `com.avatarbending` · Target: **Minecraft 26.3, Fabric**
+
+This document is the source of truth for architecture and decisions. Read it together with `IMAGES.md` (reference images), `PROGRESS.md` (state of each phase), `TESTING.md` (what to check in-game), `SOUNDS.md` and `ASSETS_TODO.md`.
+
+---
+
+## 1. Toolchain (verified 2026-10-19)
+
+Verified from Fabric's own sources (the `26.3` branches of `FabricMC/fabric-api` and `FabricMC/fabric-example-mod` on GitHub), not from memory:
+
+| Piece | Version | Source |
+|---|---|---|
+| Minecraft | `26.3` (released September 2026, "Wilderness Bound") | fabric-example-mod `26.3` branch |
+| Fabric Loader | `0.19.5` | fabric-example-mod `gradle.properties` |
+| Fabric Loom | `1.18-SNAPSHOT`, plugin id `net.fabricmc.fabric-loom` | fabric-example-mod `build.gradle` |
+| Fabric API | `0.164.0+26.3` (released 2026-10-19; `0.163.0+26.3` is what the template pins) | fabric-api GitHub releases + `26.3` branch `gradle.properties` |
+| Java | **25** (`options.release = 25`) | both repos |
+| Gradle | `9.7.1` wrapper (Fabric API itself builds with 9.6.0) | fabric-example-mod wrapper |
+| Mappings | **none**. Minecraft 26.x ships unobfuscated, so code uses Mojang's own names directly. There is no Yarn/`mappings` line any more. | fabric-example-mod `build.gradle` has no mappings dependency |
+
+API changes in 26.x that matter for this mod (seen in the Fabric API 26.3 sources and test mods):
+
+- `ResourceLocation` is now `net.minecraft.resources.Identifier`.
+- GUI drawing goes through `GuiGraphicsExtractor` and `extractRenderState(...)` / `extractContents(...)` (no `GuiGraphics.render` any more). HUD elements are registered with `HudElementRegistry` relative to `VanillaHudElements`.
+- Input uses SDL3 scancodes (`SDLScancode.SDL_SCANCODE_R`), not GLFW key codes. Key mappings take a `KeyMapping.Category` registered by `Identifier`.
+- Players render through `AvatarRenderer` / `AvatarRenderState` (`Avatar` is the shared base of `Player` and `Mannequin`). Entity renderers use render states and `submit(state, poseStack, SubmitNodeCollector, CameraRenderState)`.
+- Fabric's `FabricRenderState` + `RenderStateDataKey` let us attach our own data to any vanilla render state.
+- Game rules are registry entries built with `GameRuleBuilder` and lowercase `Identifier`s.
+- Data attachments (`AttachmentRegistry`) support persistence, `copyOnDeath`, and built-in client sync with `AttachmentSyncPredicate` (`all`, `targetOnly`, `allButTarget`).
+
+### Libraries considered
+
+| Library | 26.3? | Decision |
+|---|---|---|
+| GeckoLib | No 26.3 build found (newest builds found target 26.2). Its maven (Cloudsmith) is also unreachable from the build container. | **Not used.** NPCs and effect entities use vanilla entity models with our own keyframe/procedural animation. |
+| Player Animation Library (PAL) | Its `main` branch declares 26.3 (`1.2.8`), release not verifiable. Player-only (cannot animate our NPC benders), extra download for every player, hosted on `repo.redlance.org`. | **Not used.** We write a small pose layer (see §7) that works on any `HumanoidModel`, so players and NPC benders share the exact same animations. |
+| Dynamic lights mods | Not needed | Temporary `minecraft:light` blocks with guaranteed cleanup (§13). |
+
+No third-party runtime dependency other than Fabric API. Players only install Fabric Loader, Fabric API and this mod.
+
+### Build environment blocker (container only)
+
+The cloud container this was developed in can reach Gradle, Maven Central and GitHub, but its network policy **denies** `maven.fabricmc.net`, `piston-meta.mojang.com`, `piston-data.mojang.com`, `libraries.minecraft.net` and `resources.download.minecraft.net`. Loom needs those to download Minecraft 26.3, Fabric Loader and Fabric API, so `./gradlew build` cannot run there until those hosts are allowed. On a normal PC with internet the build works as usual.
+
+**Workaround in use:** every push runs `./gradlew build` on GitHub Actions (`.github/workflows/build.yml`, full internet access there), and a helper workflow on the scratch branch `ci-inspect` prints real 26.3 class signatures (`tools/ci/inspect.sh`) so code is written against the actual API, not from memory. A phase only counts as done when its commit builds green on Actions.
+
+---
+
+## 2. Architecture
+
+```
+            CLIENT (input, HUD, screens, rendering, client-side FX)                SERVER (all game logic)
+ ┌───────────────────────────────────────────────────┐          ┌──────────────────────────────────────────────────┐
+ │ InputHandler ── AbilityInputC2S ─────────────────────────────▶│ AbilityRunner (validates, starts, ticks, ends)   │
+ │ Screens (element, skill tree, minigame, dialogue)  │          │  ├─ BenderData (attachment, saved per player)     │
+ │ FightingHud (ability bar, stamina, vertical hotbar)│◀─ sync ──│  ├─ Cooldowns, Stamina, Exp, BurnOut            │
+ │ PoseLayer (animations on every HumanoidModel)      │◀─ AnimPlayS2C (anim id, start tick, seed, target)  │
+ │ Effect entity renderers (interpolated)             │◀─ vanilla entity tracking ──── Effect entities       │
+ │ FxPlayer (particles from release frames)           │◀─ FxS2C (fx id, pos, dir, seed, color)               │
+ │ Sounds: vanilla sound packets (positional)         │◀─ level.playSound for every layer of a cue           │
+ └───────────────────────────────────────────────────┘          └──────────────────────────────────────────────────┘
+```
+
+Rules:
+
+1. **Server-authoritative.** All checks (unlocked, cooldown, stamina, burn-out, water source, fighting mode) and all effects (damage, knockback, block changes, status effects) happen on the server. The client only sends intent ("slot 3, right click pressed") and renders.
+2. **Same code for players and NPCs.** Abilities talk to a `Bender` interface, not to `ServerPlayer`. `PlayerBender` wraps a player (input from packets); `NpcBender` wraps a `BenderNpcEntity` (input from AI goals). Both have stamina, cooldowns and active-ability state from the same classes.
+3. **Everything tunable is in one file**: `config/avatarbending.json` (§12). Code reads numbers through typed config keys. The defaults ship inside the jar (`avatarbending_defaults.json`) and are written to the config folder on first start.
+4. **Singleplayer just works.** Singleplayer is an integrated server, so the same path is used. LAN/Essential/dedicated servers need the mod on both sides.
+
+---
+
+## 3. Package layout
+
+```
+com.avatarbending
+├─ AvatarBending                     main initializer (common)
+├─ registry/                         ModItems, ModEntities, ModEffects, ModSounds, ModDamageTypes, ModGameRules,
+│                                    ModCriteria, ModAttachments, ModParticles, ModBlocks, ModDimensions
+├─ config/                           BendingConfig (load/save/sync), ConfigKeys, ClientSection
+├─ bender/                           Element, Bender (interface), PlayerBender, NpcBender, BenderData (+codecs),
+│                                    PublicBenderState (synced to all), Stamina, Cooldowns, BendingExp, Advantages
+├─ ability/                          Ability (interface), AbilityDef, AbilityRegistry, AbilityRunner, ActiveAbility,
+│                                    AbilityContext, InputAction, ActivationType, Conditions (moon/noon), Modifiers
+│  ├─ air/ water/ fire/ earth/ lightning/ blood/   one class per ability
+├─ avatar/                           AvatarSlots (slot→choice mapping), AvatarState, AdvantageRules
+├─ water/                            WaterSourceFinder (range + line of sight / air connection), WaterskinSource
+├─ combat/                           BendingDamage (armor-ignoring damage), Knockback, Shields (block/absorb rules),
+│                                    WetEffect, FreezeManager, BloodbendControl
+├─ world/                            BlockDestructionQueue (spread over ticks), TempLightManager, TimeConditions,
+│                                    StructureTriggers, MeditationTracker, SpiritWorldManager
+├─ entity/                           effect entities (GustEntity, WaveEntity, BoulderEntity, IceSpikeEntity, FireSlashEntity...),
+│                                    npc/ (BenderNpcEntity, goals), spirit/ (TuiLaFishEntity, SpiritFishEntity)
+├─ item/                             WaterskinItem, WindStaffItem, ScrollItem(s)
+├─ net/                              payload records + StreamCodecs, ServerNetworking
+├─ anim/                             AnimationDef (shared data), AnimationLoader (datapack), AnimationSync, timing helpers
+├─ sound/                            SoundCue (layered sounds), SoundCueLoader, BendingSounds (play helpers), LoopTracker
+├─ advancement/                      BendingTrigger (custom criterion), AdvancementHooks
+├─ command/                          /element, /max, /bending ... debug tree
+└─ mixin/                            server-side mixins (damage, fall, glide, suffocation, input relay)
+
+com.avatarbending.client             (client source set, `src/client`)
+├─ AvatarBendingClient               client initializer
+├─ input/                            KeyMappings, FightingInput (click interception), SubHotbarInput, BloodbendInput
+├─ hud/                              FightingHud, StaminaBar, VerticalHotbar, SubHotbar, CooldownOverlay
+├─ screen/                           ElementSelectScreen, SkillTreeScreen (+ tabs), MinigameScreen, SpiritDialogueScreen,
+│                                    widgets (PixelButton, AbilityIcon, InfoPanel)
+├─ anim/                             PoseLayer, AnimationPlayer, Easing, first-person arm hook
+├─ render/                           effect entity renderers, NPC renderer, ice shell, stone armor/fists layers,
+│                                    avatar-state eye glow layer, dust veil outline, wet drips
+├─ fx/                               FxPlayer (particles by id), quality scaling, distance culling
+├─ sound/                            client loop sounds (follow bender), UI sounds, dialogue blips
+└─ mixin/                            client mixins (HumanoidModel pose, hotbar hide, click interception, sound options)
+```
+
+Resources:
+
+```
+src/main/resources/
+  fabric.mod.json, avatarbending.mixins.json, avatarbending_defaults.json
+  data/avatarbending/
+    bending_animation/*.json        one animation definition per ability/action (datapack, synced to clients)
+    sound_cue/*.json                layered sound cues (datapack)
+    advancement/bending/*.json      the 24 achievements
+    damage_type/*.json              armor-ignoring damage types
+    tags/damage_type/*.json         bypasses_armor, bypasses_enchantments, ... (names verified against 26.3 at build time)
+    structure/*.nbt                 generated by tools/gen_structures.py
+    worldgen/structure/, worldgen/structure_set/, worldgen/template_pool/, worldgen/biome/ (spirit world)
+    dimension/spirit_world.json, dimension_type/spirit_world.json
+    loot_table/chests/*.json        Hama's chest, Iroh's chest (30% lightning scroll)
+    tags/worldgen/biome/has_structure/*.json
+  assets/avatarbending/
+    lang/en_us.json, sounds.json, sounds/**.ogg (synthesized placeholders)
+    textures/** (generated placeholders), models/**, items/** (item model definitions)
+src/client/resources/avatarbending.client.mixins.json
+tools/                              gen_textures.py, gen_sounds.py, gen_structures.py, nbt.py (Python 3 + Pillow + numpy, ffmpeg)
+```
+
+---
+
+## 4. Data storage (per player)
+
+Two Fabric data attachments on the player:
+
+| Attachment | Persistent | Synced to | Contents |
+|---|---|---|---|
+| `avatarbending:bender` (`BenderData`) | yes, `copyOnDeath` | the player only (`targetOnly`) | element, blueFire, bendingExp, unlocked abilities, avatar slot choices, layout (which ability sits in which of the 7 slots, sub-hotbar), per-slot keybinds, learned advantages (moon, sun), sub-elements (lightning, blood), avatar-state cooldown end (game time), achievement counters (scooter distance etc.) |
+| `avatarbending:runtime` (`RuntimeState`) | yes (cooldowns and stamina survive relog), `copyOnDeath` for cooldowns | the player only | stamina, regen delay, cooldown end times per ability (absolute game time), fighting mode flag, selected slot, sub-hotbar active |
+| `avatarbending:public` (`PublicBenderState`) | no (rebuilt from the two above) | **everyone tracking the entity** (`all`) | element, blueFire, fightingMode, avatarState active, active toggles (whip, daggers, fists, armor, spikes count), frozen, wet, puppet-controlled. Only what other clients need to draw the bender correctly. |
+
+NPC benders use the same `RuntimeState` and `PublicBenderState` types (attached to the mob). They never get `BenderData`; their element and ability whitelist come from the entity type and config.
+
+Cooldowns use absolute **game time** so they keep counting while a player is logged out (`/bending debug cooldowns reset` clears them). Stamina is saved as-is.
+
+---
+
+## 5. Elements, slots and input
+
+### Fighting hotbar layout (decision)
+
+There are 7 ability slots. **Slot 1 is the element's permanent base slot** and cannot be changed or toggled off; it holds the (P\*) click abilities: *tap* right click and *hold* right click are two different abilities in that slot. This matches the avatar spec, where avatar ability 1 is "ability 1 and 2" of the main element.
+
+| Element | Slot 1: tap right click | Slot 1: hold right click | Other permanent triggers | Abilities for slots 2–7 (chosen in the toggle tab) |
+|---|---|---|---|---|
+| Air | 1 Gust | 2 Vortex Beam | – | 3–9 (7 abilities for 6 slots: pick 6) |
+| Water | – | 2 Tide Shield | 1 Water Spout: double-jump in a big body of water, works in any slot | 3–7 (5 abilities, 6 slots: one stays empty) |
+| Fire | 1 Fireball | 2 Flame Stream | – | 3–8 (exactly 6) |
+| Earth | – (tap does nothing) | 1 Stone Wall | – | 2–8 (7 abilities for 6 slots: pick 6) |
+| Avatar | main element 1 | main element 2 | Water Spout if water is main element | avatar slots 2–7, as chosen in the skill tree |
+
+Abilities in slots 2–7 use the activation their spec describes: tap (right click), hold/charge (hold right click, release fires), toggle (right click toggles on/off; while on, left click is the toggle's attack and holding left click blocks for Stone Fists). Secondary inputs: Boulder Throw (right click raises, left click throws), Wind Sphere (sneak + right click while looking at an entity within 7 blocks gives the bubble; sneak dismisses), Air Scooter (sneak + jump dismounts).
+
+### Keys (decision)
+
+| Key | Default | What |
+|---|---|---|
+| Fighting mode | `R` | toggle fighting mode |
+| Skill tree | `K` | open the skill tree screen |
+| Choose element | `G` | open element selection; only works while you have no element (afterwards `/element` is the way to change). A chat hint on first join tells you to press it. |
+| Ability slots 1–7 | `1`–`7` | select a fighting slot (only in fighting mode). **Stored per player** in `BenderData` and changed in the skill tree's keybind tab, as the brief requires. The mouse wheel also cycles slots. |
+| Sub-element hotbar | `↑` / `↓` | switch to the 2-slot sub-element hotbar / back to the main bar |
+| Sub-element slots | `←` / `→` | pick sub-slot 1 or 2 while the sub-hotbar is active |
+| Vanilla hotbar while fighting | `Alt` + wheel | change the held item in the vertical hotbar without leaving fighting mode |
+
+R, K and G are vanilla `KeyMapping`s (Controls screen, category "Avatar Bending"). The per-slot keys and arrows live in the per-player data and are read by our input handler only while fighting mode is on, so they never fight with vanilla keys outside fighting mode.
+
+### Click interception
+
+While fighting mode is on, a client mixin intercepts the use/attack key handling. A right click or left click becomes an `AbilityInputC2S(source = MAIN|SUB, slot, action = PRESS|RELEASE, sneaking)` instead of a vanilla use/attack. One exception keeps vanilla usable: if the held item has its own use (food, potion, bow, shield, etc.), right click uses the item; with an empty hand or a non-usable item it bends (Gust and Vortex Beam explicitly need an empty hand). Left click on a block while no toggle is active still breaks blocks.
+
+The server measures hold time itself (press tick → release tick), so tap vs hold cannot be spoofed; `tapMaxTicks` is in the config (default 5 ticks).
+
+---
+
+## 6. Ability framework
+
+```java
+public interface Ability {
+    AbilityDef def();                               // id, element, number, activation type, tags, unlock order
+    boolean canStart(AbilityContext ctx);           // extra checks beyond the shared ones (e.g. "must be on ground")
+    ActiveAbility start(AbilityContext ctx);        // creates the running instance
+}
+
+public abstract class ActiveAbility {               // one running use of an ability
+    void onAnimationEvent(String event);            // "release", "release_2", "combo_hit" ... from the animation timeline
+    void tick();                                    // per server tick while running
+    void onInput(InputAction action);               // release / left click / sneak while running
+    void onInterrupted(EndReason reason);           // death, logout, stamina empty, burn-out, frozen, hit (scooter)
+    void end();                                     // cleanup: stop loops, remove entities/blocks, start cooldown
+}
+```
+
+`AbilityDef` fields: `id` (e.g. `air.gust`), `element`, `number`, `activation` (`TAP`, `HOLD`, `CHARGE`, `TOGGLE`, `TRIGGER` for double-jump/passive-style triggers), tags (`PERMANENT`, `TOGGLE`, `CHARGE`, `NEEDS_WATER`, `TERRAIN`), the waterskin rule (`REUSABLE`, `EMPTIES`, `NOT_ALLOWED`), animation ids (start/loop/release/end/combo), sound cue ids, and its config section name.
+
+Shared checks run in `AbilityRunner.tryStart(bender, ability, input)` in this order, each with its own failure sound and action-bar hint: element/unlocked → fighting mode → burn-out → frozen/puppeted → exclusive toggle (Water Whip blocks other abilities) → cooldown → stamina → water source (§9) → `canStart`.
+
+Every requirement in the brief maps onto the framework:
+
+| Requirement | How |
+|---|---|
+| tap / hold / charge / toggle | `ActivationType` + runner state machine; charge level = held ticks / `maxChargeTicks` |
+| cooldown | `Cooldowns` (per bender, absolute game time), started in `end()` or at release as the def says |
+| stamina | `Stamina.trySpend(cost)` at start; HOLD drains per tick; CHARGE cost scales with charge; TOGGLE costs on activation + upkeep per second. Not enough stamina → not fired (hold/toggle stop cleanly when empty) |
+| water source | `requiresWater` + `WaterSourceFinder`; the found source is passed to the ability (for the grab animation start point) |
+| burn-out blocking | runner refuses while the `avatarbending:burn_out` effect is active (only if gamerule `do_burn_out` is true) |
+| full-moon / noon variants | `Conditions.isFullMoon(level, bender)` / `isNoon(level, bender)`; the ability reads a variant flag and uses its `fullMoon` / `noon` config sub-section. The variant only applies if the bender has the advantage (§10) |
+| avatar-state boost | `Modifiers.damageMultiplier(bender, element)` multiplies avatar state (default 1.5), main-element bonus (1.2), blue fire (1.0), wind staff (1.25 for air); FX use the "boosted" quality tier |
+| blue fire | `bender.fireColor()` is passed in every FX packet and set on every fire effect entity; renderers and particles pick the palette |
+| AI-driven | `NpcBender` feeds `InputAction`s from goals into the same `AbilityRunner`; NPC whitelist in config |
+
+### Bending exp (decision: default model from the brief)
+
+- `bendingExp` is a running total, never spent. Ability N unlocks when the total reaches its threshold (ability 1, the base slot, is free at 0). Thresholds per element in the config.
+- Exp is awarded only when an ability actually fires (at its release event), `exp = staminaCost × expPerStamina × hitBonus × spamFactor`. `hitBonus` (default 1.5) if it hit a living target. `spamFactor` drops by `0.7×` for each use of the *same* ability in the last 10 s (minimum 0.1), so rotating abilities is rewarded.
+- Initial tuning target: ~45–75 minutes of active bending to unlock a full element. All numbers in config.
+- Non-avatars unlock automatically at the threshold (toast + sound). The avatar gets a "slot available" toast at each slot threshold and chooses the element for that slot in the skill tree; the choice is permanent (`/bending debug respec` resets it).
+- Passives, avatar state and sub-element abilities need no exp. NPCs never earn exp.
+
+---
+
+## 7. Animation system (own pose layer)
+
+**Choice:** our own small data-driven pose layer, because no player-animation library can animate both players and our NPC benders on 26.3 (§1).
+
+### Data
+
+One JSON per animation in `data/avatarbending/bending_animation/<id>.json` (datapack, so `/reload` re-reads it; the server sends all definitions to clients on join and after reload, so every client times animations exactly like the server):
+
+```json
+{
+  "length": 16,
+  "layer": "upper",              // "upper" (arms, torso, head) | "full" | "lower"
+  "blend_in": 3, "blend_out": 4,  // ticks of blending from/to the vanilla pose
+  "loop": false,
+  "events": { "release": 8, "sound_windup": 0 },
+  "bones": {
+    "right_arm": [ { "t": 0, "rot": [0, 0, 0], "ease": "ease_in_out_sine" },
+                   { "t": 5, "rot": [-150, 20, 10], "ease": "ease_in_back" },
+                   { "t": 8, "rot": [-90, -10, 0], "ease": "ease_out_expo" },
+                   { "t": 16, "rot": [0, 0, 0], "ease": "ease_in_out_sine" } ],
+    "body": [ ... ], "left_leg": [ ... ], "head": [ ... ]
+  }
+}
+```
+
+Bones: `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg` (+ optional `pos` offsets and `body_y` lift). Rotations in degrees. Easing names follow easings.net. Hold/charge/toggle abilities have three definitions: `<id>.start`, `<id>.loop` (looped), `<id>.end`; combos have `<id>.combo_1` … `combo_n`.
+
+### Runtime
+
+- Server: `AnimationSync.play(entity, animId, seed, targetId)` sends `AnimPlayS2C(entityId, animId, startGameTime, seed, targetId)` to everyone tracking the entity (and the entity itself). The server schedules the gameplay part of the ability at `startGameTime + events.release`, so damage, sound and FX happen on the release frame.
+- Client: `PoseLayer` keeps up to 3 active animation instances per entity (lower body, upper body, overlay). Time = `(clientGameTime - startGameTime + partialTick) × slowmo`. A mixin at the end of `HumanoidModel.setupAnim(...)` blends the keyframed rotations over the vanilla pose with smoothstep weights during `blend_in`/`blend_out`, so walking, sprinting, swimming, sneaking and riding stay visible on the layers the animation does not own (an `upper` animation leaves the legs to vanilla).
+- First person: a mixin on the first-person arm rendering applies the same arm keyframes (scaled to the first-person view) so you see your own arms move.
+- Same for everyone: the data reaches the model through a `RenderStateDataKey` set while the render state is extracted, which is the same path for the local player, other players and NPC benders.
+- Freeze (Water 4): while frozen, the client pins the animation clock and limb swing of that entity to the freeze tick, so the pose pauses. (Feasibility to verify in-game; fallback is the ice shell only.)
+- Safety: no clipping limits in the data, but the loader clamps arm rotations into ranges that keep arms out of the torso, and every instance always ends with a blend back to vanilla, so limbs are never left frozen.
+- Review tools: `/bending debug animtest <ability_id>` loops the animation and FX on an invisible-armor-stand-like dummy bender in front of you; `/bending debug slowmo <factor|off>` scales animation time and effect entity speed for review.
+
+### Effect entities
+
+Waves, boulders, spikes, slashes, gusts, fireballs, tornadoes are real (non-living) entities tracked by vanilla. They use vanilla position interpolation (lerp over several ticks) plus our own smoothing for spin/scale, so they look smooth to other players with lag. Particles are spawned client-side by `FxPlayer` from `FxS2C(fxId, pos, dir, seed, color)` so each client can scale them by its effect-quality setting (`low`/`normal`/`high`), with per-frame particle caps and distance culling (default 48 blocks).
+
+---
+
+## 8. Sound system
+
+- **Every** mod sound is an `avatarbending:*` sound event registered in `ModSounds` and defined in `assets/avatarbending/sounds.json`. That keeps them in our namespace for the volume controls below.
+- **Layering:** a *sound cue* (`data/avatarbending/sound_cue/<id>.json`) is a list of layers `{ "sound": "avatarbending:...", "volume": 0.8, "pitch": 1.2, "pitch_jitter": 0.1, "delay": 2 }`. Abilities play cues, not raw events. The server plays each layer positionally at the bender with `level.playSound`, so every nearby player hears it.
+- **Sources:** sound events point either to vanilla `.ogg` files (e.g. breeze wind bursts, blaze shoots, splashes, stone sounds; exact file paths are checked against the 26.3 asset index once the build can download it), with per-entry pitch/volume, or to our own synthesized placeholder `.ogg` files from `tools/gen_sounds.py` (numpy synthesis → WAV → ffmpeg `libvorbis`).
+- **Loops** (Vortex Beam, Flame Stream, Inferno Blast, Twister, Air Scooter, toggles, spirit-world ambience) are client `SoundInstance`s that follow the entity. The server only sends "loop start/stop" state through `PublicBenderState`/the active ability; the client stops the loop whenever the state disappears (death, logout, stamina empty, burn-out, unload), so a loop can never hang.
+- **Failure sounds** (no stamina, cooldown, no water, burn-out) are played to the bender only.
+- **Volume:** config `client.masterVolume` multiplies all `avatarbending:*` sounds. An extra **"Bending"** slider in the vanilla Music & Sounds screen is added if 26.3 allows it cleanly (vanilla sound categories are a fixed enum; the plan is a mixin that adds one more option row and applies it in the sound engine to our namespace). If that turns out not to be clean in 26.3 the slider lives in our own options and this is listed under Deviations.
+- `SOUNDS.md` lists every sound; all are marked "implemented, not heard" until confirmed. `/bending debug sound <id>` plays any event or cue.
+
+---
+
+## 9. Water sources
+
+- A water source is a still water block (or waterlogged block, cauldron with water) within `water.sourceRange` (default 8) blocks, which is either **visible** (raycast from the eyes hits it without passing through a solid block) or **air-connected** (a flood fill through non-solid, non-liquid-blocking blocks from the player's position reaches a block adjacent to it, limited to the range). The nearest valid one is used.
+- Rain at the player's position, or a cold biome (`#minecraft:is_taiga`, snowy biomes / biome temperature below the snow threshold), removes the requirement **only for water benders and water-main avatars** (Water Bond passive).
+- Spirit oasis water is tagged `avatarbending:not_a_bending_source` and is ignored.
+- Waterskin (worn in the chest slot, filled) counts for Tide Shield and Water Whip (reusable) and Icefall / Frost Barrage (empties it). It plays the waterskin-draw animation instead of the ground-draw animation.
+- Water Spout's "big body of water" = at least `water.spout.minBodySize` (default 64) connected water source blocks found by a capped flood fill.
+
+---
+
+## 10. Avatar, advantages and passives
+
+- Avatar slots 1–7 map exactly as in the spec (slot 1 = main element's abilities 1+2; …; slot 7 = air 8, air 9, fire 8 or earth 8). Slot 1 decides the **main element**.
+- Main element: +20% damage (`avatar.mainElementDamageBonus = 1.2`) on that element's abilities and **only** that element's passive.
+- Advantages: `MOON` (full-moon variants of water abilities) and `SUN` (Inferno Blast noon variant).
+  - Water benders have `MOON`, fire benders have `SUN` built in.
+  - Water-main avatars own `MOON`, fire-main avatars own `SUN` (it belongs to their main element: it never counts toward the extra limit and can never be traded).
+  - Avatars can learn **one extra** advantage: `MOON` at the spirit oasis or `SUN` at the Fire Temple. A second one is refused with a message.
+- Spirit World trade: gives bloodbending in exchange for the **extra** advantage. **Edge case (decision, may change):** if the avatar has no extra advantage, Tui and La say they have nothing to take, and bloodbending is **not** given.
+- Bloodbending only works during the full moon, for everyone, with or without `MOON`.
+- Sub-elements never come from exp; lightning comes from the lightning scroll (fire benders only), blood from Hama's scroll (water benders only) or the trade (avatar only).
+- Avatar State: triggers on lethal damage while in fighting mode if the cooldown (5 Minecraft days = 120000 ticks, game time) is ready. Cancels death like a totem, restores full health, lasts 3600 ticks, gives the damage multiplier and the "boosted" FX tier, glowing blue eyes (emissive layer, seen by everyone), start/end sounds.
+- Blue fire: rolled once when becoming a fire bender (choosing fire or `/element … fire`), 10% (`fire.blueFireChance`); `/element` re-rolls. Not for fire-main avatars by default (`fire.blueFireForAvatars = false`).
+
+---
+
+## 11. Combat rules
+
+- **Armor ignored:** custom damage types `avatarbending:air|water|fire|earth|lightning|blood|ice` tagged so vanilla skips armor points, toughness and armor enchantments (`#minecraft:bypasses_armor`, `#minecraft:bypasses_enchantments`; exact tag names verified against the 26.3 data at build time). Not tagged `is_fire`, so Fire Resistance and fire-immune mobs do not block fire bending (it is bending, not vanilla fire). Knockback is applied by us with a fixed vector, so knockback resistance from netherite does not reduce it ("same knockback as anyone else"), also in water and lava.
+- **Ability defenses still work:** Stone Armor (−65% of all damage, including bending), Tide Shield, Stone Wall, Wind Sphere, Flame Guard and Redirect are checked by `Shields` before damage is applied. Lightning Strike ignores all of them.
+- **Fire bending** sets targets on fire unless the target is a fire bender / fire-main avatar (Ember Skin), who still takes the bending damage.
+- **Element interactions ("basic logic"):** water abilities extinguish burning entities and fire blocks they pass; fire abilities melt snow and ice they touch (they do not remove water source blocks); air **feeds** fire: burning targets hit by air burn longer and fire blocks in an air ability's path can spread one block (`air.fanFlames`); earth walls stop water waves; ice melts in Fire Slam's radius.
+- **Block destruction:** only if gamerule `mobGriefing` is true **and** config `world.bendingGriefing` is true. Large jobs (Rising Pillar up to 200 blocks, Inferno Blast Noon, Sky Crash) go through `BlockDestructionQueue` with a per-tick budget (default 256 block changes per tick), so the server never freezes.
+
+---
+
+## 12. Config file
+
+`config/avatarbending.json`, one file, generated from `avatarbending_defaults.json` on first start (missing keys are filled from the defaults on every load, unknown keys kept). Sections: `client` (effectQuality, masterVolume, particle caps, HUD scale), `stamina` (max, regen per second, regen delay, low threshold), `exp` (thresholds per element, avatar slot thresholds, expPerStamina, hitBonus, spam window/factor), `water`, `fire`, `avatar`, `world`, `npc`, `structures`, and `abilities.<id>` with every cooldown, cost, damage, range, duration, radius, speed, and the `fullMoon`/`noon`/`staff` overrides. The server sends the non-client sections to clients on join so the HUD shows the right cooldown lengths and stamina max. `/bending debug config reload` re-reads it.
+
+---
+
+## 13. World systems
+
+- **Temporary light:** `TempLightManager` places `minecraft:light` blocks (level 10–15) in air near fire/lightning effects and removes them after a few ticks. Every placed light is recorded in a `SavedData` so leftovers are removed on the next server start if the server crashed; all are removed on server stop and when the owning effect ends.
+- **Time:** full moon = vanilla moon phase 0 at night (the brief's "phase 4 of 4"); noon = day time 6000 ± `world.noonWindow` (default 1000). `/bending debug moon|noon force|auto` overrides.
+- **Burn-out:** status effect `avatarbending:burn_out` (blocks all abilities), gamerule `avatarbending:do_burn_out` (default true). **Decision:** 26.x game rules use lowercase identifiers, so the brief's `/gamerule DoBurnOut` becomes `/gamerule avatarbending:do_burn_out true|false` (to be confirmed against 26.3's gamerule command at build time; if the namespaced form has issues like the Fabric test mod notes for MC-303846, it becomes `/gamerule do_burn_out`).
+
+---
+
+## 14. Structures and the Spirit World
+
+- `tools/gen_structures.py` builds `.nbt` templates (our own small NBT writer, gzip) from code: Fire Temple (multi-tier pagoda on a rock spur, main meditation room) + separate volcano template (large cone with a lava crater and flows), Northern Water Tribe (ice wall ring, ice houses, the big tiered temple with the spirit oasis room), Hama's village (a few wooden houses + Hama's house set apart up a slope, with the chest), Iroh's tea camp (tent, tea table, chest). Big pieces are split into several templates joined by jigsaw blocks. `DataVersion` is taken from the 26.3 jar once it can be downloaded.
+- Registered data-driven: `worldgen/structure` (jigsaw type), `structure_set` (spacing/separation in config-backed defaults), `template_pool`, and biome tags:
+  - Fire Temple + volcano: `#avatarbending:has_structure/fire_temple` = badlands, eroded badlands, wooded badlands, savanna plateau, windswept savanna, stony peaks (volcanic look nearby). Fire Nation soldier spawn weight is raised in these biomes.
+  - Northern Water Tribe: `#avatarbending:has_structure/northern_water_tribe` = ice spikes, snowy plains, snowy slopes (land only).
+  - Hama's village: swamp, plains, taiga (as the spec says).
+  - Iroh's tea camp: cherry grove.
+- Spirit oasis: blocks are a separate indestructible block family (`avatarbending:oasis_*`, unbreakable, blast-proof, not movable by pistons), water is a custom still block that looks like water but cannot be picked up/drained and is not a bending source. Tui and La are invulnerable, non-despawning fish entities.
+- Meditation: a "meditate" pose (sneak + no movement for 1 s while not in fighting mode, shown with a seated pose animation) tracked by `MeditationTracker`: 20 s at noon in the Fire Temple main room (bounding box from the structure) spawns the firebending scroll for an avatar who owns Fire 8; 30 s looking at the oasis without moving teaches `MOON` to an eligible avatar; 10 s of meditation at the oasis (avatar only) opens the Spirit World mini-game.
+- Spirit World: dimension `avatarbending:spirit_world` (flat void generator, single biome with spirit sky/fog, no mob spawning). The island is placed from a template at a fixed spot on first use and protected (indestructible blocks, no building). Entering saves a return point (the oasis); leaving, death, logging out inside, or falling below the island returns the player safely to the return point (or world spawn if missing).
+- Mini-game (decision): **timing bar**. A marker swings across a pixel bar; press Space when it is inside the glowing zone, 3 successes in a row, zone shrinks each round; one miss fails (fail sound, UI closes, retry after 10 s).
+- Dialogue: right click a spirit fish → `SpiritDialogueScreen` with letter-by-letter text, a blip per letter (Tui deeper pitch, La higher), options "Accept the trade" / "Leave", trade confirmation sound.
+
+---
+
+## 15. Hostile NPC benders
+
+`BenderNpcEntity` (extends a `Monster`), variants `air`, `water`, `fire`, `earth`, `soldier` (fire with soldier look). Player-shaped (`PlayerModel` renderer) so the same pose layer animates them. Goals: wander, notice players in `npc.noticeRange`, keep distance for ranged abilities, close in for daggers/fists, react to incoming projectiles/attacks with Tide Shield or Stone Wall. Ability whitelist from config (defaults: air 1,2,4; water 2,3,5; fire 1,2,7; earth 1,2,5; soldier = fire). No advantages, no sub-elements, no avatar state, blue fire chance 0, water benders ignore the source rule. 24 HP default, drop 10 XP. Spawn via biome modifications at low weights (config), never on Peaceful. Spawn eggs.
+
+---
+
+## 16. Achievements
+
+Data-driven advancement JSON in `data/avatarbending/advancement/bending/`, root "Choose Your Path" with its own background `avatarbending:textures/gui/advancements/backgrounds/bending.png`. One custom criterion trigger `avatarbending:bending` with an `event` string (plus optional `ability`, `element`, `min_value`) fired from code; Grand Tour uses four vanilla `minecraft:location` criteria with structure predicates (shows 0/4 progress). Icons: one hidden icon item `avatarbending:achievement_icon` whose item model picks a texture by `custom_model_data` string, so each achievement has its own pixel icon (toast + tab). Custom toast sound: when a `avatarbending:bending/*` advancement is granted, the server plays `avatarbending:ui.achievement` to that player.
+
+---
+
+## 17. Phases
+
+| # | Phase | Checkpoint |
+|---|---|---|
+| 1 | Project setup, toolchain check, `IMAGES.md`, `PLAN.md`, asset/sound pipelines | |
+| 2 | Core systems: data, element selection (+blue fire roll), fighting mode, keys, cooldowns, stamina, burn-out, bending exp, networking, commands, animation framework, sound framework, achievement framework | |
+| 3 | UI: element selection, fighting HUD, skill tree (linear / avatar tree, info panel, toggle tab, keybind tab), all UI sounds | |
+| 4 | Air, complete (all 9 abilities + passive, animations, sounds, achievements) | **STOP for playtest** |
+| 5 | Fire + lightning + noon variant | |
+| 6 | Earth | |
+| 7 | Water + sources + full moon + bloodbending | **STOP for playtest** |
+| 8 | Avatar: slots, avatar state, main element bonus, advantages | |
+| 9 | Hostile NPC benders | |
+| 10 | Items: waterskin, wind staff, scrolls | |
+| 11 | Structures + Spirit World | |
+| 12 | Polish, balance, performance, README | |
+
+Every phase ships its own animations, sounds and achievements, `./gradlew build` passing, `PROGRESS.md` + `TESTING.md` updated (with "2 players" and "Animation review" sections) and a git commit.
+
+---
+
+## 18. Decisions
+
+Defaults chosen where the spec or brief left room (I may change any of these on request):
+
+1. **Slot 1 is the fixed base slot** with tap/hold right click (§5). Slots 2–7 are chosen in the toggle tab from unlocked abilities.
+2. **Element selection key `G`**, only while you have no element. Changing element afterwards needs `/element`.
+3. **Per-player keybinds** for slots 1–7 and the sub-hotbar live in `BenderData`, edited in the skill tree's keybind tab; R/K/G are vanilla key mappings.
+4. **Sub-hotbar:** `↑` activates it (only if a sub-element is learned), `↓` returns to the main bar, `←`/`→` pick sub-slot 1/2.
+5. **Right click in fighting mode with a usable item** (food, bow, shield, etc.) uses the item; with an empty hand or a non-usable item it bends.
+6. **Tap vs hold** decided on the server: released within 5 ticks = tap.
+7. **Bending exp** model as in §6; thresholds and gain in config; ~45–75 min of active play per element.
+8. **Water source range 8 blocks**, visible-or-air-connected rule (§9). Big body of water for Water Spout = 64+ connected source blocks.
+9. **Gamerule name** `avatarbending:do_burn_out` (lowercase identifiers in 26.x), see §13.
+10. **Mini-game:** timing bar, 3 hits in a row (§14).
+11. **Trade edge case:** no extra advantage → no bloodbending (§10).
+12. **Fire bending damage is not tagged as vanilla fire**, so Fire Resistance does not block it (§11).
+13. **Air feeds fire** (burning targets burn longer, fire spreads a little) rather than blowing it out (§11).
+14. **NPC hostility:** only players are targeted; NPC benders ignore each other, villagers and animals.
+15. **Northern Water Tribe** spawns on land only (ice spikes, snowy plains, snowy slopes).
+16. **Hold abilities' stamina:** drain per tick; when stamina hits 0 the ability ends with its end animation and the "out of stamina" sound.
+17. **Avatar-state FX:** "boosted" tier = more particles, extra glow trail and stronger sounds, still capped by the quality setting.
+18. **Meditation pose:** sneak while standing still and not in fighting mode for 1 s (no extra key).

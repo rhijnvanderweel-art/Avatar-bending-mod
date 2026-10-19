@@ -1,0 +1,20 @@
+[
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg",
+  "category": "Spirit World dialogue",
+  "description": "One letter appearing in the spirit dialogue box (pitched per speaker in code)",
+  "seconds": 0.045
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/click.ogg",
+  "category": "UI",
+  "description": "Pixel button click",
+  "seconds": 0.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/hover.ogg",
+  "category": "UI",
+  "description": "Soft tick when the mouse moves over a button or tab",
+  "seconds": 0.035
+ }
+]

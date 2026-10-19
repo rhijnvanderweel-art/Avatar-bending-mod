@@ -1,0 +1,32 @@
+[
+ {
+  "path": "src/main/resources/assets/avatarbending/icon.png",
+  "category": "Mod icon",
+  "description": "128x128 mod icon (mod menu / launcher)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png",
+  "category": "Element symbols",
+  "description": "32x32 air element symbol (element selection, skill tree header, HUD badge)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar.png",
+  "category": "Element symbols",
+  "description": "32x32 avatar element symbol (element selection, skill tree header, HUD badge)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png",
+  "category": "Element symbols",
+  "description": "32x32 earth element symbol (element selection, skill tree header, HUD badge)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png",
+  "category": "Element symbols",
+  "description": "32x32 fire element symbol (element selection, skill tree header, HUD badge)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png",
+  "category": "Element symbols",
+  "description": "32x32 water element symbol (element selection, skill tree header, HUD badge)"
+ }
+]

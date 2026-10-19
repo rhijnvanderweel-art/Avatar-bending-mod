@@ -1,0 +1,35 @@
+findjars
+jars
+version
+lsres data/minecraft/tags/damage_type/
+res data/minecraft/tags/damage_type/bypasses_armor.json
+res data/minecraft/tags/damage_type/bypasses_enchantments.json
+res data/minecraft/damage_type/magic.json
+javap net.minecraft.network.protocol.common.custom.CustomPacketPayload
+javapg net.minecraft.network.codec.StreamCodec composite|static
+javapg net.minecraft.network.codec.ByteBufCodecs public static final
+javap net.minecraft.commands.CommandSourceStack
+javapg net.minecraft.commands.Commands static
+javap net.minecraft.world.effect.MobEffect
+javapg net.minecraft.sounds.SoundEvent static
+javap net.minecraft.advancements.criterion.SimpleCriterionTrigger
+grep SimpleCriterionTrigger|CriteriaTriggers|PlayerTrigger|ContextAwarePredicate
+javapg net.minecraft.server.level.ServerPlayer Message|Notify|connection|sendSystem|hurtServer|die\(|restoreFrom|getAdvancements|teleport
+javapg net.minecraft.world.level.Level playSound|getGameTime|getDayTime|isRain|Moon|moon|getGameRules|isClientSide|explode
+javapg net.minecraft.server.level.ServerLevel Moon|moon|DayTime|dayTime|getGameRules|sendParticles|playSeededSound|isRaining|environment
+javapg net.minecraft.world.entity.LivingEntity hurt|addEffect|hasEffect|getEffect|removeEffect|setHealth|getMaxHealth|causeFallDamage|knockback|checkTotem|die\(|isDeadOrDying|getArmorValue|onEquip|canGlide|isFallFlying|jumpFromGround|travel|aiStep|calculateFallDamage|actuallyHurt|getDamageAfter
+javapg net.minecraft.world.entity.Entity setDeltaMovement|getDeltaMovement|hurtMarked|getLookAngle|getViewVector|igniteForSeconds|setRemainingFireTicks|clearFire|isInWater|isInLava|isOnFire|fireImmune|getEyePosition|level\(\)|onGround|resetFallDistance|fallDistance|setPos|teleportTo|isShiftKeyDown|isSprinting|isSwimming|setGlowing|isCurrentlyGlowing
+javapg net.minecraft.world.level.GameRules MOB_GRIEFING|static|get\(|getBoolean
+grep gamerules?/
+grep world/level/gamerules
+javap net.minecraft.client.KeyMapping
+javapg net.minecraft.client.Minecraft startUseItem|startAttack|continueAttack|handleKeybinds|options|player|gameMode|hitResult|setScreen|getInstance|level
+javapg net.minecraft.client.gui.Gui extract|Hotbar|hotbar|Slot
+javap net.minecraft.client.model.HumanoidModel
+javap net.minecraft.client.renderer.entity.state.HumanoidRenderState
+javap net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+javapg net.minecraft.client.model.geom.ModelPart Rot|Pose|x;|y;|z;|resetPose|getInitialPose|storePose|loadPose|xScale|visible
+javapg net.minecraft.client.renderer.ItemInHandRenderer renderPlayerArm|submit|Arm|render
+javapg net.minecraft.client.renderer.entity.player.AvatarRenderer Hand|Arm|extract|submit
+javapg net.minecraft.client.renderer.entity.LivingEntityRenderer extractRenderState|submit|setupRotations
+javap net.minecraft.client.gui.GuiGraphicsExtractor
