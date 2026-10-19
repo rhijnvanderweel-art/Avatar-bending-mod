@@ -156,7 +156,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 5 — Fire and lightning
 
-**Done** (build result below)
+**Done** (build green on GitHub Actions, run 36; download the `avatarbending-jar` artifact from that run)
 
 - **All eight fire abilities, the passive and lightning bending**, on the shared framework (players and later NPC firebenders):
   - *Ember Skin* (passive): fire benders and fire-main avatars are fire immune like a blaze: lava, fire blocks and flint and steel never set them alight or hurt them. Fire bending has its own damage type, so other firebenders' attacks still hurt them; they are just not set on fire. A soft sizzle plays when fire or lava touches them.
