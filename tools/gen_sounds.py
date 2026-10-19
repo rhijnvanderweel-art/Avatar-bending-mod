@@ -50,6 +50,165 @@ def dialogue_blip():
     return s.fade(s.lowpass(tone, 3000))
 
 
+
+def bell(dur, f, decay=0.35, partials=((1.0, 1.0), (2.0, 0.5), (2.76, 0.3), (5.4, 0.12))):
+    out = np.zeros(int(dur * s.SR))
+    for ratio, amp in partials:
+        out += amp * s.osc(dur, f * ratio, kind="sine") * s.env_exp(dur, 0.002, decay / ratio ** 0.5)
+    return out
+
+
+def whoosh(dur, f0, f1, q=1.6, peak=0.5):
+    return s.sweep_bandpass(s.white(dur), f0, f1, q=q) * s.env_swell(dur, peak, 1.6)
+
+
+@sound("ui/stance_on", "UI", "Entering fighting mode: rising whoosh with a soft chime")
+def ui_stance_on():
+    w = whoosh(0.4, 300, 2200, q=1.4, peak=0.65)
+    tone = bell(0.6, 660, 0.25) * 0.5 + bell(0.6, 990, 0.2) * 0.3
+    return s.fade(s.reverb(s.mix((w, 1.0, 0), (tone, 0.6, 0.18)), wet=0.2, tail=0.3))
+
+
+@sound("ui/stance_off", "UI", "Leaving fighting mode: falling whoosh")
+def ui_stance_off():
+    w = whoosh(0.35, 1800, 250, q=1.4, peak=0.35)
+    tone = s.osc(0.3, 440, 330, "tri") * s.env_exp(0.3, 0.005, 0.08)
+    return s.fade(s.mix((w, 1.0, 0), (s.lowpass(tone, 2000), 0.35, 0.05)))
+
+
+@sound("ui/slot", "UI", "Switching the selected ability slot")
+def ui_slot():
+    t = s.osc(0.04, 2200, 1800, "tri") * s.env_exp(0.04, 0.001, 0.01)
+    n = s.bandpass(s.white(0.02), 2000, 6000) * s.env_exp(0.02, 0.0005, 0.004)
+    return s.fade(s.mix((t, 0.8, 0), (n, 0.3, 0)))
+
+
+@sound("ui/sub_switch", "UI", "Switching to or from the sub-element hotbar")
+def ui_sub_switch():
+    a = s.osc(0.06, 900, kind="tri") * s.env_exp(0.06, 0.002, 0.02)
+    b = s.osc(0.07, 1350, kind="tri") * s.env_exp(0.07, 0.002, 0.025)
+    return s.fade(s.lowpass(s.mix((a, 0.8, 0), (b, 0.8, 0.055)), 5000))
+
+
+@sound("ui/tab", "UI", "Switching a tab in the skill tree screen")
+def ui_tab():
+    c = s.osc(0.05, 1400, 1200, "sine") * s.env_exp(0.05, 0.001, 0.015)
+    n = s.lowpass(s.white(0.05), 2500) * s.env_exp(0.05, 0.001, 0.01)
+    return s.fade(s.mix((c, 0.7, 0), (n, 0.4, 0)))
+
+
+@sound("ui/screen_open", "UI", "Opening the skill tree or element screen: paper swish and a soft chime")
+def ui_screen_open():
+    w = whoosh(0.3, 900, 3200, q=2.0, peak=0.6)
+    cr = s.highpass(s.crackle(0.3, density=50, decay=0.002), 2000) * 0.25
+    ch = bell(0.7, 880, 0.3)
+    return s.fade(s.reverb(s.mix((w, 0.9, 0), (cr, 1.0, 0), (ch, 0.35, 0.12)), wet=0.18, tail=0.3))
+
+
+@sound("ui/screen_close", "UI", "Closing the skill tree or element screen")
+def ui_screen_close():
+    w = whoosh(0.25, 3000, 800, q=2.0, peak=0.3)
+    return s.fade(w)
+
+
+@sound("ui/element_chosen", "UI", "Element chosen: rising bell arpeggio")
+def ui_element_chosen():
+    notes = [523.25, 659.25, 783.99, 1046.5]
+    parts = [(bell(1.2, f, 0.5), 0.55, k * 0.09) for k, f in enumerate(notes)]
+    return s.fade(s.reverb(s.mix(*parts), wet=0.3, tail=0.8))
+
+
+@sound("ui/unlock", "UI", "Ability unlocked or avatar slot available: sparkle chime")
+def ui_unlock():
+    notes = [783.99, 987.77, 1174.66, 1567.98]
+    parts = [(bell(0.9, f, 0.35), 0.5, k * 0.06) for k, f in enumerate(notes)]
+    shimmer = s.highpass(s.white(0.8), 5000) * s.env_swell(0.8, 0.3, 2.0) * 0.15
+    return s.fade(s.reverb(s.mix(*parts, (shimmer, 1.0, 0.1)), wet=0.3, tail=0.6))
+
+
+@sound("ui/keybind_set", "UI", "A key binding was changed")
+def ui_keybind_set():
+    a = s.osc(0.06, 700, kind="sine") * s.env_exp(0.06, 0.002, 0.025)
+    b = s.osc(0.09, 1050, kind="sine") * s.env_exp(0.09, 0.002, 0.04)
+    return s.fade(s.mix((a, 0.7, 0), (b, 0.7, 0.06)))
+
+
+@sound("ui/achievement", "UI", "Bending achievement toast: short three-note fanfare")
+def ui_achievement():
+    notes = [(587.33, 0.0), (739.99, 0.12), (880.0, 0.24), (1174.66, 0.24)]
+    parts = [(bell(1.4, f, 0.6), 0.5, t) for f, t in notes]
+    return s.fade(s.reverb(s.mix(*parts), wet=0.35, tail=0.9))
+
+
+@sound("status/stamina_low", "Status", "Stamina dropped below the low threshold: soft double heartbeat")
+def stamina_low():
+    beat = s.osc(0.18, 70, 45, "sine") * s.env_exp(0.18, 0.004, 0.05)
+    return s.fade(s.mix((beat, 1.0, 0), (beat, 0.7, 0.2)))
+
+
+@sound("status/stamina_empty", "Status", "Stamina ran out: falling tone and a tired breath")
+def stamina_empty():
+    tone = s.osc(0.45, 600, 180, "tri") * s.env_exp(0.45, 0.005, 0.18)
+    breath = s.bandpass(s.white(0.5), 400, 1800) * s.env_swell(0.5, 0.35, 1.5)
+    return s.fade(s.mix((s.lowpass(tone, 3000), 0.6, 0), (breath, 0.5, 0.05)))
+
+
+@sound("status/cooldown_ready", "Status", "An ability came off cooldown: light ding")
+def cooldown_ready():
+    return s.fade(bell(0.45, 1320, 0.15))
+
+
+@sound("status/burnout_start", "Status", "Burn-out begins: deep drone and swelling hiss")
+def burnout_start():
+    drone = s.osc(1.1, 90, 50, "saw") * s.env_swell(1.1, 0.25, 1.2)
+    hiss = s.lowpass(s.white(1.1), 1200) * s.env_swell(1.1, 0.3, 1.5)
+    return s.fade(s.mix((s.lowpass(drone, 400), 0.8, 0), (hiss, 0.35, 0)))
+
+
+@sound("status/burnout_end", "Status", "Burn-out ends: rising airy sparkle")
+def burnout_end():
+    w = whoosh(0.6, 400, 4000, q=2.5, peak=0.7)
+    ch = bell(0.6, 1046.5, 0.25)
+    return s.fade(s.reverb(s.mix((w, 0.6, 0), (ch, 0.4, 0.3)), wet=0.25, tail=0.4))
+
+
+@sound("fail/generic", "Failure", "Ability refused (generic): short dull buzz")
+def fail_generic():
+    b = s.lowpass(s.osc(0.14, 180, 150, "square"), 1200) * s.env_exp(0.14, 0.003, 0.05)
+    return s.fade(b)
+
+
+@sound("fail/stamina", "Failure", "Not enough stamina: two weak thuds")
+def fail_stamina():
+    t = s.osc(0.12, 140, 80, "sine") * s.env_exp(0.12, 0.002, 0.04)
+    return s.fade(s.mix((t, 0.9, 0), (t, 0.6, 0.11)))
+
+
+@sound("fail/cooldown", "Failure", "Ability still on cooldown: tick-tock")
+def fail_cooldown():
+    a = s.bandpass(s.white(0.03), 1500, 4000) * s.env_exp(0.03, 0.0005, 0.006)
+    b = s.bandpass(s.white(0.03), 900, 2500) * s.env_exp(0.03, 0.0005, 0.006)
+    return s.fade(s.mix((a, 1.0, 0), (b, 1.0, 0.09)))
+
+
+@sound("fail/no_water", "Failure", "No water source in reach: dry hiss")
+def fail_no_water():
+    return s.fade(s.sweep_bandpass(s.white(0.3), 3000, 900, q=1.5) * s.env_exp(0.3, 0.01, 0.1))
+
+
+@sound("fail/burn_out", "Failure", "Tried to bend while burned out: weak sizzle")
+def fail_burn_out():
+    cr = s.crackle(0.35, density=140, decay=0.002)
+    return s.fade(s.highpass(cr, 1500) * s.env_exp(0.35, 0.01, 0.12))
+
+
+@sound("fail/locked", "Failure", "Ability not unlocked yet: dull lock clunk")
+def fail_locked():
+    k = s.lowpass(s.white(0.08), 900) * s.env_exp(0.08, 0.001, 0.02)
+    t = s.osc(0.1, 220, 160, "tri") * s.env_exp(0.1, 0.002, 0.03)
+    return s.fade(s.mix((k, 0.8, 0), (t, 0.6, 0.01)))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

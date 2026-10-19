@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""English texts of the mod (everything except sound subtitles, which tools/sound_defs.py adds).
+
+Run tools/gen_lang.py to write src/main/resources/assets/avatarbending/lang/en_us.json.
+"""
+from collections import OrderedDict
+
+L = OrderedDict()
+
+# ------------------------------------------------------------------ keys
+L["key.category.avatarbending.bending"] = "Avatar Bending"
+L["key.avatarbending.fighting_mode"] = "Fighting mode"
+L["key.avatarbending.skill_tree"] = "Skill tree"
+L["key.avatarbending.choose_element"] = "Choose element"
+
+# ------------------------------------------------------------------ elements
+L["element.avatarbending.air"] = "Air"
+L["element.avatarbending.water"] = "Water"
+L["element.avatarbending.fire"] = "Fire"
+L["element.avatarbending.earth"] = "Earth"
+L["element.avatarbending.avatar"] = "Avatar"
+L["element.avatarbending.air.desc"] = (
+    "Freedom and motion. Airbenders win by never standing still: blast enemies away, ride a ball of air, and "
+    "pull or push anything around you. Light Step: you take only a fraction of fall damage. The sky itself can "
+    "become your weapon once you master it.")
+L["element.avatarbending.water.desc"] = (
+    "Push and pull, like the tides. Waterbenders need water nearby (rain and snow help), whip, shield and freeze "
+    "their foes, and ride waves across the sea. Under a full moon they grow far stronger, and some say an old "
+    "technique lets them bend more than just water...")
+L["element.avatarbending.fire.desc"] = (
+    "Power and drive. Firebenders hit hard and fast with fireballs, flames and blades of fire. Ember Skin: "
+    "flames and lava cannot burn you. The sun at its highest fuels your greatest attack, and the most skilled "
+    "firebenders learn to command lightning.")
+L["element.avatarbending.earth.desc"] = (
+    "Strength and patience. Earthbenders stand their ground: walls, boulders, stone armor and pillars that reach "
+    "the clouds. Grounded: you never suffocate inside blocks. Slow to move, but almost impossible to break.")
+L["element.avatarbending.avatar.desc"] = (
+    "The bridge between worlds. The Avatar learns from all four elements, choosing an ability from any of them "
+    "for each slot; the first choice becomes your main element and grants its passive. Avatar State: when you "
+    "would die in battle, your past lives save you, once every few days.")
+
+# ------------------------------------------------------------------ abilities: names and explanations
+ABILITIES = [
+    # air
+    ("air.light_step", "Light Step", "Passive. Airbenders land softly: you take only 3/10 of normal fall damage."),
+    ("air.gust", "Gust", "Tap right click with an empty hand to send a quick wave of wind that deals damage and knocks "
+     "anyone back the same distance, armor or not, even in water or lava."),
+    ("air.vortex_beam", "Vortex Beam", "Hold right click with an empty hand to pull a horizontal vortex towards you. "
+     "Anything caught in it is dragged to you and follows wherever you look."),
+    ("air.air_scooter", "Air Scooter", "Summon a spinning ball of air and ride it for a big burst of speed and higher "
+     "jumps. It ends when it runs out, when you are hit, or when you sneak and jump. Cannot start in mid-air; "
+     "no fall damage while riding."),
+    ("air.gale_slash", "Gale Slash", "Charge, then release a fast horizontal blade of air. The longer you charge, the "
+     "bigger, faster and stronger it gets."),
+    ("air.stomp_burst", "Stomp Burst", "Charge, then stamp the ground to blast everything around you away. Charging "
+     "longer widens the blast and adds damage."),
+    ("air.twister", "Twister", "Summon a tornado that drags enemies in and hurts them while they are inside. Struggling "
+     "gets easier over time. Walk into your own twister to be launched into the sky and land safely."),
+    ("air.wind_sphere", "Wind Sphere", "Wrap yourself in a ball of air that stops projectiles, attacks and anyone "
+     "trying to walk in, and lets you breathe underwater. Damage shrinks it; earth hits it twice as hard. Sneak "
+     "while looking at someone within 7 blocks to give them a sphere. Sneak to drop yours."),
+    ("air.sky_tempest", "Sky Tempest", "Launch yourself high into the air and hang there, firing blades of air "
+     "wherever you look until the tempest ends."),
+    ("air.tailwind", "Tailwind", "Call up a strong wind in the direction you face. Others moving with it run much "
+     "faster, those moving against it are slowed. You are not affected."),
+    # water
+    ("water.water_bond", "Water Bond", "Passive. Most waterbending needs a water source nearby that you can see or "
+     "reach through open air. Rain and cold biomes always give you enough water."),
+    ("water.water_spout", "Water Spout", "Double jump in a large body of water to rise on a spinning column of water "
+     "and travel fast across it. Keep moving or it collapses. You can bend other abilities while riding it."),
+    ("water.tide_shield", "Tide Shield", "Hold right click to raise a wall of water in front of you that stops bending, "
+     "projectiles and people. Fire wears it down faster."),
+    ("water.water_whip", "Water Whip", "Toggle to draw a whip of water; left click to lash out after a short wind-up. "
+     "Hits soak the target (Wet). While the whip is out you cannot use other abilities."),
+    ("water.deep_freeze", "Deep Freeze", "Freeze a Wet target solid where they stand, or freeze a large patch of water "
+     "into ice. Firebenders thaw sooner. Long cooldown."),
+    ("water.crashing_wave", "Crashing Wave", "Charge, then send out a wave that sweeps enemies along. Jump just before "
+     "releasing to ride on top of it. Walls stop it."),
+    ("water.icefall", "Icefall", "Lift water high above a spot in front of you, freeze it into spikes and smash it "
+     "down."),
+    ("water.frost_barrage", "Frost Barrage", "Toggle to form ice spikes that float around you. Right click fires them "
+     "one by one where you look. Leftover spikes drop when you stop."),
+    ("blood.puppet_master", "Puppet Master", "Full moon only. Seize a player or creature you are looking at and move "
+     "it with your own movement keys for a few seconds. You stand still while you do, and burn out afterwards."),
+    ("blood.disarm", "Disarm", "Full moon only. Force the target you look at to drop what they are holding. Causes a "
+     "short burn-out."),
+    # fire
+    ("fire.ember_skin", "Ember Skin", "Passive. Fire and lava cannot burn you. Other firebenders' attacks still hurt, "
+     "but they will not set you alight."),
+    ("fire.fireball", "Fireball", "Tap right click to throw a fireball from your fist. It sets targets on fire."),
+    ("fire.flame_stream", "Flame Stream", "Hold right click to pour a stream of fire from your fists, burning everything "
+     "in front of you. Up to five seconds at a time."),
+    ("fire.crescent_kick", "Crescent Kick", "Kick a horizontal arc of fire that cuts through blocks in its way and "
+     "sets wood alight."),
+    ("fire.flame_guard", "Flame Guard", "Time it right and you block any firebending attack completely. Lightning "
+     "cannot be blocked this way."),
+    ("fire.rising_slash", "Rising Slash", "Slash upwards to send a tall, slightly crooked wall of fire that carves a "
+     "clean cut into the terrain and sets things alight. Short cooldown."),
+    ("fire.fire_slam", "Fire Slam", "Gather a fireball and slam it into the ground for a fiery explosion that breaks "
+     "and burns blocks."),
+    ("fire.fire_daggers", "Fire Daggers", "Toggle to form a blade of fire in each hand. Left click to strike in a "
+     "combo; hits knock back and set targets on fire."),
+    ("fire.inferno_blast", "Inferno Blast", "Plant your feet and blast fire from both fists: far stronger than Flame "
+     "Stream and it sets blocks on fire, but you cannot move while blasting."),
+    ("fire.inferno_blast.noon", "Inferno Blast (Noon)", "With the sun's advantage at noon, Inferno Blast becomes an "
+     "enormous torrent of fire that burns and destroys everything in its path."),
+    ("lightning.lightning_strike", "Lightning Strike", "Gather energy and fire lightning from your fingertips. Nothing "
+     "can block it: not shields, not walls, not spheres of air."),
+    ("lightning.redirect", "Redirect", "Catch lightning aimed at you and send it away. No cooldown, but using it when "
+     "no lightning is coming leaves you stunned."),
+    # earth
+    ("earth.grounded", "Grounded", "Passive. You never take suffocation damage, whatever block you are stuck in."),
+    ("earth.stone_wall", "Stone Wall", "Hold right click to raise a wall of stone in front of you. It blocks every "
+     "ability except lightning."),
+    ("earth.boulder_throw", "Boulder Throw", "Stamp to raise a boulder that floats where you stood. Left click it to "
+     "hurl it where you look. Left alone too long, it sinks back. One boulder at a time."),
+    ("earth.rising_pillar", "Rising Pillar", "Hold to raise a stone pillar from the ground beneath you, up to 200 "
+     "blocks tall. In mid-air it rises from the ground below you."),
+    ("earth.stone_armor", "Stone Armor", "Toggle a full suit of rock: 65% less damage taken, but you move four times "
+     "slower. Too much damage breaks it. Long cooldown."),
+    ("earth.stone_fists", "Stone Fists", "Toggle to encase your hands in stone. Left click to punch in a combo, hold "
+     "left click to block. The rocks crumble away when you stop."),
+    ("earth.dust_veil", "Dust Veil", "Toggle a large dust cloud. Inside it nobody can see further than three blocks, "
+     "except you: you see everyone in it outlined. Long cooldown."),
+    ("earth.sky_crash", "Sky Crash", "Call a huge boulder down from the sky. A direct hit is devastating, the impact "
+     "knocks back anyone nearby and breaks blocks. Long cooldown."),
+    ("earth.earth_wave", "Earth Wave", "Toggle to ride a rolling wave of earth. Anyone in its way is thrown back "
+     "hard. Does not work on water."),
+    # avatar
+    ("avatar.avatar_state", "Avatar State", "Passive. If you would die while in fighting mode, your eyes blaze blue: "
+     "you are fully healed and hit much harder for three minutes. Once every five Minecraft days."),
+]
+for aid, name, desc in ABILITIES:
+    L["ability.avatarbending." + aid] = name
+    L["ability.avatarbending." + aid + ".desc"] = desc
+for base in ["water.water_spout", "water.tide_shield", "water.water_whip", "water.deep_freeze", "water.crashing_wave",
+             "water.icefall", "water.frost_barrage"]:
+    L["ability.avatarbending." + base + ".full_moon"] = L["ability.avatarbending." + base] + " (Full Moon)"
+
+L["ability.avatarbending.tag.toggle"] = "Toggle"
+L["ability.avatarbending.tag.charge"] = "Charge"
+L["ability.avatarbending.tag.water"] = "Needs water"
+L["ability.avatarbending.tag.permanent"] = "Permanent"
+L["ability.avatarbending.tag.passive"] = "Passive"
+
+# ------------------------------------------------------------------ effects, gamerule, damage
+L["effect.avatarbending.burn_out"] = "Burn-out"
+L["effect.avatarbending.wet"] = "Wet"
+L["gamerule.avatarbending.do_burn_out"] = "Bending burn-out"
+L["gamerule.avatarbending.do_burn_out.description"] = "Bloodbending and failed techniques cause burn-out (no bending for a while)."
+for el, verb in [("air", "was blown away"), ("water", "was swept away"), ("fire", "was burned to a crisp"),
+                 ("earth", "was crushed"), ("lightning", "was struck down by lightning"), ("ice", "was impaled by ice"),
+                 ("blood", "lost control of their own body")]:
+    L[f"death.attack.avatarbending.{el}"] = f"%1$s {verb}"
+    L[f"death.attack.avatarbending.{el}.player"] = f"%1$s {verb} by %2$s"
+
+# ------------------------------------------------------------------ messages
+L["message.avatarbending.choose_hint"] = "Press G to choose your element."
+L["message.avatarbending.choose_first"] = "Choose your element first (press G)."
+L["message.avatarbending.already_chosen"] = "You are already a bender of %s."
+L["message.avatarbending.progress"] = "%s bending: %s bending exp (next unlock at %s)"
+for reason, text in [
+        ("no_element", "You have no element yet. Press G."),
+        ("locked", "%s is not unlocked yet."),
+        ("not_fighting", "Enter fighting mode first (R)."),
+        ("burn_out", "You are burned out."),
+        ("restrained", "You cannot move a muscle!"),
+        ("exclusive", "Put your Water Whip away first."),
+        ("cooldown", "%s is not ready yet."),
+        ("stamina", "Not enough stamina for %s."),
+        ("no_water", "No water in reach."),
+        ("condition", "You cannot use %s right now."),
+        ("not_implemented", "%s is not implemented yet."),
+        ("avatar.not_avatar", "Only the Avatar chooses slots."),
+        ("avatar.bad_slot", "That slot does not exist."),
+        ("avatar.already_chosen", "That slot is already chosen."),
+        ("avatar.choose_main_first", "Choose your main element (slot 1) first."),
+        ("avatar.not_enough_exp", "You need more bending exp for that slot."),
+        ("avatar.bad_choice", "That choice is not possible for this slot."),
+]:
+    L["message.avatarbending.fail." + reason] = text
+L["toast.avatarbending.unlock.title"] = "Ability unlocked!"
+L["toast.avatarbending.avatar_slot.title"] = "Avatar slot available!"
+L["toast.avatarbending.avatar_slot.body"] = "Choose slot %s in the skill tree"
+L["screen.avatarbending.element_select.title"] = "Choose your element"
+
+# ------------------------------------------------------------------ commands
+for key, text in [
+        ("element", "%s is now a bender of %s"),
+        ("max", "Maxed out %s"),
+        ("no_element", "%s has no element"),
+        ("no_element_self", "You have no element"),
+        ("bad_element", "Unknown element"),
+        ("cooldowns_reset", "Cooldowns reset"),
+        ("stamina_refill", "Stamina refilled"),
+        ("unlockall", "Every ability unlocked"),
+        ("moon_force", "Full moon forced on"),
+        ("moon_auto", "Full moon follows the real moon again"),
+        ("noon_force", "Noon forced on"),
+        ("noon_auto", "Noon follows the real time again"),
+        ("bluefire.true", "Blue fire on"),
+        ("bluefire.false", "Blue fire off"),
+        ("xp", "Bending exp is now %s"),
+        ("respec", "Avatar choices and unlocks reset"),
+        ("sound", "Playing sound"),
+        ("unknown_sound", "Unknown sound or cue"),
+        ("animtest", "Looping animation %s (stop with /bending debug animtest stop)"),
+        ("animtest_stop", "Animation test stopped"),
+        ("unknown_animation", "Unknown animation"),
+        ("slowmo", "Game speed set to %s"),
+        ("config_reload", "Config reloaded"),
+]:
+    L["command.avatarbending." + key] = text
+
+# ------------------------------------------------------------------ achievements (24)
+ACHIEVEMENTS = [
+    ("choose_your_path", "Choose Your Path", "Pick the element you were born to bend."),
+    ("fighting_stance", "Fighting Stance", "Feet apart, hands up. Enter fighting mode."),
+    ("first_bend", "First Bend", "Bend your element for the very first time."),
+    ("running_on_empty", "Running on Empty", "Push yourself until your stamina is completely gone."),
+    ("armor_is_optional", "Armor Is Optional", "Hit an armored opponent with bending. Their armor did nothing."),
+    ("duel", "Duel", "Defeat a hostile bender."),
+    ("outnumbered", "Outnumbered", "Defeat five hostile benders within 60 seconds."),
+    ("apprentice", "Apprentice", "Unlock three abilities."),
+    ("elemental_master", "Elemental Master", "Unlock every ability of your element (the Avatar: all seven slots)."),
+    ("wind_at_your_back", "Wind at Your Back", "Ride the Air Scooter for 200 blocks."),
+    ("chill_out", "Chill Out", "Freeze an enemy solid with Deep Freeze."),
+    ("sparks_fly", "Sparks Fly", "Set an enemy on fire with a Fireball."),
+    ("skyscraper", "Skyscraper", "Raise a Rising Pillar more than 100 blocks high."),
+    ("grand_tour", "Grand Tour", "Visit the Fire Temple, the Northern Water Tribe, Hama's village and Iroh's tea camp."),
+    ("ancient_knowledge", "Ancient Knowledge", "Learn a technique from an old scroll."),
+    ("high_noon", "High Noon", "Unleash Inferno Blast (Noon) with the sun at its highest."),
+    ("moonlit", "Moonlit", "Use a full moon ability under the full moon."),
+    ("beyond_the_veil", "Beyond the Veil", "Cross into the Spirit World."),
+    ("a_fair_trade", "A Fair Trade", "Give up your extra advantage to Tui and La for bloodbending."),
+    ("four_in_one", "Four in One", "Choose to become the Avatar."),
+    ("glowing_eyes", "Glowing Eyes", "Survive certain death in the Avatar State."),
+    ("true_blue", "True Blue", "Be born with blue fire, like a certain princess."),
+    ("lightning_obeys", "Lightning Obeys", "Learn to bend lightning."),
+    ("strings_attached", "Strings Attached", "Use Puppet Master on a mob."),
+]
+for aid, title, desc in ACHIEVEMENTS:
+    L[f"advancements.avatarbending.{aid}.title"] = title
+    L[f"advancements.avatarbending.{aid}.description"] = desc

@@ -1,0 +1,81 @@
+package com.avatarbending.client.hud;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.network.chat.Component;
+
+import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.client.ClientState;
+import com.avatarbending.client.sound.ClientSounds;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.sound.ModSounds;
+
+/** Sounds, action-bar hints and toasts for things the server tells the local player. */
+public final class Feedback {
+	private static boolean lowWarned;
+	private static Set<String> lastCooldowns = new HashSet<>();
+
+	private Feedback() {
+	}
+
+	public static void onFail(String reason, String abilityId) {
+		String sound = "fail." + (reason.contains(".") ? reason.substring(0, reason.indexOf('.')) : reason);
+		ClientSounds.ui(ModSounds.exists(sound) ? sound : "fail.generic");
+		Component name = abilityId.isEmpty() ? Component.empty() : abilityName(abilityId);
+		overlay(Component.translatable("message.avatarbending.fail." + reason, name));
+	}
+
+	public static void onUnlock(String kind, String id) {
+		ClientSounds.ui("ui.unlock");
+		ClientSounds.ui("ui.unlock_level");
+		Component title;
+		Component body;
+		if (kind.equals("avatar_slot")) {
+			title = Component.translatable("toast.avatarbending.avatar_slot.title");
+			body = Component.translatable("toast.avatarbending.avatar_slot.body", id);
+		} else {
+			title = Component.translatable("toast.avatarbending.unlock.title");
+			body = abilityName(id);
+		}
+		Minecraft mc = Minecraft.getInstance();
+		SystemToast.add(mc.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, title, body);
+	}
+
+	public static void onStaminaChanged(float before, float now, float max) {
+		float low = BendingConfig.get().f("stamina.lowThreshold") * max;
+		if (before >= 0 && before > 0.5f && now <= 0.5f) {
+			ClientSounds.ui("status.stamina_empty");
+			lowWarned = true;
+		} else if (!lowWarned && before > low && now <= low && ClientState.fighting) {
+			ClientSounds.ui("status.stamina_low");
+			lowWarned = true;
+		}
+		if (now > low) lowWarned = false;
+	}
+
+	/** Plays the "ready" ding when a cooldown of an ability in the hotbar disappears. */
+	public static void onCooldownsChanged(Set<String> active) {
+		if (ClientState.fighting) {
+			for (String id : lastCooldowns) {
+				if (!active.contains(id)) {
+					ClientSounds.ui("status.cooldown_ready");
+					break;
+				}
+			}
+		}
+		lastCooldowns = new HashSet<>(active);
+	}
+
+	public static Component abilityName(String abilityId) {
+		AbilityDef def = Abilities.byId(abilityId);
+		return def == null ? Component.literal(abilityId) : Component.translatable(def.translationKey());
+	}
+
+	public static void overlay(Component text) {
+		Minecraft.getInstance().gui.hud.setOverlayMessage(text, false);
+	}
+}

@@ -17,6 +17,7 @@ import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModEffects;
 import com.avatarbending.registry.ModGameRules;
+import com.avatarbending.registry.ModItems;
 import com.avatarbending.sound.ModSounds;
 
 public class AvatarBending implements ModInitializer {
@@ -31,6 +32,7 @@ public class AvatarBending implements ModInitializer {
 		ModEffects.init();
 		ModGameRules.init();
 		ModSounds.init();
+		ModItems.init();
 		Achievements.init();
 		ServerNetworking.register();
 		ServerEvents.register();

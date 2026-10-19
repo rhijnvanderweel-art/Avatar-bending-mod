@@ -6,15 +6,147 @@
   "seconds": 0.045
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/burn_out.ogg",
+  "category": "Failure",
+  "description": "Tried to bend while burned out: weak sizzle",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/cooldown.ogg",
+  "category": "Failure",
+  "description": "Ability still on cooldown: tick-tock",
+  "seconds": 0.12
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/generic.ogg",
+  "category": "Failure",
+  "description": "Ability refused (generic): short dull buzz",
+  "seconds": 0.14
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/locked.ogg",
+  "category": "Failure",
+  "description": "Ability not unlocked yet: dull lock clunk",
+  "seconds": 0.11
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/no_water.ogg",
+  "category": "Failure",
+  "description": "No water source in reach: dry hiss",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/stamina.ogg",
+  "category": "Failure",
+  "description": "Not enough stamina: two weak thuds",
+  "seconds": 0.23
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg",
+  "category": "Status",
+  "description": "Burn-out ends: rising airy sparkle",
+  "seconds": 1.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_start.ogg",
+  "category": "Status",
+  "description": "Burn-out begins: deep drone and swelling hiss",
+  "seconds": 1.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/cooldown_ready.ogg",
+  "category": "Status",
+  "description": "An ability came off cooldown: light ding",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/stamina_empty.ogg",
+  "category": "Status",
+  "description": "Stamina ran out: falling tone and a tired breath",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/stamina_low.ogg",
+  "category": "Status",
+  "description": "Stamina dropped below the low threshold: soft double heartbeat",
+  "seconds": 0.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/achievement.ogg",
+  "category": "UI",
+  "description": "Bending achievement toast: short three-note fanfare",
+  "seconds": 2.54
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/ui/click.ogg",
   "category": "UI",
   "description": "Pixel button click",
   "seconds": 0.05
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/element_chosen.ogg",
+  "category": "UI",
+  "description": "Element chosen: rising bell arpeggio",
+  "seconds": 2.27
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/ui/hover.ogg",
   "category": "UI",
   "description": "Soft tick when the mouse moves over a button or tab",
   "seconds": 0.035
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/keybind_set.ogg",
+  "category": "UI",
+  "description": "A key binding was changed",
+  "seconds": 0.15
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/screen_close.ogg",
+  "category": "UI",
+  "description": "Closing the skill tree or element screen",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/screen_open.ogg",
+  "category": "UI",
+  "description": "Opening the skill tree or element screen: paper swish and a soft chime",
+  "seconds": 1.12
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/slot.ogg",
+  "category": "UI",
+  "description": "Switching the selected ability slot",
+  "seconds": 0.04
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/stance_off.ogg",
+  "category": "UI",
+  "description": "Leaving fighting mode: falling whoosh",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/stance_on.ogg",
+  "category": "UI",
+  "description": "Entering fighting mode: rising whoosh with a soft chime",
+  "seconds": 1.08
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/sub_switch.ogg",
+  "category": "UI",
+  "description": "Switching to or from the sub-element hotbar",
+  "seconds": 0.125
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/tab.ogg",
+  "category": "UI",
+  "description": "Switching a tab in the skill tree screen",
+  "seconds": 0.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/unlock.ogg",
+  "category": "UI",
+  "description": "Ability unlocked or avatar slot available: sparkle chime",
+  "seconds": 1.68
  }
 ]

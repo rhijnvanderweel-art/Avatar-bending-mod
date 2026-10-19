@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/choose_your_path",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "fighting_stance"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.fighting_stance.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.fighting_stance.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fight": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "fighting_mode"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

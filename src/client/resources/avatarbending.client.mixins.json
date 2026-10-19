@@ -3,6 +3,11 @@
 	"package": "com.avatarbending.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AvatarRendererMixin",
+		"HumanoidModelMixin",
+		"LivingEntityRendererMixin",
+		"MinecraftMixin",
+		"MouseHandlerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,0 +1,247 @@
+{
+  "ui.click": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/click",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.click"
+  },
+  "ui.hover": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/hover",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.hover"
+  },
+  "ui.tab": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/tab",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.tab"
+  },
+  "ui.screen_open": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/screen_open",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.screen_open"
+  },
+  "ui.screen_close": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/screen_close",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.screen_close"
+  },
+  "ui.fighting_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/stance_on",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.fighting_on"
+  },
+  "ui.fighting_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/stance_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.fighting_off"
+  },
+  "ui.slot": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/slot",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.slot"
+  },
+  "ui.sub_switch": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/sub_switch",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.sub_switch"
+  },
+  "ui.element_chosen": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/element_chosen",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.element_chosen"
+  },
+  "ui.unlock": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/unlock",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.unlock"
+  },
+  "ui.unlock_level": {
+    "sounds": [
+      {
+        "name": "minecraft:random/levelup",
+        "volume": 0.35,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.unlock_level"
+  },
+  "ui.keybind_set": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/keybind_set",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.keybind_set"
+  },
+  "ui.achievement": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/achievement",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.achievement"
+  },
+  "status.stamina_low": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/stamina_low",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.stamina_low"
+  },
+  "status.stamina_empty": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/stamina_empty",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.stamina_empty"
+  },
+  "status.cooldown_ready": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/cooldown_ready",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.cooldown_ready"
+  },
+  "status.burnout_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/burnout_start",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.burnout_start"
+  },
+  "status.burnout_fizz": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "volume": 0.6,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.burnout_fizz"
+  },
+  "status.burnout_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/burnout_end",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.burnout_end"
+  },
+  "fail.generic": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/generic",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.generic"
+  },
+  "fail.stamina": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/stamina",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.stamina"
+  },
+  "fail.cooldown": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/cooldown",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.cooldown"
+  },
+  "fail.no_water": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/no_water",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.no_water"
+  },
+  "fail.burn_out": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/burn_out",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.burn_out"
+  },
+  "fail.locked": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/locked",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.locked"
+  },
+  "dialogue.blip": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/blip",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.blip"
+  }
+}

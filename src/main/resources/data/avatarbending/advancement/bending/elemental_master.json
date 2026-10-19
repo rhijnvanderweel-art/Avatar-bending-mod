@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/apprentice",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "elemental_master"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.elemental_master.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.elemental_master.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "master": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "element_master"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

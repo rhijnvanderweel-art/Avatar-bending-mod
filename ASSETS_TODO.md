@@ -10,6 +10,36 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 ## Generated placeholders
 
+### Achievement icons
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png` | 16x16 tiled background of the Bending advancement tab |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png` | 16x16 icon of the 'a_fair_trade' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/ancient_knowledge.png` | 16x16 icon of the 'ancient_knowledge' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/apprentice.png` | 16x16 icon of the 'apprentice' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/armor_is_optional.png` | 16x16 icon of the 'armor_is_optional' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/beyond_the_veil.png` | 16x16 icon of the 'beyond_the_veil' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/chill_out.png` | 16x16 icon of the 'chill_out' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/choose_your_path.png` | 16x16 icon of the 'choose_your_path' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/duel.png` | 16x16 icon of the 'duel' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/elemental_master.png` | 16x16 icon of the 'elemental_master' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/fighting_stance.png` | 16x16 icon of the 'fighting_stance' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/first_bend.png` | 16x16 icon of the 'first_bend' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/four_in_one.png` | 16x16 icon of the 'four_in_one' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/glowing_eyes.png` | 16x16 icon of the 'glowing_eyes' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/grand_tour.png` | 16x16 icon of the 'grand_tour' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/high_noon.png` | 16x16 icon of the 'high_noon' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png` | 16x16 icon of the 'lightning_obeys' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png` | 16x16 icon of the 'moonlit' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png` | 16x16 icon of the 'outnumbered' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/running_on_empty.png` | 16x16 icon of the 'running_on_empty' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/skyscraper.png` | 16x16 icon of the 'skyscraper' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/sparks_fly.png` | 16x16 icon of the 'sparks_fly' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png` | 16x16 icon of the 'strings_attached' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png` | 16x16 icon of the 'true_blue' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png` | 16x16 icon of the 'wind_at_your_back' achievement (tab and toast) |
+
 ### Element symbols
 
 | File | What it is |
@@ -19,6 +49,17 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png` | 32x32 earth element symbol (element selection, skill tree header, HUD badge) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png` | 32x32 fire element symbol (element selection, skill tree header, HUD badge) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png` | 32x32 water element symbol (element selection, skill tree header, HUD badge) |
+
+### Failure
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/fail/burn_out.ogg` | Tried to bend while burned out: weak sizzle |
+| `src/main/resources/assets/avatarbending/sounds/fail/cooldown.ogg` | Ability still on cooldown: tick-tock |
+| `src/main/resources/assets/avatarbending/sounds/fail/generic.ogg` | Ability refused (generic): short dull buzz |
+| `src/main/resources/assets/avatarbending/sounds/fail/locked.ogg` | Ability not unlocked yet: dull lock clunk |
+| `src/main/resources/assets/avatarbending/sounds/fail/no_water.ogg` | No water source in reach: dry hiss |
+| `src/main/resources/assets/avatarbending/sounds/fail/stamina.ogg` | Not enough stamina: two weak thuds |
 
 ### Mod icon
 
@@ -32,12 +73,40 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 |---|---|
 | `src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg` | One letter appearing in the spirit dialogue box (pitched per speaker in code) |
 
+### Status
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg` | Burn-out ends: rising airy sparkle |
+| `src/main/resources/assets/avatarbending/sounds/status/burnout_start.ogg` | Burn-out begins: deep drone and swelling hiss |
+| `src/main/resources/assets/avatarbending/sounds/status/cooldown_ready.ogg` | An ability came off cooldown: light ding |
+| `src/main/resources/assets/avatarbending/sounds/status/stamina_empty.ogg` | Stamina ran out: falling tone and a tired breath |
+| `src/main/resources/assets/avatarbending/sounds/status/stamina_low.ogg` | Stamina dropped below the low threshold: soft double heartbeat |
+
+### Status effects
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png` | 18x18 icon of the Burn-out effect |
+| `src/main/resources/assets/avatarbending/textures/mob_effect/wet.png` | 18x18 icon of the Wet effect |
+
 ### UI
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/ui/achievement.ogg` | Bending achievement toast: short three-note fanfare |
 | `src/main/resources/assets/avatarbending/sounds/ui/click.ogg` | Pixel button click |
+| `src/main/resources/assets/avatarbending/sounds/ui/element_chosen.ogg` | Element chosen: rising bell arpeggio |
 | `src/main/resources/assets/avatarbending/sounds/ui/hover.ogg` | Soft tick when the mouse moves over a button or tab |
+| `src/main/resources/assets/avatarbending/sounds/ui/keybind_set.ogg` | A key binding was changed |
+| `src/main/resources/assets/avatarbending/sounds/ui/screen_close.ogg` | Closing the skill tree or element screen |
+| `src/main/resources/assets/avatarbending/sounds/ui/screen_open.ogg` | Opening the skill tree or element screen: paper swish and a soft chime |
+| `src/main/resources/assets/avatarbending/sounds/ui/slot.ogg` | Switching the selected ability slot |
+| `src/main/resources/assets/avatarbending/sounds/ui/stance_off.ogg` | Leaving fighting mode: falling whoosh |
+| `src/main/resources/assets/avatarbending/sounds/ui/stance_on.ogg` | Entering fighting mode: rising whoosh with a soft chime |
+| `src/main/resources/assets/avatarbending/sounds/ui/sub_switch.ogg` | Switching to or from the sub-element hotbar |
+| `src/main/resources/assets/avatarbending/sounds/ui/tab.ogg` | Switching a tab in the skill tree screen |
+| `src/main/resources/assets/avatarbending/sounds/ui/unlock.ogg` | Ability unlocked or avatar slot available: sparkle chime |
 
 ## Still to come (generated in later phases)
 

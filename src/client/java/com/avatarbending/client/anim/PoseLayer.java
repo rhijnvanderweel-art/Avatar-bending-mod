@@ -1,0 +1,246 @@
+package com.avatarbending.client.anim;
+
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.world.entity.Entity;
+
+import com.avatarbending.anim.AnimationDef;
+import com.avatarbending.anim.AnimationDef.Bone;
+import com.avatarbending.anim.AnimationDef.Channel;
+import com.avatarbending.anim.AnimationDef.Keyframe;
+import com.avatarbending.anim.AnimationRegistry;
+import com.avatarbending.anim.Easing;
+import com.avatarbending.config.BendingConfig;
+
+/**
+ * The client half of the animation system. Keeps the animations each visible entity is playing (from the server's
+ * small play/stop packets), samples them every frame and writes the result over the vanilla pose of any
+ * {@link HumanoidModel}: the local player, other players and NPC benders all go through the same code.
+ *
+ * <p>Blending: every animation fades in over {@code blend_in} ticks and out over {@code blend_out} ticks with a
+ * smoothstep weight, and only touches the bones it defines, so walking, sneaking, swimming and riding stay visible
+ * on the rest of the body.
+ */
+public final class PoseLayer {
+	public static final RenderStateDataKey<Pose> POSE = RenderStateDataKey.create(() -> "avatarbending:pose");
+	private static final float DEG = (float) (Math.PI / 180.0);
+
+	private record Instance(AnimationDef def, long startTick, int seed, int targetId, long stopTick) {
+		Instance stopped(long at) {
+			return new Instance(def, startTick, seed, targetId, at);
+		}
+	}
+
+	private static final Map<Integer, EnumMap<Channel, Instance>> PLAYING = new HashMap<>();
+
+	/** A sampled pose: per bone a rotation (radians), position offset (pixels), blend weight and mode. */
+	public static final class Pose {
+		final float[][] rot = new float[Bone.values().length][3];
+		final float[][] pos = new float[Bone.values().length][3];
+		final float[] weight = new float[Bone.values().length];
+		final boolean[] additive = new boolean[Bone.values().length];
+		final float[][] fpRot = new float[2][3];
+		final float[] fpWeight = new float[2];
+
+		public boolean isEmpty() {
+			for (float w : weight) if (w > 0) return false;
+			for (float w : fpWeight) if (w > 0) return false;
+			return true;
+		}
+	}
+
+	private PoseLayer() {
+	}
+
+	// ------------------------------------------------------------------ state from packets
+
+	public static void play(int entityId, String animId, long startTick, int seed, int targetId) {
+		AnimationDef def = AnimationRegistry.get(animId);
+		if (def == null) return;
+		EnumMap<Channel, Instance> map = PLAYING.computeIfAbsent(entityId, id -> new EnumMap<>(Channel.class));
+		if (def.channel == Channel.FULL) {
+			map.remove(Channel.UPPER);
+			map.remove(Channel.LOWER);
+		} else if (def.channel == Channel.UPPER || def.channel == Channel.LOWER) {
+			map.remove(Channel.FULL);
+		}
+		map.put(def.channel, new Instance(def, startTick, seed, targetId, Long.MAX_VALUE));
+	}
+
+	public static void stop(int entityId, String channel) {
+		EnumMap<Channel, Instance> map = PLAYING.get(entityId);
+		if (map == null) return;
+		long now = now();
+		Channel c = Channel.byName(channel.toUpperCase(Locale.ROOT));
+		Instance i = map.get(c);
+		if (i != null && i.stopTick == Long.MAX_VALUE) map.put(c, i.stopped(now));
+	}
+
+	public static void clear() {
+		PLAYING.clear();
+	}
+
+	private static long now() {
+		Minecraft mc = Minecraft.getInstance();
+		return mc.level == null ? 0 : mc.level.getGameTime();
+	}
+
+	/** Drops finished animations and those of entities that are gone. Called once per client tick. */
+	public static void tick() {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null) {
+			PLAYING.clear();
+			return;
+		}
+		long now = mc.level.getGameTime();
+		for (Iterator<Map.Entry<Integer, EnumMap<Channel, Instance>>> it = PLAYING.entrySet().iterator(); it.hasNext(); ) {
+			Map.Entry<Integer, EnumMap<Channel, Instance>> e = it.next();
+			if (mc.level.getEntity(e.getKey()) == null) {
+				it.remove();
+				continue;
+			}
+			e.getValue().values().removeIf(i -> weight(i, now, 0) <= 0 && now - i.startTick > i.def.blendIn + 1);
+			if (e.getValue().isEmpty()) it.remove();
+		}
+	}
+
+	// ------------------------------------------------------------------ sampling
+
+	/** Current pose of an entity, or null if it plays nothing. */
+	public static Pose sample(Entity entity, float partialTick) {
+		EnumMap<Channel, Instance> map = PLAYING.get(entity.getId());
+		if (map == null || map.isEmpty()) return null;
+		long now = now();
+		Pose pose = new Pose();
+		float[] r = new float[3];
+		float[] p = new float[3];
+		// lower-priority channels first, so OVERLAY wins where both define a bone
+		for (Channel c : List.of(Channel.LOWER, Channel.UPPER, Channel.FULL, Channel.OVERLAY)) {
+			Instance inst = map.get(c);
+			if (inst == null) continue;
+			float w = weight(inst, now, partialTick);
+			if (w <= 0) continue;
+			float t = time(inst, now, partialTick);
+			for (Bone bone : inst.def.bones.keySet()) {
+				if (!inst.def.sample(inst.def.bones, bone, t, r, p)) continue;
+				int k = bone.ordinal();
+				clamp(bone, r);
+				for (int a = 0; a < 3; a++) {
+					pose.rot[k][a] = r[a] * DEG;
+					pose.pos[k][a] = p[a];
+				}
+				pose.weight[k] = Math.max(pose.weight[k], w);
+				pose.additive[k] = inst.def.additive.contains(bone);
+			}
+			sampleFirstPerson(inst, t, w, pose, r, p);
+		}
+		return pose.isEmpty() ? null : pose;
+	}
+
+	private static void sampleFirstPerson(Instance inst, float t, float w, Pose pose, float[] r, float[] p) {
+		Map<Bone, List<Keyframe>> track = inst.def.firstPerson.isEmpty() ? inst.def.bones : inst.def.firstPerson;
+		float scale = inst.def.firstPerson.isEmpty() ? BendingConfig.local().f("client.animation.firstPersonArmScale") : 1f;
+		Bone[] arms = {Bone.RIGHT_ARM, Bone.LEFT_ARM};
+		for (int k = 0; k < 2; k++) {
+			if (!inst.def.sample(track, arms[k], t, r, p)) continue;
+			for (int a = 0; a < 3; a++) pose.fpRot[k][a] = r[a] * DEG * scale;
+			pose.fpWeight[k] = Math.max(pose.fpWeight[k], w);
+		}
+	}
+
+	private static float time(Instance inst, long now, float partialTick) {
+		return (now - inst.startTick) + partialTick;
+	}
+
+	private static float weight(Instance inst, long now, float partialTick) {
+		AnimationDef d = inst.def;
+		float t = time(inst, now, partialTick);
+		if (t < 0) return 0;
+		float w = d.blendIn <= 0 ? 1 : (float) Easing.smoothstep(t / d.blendIn);
+		if (!d.loop && t > d.length) {
+			w = Math.min(w, d.blendOut <= 0 ? 0 : 1 - (float) Easing.smoothstep((t - d.length) / d.blendOut));
+		}
+		if (inst.stopTick != Long.MAX_VALUE) {
+			float since = (now - inst.stopTick) + partialTick;
+			w = Math.min(w, d.blendOut <= 0 ? 0 : 1 - (float) Easing.smoothstep(since / d.blendOut));
+		}
+		return Math.max(0, w);
+	}
+
+	/** Keeps rotations in a range that cannot fold arms through the torso (limits in the config). */
+	private static void clamp(Bone bone, float[] r) {
+		if (bone == Bone.RIGHT_ARM || bone == Bone.LEFT_ARM) {
+			float max = BendingConfig.get().f("animation.maxArmPitchDegrees");
+			r[0] = Math.clamp(r[0], -max, max * 0.5f);
+		} else if (bone == Bone.BODY) {
+			float max = BendingConfig.get().f("animation.maxBodyYawDegrees");
+			r[1] = Math.clamp(r[1], -max, max);
+		}
+	}
+
+	// ------------------------------------------------------------------ applying
+
+	/** Writes a pose over a humanoid model after vanilla's setupAnim. */
+	public static void apply(HumanoidModel<?> model, Pose pose) {
+		applyPart(model.root(), pose, Bone.ROOT);
+		applyPart(model.head, pose, Bone.HEAD);
+		applyPart(model.body, pose, Bone.BODY);
+		applyPart(model.rightArm, pose, Bone.RIGHT_ARM);
+		applyPart(model.leftArm, pose, Bone.LEFT_ARM);
+		applyPart(model.rightLeg, pose, Bone.RIGHT_LEG);
+		applyPart(model.leftLeg, pose, Bone.LEFT_LEG);
+	}
+
+	private static void applyPart(ModelPart part, Pose pose, Bone bone) {
+		int k = bone.ordinal();
+		float w = pose.weight[k];
+		if (w <= 0) return;
+		float[] r = pose.rot[k];
+		float[] p = pose.pos[k];
+		if (pose.additive[k]) {
+			part.xRot += r[0] * w;
+			part.yRot += r[1] * w;
+			part.zRot += r[2] * w;
+		} else {
+			part.xRot = lerpAngle(part.xRot, r[0], w);
+			part.yRot = lerpAngle(part.yRot, r[1], w);
+			part.zRot = lerpAngle(part.zRot, r[2], w);
+		}
+		part.x += p[0] * w;
+		part.y += p[1] * w;
+		part.z += p[2] * w;
+	}
+
+	/** First-person arm: index 0 = right arm, 1 = left arm. */
+	public static void applyFirstPersonArm(ModelPart arm, Pose pose, boolean right) {
+		int k = right ? 0 : 1;
+		float w = pose.fpWeight[k];
+		if (w <= 0) return;
+		arm.xRot = lerpAngle(arm.xRot, pose.fpRot[k][0], w);
+		arm.yRot = lerpAngle(arm.yRot, pose.fpRot[k][1], w);
+		arm.zRot = lerpAngle(arm.zRot, pose.fpRot[k][2], w);
+	}
+
+	/** Linear, not shortest-path: a keyframe of -200 degrees must swing the long way round, as authored. */
+	private static float lerpAngle(float from, float to, float w) {
+		return from + (to - from) * w;
+	}
+
+	/** True if the local player currently has a first-person arm animation (so both arms should be drawn). */
+	public static boolean localHasArmAnimation(float partialTick) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null) return false;
+		Pose p = sample(mc.player, partialTick);
+		return p != null && (p.fpWeight[0] > 0 || p.fpWeight[1] > 0);
+	}
+}

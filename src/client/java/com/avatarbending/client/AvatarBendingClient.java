@@ -1,12 +1,30 @@
 package com.avatarbending.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.client.anim.PoseLayer;
+import com.avatarbending.client.hud.FightingHud;
+import com.avatarbending.client.input.FightingInput;
+import com.avatarbending.client.input.Keys;
+import com.avatarbending.client.net.ClientNetworking;
 
 public class AvatarBendingClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		AvatarBending.LOGGER.info("Avatar Bending client initializing");
+		Keys.register();
+		ClientNetworking.register();
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			FightingInput.tick(mc);
+			PoseLayer.tick();
+		});
+		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, original -> (graphics, delta) -> {
+			if (FightingHud.active()) FightingHud.extract(graphics, delta);
+			else original.extractRenderState(graphics, delta);
+		});
+		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
 }

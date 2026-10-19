@@ -5,6 +5,11 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png",
+  "category": "Achievement icons",
+  "description": "16x16 tiled background of the Bending advancement tab"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png",
   "category": "Element symbols",
   "description": "32x32 air element symbol (element selection, skill tree header, HUD badge)"
@@ -28,5 +33,135 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png",
   "category": "Element symbols",
   "description": "32x32 water element symbol (element selection, skill tree header, HUD badge)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'a_fair_trade' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/ancient_knowledge.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'ancient_knowledge' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/apprentice.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'apprentice' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/armor_is_optional.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'armor_is_optional' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/beyond_the_veil.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'beyond_the_veil' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/chill_out.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'chill_out' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/choose_your_path.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'choose_your_path' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/duel.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'duel' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/elemental_master.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'elemental_master' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/fighting_stance.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'fighting_stance' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/first_bend.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'first_bend' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/four_in_one.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'four_in_one' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/glowing_eyes.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'glowing_eyes' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/grand_tour.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'grand_tour' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/high_noon.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'high_noon' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'lightning_obeys' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'moonlit' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'outnumbered' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/running_on_empty.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'running_on_empty' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/skyscraper.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'skyscraper' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/sparks_fly.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'sparks_fly' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'strings_attached' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'true_blue' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'wind_at_your_back' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png",
+  "category": "Status effects",
+  "description": "18x18 icon of the Burn-out effect"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/mob_effect/wet.png",
+  "category": "Status effects",
+  "description": "18x18 icon of the Wet effect"
  }
 ]
