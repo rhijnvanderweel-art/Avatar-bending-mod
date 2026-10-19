@@ -99,7 +99,7 @@ public final class BendingDamage {
 		if (flat.lengthSqr() < 1e-6) flat = new Vec3(0, 0, 0);
 		else flat = flat.normalize();
 		Vec3 push = flat.scale(s).add(0, lift, 0);
-		target.setDeltaMovement(target.getDeltaMovement().scale(0.25).add(push));
-		target.hurtMarked = true;
+		target.setDeltaMovement(target.getDeltaMovement().scale(0.25));
+		target.push(push); // adds the velocity and marks it for sync to clients
 	}
 }

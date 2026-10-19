@@ -25,3 +25,36 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - Gradle wrapper is 9.7.1 (what the official 26.3 example mod ships) rather than the 9.6.0 Fabric API itself uses. Both support Java 25.
 - Placeholder PNGs are marked as placeholders in their PNG metadata and in `ASSETS_TODO.md`, not with a visible mark, so they do not look broken in-game. Ogg files are listed in `ASSETS_TODO.md` (the bit-exact encoder settings that make the files reproducible strip the comment tag).
+
+## Phase 2 — Core systems
+
+**Done** (build green on GitHub Actions)
+
+- **Config:** one file `config/avatarbending.json`, generated from the bundled defaults, missing keys filled on load, arrays kept on one line, server values synced to clients, `/bending debug config reload`. Missing keys are reported in the log (tested locally).
+- **Per-player data** (Fabric attachments, saved with the player, kept on death): element, blue fire, bending exp, unlocks, avatar slot choices, 7-slot layout, per-player key bindings, learned advantages, sub-elements, avatar-state cooldown, achievement counters. Runtime state (stamina, cooldowns in absolute game time, fighting mode, selected slot) saved too. Public state (element, blue fire, fighting stance, avatar state, toggle visuals) synced to everyone who can see the player.
+- **Element selection:** `G` opens the selection screen (only without an element), `/element <targets> <element>` assigns. Fire rolls blue fire (10%, config); `/element` re-rolls. Join message tells new players to press G.
+- **Fighting mode:** `R` toggles (needs an element). Number keys 1-7 (per-player bindings) and the mouse wheel select ability slots; Alt + wheel still changes the held item; the vanilla hotbar keys never change the held item while fighting. Right click bends unless the held item has its own use (food, shield, bow ...).
+- **Ability framework:** `Ability` / `ActiveAbility` / `AbilityRunner` with tap, hold, charge, toggle and trigger activation; tap vs hold decided on the server (5 ticks); shared checks in a fixed order (element, unlocked, fighting, burn-out, restrained, exclusive toggle, cooldown, stamina, water source, ability check); failure feedback (sound + hint) rate limited; full-moon and noon variants; avatar-state / main-element / blue-fire multipliers; abilities end cleanly on death, logout, respawn, burn-out, stamina loss and leaving fighting mode; NPC benders plug in through the same `Bender` interface.
+- **Stamina** (max, regen per second, regen delay, avatar-state regen bonus, all in config), **cooldowns** (absolute game time, survive relog), **bending exp** (award on fire, hit bonus, spam diminishing returns, thresholds per element and per avatar slot, auto-unlock with toast + sound, avatar slot-available toast).
+- **Burn-out** status effect (blocks all abilities, start/end sounds heard by everyone nearby) and game rule `avatarbending:do_burn_out` (default true).
+- **Armor-ignoring damage:** 7 bending damage types tagged `bypasses_armor`, `bypasses_enchantments`, `no_knockback` (fixed knockback is applied by the mod) and `bypasses_cooldown`; `BendingDamage` helper with defense hooks, Ember Skin ignition rule and fluid knockback compensation. Used by abilities from phase 4 on.
+- **Water sources:** range + line of sight or air connection, rain/cold-biome exemption for water benders and water-main avatars only, hook for the waterskin, tag for the spirit-oasis water. Used from phase 7 on.
+- **Grounded** (earth passive: no suffocation damage) is already active.
+- **Animation framework:** data-driven definitions (`data/avatarbending/bending_animation/`), loaded on the server and synced to clients on join and `/reload`; server sends only (animation, start tick, seed, target); client pose layer blends keyframes over the vanilla pose on every humanoid model (players and future NPCs), only on the bones an animation defines; first-person arm hook; late joiners get running animations; `/bending debug animtest <id>` loops an animation with its sound cues; `/bending debug slowmo <factor|off>` slows the whole game via the tick rate. Two real animations ship: taking a fighting stance (R on) and relaxing (R off), seen by everyone nearby.
+- **Sound framework:** `ModSounds` registers whatever `sounds.json` declares; `tools/sound_defs.py` generates `sounds.json`, the cue files and `SOUNDS.md` from one table; server cue playback (positional, heard by everyone nearby, delayed layers); client UI/status/failure sounds; loop sounds that follow an entity and stop when it disappears; 27 sound events (synthesized placeholders + vanilla layers); `/bending debug sound <id>`.
+- **Achievement framework:** "Bending" tab with its own background, custom criterion `avatarbending:bending`, one pixel icon per achievement (hidden icon item + item model), custom toast sound (advancement reward function), 8 achievements active (Choose Your Path, Fighting Stance, Four in One, True Blue, First Bend, Running on Empty, Apprentice, Elemental Master). The rest are defined and switch on in the phase that builds them.
+- **Commands:** `/element`, `/max`, `/bending debug cooldowns reset | stamina refill | unlockall | moon force/auto | noon force/auto | bluefire true/false/roll | xp add/set | respec | sound | animtest | slowmo | config reload`.
+
+**Not done / known issues**
+
+- No abilities exist yet (air arrives in phase 4), so First Bend, Running on Empty and exp gain cannot happen in normal play yet; use `/bending debug xp add` to test unlocking.
+- The HUD and element screen are functional but plain (shapes and vanilla buttons); the pixel-art versions are phase 3. `K` prints the progression summary in chat until the skill tree screen exists (phase 3).
+- `/bending debug spiritworld` and `/bending debug spawnnpc` arrive with their phases (11 and 9).
+- Master sound volume is read for client-played sounds; applying it to server-played sounds and the "Bending" slider in the sound settings come with phase 3.
+
+**Animations:** `common/stance_enter`, `common/stance_exit` — implemented, not visually verified.
+
+**Deviations**
+
+- Game rule is `/gamerule avatarbending:do_burn_out` (26.x game rules use lowercase namespaced ids, `DoBurnOut` is not a valid name).
+- Achievement toast sound is played by an advancement reward function (vanilla mechanism; no gameplay reward). Fabric has no "advancement granted" event in 26.3.

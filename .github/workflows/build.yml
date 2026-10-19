@@ -1,4 +1,5 @@
 # Builds the mod on every push and pull request and uploads the jar as an artifact.
+# On failure, a small second job prints only the compiler errors (short log for quick reading).
 name: build
 on:
   push:
@@ -28,11 +29,26 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build --no-daemon > build.log 2>&1 || (tail -40 build.log; exit 1)
-      - name: error summary
+      - name: keep build log
         if: failure()
-        run: grep -E -A2 "error:|What went wrong|Caused by|Exception" build.log | head -200 || true
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log
+          path: build.log
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
           name: avatarbending-jar
           path: build/libs/
+
+  errors:
+    needs: build
+    if: failure()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: fetch build log
+        uses: actions/download-artifact@v7
+        with:
+          name: build-log
+      - name: compiler errors
+        run: grep -E -A3 "error:|What went wrong|Caused by" build.log | grep -v "^--$" | head -150
