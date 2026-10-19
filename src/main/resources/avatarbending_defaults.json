@@ -3,11 +3,24 @@
   "client": {
     "effectQuality": "normal",
     "masterVolume": 1.0,
-    "maxParticlesPerTick": { "low": 60, "normal": 160, "high": 360 },
-    "particleMultiplier": { "low": 0.35, "normal": 1.0, "high": 1.8 },
+    "maxParticlesPerTick": {
+      "low": 60,
+      "normal": 160,
+      "high": 360
+    },
+    "particleMultiplier": {
+      "low": 0.35,
+      "normal": 1.0,
+      "high": 1.8
+    },
     "fxCullDistance": 48.0,
-    "hud": { "showSlotNumbers": true, "showCooldownSeconds": true },
-    "animation": { "firstPersonArmScale": 0.75 }
+    "hud": {
+      "showSlotNumbers": true,
+      "showCooldownSeconds": true
+    },
+    "animation": {
+      "firstPersonArmScale": 0.75
+    }
   },
   "input": {
     "tapMaxTicks": 5,
@@ -18,7 +31,8 @@
     "regenPerSecond": 9.0,
     "regenDelayTicks": 30,
     "lowThreshold": 0.2,
-    "avatarStateRegenMultiplier": 2.0
+    "avatarStateRegenMultiplier": 2.0,
+    "chargeMinFraction": 0.4
   },
   "exp": {
     "expPerStamina": 0.25,
@@ -28,12 +42,56 @@
     "spamFactor": 0.7,
     "spamMin": 0.1,
     "thresholds": {
-      "air": [0, 40, 120, 250, 420, 650, 950, 1300, 1750],
-      "water": [0, 40, 140, 300, 550, 900, 1350],
-      "fire": [0, 40, 130, 280, 480, 750, 1100, 1550],
-      "earth": [0, 40, 130, 280, 480, 750, 1100, 1550]
+      "air": [
+        0,
+        40,
+        120,
+        250,
+        420,
+        650,
+        950,
+        1300,
+        1750
+      ],
+      "water": [
+        0,
+        40,
+        140,
+        300,
+        550,
+        900,
+        1350
+      ],
+      "fire": [
+        0,
+        40,
+        130,
+        280,
+        480,
+        750,
+        1100,
+        1550
+      ],
+      "earth": [
+        0,
+        40,
+        130,
+        280,
+        480,
+        750,
+        1100,
+        1550
+      ]
     },
-    "avatarSlotThresholds": [0, 150, 400, 750, 1150, 1650, 2250]
+    "avatarSlotThresholds": [
+      0,
+      150,
+      400,
+      750,
+      1150,
+      1650,
+      2250
+    ]
   },
   "cooldowns": {
     "failSoundIntervalTicks": 10
@@ -62,12 +120,18 @@
     "fullMoonPhase": 0,
     "bendingGriefing": true,
     "blockChangesPerTick": 256,
-    "tempLight": { "level": 13, "lifetimeTicks": 6 }
+    "tempLight": {
+      "level": 13,
+      "lifetimeTicks": 6
+    },
+    "nightStart": 13000,
+    "nightEnd": 23000
   },
   "water": {
     "sourceRange": 8,
     "spoutMinBodySize": 64,
-    "coldBiomeMaxTemperature": 0.3
+    "coldBiomeMaxTemperature": 0.3,
+    "airSearchLimit": 1500
   },
   "animation": {
     "maxArmPitchDegrees": 200.0,

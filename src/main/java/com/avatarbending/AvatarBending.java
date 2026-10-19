@@ -1,11 +1,23 @@
 package com.avatarbending;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.avatarbending.ability.Abilities;
+import com.avatarbending.advancement.Achievements;
+import com.avatarbending.command.BendingCommands;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.registry.ModAttachments;
+import com.avatarbending.registry.ModEffects;
+import com.avatarbending.registry.ModGameRules;
+import com.avatarbending.sound.ModSounds;
 
 public class AvatarBending implements ModInitializer {
 	public static final String MOD_ID = "avatarbending";
@@ -13,7 +25,17 @@ public class AvatarBending implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Avatar Bending initializing");
+		BendingConfig.load(FabricLoader.getInstance().getConfigDir(), LOGGER::error);
+		Abilities.bootstrap();
+		ModAttachments.init();
+		ModEffects.init();
+		ModGameRules.init();
+		ModSounds.init();
+		Achievements.init();
+		ServerNetworking.register();
+		ServerEvents.register();
+		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> BendingCommands.register(dispatcher));
+		LOGGER.info("Avatar Bending initialized");
 	}
 
 	public static Identifier id(String path) {

@@ -1,0 +1,100 @@
+package com.avatarbending;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageTypes;
+
+import com.avatarbending.ability.AbilityRunner;
+import com.avatarbending.ability.EndReason;
+import com.avatarbending.ability.Restraints;
+import com.avatarbending.anim.AnimationRegistry;
+import com.avatarbending.anim.AnimationSync;
+import com.avatarbending.bender.Bender;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.Element;
+import com.avatarbending.bender.PlayerBender;
+import com.avatarbending.bender.Progression;
+import com.avatarbending.bender.Stamina;
+import com.avatarbending.net.Payloads;
+import com.avatarbending.net.ServerNet;
+import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.sound.SoundCueLoader;
+import com.avatarbending.world.Scheduler;
+
+/** Server-side event wiring: ticking, joins and leaves, death, reloads, passives that Fabric events can express. */
+public final class ServerEvents {
+	private ServerEvents() {
+	}
+
+	public static void register() {
+		ServerLifecycleEvents.SERVER_STARTED.register(ServerEvents::loadData);
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, manager, success) -> {
+			if (!success) return;
+			loadData(server);
+			for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+				ServerNet.send(p, new Payloads.AnimDefs(AnimationRegistry.rawJson()));
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			AbilityRunner.shutdown();
+			Scheduler.clear();
+			Restraints.clear();
+		});
+
+		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
+
+		ServerPlayerEvents.JOIN.register(player -> {
+			ServerNetworking.sendInitialState(player);
+			if (!Benders.data(player).hasElement()) {
+				player.sendSystemMessage(Component.translatable("message.avatarbending.choose_hint"));
+			}
+		});
+		ServerPlayerEvents.LEAVE.register(player -> {
+			AbilityRunner.endAll(player, EndReason.LOGOUT);
+			AnimationSync.forget(player);
+			Progression.forget(player.getUUID());
+		});
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
+			ServerNetworking.sendInitialState(newPlayer);
+		});
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			AbilityRunner.endAll(entity, EndReason.DEATH);
+			AnimationSync.stopAll(entity);
+		});
+
+		EntityTrackingEvents.START_TRACKING.register(AnimationSync::onStartTracking);
+
+		// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			if (source.is(DamageTypes.IN_WALL)) {
+				Bender b = Benders.of(entity);
+				if (b != null && b.hasPassive(Element.EARTH)) return false;
+			}
+			return true;
+		});
+	}
+
+	private static void loadData(MinecraftServer server) {
+		AnimationRegistry.load(server.getResourceManager());
+		SoundCueLoader.load(server.getResourceManager());
+	}
+
+	private static void tick(MinecraftServer server) {
+		Scheduler.tick(server);
+		AbilityRunner.tick(server);
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			PlayerBender b = new PlayerBender(p);
+			Stamina.tick(b);
+			b.runtime().expireCooldowns(p.level().getGameTime());
+			ServerNetworking.syncRuntime(p, false);
+		}
+	}
+}
