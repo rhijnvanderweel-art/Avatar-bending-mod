@@ -19,7 +19,7 @@ public final class Payloads {
 	private Payloads() {
 	}
 
-	private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> type(String name) {
+	private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> newType(String name) {
 		return new CustomPacketPayload.Type<>(AvatarBending.id(name));
 	}
 
@@ -27,7 +27,7 @@ public final class Payloads {
 
 	/** Element chosen in the element selection screen. */
 	public record ChooseElement(String element) implements CustomPacketPayload {
-		public static final Type<ChooseElement> TYPE = type("choose_element");
+		public static final Type<ChooseElement> TYPE = newType("choose_element");
 		public static final StreamCodec<RegistryFriendlyByteBuf, ChooseElement> CODEC = StreamCodec.of(
 				(buf, p) -> buf.writeUtf(p.element), buf -> new ChooseElement(buf.readUtf()));
 
@@ -38,7 +38,7 @@ public final class Payloads {
 	}
 
 	public record FightingMode(boolean on) implements CustomPacketPayload {
-		public static final Type<FightingMode> TYPE = type("fighting_mode");
+		public static final Type<FightingMode> TYPE = newType("fighting_mode");
 		public static final StreamCodec<RegistryFriendlyByteBuf, FightingMode> CODEC = StreamCodec.of(
 				(buf, p) -> buf.writeBoolean(p.on), buf -> new FightingMode(buf.readBoolean()));
 
@@ -50,7 +50,7 @@ public final class Payloads {
 
 	/** Selected fighting slot (0-6) and whether the 2-slot sub-element hotbar is active (then slot is 0-1). */
 	public record SelectSlot(boolean sub, int slot) implements CustomPacketPayload {
-		public static final Type<SelectSlot> TYPE = type("select_slot");
+		public static final Type<SelectSlot> TYPE = newType("select_slot");
 		public static final StreamCodec<RegistryFriendlyByteBuf, SelectSlot> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeBoolean(p.sub);
@@ -65,7 +65,7 @@ public final class Payloads {
 
 	/** A click or key event while in fighting mode; see {@link com.avatarbending.ability.InputAction}. */
 	public record AbilityInput(int action, boolean sub, int slot, boolean sneaking) implements CustomPacketPayload {
-		public static final Type<AbilityInput> TYPE = type("ability_input");
+		public static final Type<AbilityInput> TYPE = newType("ability_input");
 		public static final StreamCodec<RegistryFriendlyByteBuf, AbilityInput> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarInt(p.action);
@@ -82,7 +82,7 @@ public final class Payloads {
 
 	/** Put an unlocked ability into fighting slot 1-6 (0 is the fixed base slot); empty id clears the slot. */
 	public record SetLayout(int slot, String abilityId) implements CustomPacketPayload {
-		public static final Type<SetLayout> TYPE = type("set_layout");
+		public static final Type<SetLayout> TYPE = newType("set_layout");
 		public static final StreamCodec<RegistryFriendlyByteBuf, SetLayout> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarInt(p.slot);
@@ -97,7 +97,7 @@ public final class Payloads {
 
 	/** Change a per-player key binding (binding id such as {@code slot3}, key name such as {@code key.keyboard.3}). */
 	public record SetKey(String binding, String keyName) implements CustomPacketPayload {
-		public static final Type<SetKey> TYPE = type("set_key");
+		public static final Type<SetKey> TYPE = newType("set_key");
 		public static final StreamCodec<RegistryFriendlyByteBuf, SetKey> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeUtf(p.binding);
@@ -112,7 +112,7 @@ public final class Payloads {
 
 	/** Avatar skill tree choice: slot 1 = element id, slots 2-7 = ability id. */
 	public record AvatarChoose(int slot, String choice) implements CustomPacketPayload {
-		public static final Type<AvatarChoose> TYPE = type("avatar_choose");
+		public static final Type<AvatarChoose> TYPE = newType("avatar_choose");
 		public static final StreamCodec<RegistryFriendlyByteBuf, AvatarChoose> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarInt(p.slot);
@@ -128,7 +128,7 @@ public final class Payloads {
 	// ================================================================== server -> client
 
 	public record Stamina(float stamina, float max) implements CustomPacketPayload {
-		public static final Type<Stamina> TYPE = type("stamina");
+		public static final Type<Stamina> TYPE = newType("stamina");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Stamina> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeFloat(p.stamina);
@@ -143,7 +143,7 @@ public final class Payloads {
 
 	/** All running cooldowns: ability id -> [start, end] in server game time, plus the server's current time. */
 	public record Cooldowns(long now, Map<String, long[]> cooldowns) implements CustomPacketPayload {
-		public static final Type<Cooldowns> TYPE = type("cooldowns");
+		public static final Type<Cooldowns> TYPE = newType("cooldowns");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Cooldowns> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarLong(p.now);
@@ -169,7 +169,7 @@ public final class Payloads {
 
 	/** Server-confirmed fighting mode and selection (the client predicts it; this corrects it). */
 	public record Mode(boolean fighting, int slot, boolean subActive, int subSlot) implements CustomPacketPayload {
-		public static final Type<Mode> TYPE = type("mode");
+		public static final Type<Mode> TYPE = newType("mode");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Mode> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeBoolean(p.fighting);
@@ -186,7 +186,7 @@ public final class Payloads {
 
 	/** Why an ability did not fire; the client shows a short hint and plays the matching failure sound. */
 	public record Fail(String reason, String abilityId) implements CustomPacketPayload {
-		public static final Type<Fail> TYPE = type("fail");
+		public static final Type<Fail> TYPE = newType("fail");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Fail> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeUtf(p.reason);
@@ -204,7 +204,7 @@ public final class Payloads {
 	 * ({@code kind = "avatar_slot"}, id = slot number) or a sub-element/advantage was learned.
 	 */
 	public record Unlock(String kind, String id) implements CustomPacketPayload {
-		public static final Type<Unlock> TYPE = type("unlock");
+		public static final Type<Unlock> TYPE = newType("unlock");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Unlock> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeUtf(p.kind);
@@ -219,7 +219,7 @@ public final class Payloads {
 
 	/** Start an animation on an entity. Every client computes the pose itself from the shared definition. */
 	public record AnimPlay(int entityId, String animId, long startTick, int seed, int targetId) implements CustomPacketPayload {
-		public static final Type<AnimPlay> TYPE = type("anim_play");
+		public static final Type<AnimPlay> TYPE = newType("anim_play");
 		public static final StreamCodec<RegistryFriendlyByteBuf, AnimPlay> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarInt(p.entityId);
@@ -237,7 +237,7 @@ public final class Payloads {
 
 	/** Stop the animation in a channel (blends out), e.g. when a held ability is interrupted. */
 	public record AnimStop(int entityId, String channel) implements CustomPacketPayload {
-		public static final Type<AnimStop> TYPE = type("anim_stop");
+		public static final Type<AnimStop> TYPE = newType("anim_stop");
 		public static final StreamCodec<RegistryFriendlyByteBuf, AnimStop> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarInt(p.entityId);
@@ -252,7 +252,7 @@ public final class Payloads {
 
 	/** All animation definitions (raw JSON), sent on join and after /reload so clients time animations like the server. */
 	public record AnimDefs(Map<String, String> defs) implements CustomPacketPayload {
-		public static final Type<AnimDefs> TYPE = type("anim_defs");
+		public static final Type<AnimDefs> TYPE = newType("anim_defs");
 		public static final StreamCodec<RegistryFriendlyByteBuf, AnimDefs> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeVarInt(p.defs.size());
@@ -275,7 +275,7 @@ public final class Payloads {
 
 	/** The server's gameplay config (everything except the client section). */
 	public record Config(String json) implements CustomPacketPayload {
-		public static final Type<Config> TYPE = type("config");
+		public static final Type<Config> TYPE = newType("config");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Config> CODEC = StreamCodec.of(
 				(buf, p) -> buf.writeUtf(p.json, 1 << 22), buf -> new Config(buf.readUtf(1 << 22)));
 
@@ -287,7 +287,7 @@ public final class Payloads {
 
 	/** Ask the client to open one of the mod's screens ({@code element_select}, {@code skill_tree} ...). */
 	public record OpenScreen(String screen, List<String> args) implements CustomPacketPayload {
-		public static final Type<OpenScreen> TYPE = type("open_screen");
+		public static final Type<OpenScreen> TYPE = newType("open_screen");
 		public static final StreamCodec<RegistryFriendlyByteBuf, OpenScreen> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeUtf(p.screen);
@@ -313,7 +313,7 @@ public final class Payloads {
 	 */
 	public record Fx(String fxId, double x, double y, double z, float dx, float dy, float dz, float scale, int color,
 			int seed) implements CustomPacketPayload {
-		public static final Type<Fx> TYPE = type("fx");
+		public static final Type<Fx> TYPE = newType("fx");
 		public static final StreamCodec<RegistryFriendlyByteBuf, Fx> CODEC = StreamCodec.of(
 				(buf, p) -> {
 					buf.writeUtf(p.fxId);

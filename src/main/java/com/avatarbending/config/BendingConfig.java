@@ -53,13 +53,36 @@ public final class BendingConfig {
 		if (added || !Files.exists(file)) {
 			try {
 				Files.createDirectories(configDir);
-				Files.writeString(file, GSON.toJson(user), StandardCharsets.UTF_8);
+				Files.writeString(file, pretty(user), StandardCharsets.UTF_8);
 			} catch (IOException e) {
 				log.accept("Could not write " + file + ": " + e.getMessage());
 			}
 		}
 		local = new ConfigTree(user, defaults, BendingConfig::reportMissing);
 		active = local;
+	}
+
+	private static final java.util.regex.Pattern SCALAR_ARRAY = java.util.regex.Pattern.compile(
+			"\\[\\s*\\n((?:\\s*(?:-?\\d[\\d.eE+-]*|\"[^\"\\n]*\"|true|false|null),?\\s*\\n)+)\\s*\\]");
+
+	/** Pretty JSON with arrays of plain values kept on one line, so threshold lists stay easy to edit. */
+	static String pretty(JsonObject obj) {
+		String text = GSON.toJson(obj);
+		java.util.regex.Matcher m = SCALAR_ARRAY.matcher(text);
+		StringBuilder out = new StringBuilder();
+		while (m.find()) {
+			String[] items = m.group(1).trim().split("\\n");
+			StringBuilder joined = new StringBuilder("[");
+			for (int k = 0; k < items.length; k++) {
+				String item = items[k].trim();
+				if (item.endsWith(",")) item = item.substring(0, item.length() - 1);
+				if (k > 0) joined.append(", ");
+				joined.append(item);
+			}
+			m.appendReplacement(out, java.util.regex.Matcher.quoteReplacement(joined.append("]").toString()));
+		}
+		m.appendTail(out);
+		return out.append('\n').toString();
 	}
 
 	private static void reportMissing(String path) {

@@ -88,7 +88,7 @@ public final class WaterSources {
 		Set<BlockPos> airConnected = null;
 		for (BlockPos p : BlockPos.betweenClosed(origin.offset(-range, -range, -range), origin.offset(range, range, range))) {
 			if (!isSourceBlock(level, p)) continue;
-			double d = p.getCenter().distanceToSqr(eye);
+			double d = Vec3.atCenterOf(p).distanceToSqr(eye);
 			if (d > (double) range * range || d >= bestDist) continue;
 			BlockPos pos = p.immutable();
 			boolean ok = canSee(level, b, pos);
@@ -106,10 +106,10 @@ public final class WaterSources {
 
 	private static boolean canSee(ServerLevel level, Bender b, BlockPos target) {
 		Vec3 eye = b.entity().getEyePosition();
-		BlockHitResult hit = level.clip(new ClipContext(eye, target.getCenter(), ClipContext.Block.COLLIDER,
+		BlockHitResult hit = level.clip(new ClipContext(eye, Vec3.atCenterOf(target), ClipContext.Block.COLLIDER,
 				ClipContext.Fluid.NONE, b.entity()));
 		return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(target)
-				|| hit.getLocation().distanceToSqr(target.getCenter()) < 1.0;
+				|| hit.getLocation().distanceToSqr(Vec3.atCenterOf(target)) < 1.0;
 	}
 
 	/** Air blocks reachable from the bender without passing through solid blocks, limited to the source range. */
