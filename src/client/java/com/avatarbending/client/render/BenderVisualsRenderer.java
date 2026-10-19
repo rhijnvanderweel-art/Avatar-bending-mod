@@ -27,7 +27,6 @@ import com.avatarbending.registry.ModAttachments;
  */
 public final class BenderVisualsRenderer {
 	private static final List<Shockwave> SHOCKWAVES = new ArrayList<>();
-	private static final EntityRenderState STATE = new EntityRenderState();
 
 	private BenderVisualsRenderer() {
 	}
@@ -62,45 +61,57 @@ public final class BenderVisualsRenderer {
 			if (pub == null || pub.visuals().isEmpty()) continue;
 			boolean self = firstPerson && e == viewer;
 			Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
-			STATE.ageInTicks = e.tickCount + pt;
-			if (pub.visual("air.air_scooter") != 0) scooter(pose, collector, at.subtract(cam), self);
+			float age = e.tickCount + pt;
+			if (pub.visual("air.air_scooter") != 0) {
+				scooter(pose, collector, state(age), at.subtract(cam), Mth.rotLerp(pt, le.yBodyRotO, le.yBodyRot), self);
+			}
 			int sphere = pub.visual("air.wind_sphere");
-			if (sphere != 0) sphere(pose, collector, at.add(0, e.getBbHeight() * 0.5, 0).subtract(cam), sphere / 100f, self);
-			if (pub.visual("air.vortex_beam") != 0) vortex(pose, collector, le, cam, pt, self);
+			if (sphere != 0) sphere(pose, collector, state(age), at.add(0, e.getBbHeight() * 0.5, 0).subtract(cam), sphere / 100f, self);
+			if (pub.visual("air.vortex_beam") != 0) vortex(pose, collector, state(age), le, cam, pt, self);
 		}
 		shockwaves(pose, collector, level.getGameTime() + (double) pt, cam);
 	}
 
-	/** The ball under the rider, rolling forward and spinning on its own axes. */
-	private static void scooter(PoseStack pose, SubmitNodeCollector collector, Vec3 rel, boolean self) {
+	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */
+	private static EntityRenderState state(float age) {
+		EntityRenderState state = new EntityRenderState();
+		state.ageInTicks = age;
+		return state;
+	}
+
+	/** The ball under the rider, rolling the way the rider faces and spinning on its own axes. */
+	private static void scooter(PoseStack pose, SubmitNodeCollector collector, EntityRenderState state, Vec3 rel, float bodyYaw,
+			boolean self) {
 		float r = (float) BendingConfig.get().d("abilities.air.air_scooter.ballRadius");
 		pose.pushPose();
 		pose.translate(rel.x, rel.y + r * 0.7f, rel.z);
-		pose.mulPose(Axis.XP.rotationDegrees(STATE.ageInTicks * 20f));
+		pose.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+		pose.mulPose(Axis.XP.rotationDegrees(state.ageInTicks * 20f % 360f));
 		float s = r * 2f;
 		pose.scale(s, s, s);
-		WindModels.submit(collector, WindModels.ball(), STATE, pose, self ? 0xB0FFFFFF : 0xE6FFFFFF);
+		WindModels.submit(collector, WindModels.ball(), state, pose, self ? 0xB0FFFFFF : 0xE6FFFFFF);
 		pose.popPose();
 	}
 
 	/** A wide, faint wind shell around the bender (fainter in first person, so it doesn't hide the view). */
-	private static void sphere(PoseStack pose, SubmitNodeCollector collector, Vec3 rel, float radius, boolean self) {
+	private static void sphere(PoseStack pose, SubmitNodeCollector collector, EntityRenderState state, Vec3 rel, float radius, boolean self) {
 		pose.pushPose();
 		pose.translate(rel.x, rel.y, rel.z);
 		float s = radius * 2f;
 		pose.scale(s, s, s);
-		WindModels.submit(collector, WindModels.ball(), STATE, pose, self ? 0x40FFFFFF : 0x90FFFFFF);
+		WindModels.submit(collector, WindModels.ball(), state, pose, self ? 0x40FFFFFF : 0x90FFFFFF);
 		pose.popPose();
 	}
 
 	/** Spinning rings along the aim, small near the bender and widening towards the end of the beam. */
-	private static void vortex(PoseStack pose, SubmitNodeCollector collector, LivingEntity e, Vec3 cam, float pt, boolean self) {
+	private static void vortex(PoseStack pose, SubmitNodeCollector collector, EntityRenderState state, LivingEntity e, Vec3 cam,
+			float pt, boolean self) {
 		double range = BendingConfig.get().d("abilities.air.vortex_beam.range");
 		Vec3 eye = e.getEyePosition(pt);
 		Vec3 dir = e.getViewVector(pt);
 		float yaw = e.getViewYRot(pt);
 		float pitch = e.getViewXRot(pt);
-		float t = STATE.ageInTicks;
+		float t = state.ageInTicks;
 		int i = 0;
 		for (double d = self ? 1.6 : 1.0; d < range; d += 1.1, i++) {
 			// the rings drift towards the bender, the way the beam pulls
@@ -117,7 +128,7 @@ public final class BenderVisualsRenderer {
 			float s = (0.25f + f * 0.9f) / 0.5f;
 			pose.scale(s, 0.8f, s);
 			int alpha = (int) (Mth.clamp(1.3f - f, 0.25f, 1f) * (self ? 150 : 210));
-			WindModels.submit(collector, WindModels.ring(), STATE, pose, alpha << 24 | 0xFFFFFF);
+			WindModels.submit(collector, WindModels.ring(), state, pose, alpha << 24 | 0xFFFFFF);
 			pose.popPose();
 		}
 	}
@@ -139,9 +150,8 @@ public final class BenderVisualsRenderer {
 			pose.mulPose(Axis.YP.rotationDegrees((float) (now * 9.0 % 360.0)));
 			float s = (0.4f + ease * (w.radius - 0.4f)) / 0.5f;
 			pose.scale(s, 0.6f + (1f - f) * 0.8f, s);
-			STATE.ageInTicks = (float) (now % 24000.0);
 			int alpha = (int) ((1f - f * f) * 220);
-			WindModels.submit(collector, WindModels.ring(), STATE, pose, alpha << 24 | 0xFFFFFF);
+			WindModels.submit(collector, WindModels.ring(), state((float) (now % 24000.0)), pose, alpha << 24 | 0xFFFFFF);
 			pose.popPose();
 		}
 	}
