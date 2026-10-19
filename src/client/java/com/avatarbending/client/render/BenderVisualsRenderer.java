@@ -85,8 +85,8 @@ public final class BenderVisualsRenderer {
 		float r = (float) BendingConfig.get().d("abilities.air.air_scooter.ballRadius");
 		pose.pushPose();
 		pose.translate(rel.x, rel.y + r * 0.7f, rel.z);
-		pose.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
-		pose.mulPose(Axis.XP.rotationDegrees(state.ageInTicks * 20f % 360f));
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-bodyYaw));
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(state.ageInTicks * 20f % 360f));
 		float s = r * 2f;
 		pose.scale(s, s, s);
 		WindModels.submit(collector, WindModels.ball(), state, pose, self ? 0xB0FFFFFF : 0xE6FFFFFF);
@@ -121,10 +121,10 @@ public final class BenderVisualsRenderer {
 			float f = (float) (dd / range);
 			pose.pushPose();
 			pose.translate(p.x, p.y, p.z);
-			pose.mulPose(Axis.YP.rotationDegrees(-yaw));
-			pose.mulPose(Axis.XP.rotationDegrees(pitch));
-			pose.mulPose(Axis.XP.rotationDegrees(90f));
-			pose.mulPose(Axis.YP.rotationDegrees(t * (16f + i * 3f) * (i % 2 == 0 ? 1 : -1)));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(pitch));
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(90f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(t * (16f + i * 3f) * (i % 2 == 0 ? 1 : -1)));
 			float s = (0.25f + f * 0.9f) / 0.5f;
 			pose.scale(s, 0.8f, s);
 			int alpha = (int) (Mth.clamp(1.3f - f, 0.25f, 1f) * (self ? 150 : 210));
@@ -147,7 +147,7 @@ public final class BenderVisualsRenderer {
 			Vec3 rel = w.pos.subtract(cam);
 			pose.pushPose();
 			pose.translate(rel.x, rel.y, rel.z);
-			pose.mulPose(Axis.YP.rotationDegrees((float) (now * 9.0 % 360.0)));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees((float) (now * 9.0 % 360.0)));
 			float s = (0.4f + ease * (w.radius - 0.4f)) / 0.5f;
 			pose.scale(s, 0.6f + (1f - f) * 0.8f, s);
 			int alpha = (int) ((1f - f * f) * 220);

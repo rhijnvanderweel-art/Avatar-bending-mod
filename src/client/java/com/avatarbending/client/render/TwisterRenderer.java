@@ -52,8 +52,8 @@ public class TwisterRenderer extends EntityRenderer<TwisterEntity, TwisterRender
 			float sway = (float) Math.sin(t * 0.09f + i * 0.7f) * 0.25f * f;
 			pose.pushPose();
 			pose.translate(sway, y, (float) Math.cos(t * 0.07f + i) * 0.2f * f);
-			pose.mulPose(Axis.YP.rotationDegrees(t * (14f + i * 2.5f) * (i % 2 == 0 ? 1 : -1)));
-			pose.mulPose(Axis.XP.rotationDegrees((float) Math.sin(t * 0.05f + i) * 6f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(t * (14f + i * 2.5f) * (i % 2 == 0 ? 1 : -1)));
+			WindModels.rotate(pose, Axis.XP.rotationDegrees((float) Math.sin(t * 0.05f + i) * 6f));
 			float s = radius / 0.5f;
 			pose.scale(s, 1.2f + f * 1.6f, s);
 			WindModels.submit(collector, WindModels.ring(), state, pose, f > 0.85f ? 0xB0FFFFFF : 0xE0FFFFFF);

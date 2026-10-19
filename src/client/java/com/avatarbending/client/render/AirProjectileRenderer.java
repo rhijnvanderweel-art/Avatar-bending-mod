@@ -46,14 +46,14 @@ public class AirProjectileRenderer extends EntityRenderer<AirProjectile, AirProj
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		pose.pushPose();
-		pose.mulPose(Axis.YP.rotationDegrees(-state.yaw));
-		pose.mulPose(Axis.XP.rotationDegrees(state.pitch));
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-state.yaw));
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(state.pitch));
 		if (state.kind == AirProjectile.GUST) {
 			float s = state.size * 0.7f;
 			pose.scale(s, s, s * 1.4f);
 			WindModels.submit(collector, WindModels.ball(), state, pose, 0xE6FFFFFF);
 		} else {
-			pose.mulPose(Axis.ZP.rotationDegrees(state.roll));
+			WindModels.rotate(pose, Axis.ZP.rotationDegrees(state.roll));
 			float s = state.size / 1.08f;
 			pose.scale(s, s * 1.6f, s);
 			WindModels.submit(collector, WindModels.blade(), state, pose, 0xF0FFFFFF);

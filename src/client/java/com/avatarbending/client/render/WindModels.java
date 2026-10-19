@@ -1,5 +1,8 @@
 package com.avatarbending.client.render;
 
+import org.joml.Matrix4f;
+import org.joml.Quaternionfc;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.EntityModel;
@@ -121,6 +124,11 @@ public final class WindModels {
 	public static WindModel blade() {
 		if (blade == null) blade = new WindModel(createBlade().bakeRoot());
 		return blade;
+	}
+
+	/** Rotates the pose (26.3's PoseStack only multiplies by matrices). */
+	public static void rotate(PoseStack pose, Quaternionfc rotation) {
+		pose.mulPose(new Matrix4f().rotation(rotation));
 	}
 
 	/** Draws a wind model with the scrolling wind texture, fully lit, tinted by {@code argb} (alpha = opacity). */
