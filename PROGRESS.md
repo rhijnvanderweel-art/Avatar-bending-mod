@@ -132,7 +132,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ### Phase 4 playtest fixes
 
-**Done** (build result below)
+**Done** (build green on GitHub Actions, run 24; download the `avatarbending-jar` artifact from that run)
 
 - **Element selection button** could not be clicked: Minecraft 26.3 numbers mouse buttons the SDL way (left = 1, right = 3), and the mod screens still expected left = 0. All mod screens now translate the button first, so the confirm button, the skill tree, the hotbar tab (right click clears a slot), the volume slider and dragging all work. `Enter` also confirms the picked element.
 - **Real 3D air** instead of particles only. Three original box models (Minecraft style) drawn with a new scrolling wind texture, fully lit and translucent, in the same render type vanilla uses for wind charges:
