@@ -1,11 +1,22 @@
-fgrep client/rendering/v1/.*(Level|World)Render
-fgrep client/rendering/v1/[A-Za-z]*\.class
-fjavap net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
-fjavap net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
-fjavap net.fabricmc.fabric.api.client.rendering.v1.LevelRenderEvents
-fjavap net.fabricmc.fabric.api.client.rendering.v1.LevelRenderContext
-javapg net.minecraft.client.Camera (position|rotation|getEntity|isDetached|entity|yRot|xRot)
-javapg net.minecraft.client.CameraType (isFirstPerson|isMirrored)
-javapg net.minecraft.client.Minecraft (getCameraEntity|cameraEntity|getDeltaTracker)
-javapg net.minecraft.world.entity.Entity (getViewVector|getEyePosition|getViewYRot|getViewXRot|getYRot|getXRot|yRotO|xRotO|getBbHeight|getPosition)
-javap net.minecraft.client.renderer.state.level.CameraRenderState
+fjavap net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback
+fjavap net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback$RegistrationHelper
+javapg net.minecraft.client.renderer.entity.layers.RenderLayer (getParentModel|RenderLayer\()
+javapg net.minecraft.client.model.HumanoidModel (rightArm|leftArm|body|head|translateToHand|setupAnim)
+javapg net.minecraft.client.model.player.PlayerModel (rightArm|leftArm|translateToHand)
+javapg net.minecraft.client.renderer.entity.player.AvatarRenderer (AvatarRenderer\(|addLayer|class)
+javapg net.minecraft.client.renderer.entity.LivingEntityRenderer (addLayer|getModel)
+javapg net.minecraft.world.entity.Entity (fireImmune|clearFire|igniteForSeconds|setRemainingFireTicks|getRemainingFireTicks|isOnFire|setSharedFlagOnFire|lavaHurt|lavaIgnite|extinguish)
+javapg net.minecraft.world.level.block.LightBlock (LEVEL|WATERLOGGED)
+javapg net.minecraft.world.level.block.BaseFireBlock (getState|canBePlacedAt)
+javapg net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase (ignitedByLava|getDestroySpeed|isAir|canBeReplaced|isSolid|blocksMotion|liquid|getFluidState|isFaceSturdy)
+javap net.minecraft.world.level.saveddata.SavedData
+javap net.minecraft.world.level.saveddata.SavedDataType
+javapg net.minecraft.world.level.storage.DimensionDataStorage (computeIfAbsent|get|set)
+javapg net.minecraft.server.level.ServerLevel (getDataStorage|getGameRules)
+javapg net.minecraft.world.level.gamerules.GameRules (MOB_GRIEFING|public .* get)
+javapg net.minecraft.world.level.Level (destroyBlock|setBlock|removeBlock|setBlockAndUpdate|isRainingAt)
+javapg net.minecraft.world.effect.MobEffects (SLOW|WEAK|BLIND|DARK|NAUSEA|JUMP|MINING)
+javapg net.minecraft.world.level.block.Blocks ( (FIRE|SOUL_FIRE|LIGHT|ICE|PACKED_ICE|BLUE_ICE|FROSTED_ICE|SNOW|SNOW_BLOCK|POWDER_SNOW|WATER|OBSIDIAN|BEDROCK|MAGMA_BLOCK);)
+javapg net.minecraft.tags.BlockTags ( (ICE|SNOW|LOGS|LOGS_THAT_BURN|PLANKS|WOOL|LEAVES|FIRE|DRAGON_IMMUNE|WITHER_IMMUNE|FEATURES_CANNOT_REPLACE);)
+javapg net.minecraft.world.level.block.FireBlock (getIgniteOdds|canBurn|getBurnOdds)
+assets ^minecraft/sounds/(entity/player/attack|item/firecharge|entity/lightning|mob/blaze/shoot|block/fire|entity/generic/explode|block/furnace|block/campfire|entity/firework|item/flintandsteel|fire/|random/fizz|mob/ghast/fireball|block/respawn_anchor|item/trident/thunder|block/lava|random/explode|mob/blaze|item/armor|block/beacon)
