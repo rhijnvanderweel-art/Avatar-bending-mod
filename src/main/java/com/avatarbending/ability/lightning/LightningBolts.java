@@ -20,6 +20,7 @@ import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
 import com.avatarbending.sound.BendingSounds;
+import com.avatarbending.world.TempBlocks;
 import com.avatarbending.world.TempLights;
 
 /**
@@ -45,6 +46,11 @@ public final class LightningBolts {
 		LivingEntity user = caster.entity();
 		Vec3 far = from.add(dir.scale(range));
 		BlockHitResult block = level.clip(new ClipContext(from, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user));
+		for (int pass = 0; pass < 8 && block.getType() != HitResult.Type.MISS && TempBlocks.isTemp(level, block.getBlockPos()); pass++) {
+			// lightning goes straight through earth walls (they block everything else)
+			Vec3 past = block.getLocation().add(dir.normalize().scale(0.6));
+			block = level.clip(new ClipContext(past, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user));
+		}
 		Vec3 end = block.getType() == HitResult.Type.MISS ? far : block.getLocation();
 		double hitRadius = c.d("hitRadius");
 		List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(hitRadius + 1),

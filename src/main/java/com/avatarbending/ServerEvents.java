@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 
 import net.minecraft.network.chat.Component;
@@ -18,6 +19,7 @@ import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
 import com.avatarbending.ability.air.SkyTempest;
 import com.avatarbending.ability.air.WindSpheres;
+import com.avatarbending.ability.earth.EarthGuards;
 import com.avatarbending.ability.fire.FlameGuards;
 import com.avatarbending.ability.lightning.Redirects;
 import com.avatarbending.anim.AnimationRegistry;
@@ -37,6 +39,7 @@ import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
 import com.avatarbending.world.BlockJobs;
 import com.avatarbending.world.Scheduler;
+import com.avatarbending.world.TempBlocks;
 import com.avatarbending.world.TempLights;
 
 /** Server-side event wiring: ticking, joins and leaves, death, reloads, passives that Fabric events can express. */
@@ -48,6 +51,7 @@ public final class ServerEvents {
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			loadData(server);
 			TempLights.removeLeftovers(server);
+			TempBlocks.removeLeftovers(server);
 		});
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, manager, success) -> {
 			if (!success) return;
@@ -66,9 +70,14 @@ public final class ServerEvents {
 			Redirects.clear();
 			BlockJobs.clear();
 			TempLights.clearAll(server);
+			TempBlocks.clearAll(server);
+			EarthGuards.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
+		// temporary earth (walls) never drops anything: breaking it just puts back what was there
+		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
+				!(level instanceof ServerLevel sl && TempBlocks.brokenByPlayer(sl, pos)));
 
 		ServerPlayerEvents.JOIN.register(player -> {
 			SkyTempest.repairFlight(player);

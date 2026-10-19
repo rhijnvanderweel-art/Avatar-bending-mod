@@ -155,6 +155,8 @@
   "message.avatarbending.fail.not_implemented": "%s is not implemented yet.",
   "message.avatarbending.fail.empty_hand": "%s needs an empty hand.",
   "message.avatarbending.fail.on_ground": "Stand on solid ground to use %s.",
+  "message.avatarbending.fail.no_ground": "There is no ground below to use %s.",
+  "message.avatarbending.fail.not_in_water": "%s cannot be ridden in water.",
   "message.avatarbending.fail.avatar.not_avatar": "Only the Avatar chooses slots.",
   "message.avatarbending.fail.avatar.bad_slot": "That slot does not exist.",
   "message.avatarbending.fail.avatar.already_chosen": "That slot is already chosen.",

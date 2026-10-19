@@ -54,6 +54,7 @@ public final class BlockJobs {
 	/** True if bending may break this block: solid, not unbreakable, at most {@code maxHardness}, no chest-like block (config). */
 	public static boolean breakable(ServerLevel level, BlockPos pos, BlockState state, float maxHardness) {
 		if (state.isAir() || state.liquid() || state.is(Blocks.LIGHT) || state.is(BlockTags.FIRE) || state.is(BENDING_PROOF)) return false;
+		if (TempBlocks.isTemp(level, pos)) return false; // earth walls are not terrain: they only crumble when their bender lets go
 		float hardness = state.getDestroySpeed(level, pos);
 		if (hardness < 0 || hardness > maxHardness) return false;
 		return !(BendingConfig.get().b("world.protectBlockEntities") && state.hasBlockEntity());

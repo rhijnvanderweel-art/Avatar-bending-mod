@@ -3,7 +3,8 @@
 	"package": "com.avatarbending.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"EntityMixin"
+		"EntityMixin",
+		"LivingEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

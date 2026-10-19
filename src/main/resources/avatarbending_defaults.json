@@ -72,6 +72,11 @@
     "_comment": "Air in general. Air feeds fire: a burning target hit by an air ability burns this many ticks longer.",
     "feedsFireTicks": 60
   },
+  "earth": {
+    "_comment": "Earth bending in general. Temporary earth blocks (walls) are tracked and always removed; they never replace existing blocks.",
+    "tempBlockBlock": "minecraft:stone",
+    "blockHardnessLimit": 3.0
+  },
   "avatar": {
     "mainElementDamageBonus": 1.2,
     "stateDurationTicks": 3600,
@@ -384,6 +389,118 @@
         "windowTicks": 12,
         "stunTicks": 40,
         "range": 40.0
+      }
+    },
+    "earth": {
+      "stone_wall": {
+        "_comment": "Earth 1: hold right click (base slot). A wall of stone rises from the ground in front and stays while held; it blocks every ability, projectile and creature except lightning. It crumbles when released.",
+        "cooldown": 40,
+        "staminaCost": 8.0,
+        "staminaPerTick": 0.18,
+        "maxTicks": 200,
+        "distance": 2.5,
+        "width": 5,
+        "height": 4,
+        "riseTicks": 5,
+        "crumbleTicks": 6
+      },
+      "boulder_throw": {
+        "_comment": "Earth 2: tap right click (base slot). A stomp raises a boulder that floats where you stood; left click while looking at it throws it where you look. Only one boulder at a time; it sinks back after a while.",
+        "cooldown": 40,
+        "staminaCost": 10.0,
+        "floatTicks": 200,
+        "size": 1.6,
+        "speed": 1.5,
+        "damage": 8.0,
+        "knockback": 1.1,
+        "knockbackUp": 0.35,
+        "range": 40.0,
+        "aimRange": 16.0,
+        "aimDegrees": 30.0,
+        "breaksBlocks": true,
+        "blocksBroken": 8
+      },
+      "rising_pillar": {
+        "_comment": "Earth 3: hold. A 2x2 stone pillar rises from the ground under you (also mid-air: it starts at the ground below) while held, up to 200 blocks from its base. The pillar stays.",
+        "cooldown": 80,
+        "staminaCost": 8.0,
+        "staminaPerTick": 0.15,
+        "maxHeight": 200,
+        "blocksPerTick": 1.0,
+        "groundSearch": 64,
+        "maxTicks": 400,
+        "permanent": true
+      },
+      "stone_armor": {
+        "_comment": "Earth 4: toggle. A full suit of rock: 65% less damage from everything (bending too), but four times slower. It breaks after absorbing too much damage.",
+        "cooldown": 900,
+        "staminaCost": 20.0,
+        "staminaPerSecond": 0.4,
+        "damageReduction": 0.65,
+        "speedMultiplier": 0.25,
+        "armorHealth": 40.0,
+        "maxTicks": 2400
+      },
+      "stone_fists": {
+        "_comment": "Earth 5: toggle. Stone around both hands: left click punches in a 3-hit combo (the third is an uppercut), holding left click blocks. On untoggle the rocks fall off.",
+        "cooldown": 80,
+        "staminaCost": 10.0,
+        "staminaPerSecond": 0.6,
+        "strikeCost": 2.0,
+        "damage": 4.5,
+        "finisherDamage": 6.5,
+        "reach": 3.2,
+        "arcDegrees": 80.0,
+        "knockback": 0.55,
+        "finisherKnockback": 0.6,
+        "finisherKnockbackUp": 0.6,
+        "strikeTicks": 7,
+        "comboResetTicks": 26,
+        "blockReduction": 0.7,
+        "blockStaminaPerTick": 0.15,
+        "maxTicks": 1200
+      },
+      "dust_veil": {
+        "_comment": "Earth 6: toggle. A big dust cloud: inside, nobody sees further than 3 blocks and name tags vanish; the bender sees everyone in it outlined. Untoggling pulls the cloud apart.",
+        "cooldown": 1200,
+        "staminaCost": 18.0,
+        "staminaPerSecond": 0.5,
+        "radius": 9.0,
+        "height": 6.0,
+        "visibility": 3.0,
+        "maxTicks": 600,
+        "followsBender": false
+      },
+      "sky_crash": {
+        "_comment": "Earth 7: tap. A huge boulder falls from the sky where you look. A direct hit does heavy damage; the impact throws everyone around back, raises dust and breaks blocks.",
+        "cooldown": 900,
+        "staminaCost": 34.0,
+        "targetRange": 40.0,
+        "dropHeight": 28.0,
+        "fallSpeed": 1.6,
+        "size": 3.2,
+        "directDamage": 16.0,
+        "directRadius": 1.8,
+        "splashDamage": 5.0,
+        "radius": 6.0,
+        "knockback": 1.6,
+        "knockbackUp": 0.7,
+        "craterRadius": 3.0,
+        "destroyBlocks": true,
+        "hardnessLimit": 4.0
+      },
+      "earth_wave": {
+        "_comment": "Earth 8: toggle. Ride a rolling wave of earth: much faster travel; anyone the wave runs into takes damage and a big knockback. Not on water.",
+        "cooldown": 300,
+        "staminaCost": 14.0,
+        "staminaPerSecond": 1.2,
+        "speedBonus": 1.4,
+        "stepHeight": 1.6,
+        "damage": 6.0,
+        "knockback": 1.6,
+        "knockbackUp": 0.6,
+        "hitCooldownTicks": 20,
+        "maxTicks": 600
       }
     }
   }

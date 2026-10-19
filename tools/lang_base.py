@@ -185,6 +185,8 @@ for reason, text in [
         ("not_implemented", "%s is not implemented yet."),
         ("empty_hand", "%s needs an empty hand."),
         ("on_ground", "Stand on solid ground to use %s."),
+        ("no_ground", "There is no ground below to use %s."),
+        ("not_in_water", "%s cannot be ridden in water."),
         ("avatar.not_avatar", "Only the Avatar chooses slots."),
         ("avatar.bad_slot", "That slot does not exist."),
         ("avatar.already_chosen", "That slot is already chosen."),
