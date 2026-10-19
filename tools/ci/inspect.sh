@@ -6,6 +6,7 @@
 #   version                 print version.json from the Minecraft jar
 #   javap <class>           member signatures (public, protected, private) of a class
 #   javapg <class> <regex>  only the members matching a regex
+#   javapc <class> <regex>  constant values (static finals) matching a regex
 #   src <class>             decompiled source of a class and its inner classes (Vineflower)
 #   srcpkg <package/path>   decompiled source of every class directly in a package
 #   ls <package/prefix>     list classes under a package path, e.g. net/minecraft/client/gui
@@ -48,6 +49,9 @@ while IFS= read -r line || [ -n "$line" ]; do
 			for j in "${JARS[@]}"; do unzip -p "$j" version.json 2>/dev/null && break; done ;;
 		javap)
 			javap -p -cp "$CP" "$1" 2>&1 ;;
+		javapc) # constant values: javapc <class> <regex>
+			cls="$1"; shift
+			javap -p -constants -cp "$CP" "$cls" 2>&1 | grep -E "$*" ;;
 		javapg)
 			cls="$1"; shift
 			javap -p -cp "$CP" "$cls" 2>&1 | grep -E "^[a-z].*(class|interface|enum|record) |$*" ;;

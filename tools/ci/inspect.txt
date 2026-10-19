@@ -1,34 +1,23 @@
-grep client/particle/(SingleQuadParticle|TextureSheetParticle|GustParticle|WhiteAshParticle|SpriteSet|ParticleProvider|BaseAshSmokeParticle|ExplodeParticle|Particle\.class|SimpleAnimatedParticle|PlayerCloudParticle)
-src net.minecraft.client.particle.GustParticle
-src net.minecraft.client.particle.PlayerCloudParticle
-javap net.minecraft.client.particle.SingleQuadParticle
-javap net.minecraft.client.particle.Particle
-javap net.minecraft.client.particle.ParticleProvider
-javap net.minecraft.core.particles.SimpleParticleType
-grep (WindCharge|NoopRenderer|ThrownItemRenderer)
-src net.minecraft.client.renderer.entity.WindChargeRenderer
-javap net.minecraft.client.renderer.entity.EntityRenderer
-javap net.minecraft.client.renderer.entity.EntityRendererProvider$Context
-javap net.minecraft.world.entity.EntityType$Builder
-javapg net.minecraft.world.entity.Entity defineSynchedData|readAdditionalSaveData|addAdditionalSaveData|Entity\(|tick\(|getDefaultGravity|isPickable|setDeltaMovement|getDeltaMovement|push\(|needsSync|hurtMarked|setNoGravity|onGround\(|resetFallDistance|fallDistance|isInLava|isInWater|getLookAngle|getViewVector|setAirSupply|getMaxAirSupply|shouldBeSaved|discard|moveTo|snapTo|absMoveTo|setPos\(|lerp|interpolat|hurtServer|isAttackable|canBeHitByProjectile|setOldPos|xo|getBbWidth|isInWall|onClientRemoval|getEyePosition|level\(\)
-javap net.minecraft.network.syncher.SynchedEntityData$Builder
-javapg net.minecraft.network.syncher.SynchedEntityData defineId|define|get\(|set\(
-javapg net.minecraft.network.syncher.EntityDataSerializers FLOAT|INT|BOOLEAN|VECTOR3|BYTE|OPTIONAL_UUID|VECTOR
-javap net.minecraft.world.entity.projectile.Projectile
-javapg net.minecraft.world.entity.projectile.ProjectileUtil static
-javapg net.minecraft.server.level.ServerLevel sendParticles|addFreshEntity|getEntities|playSound
-javap net.minecraft.world.entity.ai.attributes.AttributeModifier
-javap net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation
-javapg net.minecraft.world.entity.ai.attributes.AttributeInstance add|remove|getModifier|hasModifier|getValue
-javapg net.minecraft.world.entity.ai.attributes.Attributes public static final
-javapg net.minecraft.world.entity.LivingEntity getAttribute|causeFallDamage|calculateFallDamage|knockback|setSprinting|getArmorValue|isFallFlying|jumpFromGround|travel
-javapg net.minecraft.world.entity.player.Player isCreative|getAbilities|onUpdateAbilities|isSpectator|getInventory|isShiftKeyDown
-javapg net.minecraft.server.level.ServerPlayer connection|teleportTo|setCamera
-javap net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket
-javapg net.minecraft.world.damagesource.DamageTypes FALL|FLY_INTO_WALL|OUT_OF_WORLD|IN_WALL|LAVA
-javapg net.minecraft.tags.DamageTypeTags IS_FALL|IS_PROJECTILE|BYPASSES_SHIELD|IS_EXPLOSION
-javapg net.minecraft.world.level.Level getEntitiesOfClass|getEntities\(|clip|isClientSide|addParticle|random
-javapg net.minecraft.client.multiplayer.ClientLevel addParticle|entitiesForRendering|getEntity
-javapg net.minecraft.world.phys.AABB inflate|ofSize|contains|getCenter|intersects|clip
-javapg net.minecraft.world.entity.projectile.AbstractHurtingProjectile AbstractHurtingProjectile\(|accelerationPower|getInertia|shouldBurn|getTrailParticle
-lsres assets/minecraft/particles/
+grep (RenderTypes|SubmitNodeCollector|BreezeWindLayer|EnergySwirlLayer|geom/ModelPart\.class|MeshDefinition|CubeListBuilder|PartPose\.class|LayerDefinition|ModelLayerLocation|model/Model\.class|model/EntityModel\.class|state/LivingEntityRenderState|state/EntityRenderState|state/AvatarRenderState|LightTexture|LightCoordsUtil|OverlayTexture)
+src net.minecraft.client.model.object.projectile.WindChargeModel
+src net.minecraft.client.renderer.entity.layers.BreezeWindLayer
+src net.minecraft.client.renderer.entity.layers.EnergySwirlLayer
+javap net.minecraft.client.renderer.entity.layers.RenderLayer
+javap net.minecraft.client.renderer.SubmitNodeCollector
+javap net.minecraft.client.model.geom.ModelPart
+javap net.minecraft.client.model.geom.builders.PartDefinition
+javap net.minecraft.client.model.geom.builders.CubeListBuilder
+javap net.minecraft.client.model.geom.PartPose
+javap net.minecraft.client.model.geom.builders.LayerDefinition
+javap net.minecraft.client.model.geom.builders.MeshDefinition
+javap net.minecraft.client.model.geom.builders.CubeDeformation
+javap net.minecraft.client.model.geom.ModelLayerLocation
+javap net.minecraft.client.model.Model
+javap net.minecraft.client.model.EntityModel
+javap net.minecraft.client.renderer.entity.state.EntityRenderState
+javap net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+javap net.minecraft.client.renderer.texture.OverlayTexture
+javapc com.mojang.blaze3d.platform.InputConstants MOUSE_BUTTON
+javap net.minecraft.client.renderer.LevelRenderer
+javap net.minecraft.client.renderer.state.level.LevelRenderState
+javap net.minecraft.client.renderer.state.CameraRenderState
