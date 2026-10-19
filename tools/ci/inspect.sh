@@ -11,6 +11,8 @@
 #   srcpkg <package/path>   decompiled source of every class directly in a package
 #   ls <package/prefix>     list classes under a package path, e.g. net/minecraft/client/gui
 #   grep <regex>            class files whose path matches a regex
+#   fjavap <class>          member signatures of a Fabric API class
+#   fgrep <regex>           Fabric API class files whose path matches a regex
 #   res <path>              print a resource file from the jar
 #   lsres <prefix>          list resource files under a prefix
 #   assets <regex>          asset index entries (sounds, textures) matching a regex
@@ -22,7 +24,12 @@ WORK="$(mktemp -d)"
 mapfile -t JARS < <(find "$HOME/.gradle/caches" .gradle -type f -name '*.jar' 2>/dev/null \
 	| grep -E 'minecraft-(common|clientOnly|client-only|merged|client|server|clientonly)[^/]*\.jar$' \
 	| grep -v sources | xargs -r -n1 realpath | sort -u)
+# Fabric API module jars (for fjavap/fgrep and decompiling Fabric classes)
+mapfile -t FJARS < <(find "$HOME/.gradle/caches" .gradle -type f -name '*.jar' 2>/dev/null \
+	| grep -E 'net\.fabricmc\.fabric-api|fabric-api-|fabric-[a-z-]+-v[0-9]' \
+	| grep -v sources | xargs -r -n1 realpath | sort -u)
 CP="$(IFS=:; echo "${JARS[*]}")"
+FCP="$(IFS=:; echo "${FJARS[*]}")"
 
 VF="$WORK/vineflower.jar"
 fetch_vineflower() {
@@ -30,7 +37,7 @@ fetch_vineflower() {
 }
 
 jar_with() { # find the first jar containing an entry
-	for j in "${JARS[@]}"; do
+	for j in "${JARS[@]}" "${FJARS[@]}"; do
 		if unzip -l "$j" "$1" >/dev/null 2>&1; then echo "$j"; return 0; fi
 	done
 	return 1
@@ -62,7 +69,7 @@ while IFS= read -r line || [ -n "$line" ]; do
 			rm -rf "$WORK/in" "$WORK/out"; mkdir -p "$WORK/in" "$WORK/out"
 			(cd "$WORK/in" && unzip -q "$j" "$cls.class" "$cls\$*.class" 2>/dev/null; true)
 			(cd "$WORK/in" && rm -f ../one.jar && zip -qr ../one.jar .)
-			java -jar "$VF" -e="$CP" "$WORK/one.jar" "$WORK/out" >/dev/null 2>&1
+			java -jar "$VF" -e="$CP:$FCP" "$WORK/one.jar" "$WORK/out" >/dev/null 2>&1
 			(cd "$WORK/out" && unzip -qo ./*.jar 2>/dev/null; true)
 			find "$WORK/out" -name '*.java' | sort | while read -r f; do echo "----- FILE ${f#$WORK/out/}"; cat "$f"; done ;;
 		srcpkg)
@@ -70,11 +77,15 @@ while IFS= read -r line || [ -n "$line" ]; do
 			rm -rf "$WORK/in" "$WORK/out"; mkdir -p "$WORK/in" "$WORK/out"
 			for j in "${JARS[@]}"; do (cd "$WORK/in" && unzip -qo "$j" "$1/*.class" 2>/dev/null; true); done
 			(cd "$WORK/in" && rm -f ../one.jar && zip -qr ../one.jar .)
-			java -jar "$VF" -e="$CP" "$WORK/one.jar" "$WORK/out" >/dev/null 2>&1
+			java -jar "$VF" -e="$CP:$FCP" "$WORK/one.jar" "$WORK/out" >/dev/null 2>&1
 			(cd "$WORK/out" && unzip -qo ./*.jar 2>/dev/null; true)
 			find "$WORK/out" -name '*.java' | sort | while read -r f; do echo "----- FILE ${f#$WORK/out/}"; cat "$f"; done ;;
 		ls)
 			for j in "${JARS[@]}"; do unzip -Z1 "$j"; done | grep -E "^$1/[^/]*\.class$" | grep -v '\$' | sort -u ;;
+		fjavap) # member signatures of a Fabric API class
+			javap -p -cp "$CP:$FCP" "$1" 2>&1 ;;
+		fgrep) # Fabric API class files whose path matches a regex
+			for j in "${FJARS[@]}"; do unzip -Z1 "$j"; done | grep -E '\.class$' | grep -E "$1" | sort -u | head -400 ;;
 		grep)
 			for j in "${JARS[@]}"; do unzip -Z1 "$j"; done | grep -E '\.class$' | grep -v '\$' | grep -E "$1" | sort -u | head -400 ;;
 		res)

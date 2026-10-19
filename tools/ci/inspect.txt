@@ -1,23 +1,11 @@
-grep (RenderTypes|SubmitNodeCollector|BreezeWindLayer|EnergySwirlLayer|geom/ModelPart\.class|MeshDefinition|CubeListBuilder|PartPose\.class|LayerDefinition|ModelLayerLocation|model/Model\.class|model/EntityModel\.class|state/LivingEntityRenderState|state/EntityRenderState|state/AvatarRenderState|LightTexture|LightCoordsUtil|OverlayTexture)
-src net.minecraft.client.model.object.projectile.WindChargeModel
-src net.minecraft.client.renderer.entity.layers.BreezeWindLayer
-src net.minecraft.client.renderer.entity.layers.EnergySwirlLayer
-javap net.minecraft.client.renderer.entity.layers.RenderLayer
-javap net.minecraft.client.renderer.SubmitNodeCollector
-javap net.minecraft.client.model.geom.ModelPart
-javap net.minecraft.client.model.geom.builders.PartDefinition
-javap net.minecraft.client.model.geom.builders.CubeListBuilder
-javap net.minecraft.client.model.geom.PartPose
-javap net.minecraft.client.model.geom.builders.LayerDefinition
-javap net.minecraft.client.model.geom.builders.MeshDefinition
-javap net.minecraft.client.model.geom.builders.CubeDeformation
-javap net.minecraft.client.model.geom.ModelLayerLocation
-javap net.minecraft.client.model.Model
-javap net.minecraft.client.model.EntityModel
-javap net.minecraft.client.renderer.entity.state.EntityRenderState
-javap net.minecraft.client.renderer.entity.state.LivingEntityRenderState
-javap net.minecraft.client.renderer.texture.OverlayTexture
-javapc com.mojang.blaze3d.platform.InputConstants MOUSE_BUTTON
-javap net.minecraft.client.renderer.LevelRenderer
-javap net.minecraft.client.renderer.state.level.LevelRenderState
-javap net.minecraft.client.renderer.state.CameraRenderState
+fgrep client/rendering/v1/.*(Level|World)Render
+fgrep client/rendering/v1/[A-Za-z]*\.class
+fjavap net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
+fjavap net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
+fjavap net.fabricmc.fabric.api.client.rendering.v1.LevelRenderEvents
+fjavap net.fabricmc.fabric.api.client.rendering.v1.LevelRenderContext
+javapg net.minecraft.client.Camera (position|rotation|getEntity|isDetached|entity|yRot|xRot)
+javapg net.minecraft.client.CameraType (isFirstPerson|isMirrored)
+javapg net.minecraft.client.Minecraft (getCameraEntity|cameraEntity|getDeltaTracker)
+javapg net.minecraft.world.entity.Entity (getViewVector|getEyePosition|getViewYRot|getViewXRot|getYRot|getXRot|yRotO|xRotO|getBbHeight|getPosition)
+javap net.minecraft.client.renderer.state.level.CameraRenderState
