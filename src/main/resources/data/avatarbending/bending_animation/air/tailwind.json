@@ -1,0 +1,43 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Tailwind: arms sweep from behind past the hips and point forward together, sending the wind ahead ('release').",
+  "length": 16,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 8
+  },
+  "cues": {
+    "release": "air.tailwind"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [45, 0, 25], "ease": "ease_out_quad" },
+      { "t": 8, "rot": [-85, -12, 0], "ease": "ease_out_expo" },
+      { "t": 11, "rot": [-90, -14, -2] },
+      { "t": 16, "rot": [0, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [45, 0, -25], "ease": "ease_out_quad" },
+      { "t": 8, "rot": [-85, 12, 0], "ease": "ease_out_expo" },
+      { "t": 11, "rot": [-90, 14, 2] },
+      { "t": 16, "rot": [0, 0, 0] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-8, 0, 0] },
+      { "t": 8, "rot": [8, 0, 0], "ease": "ease_out_expo" },
+      { "t": 16, "rot": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [15, 0, 10] },
+      { "t": 8, "rot": [-28, -6, 0], "ease": "ease_out_expo" },
+      { "t": 16, "rot": [0, 0, 0] }
+    ]
+  }
+}

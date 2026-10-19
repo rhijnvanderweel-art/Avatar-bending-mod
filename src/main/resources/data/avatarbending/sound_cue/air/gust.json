@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "air.gust",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "air.v_wind_charge",
+      "volume": 0.6,
+      "pitch": 1.5,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

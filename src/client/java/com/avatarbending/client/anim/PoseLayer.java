@@ -135,9 +135,12 @@ public final class PoseLayer {
 				if (!inst.def.sample(inst.def.bones, bone, t, r, p)) continue;
 				int k = bone.ordinal();
 				clamp(bone, r);
+				// a higher channel fades in over what a lower channel already posed, instead of snapping to it
+				boolean layered = pose.weight[k] > 0;
 				for (int a = 0; a < 3; a++) {
-					pose.rot[k][a] = r[a] * DEG;
-					pose.pos[k][a] = p[a];
+					float nr = r[a] * DEG;
+					pose.rot[k][a] = layered ? pose.rot[k][a] + (nr - pose.rot[k][a]) * w : nr;
+					pose.pos[k][a] = layered ? pose.pos[k][a] + (p[a] - pose.pos[k][a]) * w : p[a];
 				}
 				pose.weight[k] = Math.max(pose.weight[k], w);
 				pose.additive[k] = inst.def.additive.contains(bone);
@@ -167,7 +170,7 @@ public final class PoseLayer {
 		float t = time(inst, now, partialTick);
 		if (t < 0) return 0;
 		float w = d.blendIn <= 0 ? 1 : (float) Easing.smoothstep(t / d.blendIn);
-		if (!d.loop && t > d.length) {
+		if (!d.loop && !d.hold && t > d.length) {
 			w = Math.min(w, d.blendOut <= 0 ? 0 : 1 - (float) Easing.smoothstep((t - d.length) / d.blendOut));
 		}
 		if (inst.stopTick != Long.MAX_VALUE) {

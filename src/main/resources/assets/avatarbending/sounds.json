@@ -235,6 +235,331 @@
     ],
     "subtitle": "subtitles.avatarbending.fail.locked"
   },
+  "air.gust": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gust",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gust"
+  },
+  "air.gust_impact": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gust_impact",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gust_impact"
+  },
+  "air.vortex_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/vortex_loop",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.vortex_loop"
+  },
+  "air.scooter_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/scooter_start",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.scooter_start"
+  },
+  "air.scooter_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/scooter_loop",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.scooter_loop"
+  },
+  "air.puff_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/puff_end",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.puff_end"
+  },
+  "air.charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/slash_charge",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.charge"
+  },
+  "air.slash": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/slash",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.slash"
+  },
+  "air.stomp": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp"
+  },
+  "air.twister_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/twister_start",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.twister_start"
+  },
+  "air.twister_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/twister_loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.twister_loop"
+  },
+  "air.sphere_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_start",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_start"
+  },
+  "air.sphere_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_loop",
+        "volume": 0.22
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_loop"
+  },
+  "air.sphere_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_hit",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_hit"
+  },
+  "air.sphere_pop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_pop",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_pop"
+  },
+  "air.tempest_launch": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/tempest_launch",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.tempest_launch"
+  },
+  "air.tempest_slice": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/tempest_slice",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.tempest_slice"
+  },
+  "air.tailwind": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/tailwind",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.tailwind"
+  },
+  "air.light_step": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/light_step",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.light_step"
+  },
+  "air.v_wind_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_wind_charge"
+  },
+  "air.v_breeze_burst": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/wind_burst1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/wind_burst2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/wind_burst3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_breeze_burst"
+  },
+  "air.v_whirl": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/whirl",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_whirl"
+  },
+  "air.v_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/charge1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/charge2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/charge3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_charge"
+  },
+  "air.v_inhale": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/inhale1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/inhale2",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_inhale"
+  },
+  "air.v_jump": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/jump1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/jump2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_jump"
+  },
+  "air.v_deflect": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/deflect1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/deflect2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/deflect3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_deflect"
+  },
+  "air.v_slide": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/slide1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/slide2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/slide3",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/slide4",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_slide"
+  },
+  "air.v_smash": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_ground1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_smash"
+  },
+  "air.v_elytra": {
+    "sounds": [
+      {
+        "name": "minecraft:item/elytra/elytra_loop",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_elytra"
+  },
   "dialogue.blip": {
     "sounds": [
       {

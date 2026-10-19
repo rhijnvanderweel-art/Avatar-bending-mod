@@ -1,0 +1,36 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Vortex Beam start: both hands reach forward, palms apart, ready to pull ('ready' starts the loop).",
+  "length": 7,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "ready": 7
+  },
+  "cues": {
+    "start": "air.vortex_start"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-92, -14, -6], "ease": "ease_out_back" },
+      { "t": 7, "rot": [-88, -10, -4] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-92, 14, 6], "ease": "ease_out_back" },
+      { "t": 7, "rot": [-88, 10, 4] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 7, "rot": [-6, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-30, -8, 0], "ease": "ease_out_back" },
+      { "t": 7, "rot": [-26, -6, 0] }
+    ]
+  }
+}

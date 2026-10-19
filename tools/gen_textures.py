@@ -390,6 +390,83 @@ def gen_effect_icons() -> None:
     register(path, "Status effects", "18x18 icon of the Wet effect")
 
 
+# ---------------------------------------------------------------- particles
+
+def _soft(px, x, y, rgb, a):
+    if 0 <= x < len(px) and 0 <= y < len(px[0]):
+        r, g, b = rgb
+        old = px[x][y]
+        if old is None or old[3] < a:
+            px[x][y] = (r, g, b, a)
+
+
+def _grid_to_img(grid):
+    n = len(grid)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    for x in range(n):
+        for y in range(n):
+            if grid[x][y] is not None:
+                img.putpixel((x, y), grid[x][y])
+    return img
+
+
+def particle_air_puff(frame: int) -> Image.Image:
+    """8x8 swirl puff; frames grow and thin out. White, tinted per use."""
+    n = 8
+    g = [[None] * n for _ in range(n)]
+    r = 1.6 + frame * 0.75
+    c = (n - 1) / 2
+    for k in range(48):
+        ang = k / 48 * math.tau * 1.4 + frame * 0.9
+        rad = r * (0.35 + 0.65 * k / 48)
+        x, y = round(c + rad * math.cos(ang)), round(c + rad * math.sin(ang))
+        a = max(70, 255 - frame * 45 - (k * 2))
+        _soft(g, x, y, (255, 255, 255), a)
+    if frame < 2:
+        _soft(g, round(c), round(c), (255, 255, 255), 230)
+    return _grid_to_img(g)
+
+
+def particle_wind_streak(frame: int) -> Image.Image:
+    """8x8 thin horizontal streak with a fading tail."""
+    n = 8
+    g = [[None] * n for _ in range(n)]
+    length = 7 - frame
+    for i in range(length):
+        a = int(250 * (i + 1) / length) - frame * 30
+        _soft(g, 7 - length + i + (1 if frame else 0) - (1 if frame else 0), 3 + (1 if i < length // 3 else 0), (255, 255, 255), max(60, a))
+    return _grid_to_img(g)
+
+
+def particle_air_ring(frame: int) -> Image.Image:
+    """16x16 ring outline that thins as it expands."""
+    n = 16
+    g = [[None] * n for _ in range(n)]
+    r = 3.0 + frame * 1.5
+    c = (n - 1) / 2
+    for k in range(120):
+        ang = k / 120 * math.tau
+        x, y = round(c + r * math.cos(ang)), round(c + r * math.sin(ang))
+        _soft(g, x, y, (255, 255, 255), 240 - frame * 50)
+    return _grid_to_img(g)
+
+
+PARTICLES = {"air_puff": (particle_air_puff, 4), "wind_streak": (particle_wind_streak, 3), "air_ring": (particle_air_ring, 4)}
+
+
+def gen_particles() -> None:
+    for name, (fn, frames) in PARTICLES.items():
+        textures = []
+        for f in range(frames):
+            path = TEX / f"particle/{name}_{f}.png"
+            save(fn(f), path)
+            register(path, "Particles", f"{name} particle, frame {f} (white, tinted in code)")
+            textures.append(f"avatarbending:{name}_{f}")
+        defn = ASSETS / f"particles/{name}.json"
+        defn.parent.mkdir(parents=True, exist_ok=True)
+        defn.write_text(json.dumps({"textures": textures}, indent=2) + "\n")
+
+
 def check_ability_icons(done: list[str]) -> None:
     """Every ability in the Java catalog must have a symbol."""
     import re
@@ -404,6 +481,7 @@ def main() -> None:
     gen_element_symbols()
     gen_achievement_icons()
     gen_effect_icons()
+    gen_particles()
     ui_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)

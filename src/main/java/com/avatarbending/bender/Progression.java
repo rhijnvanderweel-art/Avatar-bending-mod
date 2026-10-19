@@ -40,6 +40,17 @@ public final class Progression {
 		addExp(player, base, true);
 	}
 
+	/**
+	 * Extra exp when an ability's projectile or effect hits something after the release frame already awarded the base
+	 * amount (the hit bonus of {@link #award} for delayed hits).
+	 */
+	public static void awardHit(ServerPlayer player, AbilityDef def) {
+		if (def == null || def.isSub() || def.isPassive()) return;
+		ConfigTree c = BendingConfig.get();
+		double base = Math.max(c.d("exp.minExpPerUse"), c.f(def.configSection() + ".staminaCost") * c.d("exp.expPerStamina"));
+		addExp(player, base * Math.max(0, c.d("exp.hitBonus") - 1), true);
+	}
+
 	private static double spamFactor(ServerPlayer player, String id, long now, ConfigTree c) {
 		Deque<Long> uses = RECENT.computeIfAbsent(player.getUUID(), u -> new HashMap<>()).computeIfAbsent(id, k -> new ArrayDeque<>());
 		long window = c.l("exp.spamWindowTicks");

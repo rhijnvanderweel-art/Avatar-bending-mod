@@ -573,5 +573,60 @@
   "path": "src/main/resources/assets/avatarbending/textures/mob_effect/wet.png",
   "category": "Status effects",
   "description": "18x18 icon of the Wet effect"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_0.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_1.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_2.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_3.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_0.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_1.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_2.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_3.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 2 (white, tinted in code)"
  }
 ]

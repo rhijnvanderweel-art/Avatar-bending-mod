@@ -209,6 +209,149 @@ def fail_locked():
     return s.fade(s.mix((k, 0.8, 0), (t, 0.6, 0.01)))
 
 
+# =================================================================== air (phase 4)
+
+def wind_bed(dur, lo, hi, lfo_hz, depth=0.5, kind="pink"):
+    """Wind noise whose band moves slowly up and down (LFO), for loops."""
+    noise = s.pink(dur) if kind == "pink" else s.brown(dur)
+    n = len(noise)
+    out = np.zeros(n)
+    block = 512
+    t_all = np.arange(n) / s.SR
+    for i in range(0, n, block):
+        t = t_all[i]
+        c = (lo + hi) / 2 + (hi - lo) / 2 * np.sin(2 * np.pi * lfo_hz * t)
+        seg = s.bandpass(noise[max(0, i - 2048):i + block], max(40, c * 0.6), min(s.SR / 2 - 500, c * 1.6))
+        out[i:i + block] = seg[-len(noise[i:i + block]):]
+    amp = 1 - depth / 2 + depth / 2 * np.sin(2 * np.pi * lfo_hz * 0.5 * t_all + 1.3)
+    return out * amp
+
+
+@sound("air/gust", "Air", "Gust release: short sharp wind wave")
+def air_gust():
+    w = whoosh(0.38, 380, 2600, q=1.3, peak=0.35)
+    thump = s.lowpass(s.white(0.12), 300) * s.env_exp(0.12, 0.002, 0.04)
+    return s.fade(s.mix((w, 1.0, 0), (thump, 0.5, 0.0)))
+
+
+@sound("air/gust_impact", "Air", "A gust or air blade hits something: soft burst of air")
+def air_gust_impact():
+    burst = s.lowpass(s.white(0.32), 1600) * s.env_exp(0.32, 0.003, 0.08)
+    tail = whoosh(0.3, 1800, 500, q=1.2, peak=0.2)
+    return s.fade(s.mix((burst, 0.9, 0), (tail, 0.5, 0.02)))
+
+
+@sound("air/vortex_loop", "Air", "Vortex Beam loop: swirling suction wind (loops)")
+def air_vortex_loop():
+    bed = wind_bed(2.4, 500, 1700, 1.25, depth=0.6)
+    return s.loopable(s.normalize(bed), 0.25)
+
+
+@sound("air/scooter_start", "Air", "Air Scooter forms under the feet: rising swirl")
+def air_scooter_start():
+    return s.fade(whoosh(0.55, 300, 1900, q=1.5, peak=0.7))
+
+
+@sound("air/scooter_loop", "Air", "Air Scooter loop: fast spinning whirr (loops)")
+def air_scooter_loop():
+    dur = 1.6
+    t = s.t_axis(dur)
+    bed = s.bandpass(s.pink(dur), 600, 2400) * (0.65 + 0.35 * np.sin(2 * np.pi * 12.5 * t))
+    hum = s.osc(dur, 140, kind="tri") * 0.25 * (0.8 + 0.2 * np.sin(2 * np.pi * 12.5 * t))
+    return s.loopable(s.normalize(s.mix((bed, 1.0, 0), (hum, 1.0, 0))), 0.2)
+
+
+@sound("air/puff_end", "Air", "An air ability ends: falling puff")
+def air_puff_end():
+    return s.fade(whoosh(0.42, 1600, 260, q=1.4, peak=0.25))
+
+
+@sound("air/slash_charge", "Air", "Gale Slash / Stomp Burst charging: rising pressure")
+def air_slash_charge():
+    w = s.sweep_bandpass(s.pink(1.1), 250, 1400, q=2.0) * s.env_swell(1.1, 0.85, 1.4)
+    return s.fade(w)
+
+
+@sound("air/slash", "Air", "Gale Slash release: thin slicing whoosh with a crack")
+def air_slash():
+    w = whoosh(0.32, 3400, 700, q=3.0, peak=0.2)
+    crack = s.highpass(s.white(0.03), 2500) * s.env_exp(0.03, 0.0005, 0.006)
+    return s.fade(s.mix((w, 1.0, 0), (crack, 0.45, 0.01)))
+
+
+@sound("air/stomp", "Air", "Stomp Burst: deep foot thump and blast of air")
+def air_stomp():
+    thump = s.osc(0.5, 85, 38, "sine") * s.env_exp(0.5, 0.002, 0.12)
+    blast = s.lowpass(s.white(0.6), 900) * s.env_exp(0.6, 0.005, 0.14)
+    w = whoosh(0.6, 1200, 300, q=1.2, peak=0.15)
+    return s.fade(s.mix((thump, 1.0, 0), (blast, 0.6, 0.01), (w, 0.5, 0.03)))
+
+
+@sound("air/twister_start", "Air", "Twister forms: swirling rise")
+def air_twister_start():
+    w = s.sweep_bandpass(s.pink(1.0), 200, 1500, q=1.6) * s.env_swell(1.0, 0.75, 1.3)
+    return s.fade(w)
+
+
+@sound("air/twister_loop", "Air", "Twister loop: roaring tornado (loops, follows the twister)")
+def air_twister_loop():
+    bed = wind_bed(3.0, 220, 900, 0.8, depth=0.5, kind="brown")
+    top = wind_bed(3.0, 900, 2200, 1.7, depth=0.7) * 0.35
+    return s.loopable(s.normalize(s.mix((bed, 1.0, 0), (top, 1.0, 0))), 0.3)
+
+
+@sound("air/sphere_start", "Air", "Wind Sphere forms: airy bubble whoosh with shimmer")
+def air_sphere_start():
+    w = whoosh(0.6, 400, 2000, q=1.8, peak=0.6)
+    shimmer = s.highpass(s.white(0.6), 6000) * s.env_swell(0.6, 0.6, 2.0) * 0.25
+    return s.fade(s.mix((w, 1.0, 0), (shimmer, 1.0, 0)))
+
+
+@sound("air/sphere_loop", "Air", "Wind Sphere loop: soft circling hum (loops)")
+def air_sphere_loop():
+    bed = wind_bed(2.0, 700, 1500, 2.0, depth=0.4) * 0.6
+    hum = s.osc(2.0, 220, kind="sine") * 0.12
+    return s.loopable(s.normalize(s.mix((bed, 1.0, 0), (hum, 1.0, 0))), 0.25)
+
+
+@sound("air/sphere_hit", "Air", "Wind Sphere absorbs a hit: muffled thud with shimmer")
+def air_sphere_hit():
+    thud = s.lowpass(s.white(0.2), 500) * s.env_exp(0.2, 0.002, 0.05)
+    shimmer = s.highpass(s.white(0.3), 5000) * s.env_exp(0.3, 0.005, 0.08) * 0.3
+    return s.fade(s.mix((thud, 1.0, 0), (shimmer, 1.0, 0.01)))
+
+
+@sound("air/sphere_pop", "Air", "Wind Sphere bursts or is dismissed")
+def air_sphere_pop():
+    pop = s.bandpass(s.white(0.08), 600, 3000) * s.env_exp(0.08, 0.001, 0.015)
+    w = whoosh(0.4, 2400, 400, q=1.3, peak=0.1)
+    return s.fade(s.mix((pop, 1.0, 0), (w, 0.6, 0.01)))
+
+
+@sound("air/tempest_launch", "Air", "Sky Tempest launch: big upward whoosh")
+def air_tempest_launch():
+    w = whoosh(0.95, 200, 2600, q=1.2, peak=0.55)
+    low = s.osc(0.5, 70, 120, "sine") * s.env_exp(0.5, 0.01, 0.15)
+    return s.fade(s.mix((w, 1.0, 0), (low, 0.6, 0)))
+
+
+@sound("air/tempest_slice", "Air", "Sky Tempest fires an air slice")
+def air_tempest_slice():
+    return s.fade(whoosh(0.24, 4200, 1100, q=3.2, peak=0.15))
+
+
+@sound("air/tailwind", "Air", "Tailwind: long sweeping gale")
+def air_tailwind():
+    w = s.sweep_bandpass(s.pink(1.8), 300, 900, q=1.1) * s.env_swell(1.8, 0.3, 1.2)
+    gust = whoosh(1.0, 600, 1800, q=1.4, peak=0.4)
+    return s.fade(s.mix((w, 1.0, 0), (gust, 0.6, 0.2)))
+
+
+@sound("air/light_step", "Air", "Light Step softens a landing: soft cushion of air")
+def air_light_step():
+    return s.fade(s.lowpass(s.white(0.3), 1200) * s.env_swell(0.3, 0.15, 1.5) * 0.8)
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

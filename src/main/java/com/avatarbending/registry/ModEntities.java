@@ -1,0 +1,38 @@
+package com.avatarbending.registry;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+import com.avatarbending.AvatarBending;
+import com.avatarbending.entity.AirProjectile;
+import com.avatarbending.entity.TailwindEntity;
+import com.avatarbending.entity.TwisterEntity;
+
+/** Effect entities. None of them are saved; all update every tick so other players see them move smoothly. */
+public final class ModEntities {
+	public static final EntityType<AirProjectile> AIR_PROJECTILE = register("air_projectile",
+			EntityType.Builder.<AirProjectile>of(AirProjectile::new, MobCategory.MISC).sized(0.6f, 0.6f).clientTrackingRange(8)
+					.updateInterval(1).noSave().fireImmune());
+	public static final EntityType<TwisterEntity> TWISTER = register("twister",
+			EntityType.Builder.<TwisterEntity>of(TwisterEntity::new, MobCategory.MISC).sized(2.0f, 6.0f).clientTrackingRange(10)
+					.updateInterval(2).noSave().fireImmune());
+	public static final EntityType<TailwindEntity> TAILWIND = register("tailwind",
+			EntityType.Builder.<TailwindEntity>of(TailwindEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
+					.updateInterval(20).noSave().fireImmune());
+
+	private ModEntities() {
+	}
+
+	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AvatarBending.id(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+	}
+
+	public static void init() {
+	}
+}

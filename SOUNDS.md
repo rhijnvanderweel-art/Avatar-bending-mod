@@ -51,6 +51,40 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:fail.burn_out` | Tried to bend while burned out | 0.7 | 1 ± 0.05 | synth `fail/burn_out` | implemented, not heard |
 | `avatarbending:fail.locked` | Ability not unlocked yet | 0.5 | 1 ± 0.05 | synth `fail/locked` | implemented, not heard |
 
+## Air
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:air.gust` | Gust leaves the hand | 0.8 | 1 ± 0.05 | synth `air/gust` | implemented, not heard |
+| `avatarbending:air.gust_impact` | Gust, air blade or air slice hits something | 0.7 | 1 ± 0.05 | synth `air/gust_impact` | implemented, not heard |
+| `avatarbending:air.vortex_loop` | Vortex Beam running (client loop on the bender) | 0.5 | 1 ± 0.05 | synth `air/vortex_loop` | implemented, not heard |
+| `avatarbending:air.scooter_start` | Air Scooter forms | 0.7 | 1 ± 0.05 | synth `air/scooter_start` | implemented, not heard |
+| `avatarbending:air.scooter_loop` | Air Scooter riding (client loop on the rider) | 0.35 | 1 ± 0.05 | synth `air/scooter_loop` | implemented, not heard |
+| `avatarbending:air.puff_end` | Air Scooter, Vortex Beam or Sky Tempest ends | 0.6 | 1 ± 0.05 | synth `air/puff_end` | implemented, not heard |
+| `avatarbending:air.charge` | Gale Slash / Stomp Burst starts charging | 0.55 | 1 ± 0.05 | synth `air/slash_charge` | implemented, not heard |
+| `avatarbending:air.slash` | Gale Slash released | 0.8 | 1 ± 0.05 | synth `air/slash` | implemented, not heard |
+| `avatarbending:air.stomp` | Stomp Burst lands | 0.9 | 1 ± 0.05 | synth `air/stomp` | implemented, not heard |
+| `avatarbending:air.twister_start` | Twister forms | 0.8 | 1 ± 0.05 | synth `air/twister_start` | implemented, not heard |
+| `avatarbending:air.twister_loop` | Twister spinning (client loop on the twister) | 0.6 | 1 ± 0.05 | synth `air/twister_loop` | implemented, not heard |
+| `avatarbending:air.sphere_start` | Wind Sphere forms | 0.7 | 1 ± 0.05 | synth `air/sphere_start` | implemented, not heard |
+| `avatarbending:air.sphere_loop` | Wind Sphere active (client loop on the holder) | 0.22 | 1 ± 0.05 | synth `air/sphere_loop` | implemented, not heard |
+| `avatarbending:air.sphere_hit` | Wind Sphere absorbs a hit or a projectile | 0.7 | 1 ± 0.05 | synth `air/sphere_hit` | implemented, not heard |
+| `avatarbending:air.sphere_pop` | Wind Sphere bursts or is dismissed | 0.7 | 1 ± 0.05 | synth `air/sphere_pop` | implemented, not heard |
+| `avatarbending:air.tempest_launch` | Sky Tempest launches the bender upwards | 0.9 | 1 ± 0.05 | synth `air/tempest_launch` | implemented, not heard |
+| `avatarbending:air.tempest_slice` | Sky Tempest fires an air slice | 0.6 | 1 ± 0.05 | synth `air/tempest_slice` | implemented, not heard |
+| `avatarbending:air.tailwind` | Tailwind is called | 0.9 | 1 ± 0.05 | synth `air/tailwind` | implemented, not heard |
+| `avatarbending:air.light_step` | Light Step softens a landing | 0.5 | 1 ± 0.05 | synth `air/light_step` | implemented, not heard |
+| `avatarbending:air.v_wind_charge` | Vanilla layer: wind charge burst | 0.5 | 1 ± 0.05 | vanilla `entity/wind_charge/wind_burst1`, vanilla `entity/wind_charge/wind_burst2`, vanilla `entity/wind_charge/wind_burst3` | implemented, not heard |
+| `avatarbending:air.v_breeze_burst` | Vanilla layer: breeze wind burst | 0.6 | 1 ± 0.05 | vanilla `mob/breeze/wind_burst1`, vanilla `mob/breeze/wind_burst2`, vanilla `mob/breeze/wind_burst3` | implemented, not heard |
+| `avatarbending:air.v_whirl` | Vanilla layer: breeze whirl | 0.6 | 1 ± 0.05 | vanilla `mob/breeze/whirl` | implemented, not heard |
+| `avatarbending:air.v_charge` | Vanilla layer: breeze charging | 0.5 | 1 ± 0.05 | vanilla `mob/breeze/charge1`, vanilla `mob/breeze/charge2`, vanilla `mob/breeze/charge3` | implemented, not heard |
+| `avatarbending:air.v_inhale` | Vanilla layer: breeze inhale | 0.5 | 1 ± 0.05 | vanilla `mob/breeze/inhale1`, vanilla `mob/breeze/inhale2` | implemented, not heard |
+| `avatarbending:air.v_jump` | Vanilla layer: breeze jump | 0.6 | 1 ± 0.05 | vanilla `mob/breeze/jump1`, vanilla `mob/breeze/jump2` | implemented, not heard |
+| `avatarbending:air.v_deflect` | Vanilla layer: breeze deflect | 0.6 | 1 ± 0.05 | vanilla `mob/breeze/deflect1`, vanilla `mob/breeze/deflect2`, vanilla `mob/breeze/deflect3` | implemented, not heard |
+| `avatarbending:air.v_slide` | Vanilla layer: breeze slide | 0.5 | 1 ± 0.05 | vanilla `mob/breeze/slide1`, vanilla `mob/breeze/slide2`, vanilla `mob/breeze/slide3`, vanilla `mob/breeze/slide4` | implemented, not heard |
+| `avatarbending:air.v_smash` | Vanilla layer: mace ground smash | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_ground1`, vanilla `item/mace/smash_ground2`, vanilla `item/mace/smash_ground3`, vanilla `item/mace/smash_ground4` | implemented, not heard |
+| `avatarbending:air.v_elytra` | Vanilla layer: elytra wind (Sky Tempest hover loop) | 0.35 | 1 ± 0.05 | vanilla `item/elytra/elytra_loop` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -63,3 +97,23 @@ and the subtitle strings). One line per sound event and per cue.
 |---|---|---|---|
 | `status.burnout_start` | Burn-out starts | `status.burnout_start` × 1, 1, +0; `status.burnout_fizz` × 1, 0.7, +2 | implemented, not heard |
 | `status.burnout_end` | Burn-out ends | `status.burnout_end` × 1, 1, +0 | implemented, not heard |
+| `air.gust` | Gust release frame | `air.gust` × 1, 1, +0; `air.v_wind_charge` × 0.6, 1.5, +0 | implemented, not heard |
+| `air.impact` | Gust / Gale Slash / air slice hits an entity | `air.gust_impact` × 1, 1, +0; `air.v_breeze_burst` × 0.5, 1.6, +0 | implemented, not heard |
+| `air.vortex_start` | Vortex Beam starts | `air.v_inhale` × 0.8, 1.2, +0; `air.charge` × 0.5, 1.4, +0 | implemented, not heard |
+| `air.vortex_end` | Vortex Beam ends | `air.puff_end` × 1, 1, +0 | implemented, not heard |
+| `air.scooter_start` | Air Scooter forms | `air.scooter_start` × 1, 1, +0; `air.v_jump` × 0.5, 1.3, +1 | implemented, not heard |
+| `air.scooter_end` | Air Scooter ends (toggle off, hit, out of stamina, sneak + jump) | `air.puff_end` × 1, 1, +0; `air.v_slide` × 0.5, 1.2, +0 | implemented, not heard |
+| `air.charge` | Gale Slash / Stomp Burst charge starts | `air.charge` × 1, 1, +0; `air.v_charge` × 0.5, 1.1, +0 | implemented, not heard |
+| `air.gale_slash` | Gale Slash release frame | `air.slash` × 1, 1, +0; `air.v_wind_charge` × 0.5, 1.8, +0 | implemented, not heard |
+| `air.stomp` | Stomp Burst release frame (foot lands) | `air.stomp` × 1, 1, +0; `air.v_smash` × 0.7, 1.2, +0; `air.v_breeze_burst` × 0.6, 0.8, +1 | implemented, not heard |
+| `air.twister_start` | Twister release frame | `air.twister_start` × 1, 1, +0; `air.v_whirl` × 0.8, 0.9, +0 | implemented, not heard |
+| `air.twister_launch` | The bender walks into their own Twister and is launched | `air.v_jump` × 1, 1, +0; `air.gust` × 0.7, 0.8, +1 | implemented, not heard |
+| `air.twister_end` | Twister fades | `air.puff_end` × 0.8, 0.7, +0 | implemented, not heard |
+| `air.sphere_start` | Wind Sphere release frame | `air.sphere_start` × 1, 1, +0; `air.v_inhale` × 0.5, 1.4, +0 | implemented, not heard |
+| `air.sphere_hit` | Wind Sphere absorbs a hit or projectile | `air.sphere_hit` × 1, 1, +0; `air.v_deflect` × 0.6, 1.2, +0 | implemented, not heard |
+| `air.sphere_end` | Wind Sphere bursts, is dismissed or runs out | `air.sphere_pop` × 1, 1, +0 | implemented, not heard |
+| `air.tempest_launch` | Sky Tempest release frame (lift-off) | `air.tempest_launch` × 1, 1, +0; `air.v_jump` × 0.8, 0.9, +0; `air.v_breeze_burst` × 0.6, 0.9, +2 | implemented, not heard |
+| `air.tempest_slice` | Sky Tempest fires a slice | `air.tempest_slice` × 1, 1, +0; `air.v_wind_charge` × 0.3, 2, +0 | implemented, not heard |
+| `air.tempest_end` | Sky Tempest ends (the bender starts falling) | `air.puff_end` × 1, 1, +0 | implemented, not heard |
+| `air.tailwind` | Tailwind release frame | `air.tailwind` × 1, 1, +0; `air.v_whirl` × 0.5, 0.75, +2 | implemented, not heard |
+| `air.light_step` | Light Step reduces fall damage | `air.light_step` × 1, 1, +0 | implemented, not heard |

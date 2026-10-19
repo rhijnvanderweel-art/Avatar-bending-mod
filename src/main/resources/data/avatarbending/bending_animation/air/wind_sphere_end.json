@@ -1,0 +1,19 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Wind Sphere dismissed: arms flick outwards to burst it, then drop.",
+  "length": 10,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [-20, 0, 20] },
+      { "t": 3, "rot": [-60, 0, 85], "ease": "ease_out_expo" },
+      { "t": 10, "rot": [0, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-20, 0, -20] },
+      { "t": 3, "rot": [-60, 0, -85], "ease": "ease_out_expo" },
+      { "t": 10, "rot": [0, 0, 0] }
+    ]
+  }
+}

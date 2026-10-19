@@ -53,6 +53,8 @@ public final class AnimationDef {
 	public final float blendIn;
 	public final float blendOut;
 	public final boolean loop;
+	/** Keeps the last frame after the end until stopped (charge poses); otherwise the animation fades out at its end. */
+	public final boolean hold;
 	public final Map<String, Float> events;
 	public final Map<String, String> cues;
 	public final Map<Bone, List<Keyframe>> bones;
@@ -67,6 +69,7 @@ public final class AnimationDef {
 		this.blendIn = num(o, "blend_in", 3);
 		this.blendOut = num(o, "blend_out", 4);
 		this.loop = o.has("loop") && o.get("loop").getAsBoolean();
+		this.hold = o.has("hold") && o.get("hold").getAsBoolean();
 
 		Map<String, Float> ev = new HashMap<>();
 		if (o.has("events")) {

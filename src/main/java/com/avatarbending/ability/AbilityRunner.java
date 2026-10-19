@@ -318,7 +318,7 @@ public final class AbilityRunner {
 		else if (Restraints.isRestrained(b.entity())) forced = EndReason.RESTRAINED;
 		else if (!b.fighting() && b.player() != null) forced = EndReason.LEFT_FIGHTING;
 		for (ActiveAbility a : new ArrayList<>(s.active.values())) {
-			if (forced != null) a.finish(forced);
+			if (forced != null && !(a.debug && forced == EndReason.LEFT_FIGHTING)) a.finish(forced);
 			else a.tick();
 		}
 		cleanup(s);
@@ -348,6 +348,40 @@ public final class AbilityRunner {
 	public static void shutdown() {
 		for (Session s : SESSIONS.values()) endSession(s, EndReason.LOGOUT);
 		SESSIONS.clear();
+	}
+
+	/** The bender took damage: running abilities may react (Air Scooter ends). */
+	public static void onHurt(LivingEntity e, net.minecraft.world.damagesource.DamageSource source, float amount) {
+		Session s = SESSIONS.get(e.getUUID());
+		if (s == null) return;
+		for (ActiveAbility a : new ArrayList<>(s.active.values())) a.hurt(source, amount);
+		cleanup(s);
+	}
+
+	// ================================================================== debug (animtest)
+
+	/** Starts an ability without any checks or costs, marked harmless (no damage, cooldown or exp). */
+	public static ActiveAbility debugStart(Bender b, AbilityDef def) {
+		Ability ability = AbilityRegistry.get(def.id());
+		if (ability == null) return null;
+		Session s = session(b);
+		ActiveAbility old = s.active.remove(def.id());
+		if (old != null) old.finish(EndReason.DEBUG);
+		ActiveAbility active = ability.create(b);
+		active.debug = true;
+		s.active.put(def.id(), active);
+		active.start(false, false);
+		cleanup(s);
+		return active;
+	}
+
+	/** Sends an input to one running ability (animtest releases holds and charges this way). */
+	public static void debugInput(ActiveAbility a, InputAction action) {
+		a.input(action);
+	}
+
+	public static void debugToggleOff(ActiveAbility a) {
+		a.toggleOff();
 	}
 
 	/** Convenience for packet handlers. */

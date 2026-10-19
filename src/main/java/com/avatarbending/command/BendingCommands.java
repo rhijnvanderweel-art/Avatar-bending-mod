@@ -1,7 +1,9 @@
 package com.avatarbending.command;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -26,8 +28,13 @@ import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.sounds.SoundSource;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.ability.AbilityRegistry;
 import com.avatarbending.ability.AbilityRunner;
+import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
+import com.avatarbending.ability.InputAction;
 import com.avatarbending.anim.AnimationDef;
 import com.avatarbending.anim.AnimationRegistry;
 import com.avatarbending.anim.AnimationSync;
@@ -39,6 +46,7 @@ import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
@@ -127,11 +135,12 @@ public final class BendingCommands {
 						.then(Commands.literal("animtest")
 								.then(Commands.literal("stop").executes(c -> {
 									ANIMTEST.merge(c.getSource().getPlayerOrException().getUUID(), 1, Integer::sum);
+									AbilityRunner.endAll(new PlayerBender(c.getSource().getPlayerOrException()), EndReason.DEBUG);
 									AnimationSync.stopAll(c.getSource().getPlayerOrException());
 									return ok(c, "animtest_stop");
 								}))
 								.then(Commands.argument("id", StringArgumentType.greedyString())
-										.suggests((c, b) -> SharedSuggestionProvider.suggest(AnimationRegistry.all().keySet(), b))
+										.suggests((c, b) -> SharedSuggestionProvider.suggest(animtestIds(), b))
 										.executes(BendingCommands::animtest)))
 						.then(Commands.literal("slowmo")
 								.then(Commands.literal("off").executes(c -> slowmo(c, 1f)))
@@ -223,9 +232,27 @@ public final class BendingCommands {
 		return ok(c, "respec");
 	}
 
+	/** Implemented ability ids (loop the real ability with its effects) and raw animation ids. */
+	private static List<String> animtestIds() {
+		List<String> ids = new ArrayList<>();
+		for (AbilityDef def : Abilities.all()) {
+			if (AbilityRegistry.implemented(def.id())) ids.add(def.id());
+		}
+		ids.addAll(AnimationRegistry.all().keySet());
+		return ids;
+	}
+
 	private static int animtest(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
 		ServerPlayer p = c.getSource().getPlayerOrException();
-		String id = StringArgumentType.getString(c, "id").replace('.', '/');
+		String raw = StringArgumentType.getString(c, "id");
+		AbilityDef ability = Abilities.byId(raw);
+		if (ability != null && AbilityRegistry.implemented(raw)) {
+			int token = ANIMTEST.merge(p.getUUID(), 1, Integer::sum);
+			loopAbility(p, ability, token);
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.animtest", raw), false);
+			return 1;
+		}
+		String id = raw.replace('.', '/');
 		if (!AnimationRegistry.has(id)) return fail(c, "unknown_animation");
 		int token = ANIMTEST.merge(p.getUUID(), 1, Integer::sum);
 		loopAnimation(p, id, token);
@@ -244,6 +271,38 @@ public final class BendingCommands {
 		}
 		int gap = BendingConfig.get().i("debug.animtestRepeatGapTicks");
 		Scheduler.later(Math.round(def.length + def.blendOut) + gap, () -> loopAnimation(p, id, token));
+	}
+
+	/**
+	 * Runs a real ability on the player in a loop, harmless (no damage, knockback, cost, cooldown or exp): holds and
+	 * charges are released after {@code debug.animtestHoldTicks}, toggles switched off after
+	 * {@code debug.animtestToggleTicks}, then it starts again after the usual gap.
+	 */
+	private static void loopAbility(ServerPlayer p, AbilityDef def, int token) {
+		if (p.isRemoved() || ANIMTEST.getOrDefault(p.getUUID(), 0) != token) return;
+		ActiveAbility a = AbilityRunner.debugStart(new PlayerBender(p), def);
+		if (a == null) return;
+		ConfigTree cfg = BendingConfig.get();
+		switch (def.activation()) {
+			case HOLD, CHARGE -> Scheduler.later(cfg.i("debug.animtestHoldTicks"), () -> {
+				if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
+			});
+			case TOGGLE -> Scheduler.later(cfg.i("debug.animtestToggleTicks"), () -> {
+				if (!a.ended()) AbilityRunner.debugToggleOff(a);
+			});
+			default -> {
+			}
+		}
+		waitThenRepeat(p, def, token, a, 0);
+	}
+
+	private static void waitThenRepeat(ServerPlayer p, AbilityDef def, int token, ActiveAbility a, int waited) {
+		if (ANIMTEST.getOrDefault(p.getUUID(), 0) != token) return;
+		if (!a.ended() && waited < 20 * 60) {
+			Scheduler.later(5, () -> waitThenRepeat(p, def, token, a, waited + 5));
+			return;
+		}
+		Scheduler.later(BendingConfig.get().i("debug.animtestRepeatGapTicks"), () -> loopAbility(p, def, token));
 	}
 
 	private static int slowmo(CommandContext<CommandSourceStack> c, float factor) {

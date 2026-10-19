@@ -86,6 +86,30 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png` | 16x16 icon of the 'true_blue' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png` | 16x16 icon of the 'wind_at_your_back' achievement (tab and toast) |
 
+### Air
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/air/gust.ogg` | Gust release: short sharp wind wave |
+| `src/main/resources/assets/avatarbending/sounds/air/gust_impact.ogg` | A gust or air blade hits something: soft burst of air |
+| `src/main/resources/assets/avatarbending/sounds/air/light_step.ogg` | Light Step softens a landing: soft cushion of air |
+| `src/main/resources/assets/avatarbending/sounds/air/puff_end.ogg` | An air ability ends: falling puff |
+| `src/main/resources/assets/avatarbending/sounds/air/scooter_loop.ogg` | Air Scooter loop: fast spinning whirr (loops) |
+| `src/main/resources/assets/avatarbending/sounds/air/scooter_start.ogg` | Air Scooter forms under the feet: rising swirl |
+| `src/main/resources/assets/avatarbending/sounds/air/slash.ogg` | Gale Slash release: thin slicing whoosh with a crack |
+| `src/main/resources/assets/avatarbending/sounds/air/slash_charge.ogg` | Gale Slash / Stomp Burst charging: rising pressure |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_hit.ogg` | Wind Sphere absorbs a hit: muffled thud with shimmer |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_loop.ogg` | Wind Sphere loop: soft circling hum (loops) |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_pop.ogg` | Wind Sphere bursts or is dismissed |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_start.ogg` | Wind Sphere forms: airy bubble whoosh with shimmer |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp.ogg` | Stomp Burst: deep foot thump and blast of air |
+| `src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg` | Tailwind: long sweeping gale |
+| `src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg` | Sky Tempest launch: big upward whoosh |
+| `src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg` | Sky Tempest fires an air slice |
+| `src/main/resources/assets/avatarbending/sounds/air/twister_loop.ogg` | Twister loop: roaring tornado (loops, follows the twister) |
+| `src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg` | Twister forms: swirling rise |
+| `src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg` | Vortex Beam loop: swirling suction wind (loops) |
+
 ### Element symbols
 
 | File | What it is |
@@ -134,6 +158,22 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/icon.png` | 128x128 mod icon (mod menu / launcher) |
+
+### Particles
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_0.png` | air_puff particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_1.png` | air_puff particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_2.png` | air_puff particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_3.png` | air_puff particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_0.png` | air_ring particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_1.png` | air_ring particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_2.png` | air_ring particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_3.png` | air_ring particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png` | wind_streak particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png` | wind_streak particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png` | wind_streak particle, frame 2 (white, tinted in code) |
 
 ### Screens
 

@@ -10,14 +10,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.air.AirAbilities;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.command.BendingCommands;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModEffects;
+import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModGameRules;
 import com.avatarbending.registry.ModItems;
+import com.avatarbending.registry.ModParticles;
 import com.avatarbending.sound.ModSounds;
 
 public class AvatarBending implements ModInitializer {
@@ -33,6 +36,9 @@ public class AvatarBending implements ModInitializer {
 		ModGameRules.init();
 		ModSounds.init();
 		ModItems.init();
+		ModEntities.init();
+		ModParticles.init();
+		AirAbilities.register();
 		Achievements.init();
 		ServerNetworking.register();
 		ServerEvents.register();

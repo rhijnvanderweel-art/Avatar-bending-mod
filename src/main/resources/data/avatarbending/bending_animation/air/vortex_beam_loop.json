@@ -1,0 +1,36 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Vortex Beam loop: arms stay forward and turn small circles, the body leans back as if pulling against the wind.",
+  "length": 24,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 6,
+  "loop": true,
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [-88, -10, -4] },
+      { "t": 6, "rot": [-94, -6, -10] },
+      { "t": 12, "rot": [-86, -12, -2] },
+      { "t": 18, "rot": [-82, -8, -8] },
+      { "t": 24, "rot": [-88, -10, -4] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-88, 10, 4] },
+      { "t": 6, "rot": [-82, 8, 8] },
+      { "t": 12, "rot": [-86, 12, 2] },
+      { "t": 18, "rot": [-94, 6, 10] },
+      { "t": 24, "rot": [-88, 10, 4] }
+    ],
+    "body": [
+      { "t": 0, "rot": [-6, 0, 0] },
+      { "t": 12, "rot": [-9, 0, 0] },
+      { "t": 24, "rot": [-6, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [-26, -6, 0] },
+      { "t": 12, "rot": [-30, -4, 4] },
+      { "t": 24, "rot": [-26, -6, 0] }
+    ]
+  }
+}

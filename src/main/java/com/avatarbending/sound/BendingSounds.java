@@ -45,6 +45,11 @@ public final class BendingSounds {
 		playAt(level, at.position().add(0, at.getBbHeight() * 0.6, 0), id, source, volumeScale);
 	}
 
+	/** Plays a cue at a position (effect entities, impacts), in the players category. */
+	public static void play(ServerLevel level, Vec3 pos, String id, float volumeScale) {
+		playAt(level, pos, id, SoundSource.PLAYERS, volumeScale);
+	}
+
 	public static void playAt(ServerLevel level, Vec3 pos, String id, SoundSource source, float volumeScale) {
 		SoundCue cue = CUES.get(id);
 		if (cue == null) {

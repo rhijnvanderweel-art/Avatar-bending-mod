@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.anim.AnimationDef;
@@ -38,6 +42,8 @@ public abstract class ActiveAbility {
 	protected float staminaSpent;
 	private boolean ended;
 	private boolean firedOnce;
+	/** Started by /bending debug animtest. */
+	boolean debug;
 	private final List<Pending> timeline = new ArrayList<>();
 
 	private record Pending(int at, String event, String cue) {
@@ -80,6 +86,10 @@ public abstract class ActiveAbility {
 	protected void onEnd(EndReason reason) {
 	}
 
+	/** The bender took damage while this ability runs (Air Scooter ends when its rider is hit). */
+	protected void onBenderHurt(DamageSource source, float amount) {
+	}
+
 	/** True if other abilities are blocked while this one runs (Water Whip). */
 	public boolean exclusive() {
 		return false;
@@ -102,6 +112,36 @@ public abstract class ActiveAbility {
 
 	public boolean ended() {
 		return ended;
+	}
+
+	protected LivingEntity entity() {
+		return bender.entity();
+	}
+
+	protected ServerLevel level() {
+		return bender.level();
+	}
+
+	/** Where effects leave the bender: eye height, a little in front. */
+	protected Vec3 handPos(double forward) {
+		LivingEntity e = bender.entity();
+		return e.getEyePosition().add(e.getLookAngle().scale(forward)).add(0, -0.25, 0);
+	}
+
+	protected Vec3 look() {
+		return bender.entity().getLookAngle();
+	}
+
+	/** Look direction flattened to the horizontal plane (unit length). */
+	protected Vec3 lookFlat() {
+		Vec3 l = bender.entity().getLookAngle();
+		Vec3 flat = new Vec3(l.x, 0, l.z);
+		return flat.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : flat.normalize();
+	}
+
+	/** True while the ability is in its debug loop (animtest): no damage or knockback to others. */
+	public boolean harmless() {
+		return debug;
 	}
 
 	/** This ability's config numbers, with the active variant's overrides. */
@@ -144,6 +184,7 @@ public abstract class ActiveAbility {
 	}
 
 	protected void startCooldown() {
+		if (debug) return;
 		bender.runtime().startCooldown(def.id(), bender.now(), cfg().i("cooldown"));
 	}
 
@@ -160,7 +201,7 @@ public abstract class ActiveAbility {
 	 */
 	protected void fired(boolean hitSomething) {
 		ServerPlayer player = bender.player();
-		if (firedOnce || player == null) return;
+		if (firedOnce || player == null || debug) return;
 		firedOnce = true;
 		Achievements.fire(player, Achievements.FIRST_BEND);
 		if (fullMoon) Achievements.fire(player, Achievements.FULL_MOON_USE);
@@ -245,5 +286,9 @@ public abstract class ActiveAbility {
 
 	final void toggleOff() {
 		if (!ended) onToggleOff();
+	}
+
+	final void hurt(DamageSource source, float amount) {
+		if (!ended) onBenderHurt(source, amount);
 	}
 }

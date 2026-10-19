@@ -178,6 +178,8 @@ for reason, text in [
         ("no_water", "No water in reach."),
         ("condition", "You cannot use %s right now."),
         ("not_implemented", "%s is not implemented yet."),
+        ("empty_hand", "%s needs an empty hand."),
+        ("on_ground", "Stand on solid ground to use %s."),
         ("avatar.not_avatar", "Only the Avatar chooses slots."),
         ("avatar.bad_slot", "That slot does not exist."),
         ("avatar.already_chosen", "That slot is already chosen."),

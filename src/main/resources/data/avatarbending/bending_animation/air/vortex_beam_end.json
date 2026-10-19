@@ -1,0 +1,23 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Vortex Beam end: hands pull in to the chest, then drop.",
+  "length": 10,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 5,
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [-88, -10, -4] },
+      { "t": 4, "rot": [-48, -30, -10], "ease": "ease_out_quad" },
+      { "t": 10, "rot": [0, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-88, 10, 4] },
+      { "t": 4, "rot": [-48, 30, 10], "ease": "ease_out_quad" },
+      { "t": 10, "rot": [0, 0, 0] }
+    ],
+    "body": [
+      { "t": 0, "rot": [-6, 0, 0] },
+      { "t": 10, "rot": [0, 0, 0] }
+    ]
+  }
+}

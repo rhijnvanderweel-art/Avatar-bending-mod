@@ -29,7 +29,15 @@ public final class AnimationSync {
 		long start = entity.level().getGameTime();
 		AnimationDef def = AnimationRegistry.get(animId);
 		String channel = def == null ? "upper" : def.channel.name().toLowerCase(java.util.Locale.ROOT);
-		PLAYING.computeIfAbsent(entity.getUUID(), u -> new HashMap<>()).put(channel, new Playing(animId, start, seed, targetId, channel));
+		Map<String, Playing> map = PLAYING.computeIfAbsent(entity.getUUID(), u -> new HashMap<>());
+		// same replacement rules as the client pose layer: a full-body animation replaces upper and lower, and back
+		if (channel.equals("full")) {
+			map.remove("upper");
+			map.remove("lower");
+		} else if (channel.equals("upper") || channel.equals("lower")) {
+			map.remove("full");
+		}
+		map.put(channel, new Playing(animId, start, seed, targetId, channel));
 		ServerNet.sendToTrackingAndSelf(entity, new Payloads.AnimPlay(entity.getId(), animId, start, seed, targetId));
 	}
 
@@ -56,7 +64,7 @@ public final class AnimationSync {
 		long now = entity.level().getGameTime();
 		for (Playing p : map.values()) {
 			AnimationDef def = AnimationRegistry.get(p.animId);
-			if (def != null && !def.loop && now - p.startTick > def.length + def.blendOut) continue;
+			if (def != null && !def.loop && !def.hold && now - p.startTick > def.length + def.blendOut) continue;
 			ServerNet.send(player, new Payloads.AnimPlay(entity.getId(), p.animId, p.startTick, p.seed, p.targetId));
 		}
 	}

@@ -1,5 +1,119 @@
 [
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gust.ogg",
+  "category": "Air",
+  "description": "Gust release: short sharp wind wave",
+  "seconds": 0.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gust_impact.ogg",
+  "category": "Air",
+  "description": "A gust or air blade hits something: soft burst of air",
+  "seconds": 0.32
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/light_step.ogg",
+  "category": "Air",
+  "description": "Light Step softens a landing: soft cushion of air",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/puff_end.ogg",
+  "category": "Air",
+  "description": "An air ability ends: falling puff",
+  "seconds": 0.42
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/scooter_loop.ogg",
+  "category": "Air",
+  "description": "Air Scooter loop: fast spinning whirr (loops)",
+  "seconds": 1.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/scooter_start.ogg",
+  "category": "Air",
+  "description": "Air Scooter forms under the feet: rising swirl",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/slash.ogg",
+  "category": "Air",
+  "description": "Gale Slash release: thin slicing whoosh with a crack",
+  "seconds": 0.32
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/slash_charge.ogg",
+  "category": "Air",
+  "description": "Gale Slash / Stomp Burst charging: rising pressure",
+  "seconds": 1.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_hit.ogg",
+  "category": "Air",
+  "description": "Wind Sphere absorbs a hit: muffled thud with shimmer",
+  "seconds": 0.31
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_loop.ogg",
+  "category": "Air",
+  "description": "Wind Sphere loop: soft circling hum (loops)",
+  "seconds": 1.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_pop.ogg",
+  "category": "Air",
+  "description": "Wind Sphere bursts or is dismissed",
+  "seconds": 0.41
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_start.ogg",
+  "category": "Air",
+  "description": "Wind Sphere forms: airy bubble whoosh with shimmer",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp.ogg",
+  "category": "Air",
+  "description": "Stomp Burst: deep foot thump and blast of air",
+  "seconds": 0.63
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg",
+  "category": "Air",
+  "description": "Tailwind: long sweeping gale",
+  "seconds": 1.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg",
+  "category": "Air",
+  "description": "Sky Tempest launch: big upward whoosh",
+  "seconds": 0.95
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg",
+  "category": "Air",
+  "description": "Sky Tempest fires an air slice",
+  "seconds": 0.24
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/twister_loop.ogg",
+  "category": "Air",
+  "description": "Twister loop: roaring tornado (loops, follows the twister)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg",
+  "category": "Air",
+  "description": "Twister forms: swirling rise",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg",
+  "category": "Air",
+  "description": "Vortex Beam loop: swirling suction wind (loops)",
+  "seconds": 2.15
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg",
   "category": "Spirit World dialogue",
   "description": "One letter appearing in the spirit dialogue box (pitched per speaker in code)",

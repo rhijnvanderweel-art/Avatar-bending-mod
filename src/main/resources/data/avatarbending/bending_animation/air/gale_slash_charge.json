@@ -1,0 +1,37 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Gale Slash charge: right hand drawn back across the chest like a blade in its sheath, body twisted, a slight tremble.",
+  "length": 20,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "cues": {
+    "start": "air.charge"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [-70, 55, 18], "ease": "ease_out_quad" },
+      { "t": 10, "rot": [-73, 58, 20] },
+      { "t": 15, "rot": [-69, 56, 17] },
+      { "t": 20, "rot": [-72, 57, 19] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [-60, -25, -10], "ease": "ease_out_quad" },
+      { "t": 20, "rot": [-62, -24, -10] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [0, 24, 0], "ease": "ease_out_quad" },
+      { "t": 20, "rot": [0, 26, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [-22, 24, 10], "ease": "ease_out_quad" },
+      { "t": 20, "rot": [-24, 26, 10] }
+    ]
+  }
+}

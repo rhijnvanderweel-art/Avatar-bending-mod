@@ -8,23 +8,30 @@ import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
+import com.avatarbending.ability.air.SkyTempest;
+import com.avatarbending.ability.air.WindSpheres;
 import com.avatarbending.anim.AnimationRegistry;
 import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
+import com.avatarbending.bender.Passives;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.Stamina;
+import com.avatarbending.combat.FallGuard;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
 import com.avatarbending.world.Scheduler;
 
@@ -44,13 +51,16 @@ public final class ServerEvents {
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			AbilityRunner.shutdown();
+			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
+			FallGuard.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
 
 		ServerPlayerEvents.JOIN.register(player -> {
+			SkyTempest.repairFlight(player);
 			ServerNetworking.sendInitialState(player);
 			if (!Benders.data(player).hasElement()) {
 				player.sendSystemMessage(Component.translatable("message.avatarbending.choose_hint"));
@@ -60,6 +70,7 @@ public final class ServerEvents {
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			AnimationSync.forget(player);
 			Progression.forget(player.getUUID());
+			FallGuard.forget(player.getUUID());
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
@@ -72,12 +83,22 @@ public final class ServerEvents {
 
 		EntityTrackingEvents.START_TRACKING.register(AnimationSync::onStartTracking);
 
-		// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 			if (source.is(DamageTypes.IN_WALL)) {
 				Bender b = Benders.of(entity);
 				if (b != null && b.hasPassive(Element.EARTH)) return false;
 			}
+			if (source.is(DamageTypeTags.IS_FALL)) {
+				// Air Scooter, own Twister launch, end of Sky Tempest
+				if (FallGuard.consume(entity)) return false;
+				Bender b = Benders.of(entity);
+				if (b != null && b.hasPassive(Element.AIR) && entity.level() instanceof ServerLevel level) {
+					BendingSounds.play(level, entity.position(), "air.light_step", 1f); // Light Step softened it
+				}
+			}
+			if (!WindSpheres.allowDamage(entity, source, amount)) return false;
+			AbilityRunner.onHurt(entity, source, amount);
 			return true;
 		});
 	}
@@ -93,6 +114,7 @@ public final class ServerEvents {
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			PlayerBender b = new PlayerBender(p);
 			Stamina.tick(b);
+			Passives.tick(p, b);
 			b.runtime().expireCooldowns(p.level().getGameTime());
 			ServerNetworking.syncRuntime(p, false);
 		}

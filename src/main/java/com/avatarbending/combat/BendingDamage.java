@@ -52,12 +52,18 @@ public final class BendingDamage {
 	}
 
 	private static final List<Defense> DEFENSES = new ArrayList<>();
+	/** Targets that bending knockback cannot move right now (inside a Wind Sphere, later stone armor ...). */
+	private static final List<java.util.function.Predicate<LivingEntity>> KNOCKBACK_GUARDS = new ArrayList<>();
 
 	private BendingDamage() {
 	}
 
 	public static void addDefense(Defense d) {
 		DEFENSES.add(d);
+	}
+
+	public static void addKnockbackGuard(java.util.function.Predicate<LivingEntity> guard) {
+		KNOCKBACK_GUARDS.add(guard);
 	}
 
 	/**
@@ -93,6 +99,9 @@ public final class BendingDamage {
 	 * lava so it travels the same distance there.
 	 */
 	public static void knockback(Bender attacker, LivingEntity target, Vec3 direction, double strength, double lift) {
+		for (var guard : KNOCKBACK_GUARDS) {
+			if (guard.test(target)) return;
+		}
 		double s = strength * Modifiers.knockback(attacker);
 		if (target.isInWater() || target.isInLava()) s *= BendingConfig.get().d("combat.fluidKnockbackCompensation");
 		Vec3 flat = new Vec3(direction.x, 0, direction.z);
