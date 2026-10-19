@@ -410,48 +410,119 @@ def _grid_to_img(grid):
     return img
 
 
+def _px_alpha(img, x, y, a, rgb=(255, 255, 255)):
+    """Writes a pixel keeping the stronger alpha (sprites are drawn as overlapping strokes)."""
+    w, h = img.size
+    if 0 <= x < w and 0 <= y < h:
+        old = img.getpixel((x, y))
+        if old[3] < a:
+            img.putpixel((x, y), (rgb[0], rgb[1], rgb[2], int(a)))
+
+
+def _stroke(img, pts, a0, a1, rgb=(255, 255, 255), width=1):
+    """Polyline whose alpha fades from a0 to a1 along its length; width 1 or 2 pixels."""
+    n = len(pts)
+    for i, (x, y) in enumerate(pts):
+        a = a0 + (a1 - a0) * i / max(1, n - 1)
+        _px_alpha(img, round(x), round(y), a, rgb)
+        if width > 1:
+            _px_alpha(img, round(x), round(y) + 1, a * 0.7, rgb)
+
+
+TINT_HI = (255, 255, 255)
+TINT_LO = (214, 232, 244)
+
+
 def particle_air_puff(frame: int) -> Image.Image:
-    """8x8 swirl puff; frames grow and thin out. White, tinted per use."""
-    n = 8
-    g = [[None] * n for _ in range(n)]
-    r = 1.6 + frame * 0.75
-    c = (n - 1) / 2
-    for k in range(48):
-        ang = k / 48 * math.tau * 1.4 + frame * 0.9
-        rad = r * (0.35 + 0.65 * k / 48)
-        x, y = round(c + rad * math.cos(ang)), round(c + rad * math.sin(ang))
-        a = max(70, 255 - frame * 45 - (k * 2))
-        _soft(g, x, y, (255, 255, 255), a)
+    """16x16 curling wisp of air: a bright leading curl with a fading tail; it opens up and frays over 6 frames."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    c = 7.5
+    open_ = frame / 5
+    for arm in range(3):
+        base = arm * math.tau / 3 + frame * 0.55
+        r0, r1 = 1.2 + open_ * 1.5, 4.2 + open_ * 3.0
+        pts = []
+        for k in range(28):
+            t = k / 27
+            ang = base + t * (2.4 - open_ * 0.6)
+            r = r0 + (r1 - r0) * t
+            pts.append((c + r * math.cos(ang), c + r * math.sin(ang)))
+        fade = 1 - open_ * 0.75
+        _stroke(img, pts, 250 * fade, 70 * fade, TINT_HI if arm != 2 else TINT_LO, 2 if frame < 3 else 1)
     if frame < 2:
-        _soft(g, round(c), round(c), (255, 255, 255), 230)
-    return _grid_to_img(g)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            _px_alpha(img, 7 + dx, 7 + dy, 220 - frame * 60)
+    if frame >= 4:  # fraying: knock out a few pixels
+        px = img.load()
+        for y in range(16):
+            for x in range(16):
+                if (x * 7 + y * 13 + frame) % 5 == 0:
+                    px[x, y] = (0, 0, 0, 0)
+    return img
 
 
 def particle_wind_streak(frame: int) -> Image.Image:
-    """8x8 thin horizontal streak with a fading tail."""
-    n = 8
-    g = [[None] * n for _ in range(n)]
-    length = 7 - frame
-    for i in range(length):
-        a = int(250 * (i + 1) / length) - frame * 30
-        _soft(g, 7 - length + i + (1 if frame else 0) - (1 if frame else 0), 3 + (1 if i < length // 3 else 0), (255, 255, 255), max(60, a))
-    return _grid_to_img(g)
+    """16x16 long gently curved streak with tapered ends; it thins and fades over 4 frames."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    length = 14 - frame * 2
+    start = 1 + frame
+    pts = [(start + i, 7.5 + 1.6 * math.sin((i / max(1, length)) * math.pi * 1.2 - 0.6)) for i in range(length)]
+    n = len(pts)
+    for i, (x, y) in enumerate(pts):
+        taper = math.sin(math.pi * (i + 0.5) / n)
+        a = (60 + 190 * taper) * (1 - frame * 0.2)
+        _px_alpha(img, round(x), round(y), a, TINT_HI if i > n // 3 else TINT_LO)
+        if taper > 0.7 and frame < 2:
+            _px_alpha(img, round(x), round(y) + 1, a * 0.5, TINT_LO)
+    return img
 
 
 def particle_air_ring(frame: int) -> Image.Image:
-    """16x16 ring outline that thins as it expands."""
-    n = 16
-    g = [[None] * n for _ in range(n)]
-    r = 3.0 + frame * 1.5
-    c = (n - 1) / 2
-    for k in range(120):
-        ang = k / 120 * math.tau
-        x, y = round(c + r * math.cos(ang)), round(c + r * math.sin(ang))
-        _soft(g, x, y, (255, 255, 255), 240 - frame * 50)
-    return _grid_to_img(g)
+    """16x16 shock ring with a soft inner edge; it widens and thins over 5 frames."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    c = 7.5
+    r = 2.5 + frame * 1.2
+    for k in range(160):
+        ang = k / 160 * math.tau
+        for dr, a in ((0, 235), (-1, 120), (0.6, 160)):
+            _px_alpha(img, round(c + (r + dr) * math.cos(ang)), round(c + (r + dr) * math.sin(ang)), a * (1 - frame * 0.16))
+    return img
 
 
-PARTICLES = {"air_puff": (particle_air_puff, 4), "wind_streak": (particle_wind_streak, 3), "air_ring": (particle_air_ring, 4)}
+PARTICLES = {"air_puff": (particle_air_puff, 6), "wind_streak": (particle_wind_streak, 4), "air_ring": (particle_air_ring, 5)}
+
+
+def gen_effect_textures() -> None:
+    """64x64 seamless wind texture for the 3D wind models (scrolled sideways by the wind render type)."""
+    import random
+    rnd = random.Random(20261019)
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    # faint cloudy body (seamless: whole-number frequencies), so balls and rings read as solid air, not loose lines
+    p1, p2, p3 = (rnd.uniform(0, math.tau) for _ in range(3))
+    for y in range(64):
+        for x in range(64):
+            u, v = x / 64 * math.tau, y / 64 * math.tau
+            n = (math.sin(2 * u + v + p1) + math.sin(3 * v - u + p2) + 0.6 * math.sin(5 * u + 2 * v + p3)) / 2.6
+            a = 34 + 30 * n
+            if rnd.random() < 0.18:
+                a += 10  # pixel grain
+            img.putpixel((x, y), (*TINT_LO, max(0, int(a))))
+    for _ in range(64):
+        y0 = rnd.uniform(0, 64)
+        x0 = rnd.uniform(0, 64)
+        length = rnd.randint(10, 34)
+        amp = rnd.uniform(0.4, 2.2)
+        phase = rnd.uniform(0, math.tau)
+        a = rnd.randint(110, 235)
+        rgb = TINT_HI if rnd.random() < 0.65 else TINT_LO
+        for i in range(length):
+            x = (x0 + i) % 64
+            y = (y0 + amp * math.sin(i / length * math.pi * 2 + phase)) % 64
+            taper = math.sin(math.pi * (i + 0.5) / length)
+            _px_alpha(img, int(x), int(y), a * (0.35 + 0.65 * taper), rgb)
+    path = TEX / "entity/air/wind.png"
+    save(img, path)
+    register(path, "Effects", "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)")
 
 
 def gen_particles() -> None:
@@ -482,6 +553,7 @@ def main() -> None:
     gen_achievement_icons()
     gen_effect_icons()
     gen_particles()
+    gen_effect_textures()
     ui_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)

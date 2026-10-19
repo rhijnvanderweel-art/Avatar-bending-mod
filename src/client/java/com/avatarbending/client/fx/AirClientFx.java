@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.render.BenderVisualsRenderer;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.AirProjectile;
@@ -27,9 +28,10 @@ import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModParticles;
 
 /**
- * Every air visual on the client. Three sources, all of them the same for every player who can see it:
- * effect entities (gusts, blades, twisters, tailwind) tick here; benders' public visual flags (Vortex Beam, Air
- * Scooter, Wind Sphere, Sky Tempest) are drawn around them each tick; and server bursts arrive as {@link Payloads.Fx}.
+ * Every air particle and loop sound on the client (the 3D wind shapes are drawn by the renderers in
+ * {@code client.render}; particles add detail around them). Three sources, all of them the same for every player who
+ * can see it: effect entities (gusts, blades, twisters, tailwind) tick here; benders' public visual flags (Vortex Beam,
+ * Air Scooter, Wind Sphere, Sky Tempest) are drawn around them each tick; and server bursts arrive as {@link Payloads.Fx}.
  * Particle counts scale with the effect quality setting and stop at a per-tick budget; nothing is drawn beyond
  * {@code client.fxCullDistance}. Loop sounds follow their entity and stop with the visual.
  */
@@ -48,8 +50,9 @@ public final class AirClientFx {
 		FxPlayer.register("air.sphere_hit", (level, fx, q) -> shell(level, new Vec3(fx.x(), fx.y(), fx.z()), fx.scale(), (int) (14 * q), 0.12));
 		FxPlayer.register("air.sphere_pop", (level, fx, q) -> {
 			Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
-			shell(level, c, fx.scale(), (int) (30 * q), 0.25);
+			shell(level, c, fx.scale(), (int) (24 * q), 0.25);
 			spawn(level, ModParticles.AIR_RING, c.x, c.y, c.z, 0, 0, 0);
+			BenderVisualsRenderer.shockwave(c, fx.scale() * 1.8f, 8f);
 		});
 	}
 
@@ -91,7 +94,7 @@ public final class AirClientFx {
 		int sphere = pub.visual("air.wind_sphere");
 		if (sphere != 0) {
 			Vec3 c = e.position().add(0, e.getBbHeight() * 0.5, 0);
-			shell(level, c, sphere / 100.0, Math.max(1, (int) (5 * q)), 0.02);
+			shell(level, c, sphere / 100.0, Math.max(1, (int) (2 * q)), 0.02);
 			loop(loops, "sphere:" + e.getId(), e, "air.sphere_loop");
 		}
 		if (pub.visual("air.sky_tempest") != 0) {
@@ -119,27 +122,28 @@ public final class AirClientFx {
 		side = side.normalize();
 		Vec3 up = side.cross(dir).normalize();
 		double spin = (e.tickCount % 40) / 40.0 * Math.PI * 2;
-		int n = Math.max(2, (int) (8 * q));
+		int n = Math.max(1, (int) (4 * q));
 		for (int k = 0; k < n; k++) {
 			double d = 1.0 + RANDOM.nextDouble() * (range - 1.0);
 			double r = 0.25 + d / range * 0.9;
 			double a = spin + d * 1.3 + RANDOM.nextDouble() * 0.4;
 			Vec3 p = eye.add(dir.scale(d)).add(side.scale(Math.cos(a) * r)).add(up.scale(Math.sin(a) * r)).add(0, -0.2, 0);
 			Vec3 v = dir.scale(-0.35); // the air flows towards the bender
-			spawn(level, k % 3 == 0 ? ModParticles.WIND_STREAK : ModParticles.AIR_PUFF, p.x, p.y, p.z, v.x, v.y, v.z);
+			spawn(level, k % 2 == 0 ? ModParticles.WIND_STREAK : ModParticles.AIR_PUFF, p.x, p.y, p.z, v.x, v.y, v.z);
 		}
 	}
 
 	private static void scooterBall(ClientLevel level, LivingEntity e, float q) {
 		double r = BendingConfig.get().d("abilities.air.air_scooter.ballRadius");
-		Vec3 c = e.position().add(0, r * 0.6, 0);
+		// puffs flung off the surface of the 3D ball
+		Vec3 c = e.position().add(0, r * 0.7, 0);
 		double spin = e.tickCount * 0.9;
-		int n = Math.max(2, (int) (6 * q));
+		int n = Math.max(1, (int) (3 * q));
 		for (int k = 0; k < n; k++) {
 			double a = spin + k * (Math.PI * 2 / n);
 			double tilt = RANDOM.nextDouble() * Math.PI - Math.PI / 2;
 			double x = Math.cos(a) * Math.cos(tilt) * r, y = Math.sin(tilt) * r, z = Math.sin(a) * Math.cos(tilt) * r;
-			spawn(level, ModParticles.AIR_PUFF, c.x + x, c.y + y, c.z + z, -z * 0.25, 0.01, x * 0.25);
+			spawn(level, ModParticles.AIR_PUFF, c.x + x * 1.1, c.y + y * 1.1, c.z + z * 1.1, -z * 0.3, 0.01, x * 0.3);
 		}
 		if (e.onGround() && e.getDeltaMovement().horizontalDistanceSqr() > 0.01 && RANDOM.nextFloat() < 0.5f * q) {
 			BlockState below = level.getBlockState(BlockPos.containing(e.getX(), e.getY() - 0.2, e.getZ()));
@@ -189,7 +193,7 @@ public final class AirClientFx {
 		}
 		double half = p.size() * 0.5;
 		boolean wave = p.kind() == AirProjectile.GUST;
-		int n = Math.max(2, (int) ((wave ? 6 : 10) * q * Math.max(1, half)));
+		int n = Math.max(1, (int) ((wave ? 3 : 5) * q * Math.max(1, half)));
 		for (int k = 0; k < n; k++) {
 			double t = RANDOM.nextDouble() * 2 - 1;
 			Vec3 pos;
@@ -197,8 +201,8 @@ public final class AirClientFx {
 				double a = RANDOM.nextDouble() * Math.PI * 2;
 				pos = p.position().add(side.scale(Math.cos(a) * half * RANDOM.nextDouble())).add(up.scale(Math.sin(a) * half * RANDOM.nextDouble()));
 			} else {
-				// a thin crescent across the flight direction
-				pos = p.position().add(side.scale(t * half)).add(dir.scale(-(1 - t * t) * 0.4));
+				// shed from the edge of the blade, trailing behind it
+				pos = p.position().add(side.scale(t * half)).add(dir.scale(-(1 - t * t) * 0.4 - 0.3));
 			}
 			Vec3 vel = v.scale(0.15);
 			spawn(level, wave || k % 2 == 0 ? ModParticles.AIR_PUFF : ModParticles.WIND_STREAK, pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
@@ -209,7 +213,7 @@ public final class AirClientFx {
 		Vec3 base = t.position();
 		double height = t.size();
 		double spin = t.tickCount * 0.45;
-		int n = Math.max(3, (int) (14 * q));
+		int n = Math.max(2, (int) (7 * q));
 		for (int k = 0; k < n; k++) {
 			double h = RANDOM.nextDouble() * height;
 			double r = 0.35 + (h / height) * 1.9;
@@ -268,7 +272,8 @@ public final class AirClientFx {
 		double r = fx.scale();
 		Vec3 c = new Vec3(fx.x(), fx.y() + 0.15, fx.z());
 		spawn(level, ModParticles.AIR_RING, c.x, c.y, c.z, 0, 0, 0);
-		int n = Math.max(8, (int) (40 * q));
+		BenderVisualsRenderer.shockwave(c, (float) r, 10f);
+		int n = Math.max(6, (int) (24 * q));
 		BlockState below = level.getBlockState(BlockPos.containing(c.x, c.y - 0.5, c.z));
 		for (int k = 0; k < n; k++) {
 			double a = k * Math.PI * 2 / n;

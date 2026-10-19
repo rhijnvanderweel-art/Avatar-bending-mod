@@ -3,6 +3,8 @@ package com.avatarbending.client.screen;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -99,24 +101,37 @@ public abstract class BendingScreen extends Screen {
 		}
 	}
 
+	/**
+	 * The mouse button as 0 = left, 1 = right, 2 = middle, -1 = other. Minecraft 26.x reports SDL button numbers
+	 * (left is not 0 there), so screens must never compare {@code event.button()} with literal numbers.
+	 */
+	static int buttonOf(MouseButtonEvent event) {
+		int b = event.button();
+		if (b == InputConstants.MOUSE_BUTTON_LEFT) return 0;
+		if (b == InputConstants.MOUSE_BUTTON_RIGHT) return 1;
+		if (b == InputConstants.MOUSE_BUTTON_MIDDLE) return 2;
+		return -1;
+	}
+
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		int button = buttonOf(event);
 		for (PixelButton b : List.copyOf(buttons)) {
-			if (event.button() == 0 && b.click(event.x(), event.y())) return true;
+			if (button == 0 && b.click(event.x(), event.y())) return true;
 		}
-		if (contentClicked(event.x(), event.y(), event.button())) return true;
+		if (contentClicked(event.x(), event.y(), button)) return true;
 		return super.mouseClicked(event, doubleClick);
 	}
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
-		if (contentReleased(event.x(), event.y(), event.button())) return true;
+		if (contentReleased(event.x(), event.y(), buttonOf(event))) return true;
 		return super.mouseReleased(event);
 	}
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-		if (contentDragged(event.x(), event.y(), event.button())) return true;
+		if (contentDragged(event.x(), event.y(), buttonOf(event))) return true;
 		return super.mouseDragged(event, dx, dy);
 	}
 

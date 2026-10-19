@@ -111,3 +111,26 @@ Setup: creative world with cheats, `/element @s air`, `/bending debug unlockall`
 - `air/sky_tempest_launch` → `_loop` (+ `_slice_r` / `_slice_l`) → `_end`: crouch, launch with arms up, spread hover pose with a slow bob; each slice a quick cut that returns to the spread pose.
 - `air/tailwind`: arms sweep from behind to pointing forward together.
 - First person: the right arm movement should be visible but small for every ability.
+
+## Phase 4 re-review (playtest fixes)
+
+- [ ] New world (or a player who has no element yet), press `G`: clicking a card picks it, clicking "Become a ... bender" confirms it (also `Enter`). Right click does nothing there.
+- [ ] `K` opens the skill tree; tabs, nodes, the Fighting hotbar tab (drag abilities into slots, right click a slot to clear it) and the Settings tab volume slider (click and drag) all react to the left mouse button.
+- [ ] **Air Scooter**: a solid, spinning ball of wind (several swirling layers) under your feet that rolls as you ride; visible in first person when you look down, and from F5 front/back. Puffs fly off it.
+- [ ] **Gust**: a swirling ball of air flies out, not only puffs.
+- [ ] **Gale Slash**: a visible crescent blade of air flies forward, wider with more charge.
+- [ ] **Sky Tempest**: slices are crescent blades, tilted for the vertical/diagonal cuts.
+- [ ] **Twister**: a funnel of spinning rings, narrow at the bottom and wide at the top, swaying; dust at the base.
+- [ ] **Wind Sphere**: a large swirling shell around you (faint in first person, clear in F5 and for other players); on pop an expanding ring.
+- [ ] **Vortex Beam**: spinning rings along your aim, wider further out, drifting towards you.
+- [ ] **Stomp Burst**: a shockwave ring spreads over the ground with the dust.
+- [ ] Particles: puffs curl and spin while fading; streaks are thin and fast. Effects look right at night and in caves (fully lit).
+- [ ] Effect quality `low` (Settings tab): fewer particles, 3D shapes still drawn.
+
+**2 players**
+
+- [ ] Player B sees A's scooter ball, sphere shell, vortex rings, blades, twister and shockwaves exactly as A sees them in F5.
+
+**Animation review**
+
+- Unchanged since Phase 4; check that the scooter pose sits on top of the new ball (feet inside the top half of the ball).

@@ -5,6 +5,11 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/air/wind.png",
+  "category": "Effects",
+  "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png",
   "category": "Achievement icons",
   "description": "16x16 tiled background of the Bending advancement tab"
@@ -595,6 +600,16 @@
   "description": "air_puff particle, frame 3 (white, tinted in code)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_4.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 4 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_5.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 5 (white, tinted in code)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_0.png",
   "category": "Particles",
   "description": "air_ring particle, frame 0 (white, tinted in code)"
@@ -615,6 +630,11 @@
   "description": "air_ring particle, frame 3 (white, tinted in code)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_4.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 4 (white, tinted in code)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png",
   "category": "Particles",
   "description": "wind_streak particle, frame 0 (white, tinted in code)"
@@ -628,5 +648,10 @@
   "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png",
   "category": "Particles",
   "description": "wind_streak particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_3.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 3 (white, tinted in code)"
  }
 ]

@@ -110,6 +110,12 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg` | Twister forms: swirling rise |
 | `src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg` | Vortex Beam loop: swirling suction wind (loops) |
 
+### Effects
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+
 ### Element symbols
 
 | File | What it is |
@@ -167,13 +173,17 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/particle/air_puff_1.png` | air_puff particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_puff_2.png` | air_puff particle, frame 2 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_puff_3.png` | air_puff particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_4.png` | air_puff particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_5.png` | air_puff particle, frame 5 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_0.png` | air_ring particle, frame 0 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_1.png` | air_ring particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_2.png` | air_ring particle, frame 2 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/air_ring_3.png` | air_ring particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_4.png` | air_ring particle, frame 4 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png` | wind_streak particle, frame 0 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png` | wind_streak particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png` | wind_streak particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_3.png` | wind_streak particle, frame 3 (white, tinted in code) |
 
 ### Screens
 

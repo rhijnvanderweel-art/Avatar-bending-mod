@@ -3,6 +3,7 @@ package com.avatarbending.client.screen;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 import com.avatarbending.bender.Element;
@@ -109,6 +110,15 @@ public class ElementSelectScreen extends BendingScreen {
 				}
 				return true;
 			}
+		}
+		return false;
+	}
+
+	@Override
+	protected boolean contentKey(KeyEvent event) {
+		if (picked != null && event.isConfirmation()) {
+			confirm();
+			return true;
 		}
 		return false;
 	}

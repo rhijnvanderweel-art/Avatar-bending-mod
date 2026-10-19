@@ -105,7 +105,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - *Wind Sphere* (toggle; sneak + right click on an entity within 7 blocks gives it to them): absorbs bending and ordinary damage by shrinking (earth ×2), pops when too small or in lava, never blocks fall/void/starvation/drowning/suffocation, stops projectiles and anyone walking in, endless air underwater, holder sneaks to dismiss.
   - *Sky Tempest* (tap, on the ground): launch ~14 blocks, hover unable to move, alternating left/right slices (horizontal, vertical, diagonal) where you look for 5 s, then a fall without damage. Players hover through temporary flight with zero flying speed, restored on every end path and repaired on the next join if the server stopped mid-hover.
   - *Tailwind* (tap): wind zone in the facing direction; others moving with it +80 % speed, against it −55 % (attribute modifiers, removed when they leave or the wind ends); the bender is not affected.
-- **Effect entities** (air projectile, twister, tailwind): never saved, move identically on server and client, hits decided on the server; their visuals are particles drawn by every client.
+- **Effect entities** (air projectile, twister, tailwind): never saved, move identically on server and client, hits decided on the server; every client draws them (3D wind models since the playtest fixes below, plus particles).
 - **Client visuals**: three original particle types (air puff, wind streak, air ring), trails, impact bursts, stomp ring with dust of the block below, scooter ball, sphere shell, vortex beam, twister funnel with ground dust, tailwind streaks, hover wind. All scaled by the effect-quality setting, capped per tick, culled beyond `client.fxCullDistance`.
 - **21 animations** (data files in `data/avatarbending/bending_animation/air/`), each with wind-up, release frame and recovery; start → loop → end for holds and toggles; held charge poses (new `"hold": true` flag); slices alternate hands. Stacked animations now blend into each other instead of snapping (e.g. Gust while riding the scooter).
 - **Sounds**: 19 synthesized air placeholders plus 10 vanilla layers (breeze, wind charge, mace, elytra) in 20 cues; loops (vortex, scooter, sphere, twister, hover) follow their entity and stop with the visual for every listener. See `SOUNDS.md`.
@@ -120,13 +120,36 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 **Not done / known issues**
 
-- Effect entities have no 3D model; they are drawn with particles only. A modelled wind blade / tornado mesh can replace them later without gameplay changes.
 - `animtest` plays on your own character (use `F5` front view or a second player to watch); a separate dummy in front of you comes with the humanoid NPC model in phase 9.
 - Sky Tempest hover on a dedicated server relies on temporary flight; it is restored on every end path, but other mods that also grant flight at the same time could be overridden.
-- Air Scooter is drawn as particles around the feet; the rider stays at normal height (no actual vehicle).
+- Air Scooter: the rider stays at normal height (no actual vehicle); the ball is drawn around the feet and legs.
 
 **Deviations**
 
 - "Can't activate mid-air" is also applied to Stomp Burst and Sky Tempest (a stomp and a launch need ground).
 - Twister: "after 6-7 seconds the user is immune" is read as: an entity caught for ~6.5 s is no longer pulled (it can walk out); the bender and other airbenders are never pulled.
 - Tailwind is a zone (24-block radius) around where it was called, not a wind that follows the bender.
+
+### Phase 4 playtest fixes
+
+**Done** (build result below)
+
+- **Element selection button** could not be clicked: Minecraft 26.3 numbers mouse buttons the SDL way (left = 1, right = 3), and the mod screens still expected left = 0. All mod screens now translate the button first, so the confirm button, the skill tree, the hotbar tab (right click clears a slot), the volume slider and dragging all work. `Enter` also confirms the picked element.
+- **Real 3D air** instead of particles only. Three original box models (Minecraft style) drawn with a new scrolling wind texture, fully lit and translucent, in the same render type vanilla uses for wind charges:
+  - *Air Scooter*: a spinning, rolling ball of air one block across under the rider (several layers turning on different axes); puffs fly off its surface and dust kicks up from the ground.
+  - *Wind Sphere*: a large swirling shell around the holder (fainter for the holder in first person so the view stays clear).
+  - *Gust*: a swirling ball stretched along its flight.
+  - *Gale Slash* and *Sky Tempest* slices: a crescent blade across the flight direction (tilted for the diagonal/vertical slices).
+  - *Twister*: ten stacked rings, narrow at the ground and wide at the top, each turning at its own speed and swaying.
+  - *Vortex Beam*: spinning rings along the aim that widen with distance and drift towards the bender.
+  - *Stomp Burst* and the Wind Sphere pop: an expanding shockwave ring on the ground.
+  - Bender effects (ball, sphere, beam rings) are drawn in world space, so they also show in first person.
+- **Better particles**: new 6-frame air puff (three curling arms that fray and spin as it fades), 4-frame wind streak and 5-frame ring; particle counts lowered where the 3D shapes now carry the effect.
+
+**Animations:** unchanged.
+
+**Sounds:** unchanged.
+
+**Not done / known issues**
+
+- Tailwind is still drawn with streaks only (it is a large zone, not an object).

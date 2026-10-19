@@ -17,6 +17,7 @@ public class AirParticle extends SingleQuadParticle {
 	private final SpriteSet sprites;
 	private final Style style;
 	private final float startSize;
+	private final float spin;
 
 	protected AirParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites,
 			Style style, RandomSource random) {
@@ -30,14 +31,14 @@ public class AirParticle extends SingleQuadParticle {
 		this.gravity = 0f;
 		switch (style) {
 			case PUFF -> {
-				this.lifetime = 10 + random.nextInt(8);
-				this.quadSize = 0.12f + random.nextFloat() * 0.12f;
+				this.lifetime = 12 + random.nextInt(8);
+				this.quadSize = 0.16f + random.nextFloat() * 0.14f;
 				this.friction = 0.86f;
-				this.alpha = 0.75f;
+				this.alpha = 0.8f;
 			}
 			case STREAK -> {
-				this.lifetime = 6 + random.nextInt(5);
-				this.quadSize = 0.18f + random.nextFloat() * 0.1f;
+				this.lifetime = 7 + random.nextInt(5);
+				this.quadSize = 0.22f + random.nextFloat() * 0.14f;
 				this.friction = 0.96f;
 				this.alpha = 0.6f;
 			}
@@ -49,6 +50,10 @@ public class AirParticle extends SingleQuadParticle {
 			}
 		}
 		this.startSize = this.quadSize;
+		// puffs swirl as they drift; streaks keep a small random tilt
+		this.spin = style == Style.PUFF ? (random.nextBoolean() ? 1 : -1) * (0.12f + random.nextFloat() * 0.18f) : 0f;
+		this.roll = style == Style.STREAK ? (random.nextFloat() - 0.5f) * 0.6f : random.nextFloat() * (float) Math.PI * 2;
+		this.oRoll = this.roll;
 		float shade = 0.92f + random.nextFloat() * 0.08f;
 		this.rCol = shade;
 		this.gCol = shade;
@@ -61,11 +66,13 @@ public class AirParticle extends SingleQuadParticle {
 		super.tick();
 		if (!isAlive()) return;
 		setSpriteFromAge(sprites);
+		oRoll = roll;
+		roll += spin;
 		float t = age / (float) lifetime;
 		switch (style) {
 			case PUFF -> {
-				quadSize = startSize * (1f + t * 1.6f);
-				alpha = 0.75f * (1f - t);
+				quadSize = startSize * (1f + t * 1.4f);
+				alpha = 0.8f * (1f - t * t);
 			}
 			case STREAK -> alpha = 0.6f * (1f - t * t);
 			case RING -> {

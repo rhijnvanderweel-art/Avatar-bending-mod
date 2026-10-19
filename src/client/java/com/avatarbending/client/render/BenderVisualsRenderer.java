@@ -1,0 +1,148 @@
+package com.avatarbending.client.render;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.registry.ModAttachments;
+
+/**
+ * 3D wind drawn around benders from their public visual flags, in world space so it also shows in first person:
+ * the Air Scooter ball the bender rides, the Wind Sphere shell, and the rings of the Vortex Beam. Also short-lived
+ * shockwave rings (Air Stomp, Wind Sphere pop) started by server bursts. Particles from AirClientFx add detail on top.
+ */
+public final class BenderVisualsRenderer {
+	private static final List<Shockwave> SHOCKWAVES = new ArrayList<>();
+	private static final EntityRenderState STATE = new EntityRenderState();
+
+	private BenderVisualsRenderer() {
+	}
+
+	/** An expanding, fading flat ring on the ground. */
+	private record Shockwave(Vec3 pos, float radius, float life, long start) {
+	}
+
+	/** Starts a ground shockwave ring that grows to {@code radius} blocks over {@code life} ticks. */
+	public static void shockwave(Vec3 pos, float radius, float life) {
+		ClientLevel level = Minecraft.getInstance().level;
+		if (level == null) return;
+		if (SHOCKWAVES.size() > 16) SHOCKWAVES.remove(0);
+		SHOCKWAVES.add(new Shockwave(pos, radius, life, level.getGameTime()));
+	}
+
+	public static void submit(PoseStack pose, SubmitNodeCollector collector) {
+		Minecraft mc = Minecraft.getInstance();
+		ClientLevel level = mc.level;
+		if (level == null) {
+			SHOCKWAVES.clear();
+			return;
+		}
+		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		Vec3 cam = mc.gameRenderer.mainCamera().position();
+		double cull = BendingConfig.local().d("client.fxCullDistance");
+		Entity viewer = mc.getCameraEntity();
+		boolean firstPerson = mc.options.getCameraType().isFirstPerson();
+		for (Entity e : level.entitiesForRendering()) {
+			if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
+			PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
+			if (pub == null || pub.visuals().isEmpty()) continue;
+			boolean self = firstPerson && e == viewer;
+			Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
+			STATE.ageInTicks = e.tickCount + pt;
+			if (pub.visual("air.air_scooter") != 0) scooter(pose, collector, at.subtract(cam), self);
+			int sphere = pub.visual("air.wind_sphere");
+			if (sphere != 0) sphere(pose, collector, at.add(0, e.getBbHeight() * 0.5, 0).subtract(cam), sphere / 100f, self);
+			if (pub.visual("air.vortex_beam") != 0) vortex(pose, collector, le, cam, pt, self);
+		}
+		shockwaves(pose, collector, level.getGameTime() + (double) pt, cam);
+	}
+
+	/** The ball under the rider, rolling forward and spinning on its own axes. */
+	private static void scooter(PoseStack pose, SubmitNodeCollector collector, Vec3 rel, boolean self) {
+		float r = (float) BendingConfig.get().d("abilities.air.air_scooter.ballRadius");
+		pose.pushPose();
+		pose.translate(rel.x, rel.y + r * 0.7f, rel.z);
+		pose.mulPose(Axis.XP.rotationDegrees(STATE.ageInTicks * 20f));
+		float s = r * 2f;
+		pose.scale(s, s, s);
+		WindModels.submit(collector, WindModels.ball(), STATE, pose, self ? 0xB0FFFFFF : 0xE6FFFFFF);
+		pose.popPose();
+	}
+
+	/** A wide, faint wind shell around the bender (fainter in first person, so it doesn't hide the view). */
+	private static void sphere(PoseStack pose, SubmitNodeCollector collector, Vec3 rel, float radius, boolean self) {
+		pose.pushPose();
+		pose.translate(rel.x, rel.y, rel.z);
+		float s = radius * 2f;
+		pose.scale(s, s, s);
+		WindModels.submit(collector, WindModels.ball(), STATE, pose, self ? 0x40FFFFFF : 0x90FFFFFF);
+		pose.popPose();
+	}
+
+	/** Spinning rings along the aim, small near the bender and widening towards the end of the beam. */
+	private static void vortex(PoseStack pose, SubmitNodeCollector collector, LivingEntity e, Vec3 cam, float pt, boolean self) {
+		double range = BendingConfig.get().d("abilities.air.vortex_beam.range");
+		Vec3 eye = e.getEyePosition(pt);
+		Vec3 dir = e.getViewVector(pt);
+		float yaw = e.getViewYRot(pt);
+		float pitch = e.getViewXRot(pt);
+		float t = STATE.ageInTicks;
+		int i = 0;
+		for (double d = self ? 1.6 : 1.0; d < range; d += 1.1, i++) {
+			// the rings drift towards the bender, the way the beam pulls
+			double dd = d - (t * 0.08 % 1.1);
+			if (dd < 0.8) continue;
+			Vec3 p = eye.add(dir.scale(dd)).add(0, -0.2, 0).subtract(cam);
+			float f = (float) (dd / range);
+			pose.pushPose();
+			pose.translate(p.x, p.y, p.z);
+			pose.mulPose(Axis.YP.rotationDegrees(-yaw));
+			pose.mulPose(Axis.XP.rotationDegrees(pitch));
+			pose.mulPose(Axis.XP.rotationDegrees(90f));
+			pose.mulPose(Axis.YP.rotationDegrees(t * (16f + i * 3f) * (i % 2 == 0 ? 1 : -1)));
+			float s = (0.25f + f * 0.9f) / 0.5f;
+			pose.scale(s, 0.8f, s);
+			int alpha = (int) (Mth.clamp(1.3f - f, 0.25f, 1f) * (self ? 150 : 210));
+			WindModels.submit(collector, WindModels.ring(), STATE, pose, alpha << 24 | 0xFFFFFF);
+			pose.popPose();
+		}
+	}
+
+	private static void shockwaves(PoseStack pose, SubmitNodeCollector collector, double now, Vec3 cam) {
+		Iterator<Shockwave> it = SHOCKWAVES.iterator();
+		while (it.hasNext()) {
+			Shockwave w = it.next();
+			float f = (float) ((now - w.start) / w.life);
+			if (f >= 1f || f < -1f) {
+				it.remove();
+				continue;
+			}
+			if (f < 0f) continue;
+			float ease = 1f - (1f - f) * (1f - f);
+			Vec3 rel = w.pos.subtract(cam);
+			pose.pushPose();
+			pose.translate(rel.x, rel.y, rel.z);
+			pose.mulPose(Axis.YP.rotationDegrees((float) (now * 9.0 % 360.0)));
+			float s = (0.4f + ease * (w.radius - 0.4f)) / 0.5f;
+			pose.scale(s, 0.6f + (1f - f) * 0.8f, s);
+			STATE.ageInTicks = (float) (now % 24000.0);
+			int alpha = (int) ((1f - f * f) * 220);
+			WindModels.submit(collector, WindModels.ring(), STATE, pose, alpha << 24 | 0xFFFFFF);
+			pose.popPose();
+		}
+	}
+}
