@@ -770,6 +770,23 @@ def gen_effect_textures() -> None:
     register(bpath, "Effects", "64x64 seamless dark-red thread texture (bloodbending strings)")
 
 
+def gen_avatar_textures() -> None:
+    """Avatar State eyes: a 64x64 player-skin-shaped texture that is empty except for the eyes, drawn with the
+    emissive eyes render type over the bender's own skin (on the face and on the hat layer in front of it, so the glow
+    also shows through a hat). Eyes sit where the default skins have them: face row 12, columns 9-10 and 13-14."""
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    core, rim = (226, 252, 255, 255), (127, 212, 255, 255)
+    for ox in (0, 32):  # face, hat layer
+        for x in (9, 10, 13, 14):
+            img.putpixel((x + ox, 12), core if x in (10, 13) else rim)
+        for x in (9, 10, 13, 14):
+            img.putpixel((x + ox, 11), (127, 212, 255, 90))
+            img.putpixel((x + ox, 13), (127, 212, 255, 90))
+    path = TEX / "entity/avatar/eyes.png"
+    save(img, path)
+    register(path, "Effects", "64x64 Avatar State eye glow on the player skin layout (emissive layer)")
+
+
 def gen_particles() -> None:
     for name, (fn, frames) in PARTICLES.items():
         textures = []
@@ -803,6 +820,7 @@ def main() -> None:
     gen_effect_icons()
     gen_particles()
     gen_effect_textures()
+    gen_avatar_textures()
     ui_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)

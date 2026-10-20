@@ -12,6 +12,7 @@ import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.Progression;
+import com.avatarbending.client.ClientState;
 import com.avatarbending.client.gui.Ui;
 
 /** Texts shown about an ability in the skill tree info panel, tooltips and the hotbar tab. */
@@ -64,8 +65,22 @@ final class AbilityInfo {
 		return out;
 	}
 
+	/** The Avatar State: running (time left), ready, or the Minecraft days and hours until it is ready again. */
+	static Status avatarState(BenderData d) {
+		if (ClientState.publicState().avatarState()) {
+			int secs = (int) Math.ceil(ClientState.cooldownSecondsLeft(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER));
+			return new Status(Component.translatable("gui.avatarbending.avatar_state.active",
+					String.format(Locale.ROOT, "%d:%02d", secs / 60, secs % 60)), 0xFF7FD4FF);
+		}
+		long left = d.avatarStateReadyAt() - ClientState.serverTime();
+		if (left <= 0) return new Status(Component.translatable("gui.avatarbending.avatar_state.ready"), Ui.TEXT_GOOD);
+		String time = (left / 24000 > 0 ? left / 24000 + "d " : "") + (left % 24000) / 1000 + "h";
+		return new Status(Component.translatable("gui.avatarbending.avatar_state.cooldown", time), Ui.TEXT_BAD);
+	}
+
 	/** Unlock status of an ability for a single-element bender (the avatar tree builds its own). */
 	static Status status(BenderData d, AbilityDef def) {
+		if (def == Abilities.AVATAR_STATE) return avatarState(d);
 		if (def.isPassive()) return new Status(Component.translatable("screen.avatarbending.status.always"), Ui.TEXT_GOOD);
 		if (def.isSub()) return new Status(Component.translatable("screen.avatarbending.status.scroll"), Ui.TEXT_GOOD);
 		if (d.isUnlocked(def.id())) {

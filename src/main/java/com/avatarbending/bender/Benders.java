@@ -50,7 +50,8 @@ public final class Benders {
 	public static void refreshPublic(ServerPlayer player) {
 		BenderData d = data(player);
 		RuntimeState r = runtime(player);
-		setPublic(player, publicState(player).withElement(d.element(), d.blueFire()).withFighting(r.fighting()));
+		boolean avatarState = r.avatarStateUntil() > player.level().getGameTime();
+		setPublic(player, publicState(player).withElement(d.element(), d.blueFire()).withFighting(r.fighting()).withAvatarState(avatarState));
 	}
 
 	/** Implemented by NPC entities that bend. */

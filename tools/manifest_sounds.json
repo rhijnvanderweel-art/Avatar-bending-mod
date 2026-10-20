@@ -114,6 +114,24 @@
   "seconds": 2.15
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_end.ogg",
+  "category": "Avatar",
+  "description": "Avatar State fades: the chord sinks away with a long breath",
+  "seconds": 2.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg",
+  "category": "Avatar",
+  "description": "Avatar State held (client loop on the avatar): a low hum with a faint sung chord",
+  "seconds": 3.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_start.ogg",
+  "category": "Avatar",
+  "description": "Avatar State begins: rising rush, a deep boom and a swelling sung chord",
+  "seconds": 2.6
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/blood/disarm.ogg",
   "category": "Bloodbending",
   "description": "Disarm: a sharp twist and crack",

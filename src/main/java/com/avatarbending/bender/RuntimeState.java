@@ -19,7 +19,8 @@ public final class RuntimeState {
 			Codec.BOOL.optionalFieldOf("fighting", false).forGetter(s -> s.fighting),
 			Codec.INT.optionalFieldOf("selected_slot", 0).forGetter(s -> s.selectedSlot),
 			Codec.BOOL.optionalFieldOf("sub_active", false).forGetter(s -> s.subActive),
-			Codec.INT.optionalFieldOf("sub_slot", 0).forGetter(s -> s.subSlot)
+			Codec.INT.optionalFieldOf("sub_slot", 0).forGetter(s -> s.subSlot),
+			Codec.LONG.optionalFieldOf("avatar_state_until", 0L).forGetter(s -> s.avatarStateUntil)
 	).apply(i, RuntimeState::new));
 
 	/** Negative means "not initialised yet": filled to max on first tick. */
@@ -31,17 +32,19 @@ public final class RuntimeState {
 	private int selectedSlot;
 	private boolean subActive;
 	private int subSlot;
+	/** Game time the avatar state ends at (0 = not in the avatar state). */
+	private long avatarStateUntil;
 	/** Set whenever something the owning client shows changed; cleared by the sync code. */
 	public transient boolean dirtyStamina;
 	public transient boolean dirtyCooldowns;
 	public transient boolean dirtyMode;
 
 	public RuntimeState() {
-		this(-1f, Map.of(), Map.of(), false, 0, false, 0);
+		this(-1f, Map.of(), Map.of(), false, 0, false, 0, 0L);
 	}
 
 	private RuntimeState(float stamina, Map<String, Long> end, Map<String, Long> start, boolean fighting,
-			int selectedSlot, boolean subActive, int subSlot) {
+			int selectedSlot, boolean subActive, int subSlot, long avatarStateUntil) {
 		this.stamina = stamina;
 		this.cooldownEnd.putAll(end);
 		this.cooldownStart.putAll(start);
@@ -49,10 +52,19 @@ public final class RuntimeState {
 		this.selectedSlot = selectedSlot;
 		this.subActive = subActive;
 		this.subSlot = subSlot;
+		this.avatarStateUntil = avatarStateUntil;
+	}
+
+	public long avatarStateUntil() {
+		return avatarStateUntil;
+	}
+
+	public void setAvatarStateUntil(long gameTime) {
+		this.avatarStateUntil = gameTime;
 	}
 
 	public RuntimeState copy() {
-		RuntimeState c = new RuntimeState(stamina, cooldownEnd, cooldownStart, fighting, selectedSlot, subActive, subSlot);
+		RuntimeState c = new RuntimeState(stamina, cooldownEnd, cooldownStart, fighting, selectedSlot, subActive, subSlot, avatarStateUntil);
 		c.regenBlockedUntil = regenBlockedUntil;
 		return c;
 	}

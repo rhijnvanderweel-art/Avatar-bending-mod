@@ -21,18 +21,21 @@ import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.fx.AirClientFx;
 import com.avatarbending.client.fx.AirParticle;
+import com.avatarbending.client.fx.AvatarClientFx;
 import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.fx.EarthClientFx;
 import com.avatarbending.client.fx.FireClientFx;
 import com.avatarbending.client.fx.FireParticle;
 import com.avatarbending.client.fx.WaterClientFx;
 import com.avatarbending.client.fx.WaterParticle;
+import com.avatarbending.client.hud.AvatarHud;
 import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.hud.StaminaHud;
 import com.avatarbending.client.input.FightingInput;
 import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.net.ClientNetworking;
 import com.avatarbending.client.render.AirProjectileRenderer;
+import com.avatarbending.client.render.AvatarEyesLayer;
 import com.avatarbending.client.render.BenderVisualsRenderer;
 import com.avatarbending.client.render.BoulderRenderer;
 import com.avatarbending.client.render.DustCloudRenderer;
@@ -78,6 +81,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		});
 		// the stamina bar takes the experience bar's place while fighting (also in creative, where there is no XP bar)
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("stamina"), StaminaHud::extract);
+		// Avatar State flash and edge glow, under the rest of the HUD
+		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
@@ -89,6 +94,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(EarthClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(DustClouds::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(WaterClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(AvatarClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(LocalRestraint::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
@@ -130,6 +136,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 				helper.register(new DaggerLayer<>(avatar));
 				helper.register(new EarthLayers<>(avatar));
 				helper.register(new WaterLayers<>(avatar));
+				helper.register(new AvatarEyesLayer<>(avatar));
 			}
 		});
 		EntityRendererRegistry.register(ModEntities.TAILWIND, NoopRenderer::new);
@@ -155,5 +162,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		FireClientFx.register();
 		EarthClientFx.register();
 		WaterClientFx.register();
+		AvatarClientFx.register();
 	}
 }

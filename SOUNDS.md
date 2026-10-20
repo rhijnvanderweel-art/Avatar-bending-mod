@@ -246,6 +246,19 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:blood.v_heartbeat` | Vanilla layer: warden heartbeat | 0.7 | 1 ± 0.05 | vanilla `mob/warden/heartbeat_1`, vanilla `mob/warden/heartbeat_2`, vanilla `mob/warden/heartbeat_3`, vanilla `mob/warden/heartbeat_4` | implemented, not heard |
 | `avatarbending:blood.v_underwater` | Vanilla layer: going under water (muffled rush) | 0.5 | 1 ± 0.05 | vanilla `ambient/underwater/enter1`, vanilla `ambient/underwater/enter2`, vanilla `ambient/underwater/enter3` | implemented, not heard |
 
+## Avatar
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:avatar.state_start` | The Avatar State begins (heard by everyone nearby) | 1 | 1 ± 0.05 | synth `avatar/state_start` | implemented, not heard |
+| `avatarbending:avatar.state_end` | The Avatar State ends by itself | 0.8 | 1 ± 0.05 | synth `avatar/state_end` | implemented, not heard |
+| `avatarbending:avatar.state_loop` | Avatar State held (client loop on the avatar, heard nearby) | 0.35 | 1 ± 0.05 | synth `avatar/state_loop` | implemented, not heard |
+| `avatarbending:avatar.v_beacon` | Vanilla layer: beacon activates | 0.8 | 1 ± 0.05 | vanilla `block/beacon/activate` | implemented, not heard |
+| `avatarbending:avatar.v_conduit` | Vanilla layer: conduit activates | 0.7 | 1 ± 0.05 | vanilla `block/conduit/activate` | implemented, not heard |
+| `avatarbending:avatar.v_thunder` | Vanilla layer: distant thunder | 0.5 | 1 ± 0.05 | vanilla `ambient/weather/thunder1`, vanilla `ambient/weather/thunder2`, vanilla `ambient/weather/thunder3` | implemented, not heard |
+| `avatarbending:avatar.v_anchor` | Vanilla layer: respawn anchor depletes | 0.6 | 1 ± 0.05 | vanilla `block/respawn_anchor/deplete1`, vanilla `block/respawn_anchor/deplete2` | implemented, not heard |
+| `avatarbending:avatar.v_beacon_off` | Vanilla layer: beacon deactivates | 0.7 | 1 ± 0.05 | vanilla `block/beacon/deactivate` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -358,6 +371,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.spike_fire` | Frost Barrage fires | `water.spike_fire` × 1, 1, +0; `water.v_frost_step` × 0.4, 1.4, +0 | implemented, not heard |
 | `water.spike_hit` | An ice spike hits | `water.spike_hit` × 1, 1, +0; `water.v_glass` × 0.4, 1.3, +0 | implemented, not heard |
 | `water.spike_drop` | Leftover spikes fall | `water.spike_drop` × 1, 1, +0; `water.v_crystal` × 0.3, 1.5, +3 | implemented, not heard |
+| `avatar.state_start` | The Avatar State begins | `avatar.state_start` × 1, 1, +0; `avatar.v_beacon` × 0.8, 0.8, +0; `avatar.v_conduit` × 0.6, 1.2, +4; `avatar.v_thunder` × 0.5, 1.3, +16 | implemented, not heard |
+| `avatar.state_end` | The Avatar State fades | `avatar.state_end` × 1, 1, +0; `avatar.v_beacon_off` × 0.7, 0.9, +0; `avatar.v_anchor` × 0.4, 1.4, +6 | implemented, not heard |
 | `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
 | `blood.release` | Puppet Master lets go | `blood.release` × 1, 1, +0; `blood.v_heartbeat` × 0.5, 0.7, +0 | implemented, not heard |
 | `blood.disarm` | Disarm | `blood.disarm` × 1, 1, +0; `blood.v_heartbeat` × 0.6, 1.1, +0 | implemented, not heard |

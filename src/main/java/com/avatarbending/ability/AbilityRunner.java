@@ -21,6 +21,7 @@ import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.bender.SubElement;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.net.Fx;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.registry.ModEffects;
@@ -115,6 +116,15 @@ public final class AbilityRunner {
 	// ================================================================== input
 
 	public static void handleInput(Bender b, InputAction action, boolean sub, int slot, boolean sneaking) {
+		Bender previous = Fx.swapSource(b);
+		try {
+			input(b, action, sub, slot, sneaking);
+		} finally {
+			Fx.swapSource(previous);
+		}
+	}
+
+	private static void input(Bender b, InputAction action, boolean sub, int slot, boolean sneaking) {
 		Session s = session(b);
 		switch (action) {
 			case SNEAK, JUMP -> forwardToAll(s, action);
@@ -314,7 +324,12 @@ public final class AbilityRunner {
 				SESSIONS.remove(entry.getKey(), s);
 				continue;
 			}
-			tickSession(s);
+			Bender previous = Fx.swapSource(s.bender);
+			try {
+				tickSession(s);
+			} finally {
+				Fx.swapSource(previous);
+			}
 		}
 	}
 

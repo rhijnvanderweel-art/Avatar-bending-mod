@@ -82,7 +82,10 @@
     "stateDurationTicks": 3600,
     "stateCooldownTicks": 120000,
     "stateDamageMultiplier": 1.5,
-    "stateKnockbackMultiplier": 1.3
+    "stateKnockbackMultiplier": 1.3,
+    "shockwaveRadius": 7.0,
+    "shockwaveStrength": 1.6,
+    "shockwaveLift": 0.55
   },
   "passives": {
     "lightStepFallDamageMultiplier": 0.3

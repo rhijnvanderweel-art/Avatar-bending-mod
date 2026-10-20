@@ -27,6 +27,9 @@ public final class ServerNetworking {
 	private ServerNetworking() {
 	}
 
+	/** Pseudo cooldown id carrying the Avatar State's start and end to its owner. */
+	public static final String AVATAR_STATE_TIMER = "avatar.state_timer";
+
 	public static void register() {
 		var c2s = PayloadTypeRegistry.serverboundPlay();
 		c2s.register(Payloads.ChooseElement.TYPE, Payloads.ChooseElement.CODEC);
@@ -153,6 +156,10 @@ public final class ServerNetworking {
 			r.dirtyCooldowns = false;
 			Map<String, long[]> map = new HashMap<>();
 			r.cooldownEnds().forEach((id, end) -> map.put(id, new long[] {r.cooldownStart(id), end}));
+			// the Avatar State's time left, drawn under the HUD medallion
+			if (r.avatarStateUntil() > now) {
+				map.put(AVATAR_STATE_TIMER, new long[] {r.avatarStateUntil() - BendingConfig.get().i("avatar.stateDurationTicks"), r.avatarStateUntil()});
+			}
 			ServerNet.send(player, new Payloads.Cooldowns(now, map));
 		}
 		if (force || r.dirtyMode) {

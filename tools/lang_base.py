@@ -139,7 +139,8 @@ ABILITIES = [
      "hard. Does not work on water."),
     # avatar
     ("avatar.avatar_state", "Avatar State", "Passive. If you would die while in fighting mode, your eyes blaze blue: "
-     "you are fully healed and hit much harder for three minutes. Once every five Minecraft days."),
+     "you are fully healed, everyone near you is thrown back, and for three minutes you hit much harder, regain "
+     "stamina faster and cannot be bloodbent. Once every five Minecraft days."),
 ]
 for aid, name, desc in ABILITIES:
     L["ability.avatarbending." + aid] = name
@@ -177,6 +178,12 @@ for el, verb in [("air", "was blown away"), ("water", "was swept away"), ("fire"
 L["message.avatarbending.choose_hint"] = "Press G to choose your element."
 L["message.avatarbending.choose_first"] = "Choose your element first (press G)."
 L["message.avatarbending.already_chosen"] = "You are already a bender of %s."
+L["message.avatarbending.avatar_state_start"] = "The Avatar State awakens!"
+L["message.avatarbending.avatar_state_end"] = "The Avatar State fades."
+L["gui.avatarbending.avatar_state.ready"] = "Avatar State: ready"
+L["gui.avatarbending.avatar_state.active"] = "Avatar State: active, %s left"
+L["gui.avatarbending.avatar_state.cooldown"] = "Avatar State: ready again in %s"
+L["gui.avatarbending.avatar_state.needs_fighting"] = "Only triggers in fighting mode (R)"
 for reason, text in [
         ("no_element", "You have no element yet. Press G."),
         ("locked", "%s is not unlocked yet."),
@@ -309,6 +316,10 @@ for key, text in [
         ("unknown_animation", "Unknown animation"),
         ("slowmo", "Game speed set to %s"),
         ("config_reload", "Config reloaded"),
+        ("not_avatar", "Only the avatar has an Avatar State"),
+        ("avatarstate_start", "Avatar State started (the cooldown is not used up)"),
+        ("avatarstate_stop", "Avatar State ended"),
+        ("avatarstate_ready", "Avatar State ready again"),
 ]:
     L["command.avatarbending." + key] = text
 

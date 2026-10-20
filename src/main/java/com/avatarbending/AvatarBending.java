@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.ability.air.AirAbilities;
 import com.avatarbending.ability.blood.BloodAbilities;
 import com.avatarbending.ability.earth.EarthAbilities;
@@ -49,6 +50,7 @@ public class AvatarBending implements ModInitializer {
 		EarthAbilities.register();
 		WaterAbilities.register();
 		BloodAbilities.register();
+		AvatarState.init();
 		Achievements.init();
 		ServerNetworking.register();
 		ServerEvents.register();

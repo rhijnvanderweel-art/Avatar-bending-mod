@@ -88,6 +88,13 @@ public final class FightingHud {
 		if (shown != null) Ui.sprite(g, Sprites.elementSmall(shown), bx + 3, y0 + 3, 16, 16);
 		if (pub.avatarState()) {
 			Ui.sprite(g, Sprites.ACTIVE_GLOW, bx + 2, y0 + 2, 18, 18, Ui.alpha(0x9FE7FF, 0.5f + 0.5f * Ui.pulse(700)));
+			// time left in the Avatar State, just above the medallion
+			float left = ClientState.cooldownFraction(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER, pt);
+			g.fill(bx + 1, y0 - 4, bx + 21, y0 - 1, 0xA0000000);
+			g.fill(bx + 2, y0 - 3, bx + 2 + Math.round(18 * left), y0 - 2, 0xFF7FD4FF);
+		} else if (data.element() == Element.AVATAR && ClientState.serverTime() >= data.avatarStateReadyAt()) {
+			// the Avatar State is ready: a small light-blue gem in the medallion's corner
+			g.fill(bx + 17, y0 + 2, bx + 20, y0 + 5, Ui.alpha(0x7FD4FF, 0.6f + 0.4f * Ui.pulse(1400)));
 		}
 
 		// sub-element hotbar

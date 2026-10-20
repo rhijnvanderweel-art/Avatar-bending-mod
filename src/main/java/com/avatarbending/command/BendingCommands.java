@@ -32,6 +32,7 @@ import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.ability.AbilityRegistry;
 import com.avatarbending.ability.AbilityRunner;
+import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
@@ -119,6 +120,23 @@ public final class BendingCommands {
 								.then(Commands.literal("set").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 										.executes(c -> xp(c, false)))))
 						.then(Commands.literal("respec").executes(BendingCommands::respec))
+						.then(Commands.literal("avatarstate")
+								.then(Commands.literal("start").executes(c -> {
+									ServerPlayer p = c.getSource().getPlayerOrException();
+									if (Benders.data(p).element() != Element.AVATAR) return fail(c, "not_avatar");
+									AvatarState.start(p, true);
+									return ok(c, "avatarstate_start");
+								}))
+								.then(Commands.literal("stop").executes(c -> {
+									AvatarState.end(c.getSource().getPlayerOrException(), false);
+									return ok(c, "avatarstate_stop");
+								}))
+								.then(Commands.literal("ready").executes(c -> {
+									ServerPlayer p = c.getSource().getPlayerOrException();
+									Benders.data(p).setAvatarStateReadyAt(0);
+									Benders.syncData(p);
+									return ok(c, "avatarstate_ready");
+								})))
 						.then(Commands.literal("sound").then(Commands.argument("id", StringArgumentType.greedyString())
 								.suggests((c, b) -> {
 									java.util.Set<String> ids = new java.util.TreeSet<>(ModSounds.all().keySet());

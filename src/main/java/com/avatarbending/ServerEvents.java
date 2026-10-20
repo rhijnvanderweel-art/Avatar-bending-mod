@@ -24,6 +24,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
+import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.ability.air.WindSpheres;
 import com.avatarbending.ability.earth.EarthGuards;
 import com.avatarbending.ability.water.Freezes;
@@ -106,12 +107,14 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
+			AvatarState.reset(newPlayer);
 			Hover.repair(newPlayer);
 			ServerNetworking.sendInitialState(newPlayer);
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			AbilityRunner.endAll(entity, EndReason.DEATH);
 			AnimationSync.stopAll(entity);
+			if (entity instanceof ServerPlayer p) AvatarState.reset(p);
 		});
 
 		EntityTrackingEvents.START_TRACKING.register(AnimationSync::onStartTracking);
@@ -166,6 +169,7 @@ public final class ServerEvents {
 			PlayerBender b = new PlayerBender(p);
 			Stamina.tick(b);
 			Passives.tick(p, b);
+			AvatarState.tick(p);
 			b.runtime().expireCooldowns(p.level().getGameTime());
 			ServerNetworking.syncRuntime(p, false);
 		}

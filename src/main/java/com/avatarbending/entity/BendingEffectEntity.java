@@ -17,6 +17,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
+import com.avatarbending.net.Fx;
 
 /**
  * Base of every bending effect entity (gusts, blades, twisters, wind zones, later waves and boulders). They are
@@ -91,7 +92,12 @@ public abstract class BendingEffectEntity extends Entity {
 				discard();
 				return;
 			}
-			serverTick(server);
+			Bender previous = Fx.swapSource(owner);
+			try {
+				serverTick(server);
+			} finally {
+				Fx.swapSource(previous);
+			}
 		} else {
 			clientTick();
 		}

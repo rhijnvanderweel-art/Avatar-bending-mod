@@ -2153,6 +2153,89 @@
     ],
     "subtitle": "subtitles.avatarbending.blood.v_underwater"
   },
+  "avatar.state_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_start"
+  },
+  "avatar.state_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_end",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_end"
+  },
+  "avatar.state_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_loop",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_loop"
+  },
+  "avatar.v_beacon": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/activate",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_beacon"
+  },
+  "avatar.v_conduit": {
+    "sounds": [
+      {
+        "name": "minecraft:block/conduit/activate",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_conduit"
+  },
+  "avatar.v_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/weather/thunder1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_thunder"
+  },
+  "avatar.v_anchor": {
+    "sounds": [
+      {
+        "name": "minecraft:block/respawn_anchor/deplete1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/deplete2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_anchor"
+  },
+  "avatar.v_beacon_off": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_beacon_off"
+  },
   "dialogue.blip": {
     "sounds": [
       {

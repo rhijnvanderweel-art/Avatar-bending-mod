@@ -53,6 +53,7 @@ public final class BenderVisualsRenderer {
 			FireVisualsRenderer.clear();
 			EarthVisualsRenderer.clear();
 			WaterVisualsRenderer.clear();
+			AvatarVisuals.clear();
 			return;
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -64,7 +65,7 @@ public final class BenderVisualsRenderer {
 		for (Entity e : level.entitiesForRendering()) {
 			if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 			PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
-			if (pub == null || pub.visuals().isEmpty()) continue;
+			if (pub == null || (pub.visuals().isEmpty() && !pub.avatarState())) continue;
 			boolean self = firstPerson && e == viewer;
 			Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
 			float age = e.tickCount + pt;
@@ -77,12 +78,14 @@ public final class BenderVisualsRenderer {
 			FireVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
+			AvatarVisuals.bender(pose, collector, le, pub, cam, pt, self);
 		}
 		double now = level.getGameTime() + (double) pt;
 		shockwaves(pose, collector, now, cam);
 		FireVisualsRenderer.transients(pose, collector, now, cam);
 		EarthVisualsRenderer.transients(pose, collector, now, cam, level);
 		WaterVisualsRenderer.transients(pose, collector, now, cam, level);
+		AvatarVisuals.transients(pose, collector, now, cam);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

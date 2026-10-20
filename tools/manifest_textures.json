@@ -10,6 +10,11 @@
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png",
+  "category": "Effects",
+  "description": "64x64 Avatar State eye glow on the player skin layout (emissive layer)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/blood/blood.png",
   "category": "Effects",
   "description": "64x64 seamless dark-red thread texture (bloodbending strings)"

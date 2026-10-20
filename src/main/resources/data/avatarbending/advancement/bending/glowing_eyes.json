@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/four_in_one",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "glowing_eyes"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.glowing_eyes.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.glowing_eyes.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "state": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "avatar_state"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

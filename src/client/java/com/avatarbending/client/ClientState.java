@@ -46,6 +46,12 @@ public final class ClientState {
 		COOLDOWNS.putAll(map);
 	}
 
+	/** The server's game time, estimated from the client's (they differ by the offset of the last cooldown update). */
+	public static long serverTime() {
+		Minecraft mc = Minecraft.getInstance();
+		return mc.level == null ? 0 : mc.level.getGameTime() + cooldownOffset;
+	}
+
 	/** Remaining fraction 0..1 of an ability's cooldown (0 = ready). */
 	public static float cooldownFraction(String abilityId, float partialTick) {
 		long[] se = COOLDOWNS.get(abilityId);

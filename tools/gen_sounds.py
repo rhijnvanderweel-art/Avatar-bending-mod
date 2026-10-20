@@ -1052,6 +1052,48 @@ def blood_loop():
     return s.loopable(s.mix((heartbeat(3.0, 60), 1.0, 0), (drone, 0.4, 0)), 0.2)
 
 
+# =================================================================== avatar
+
+def pad(dur, freqs, lo=300, hi=2600):
+    """A soft, voice-like chord: three detuned saws per note through a vowel band, so it sounds sung, not played."""
+    out = np.zeros(int(dur * s.SR))
+    for f in freqs:
+        for det in (0.996, 1.0, 1.005):
+            out += s.osc(dur, f * det, kind="saw") / len(freqs)
+    return s.bandpass(out, lo, hi)
+
+
+@sound("avatar/state_start", "Avatar", "Avatar State begins: rising rush, a deep boom and a swelling sung chord")
+def avatar_state_start():
+    dur = 2.6
+    rush = whoosh(1.0, 150, 4500, q=2.0, peak=0.95)
+    boom = s.osc(1.6, 75, 32, "sine") * s.env_exp(1.6, 0.004, 0.45)
+    thud = s.lowpass(s.brown(0.5), 260) * s.env_exp(0.5, 0.002, 0.12)
+    chord = pad(1.7, [110.0, 164.81, 220.0, 277.18, 329.63]) * s.env_swell(1.7, 0.25, 1.3)
+    shimmer = s.highpass(s.white(1.6), 6000) * s.env_swell(1.6, 0.2, 2.0) * 0.25
+    return s.fade(s.reverb(s.mix((rush, 0.6, 0.0), (boom, 1.0, 0.9), (thud, 0.8, 0.9), (chord, 0.55, 0.85),
+                                 (shimmer, 0.6, 0.9)), wet=0.35, tail=1.0), fout=0.3)[: int(dur * s.SR)]
+
+
+@sound("avatar/state_end", "Avatar", "Avatar State fades: the chord sinks away with a long breath")
+def avatar_state_end():
+    chord = pad(1.6, [220.0, 277.18, 329.63]) * s.env_exp(1.6, 0.02, 0.5)
+    sink = s.lowpass(s.osc(1.6, 330, 110, "tri"), 1200) * s.env_exp(1.6, 0.01, 0.4)
+    breath = whoosh(1.2, 3000, 300, q=1.5, peak=0.25)
+    return s.fade(s.reverb(s.mix((chord, 0.6, 0.0), (sink, 0.35, 0.05), (breath, 0.45, 0.0)), wet=0.35, tail=0.8))
+
+
+@sound("avatar/state_loop", "Avatar", "Avatar State held (client loop on the avatar): a low hum with a faint sung chord")
+def avatar_state_loop():
+    dur = 4.0
+    t = s.t_axis(dur)
+    hum = np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 110 * t) * 0.3
+    hum *= 0.8 + 0.2 * np.sin(2 * np.pi * 0.5 * t)  # two slow swells per loop, so it loops cleanly
+    chord = pad(dur, [220.0, 329.63, 440.0], 400, 2000) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.25 * t))
+    air = s.bandpass(s.pink(dur), 2000, 7000) * 0.08
+    return s.loopable(s.mix((s.lowpass(hum, 400), 0.8, 0), (chord, 0.25, 0), (air, 1.0, 0)), 0.3)
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

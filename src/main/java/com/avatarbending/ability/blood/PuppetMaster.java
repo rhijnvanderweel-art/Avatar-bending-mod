@@ -14,6 +14,7 @@ import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
+import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
@@ -92,7 +93,7 @@ final class PuppetMaster extends ActiveAbility {
 			return;
 		}
 		if (!target.isAlive() || target.isRemoved() || target.level() != user.level() || age > c.i("durationTicks")
-				|| target.distanceTo(user) > c.d("maxDistance")) {
+				|| target.distanceTo(user) > c.d("maxDistance") || AvatarState.active(target)) {
 			finish(EndReason.FINISHED);
 			return;
 		}

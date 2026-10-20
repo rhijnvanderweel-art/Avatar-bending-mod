@@ -3,16 +3,39 @@ package com.avatarbending.net;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.bender.Bender;
 import com.avatarbending.config.BendingConfig;
 
-/** Sends a client effect burst (see Payloads.Fx) to every player near a position. */
+/**
+ * Sends a client effect burst (see Payloads.Fx) to every player near a position. While a bender in the Avatar State
+ * is bending (abilities and their effect entities set {@link #source}), every burst gets a second one on top: the
+ * light-blue "avatar.boost" flare, so all of their effects look bigger and brighter.
+ */
 public final class Fx {
+	/** The bender whose ability or effect entity is running right now (server thread only). */
+	private static Bender source;
+
 	private Fx() {
+	}
+
+	/** Sets the bender effects belong to and returns the previous one, to put back with the same method afterwards. */
+	public static Bender swapSource(Bender bender) {
+		Bender previous = source;
+		source = bender;
+		return previous;
 	}
 
 	public static void send(ServerLevel level, String id, Vec3 pos, Vec3 dir, float scale, int color) {
 		Payloads.Fx fx = new Payloads.Fx(id, pos.x, pos.y, pos.z, (float) dir.x, (float) dir.y, (float) dir.z, scale, color,
 				level.getRandom().nextInt());
+		ServerNet.sendAround(level, pos, BendingConfig.get().d("sound.fxRange"), fx);
+		boost(level, id, pos, dir, scale);
+	}
+
+	private static void boost(ServerLevel level, String id, Vec3 pos, Vec3 dir, float scale) {
+		if (source == null || id.startsWith("avatar.") || !source.inAvatarState()) return;
+		Payloads.Fx fx = new Payloads.Fx("avatar.boost", pos.x, pos.y, pos.z, (float) dir.x, (float) dir.y, (float) dir.z,
+				Math.max(0.5f, Math.min(4f, scale)), 0x7FD4FF, level.getRandom().nextInt());
 		ServerNet.sendAround(level, pos, BendingConfig.get().d("sound.fxRange"), fx);
 	}
 
@@ -23,6 +46,7 @@ public final class Fx {
 				level.getRandom().nextInt());
 		double range = BendingConfig.get().d("sound.fxRange");
 		ServerNet.sendAround(level, pos, range, fx);
+		boost(level, id, pos, dir, scale);
 		if (alsoTo != null && alsoTo.level() == level && alsoTo.position().distanceToSqr(pos) > range * range) ServerNet.send(alsoTo, fx);
 	}
 

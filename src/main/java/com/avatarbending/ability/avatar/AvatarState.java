@@ -1,0 +1,153 @@
+package com.avatarbending.ability.avatar;
+
+import java.util.List;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import com.avatarbending.advancement.Achievements;
+import com.avatarbending.anim.AnimationSync;
+import com.avatarbending.ability.water.Freezes;
+import com.avatarbending.bender.BenderData;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.Element;
+import com.avatarbending.bender.PlayerBender;
+import com.avatarbending.bender.RuntimeState;
+import com.avatarbending.combat.BendingDamage;
+import com.avatarbending.combat.FallGuard;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
+import com.avatarbending.net.Fx;
+import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.sound.BendingSounds;
+
+/**
+ * The Avatar State. When an avatar in fighting mode takes a blow that would kill them and the state is ready (once
+ * every 5 Minecraft days of game time), the death is cancelled: full health, fire and harmful effects gone, a freeze
+ * shattered, a shockwave that throws everyone nearby back, and for 3 minutes glowing eyes, an aura, more damage
+ * and knockback, faster stamina, bigger effects, and no bloodbending can take hold of them. Ends by itself (with its
+ * own sound and effect), or silently on death, respawn and an element change.
+ * <p>
+ * The end time is in the runtime state (game time, saved with the player), so it survives a relog; the public flag
+ * that every client draws from is derived from it every tick.
+ */
+public final class AvatarState {
+	public static final int COLOR = 0x7FD4FF;
+
+	private AvatarState() {
+	}
+
+	public static void init() {
+		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+			if (!(entity instanceof ServerPlayer p)) return true;
+			// /kill and the void are not blows the Avatar State can answer
+			if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+			if (!ready(p)) return true;
+			start(p, false);
+			return false;
+		});
+	}
+
+	/** True while the entity is in the Avatar State (any side: read from the synced public state). */
+	public static boolean active(LivingEntity e) {
+		return Benders.publicState(e).avatarState();
+	}
+
+	/** An avatar in fighting mode, not in the state already, cooldown over. */
+	public static boolean ready(ServerPlayer p) {
+		BenderData d = Benders.data(p);
+		RuntimeState r = Benders.runtime(p);
+		long now = p.level().getGameTime();
+		return d.element() == Element.AVATAR && r.fighting() && r.avatarStateUntil() <= now && now >= d.avatarStateReadyAt();
+	}
+
+	/** Game ticks until the state can trigger again (0 = ready). */
+	public static long cooldownLeft(ServerPlayer p) {
+		return Math.max(0, Benders.data(p).avatarStateReadyAt() - p.level().getGameTime());
+	}
+
+	/** Enters the Avatar State. {@code debug} (the command) leaves the 5-day cooldown alone. */
+	public static void start(ServerPlayer p, boolean debug) {
+		ServerLevel level = p.level();
+		ConfigTree c = BendingConfig.get();
+		long now = level.getGameTime();
+
+		p.setHealth(p.getMaxHealth());
+		p.clearFire();
+		for (MobEffectInstance e : List.copyOf(p.getActiveEffects())) {
+			if (e.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) p.removeEffect(e.getEffect());
+		}
+		Freezes.thaw(p, true);
+		FallGuard.grant(p, 100);
+
+		Benders.runtime(p).setAvatarStateUntil(now + c.i("avatar.stateDurationTicks"));
+		if (!debug) {
+			Benders.data(p).setAvatarStateReadyAt(now + c.l("avatar.stateCooldownTicks"));
+			Benders.syncData(p);
+		}
+		Benders.refreshPublic(p);
+		ServerNetworking.syncRuntime(p, true);
+
+		Vec3 center = p.position().add(0, p.getBbHeight() * 0.5, 0);
+		BendingSounds.play(p, "avatar.state_start");
+		AnimationSync.play(p, "avatar/state_start");
+		Fx.send(level, "avatar.state_start", center, Vec3.ZERO, (float) c.d("avatar.shockwaveRadius"), COLOR);
+		shockwave(p, c);
+		p.sendOverlayMessage(Component.translatable("message.avatarbending.avatar_state_start"));
+		if (!debug) Achievements.fire(p, Achievements.AVATAR_STATE); // Glowing Eyes: survived certain death
+	}
+
+	/** Everyone around is thrown back, harder the closer they stand. No damage: the state answers a blow, it doesn't strike. */
+	private static void shockwave(ServerPlayer p, ConfigTree c) {
+		double radius = c.d("avatar.shockwaveRadius");
+		PlayerBender b = new PlayerBender(p);
+		for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(radius),
+				e -> e != p && e.isAlive() && !e.isSpectator() && e.distanceTo(p) <= radius)) {
+			Vec3 away = e.position().subtract(p.position());
+			double close = 1 - Math.min(1, away.length() / radius);
+			BendingDamage.knockback(b, e, away, c.d("avatar.shockwaveStrength") * (0.45 + 0.55 * close), c.d("avatar.shockwaveLift"));
+		}
+	}
+
+	/** Ends the state; {@code silent} skips the sound and effect (death, respawn, element change). */
+	public static void end(ServerPlayer p, boolean silent) {
+		RuntimeState r = Benders.runtime(p);
+		if (r.avatarStateUntil() == 0) return;
+		r.setAvatarStateUntil(0);
+		Benders.refreshPublic(p);
+		ServerNetworking.syncRuntime(p, true);
+		if (silent) return;
+		BendingSounds.play(p, "avatar.state_end");
+		AnimationSync.play(p, "avatar/state_end");
+		Fx.send(p.level(), "avatar.state_end", p.position().add(0, p.getBbHeight() * 0.5, 0), Vec3.ZERO, 1f, COLOR);
+		p.sendOverlayMessage(Component.translatable("message.avatarbending.avatar_state_end"));
+	}
+
+	/** Per player, every server tick: ends the state on time and keeps the public flag in line with the end time. */
+	public static void tick(ServerPlayer p) {
+		RuntimeState r = Benders.runtime(p);
+		long until = r.avatarStateUntil();
+		if (until == 0) return;
+		if (Benders.data(p).element() != Element.AVATAR) {
+			end(p, true);
+		} else if (p.level().getGameTime() >= until) {
+			end(p, false);
+		} else if (!active(p)) {
+			Benders.refreshPublic(p); // after a relog: the state is still running
+		}
+	}
+
+	/** Death or respawn: the state is over without a show (the runtime state is copied to the new player). */
+	public static void reset(ServerPlayer p) {
+		Benders.runtime(p).setAvatarStateUntil(0);
+		Benders.refreshPublic(p);
+	}
+}
