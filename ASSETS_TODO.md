@@ -19,6 +19,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 16x16 symbol of air.gust (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png` | 16x16 symbol of air.light_step (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 16x16 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png` | 16x16 symbol of air.staff_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 16x16 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/tailwind.png` | 16x16 symbol of air.tailwind (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png` | 16x16 symbol of air.twister (hotbar, skill tree, info panel, toast) |
@@ -109,6 +110,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/sphere_loop.ogg` | Wind Sphere loop: soft circling hum (loops) |
 | `src/main/resources/assets/avatarbending/sounds/air/sphere_pop.ogg` | Wind Sphere bursts or is dismissed |
 | `src/main/resources/assets/avatarbending/sounds/air/sphere_start.ogg` | Wind Sphere forms: airy bubble whoosh with shimmer |
+| `src/main/resources/assets/avatarbending/sounds/air/staff_slash.ogg` | Wind staff slash: a fast, wide cut of air |
 | `src/main/resources/assets/avatarbending/sounds/air/stomp.ogg` | Stomp Burst: deep foot thump and blast of air |
 | `src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg` | Tailwind: long sweeping gale |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg` | Sky Tempest launch: big upward whoosh |
@@ -254,11 +256,30 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg` | The scroll refuses: a dull low tone and paper rustle |
+| `src/main/resources/assets/avatarbending/sounds/item/scroll_learn.ogg` | A technique learned: a warm rising chime with a breath |
+| `src/main/resources/assets/avatarbending/sounds/item/scroll_open.ogg` | A scroll unrolled: dry paper rustle |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_boost.ogg` | Wind staff boost: a strong gust thrown behind |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_equip.ogg` | Wind staff taken in hand: a light wooden swish |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_glide_loop.ogg` | Gliding: steady wind over the glider cloth (loops) |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_glide_start.ogg` | Glider snaps open: a cloth snap and a rising rush of wind |
+| `src/main/resources/assets/avatarbending/sounds/item/waterskin_draw.ogg` | Waterskin uncorked: a soft pop and a slosh |
+| `src/main/resources/assets/avatarbending/sounds/item/waterskin_empty.ogg` | Waterskin empties: a last gurgle and a hollow flap |
+| `src/main/resources/assets/avatarbending/sounds/item/waterskin_fill.ogg` | Waterskin refilled: water gurgling into a leather bag |
+| `src/main/resources/assets/avatarbending/textures/entity/air/glider.png` | Open wind staff glider (128x64, GliderVisuals model) |
+| `src/main/resources/assets/avatarbending/textures/entity/equipment/humanoid/waterskin.png` | Waterskin worn in the chest slot (strap and bag, humanoid armour layout) |
 | `src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png` | Spawn egg of the air bender |
+| `src/main/resources/assets/avatarbending/textures/item/bloodbending_scroll.png` | Bloodbending scroll icon |
 | `src/main/resources/assets/avatarbending/textures/item/earth_bender_spawn_egg.png` | Spawn egg of the earth bender |
 | `src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png` | Spawn egg of the fire bender |
 | `src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png` | Spawn egg of the fire nation soldier |
+| `src/main/resources/assets/avatarbending/textures/item/firebending_scroll.png` | Firebending scroll icon |
+| `src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png` | Lightning scroll icon |
 | `src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png` | Spawn egg of the water bender |
+| `src/main/resources/assets/avatarbending/textures/item/waterskin.png` | Waterskin (empty) icon |
+| `src/main/resources/assets/avatarbending/textures/item/waterskin_full.png` | Waterskin (full) icon |
+| `src/main/resources/assets/avatarbending/textures/item/wind_staff.png` | Wind staff flat icon (inventory, hotbar, ground) |
+| `src/main/resources/assets/avatarbending/textures/item/wind_staff_model.png` | Texture atlas of the wind staff's 3D in-hand model (models/item/wind_staff_in_hand.json) |
 
 ### Lightning
 

@@ -402,3 +402,40 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Hostile benders can hurt each other with area attacks (the abilities hit everyone in their area, as for players), but they never fight each other.
 - While the Water Bender's whip is out it only lashes (the whip blocks every other ability, for players too).
 
+## Phase 10 — Items
+
+**Done** (build green on GitHub Actions, run #98; download the `avatarbending-jar` artifact from that run)
+
+- **Waterskin** (crafted from a bundle, a lead and string): worn in the chest slot (right click to put it on, or the armour slot); you see a leather strap across the chest and the bag at the hip on the player. Full, it is a water source for water benders (and water-main avatars) when no lake, river, rain or cold biome is in reach: Tide Shield and Water Whip can use it again and again, Icefall and Frost Barrage use it up (a gurgle when it empties). The water then comes out of the bag: the right hand reaches across to the hip and swings the water up, with a pop and a slosh, and the water stream flows from the bag to the hands. Refill: hold it and right-click a water source block (the player bends down to the water; it gurgles full). Full and empty have their own icons.
+- **Wind staff** (crafted from sticks, orange wool and a feather), for air benders and the avatar:
+  - flat pixel icon in the inventory, hotbar and on the ground, a **3D model in the hand** (wooden staff with the orange glider wings folded along the top, red tips, a carved head);
+  - **glide mode**: jump, then jump again in the air with the staff in hand: you glide (like elytra, the staff carries Minecraft's glider component). The staff opens into a **glider above your back** (orange cloth wings with red tips, rippling a little), your arms reach up to it, the wind rushes (louder the faster) and streaks fly off the wing tips. Right click while gliding boosts you forward (weaker than a firework, 1.5 s cooldown shown on the item); fireworks work too. Others cannot glide with it ("Only air benders can use the wind staff.");
+  - **weapon mode**: in fighting mode, on the ground, right click on slot 1 throws a long, wide blade of air (Staff Slash) instead of Gust: sweeps alternate right-to-left and back, short cooldown, long reach, strong knockback;
+  - held in the main hand it makes air bending stronger: ×1.25 damage and ×1.4 reach for air projectiles (config).
+- **Scrolls** (right click to read; the player holds it open and reads, a paper rustle; the message from the spec appears above the hotbar):
+  - *Bloodbending scroll*: water benders who unlocked every water ability learn bloodbending ("You feel your connection with water being way stronger than before."); not experienced enough: "I'm not experienced enough. I should train more until I am a water master."; other benders: "I'm not fit for this technique."; no element: "You're confused what this scroll means.".
+  - *Firebending scroll*: avatars who chose Fire 8 (Inferno Blast) learn the sun advantage ("You feel the sun fueling you. You're stronger in sun light now."); everyone else: "You're not fit for this.". Fire-main avatars already have it; it counts as the avatar's one extra advantage.
+  - *Lightning scroll*: fire benders who unlocked every fire ability learn lightning ("Now even lightning will obey you."); not yet: "Try again when you're stronger."; others: "You're not supposed to learn this technique.".
+  - A scroll is used up when it teaches you (also the firebending and lightning scrolls), with a chime; a refusal plays a dull tone and keeps the scroll. Where they are found comes with the structures (phase 11); for now `/give @s avatarbending:bloodbending_scroll` (and `firebending_scroll`, `lightning_scroll`) or the creative menu (ingredients tab; waterskin and staff in tools & utilities).
+- **Sounds**: 12 synthesized (waterskin fill / draw / empty, staff equip, glide start, glide loop, boost, staff slash, scroll open / learn / refuse) plus vanilla layers (leather equip, bottle fill, bundle, firework launch, enchanting table) in 6 cues.
+- **Animations**: `water/waterskin_draw` (overlay, plays over any water ability), `water/waterskin_fill`, `air/staff_slash_r`, `air/staff_slash_l`, `air/staff_boost`, `air/staff_glide` (loop), `common/read_scroll`.
+- **Achievement**: "Ancient Knowledge" (learn a technique from a scroll) is active.
+- Config: `items.windStaff` (boost strength and cooldown, air damage and range multipliers), `abilities.air.staff_slash`.
+
+**Animations:** the seven item animations and the glider model — implemented, not visually verified.
+
+**Sounds:** all item sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- The scrolls are not placed in the world yet: Hama's chest, Iroh's tea camp chest (30% lightning scroll) and the Fire Temple meditation come in phase 11.
+- The glider is drawn above the gliding player's back where the body lies in vanilla's glide pose; the arms are raised to it by the `air/staff_glide` animation. Untested in game.
+
+**Deviations**
+
+- The spec gives two texts for a non-water-bender reading the bloodbending scroll ("i'm not fit for this technique" in the item section, "you're confused what this scroll means" in Hama's village). Both are used: benders of another element get the first, players without an element the second.
+- All three scrolls are used up when they teach (the brief only says it for the bloodbending scroll), so a scroll cannot be passed around to teach a whole server.
+- The wind staff works for the avatar too (Aang uses it), not only for air benders.
+- The wind staff has a crafting recipe (the spec does not say where it comes from): sticks, orange wool and a feather.
+- Gliding uses Minecraft's own elytra flight (pose, physics, fireworks) with the staff as the glider, so it behaves exactly like elytra flight and the server's movement checks accept it.
+

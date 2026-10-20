@@ -358,3 +358,33 @@ Setup: survival world (`/gamemode survival`) with cheats, normal difficulty. Spa
 - While strafing sideways the legs walk sideways and the upper body stays turned to you; no snapping of the body between moves.
 - Close combat: fire daggers and stone fists on both hands, combos play as for players.
 
+## Phase 10 — Items
+
+Setup: creative world with cheats. Items are in the creative menu (waterskin and wind staff: tools & utilities; scrolls: ingredients) or `/give @s avatarbending:waterskin` (`wind_staff`, `bloodbending_scroll`, `firebending_scroll`, `lightning_scroll`). Recipes: waterskin = bundle + lead + string (shapeless); wind staff = sticks, orange wool, feather (check the recipe book).
+
+- [ ] **Waterskin icons**: an empty skin looks flat and wrinkled, a full one round with a blue drop at the neck.
+- [ ] **Refill**: hold the empty waterskin, right-click lake water: the player bends down, a gurgle, the icon turns full. Right-click air: it goes into the chest slot (leather sound); F5: a strap across the chest and the bag at the left hip.
+- [ ] **As a source**: `/element @s water`, `/max @s`, wear the full skin, stand 40 blocks from any water in a plains biome in clear weather. Tide Shield and Water Whip work again and again (the skin stays full); Icefall works once and empties it (gurgle, empty icon), then fails with "No water in reach." until you refill. Each time: the right hand reaches to the hip, the water comes out of the bag and flows to the hands. Next to a lake, the lake is used instead and the skin stays full. In the rain the rain is used. Crashing Wave never uses the skin.
+- [ ] **Wind staff in hand**: in the hotbar a flat icon; in hand (first and third person) a 3D wooden staff with folded orange wings at the top, held upright.
+- [ ] **Glide**: as an air bender (survival is fine), jump, then press jump again in the air: you glide like with elytra; the glider opens above your back (orange wings, red tips), arms up to it, a snap and rushing wind; streaks off the wing tips. Right click while gliding: a boost forward (1.5 s cooldown shown on the staff). Fireworks from the off hand boost too. Land: the glider is gone.
+- [ ] **Not an air bender** (`/element @s fire`): jumping twice does nothing with the staff; right click: "Only air benders can use the wind staff.". With elytra on, a fire bender still glides normally. As the avatar: works.
+- [ ] **Weapon mode**: air bender, fighting mode, staff in hand, slot 1, right click: a sweeping staff swing throws a long blade of air (zombie 20+ blocks away is hit and thrown back); the next swing sweeps the other way; fast repeats are limited by a short cooldown. Without the staff: Gust as before. With the staff, Gust's and Gale Slash's blades reach further and hit harder.
+- [ ] **Bloodbending scroll**: as a fire bender: "I'm not fit for this technique."; with no element (fresh player): "You're confused what this scroll means."; water bender without everything unlocked (`/bending debug respec` / new water bender): "I'm not experienced enough …"; after `/bending debug unlockall`: "You feel your connection with water …", chime, the scroll is gone, the sub-element bar shows bloodbending, "Ancient Knowledge". Reading another one: "You already know bloodbending." (kept).
+- [ ] **Firebending scroll**: as an avatar whose slot 7 is not Inferno Blast: "You're not fit for this."; an avatar with Inferno Blast in slot 7 (air main): "You feel the sun fueling you …", scroll used; at noon (`/bending debug noon force`) Inferno Blast is the noon version. An avatar who learned the moon at the oasis first (phase 11): "You already learned an extra advantage …".
+- [ ] **Lightning scroll**: not a fire bender: "You're not supposed to learn this technique."; fire bender without everything: "Try again when you're stronger."; with everything: "Now even lightning will obey you.", "Lightning Obeys" and "Ancient Knowledge".
+
+**2 players**
+
+- [ ] B sees A's waterskin on A's body, A's hand going to the bag and the water coming from it.
+- [ ] B sees A gliding with the open glider above A's back and the arms up, hears the wind near A; B sees A's boost puff and the staff slashes (the 3D staff in A's hand).
+- [ ] B sees A reading a scroll (A holds it open, head bowed).
+
+**Animation review** (third person, front, side and back; `/bending debug slowmo 0.25`)
+
+- `water/waterskin_draw`: the right hand reaches across the belly to the left hip, the torso turns a little, the hand pulls up and swings forward with the water; the ability's own pose continues around it.
+- `water/waterskin_fill`: the body and head bend forward, the right arm reaches down to the water and holds there, then straightens.
+- `air/staff_slash_r` / `_l`: the staff arm starts pulled back to one side at shoulder height and sweeps flat across to the other side, the torso twisting with it; the blade leaves at the end of the sweep; arms stay attached to the shoulders.
+- `air/staff_boost`: while gliding the staff arm sweeps down and back, then returns.
+- `air/staff_glide`: lying in the glide pose, both arms reach up from the shoulders to the glider bar, slightly apart, swaying a little; the glider sits above the back between the hands.
+- `common/read_scroll`: both hands hold the scroll open in front of the chest, head bowed, then lowered.
+
