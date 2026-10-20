@@ -292,6 +292,6 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 7 playtest fixes
 
-**Done** (build green on GitHub Actions, run RUN_PENDING)
+**Done** (build green on GitHub Actions, run #66)
 
 - **Choosing an element did not reach your own game**: after picking an element with `G`, pressing `R` still said "Choose your element first" until you rejoined the world. The server had the element, but your game never got the update: Fabric only sends an attachment when a different object is attached, and the bender data is changed in place. Every update (element, ability layout, keys, unlocks, exp) now goes out right away. This bug was there since phase 2; rejoining the world was the only thing that refreshed it.
