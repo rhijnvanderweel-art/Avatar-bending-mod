@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import com.avatarbending.client.ClientState;
 import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.input.FightingInput;
+import com.avatarbending.client.water.LocalRestraint;
 
 /** In fighting mode, clicks bend instead of using items or attacking (see FightingInput for the exceptions). */
 @Mixin(Minecraft.class)
@@ -29,12 +30,12 @@ public abstract class MinecraftMixin {
 
 	@Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$blockUse(CallbackInfo ci) {
-		if (FightingInput.blocksUse((Minecraft) (Object) this)) ci.cancel();
+		if (FightingInput.blocksUse((Minecraft) (Object) this) || LocalRestraint.restrained()) ci.cancel();
 	}
 
 	@Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$blockAttack(CallbackInfoReturnable<Boolean> cir) {
-		if (FightingInput.blocksAttack((Minecraft) (Object) this)) cir.setReturnValue(false);
+		if (FightingInput.blocksAttack((Minecraft) (Object) this) || LocalRestraint.restrained()) cir.setReturnValue(false);
 	}
 
 	/** Dust Veil: the cloud's owner sees everyone inside it outlined, like the glowing effect, only for them. */
@@ -45,6 +46,6 @@ public abstract class MinecraftMixin {
 
 	@Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$blockContinueAttack(boolean down, CallbackInfo ci) {
-		if (FightingInput.blocksAttack((Minecraft) (Object) this)) ci.cancel();
+		if (FightingInput.blocksAttack((Minecraft) (Object) this) || LocalRestraint.restrained()) ci.cancel();
 	}
 }

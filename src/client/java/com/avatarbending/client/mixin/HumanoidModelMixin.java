@@ -9,6 +9,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
 import com.avatarbending.client.anim.PoseLayer;
+import com.avatarbending.client.render.FrozenPoses;
 
 /**
  * Applies bending animations on top of vanilla's pose for every humanoid model (players, NPC benders, their armor
@@ -16,6 +17,11 @@ import com.avatarbending.client.anim.PoseLayer;
  */
 @Mixin(HumanoidModel.class)
 public abstract class HumanoidModelMixin {
+	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("HEAD"))
+	private void avatarbending$frozenAndRiders(HumanoidRenderState state, CallbackInfo ci) {
+		FrozenPoses.applyToModel(state);
+	}
+
 	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
 	private void avatarbending$applyPose(HumanoidRenderState state, CallbackInfo ci) {
 		PoseLayer.Pose pose = state.getData(PoseLayer.POSE);

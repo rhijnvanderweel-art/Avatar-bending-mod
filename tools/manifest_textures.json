@@ -10,6 +10,11 @@
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/blood/blood.png",
+  "category": "Effects",
+  "description": "64x64 seamless dark-red thread texture (bloodbending strings)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/earth/dust.png",
   "category": "Effects",
   "description": "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)"
@@ -38,6 +43,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png",
   "category": "Effects",
   "description": "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",
+  "category": "Effects",
+  "description": "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/water.png",
+  "category": "Effects",
+  "description": "64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png",
@@ -715,6 +730,21 @@
   "description": "flame particle, frame 5 (white, tinted in code)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ice_shard_0.png",
+  "category": "Particles",
+  "description": "ice_shard particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ice_shard_1.png",
+  "category": "Particles",
+  "description": "ice_shard particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ice_shard_2.png",
+  "category": "Particles",
+  "description": "ice_shard particle, frame 2 (white, tinted in code)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_0.png",
   "category": "Particles",
   "description": "smoke particle, frame 0 (white, tinted in code)"
@@ -758,6 +788,26 @@
   "path": "src/main/resources/assets/avatarbending/textures/particle/spark_2.png",
   "category": "Particles",
   "description": "spark particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_0.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_1.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_2.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_3.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 3 (white, tinted in code)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png",

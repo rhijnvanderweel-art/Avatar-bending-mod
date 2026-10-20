@@ -5,9 +5,11 @@
 	"client": [
 		"AbstractSoundInstanceMixin",
 		"AvatarRendererMixin",
+		"ClientInputAccess",
 		"EntityRendererMixin",
 		"FogRendererMixin",
 		"HumanoidModelMixin",
+		"KeyboardInputMixin",
 		"LivingEntityRendererMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",

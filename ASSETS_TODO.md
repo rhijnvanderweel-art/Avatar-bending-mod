@@ -147,12 +147,15 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+| `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/rock.png` | 64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png` | 64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/fire.png` | 64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/fire_blue.png` | 64x64 seamless blue flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png` | 64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs |
+| `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
 
 ### Element symbols
 
@@ -265,6 +268,9 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/particle/flame_3.png` | flame particle, frame 3 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/flame_4.png` | flame particle, frame 4 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/flame_5.png` | flame particle, frame 5 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ice_shard_0.png` | ice_shard particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ice_shard_1.png` | ice_shard particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ice_shard_2.png` | ice_shard particle, frame 2 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/smoke_0.png` | smoke particle, frame 0 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/smoke_1.png` | smoke particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/smoke_2.png` | smoke particle, frame 2 (white, tinted in code) |
@@ -274,6 +280,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/particle/spark_0.png` | spark particle, frame 0 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/spark_1.png` | spark particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/spark_2.png` | spark particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_0.png` | water_drop particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_1.png` | water_drop particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_2.png` | water_drop particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_3.png` | water_drop particle, frame 3 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png` | wind_streak particle, frame 0 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png` | wind_streak particle, frame 1 (white, tinted in code) |
 | `src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png` | wind_streak particle, frame 2 (white, tinted in code) |

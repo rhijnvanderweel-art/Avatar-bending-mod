@@ -51,6 +51,7 @@ public final class BenderVisualsRenderer {
 			SHOCKWAVES.clear();
 			FireVisualsRenderer.clear();
 			EarthVisualsRenderer.clear();
+			WaterVisualsRenderer.clear();
 			return;
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -58,6 +59,7 @@ public final class BenderVisualsRenderer {
 		double cull = BendingConfig.local().d("client.fxCullDistance");
 		Entity viewer = mc.getCameraEntity();
 		boolean firstPerson = mc.options.getCameraType().isFirstPerson();
+		WaterVisualsRenderer.beginFrame();
 		for (Entity e : level.entitiesForRendering()) {
 			if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 			PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
@@ -73,11 +75,13 @@ public final class BenderVisualsRenderer {
 			if (pub.visual("air.vortex_beam") != 0) vortex(pose, collector, state(age), le, cam, pt, self);
 			FireVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
+			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 		}
 		double now = level.getGameTime() + (double) pt;
 		shockwaves(pose, collector, now, cam);
 		FireVisualsRenderer.transients(pose, collector, now, cam);
 		EarthVisualsRenderer.transients(pose, collector, now, cam, level);
+		WaterVisualsRenderer.transients(pose, collector, now, cam, level);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

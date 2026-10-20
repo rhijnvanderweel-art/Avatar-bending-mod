@@ -118,9 +118,13 @@ public final class PoseLayer {
 
 	/** Current pose of an entity, or null if it plays nothing. */
 	public static Pose sample(Entity entity, float partialTick) {
+		return sampleAt(entity, now(), partialTick);
+	}
+
+	/** The pose at a given game time (a frozen creature keeps the pose it had when the ice closed in). */
+	public static Pose sampleAt(Entity entity, long now, float partialTick) {
 		EnumMap<Channel, Instance> map = PLAYING.get(entity.getId());
 		if (map == null || map.isEmpty()) return null;
-		long now = now();
 		Pose pose = new Pose();
 		float[] r = new float[3];
 		float[] p = new float[3];

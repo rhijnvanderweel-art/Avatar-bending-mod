@@ -29,6 +29,16 @@ public final class ModParticles {
 	public static final SimpleParticleType SPARK_BLUE = register("spark_blue");
 	/** Sandy dust puff that billows out and settles (earthbending). */
 	public static final SimpleParticleType DUST = register("dust");
+	/** Water droplet that falls and stretches. */
+	public static final SimpleParticleType WATER_DROP = register("water_drop");
+	/** Spray of water that bursts out and fades (splashes, the whip, waves). */
+	public static final SimpleParticleType SPRAY = register("spray");
+	/** White steam rising where water meets fire. */
+	public static final SimpleParticleType STEAM = register("steam");
+	/** Ice shard that tumbles and falls (shattered spikes and ice). */
+	public static final SimpleParticleType ICE_SHARD = register("ice_shard");
+	/** Faint dark-red mote of bloodbending. */
+	public static final SimpleParticleType BLOOD_MOTE = register("blood_mote");
 
 	private ModParticles() {
 	}

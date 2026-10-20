@@ -19,6 +19,7 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.EarthLayers;
+import com.avatarbending.client.render.WaterLayers;
 
 /** First person: the local player's arm follows the same bending animation (first_person keys or scaled arms) and holds a fire dagger while Fire Daggers is on. */
 @Mixin(AvatarRenderer.class)
@@ -37,5 +38,9 @@ public abstract class AvatarRendererMixin {
 			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, pub.blueFire());
 		}
 		if (pub.visual("earth.stone_fists") != 0) EarthLayers.firstPersonFist(poseStack, collector, arm, arm == model.rightArm, light);
+		int whip = pub.visual("water.water_whip");
+		if (whip != 0 && (arm == model.rightArm || whip >= 2)) {
+			WaterLayers.firstPersonSleeve(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, light);
+		}
 	}
 }

@@ -10,8 +10,11 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec2;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.client.anim.PoseLayer;
@@ -21,6 +24,8 @@ import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.fx.EarthClientFx;
 import com.avatarbending.client.fx.FireClientFx;
 import com.avatarbending.client.fx.FireParticle;
+import com.avatarbending.client.fx.WaterClientFx;
+import com.avatarbending.client.fx.WaterParticle;
 import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.hud.StaminaHud;
 import com.avatarbending.client.input.FightingInput;
@@ -33,11 +38,21 @@ import com.avatarbending.client.render.DustCloudRenderer;
 import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.FireProjectileRenderer;
+import com.avatarbending.client.render.IceSpikeRenderer;
 import com.avatarbending.client.render.TwisterRenderer;
+import com.avatarbending.client.render.WaterBlobRenderer;
+import com.avatarbending.client.render.WaterLayers;
+import com.avatarbending.client.render.WaterSpoutRenderer;
+import com.avatarbending.client.render.WaterWaveRenderer;
+import com.avatarbending.client.water.LocalRestraint;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
 import com.avatarbending.entity.ClientBridge;
 import com.avatarbending.entity.DustCloud;
+import com.avatarbending.entity.IceSpike;
+import com.avatarbending.entity.WaterBlob;
+import com.avatarbending.entity.WaterSpout;
+import com.avatarbending.entity.WaterWave;
 import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.registry.ModEntities;
@@ -70,6 +85,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(FireClientFx::tick); // after AirClientFx reset the shared particle budget
 		ClientTickEvents.START_CLIENT_TICK.register(EarthClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(DustClouds::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(WaterClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(LocalRestraint::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
@@ -87,6 +104,11 @@ public class AvatarBendingClient implements ClientModInitializer {
 		particles.register(ModParticles.SMOKE, sprites -> FireParticle.provider(sprites, FireParticle.Style.SMOKE, false));
 		particles.register(ModParticles.SPARK, sprites -> FireParticle.provider(sprites, FireParticle.Style.SPARK, false));
 		particles.register(ModParticles.SPARK_BLUE, sprites -> FireParticle.provider(sprites, FireParticle.Style.SPARK, true));
+		particles.register(ModParticles.WATER_DROP, sprites -> WaterParticle.provider(sprites, WaterParticle.Style.DROP));
+		particles.register(ModParticles.SPRAY, sprites -> WaterParticle.provider(sprites, WaterParticle.Style.SPRAY));
+		particles.register(ModParticles.STEAM, sprites -> WaterParticle.provider(sprites, WaterParticle.Style.STEAM));
+		particles.register(ModParticles.ICE_SHARD, sprites -> WaterParticle.provider(sprites, WaterParticle.Style.SHARD));
+		particles.register(ModParticles.BLOOD_MOTE, sprites -> WaterParticle.provider(sprites, WaterParticle.Style.MOTE));
 		particles.register(ModParticles.DUST, sprites -> FireParticle.provider(sprites, FireParticle.Style.DUST, false));
 		// gusts, blades, twisters and fire projectiles are 3D models; the tailwind zone is only streaks around the viewer
 		EntityRendererRegistry.register(ModEntities.AIR_PROJECTILE, AirProjectileRenderer::new);
@@ -94,11 +116,16 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, FireProjectileRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, BoulderRenderer::new);
 		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, DustCloudRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WATER_SPOUT, WaterSpoutRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WATER_WAVE, WaterWaveRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, IceSpikeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WATER_BLOB, WaterBlobRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
 				helper.register(new DaggerLayer<>(avatar));
 				helper.register(new EarthLayers<>(avatar));
+				helper.register(new WaterLayers<>(avatar));
 			}
 		});
 		EntityRendererRegistry.register(ModEntities.TAILWIND, NoopRenderer::new);
@@ -109,11 +136,20 @@ public class AvatarBendingClient implements ClientModInitializer {
 			public void effectTick(BendingEffectEntity entity) {
 				if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
 				else if (entity instanceof EarthBoulder || entity instanceof DustCloud) EarthClientFx.effectTick(entity);
-				else AirClientFx.effectTick(entity);
+				else if (entity instanceof WaterSpout || entity instanceof WaterWave || entity instanceof IceSpike || entity instanceof WaterBlob) {
+					WaterClientFx.effectTick(entity);
+				} else AirClientFx.effectTick(entity);
+			}
+
+			@Override
+			public Vec2 localMoveInput(Entity rider) {
+				Minecraft mc = Minecraft.getInstance();
+				return rider == mc.player && mc.player != null ? mc.player.input.getMoveVector() : null;
 			}
 		});
 		AirClientFx.register();
 		FireClientFx.register();
 		EarthClientFx.register();
+		WaterClientFx.register();
 	}
 }

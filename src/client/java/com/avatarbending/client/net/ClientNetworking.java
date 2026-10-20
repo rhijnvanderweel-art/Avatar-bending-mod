@@ -10,6 +10,7 @@ import com.avatarbending.client.ClientState;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.hud.Feedback;
 import com.avatarbending.client.screen.ScreenOpener;
+import com.avatarbending.client.water.LocalRestraint;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Payloads;
@@ -46,6 +47,7 @@ public final class ClientNetworking {
 			if (!ctx.client().isLocalServer()) BendingConfig.applyServer(p.json());
 		});
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenScreen.TYPE, (p, ctx) -> ScreenOpener.open(p.screen(), p.args()));
+		ClientPlayNetworking.registerGlobalReceiver(Payloads.Puppet.TYPE, (p, ctx) -> LocalRestraint.onPuppet(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Fx.TYPE, (p, ctx) -> com.avatarbending.client.fx.FxPlayer.play(p));
 
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {

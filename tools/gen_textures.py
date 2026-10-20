@@ -577,11 +577,49 @@ def particle_spark(frame: int) -> Image.Image:
     return img
 
 
+
+def particle_water_drop(frame: int) -> Image.Image:
+    """8x8 water droplet (white, tinted in code): a round bead with a highlight, stretching as it falls (4 frames)."""
+    img = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    stretch = 1.0 + frame * 0.22
+    for y in range(8):
+        for x in range(8):
+            dx, dy = (x - 3.5) / 2.6, (y - 4.2) / (2.6 * stretch)
+            d = dx * dx + dy * dy
+            if d <= 1.0:
+                a = 255 if d < 0.7 else 170
+                _px_alpha(img, x, y, a, (214, 236, 255) if d > 0.45 else (255, 255, 255))
+    _px_alpha(img, 2, 3, 255, (255, 255, 255))
+    return img
+
+
+def particle_ice_shard(frame: int) -> Image.Image:
+    """8x8 ice shard (white, tinted in code): an angular splinter, a different shape per frame."""
+    img = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    shapes = [[(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), (2, 6), (3, 5), (4, 4), (5, 3)],
+              [(3, 1), (3, 2), (4, 2), (3, 3), (4, 3), (3, 4), (4, 4), (4, 5), (4, 6), (2, 3)],
+              [(1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (6, 4), (2, 4), (3, 4), (4, 4), (5, 2)]]
+    for i, (x, y) in enumerate(shapes[frame % len(shapes)]):
+        _px_alpha(img, x, y, 255 if i % 3 else 200, (255, 255, 255) if i % 2 else (210, 238, 255))
+    return img
+
 PARTICLES = {"air_puff": (particle_air_puff, 6), "wind_streak": (particle_wind_streak, 4), "air_ring": (particle_air_ring, 5),
              "flame": (particle_flame, 6), "ember": (particle_ember, 4), "smoke": (particle_smoke, 6),
-             "spark": (particle_spark, 3)}
+             "spark": (particle_spark, 3), "water_drop": (particle_water_drop, 4), "ice_shard": (particle_ice_shard, 3)}
 
-PARTICLE_ALIASES = {"flame_blue": "flame", "ember_blue": "ember", "spark_blue": "spark", "dust": "smoke"}
+PARTICLE_ALIASES = {"flame_blue": "flame", "ember_blue": "ember", "spark_blue": "spark", "dust": "smoke", "spray": "smoke",
+                    "steam": "smoke", "blood_mote": "ember"}
+
+
+def _caustic(x, y, cells):
+    """Distance to the nearest Voronoi edge (F2 - F1) on a 64x64 torus: small near the edges between cells."""
+    ds = []
+    for cx, cy in cells:
+        dx = min(abs(x - cx), 64 - abs(x - cx))
+        dy = min(abs(y - cy), 64 - abs(y - cy))
+        ds.append(math.hypot(dx, dy))
+    ds.sort()
+    return ds[1] - ds[0]
 
 
 def gen_effect_textures() -> None:
@@ -727,6 +765,70 @@ def gen_effect_textures() -> None:
     apath = TEX / "entity/earth/stone_armor.png"
     save(arm, apath)
     register(apath, "Effects", "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit")
+
+    # water: deep blue body with lighter ripple bands and bright glints, see-through (scrolled along by the renderer)
+    water = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    w1, w2, w3 = (rnd.uniform(0, math.tau) for _ in range(3))
+    cells = [(rnd.uniform(0, 64), rnd.uniform(0, 64)) for _ in range(11)]
+    for y in range(64):
+        for x in range(64):
+            u, v = x / 64 * math.tau, y / 64 * math.tau
+            ripple = math.sin(3 * v + 0.8 * math.sin(2 * u + w1)) * 0.5 + 0.5
+            swirl = math.sin(2 * u - v + w2) * 0.5 + 0.5
+            n = 0.55 * ripple + 0.3 * swirl + 0.15 * (math.sin(7 * u + 3 * v + w3) * 0.5 + 0.5)
+            r = int(28 + 60 * n)
+            g = int(92 + 80 * n)
+            b = int(178 + 60 * n)
+            a = int(150 + 70 * n)
+            # caustics: the edges of a seamless Voronoi pattern, a soft organic net of light lines
+            c = _caustic(x, y, cells)
+            if c < 1.6:
+                k = (1 - c / 1.6) ** 1.5
+                r, g, b, a = int(r + (200 - r) * k), int(g + (232 - g) * k), int(b + (255 - b) * k), int(a + (230 - a) * k)
+            water.putpixel((x, y), (min(255, r), min(255, g), min(255, b), min(255, a)))
+    for _ in range(18):  # sparkles
+        x, y = rnd.randrange(64), rnd.randrange(64)
+        water.putpixel((x, y), (255, 255, 255, 245))
+    wpath = TEX / "entity/water/water.png"
+    save(water, wpath)
+    register(wpath, "Effects", "64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob)")
+
+    # ice: pale cyan, mostly see-through, with white frost cracks and bright facets
+    ice = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    i1, i2 = rnd.uniform(0, math.tau), rnd.uniform(0, math.tau)
+    for y in range(64):
+        for x in range(64):
+            u, v = x / 64 * math.tau, y / 64 * math.tau
+            n = 0.5 + 0.25 * math.sin(2 * u + 3 * v + i1) + 0.15 * math.sin(5 * u - 2 * v + i2)
+            n += rnd.uniform(-0.04, 0.04)
+            ice.putpixel((x, y), (int(170 + 50 * n), int(214 + 30 * n), 255, int(120 + 60 * n)))
+    for _ in range(16):  # frost cracks
+        x, y = rnd.uniform(0, 64), rnd.uniform(0, 64)
+        ang = rnd.uniform(0, math.tau)
+        for _ in range(rnd.randint(5, 14)):
+            ang += rnd.uniform(-0.5, 0.5)
+            x, y = (x + math.cos(ang)) % 64, (y + math.sin(ang)) % 64
+            ice.putpixel((int(x), int(y)), (248, 252, 255, 230))
+    for _ in range(24):
+        x, y = rnd.randrange(64), rnd.randrange(64)
+        ice.putpixel((x, y), (255, 255, 255, 250))
+    ipath = TEX / "entity/water/ice.png"
+    save(ice, ipath)
+    register(ipath, "Effects", "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)")
+
+    # blood: thin dark-red threads on transparency (the strings of Puppet Master), scrolled along the threads
+    blood = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for _ in range(10):
+        y0 = rnd.uniform(0, 64)
+        amp = rnd.uniform(0.5, 2.0)
+        ph = rnd.uniform(0, math.tau)
+        for x in range(64):
+            y = (y0 + amp * math.sin(x / 64 * math.tau * 2 + ph)) % 64
+            _px_alpha(blood, x, int(y), 220, (150, 12, 24))
+            _px_alpha(blood, x, int(y + 1) % 64, 110, (90, 6, 14))
+    bpath = TEX / "entity/blood/blood.png"
+    save(blood, bpath)
+    register(bpath, "Effects", "64x64 seamless dark-red thread texture (bloodbending strings)")
 
 
 def gen_particles() -> None:
