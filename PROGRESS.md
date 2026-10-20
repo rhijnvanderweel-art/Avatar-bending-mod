@@ -367,7 +367,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 9 — Hostile benders
 
-**Done** (build: see the end of this section)
+**Done** (build green on GitHub Actions, run #94; download the `avatarbending-jar` artifact from that run)
 
 - **Five hostile NPCs**: Air Bender, Water Bender, Fire Bender, Earth Bender and Fire Nation Soldier (a firebender in armour). Player-shaped, so the same bending pose layer animates them, and they use the **real abilities through the same framework as players**: the same checks, stamina, cooldowns, animations, 3D effects, particles and sounds. Fire daggers, stone fists / armour and the water whip show on them like on players.
 - **Abilities** (config whitelist `npc.abilities.<variant>`, defaults from the spec): air Gust, Vortex Beam, Gale Slash; water Tide Shield, Water Whip, Crashing Wave; fire Fireball, Flame Stream, Fire Daggers; earth Stone Wall, Boulder Throw, Stone Fists; soldier like fire. Nothing that destroys terrain (Stone Wall is temporary and puts back what was there).
