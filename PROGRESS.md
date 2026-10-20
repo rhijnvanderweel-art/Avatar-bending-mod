@@ -285,7 +285,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Deep Freeze only works on Wet targets, as specified; looking at water freezes it into temporary ice (like Stone Wall: it also works with griefing off, since it always turns back into water, also when the server stops).
 - A normal (not full-moon) freeze is not broken by hits; only the full-moon block of ice shatters on the next hit.
 - Crashing Wave is a moving wave of water drawn in 3D, not water blocks: it never floods anything.
-- Water Spout's column is 4 blocks tall (config `height`).
+- Water Spout's column is 6 blocks tall (config `height`).
 - Bloodbending works on every creature except armour stands (undead and golems too), as the spec does not limit it.
 - Tide Shield also stops what is not damage when it comes from the front: Deep Freeze and bloodbending hit the shield (it wears down) instead of the holder, and a Crashing Wave parts around the holder instead of sweeping them along.
 - Puppet Master and Disarm get a short cooldown (20 s / 10 s) on top of the burn-out, so they cannot be chained when the `do_burn_out` game rule is off. Using Puppet Master while riding a Water Spout ends the ride (the same keys would steer both).

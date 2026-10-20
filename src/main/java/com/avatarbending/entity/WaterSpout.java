@@ -21,7 +21,7 @@ import com.avatarbending.config.ConfigTree;
 import com.avatarbending.registry.ModEntities;
 
 /**
- * Water Spout: a spinning column of water standing on the water surface with its rider on top. It is a vehicle that
+ * Water Spout: a twisting column of water, like a water tornado, standing on the water surface with its rider on top. It is a vehicle that
  * the rider steers with their movement keys on their own client (like a boat), so the ride is smooth and every other
  * player sees the column and the rider move together. It only ever moves over water: at the shore it stops. The
  * server side only checks the rules (still over water, not standing still for too long) through the ability.
@@ -32,6 +32,8 @@ public class WaterSpout extends BendingEffectEntity {
 
 	/** Client of the rider: current horizontal speed. */
 	private Vec3 velocity = Vec3.ZERO;
+	/** Client: smoothed horizontal movement per tick (the column's foot trails behind it, like a tornado). */
+	private double driftX, driftZ;
 
 	public WaterSpout(EntityType<? extends WaterSpout> type, Level level) {
 		super(type, level);
@@ -88,6 +90,21 @@ public class WaterSpout extends BendingEffectEntity {
 		super.tick();
 		if (isRemoved()) return;
 		if (isLocalInstanceAuthoritative()) steer();
+	}
+
+	@Override
+	protected void clientTick() {
+		super.clientTick();
+		driftX += ((getX() - xo) - driftX) * 0.15;
+		driftZ += ((getZ() - zo) - driftZ) * 0.15;
+	}
+
+	public double driftX() {
+		return driftX;
+	}
+
+	public double driftZ() {
+		return driftZ;
 	}
 
 	@Override

@@ -248,7 +248,7 @@
         "cooldown": 60,
         "staminaCost": 6.0,
         "staminaPerSecond": 0.0,
-        "height": 4.0,
+        "height": 6.0,
         "speed": 0.55,
         "acceleration": 0.2,
         "stillTicks": 100,

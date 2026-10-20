@@ -218,6 +218,12 @@ public final class WaterClientFx {
 			if (RANDOM.nextFloat() < 0.8f * q) {
 				spawn(level, ModParticles.WATER_DROP, s.getX() + rnd(0.6), s.getY() + RANDOM.nextDouble() * s.height(), s.getZ() + rnd(0.6), rnd(0.08), 0, rnd(0.08));
 			}
+			// spray flung off the cup's rim around the rider
+			for (int k = 0; k < Math.max(1, (int) (2 * q)); k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2;
+				spawn(level, ModParticles.SPRAY, s.getX() + Math.cos(a) * 1.3, s.getY() + s.height() + 0.8, s.getZ() + Math.sin(a) * 1.3,
+						Math.cos(a) * 0.14 - Math.sin(a) * 0.06, 0.06 + RANDOM.nextDouble() * 0.06, Math.sin(a) * 0.14 + Math.cos(a) * 0.06);
+			}
 		} else if (entity instanceof WaterWave w) {
 			ClientSounds.loop("wave:" + w.getId(), w, "water.wave_loop", w.big() ? 1.4f : 1f, w.big() ? 0.8f : 1f);
 			if (RANDOM.nextFloat() < 0.9f * q) {

@@ -247,6 +247,13 @@ public final class WaterModels {
 				OverlayTexture.NO_OVERLAY, argb, null, EntityRenderState.NO_OUTLINE);
 	}
 
+	/** Foam and spray: the white swirl texture streaming along, see-through, lit by the world. */
+	public static void foam(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light, int argb) {
+		float t = state.ageInTicks;
+		collector.order(1).submitModel(model, state, pose, RenderTypes.breezeWind(WindModels.WIND_TEXTURE, (t * 0.04f) % 1f, 0f), light,
+				OverlayTexture.NO_OVERLAY, argb, null, EntityRenderState.NO_OUTLINE);
+	}
+
 	/** Ice: see-through, lit by the world. */
 	public static void ice(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light, int argb) {
 		collector.order(1).submitModel(model, state, pose, RenderTypes.entityTranslucent(ICE), light, OverlayTexture.NO_OVERLAY, argb, null,
