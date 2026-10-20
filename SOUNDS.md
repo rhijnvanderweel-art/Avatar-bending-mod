@@ -84,6 +84,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:air.v_slide` | Vanilla layer: breeze slide | 0.5 | 1 ± 0.05 | vanilla `mob/breeze/slide1`, vanilla `mob/breeze/slide2`, vanilla `mob/breeze/slide3`, vanilla `mob/breeze/slide4` | implemented, not heard |
 | `avatarbending:air.v_smash` | Vanilla layer: mace ground smash | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_ground1`, vanilla `item/mace/smash_ground2`, vanilla `item/mace/smash_ground3`, vanilla `item/mace/smash_ground4` | implemented, not heard |
 | `avatarbending:air.v_elytra` | Vanilla layer: elytra wind (Sky Tempest hover loop, Tailwind loop at a lower pitch) | 0.35 | 1 ± 0.05 | vanilla `item/elytra/elytra_loop` | implemented, not heard |
+| `avatarbending:air.staff_slash` | Wind staff slash (release frame) | 0.9 | 1 ± 0.05 | synth `air/staff_slash` | implemented, not heard |
 
 ## Fire
 
@@ -269,6 +270,26 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:npc.notice_cry` | Layer of the notice cue: a short battle cry | 0.9 | 1 ± 0.05 | synth `npc/notice` | implemented, not heard |
 | `avatarbending:npc.v_hit` | Vanilla layer: body hit | 0.6 | 1 ± 0.05 | vanilla `damage/hit1`, vanilla `damage/hit2`, vanilla `damage/hit3` | implemented, not heard |
 
+## Items
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:item.waterskin_equip` | Waterskin put on (chest slot) | 0.9 | 1 ± 0.05 | vanilla `item/armor/equip_leather1`, vanilla `item/armor/equip_leather2`, vanilla `item/armor/equip_leather3`, vanilla `item/armor/equip_leather4`, vanilla `item/armor/equip_leather5`, vanilla `item/armor/equip_leather6` | implemented, not heard |
+| `avatarbending:item.waterskin_fill` | Waterskin refilled at a water source | 0.8 | 1 ± 0.05 | synth `item/waterskin_fill` | implemented, not heard |
+| `avatarbending:item.waterskin_draw` | Water pulled out of the worn waterskin | 0.8 | 1 ± 0.05 | synth `item/waterskin_draw` | implemented, not heard |
+| `avatarbending:item.waterskin_empty` | The last water leaves the waterskin (Icefall / Frost Barrage) | 0.6 | 1 ± 0.05 | synth `item/waterskin_empty` | implemented, not heard |
+| `avatarbending:item.v_bottle_fill` | Vanilla layer: bottle fill | 0.7 | 1 ± 0.05 | vanilla `item/bottle/fill1`, vanilla `item/bottle/fill2`, vanilla `item/bottle/fill3`, vanilla `item/bottle/fill4` | implemented, not heard |
+| `avatarbending:item.staff_equip` | Wind staff taken in hand | 0.5 | 1 ± 0.05 | synth `item/staff_equip` | implemented, not heard |
+| `avatarbending:item.staff_glide_start` | Gliding on the wind staff begins | 0.9 | 1 ± 0.05 | synth `item/staff_glide_start` | implemented, not heard |
+| `avatarbending:item.staff_glide_loop` | Gliding on the wind staff (client loop on the glider) | 0.4 | 1 ± 0.05 | synth `item/staff_glide_loop` | implemented, not heard |
+| `avatarbending:item.staff_boost` | Wind staff boost while gliding | 0.9 | 1 ± 0.05 | synth `item/staff_boost` | implemented, not heard |
+| `avatarbending:item.v_firework` | Vanilla layer: firework launch | 0.5 | 1 ± 0.05 | vanilla `fireworks/launch1` | implemented, not heard |
+| `avatarbending:item.scroll_open` | A scroll is unrolled | 0.6 | 1 ± 0.05 | synth `item/scroll_open` | implemented, not heard |
+| `avatarbending:item.scroll_learn` | A technique is learned from a scroll | 0.9 | 1 ± 0.05 | synth `item/scroll_learn` | implemented, not heard |
+| `avatarbending:item.scroll_fail` | A scroll that cannot teach its reader (not fit, not experienced enough) | 0.6 | 1 ± 0.05 | synth `item/scroll_fail` | implemented, not heard |
+| `avatarbending:item.v_enchant` | Vanilla layer: enchanting table | 0.6 | 1 ± 0.05 | vanilla `block/enchantment_table/enchant1`, vanilla `block/enchantment_table/enchant2`, vanilla `block/enchantment_table/enchant3` | implemented, not heard |
+| `avatarbending:item.v_bundle` | Vanilla layer: bundle insert | 0.6 | 1 ± 0.05 | vanilla `item/bundle/insert1`, vanilla `item/bundle/insert2`, vanilla `item/bundle/insert3` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -383,6 +404,12 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.spike_drop` | Leftover spikes fall | `water.spike_drop` × 1, 1, +0; `water.v_crystal` × 0.3, 1.5, +3 | implemented, not heard |
 | `avatar.state_start` | The Avatar State begins | `avatar.state_start` × 1, 1, +0; `avatar.v_beacon` × 0.8, 0.8, +0; `avatar.v_conduit` × 0.6, 1.2, +4; `avatar.v_thunder` × 0.5, 1.3, +16 | implemented, not heard |
 | `avatar.state_end` | The Avatar State fades | `avatar.state_end` × 1, 1, +0; `avatar.v_beacon_off` × 0.7, 0.9, +0; `avatar.v_anchor` × 0.4, 1.4, +6 | implemented, not heard |
+| `item.waterskin_fill` | Waterskin refilled | `item.waterskin_fill` × 1, 1, +0; `item.v_bottle_fill` × 0.7, 0.8, +0 | implemented, not heard |
+| `item.waterskin_draw` | Water from the waterskin | `item.waterskin_draw` × 1, 1, +0; `item.v_bundle` × 0.4, 1.3, +0 | implemented, not heard |
+| `item.staff_glide_start` | Wind staff glide starts | `item.staff_glide_start` × 1, 1, +0; `air.v_wind_charge` × 0.5, 1.4, +0 | implemented, not heard |
+| `item.staff_boost` | Wind staff boost | `item.staff_boost` × 1, 1, +0; `item.v_firework` × 0.4, 1.3, +0 | implemented, not heard |
+| `air.staff_slash` | Wind staff slash | `air.staff_slash` × 1, 1, +0; `air.v_wind_charge` × 0.6, 1.6, +0 | implemented, not heard |
+| `item.scroll_learn` | Learned from a scroll | `item.scroll_learn` × 1, 1, +0; `item.v_enchant` × 0.7, 1, +2; `ui.unlock_level` × 0.4, 1.2, +6 | implemented, not heard |
 | `npc.notice` | A hostile bender notices a player and takes its stance | `npc.notice_cry` × 1, 1, +0; `ui.fighting_on` × 0.8, 0.9, +2 | implemented, not heard |
 | `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
 | `blood.release` | Puppet Master lets go | `blood.release` × 1, 1, +0; `blood.v_heartbeat` × 0.5, 0.7, +0 | implemented, not heard |

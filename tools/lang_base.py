@@ -138,6 +138,8 @@ ABILITIES = [
     ("earth.earth_wave", "Earth Wave", "Toggle to ride a rolling wave of earth. Anyone in its way is thrown back "
      "hard. Does not work on water."),
     # avatar
+    ("air.staff_slash", "Staff Slash", "Wind staff in hand, fighting mode: right click throws a long blade of air instead of "
+     "Gust. Short cooldown, long reach, strong knockback."),
     ("avatar.avatar_state", "Avatar State", "Passive. If you would die while in fighting mode, your eyes blaze blue: "
      "you are fully healed, everyone near you is thrown back, and for three minutes you hit much harder, regain "
      "stamina faster and cannot be bloodbent. Once every five Minecraft days."),
@@ -296,6 +298,30 @@ for ent, name in [("air_bender", "Air Bender"), ("water_bender", "Water Bender")
                   ("earth_bender", "Earth Bender"), ("fire_nation_soldier", "Fire Nation Soldier")]:
     L["entity.avatarbending." + ent] = name
     L["item.avatarbending." + ent + "_spawn_egg"] = name + " Spawn Egg"
+
+# ------------------------------------------------------------------ items (phase 10)
+L["item.avatarbending.waterskin"] = "Waterskin"
+L["item.avatarbending.wind_staff"] = "Wind Staff"
+L["item.avatarbending.bloodbending_scroll"] = "Bloodbending Scroll"
+L["item.avatarbending.firebending_scroll"] = "Firebending Scroll"
+L["item.avatarbending.lightning_scroll"] = "Lightning Scroll"
+for key, text in [
+        ("blood.not_master", "I'm not experienced enough. I should train more until I am a water master."),
+        ("blood.not_fit", "I'm not fit for this technique."),
+        ("blood.confused", "You're confused what this scroll means."),
+        ("blood.learned", "You feel your connection with water being way stronger than before."),
+        ("blood.known", "You already know bloodbending."),
+        ("fire.not_fit", "You're not fit for this."),
+        ("fire.learned", "You feel the sun fueling you. You're stronger in sun light now."),
+        ("fire.known", "The sun already fuels you."),
+        ("fire.one_extra", "You already learned an extra advantage. The avatar can only learn one."),
+        ("lightning.not_master", "Try again when you're stronger."),
+        ("lightning.not_fire", "You're not supposed to learn this technique."),
+        ("lightning.learned", "Now even lightning will obey you."),
+        ("lightning.known", "Lightning already obeys you."),
+]:
+    L["message.avatarbending.scroll." + key] = text
+L["message.avatarbending.staff.not_air"] = "Only air benders can use the wind staff."
 
 # ------------------------------------------------------------------ commands
 for key, text in [

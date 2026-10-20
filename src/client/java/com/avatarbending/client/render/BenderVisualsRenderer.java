@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.item.WindStaffItem;
 import com.avatarbending.registry.ModAttachments;
 
 /**
@@ -79,6 +80,7 @@ public final class BenderVisualsRenderer {
 			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			AvatarVisuals.bender(pose, collector, le, pub, cam, pt, self);
+			if (pub.visual(WindStaffItem.GLIDE_VISUAL) != 0 && le.isFallFlying()) GliderVisuals.render(pose, collector, le, cam, pt);
 		}
 		double now = level.getGameTime() + (double) pt;
 		shockwaves(pose, collector, now, cam);

@@ -135,6 +135,9 @@ block/deepslate_bricks/step2
 block/deepslate_bricks/step3
 block/deepslate_bricks/step4
 block/deepslate_bricks/step5
+block/enchantment_table/enchant1
+block/enchantment_table/enchant2
+block/enchantment_table/enchant3
 block/furnace/fire_crackle1
 block/furnace/fire_crackle2
 block/pointed_dripstone/drip_lava1
@@ -367,6 +370,17 @@ entity/wind_charge/wind_burst2
 entity/wind_charge/wind_burst3
 fire/fire
 fire/ignite
+fireworks/launch1
+item/armor/equip_leather1
+item/armor/equip_leather2
+item/armor/equip_leather3
+item/armor/equip_leather4
+item/armor/equip_leather5
+item/armor/equip_leather6
+item/bottle/fill1
+item/bottle/fill2
+item/bottle/fill3
+item/bottle/fill4
 item/bucket/empty1
 item/bucket/empty2
 item/bucket/empty3
@@ -398,6 +412,9 @@ item/bucket/fill_powder_snow2
 item/bucket/fillsulfurcube1
 item/bucket/fillsulfurcube2
 item/bucket/fillsulfurcube3
+item/bundle/insert1
+item/bundle/insert2
+item/bundle/insert3
 item/crossbow/loading_end
 item/crossbow/loading_middle1
 item/crossbow/loading_middle2

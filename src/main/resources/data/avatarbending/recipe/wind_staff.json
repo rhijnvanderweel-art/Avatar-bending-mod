@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " WF",
+    " SW",
+    "S  "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "W": "minecraft:orange_wool",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "avatarbending:wind_staff",
+    "count": 1
+  }
+}

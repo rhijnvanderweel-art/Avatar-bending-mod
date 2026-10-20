@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.Bender;
+import com.avatarbending.combat.Modifiers;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.BendingConfig;
@@ -78,6 +79,7 @@ public class AirProjectile extends BendingEffectEntity {
 		p.damage = damage;
 		p.knockback = knockback;
 		p.knockbackUp = knockbackUp;
+		range *= Modifiers.range(owner, def); // the wind staff
 		p.range = range;
 		p.maxLife = (int) Math.ceil(range / Math.max(0.1, speed)) + 5;
 		p.setPos(pos.x, pos.y, pos.z);

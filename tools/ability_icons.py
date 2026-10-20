@@ -116,6 +116,15 @@ def _(c, m, l):
     c.line([(11, 10.5), (13.5, 11)], l, 0.8)
 
 
+@glyph("air.staff_slash")
+def _(c, m, l):
+    # the staff across the tile and a blade of wind leaving its tip
+    c.line([(2.5, 13.5), (9.5, 6.5)], l, 1.3)
+    outer = c.arc_points(9, 14, 9, -120, -20, 20)
+    inner = c.arc_points(9, 16, 8.2, -25, -115, 20)
+    c.poly(outer + inner, fill=m)
+
+
 @glyph("air.stomp_burst")
 def _(c, m, l):
     c.poly([(6, 1.5), (10, 1.5), (10, 5.5), (12.5, 5.5), (8, 10), (3.5, 5.5), (6, 5.5)], fill=m)

@@ -49,6 +49,11 @@ public record AbilityDef(String id, Element element, SubElement sub, int number,
 		EMPTIES
 	}
 
+	/** An ability that comes from an item (the wind staff's slash), not from the skill tree. */
+	public boolean isItem() {
+		return number == 0 && activation != ActivationType.PASSIVE;
+	}
+
 	public boolean isPassive() {
 		return activation == ActivationType.PASSIVE;
 	}

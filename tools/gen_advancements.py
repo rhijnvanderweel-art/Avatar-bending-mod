@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src/main/resources/data/avatarbending"
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
 NS = "avatarbending"
-ACTIVE_PHASE = 9
+ACTIVE_PHASE = 10
 
 TASK, GOAL, CHALLENGE = "task", "goal", "challenge"
 

@@ -1,5 +1,5 @@
 {
-  "parent": "avatarbending:bending/choose_your_path",
+  "parent": "avatarbending:bending/ancient_knowledge",
   "display": {
     "icon": {
       "id": "avatarbending:achievement_icon",

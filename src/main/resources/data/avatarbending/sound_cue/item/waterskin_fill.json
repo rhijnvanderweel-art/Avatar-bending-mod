@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "item.waterskin_fill",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "item.v_bottle_fill",
+      "volume": 0.7,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

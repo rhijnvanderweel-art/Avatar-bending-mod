@@ -1,0 +1,181 @@
+{
+  "_comment": "Wind staff weapon mode: a wide horizontal sweep of the staff, back from left to right; the blade of air leaves at 'release'. Arms stay attached to the shoulders while the torso twists. Rotations in degrees, t in ticks.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "attach_arms": true,
+  "events": {
+    "release": 4
+  },
+  "cues": {
+    "release": "air.staff_slash"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -80,
+          -50,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -82,
+          -35.0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -86,
+          55,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -80,
+          57.75,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -35,
+          -20.0,
+          -10
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -30,
+          22.0,
+          -10
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          -17.5,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          4,
+          24.75,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          10.0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          0,
+          -11.0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -20,
+          -25.0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -25,
+          27.5,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

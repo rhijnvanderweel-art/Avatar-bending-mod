@@ -72,6 +72,12 @@
   "seconds": 0.6
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/staff_slash.ogg",
+  "category": "Air",
+  "description": "Wind staff slash: a fast, wide cut of air",
+  "seconds": 0.4
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/air/stomp.ogg",
   "category": "Air",
   "description": "Stomp Burst: deep foot thump and blast of air",
@@ -478,6 +484,66 @@
   "category": "Fire",
   "description": "Flame Stream ignition: rising whoosh into a roar",
   "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg",
+  "category": "Items",
+  "description": "The scroll refuses: a dull low tone and paper rustle",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_learn.ogg",
+  "category": "Items",
+  "description": "A technique learned: a warm rising chime with a breath",
+  "seconds": 2.62
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_open.ogg",
+  "category": "Items",
+  "description": "A scroll unrolled: dry paper rustle",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_boost.ogg",
+  "category": "Items",
+  "description": "Wind staff boost: a strong gust thrown behind",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_equip.ogg",
+  "category": "Items",
+  "description": "Wind staff taken in hand: a light wooden swish",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_glide_loop.ogg",
+  "category": "Items",
+  "description": "Gliding: steady wind over the glider cloth (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_glide_start.ogg",
+  "category": "Items",
+  "description": "Glider snaps open: a cloth snap and a rising rush of wind",
+  "seconds": 0.83
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/waterskin_draw.ogg",
+  "category": "Items",
+  "description": "Waterskin uncorked: a soft pop and a slosh",
+  "seconds": 0.49
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/waterskin_empty.ogg",
+  "category": "Items",
+  "description": "Waterskin empties: a last gurgle and a hollow flap",
+  "seconds": 0.43
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/waterskin_fill.ogg",
+  "category": "Items",
+  "description": "Waterskin refilled: water gurgling into a leather bag",
+  "seconds": 0.9
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/lightning/charge.ogg",

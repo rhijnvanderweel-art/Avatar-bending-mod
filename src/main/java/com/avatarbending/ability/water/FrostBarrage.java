@@ -50,7 +50,7 @@ public final class FrostBarrage extends ActiveAbility {
 		left = c.i("spikes");
 		big = c.f("spikeSize") >= 1.5f;
 		playAnim("water/frost_barrage_on");
-		WaterDraw.draw(bender, entity().position().add(0, entity().getBbHeight() * 0.7, 0));
+		WaterDraw.draw(bender, def, entity().position().add(0, entity().getBbHeight() * 0.7, 0));
 		updateVisual();
 	}
 

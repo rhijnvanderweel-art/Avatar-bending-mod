@@ -19,6 +19,7 @@ public final class AirAbilities {
 		AbilityRegistry.register(AbilityImpl.of(Abilities.WIND_SPHERE, WindSphere::new));
 		AbilityRegistry.register(new AbilityImpl(Abilities.SKY_TEMPEST, AirChecks::onGround, SkyTempest::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.TAILWIND, Tailwind::new));
+		AbilityRegistry.register(AbilityImpl.of(Abilities.STAFF_SLASH, StaffSlash::new));
 		WindSpheres.init();
 	}
 }

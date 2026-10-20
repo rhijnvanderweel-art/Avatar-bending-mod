@@ -1052,6 +1052,95 @@ def blood_loop():
     return s.loopable(s.mix((heartbeat(3.0, 60), 1.0, 0), (drone, 0.4, 0)), 0.2)
 
 
+# =================================================================== items
+
+def slosh(dur, density=9.0):
+    """Water moving in a bag: soft low bubbles with a wet band of noise."""
+    n = int(dur * s.SR)
+    out = np.zeros(n)
+    rng = np.random.default_rng(int(dur * 1000) + int(density))
+    for _ in range(int(dur * density)):
+        start = int(rng.uniform(0, max(1, n - 3000)))
+        f = rng.uniform(180, 420)
+        d = rng.uniform(0.03, 0.08)
+        b = s.osc(d, f, f * 1.6, "sine") * s.env_exp(d, 0.003, d * 0.4)
+        out[start:start + len(b)] += b[: n - start] * rng.uniform(0.3, 0.8)
+    wet = s.bandpass(s.white(dur), 300, 1500) * s.env_swell(dur, 0.4, 1.4) * 0.25
+    return out + wet
+
+
+@sound("item/waterskin_fill", "Items", "Waterskin refilled: water gurgling into a leather bag")
+def item_waterskin_fill():
+    return s.fade(s.lowpass(s.mix((slosh(0.9, 16), 1.0, 0)), 2500))
+
+
+@sound("item/waterskin_draw", "Items", "Waterskin uncorked: a soft pop and a slosh")
+def item_waterskin_draw():
+    pop = s.osc(0.06, 900, 400, "sine") * s.env_exp(0.06, 0.001, 0.015)
+    return s.fade(s.mix((pop, 0.8, 0), (s.lowpass(slosh(0.45, 10), 2200), 0.8, 0.04)))
+
+
+@sound("item/waterskin_empty", "Items", "Waterskin empties: a last gurgle and a hollow flap")
+def item_waterskin_empty():
+    flap = s.lowpass(s.white(0.08), 900) * s.env_exp(0.08, 0.002, 0.02)
+    return s.fade(s.mix((s.lowpass(slosh(0.4, 7), 1800), 0.7, 0), (flap, 0.6, 0.35)))
+
+
+@sound("item/staff_equip", "Items", "Wind staff taken in hand: a light wooden swish")
+def item_staff_equip():
+    knock = s.bandpass(s.white(0.05), 600, 2000) * s.env_exp(0.05, 0.001, 0.012)
+    return s.fade(s.mix((whoosh(0.3, 500, 2500, q=2.0, peak=0.4), 0.6, 0), (knock, 0.5, 0.0)))
+
+
+@sound("item/staff_glide_start", "Items", "Glider snaps open: a cloth snap and a rising rush of wind")
+def item_staff_glide_start():
+    snap = s.bandpass(s.white(0.07), 800, 4000) * s.env_exp(0.07, 0.0008, 0.015)
+    return s.fade(s.mix((snap, 1.0, 0), (snap, 0.6, 0.05), (whoosh(0.8, 300, 2800, q=1.8, peak=0.3), 0.7, 0.03)))
+
+
+@sound("item/staff_glide_loop", "Items", "Gliding: steady wind over the glider cloth (loops)")
+def item_staff_glide_loop():
+    dur = 3.0
+    bed = wind_bed(dur, 250, 2400, 0.5, depth=0.35)
+    flutter = s.bandpass(s.white(dur), 900, 1600) * (0.5 + 0.5 * np.sin(2 * np.pi * 6 * s.t_axis(dur))) * 0.08
+    return s.loopable(s.mix((bed, 1.0, 0), (flutter, 1.0, 0)), 0.3)
+
+
+@sound("item/staff_boost", "Items", "Wind staff boost: a strong gust thrown behind")
+def item_staff_boost():
+    thump = s.lowpass(s.brown(0.3), 300) * s.env_exp(0.3, 0.002, 0.08)
+    return s.fade(s.mix((whoosh(0.6, 2500, 300, q=1.6, peak=0.15), 1.0, 0), (thump, 0.6, 0)))
+
+
+@sound("air/staff_slash", "Air", "Wind staff slash: a fast, wide cut of air")
+def air_staff_slash():
+    cut = whoosh(0.4, 600, 5000, q=2.6, peak=0.55)
+    hiss = s.highpass(s.white(0.25), 4000) * s.env_exp(0.25, 0.01, 0.07) * 0.3
+    return s.fade(s.mix((cut, 1.0, 0), (hiss, 1.0, 0.12)))
+
+
+@sound("item/scroll_open", "Items", "A scroll unrolled: dry paper rustle")
+def item_scroll_open():
+    rustle = s.bandpass(s.white(0.5), 1500, 6500) * s.env_swell(0.5, 0.3, 1.5)
+    crackle = s.crackle(0.5, 40, 0.003) * 0.3
+    return s.fade(s.mix((rustle, 0.6, 0), (s.highpass(crackle, 2000), 0.6, 0)))
+
+
+@sound("item/scroll_learn", "Items", "A technique learned: a warm rising chime with a breath")
+def item_scroll_learn():
+    notes = [392.0, 523.25, 659.25, 783.99, 1046.5]
+    parts = [(bell(1.4, f, 0.5), 0.45, k * 0.08) for k, f in enumerate(notes)]
+    breath = whoosh(1.0, 300, 2000, q=1.2, peak=0.5)
+    return s.fade(s.reverb(s.mix(*parts, (breath, 0.35, 0.0)), wet=0.35, tail=0.9))
+
+
+@sound("item/scroll_fail", "Items", "The scroll refuses: a dull low tone and paper rustle")
+def item_scroll_fail():
+    tone = s.osc(0.4, 220, 150, "tri") * s.env_exp(0.4, 0.005, 0.15)
+    rustle = s.bandpass(s.white(0.3), 1500, 5000) * s.env_exp(0.3, 0.01, 0.1)
+    return s.fade(s.mix((s.lowpass(tone, 1500), 0.7, 0), (rustle, 0.4, 0.05)))
+
+
 # =================================================================== hostile benders
 
 @sound("npc/notice", "NPC", "A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance")

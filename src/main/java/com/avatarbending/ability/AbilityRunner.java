@@ -21,6 +21,7 @@ import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.bender.SubElement;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.item.WindStaffItem;
 import com.avatarbending.net.Fx;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
@@ -134,6 +135,15 @@ public final class AbilityRunner {
 			}
 			case RIGHT_PRESS -> {
 				if (!b.fighting()) return;
+				// the wind staff: gliding, right click boosts; on the ground, the base slot slashes instead of Gust
+				if (b.player() != null && WindStaffItem.gliding(b.player())) {
+					WindStaffItem.boost(b.player());
+					return;
+				}
+				if (!sub && slot == 0 && b.player() != null && WindStaffItem.weaponMode(b.player())) {
+					tryStart(b, Abilities.STAFF_SLASH);
+					return;
+				}
 				if (!sub && slot == 0) pressBase(b, s);
 				else pressSlot(b, s, slotAbility(b, sub, slot), sneaking);
 			}
@@ -227,6 +237,7 @@ public final class AbilityRunner {
 
 	public static boolean isUnlocked(Bender b, AbilityDef def) {
 		if (def.isSub()) return b.hasSub(def.sub());
+		if (def.isItem()) return true; // the item itself is the requirement
 		ServerPlayer p = b.player();
 		if (p == null) return true;
 		return Benders.data(p).isUnlocked(def.id());

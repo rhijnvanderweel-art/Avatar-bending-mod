@@ -48,7 +48,7 @@ final class CrashingWave extends ChargedAbility {
 		LivingEntity e = entity();
 		// "jump right before using it": in the air when the button goes down (or see unleash)
 		ride = airborne(e);
-		WaterDraw.draw(bender, e.position().add(lookFlat().scale(1.2)).add(0, 0.6, 0));
+		WaterDraw.draw(bender, def, e.position().add(lookFlat().scale(1.2)).add(0, 0.6, 0));
 		super.onStart();
 		setVisual(1);
 	}

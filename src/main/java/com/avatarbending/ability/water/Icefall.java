@@ -37,7 +37,7 @@ final class Icefall extends ActiveAbility {
 		ConfigTree.Section c = cfg();
 		Vec3 feet = entity().position();
 		Vec3 hang = feet.add(lookFlat().scale(c.d("forward"))).add(0, c.d("riseHeight"), 0);
-		Vec3 from = WaterDraw.source(bender);
+		Vec3 from = WaterDraw.source(bender, def);
 		int spikes = c.i("spikes");
 		float size = c.f("spikeSize");
 		WaterBlob.raise(bender, def, harmless(), from, hang, c.i("riseTicks"), c.i("hangTicks"), spikes == 1 ? size : 1.2f + spikes * 0.15f,

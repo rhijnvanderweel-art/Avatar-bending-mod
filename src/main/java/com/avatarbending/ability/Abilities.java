@@ -32,6 +32,8 @@ public final class Abilities {
 	public static final AbilityDef WIND_SPHERE = slot("air.wind_sphere", Element.AIR, 7, ActivationType.TOGGLE, false, WaterskinUse.NONE);
 	public static final AbilityDef SKY_TEMPEST = slot("air.sky_tempest", Element.AIR, 8, ActivationType.TAP, false, WaterskinUse.NONE);
 	public static final AbilityDef TAILWIND = slot("air.tailwind", Element.AIR, 9, ActivationType.TAP, false, WaterskinUse.NONE);
+	/** Wind staff weapon mode: not in the skill tree or hotbar; used with the staff in hand (see WindStaffItem). */
+	public static final AbilityDef STAFF_SLASH = item("air.staff_slash", Element.AIR);
 
 	// ---------------------------------------------------------------- water
 	public static final AbilityDef WATER_BOND = passive("water.water_bond", Element.WATER);
@@ -95,6 +97,13 @@ public final class Abilities {
 	private static AbilityDef sub(String id, SubElement sub, int number, ActivationType activation) {
 		AbilityDef def = register(new AbilityDef(id, sub.parent(), sub, number, activation, BaseInput.NONE, false, false, WaterskinUse.NONE));
 		BY_SUB.computeIfAbsent(sub, s -> new ArrayList<>()).add(def);
+		return def;
+	}
+
+	/** An ability that comes from an item: number 0, never in an element's list, always "unlocked". */
+	private static AbilityDef item(String id, Element element) {
+		AbilityDef def = new AbilityDef(id, element, null, 0, ActivationType.TAP, BaseInput.NONE, false, false, WaterskinUse.NONE);
+		BY_ID.put(def.id(), def);
 		return def;
 	}
 

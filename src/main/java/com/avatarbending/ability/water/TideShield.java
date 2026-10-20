@@ -88,7 +88,7 @@ final class TideShield extends ActiveAbility {
 	@Override
 	protected void onStart() {
 		playAnim("water/tide_shield_start");
-		WaterDraw.draw(bender, center());
+		WaterDraw.draw(bender, def, center());
 	}
 
 	@Override

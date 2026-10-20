@@ -25,6 +25,7 @@ import com.avatarbending.client.fx.AvatarClientFx;
 import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.fx.EarthClientFx;
 import com.avatarbending.client.fx.FireClientFx;
+import com.avatarbending.client.fx.GliderClientFx;
 import com.avatarbending.client.fx.FireParticle;
 import com.avatarbending.client.fx.WaterClientFx;
 import com.avatarbending.client.fx.WaterParticle;
@@ -97,6 +98,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(DustClouds::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(WaterClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(AvatarClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(GliderClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(LocalRestraint::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");

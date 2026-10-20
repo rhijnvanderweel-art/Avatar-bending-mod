@@ -130,6 +130,14 @@
   "combat": {
     "fluidKnockbackCompensation": 2.2
   },
+  "items": {
+    "windStaff": {
+      "boostStrength": 0.9,
+      "boostCooldownTicks": 30,
+      "airDamageMultiplier": 1.25,
+      "airRangeMultiplier": 1.4
+    }
+  },
   "npc": {
     "health": 24.0,
     "speed": 0.3,
@@ -275,6 +283,17 @@
         "radius": 24.0,
         "withBonus": 0.8,
         "againstPenalty": 0.55
+      },
+      "staff_slash": {
+        "_comment": "Wind staff, weapon mode: right click on the base slot with the staff in hand (fighting mode) throws a long blade of air instead of Gust. Short cooldown, long range, good knockback. Range is before the staff's air range bonus.",
+        "cooldown": 14,
+        "staminaCost": 6.0,
+        "damage": 5.0,
+        "width": 2.4,
+        "speed": 2.0,
+        "range": 22.0,
+        "knockback": 1.1,
+        "knockbackUp": 0.2
       }
     },
     "water": {

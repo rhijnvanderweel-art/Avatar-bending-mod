@@ -49,7 +49,7 @@ final class WaterWhip extends ActiveAbility {
 	@Override
 	protected void onStart() {
 		playAnim("water/water_whip_on");
-		WaterDraw.draw(bender, handPos(0.4));
+		WaterDraw.draw(bender, def, handPos(0.4));
 		setVisual(cfg().b("bothArms") ? 2 : 1);
 	}
 

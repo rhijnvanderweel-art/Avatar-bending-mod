@@ -2311,6 +2311,198 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.v_hit"
   },
+  "item.waterskin_equip": {
+    "sounds": [
+      {
+        "name": "minecraft:item/armor/equip_leather1",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather2",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather3",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather4",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather5",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_equip"
+  },
+  "item.waterskin_fill": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/waterskin_fill",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_fill"
+  },
+  "item.waterskin_draw": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/waterskin_draw",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_draw"
+  },
+  "item.waterskin_empty": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/waterskin_empty",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_empty"
+  },
+  "item.v_bottle_fill": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bottle/fill1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/bottle/fill2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/bottle/fill3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/bottle/fill4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_bottle_fill"
+  },
+  "item.staff_equip": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_equip",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_equip"
+  },
+  "item.staff_glide_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_glide_start",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_glide_start"
+  },
+  "item.staff_glide_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_glide_loop",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_glide_loop"
+  },
+  "item.staff_boost": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_boost",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_boost"
+  },
+  "item.v_firework": {
+    "sounds": [
+      {
+        "name": "minecraft:fireworks/launch1",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_firework"
+  },
+  "air.staff_slash": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/staff_slash",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.staff_slash"
+  },
+  "item.scroll_open": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/scroll_open",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.scroll_open"
+  },
+  "item.scroll_learn": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/scroll_learn",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.scroll_learn"
+  },
+  "item.scroll_fail": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/scroll_fail",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.scroll_fail"
+  },
+  "item.v_enchant": {
+    "sounds": [
+      {
+        "name": "minecraft:block/enchantment_table/enchant1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/enchantment_table/enchant2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/enchantment_table/enchant3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_enchant"
+  },
+  "item.v_bundle": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bundle/insert1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bundle/insert2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bundle/insert3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_bundle"
+  },
   "dialogue.blip": {
     "sounds": [
       {

@@ -5,6 +5,11 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/air/glider.png",
+  "category": "Items",
+  "description": "Open wind staff glider (128x64, GliderVisuals model)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/wind.png",
   "category": "Effects",
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
@@ -33,6 +38,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png",
   "category": "Effects",
   "description": "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/equipment/humanoid/waterskin.png",
+  "category": "Items",
+  "description": "Waterskin worn in the chest slot (strap and bag, humanoid armour layout)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/fire/fire.png",
@@ -163,6 +173,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.staff_slash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png",
@@ -735,6 +750,11 @@
   "description": "Spawn egg of the air bender"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/bloodbending_scroll.png",
+  "category": "Items",
+  "description": "Bloodbending scroll icon"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/earth_bender_spawn_egg.png",
   "category": "Items",
   "description": "Spawn egg of the earth bender"
@@ -750,9 +770,39 @@
   "description": "Spawn egg of the fire nation soldier"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/firebending_scroll.png",
+  "category": "Items",
+  "description": "Firebending scroll icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png",
+  "category": "Items",
+  "description": "Lightning scroll icon"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png",
   "category": "Items",
   "description": "Spawn egg of the water bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/waterskin.png",
+  "category": "Items",
+  "description": "Waterskin (empty) icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/waterskin_full.png",
+  "category": "Items",
+  "description": "Waterskin (full) icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/wind_staff.png",
+  "category": "Items",
+  "description": "Wind staff flat icon (inventory, hotbar, ground)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/wind_staff_model.png",
+  "category": "Items",
+  "description": "Texture atlas of the wind staff's 3D in-hand model (models/item/wind_staff_in_hand.json)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png",

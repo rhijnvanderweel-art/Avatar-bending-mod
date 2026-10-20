@@ -44,6 +44,7 @@ import com.avatarbending.combat.FallGuard;
 import com.avatarbending.combat.Hover;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
+import com.avatarbending.item.WindStaffItem;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.sound.BendingSounds;
@@ -107,6 +108,7 @@ public final class ServerEvents {
 			FallGuard.forget(player.getUUID());
 			Passives.forget(player.getUUID());
 			Npcs.forget(player.getUUID());
+			WindStaffItem.forget(player.getUUID());
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
@@ -173,6 +175,7 @@ public final class ServerEvents {
 			Stamina.tick(b);
 			Passives.tick(p, b);
 			AvatarState.tick(p);
+			WindStaffItem.tick(p);
 			b.runtime().expireCooldowns(p.level().getGameTime());
 			ServerNetworking.syncRuntime(p, false);
 		}

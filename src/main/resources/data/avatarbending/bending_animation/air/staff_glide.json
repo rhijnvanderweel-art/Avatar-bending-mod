@@ -1,0 +1,88 @@
+{
+  "_comment": "Gliding on the wind staff: lying along the view (vanilla glide pose), both arms reach up from the back to hold the open glider, swaying a little. Positive x swings an arm backwards, which points up while the body lies face down. Loops. Rotations in degrees, t in ticks.",
+  "length": 40,
+  "layer": "upper",
+  "loop": true,
+  "blend_in": 6,
+  "blend_out": 6,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          104,
+          0,
+          18
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          100,
+          0,
+          22
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          104,
+          0,
+          18
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          104,
+          0,
+          -18
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          100,
+          0,
+          -22
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          104,
+          0,
+          -18
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          -8,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          -8,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}
