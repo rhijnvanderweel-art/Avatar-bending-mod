@@ -276,7 +276,8 @@ public final class BendingCommands {
 	/**
 	 * Runs a real ability on the player in a loop, harmless (no damage, knockback, cost, cooldown or exp): holds and
 	 * charges are released after {@code debug.animtestHoldTicks}, toggles switched off after
-	 * {@code debug.animtestToggleTicks} (toggles that attack with left click strike every 9 ticks meanwhile), then it
+	 * {@code debug.animtestToggleTicks} (toggles that attack with left click strike every 9 ticks meanwhile, Frost Barrage
+	 * fires its spikes), then it
 	 * starts again after the usual gap.
 	 */
 	private static void loopAbility(ServerPlayer p, AbilityDef def, int token) {
@@ -297,6 +298,14 @@ public final class BendingCommands {
 							if (a.ended()) return;
 							AbilityRunner.debugInput(a, InputAction.LEFT_PRESS);
 							AbilityRunner.debugInput(a, InputAction.LEFT_RELEASE);
+						});
+					}
+				}
+				if (a.wantsRightPress(false)) {
+					// toggles that fire with right click (Frost Barrage): show the shots
+					for (int t = 20; t < toggleTicks - 8; t += 22) {
+						Scheduler.later(t, () -> {
+							if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_PRESS);
 						});
 					}
 				}

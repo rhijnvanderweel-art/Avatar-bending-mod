@@ -67,7 +67,8 @@ public final class WaterSources {
 		if (level.isRainingAt(pos.above())) return true;
 		Holder<Biome> biome = level.getBiome(pos);
 		return biome.is(ConventionalBiomeTags.IS_COLD) || biome.is(ConventionalBiomeTags.IS_SNOWY)
-				|| biome.is(ConventionalBiomeTags.IS_TAIGA) || biome.is(ConventionalBiomeTags.IS_ICY);
+				|| biome.is(ConventionalBiomeTags.IS_TAIGA) || biome.is(ConventionalBiomeTags.IS_ICY)
+				|| biome.value().getBaseTemperature() <= BendingConfig.get().f("water.coldBiomeMaxTemperature");
 	}
 
 	public static boolean isSourceBlock(ServerLevel level, BlockPos pos) {

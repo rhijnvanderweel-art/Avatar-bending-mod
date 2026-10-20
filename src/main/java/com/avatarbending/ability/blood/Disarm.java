@@ -27,17 +27,22 @@ final class Disarm extends ActiveAbility {
 	@Override
 	protected void onStart() {
 		target = Bloodbending.target(bender, def.configSection());
-		if (target == null) {
+		if (target == null && !harmless()) {
 			finish(EndReason.INTERRUPTED);
 			return;
 		}
 		playAnim("blood/disarm");
+		if (target == null) return; // animtest with nobody in front: the animation only
 		Fx.send(level(), "blood.seize", target.position().add(0, target.getBbHeight() * 0.5, 0), Vec3.ZERO, 1f, target.getId());
 	}
 
 	@Override
 	protected void onEvent(String event) {
-		if (!event.equals("release") || target == null) return;
+		if (!event.equals("release")) return;
+		if (target == null) {
+			finish(EndReason.FINISHED);
+			return;
+		}
 		boolean dropped = false;
 		if (target.isAlive() && !harmless()) dropped = drop(target);
 		Fx.send(level(), "blood.disarm", target.position().add(0, target.getBbHeight() * 0.6, 0), Vec3.ZERO, 1f, target.getId());

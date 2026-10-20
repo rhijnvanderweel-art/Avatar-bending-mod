@@ -52,7 +52,9 @@ final class PuppetMaster extends ActiveAbility {
 		ConfigTree.Section c = cfg();
 		target = Bloodbending.target(bender, def.configSection());
 		if (target == null) {
-			finish(EndReason.INTERRUPTED);
+			// animtest with nobody in front: show the animation only
+			if (harmless()) playAnim("blood/puppet_master_start");
+			else finish(EndReason.INTERRUPTED);
 			return;
 		}
 		LivingEntity user = entity();
@@ -82,7 +84,11 @@ final class PuppetMaster extends ActiveAbility {
 	protected void onTick() {
 		ConfigTree.Section c = cfg();
 		LivingEntity user = entity();
-		if (target == null || !target.isAlive() || target.isRemoved() || target.level() != user.level() || age > c.i("durationTicks")
+		if (target == null) {
+			if (age > c.i("durationTicks")) finish(EndReason.FINISHED);
+			return;
+		}
+		if (!target.isAlive() || target.isRemoved() || target.level() != user.level() || age > c.i("durationTicks")
 				|| target.distanceTo(user) > c.d("maxDistance")) {
 			finish(EndReason.FINISHED);
 			return;

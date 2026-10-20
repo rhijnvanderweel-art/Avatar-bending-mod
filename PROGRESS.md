@@ -240,3 +240,47 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Stone Fists block reduces frontal hits by 70 % instead of blocking them completely (holding block would otherwise make an earthbender untouchable from the front).
 - Temporary earth replaces short plants and snow layers in its way; when it goes, the spot becomes air (the plant is not put back).
 - Dust Veil's cloud stays where it was raised (config `followsBender` makes it follow) and lasts at most 30 s.
+
+## Phase 7 — Water, full moon and bloodbending (CHECKPOINT)
+
+**Done** (build green on GitHub Actions, run RUN_PENDING; download the `avatarbending-jar` artifact from that run)
+
+- **All seven water abilities, their full-moon versions, the passive and bloodbending**, on the shared framework (players and later NPC waterbenders):
+  - *Water Bond* (passive): most water abilities need a water source within 8 blocks that you can see or reach through air (a wall in between blocks it). For water benders and water-main avatars, rain, cold biomes (taiga, snowy, icy, or a base temperature of 0.3 or less) count as a source.
+  - *Water Spout* (double jump in fighting mode in a lake, river or the sea; at least 64 connected water blocks): a spinning column of water lifts you 4 blocks above the water and you steer it with WASD, much faster than swimming. Other abilities still work up there. It never runs out; it ends when you stand still for 5 s, leave the water (it stops at the shore) or sneak. **Full moon:** anyone the column bumps into takes damage every half second.
+  - *Tide Shield* (slot 1, hold right click): a curved shield of water in front of you. From the front it stops every bending attack (lightning aside), arrows and other projectiles, sword hits and anyone walking in. Hits wear it down, fire twice as fast (it hisses with steam); worn out, it bursts. **Full moon:** bigger, lasts longer, and fire wears it no faster than anything else.
+  - *Water Whip* (toggle): water spirals up from the source around your arm. Left click lashes out (7 blocks); the lash lands after a short delay and soaks (Wet, 5 s: the target drips water for everyone). While the whip is out, no other ability works; the cooldown starts when you put it away. **Full moon:** both arms, reach 14, harder hits, strikes alternate arms, shorter cooldown.
+  - *Deep Freeze* (tap): look at a Wet creature: it freezes solid where it is, in the exact pose and animation frame it had (mid-air too), inside a block of ice. It cannot move, turn, attack, use items or bend for 5 s (fire benders 2.5 s). Fire bending on the ice melts it early. Looking at water instead freezes a patch with a radius of 7 into ice that melts away by itself. Not Wet: it fails with a message. 60 s cooldown. **Full moon:** only the target needs to be Wet; everyone within 4 blocks of it is frozen too, all in one big block of ice; the next hit on any of them shatters it and deals double damage to all of them ("Chill Out").
+  - *Crashing Wave* (charge): water gathers around you; released, a wave rolls forward along the ground. A longer charge makes it wider (3–7 blocks), taller, faster, stronger and longer-reaching. Everyone it reaches is swept along until it has rolled out. Jump just before pressing to ride on top of it. A wall in its way stops it: the wave rears up, smashes against it and collapses. It puts out fires and quenches fire attacks. **Full moon:** charges twice as long; at full charge the water flashes and the wave is huge (12 wide, 5.5 tall, 44 blocks), hurts every half second, only a big wall stops it, and if you ride it, it turns where you look.
+  - *Icefall* (tap): water rises from the source to 6 blocks up and 5 ahead (a ring of frost marks the spot below for everyone), hangs there and freezes into six spikes that smash down onto the spot. **Full moon:** one huge spike.
+  - *Frost Barrage* (toggle): seven ice spikes float around your chest and head, all pointing where you look. Right click fires one, fast, at most one per second; sneak + right click puts the barrage away and the spikes that are left drop to the ground, lie there and melt. **Full moon:** three big spikes that also soak (Wet 8 s).
+  - *Puppet Master* (bloodbending, sub hotbar, full moon only): look at a player or mob (16 blocks): for 8 s your WASD and jump walk them, relative to where you look, while you stand still; they cannot move by themselves, turn, attack or bend. Red strings run from your hands to them. Afterwards you are burned out for 45 s ("Strings Attached" when it is a mob).
+  - *Disarm* (bloodbending, sub hotbar, full moon only): look at a player or mob: their hand jerks open and they drop what they hold. 20 s burn-out.
+- **Water against fire**: water hits put out burning targets; water abilities put out fire blocks they pass and quench fireballs and fire slashes in their way, with a puff and hiss of steam; fire melts Deep Freeze ice (and, from phase 5, frosted ice).
+- **Freezing and bloodbending on every client**: the frozen creature's walk cycle, turn, swing and bending animation stop on the frame they froze in; a frozen or controlled player's own keys and mouse do nothing (the bloodbender's keys walk them instead), and the server also blocks their attacks, item use, block breaking and bending. Frozen players in the air are held up without the server kicking them for flying.
+- **3D visuals**: flowing see-through water (original texture with caustic light lines, lit by the world) for the spout column, the curling wave with foam, the shield dome, the whip sleeve and lash, water streams flowing from the source to the hands, Icefall's wobbling water; see-through ice for spikes and frozen blocks; glowing red bloodbending strings. Particles: droplets, spray, steam, ice shards, snowflakes, blood motes. Wet creatures drip (the effect's own particles).
+- **24 animations** (`data/avatarbending/bending_animation/water/` and `blood/`): water-bending forms with flowing arm circles, wind-up and release frames; start → loop → end for the spout, the shield, the whip, the barrage and Puppet Master; whip lashes and barrage shots on the overlay channel.
+- **Sounds**: 40 synthesized water and bloodbending placeholders plus 14 vanilla layers (splashes, swimming, buckets, bubble columns, dolphin splash, glass, amethyst, powder snow, snow steps, warden heartbeat, going under water) in 32 cues; loops for the spout, the wave, the shield, the whip, the barrage, the charging wave, Icefall's water and Puppet Master. See `SOUNDS.md`.
+- **Achievements**: "Chill Out" (freeze a creature), "Moonlit" (use a full-moon ability) and "Strings Attached" (Puppet Master on a mob) are active.
+- `animtest` also shows Frost Barrage's shots, and Puppet Master and Disarm without a target in front. `/bending debug moon force` makes it a full moon (for the full-moon versions and bloodbending); animtest then shows the full-moon versions.
+- Config: every number in `abilities.water.*`, `abilities.blood.*`, plus `water.extinguishBurning`, `water.extinguishFireBlocks`, `water.fireProjectilesQuenched`, `water.coldBiomeMaxTemperature` (now used).
+
+**Animations:** all 24 water and bloodbending animations — implemented, not visually verified.
+
+**Sounds:** all water and bloodbending sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- The waterskin (a portable source) comes with the items in phase 10; Hama's scroll (bloodbending for water benders) too; until then `/max @s` as a water bender teaches bloodbending.
+- The avatar's moon advantage from the spirit oasis comes in phase 11; water benders and water-main avatars have it built in.
+- Puppet Master on another player: Minecraft lets each player's own game move them, so the controlled player's game applies the bloodbender's keys. A modified client could ignore that; the server still stops them from attacking, using items and bending.
+- Everything was written against the 26.3 API and compiles; I could not run the game, so the riding, the frozen poses and the input lock are untested.
+
+**Deviations**
+
+- Frost Barrage is put away with sneak + right click, because right click fires (the spec gives both jobs to the same button).
+- Deep Freeze only works on Wet targets, as specified; looking at water freezes it (frosted ice that melts back, also with griefing off, since nothing is destroyed).
+- A normal (not full-moon) freeze is not broken by hits; only the full-moon block of ice shatters on the next hit.
+- Crashing Wave is a moving wave of water drawn in 3D, not water blocks: it never floods anything.
+- Water Spout's column is 4 blocks tall (config `height`).
+- Bloodbending works on every creature except armour stands (undead and golems too), as the spec does not limit it.

@@ -90,7 +90,6 @@
   "world": {
     "noonCenterTime": 6000,
     "noonWindow": 1000,
-    "fullMoonPhase": 0,
     "bendingGriefing": true,
     "blockChangesPerTick": 256,
     "tempLight": {
@@ -337,7 +336,6 @@
         "cooldown": 200,
         "staminaCost": 14.0,
         "maxChargeTicks": 40,
-        "minChargeTicks": 6,
         "widthMin": 3.0,
         "widthMax": 7.0,
         "heightMin": 1.5,
@@ -353,7 +351,6 @@
         "hitInterval": 0,
         "carryStrength": 0.85,
         "wallTolerance": 3,
-        "rideJumpWindowTicks": 12,
         "steerable": false,
         "steerDegreesPerTick": 0.0,
         "fullChargeBonus": false,
@@ -390,7 +387,6 @@
         "damage": 5.0,
         "hitRadius": 1.2,
         "knockback": 0.35,
-        "breaksBlocks": false,
         "fullMoon": {
           "_comment": "Icefall (Full Moon): one huge spike instead of several small ones.",
           "spikes": 1,

@@ -217,3 +217,51 @@ Setup: creative world with cheats, `/element @s earth`, `/max @s` (all earth abi
 - `earth/sky_crash`: arms reach to the sky, body arches back, then the arms pull down hard with a crouch exactly when the boulder is called.
 - `earth/earth_wave_start` → `_loop` → `_end`: a stamp into a surfer's stance (side-on, knees bent, arms out), bobbing with the wave, a hop off at the end.
 - First person: the right arm movement is visible but small for every ability; the stone gauntlet sits on the fist.
+
+## Phase 7 — Water, full moon and bloodbending (CHECKPOINT)
+
+Setup: creative world with cheats, stand next to a lake or the sea (at least 64 connected water blocks; a river works too). `/element @s water`, `/max @s` (all water abilities and, for now, bloodbending), `R`. Targets: `/summon zombie ~ ~ ~6 {NoAI:1b}`; for the shield: `/summon skeleton ~ ~ ~8` (it shoots you) or a second player. Full moon: `/bending debug moon force` (`/bending debug moon auto` back to the real moon). Bloodbending lives in the sub-element hotbar: `↑` to switch to it, `←`/`→` for Puppet Master / Disarm, `↓` back. Several checks need the target to be Wet first: hit it with the Water Whip.
+
+- [ ] **Water Bond**: walk 20 blocks away from any water in a plains biome: most water abilities fail with "No water in reach.". Stand behind a wall from the lake: they fail too. `/weather rain` or go to a snowy/taiga biome: they work without a lake.
+- [ ] **Water Spout** (in fighting mode, double jump while swimming in the lake): a spinning water column lifts you 4 blocks above the surface; WASD steers it, much faster than swimming; you look like you are standing on it (not sitting). Other abilities (whip, barrage) work up there. Stand still for 5 s, sneak, or steer onto land: the column falls back into the water and you drop in. Try it in a 2x2 pool: it fails with "This water is too small …". Try it on land: "… needs a lake, river or the sea under you". No "flying is not enabled" kick.
+- [ ] **Tide Shield** (slot 1, hold right click): water flows from the lake to your hands and a curved shield of water forms in front of you. Skeleton arrows stop at it (front only; from behind they hit), the zombie (with AI) cannot walk through it, a second player's Fireball or sword hit from the front does nothing to you and the shield hisses and steams on fire. Many hits: it looks worn and finally bursts with a splash. Release: it splashes down.
+- [ ] **Water Whip** (toggle): water spirals up your right arm (also in first person). Left click: the lash flies out and hits the zombie at up to 7 blocks a moment later; the zombie drips water (Wet). While it is out, the other slots do nothing. Burning zombie (`/summon zombie ~ ~ ~6 {NoAI:1b,Fire:200s}`): the lash puts the fire out with steam. Toggle off: the water falls from your arm; the cooldown starts now.
+- [ ] **Deep Freeze** (tap, looking at the Wet zombie): it freezes in a block of ice in the exact pose it had (arms out, mid-step); a zombie with AI stops walking and turning for 5 s, then thaws with ice shards. Not Wet: "The target must be soaked (Wet) to freeze it.". Looking at the lake surface: a patch of 7 around the spot turns to ice that melts away by itself. "Chill Out" when you freeze something. A fire bender (player B) hitting the ice with fire melts it early.
+- [ ] **Crashing Wave** (hold right click to charge, release): water gathers around you (it flashes at full charge); a wave rolls forward along the ground, short charge narrow and small, full charge 7 wide and taller. The zombie is swept along with it until it rolls out. Jump, then release: you ride on top of the wave. Wall in front (`/fill` a 3-high stone wall 8 blocks away): the wave rears up, smashes against it and collapses. Over a campfire / fire blocks (`/fill ~ ~ ~ ~3 ~ ~3 fire` on netherrack): the fire is put out with steam.
+- [ ] **Icefall** (tap): water rises from the lake to a spot 6 above and 5 ahead, a frost ring appears on the ground below, the water hangs and freezes into six spikes that smash down: the zombie on the ring takes damage, ice shards scatter, the spikes melt away. Without a lake in reach: "No water in reach.".
+- [ ] **Frost Barrage** (toggle): seven ice spikes float around your chest and head, all pointing where you look while you turn. Right click: one spike flies where you look, fast (one per second at most); it sticks in the zombie or the ground and melts. Sneak + right click: the barrage is put away and the spikes that are left drop, lie on the ground and melt.
+- [ ] **Full moon** (`/bending debug moon force`; "Moonlit" on the first full-moon ability):
+  - [ ] Spout: running into the zombie hurts it every half second.
+  - [ ] Shield: bigger, fire wears it no faster than other hits.
+  - [ ] Whip: a whip on both arms, reach 14, the strikes alternate arms.
+  - [ ] Deep Freeze: only the target needs to be Wet; summon three zombies next to each other, freeze one: all three are frozen together in one big block of ice. Hit one: the ice shatters and all three take double damage.
+  - [ ] Crashing Wave: takes twice as long to charge; at full charge the wave is huge (12 wide), hurts every half second and only a big wall stops it; ride it and look left/right: it turns.
+  - [ ] Icefall: one huge spike. Frost Barrage: three big spikes that also make the target Wet.
+- [ ] **Puppet Master** (full moon, sub slot 1): look at the zombie with AI: red strings from your hands to it; for 8 s your WASD and jump walk it (forward = away from you in the direction you look) while you cannot move; it does not walk, turn or attack on its own. "Strings Attached". Afterwards bloodbending is burned out for 45 s. Without full moon (`/bending debug moon auto` in the day): "… only works under a full moon.". Nothing in front: the animation plays, nothing happens.
+- [ ] **Disarm** (full moon, sub slot 2): look at a zombie holding a sword (`/summon zombie ~ ~ ~4 {NoAI:1b,HandItems:[{id:"iron_sword",count:1},{}]}`; if that NBT format does not work, use player B): its hand jerks open and the sword drops in front of it. 20 s burn-out.
+- [ ] **Water against fire**: a second player's Fireball or Fire Slash that flies into Crashing Wave or Tide Shield goes out with a hiss of steam.
+- [ ] **Leftovers**: freeze the lake surface with Deep Freeze and quit right away; reload: the ice still melts away (it is frosted ice). Frozen while the server stops (on a server: B freezes A in mid-air, then stop the server): after the restart A can move and is not stuck flying.
+- [ ] `/bending debug animtest water.frost_barrage` shows the barrage forming, two shots and putting it away; every other water id loops too; with `/bending debug moon force` the full-moon versions play; `animtest blood.puppet_master` / `blood.disarm` play without a target.
+
+**2 players**
+
+- [ ] Player B sees and hears every water ability of player A: the spout under A (A standing on it, the column moving smoothly), the shield, the whip sleeve and lashes, the frost ring and spikes of Icefall, the barrage around A's head pointing where A looks, the rolling wave with A riding it, the water streams from the lake to A's hands.
+- [ ] **Freeze B**: A whips B (B drips water), then Deep Freeze on B: B sees themselves frozen in ice; B's keys and mouse do nothing (no walking, turning, jumping, attacking, using items, breaking blocks, bending) for 5 s (2.5 s if B is a fire bender); A sees B in the ice in the exact pose B had, also when B was in the air or sprinting; nobody is kicked. A third player who fire-bends at the ice melts it early.
+- [ ] **Puppet Master on B** (full moon): B cannot move or turn; A's WASD walk B, B sees their own view move with it; B cannot attack, use items or bend; A sees red strings to B. After 8 s B can move again.
+- [ ] **Disarm B**: B holds a sword; A disarms: B's hand drops the sword, B sees the arm jerk; A sees the same.
+- [ ] B joins while A rides the spout, holds the shield, has the whip out or the barrage up, or while someone is frozen: B sees it right away.
+- [ ] B (air bender) holds Wind Sphere; A's whip / barrage hit the sphere like other attacks.
+
+**Animation review** (third person front, side, back; also as seen by player B; slow down with `/bending debug slowmo 0.25` + `animtest`)
+
+- `water/water_spout_start` → `_loop` → `_end`: arms sweep up from low at the sides as the column rises; held: arms out to the sides, balancing, knees slightly bent, a slow sway; end: arms drop as the column collapses.
+- `water/tide_shield_start` → `_loop` → `_end`: both arms draw a big circle in front and push palms forward; held: palms forward, braced, the body slightly turned; end: arms drop down and out (the shield splashes).
+- `water/water_whip_on` → `_loop` (+ `_strike_r`, `_strike_l`) → `_off`: the right hand circles up from the hip as the water climbs the arm; held: the arm loose at the side, the hand making small circles; strike: a cracking overhand lash with the body turning into it; full moon: the left arm strikes too; off: a flick that throws the water off.
+- `water/deep_freeze`: both hands pull in to the chest and thrust out with fingers spread, a sharp stop (the "freeze" moment) when the target freezes.
+- `water/crashing_wave_charge` → `_release`: a deep crouch with both arms gathering in wide circles (it builds while held); release: both arms push forward and up, the body rising out of the crouch.
+- `water/icefall`: both arms lift slowly from low to overhead (the water rising), hold, then pull down hard together when the spikes drop.
+- `water/frost_barrage_on` → `_loop` (+ `_fire_r`, `_fire_l`) → `_off`: hands circle up around the chest; held: hands ready at the chest; shots: a quick alternating palm thrust; off: hands open and drop (the spikes fall).
+- `blood/puppet_master_start` → `_loop` → `_end`: hands come up with clawed, tense fingers; held: fingers twitching like pulling strings, the body hunched, slight trembling; end: the hands release and fall.
+- `blood/disarm`: one clawed hand jerks sharply to the side.
+- Frozen creatures: any walk cycle, swing and bending pose stop on the frame they froze in (also for player B).
+- First person: the right arm movement is visible but small for every ability; the whip sleeve sits on the arm.
