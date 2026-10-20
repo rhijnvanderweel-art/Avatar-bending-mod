@@ -23,6 +23,7 @@ import com.avatarbending.combat.Hover;
 import com.avatarbending.mixin.MobAccess;
 import com.avatarbending.net.Fx;
 import com.avatarbending.sound.BendingSounds;
+import com.avatarbending.util.Motion;
 import com.avatarbending.water.WaterCombat;
 
 /**
@@ -94,8 +95,7 @@ public final class Freezes {
 		if (hover) Hover.start(e);
 		FROZEN.put(e.getUUID(), new Frozen(e, until, group, multiplier, hover));
 		Restraints.restrain(e, Restraints.Kind.FROZEN, ticks);
-		e.setDeltaMovement(Vec3.ZERO);
-		e.hurtMarked = true;
+		Motion.set(e, Vec3.ZERO);
 		e.clearFire();
 		if (e instanceof Mob mob) {
 			mob.getNavigation().stop();
