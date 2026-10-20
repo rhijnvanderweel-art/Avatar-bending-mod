@@ -318,7 +318,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 7 playtest round 3 (requests)
 
-**Done** (build green on GitHub Actions, run RUN_PENDING)
+**Done** (build green on GitHub Actions, run #82)
 
 - **Official element symbols**: the Air, Fire, Water and Earth symbols you sent are now the element symbols everywhere (element selection cards, the HUD medallion, the skill tree, the mod icon), as pixel art: coloured lines on a cream ground like the printed symbols (air golden, fire red, water blue, earth green), 32x32 and a 16x16 version for small places. The avatar symbol shows the four together.
 - **Element selection**: picking a card washes the whole screen in that element's colour (air golden, water blue, fire red, earth green, avatar light blue), fading in and blending when you switch cards; hovering a card gives a light hint of its colour first.
