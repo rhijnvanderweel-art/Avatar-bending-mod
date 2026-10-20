@@ -229,6 +229,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Water against earth (earth walls stopping water waves) is automatic once water exists (phase 7): the wall is made of real blocks.
 - Stone Fists in first person: the gauntlet is drawn on the visible (right) arm only, like vanilla's first-person hand.
 - The dust fog, hidden name tags and the outline are drawn on each client from the synced cloud; I could not check them on a real screen.
+- An explosion (TNT, a creeper) that hits a Stone Wall breaks those blocks like normal stone and drops them. Pistons cannot move them.
+- Fixed after a code review of this phase: Earth Wave now hits for players too (it only did for NPCs), name tags really hide in the dust, armour wear and fist blocking only count hits that land (not every tick in lava or sand), the fist block no longer stops falling or fire damage, Rising Pillar starts on slabs, paths and farmland and steps past flowers and torches, the boulder flies to the crosshair, only one boulder exists at a time, abilities end cleanly when you change dimension, Vortex Beam and Twister are stopped by walls.
 
 **Deviations**
 

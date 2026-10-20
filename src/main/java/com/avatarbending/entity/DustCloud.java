@@ -58,9 +58,20 @@ public class DustCloud extends BendingEffectEntity {
 		return this.entityData.get(VISIBILITY);
 	}
 
+	/** Client: own tick count when the dispersal started (the synced value is the server's tick count). */
+	private int clientDisperseStart = -1;
+
+	@Override
+	public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+		super.onSyncedDataUpdated(accessor);
+		if (DISPERSING.equals(accessor) && level().isClientSide()) {
+			clientDisperseStart = this.entityData.get(DISPERSING) < 0 ? -1 : tickCount;
+		}
+	}
+
 	/** Ticks since the cloud started dispersing, or -1 while it stands. */
 	public int dispersing() {
-		int start = this.entityData.get(DISPERSING);
+		int start = level().isClientSide() ? clientDisperseStart : this.entityData.get(DISPERSING);
 		return start < 0 ? -1 : tickCount - start;
 	}
 

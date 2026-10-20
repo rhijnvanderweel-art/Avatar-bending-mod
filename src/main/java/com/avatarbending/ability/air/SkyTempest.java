@@ -8,8 +8,8 @@ import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
-import com.avatarbending.bender.Benders;
 import com.avatarbending.combat.FallGuard;
+import com.avatarbending.combat.Hover;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.util.Motion;
@@ -21,15 +21,12 @@ import com.avatarbending.util.Motion;
  * mid-hover); other entities through no-gravity. Landing afterwards causes no fall damage.
  */
 public final class SkyTempest extends ActiveAbility {
-	static final String FLIGHT_FLAG = "sky_tempest_flight";
 	private enum Phase { WINDUP, RISING, HOVER }
 
 	private Phase phase = Phase.WINDUP;
 	private double lastY;
 	private int phaseAge;
 	private int slices;
-	private boolean grantedFlight;
-	private float savedFlySpeed;
 
 	SkyTempest(Bender bender) {
 		super(bender, Abilities.SKY_TEMPEST);
@@ -94,7 +91,7 @@ public final class SkyTempest extends ActiveAbility {
 					finish(EndReason.FINISHED);
 					return;
 				}
-				if (e instanceof ServerPlayer p && grantedFlight && !p.getAbilities().flying) {
+				if (Hover.droppedOut(e)) {
 					finish(EndReason.INTERRUPTED); // the player stopped flying (double jump): let them fall
 					return;
 				}
@@ -113,20 +110,7 @@ public final class SkyTempest extends ActiveAbility {
 		Motion.set(e, Vec3.ZERO);
 		playAnim("air/sky_tempest_loop");
 		setVisual(1);
-		if (e instanceof ServerPlayer p) {
-			var abilities = p.getAbilities();
-			if (!abilities.mayfly) {
-				abilities.mayfly = true;
-				grantedFlight = true;
-				Benders.data(p).setStat(FLIGHT_FLAG, 1);
-			}
-			savedFlySpeed = abilities.getFlyingSpeed();
-			abilities.flying = true;
-			abilities.setFlyingSpeed(0f);
-			p.onUpdateAbilities();
-		} else {
-			e.setNoGravity(true);
-		}
+		Hover.start(e);
 	}
 
 	private void fireSlice() {
@@ -140,31 +124,11 @@ public final class SkyTempest extends ActiveAbility {
 	protected void onEnd(EndReason reason) {
 		LivingEntity e = entity();
 		if (phase == Phase.HOVER) {
-			if (e instanceof ServerPlayer p) {
-				restoreFlight(p, grantedFlight, savedFlySpeed);
-			} else {
-				e.setNoGravity(false);
-			}
+			Hover.stop(e);
 			stopAnim("lower");
 			playAnim("air/sky_tempest_end");
 			cue("air.tempest_end");
 		}
 		if (phase != Phase.WINDUP) FallGuard.grant(e, cfg().i("fallImmunityTicks"));
-	}
-
-	static void restoreFlight(ServerPlayer p, boolean removeMayfly, float flySpeed) {
-		var abilities = p.getAbilities();
-		if (removeMayfly && !p.isCreative() && !p.isSpectator()) {
-			abilities.mayfly = false;
-			abilities.flying = false;
-		}
-		abilities.setFlyingSpeed(flySpeed > 0 ? flySpeed : 0.05f);
-		p.onUpdateAbilities();
-		Benders.data(p).setStat(FLIGHT_FLAG, 0);
-	}
-
-	/** On join: undo a hover flight left over from a server stop in the middle of Sky Tempest. */
-	public static void repairFlight(ServerPlayer p) {
-		if (Benders.data(p).stat(FLIGHT_FLAG) > 0) restoreFlight(p, true, 0.05f);
 	}
 }

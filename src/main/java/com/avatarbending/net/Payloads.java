@@ -308,6 +308,26 @@ public final class Payloads {
 	}
 
 	/**
+	 * Puppet Master: the bloodbender's movement keys for the player they control, sent every tick while it lasts.
+	 * {@code keys} packs forward/back/left/right/jump bits; {@code yaw} is where the controller looks.
+	 */
+	public record Puppet(boolean active, float yaw, int keys) implements CustomPacketPayload {
+		public static final Type<Puppet> TYPE = newType("puppet");
+		public static final int FORWARD = 1, BACK = 2, LEFT = 4, RIGHT = 8, JUMP = 16;
+		public static final StreamCodec<RegistryFriendlyByteBuf, Puppet> CODEC = StreamCodec.of(
+				(buf, p) -> {
+					buf.writeBoolean(p.active);
+					buf.writeFloat(p.yaw);
+					buf.writeByte(p.keys);
+				}, buf -> new Puppet(buf.readBoolean(), buf.readFloat(), buf.readByte()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/**
 	 * A visual effect burst for every nearby client: particles and short-lived visuals that are not entities.
 	 * Each client scales it by its own effect-quality setting.
 	 */

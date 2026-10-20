@@ -9,8 +9,8 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Damage reductions from abilities that soften every hit, not just bending (Stone Armor, blocking with Stone Fists).
- * Applied at the very start of {@code LivingEntity.hurtServer} (see LivingEntityMixin), so vanilla and bending damage
- * are both reduced. Damage that ignores invulnerability (void, /kill) is never touched.
+ * Applied at the start of {@code LivingEntity.actuallyHurt} (see LivingEntityMixin): only for hits that land, vanilla
+ * and bending alike. Damage that ignores invulnerability (void, /kill) is never touched.
  */
 public final class DamageReducers {
 	/** Returns the damage left after this reducer. */

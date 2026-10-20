@@ -6,7 +6,9 @@ import java.util.List;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Abilities;
@@ -63,12 +65,14 @@ final class VortexBeam extends ActiveAbility {
 				double along = center.subtract(eye).dot(dir);
 				if (along < 0 || along > range) continue;
 				if (center.distanceTo(eye.add(dir.scale(along))) > radius + e.getBbWidth() * 0.5) continue;
+				if (blocked(eye, center)) continue; // walls (a Stone Wall too) stop the beam
 				caught.add(e);
 				if (caught.size() >= c.i("maxTargets")) break;
 			}
 		}
 		double hold = c.d("holdDistance");
 		double speed = c.d("pullSpeed");
+		caught.removeIf(e -> blocked(eye, e.position().add(0, e.getBbHeight() * 0.5, 0)));
 		for (Entity e : caught) {
 			Vec3 center = e.position().add(0, e.getBbHeight() * 0.5, 0);
 			double dist = Math.max(hold, center.distanceTo(eye) - speed);
@@ -79,6 +83,11 @@ final class VortexBeam extends ActiveAbility {
 			Motion.set(e, v);
 			e.resetFallDistance();
 		}
+	}
+
+	private boolean blocked(Vec3 eye, Vec3 to) {
+		return level().clip(new ClipContext(eye, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity())).getType()
+				!= HitResult.Type.MISS;
 	}
 
 	@Override

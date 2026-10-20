@@ -49,6 +49,7 @@ public final class ServerNetworking {
 		s2c.registerLarge(Payloads.Config.TYPE, Payloads.Config.CODEC, 1 << 23);
 		s2c.register(Payloads.OpenScreen.TYPE, Payloads.OpenScreen.CODEC);
 		s2c.register(Payloads.Fx.TYPE, Payloads.Fx.CODEC);
+		s2c.register(Payloads.Puppet.TYPE, Payloads.Puppet.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.ChooseElement.TYPE, (p, ctx) -> {
 			Element e;

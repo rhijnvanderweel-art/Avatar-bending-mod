@@ -77,7 +77,10 @@ final class StoneFists extends ActiveAbility {
 			return;
 		}
 		if (leftDown && !blocking && age - pressedAt >= HOLD_TO_BLOCK_TICKS) startBlocking();
-		if (blocking && !harmless() && !spend(c.f("blockStaminaPerTick"))) stopBlocking();
+		if (blocking && !harmless() && !spend(c.f("blockStaminaPerTick"))) {
+			leftDown = false; // out of stamina: the guard drops until the button is pressed again
+			stopBlocking();
+		}
 	}
 
 	private void startBlocking() {

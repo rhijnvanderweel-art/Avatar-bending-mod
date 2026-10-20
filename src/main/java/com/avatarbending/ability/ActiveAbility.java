@@ -30,6 +30,8 @@ import com.avatarbending.sound.BendingSounds;
 public abstract class ActiveAbility {
 	protected final Bender bender;
 	protected final AbilityDef def;
+	/** The level the ability started in; it ends when the bender changes dimension, and cleans up here. */
+	private final ServerLevel startLevel;
 	/** Ticks since start. */
 	protected int age;
 	/** Full-moon (water + MOON advantage) or noon (Inferno Blast + SUN advantage) variant active for this use. */
@@ -52,6 +54,7 @@ public abstract class ActiveAbility {
 	protected ActiveAbility(Bender bender, AbilityDef def) {
 		this.bender = bender;
 		this.def = def;
+		this.startLevel = bender.level();
 	}
 
 	// ------------------------------------------------------------------ hooks for subclasses
@@ -118,8 +121,14 @@ public abstract class ActiveAbility {
 		return bender.entity();
 	}
 
+	/** The level this use of the ability happens in (where it started, even if the bender has since left it). */
 	protected ServerLevel level() {
-		return bender.level();
+		return startLevel;
+	}
+
+	/** True once the bender is in another level than the one the ability started in. */
+	final boolean levelChanged() {
+		return bender.entity().level() != startLevel;
 	}
 
 	/** Where effects leave the bender: eye height, a little in front. */

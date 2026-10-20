@@ -47,10 +47,10 @@ public final class EarthGuards {
 		return amount;
 	}
 
-	/** True if the hit comes from in front of the target (or has no position: then it counts as blocked too). */
+	/** True if the hit comes from in front of the target. Damage without a source position (falling, fire, drowning) is never blocked. */
 	private static boolean fromFront(LivingEntity target, DamageSource source) {
 		Vec3 from = source.getSourcePosition();
-		if (from == null) return true;
+		if (from == null) return false;
 		Vec3 to = from.subtract(target.getEyePosition());
 		Vec3 look = target.getLookAngle();
 		return to.lengthSqr() < 1e-4 || new Vec3(to.x, 0, to.z).normalize().dot(new Vec3(look.x, 0, look.z).normalize()) > 0.1;

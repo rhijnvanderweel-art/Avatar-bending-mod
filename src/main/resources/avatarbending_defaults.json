@@ -104,10 +104,14 @@
     "lightsPerSourceTicks": 4
   },
   "water": {
+    "_comment": "Water bending in general. Sources: still water blocks within sourceRange that you can see or reach through air (rain and cold biomes count as a source for water benders). Wet: the soaked status from water hits (Deep Freeze needs it).",
     "sourceRange": 8,
     "spoutMinBodySize": 64,
     "coldBiomeMaxTemperature": 0.3,
-    "airSearchLimit": 1500
+    "airSearchLimit": 1500,
+    "extinguishBurning": true,
+    "extinguishFireBlocks": true,
+    "fireProjectilesQuenched": true
   },
   "animation": {
     "maxArmPitchDegrees": 200.0,
@@ -237,6 +241,211 @@
         "radius": 24.0,
         "withBonus": 0.8,
         "againstPenalty": 0.55
+      }
+    },
+    "water": {
+      "water_spout": {
+        "_comment": "Water 1: double jump while fighting in a big body of water (at least water.spoutMinBodySize connected source blocks). A spinning column of water carries you above the water: steer with WASD, much faster than swimming; other abilities still work. It never runs out, but ends when you stand still for stillTicks, leave the water or sneak.",
+        "cooldown": 60,
+        "staminaCost": 6.0,
+        "staminaPerSecond": 0.0,
+        "height": 4.0,
+        "speed": 0.55,
+        "acceleration": 0.08,
+        "stillTicks": 100,
+        "stillSpeed": 0.04,
+        "maxWaterDepthSearch": 6,
+        "damage": 0.0,
+        "hitInterval": 10,
+        "hitRadius": 1.2,
+        "knockback": 0.0,
+        "fullMoon": {
+          "_comment": "Water Spout (Full Moon): the same, but anyone the column bumps into takes damage every hitInterval ticks.",
+          "damage": 2.0,
+          "knockback": 0.35
+        }
+      },
+      "tide_shield": {
+        "_comment": "Water 2: hold right click (base slot). A curved shield of water in front of you blocks every bending attack, projectile and creature from the front. Hits wear it down (fire twice as fast); it bursts when worn out.",
+        "cooldown": 60,
+        "staminaCost": 6.0,
+        "staminaPerTick": 0.12,
+        "maxTicks": 160,
+        "distance": 1.4,
+        "radius": 1.6,
+        "health": 30.0,
+        "fireWearMultiplier": 2.0,
+        "frontDegrees": 75.0,
+        "pushStrength": 0.5,
+        "extinguish": true,
+        "fullMoon": {
+          "_comment": "Tide Shield (Full Moon): bigger, lasts longer and wears down from fire like from anything else.",
+          "radius": 2.4,
+          "health": 55.0,
+          "maxTicks": 260,
+          "fireWearMultiplier": 1.0,
+          "staminaPerTick": 0.1
+        }
+      },
+      "water_whip": {
+        "_comment": "Water 3: toggle. Pull a whip of water from a source; left click lashes out after a short delay. Hits soak the target (Wet). While it is on, no other ability can be used. Cooldown after it is put away.",
+        "cooldown": 120,
+        "staminaCost": 8.0,
+        "staminaPerSecond": 0.3,
+        "strikeCost": 1.5,
+        "damage": 4.0,
+        "reach": 7.0,
+        "hitRadius": 0.9,
+        "strikeDelayTicks": 5,
+        "strikeTicks": 12,
+        "knockback": 0.45,
+        "knockbackUp": 0.15,
+        "wetSeconds": 5.0,
+        "maxTicks": 1200,
+        "bothArms": false,
+        "fullMoon": {
+          "_comment": "Water Whip (Full Moon): both arms are covered in water, the reach is twice as long, strikes alternate arms (faster) and hit harder; shorter cooldown.",
+          "cooldown": 60,
+          "damage": 6.5,
+          "reach": 14.0,
+          "strikeTicks": 7,
+          "bothArms": true
+        }
+      },
+      "deep_freeze": {
+        "_comment": "Water 4: tap. Look at a Wet target to freeze it solid where it stands (frozen mid-move, cannot act); fire benders thaw sooner. Look at water instead to freeze a big patch of it (radius waterRadius) into ice that melts away by itself.",
+        "cooldown": 1200,
+        "staminaCost": 16.0,
+        "range": 16.0,
+        "aimDegrees": 6.0,
+        "freezeTicks": 100,
+        "fireBenderFreezeTicks": 50,
+        "waterRadius": 7,
+        "spreadRadius": 0.0,
+        "damageMultiplier": 1.0,
+        "fullMoon": {
+          "_comment": "Deep Freeze (Full Moon): one Wet target is enough: everyone within spreadRadius of it is frozen too, all in one big block of ice. The next hit on any of them shatters it and deals damageMultiplier x the damage to all of them.",
+          "spreadRadius": 4.0,
+          "damageMultiplier": 2.0,
+          "freezeTicks": 120,
+          "cooldown": 1400
+        }
+      },
+      "crashing_wave": {
+        "_comment": "Water 5: charge. Release to send a wave rolling forward along the ground; a longer charge makes it bigger, faster and stronger. It carries everyone it hits with it until it has rolled out. Jump just before pressing to ride on top of it. Walls stop it (it smashes against them).",
+        "cooldown": 200,
+        "staminaCost": 14.0,
+        "maxChargeTicks": 40,
+        "minChargeTicks": 6,
+        "widthMin": 3.0,
+        "widthMax": 7.0,
+        "heightMin": 1.5,
+        "heightMax": 3.0,
+        "speedMin": 0.45,
+        "speedMax": 0.75,
+        "rangeMin": 12.0,
+        "rangeMax": 24.0,
+        "damageMin": 3.0,
+        "damageMax": 7.0,
+        "knockbackMin": 0.6,
+        "knockbackMax": 1.4,
+        "hitInterval": 0,
+        "carryStrength": 0.85,
+        "wallTolerance": 3,
+        "rideJumpWindowTicks": 12,
+        "steerable": false,
+        "steerDegreesPerTick": 0.0,
+        "fullChargeBonus": false,
+        "fullMoon": {
+          "_comment": "Crashing Wave (Full Moon): charges longer; a full charge flashes and summons a huge wave that rolls further, lasts longer and hurts every hitInterval ticks. Jump before pressing to ride it and steer it where you look. Only a big wall stops it.",
+          "maxChargeTicks": 80,
+          "widthMax": 12.0,
+          "heightMax": 5.5,
+          "speedMax": 0.85,
+          "rangeMax": 44.0,
+          "damageMax": 4.0,
+          "knockbackMax": 1.8,
+          "hitInterval": 10,
+          "wallTolerance": 8,
+          "steerable": true,
+          "steerDegreesPerTick": 4.0,
+          "fullChargeBonus": true,
+          "cooldown": 320,
+          "staminaCost": 20.0
+        }
+      },
+      "icefall": {
+        "_comment": "Water 6: tap. Water rises from a source to riseHeight blocks up and forward blocks ahead, hangs there, freezes into ice spikes and smashes down onto the spot below.",
+        "cooldown": 240,
+        "staminaCost": 16.0,
+        "riseHeight": 6.0,
+        "forward": 5.0,
+        "riseTicks": 16,
+        "hangTicks": 24,
+        "spikes": 6,
+        "spread": 2.2,
+        "spikeSize": 1.0,
+        "fallSpeed": 1.2,
+        "damage": 5.0,
+        "hitRadius": 1.2,
+        "knockback": 0.35,
+        "breaksBlocks": false,
+        "fullMoon": {
+          "_comment": "Icefall (Full Moon): one huge spike instead of several small ones.",
+          "spikes": 1,
+          "spread": 0.0,
+          "spikeSize": 3.2,
+          "damage": 14.0,
+          "hitRadius": 3.2,
+          "knockback": 0.9,
+          "cooldown": 320
+        }
+      },
+      "frost_barrage": {
+        "_comment": "Water 7: toggle. Seven ice spikes float around your chest and head, pointing where you look. Right click fires one (sneak + right click puts the barrage away); at most one every fireCooldownTicks. Spikes left when it ends fall to the ground and melt.",
+        "cooldown": 300,
+        "staminaCost": 14.0,
+        "staminaPerSecond": 0.25,
+        "spikes": 7,
+        "spikeSize": 1.0,
+        "fireCooldownTicks": 20,
+        "speed": 2.6,
+        "range": 40.0,
+        "damage": 4.5,
+        "knockback": 0.35,
+        "wetSeconds": 0.0,
+        "groundTicks": 100,
+        "maxTicks": 1200,
+        "fullMoon": {
+          "_comment": "Frost Barrage (Full Moon): three big spikes instead of seven small ones; hits also soak the target for 8 seconds.",
+          "spikes": 3,
+          "spikeSize": 1.9,
+          "damage": 9.0,
+          "knockback": 0.7,
+          "wetSeconds": 8.0
+        }
+      }
+    },
+    "blood": {
+      "puppet_master": {
+        "_comment": "Bloodbending 1 (sub hotbar, only during a full moon): look at a player or mob within range to take control of their body for durationTicks: WASD and jump move them (relative to where you look), while you stand still. Afterwards you are burned out for burnOutTicks.",
+        "cooldown": 0,
+        "staminaCost": 10.0,
+        "range": 16.0,
+        "aimDegrees": 6.0,
+        "durationTicks": 160,
+        "burnOutTicks": 900,
+        "moveSpeed": 0.21,
+        "jumpStrength": 0.42,
+        "maxDistance": 24.0
+      },
+      "disarm": {
+        "_comment": "Bloodbending 2 (sub hotbar, only during a full moon): look at a player or mob within range: their hand twitches open and they drop what they hold. Afterwards you are burned out for burnOutTicks.",
+        "cooldown": 0,
+        "staminaCost": 6.0,
+        "range": 16.0,
+        "aimDegrees": 6.0,
+        "burnOutTicks": 400
       }
     },
     "fire": {

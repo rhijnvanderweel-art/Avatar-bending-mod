@@ -17,7 +17,6 @@ import net.minecraft.world.damagesource.DamageTypes;
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
-import com.avatarbending.ability.air.SkyTempest;
 import com.avatarbending.ability.air.WindSpheres;
 import com.avatarbending.ability.earth.EarthGuards;
 import com.avatarbending.ability.fire.FlameGuards;
@@ -32,6 +31,7 @@ import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.combat.FallGuard;
+import com.avatarbending.combat.Hover;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.net.ServerNetworking;
@@ -80,7 +80,7 @@ public final class ServerEvents {
 				!(level instanceof ServerLevel sl && TempBlocks.brokenByPlayer(sl, pos)));
 
 		ServerPlayerEvents.JOIN.register(player -> {
-			SkyTempest.repairFlight(player);
+			Hover.repair(player);
 			ServerNetworking.sendInitialState(player);
 			if (!Benders.data(player).hasElement()) {
 				player.sendSystemMessage(Component.translatable("message.avatarbending.choose_hint"));

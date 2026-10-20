@@ -10,10 +10,14 @@ import net.minecraft.world.entity.LivingEntity;
 
 import com.avatarbending.combat.DamageReducers;
 
-/** Stone Armor and Stone Fists blocking reduce every incoming hit, vanilla or bending (see {@link DamageReducers}). */
+/**
+ * Stone Armor, Stone Fists blocking and the full-moon ice reduce or change every hit, vanilla or bending (see
+ * {@link DamageReducers}). Hooked into {@code actuallyHurt}, which only runs for hits that land (after invulnerability
+ * frames, fire resistance, shields and Fabric's damage events), so armour wear and block effects match real hits.
+ */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
-	@ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
+	@ModifyVariable(method = "actuallyHurt", at = @At("HEAD"), argsOnly = true)
 	private float avatarbending$reduceDamage(float amount, ServerLevel level, DamageSource source) {
 		return DamageReducers.apply((LivingEntity) (Object) this, source, amount);
 	}

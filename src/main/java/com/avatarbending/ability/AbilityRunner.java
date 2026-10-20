@@ -318,7 +318,8 @@ public final class AbilityRunner {
 		else if (Restraints.isRestrained(b.entity())) forced = EndReason.RESTRAINED;
 		else if (!b.fighting() && b.player() != null) forced = EndReason.LEFT_FIGHTING;
 		for (ActiveAbility a : new ArrayList<>(s.active.values())) {
-			if (forced != null && !(a.debug && forced == EndReason.LEFT_FIGHTING)) a.finish(forced);
+			if (a.levelChanged()) a.finish(EndReason.INTERRUPTED);
+			else if (forced != null && !(a.debug && forced == EndReason.LEFT_FIGHTING)) a.finish(forced);
 			else a.tick();
 		}
 		cleanup(s);

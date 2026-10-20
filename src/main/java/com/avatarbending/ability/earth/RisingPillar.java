@@ -51,8 +51,9 @@ final class RisingPillar extends ActiveAbility {
 	protected void onStart() {
 		ConfigTree.Section c = cfg();
 		ServerLevel level = level();
-		BlockPos feet = entity().blockPosition();
-		BlockPos ground = EarthCombat.groundBelow(level, feet.below(entity().onGround() ? 1 : 0), c.i("groundSearch"));
+		// the block the feet stand in or on (also slabs, paths and farmland, which are lower than a full block)
+		Vec3 at = entity().position();
+		BlockPos ground = EarthCombat.groundBelow(level, BlockPos.containing(at.x, at.y - 0.01, at.z), c.i("groundSearch"));
 		if (ground == null) {
 			finish(EndReason.FINISHED);
 			return;
@@ -106,7 +107,8 @@ final class RisingPillar extends ActiveAbility {
 			for (int dz = 0; dz <= 1; dz++) layer.add(new BlockPos(base.getX() + dx, y, base.getZ() + dz));
 		}
 		for (BlockPos p : layer) {
-			if (!TempBlocks.canPlace(level, p)) return false; // something solid above
+			// a solid block above is the ceiling; small things in one column (a flower, a torch) only leave a gap there
+			if (!TempBlocks.canPlace(level, p) && level.getBlockState(p).isSolid()) return false;
 		}
 		AABB space = new AABB(base.getX(), y, base.getZ(), base.getX() + 2, y + 1, base.getZ() + 2);
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, space.inflate(0, 0.2, 0))) {

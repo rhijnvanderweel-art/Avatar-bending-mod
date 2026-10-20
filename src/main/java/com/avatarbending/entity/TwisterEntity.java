@@ -75,7 +75,14 @@ public class TwisterEntity extends BendingEffectEntity {
 			return;
 		}
 		Vec3 next = position().add(getDeltaMovement());
-		setPos(next.x, groundY(level, next), next.z);
+		double ny = groundY(level, next);
+		if (ny - getY() > 1.5) {
+			// a wall (a Stone Wall too): the twister cannot climb it and keeps spinning where it is
+			setDeltaMovement(Vec3.ZERO);
+			next = position();
+			ny = getY();
+		}
+		setPos(next.x, ny, next.z);
 
 		double pullRadius = cfg.d("pullRadius");
 		double inner = cfg.d("innerRadius");

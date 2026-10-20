@@ -4,9 +4,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.Aim;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
@@ -73,15 +75,33 @@ final class BoulderThrow extends ActiveAbility {
 		cue("earth.boulder_throw");
 		Bender owner = bender;
 		boolean harmless = harmless();
-		boulder.launch(look(), c.d("speed"), c.d("range"), (at, direct) -> impact(owner, harmless, c, at, direct));
+		boulder.launch(aimFrom(boulder.position(), c.d("range")), c.d("speed"), c.d("range"),
+				(at, direct) -> impact(owner, harmless, c, at, direct));
 		fired(false);
-		startCooldown();
-		finish(EndReason.FINISHED);
+	}
+
+	/**
+	 * Direction from the boulder to what the crosshair points at (the first creature or block on the sight line), so
+	 * the boulder flies exactly where the bender looks even though it starts beside their eyes.
+	 */
+	private Vec3 aimFrom(Vec3 from, double range) {
+		LivingEntity user = entity();
+		Vec3 eye = user.getEyePosition();
+		Vec3 point = eye.add(look().scale(range));
+		BlockHitResult block = Aim.block(user, range, false);
+		if (block != null) point = block.getLocation();
+		LivingEntity target = Aim.entity(user, range, 2.0, e -> true);
+		if (target != null) {
+			Vec3 center = target.position().add(0, target.getBbHeight() * 0.5, 0);
+			if (center.distanceToSqr(eye) < point.distanceToSqr(eye)) point = center;
+		}
+		Vec3 dir = point.subtract(from);
+		return dir.lengthSqr() < 0.25 ? look() : dir.normalize();
 	}
 
 	/** The thrown boulder shatters: a direct hit takes the full blow, a few blocks where it lands break. */
 	private void impact(Bender owner, boolean harmless, ConfigTree.Section c, Vec3 at, LivingEntity direct) {
-		ServerLevel level = owner.level();
+		ServerLevel level = level();
 		Fx.send(level, "earth.shatter", at, Vec3.ZERO, c.f("size"), 0);
 		BendingSounds.play(level, at, "earth.boulder_impact", 1f);
 		if (direct != null) {
@@ -111,7 +131,8 @@ final class BoulderThrow extends ActiveAbility {
 			if (age > 30) finish(EndReason.FINISHED);
 			return;
 		}
-		if (!thrown && (boulder.isRemoved() || !boulder.floating())) finish(EndReason.FINISHED);
+		// one boulder at a time: the ability (and so the cooldown) waits until the thrown boulder has landed too
+		if (thrown ? boulder.isRemoved() : boulder.isRemoved() || !boulder.floating()) finish(EndReason.FINISHED);
 	}
 
 	@Override
@@ -119,7 +140,7 @@ final class BoulderThrow extends ActiveAbility {
 		if (!thrown) {
 			if (boulder != null && !boulder.isRemoved()) boulder.sink();
 			if (boulder != null) fired(false);
-			startCooldown();
 		}
+		startCooldown();
 	}
 }

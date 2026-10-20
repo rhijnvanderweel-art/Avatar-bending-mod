@@ -32,6 +32,8 @@ final class EarthWave extends ActiveAbility {
 	private static final Identifier STEP = AvatarBending.id("earth_wave_step");
 	private final Map<UUID, Integer> lastHit = new HashMap<>();
 	private boolean hitAny;
+	/** Position last tick: players move on their client, so the server sees their motion only as position changes. */
+	private Vec3 lastPos;
 
 	EarthWave(Bender bender) {
 		super(bender, Abilities.EARTH_WAVE);
@@ -69,9 +71,11 @@ final class EarthWave extends ActiveAbility {
 			return;
 		}
 		FallGuard.grant(user, 30);
-		Vec3 motion = user.getDeltaMovement();
-		Vec3 flat = new Vec3(motion.x, 0, motion.z);
-		if (flat.lengthSqr() < 0.004) return;
+		Vec3 now = user.position();
+		Vec3 moved = lastPos == null ? Vec3.ZERO : now.subtract(lastPos);
+		lastPos = now;
+		Vec3 flat = new Vec3(moved.x, 0, moved.z);
+		if (flat.lengthSqr() < 0.004) return; // standing still: the wave only rolls (and hits) while moving
 		Vec3 dir = flat.normalize();
 		Vec3 front = user.position().add(dir.scale(1.1));
 		AABB box = new AABB(front, front).inflate(1.0, 1.2, 1.0).move(0, 0.8, 0);

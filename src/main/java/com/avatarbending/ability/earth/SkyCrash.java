@@ -49,22 +49,22 @@ final class SkyCrash extends ActiveAbility {
 		Vec3 target = aim.getType() == HitResult.Type.MISS ? eye.add(look().scale(c.d("targetRange"))) : aim.getLocation();
 		BlockPos ground = EarthCombat.groundBelow(level, BlockPos.containing(target), 48);
 		if (ground != null) target = new Vec3(target.x, ground.getY() + 1.0, target.z);
-		Fx.send(level, "earth.target", target, Vec3.ZERO, c.f("radius"), 0);
+		Fx.sendAlsoTo(level, bender.player(), "earth.target", target, Vec3.ZERO, c.f("radius"), 0);
 		Bender owner = bender;
 		boolean harmless = harmless();
 		AbilityDef ability = def;
 		EarthBoulder.drop(bender, def, harmless, target.add(0, c.d("dropHeight"), 0), c.f("size"), c.d("fallSpeed"),
-				(at, direct) -> crash(owner, ability, harmless, c, at, direct));
+				(at, direct) -> crash(level, owner, ability, harmless, c, at, direct));
 		fired(false);
 		startCooldown();
 		finish(EndReason.FINISHED);
 	}
 
 	/** Impact: direct hit, knockback ring, dust and crater. */
-	static void crash(Bender owner, AbilityDef def, boolean harmless, ConfigTree.Section c, Vec3 at, LivingEntity direct) {
-		ServerLevel level = owner.level();
+	static void crash(ServerLevel level, Bender owner, AbilityDef def, boolean harmless, ConfigTree.Section c, Vec3 at,
+			LivingEntity direct) {
 		double radius = c.d("radius");
-		Fx.send(level, "earth.crash", at, Vec3.ZERO, (float) radius, 0);
+		Fx.sendAlsoTo(level, owner.player(), "earth.crash", at, Vec3.ZERO, (float) radius, 0);
 		BendingSounds.play(level, at, "earth.sky_crash", 1f);
 		boolean hitAny = false;
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(radius),
