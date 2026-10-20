@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec2;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.fx.AirClientFx;
 import com.avatarbending.client.fx.AirParticle;
@@ -68,6 +69,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			FightingInput.tick(mc);
 			PoseLayer.tick();
+			ScooterRide.tick(mc);
 			BendingConfig.saveIfDirty();
 		});
 		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, original -> (graphics, delta) -> {

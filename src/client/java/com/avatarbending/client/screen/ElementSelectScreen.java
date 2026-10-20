@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 
 import com.avatarbending.bender.Element;
 import com.avatarbending.client.gui.Sprites;
@@ -23,6 +24,10 @@ public class ElementSelectScreen extends BendingScreen {
 	private int cardW, cardH, cardY, cardX0;
 	private int descY;
 	private PixelButton confirm;
+	/** The whole screen washes over in the picked element's colour (a light hint while a card is only hovered). */
+	private float wash;
+	private int washColor = -1;
+	private long lastFrame;
 
 	public ElementSelectScreen() {
 		super(Component.translatable("screen.avatarbending.element_select.title"));
@@ -51,9 +56,48 @@ public class ElementSelectScreen extends BendingScreen {
 		return cardX0 + i * (cardW + GAP);
 	}
 
+	/** Background colour of each element's choice: air golden, water blue, fire red, earth green. */
+	private static int washOf(Element e) {
+		return switch (e) {
+			case AIR -> 0xE0A21E;
+			case WATER -> 0x1F5FD0;
+			case FIRE -> 0xC8161F;
+			case EARTH -> 0x2E8B2E;
+			case AVATAR -> 0x7FD4FF;
+		};
+	}
+
+	private void drawWash(GuiGraphicsExtractor g, Element hovered) {
+		long now = System.nanoTime() / 1_000_000L;
+		float dt = lastFrame == 0 ? 0f : Math.min(0.1f, (now - lastFrame) / 1000f);
+		lastFrame = now;
+		Element shown = picked != null ? picked : hovered;
+		float target = picked != null ? 1f : hovered != null ? 0.3f : 0f;
+		wash += (target - wash) * Math.min(1f, dt * 5f);
+		if (shown != null) {
+			int to = washOf(shown);
+			washColor = washColor < 0 ? to : Ui.lerpColor(washColor, to, Math.min(1f, dt * 7f));
+		}
+		if (wash < 0.01f || washColor < 0) return;
+		float pulse = 0.92f + 0.08f * Mth.sin(now / 600f);
+		g.fill(0, 0, this.width, this.height, Ui.alpha(washColor, 0.5f * wash * pulse));
+		// deeper towards the top and bottom edges
+		int band = Math.max(8, this.height / 7);
+		for (int k = 0; k < 3; k++) {
+			int a = Ui.alpha(Ui.shade(washColor, -0.45f), 0.16f * wash);
+			g.fill(0, 0, this.width, band * (3 - k) / 3, a);
+			g.fill(0, this.height - band * (3 - k) / 3, this.width, this.height, a);
+		}
+	}
+
 	@Override
 	protected void extractContent(GuiGraphicsExtractor g, int mx, int my, float delta) {
 		confirm.active = picked != null;
+		Element under = null;
+		for (int i = 0; i < Element.values().length; i++) {
+			if (Ui.inside(mx, my, cardX(i), cardY, cardW, cardH)) under = Element.values()[i];
+		}
+		drawWash(g, under);
 		panel(g, px, py, pw, ph);
 		g.centeredText(this.font, this.title, this.width / 2, py + 11, Ui.TEXT_GOLD);
 

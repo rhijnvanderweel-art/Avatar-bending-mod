@@ -2,8 +2,9 @@
 """Generates every placeholder texture of the mod and records it in tools/manifest_textures.json.
 
 Run from the repository root:  python3 tools/gen_textures.py
-Every output is original placeholder pixel art (nothing copied from the show or other mods) and is listed
-in ASSETS_TODO.md (rebuild it with tools/gen_assets_todo.py).
+Every output is original placeholder pixel art (nothing copied from the show or other mods), except the four element
+symbols, which the project owner asked to be the official ones (made from reference/symbols/). Everything is listed in
+ASSETS_TODO.md (rebuild it with tools/gen_assets_todo.py).
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from pixelart import Canvas, hexc, outline, save, shade  # noqa: E402
 import ability_icons  # noqa: E402
+import official_symbols  # noqa: E402
 import ui_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,84 +46,21 @@ def P(element: str, key: str, a: int = 255):
 
 
 # ---------------------------------------------------------------- element symbols (32x32)
+# The official Air, Fire, Water and Earth symbols (owner-supplied, reference/symbols/), turned into pixel art by
+# official_symbols.py; the avatar symbol puts the four together.
 
-def symbol_air(n=32) -> Image.Image:
-    c = Canvas(n, n)
-    cx = cy = n / 2
-    for k in range(3):
-        pts = c.spiral_points(cx, cy, 1.2, n * 0.42, 0.85, phase=k * 2 * math.pi / 3)
-        c.line(pts, P("air", "main"), width=2.6)
-    c.ellipse(cx - 2.2, cy - 2.2, cx + 2.2, cy + 2.2, fill=P("air", "light"))
-    img = shade(c.reduce())
-    return outline(img, hexc("#3a1d06"))
-
-
-def symbol_water(n=32) -> Image.Image:
-    c = Canvas(n, n)
-    cx, cy, r = n / 2, n / 2, n * 0.42
-    c.ellipse(cx - r, cy - r, cx + r, cy + r, fill=P("water", "main"))
-    # crescent moon in the upper half
-    c.ellipse(cx - 6, 4.5, cx + 6, 16.5, fill=P("water", "pale"))
-    c.ellipse(cx - 3.5, 2.5, cx + 8.5, 14.0, fill=P("water", "main"))
-    # three waves
-    for i, y in enumerate((18.5, 22.5, 26.0)):
-        half = r - 3 - 1.5 * i
-        xs = [cx - half + j * 0.5 for j in range(int(4 * half) + 1)]
-        c.line([(x, y + 1.3 * math.sin((x - cx) / 2.3)) for x in xs], P("water", "light"), width=1.6)
-    img = shade(c.reduce())
-    return outline(img, hexc("#0a1f45"))
-
-
-def symbol_fire(n=32) -> Image.Image:
-    c = Canvas(n, n)
-    cx = n / 2
-    flame = [(cx + 1, 1.5), (cx + 4, 8), (cx + 5, 5), (cx + 9, 11), (cx + 11, 8.5), (cx + 11.5, 17), (cx + 9, 25),
-             (cx + 4, 29.5), (cx - 4, 29.5), (cx - 9, 25), (cx - 11.5, 17), (cx - 10, 10), (cx - 7, 14), (cx - 5, 7),
-             (cx - 2, 10)]
-    c.poly(flame, fill=P("fire", "main"))
-    inner = [(cx + 1, 11), (cx + 4, 17), (cx + 6, 15), (cx + 6.5, 22), (cx + 3, 27), (cx - 3, 27), (cx - 6.5, 22), (cx - 5, 16), (cx - 2, 18)]
-    c.poly(inner, fill=P("fire", "light"))
-    c.poly([(cx + 0.5, 18), (cx + 3, 23), (cx + 1.5, 27), (cx - 1.5, 27), (cx - 3, 23)], fill=P("fire", "pale"))
-    img = shade(c.reduce())
-    return outline(img, hexc("#2a0508"))
-
-
-def symbol_earth(n=32) -> Image.Image:
-    c = Canvas(n, n)
-    cx, cy, r = n / 2, n / 2, n * 0.42
-    c.ellipse(cx - r, cy - r, cx + r, cy + r, fill=P("earth", "main"))
-    c.ellipse(cx - r + 2.5, cy - r + 2.5, cx + r - 2.5, cy + r - 2.5, fill=P("earth", "light"))
-    # trapezoid "stone" in the middle
-    c.poly([(cx - 5.5, cy - 6), (cx + 5.5, cy - 6), (cx + 8, cy + 6), (cx - 8, cy + 6)], fill=P("earth", "dark"))
-    c.poly([(cx - 3.5, cy - 3.5), (cx + 3.5, cy - 3.5), (cx + 5, cy + 3.5), (cx - 5, cy + 3.5)], fill=P("earth", "pale"))
-    img = shade(c.reduce())
-    return outline(img, hexc("#16260e"))
-
-
-def symbol_avatar(n=32) -> Image.Image:
-    c = Canvas(n, n)
-    cx, cy, r = n / 2, n / 2, n * 0.42
-    quads = [("air", -90), ("fire", 0), ("earth", 90), ("water", 180)]
-    for el, a0 in quads:
-        pts = [(cx, cy)] + c.arc_points(cx, cy, r, a0, a0 + 90, 24)
-        c.poly(pts, fill=P(el, "main"))
-    c.ellipse(cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55, fill=hexc("#22304f"))
-    c.poly([(cx, cy - 5.5), (cx + 4, cy), (cx, cy + 5.5), (cx - 4, cy)], fill=P("avatar", "light"))
-    c.poly([(cx, cy - 3), (cx + 2, cy), (cx, cy + 3), (cx - 2, cy)], fill=P("avatar", "pale"))
-    img = shade(c.reduce())
-    return outline(img, hexc("#0c1220"))
-
-
-SYMBOLS = {"air": symbol_air, "water": symbol_water, "fire": symbol_fire, "earth": symbol_earth, "avatar": symbol_avatar}
+SYMBOLS = {el: (lambda n=32, el=el: official_symbols.symbol(el, n)) for el in ("air", "water", "fire", "earth")}
+SYMBOLS["avatar"] = lambda n=32: official_symbols.avatar(n)
 
 
 def gen_element_symbols() -> None:
     for el, fn in SYMBOLS.items():
         path = TEX / f"gui/sprites/element/{el}.png"
-        save(fn(), path)
+        big = fn()
+        save(big, path)
         register(path, "Element symbols", f"32x32 {el} element symbol (element selection, skill tree header)")
         small = TEX / f"gui/sprites/element/{el}_small.png"
-        save(ability_icons.small_symbol(fn()), small)
+        save(official_symbols.small(big), small)
         register(small, "Element symbols", f"16x16 {el} element symbol (HUD badge, avatar skill tree nodes)")
 
 

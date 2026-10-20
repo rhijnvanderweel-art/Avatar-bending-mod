@@ -155,7 +155,7 @@
         "needsEmptyHand": true
       },
       "air_scooter": {
-        "_comment": "Air 3: toggle. Ride a ball of air: faster, higher jumps, no fall damage. Sneak + jump to get off.",
+        "_comment": "Air 3: toggle. Ride a ball of air, standing on top of it (ballRadius): faster, higher jumps, no fall damage. Sneak + jump to get off.",
         "cooldown": 100,
         "staminaCost": 12.0,
         "staminaPerSecond": 3.0,
@@ -163,7 +163,7 @@
         "speedBonus": 1.1,
         "jumpBonus": 0.35,
         "stepHeight": 0.6,
-        "ballRadius": 0.55
+        "ballRadius": 0.42
       },
       "gale_slash": {
         "_comment": "Air 4: charge. A horizontal blade of air; charge scales size, speed and damage.",

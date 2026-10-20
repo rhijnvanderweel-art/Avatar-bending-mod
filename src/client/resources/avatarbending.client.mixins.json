@@ -9,6 +9,7 @@
 		"EntityRendererMixin",
 		"FirstPersonHandsMixin",
 		"FogRendererMixin",
+		"GameRendererMixin",
 		"HumanoidModelMixin",
 		"KeyboardInputMixin",
 		"LivingEntityRendererMixin",

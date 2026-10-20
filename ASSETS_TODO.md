@@ -48,13 +48,20 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 16x16 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 16x16 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png` | 16x16 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png` | 16x16 dark blue full-moon symbol of water.crashing_wave |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 16x16 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png` | 16x16 dark blue full-moon symbol of water.deep_freeze |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png` | 16x16 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png` | 16x16 dark blue full-moon symbol of water.frost_barrage |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 16x16 symbol of water.icefall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png` | 16x16 dark blue full-moon symbol of water.icefall |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png` | 16x16 symbol of water.tide_shield (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png` | 16x16 dark blue full-moon symbol of water.tide_shield |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png` | 16x16 symbol of water.water_bond (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png` | 16x16 symbol of water.water_spout (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png` | 16x16 dark blue full-moon symbol of water.water_spout |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png` | 16x16 symbol of water.water_whip (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png` | 16x16 dark blue full-moon symbol of water.water_whip |
 
 ### Achievement icons
 

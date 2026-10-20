@@ -27,3 +27,7 @@ The images live in `reference/img-N.jpeg` (moved from the uploaded `Img. #N.jpeg
 - **Img. 1** decides the HUD layout: vertical vanilla hotbar on the left, 7 ability slots bottom-center, stamina bar directly above the ability slots. Our art: an original stone-and-bronze frame, a segmented bar in the player's element color, number labels under the slots.
 - **Img. 17**: Tui (moon) is drawn as the white fish with the dark eye-spot, La (ocean) as the dark fish with the white eye-spot. Spirit versions use the same model with a translucent, emissive render layer.
 - **Img. 13**: The staff has two looks; the brief only needs the closed staff as the held model plus the open wings while gliding (glide pose uses the open-wings model).
+
+## Official element symbols
+
+`reference/symbols/air.jpg`, `fire.png`, `water.png`, `earth.png`: the official Air, Fire, Water and Earth symbols, supplied by the project owner during the phase 7 playtest with the request to use them in the mod (element selection, HUD, skill tree). This is the one deliberate exception to "images are visual reference only": `tools/official_symbols.py` turns them into the pixel-art element symbols. They are the show's (Nickelodeon's) symbols; keep that in mind before publishing the mod.

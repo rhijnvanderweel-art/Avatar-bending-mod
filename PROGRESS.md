@@ -315,3 +315,20 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - Stone Fists' first strike is a right cross now (was a right hook), the second a left hook, the third an uppercut.
 - Earth Wave is ridden (a vehicle under you, steered with your movement keys) instead of making you run faster on foot.
+
+## Phase 7 playtest round 3 (requests)
+
+**Done** (build green on GitHub Actions, run RUN_PENDING)
+
+- **Official element symbols**: the Air, Fire, Water and Earth symbols you sent are now the element symbols everywhere (element selection cards, the HUD medallion, the skill tree, the mod icon), as pixel art: coloured lines on a cream ground like the printed symbols (air golden, fire red, water blue, earth green), 32x32 and a 16x16 version for small places. The avatar symbol shows the four together.
+- **Element selection**: picking a card washes the whole screen in that element's colour (air golden, water blue, fire red, earth green, avatar light blue), fading in and blending when you switch cards; hovering a card gives a light hint of its colour first.
+- **Air Scooter**:
+  - You stand on top of the ball now (balanced, arms out, swaying), as in the reference, instead of sitting on it. The ball is a little smaller (radius 0.42) so you are not lifted too high.
+  - Rider and ball bounce together in small hops.
+  - Riding it, your view banks into turns and sideways steering (up to 16 degrees), leans slightly forward when you go forward, and bobs with the bounce.
+
+**Animations:** the new Air Scooter start/loop/end poses — implemented, checked in the pose preview tool, not visually verified in the game.
+
+**Deviations**
+
+- On the Air Scooter only the drawn model stands on the ball; your hitbox and first-person eye height stay on the ground (moving the real player up would change how the scooter moves, which you liked as it was).

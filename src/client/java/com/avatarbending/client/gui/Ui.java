@@ -46,6 +46,14 @@ public final class Ui {
 		return ((int) (Math.clamp(a, 0f, 1f) * 255) << 24) | (rgb & 0xFFFFFF);
 	}
 
+	/** Mixes two rgb colours: t = 0 gives {@code a}, 1 gives {@code b}. */
+	public static int lerpColor(int a, int b, float t) {
+		int r = (int) (((a >> 16) & 0xFF) + (((b >> 16) & 0xFF) - ((a >> 16) & 0xFF)) * t);
+		int g = (int) (((a >> 8) & 0xFF) + (((b >> 8) & 0xFF) - ((a >> 8) & 0xFF)) * t);
+		int bl = (int) ((a & 0xFF) + ((b & 0xFF) - (a & 0xFF)) * t);
+		return r << 16 | g << 8 | bl;
+	}
+
 	/** Mixes rgb towards white (f > 0) or black (f < 0). */
 	public static int shade(int rgb, float f) {
 		int r = (rgb >> 16) & 0xFF, gr = (rgb >> 8) & 0xFF, b = rgb & 0xFF;

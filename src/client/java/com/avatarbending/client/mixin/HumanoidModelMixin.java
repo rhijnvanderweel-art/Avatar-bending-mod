@@ -8,7 +8,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
+import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.client.anim.PoseLayer;
+import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.FrozenPoses;
 
 /**
@@ -26,5 +29,10 @@ public abstract class HumanoidModelMixin {
 	private void avatarbending$applyPose(HumanoidRenderState state, CallbackInfo ci) {
 		PoseLayer.Pose pose = state.getData(PoseLayer.POSE);
 		if (pose != null) PoseLayer.apply((HumanoidModel<?>) (Object) this, pose);
+		// Air Scooter: the rider stands on top of the ball (and bounces with it); the model is reset every frame
+		PublicBenderState pub = state.getData(DaggerLayer.PUBLIC);
+		if (pub != null && pub.visual(ScooterRide.VISUAL) != 0) {
+			((HumanoidModel<?>) (Object) this).root().y -= ScooterRide.liftPixels(state.ageInTicks);
+		}
 	}
 }

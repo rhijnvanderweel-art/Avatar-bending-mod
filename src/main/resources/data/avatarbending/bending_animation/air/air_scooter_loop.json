@@ -1,35 +1,204 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Air Scooter loop: knees tucked, leaning into the ride, arms out with a gentle sway (other abilities blend over the arms).",
-  "length": 30,
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Air Scooter (loop): standing on the spinning ball, leaning into the ride, arms out, swaying to keep balance.",
+  "length": 24,
   "layer": "lower",
+  "loop": true,
   "blend_in": 2,
   "blend_out": 6,
-  "loop": true,
   "bones": {
-    "right_leg": [
-      { "t": 0, "rot": [-48, 0, 6] },
-      { "t": 15, "rot": [-52, 0, 4] },
-      { "t": 30, "rot": [-48, 0, 6] }
-    ],
-    "left_leg": [
-      { "t": 0, "rot": [-40, 0, -6] },
-      { "t": 15, "rot": [-36, 0, -4] },
-      { "t": 30, "rot": [-40, 0, -6] }
-    ],
     "body": [
-      { "t": 0, "rot": [12, 0, 0] },
-      { "t": 15, "rot": [14, 4, 0] },
-      { "t": 30, "rot": [12, 0, 0] }
+      {
+        "t": 0,
+        "rot": [
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          11,
+          0,
+          4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          10,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 18,
+        "rot": [
+          11,
+          0,
+          -4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 24,
+        "rot": [
+          10,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
     ],
     "right_arm": [
-      { "t": 0, "rot": [-15, 0, 32] },
-      { "t": 15, "rot": [-20, 0, 26] },
-      { "t": 30, "rot": [-15, 0, 32] }
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          0,
+          48
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -20,
+          0,
+          40
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -24,
+          0,
+          48
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -28,
+          0,
+          58
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 24,
+        "rot": [
+          -24,
+          0,
+          48
+        ],
+        "ease": "ease_in_out_sine"
+      }
     ],
     "left_arm": [
-      { "t": 0, "rot": [-15, 0, -32] },
-      { "t": 15, "rot": [-10, 0, -38] },
-      { "t": 30, "rot": [-15, 0, -32] }
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          0,
+          -48
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -28,
+          0,
+          -58
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -24,
+          0,
+          -48
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -20,
+          0,
+          -40
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 24,
+        "rot": [
+          -24,
+          0,
+          -48
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -6,
+          0,
+          5
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -8,
+          0,
+          6
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 24,
+        "rot": [
+          -6,
+          0,
+          5
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          0,
+          -5
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          6,
+          0,
+          -6
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 24,
+        "rot": [
+          4,
+          0,
+          -5
+        ],
+        "ease": "ease_in_out_sine"
+      }
     ]
   }
 }

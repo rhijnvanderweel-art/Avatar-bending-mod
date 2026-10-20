@@ -285,3 +285,11 @@ Setup: creative world with cheats, stand next to a lake or the sea (at least 64 
 - [ ] **Full moon icons**: `/bending debug moon force` (as a water bender): within a second the water ability symbols in the hotbar and skill tree turn dark blue; `/bending debug moon auto` in the day: bright blue again.
 - [ ] **Source reach**: stand about 20 blocks from a lake (in sight of it): water abilities work; 30 blocks away: "No water in reach."
 - [ ] **2 players**: player B sees A's tornado spout, A riding the Crashing Wave and the Earth Wave mound, and A's new Stone Fists / Fire Daggers strikes with the arms attached to the shoulders.
+
+## Phase 7 playtest round 3
+
+- [ ] **Symbols**: `G` on a new world: the four cards show the official symbols (air golden spirals, red flame, blue water circle, green earth trapezoid), the avatar card all four. The HUD medallion and the skill tree show them too; the mod icon in the mod list has all four.
+- [ ] **Element colours**: hover a card: a light hint of its colour over the whole screen; click it: the whole screen turns that colour (earth green, fire red, water blue, air golden); click another card: the colour blends over.
+- [ ] **Air Scooter** (third person): you stand on top of the ball, arms out, swaying a little; rider and ball bounce together in small hops; the ball rolls the way you face.
+- [ ] **Air Scooter** (first person): steer left/right and turn the mouse: the view banks into the turn, back to level when you ride straight; small bobs with the bounce. Nothing tilts when you are not on the scooter.
+- [ ] **2 players**: B sees A standing on the ball and bouncing.

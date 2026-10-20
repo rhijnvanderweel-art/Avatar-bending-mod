@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModAttachments;
 
@@ -91,12 +92,12 @@ public final class BenderVisualsRenderer {
 		return state;
 	}
 
-	/** The ball under the rider, rolling the way the rider faces and spinning on its own axes. */
+	/** The ball under the rider's feet, bouncing with them, rolling the way the rider faces and spinning on its own axes. */
 	private static void scooter(PoseStack pose, SubmitNodeCollector collector, EntityRenderState state, Vec3 rel, float bodyYaw,
 			boolean self) {
-		float r = (float) BendingConfig.get().d("abilities.air.air_scooter.ballRadius");
+		float r = ScooterRide.ballRadius();
 		pose.pushPose();
-		pose.translate(rel.x, rel.y + r * 0.7f, rel.z);
+		pose.translate(rel.x, rel.y + r + ScooterRide.bounce(state.ageInTicks), rel.z);
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(-bodyYaw));
 		WindModels.rotate(pose, Axis.XP.rotationDegrees(state.ageInTicks * 20f % 360f));
 		float s = r * 2f;
