@@ -11,6 +11,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
@@ -56,6 +61,24 @@ public final class SmokeTest {
 		server.halt(false);
 	}
 
+	/** Places a template at (x, 100, 3000) and counts one kind of block in it. */
+	private static void placeAndCount(MinecraftServer server, ServerLevel level, String name, int x, Block block, List<String> problems) {
+		Optional<StructureTemplate> t = server.getStructureTemplateManager().get(AvatarBending.id(name));
+		if (t.isEmpty()) return;
+		BlockPos origin = new BlockPos(x, 100, 3000);
+		t.get().placeInWorld(level, origin, origin, new StructurePlaceSettings(), level.getRandom(), Block.UPDATE_CLIENTS);
+		Vec3i size = t.get().getSize();
+		int count = 0;
+		int solid = 0;
+		for (BlockPos q : BlockPos.betweenClosed(origin, origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
+			BlockState state = level.getBlockState(q);
+			if (state.is(block)) count++;
+			if (!state.isAir()) solid++;
+		}
+		AvatarBending.LOGGER.info("Smoke test: {} placed: {} blocks, {} x {}", name, solid, count, block);
+		if (count == 0) problems.add(name + ": no " + block + " after placing the template");
+	}
+
 	private static void check(MinecraftServer server, List<String> problems) {
 		List<String> templates = new ArrayList<>(STRUCTURES);
 		templates.add("spirit_island");
@@ -87,26 +110,16 @@ public final class SmokeTest {
 			return;
 		}
 		int y = BendingConfig.get().i("spirit.islandY");
-		// where did the island's blocks land? (log the first spirit water and grass found, and a column through the middle)
 		int water = 0;
-		BlockPos firstWater = null;
 		for (BlockPos q : BlockPos.betweenClosed(-20, y - 20, -20, 20, y + 20, 20)) {
-			if (spirit.getBlockState(q).is(ModBlocks.SPIRIT_WATER)) {
-				if (firstWater == null) firstWater = q.immutable();
-				water++;
-			}
+			if (spirit.getBlockState(q).is(ModBlocks.SPIRIT_WATER)) water++;
 		}
-		AvatarBending.LOGGER.info("Smoke test: {} spirit water blocks, first at {}", water, firstWater);
-		StringBuilder column = new StringBuilder();
-		for (int dy = -16; dy <= 2; dy++) column.append(dy + y).append('=').append(spirit.getBlockState(new BlockPos(0, y + dy, 0)).getBlock()).append(' ');
-		AvatarBending.LOGGER.info("Smoke test: column at 0,0: {}", column);
-		// a vanilla block of the template (a birch log of the first tree) and a plain setBlock in this dimension
-		AvatarBending.LOGGER.info("Smoke test: tree log at -8,{},-6: {}; sea lantern at -10,{},3: {}", y + 1,
-				spirit.getBlockState(new BlockPos(-8, y + 1, -6)).getBlock(), y, spirit.getBlockState(new BlockPos(-10, y, 3)).getBlock());
-		BlockPos probe = new BlockPos(40, y, 40);
-		boolean set = spirit.setBlock(probe, ModBlocks.SPIRIT_STONE.defaultBlockState(), 3);
-		AvatarBending.LOGGER.info("Smoke test: setBlock spirit stone at {}: {} -> {}", probe, set, spirit.getBlockState(probe).getBlock());
-		spirit.setBlock(probe, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+		if (water < 20) problems.add("the island's pond has only " + water + " spirit water blocks");
+		// every structure template, placed far out in the Spirit World: its key blocks must be there
+		placeAndCount(server, spirit, "fire_temple", 2000, ModBlocks.MEDITATION_MAT, problems);
+		placeAndCount(server, spirit, "northern_water_tribe", 2200, ModBlocks.SPIRIT_WATER, problems);
+		placeAndCount(server, spirit, "hamas_village", 2400, Blocks.CHEST, problems);
+		placeAndCount(server, spirit, "irohs_tea_camp", 2600, Blocks.CHEST, problems);
 		if (!spirit.getBlockState(new BlockPos(0, y, 0)).is(ModBlocks.SPIRIT_WATER)) problems.add("no spirit water in the island's pond");
 		if (!spirit.getBlockState(new BlockPos(0, y, 7)).is(ModBlocks.SPIRIT_GRASS)) problems.add("no spirit grass where arrivals stand");
 		int fish = spirit.getEntitiesOfClass(SpiritFish.class, new AABB(-16, y - 8, -16, 16, y + 8, 16)).size();

@@ -34,14 +34,16 @@ AIR = "minecraft:air"
 
 
 def parse_state(s: str) -> dict:
+    """A palette entry in the 26.3 block state NBT format: {"id": ..., "properties": {...}} (older versions used
+    "Name" / "Properties", which 26.3 reads as air)."""
     if "[" not in s:
-        return {"Name": s}
+        return {"id": s}
     name, rest = s.split("[", 1)
     props = {}
     for kv in rest.rstrip("]").split(","):
         k, v = kv.split("=")
         props[k] = v
-    return {"Name": name, "Properties": props}
+    return {"id": name, "properties": props}
 
 
 class Template:
