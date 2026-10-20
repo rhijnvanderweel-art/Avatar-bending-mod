@@ -124,8 +124,14 @@ public class BenderCombatGoal extends Goal {
 
 		if (current != null) runCurrent(target, d, see);
 		if (toggle != null) runToggle(target, d, see);
-		if (current == null && --pause <= 0 && npc.tickCount % Math.max(1, cfg().i("npc.thinkIntervalTicks")) == 0) {
-			decide(target, d, see);
+		if (current == null) {
+			pause--;
+			// incoming attacks are checked often (projectiles are fast); new attacks only every think interval
+			if (npc.tickCount % 2 == 0 && defend(target, d)) {
+				// raised a defence
+			} else if (pause <= 0 && npc.tickCount % Math.max(1, cfg().i("npc.thinkIntervalTicks")) == 0) {
+				decide(target, d, see);
+			}
 		}
 		move(target, d, see);
 	}
@@ -155,10 +161,10 @@ public class BenderCombatGoal extends Goal {
 				if (!released && (currentTicks >= m.useTicks() || lost)) release(m);
 			}
 			case TAP_THEN_CLICK -> {
-				if (!released && currentTicks >= m.useTicks() && see) {
+				// click until it is thrown (the boulder only flies while it is in front of where the NPC aims)
+				if (currentTicks >= m.useTicks() && see && (currentTicks - m.useTicks()) % 4 == 0) {
 					AbilityRunner.npcInput(bender, m.def(), InputAction.LEFT_PRESS);
 					AbilityRunner.npcInput(bender, m.def(), InputAction.LEFT_RELEASE);
-					released = true;
 				}
 			}
 			default -> {
@@ -208,18 +214,21 @@ public class BenderCombatGoal extends Goal {
 		}
 	}
 
-	private void decide(LivingEntity target, double d, boolean see) {
-		ConfigTree c = cfg();
-		Vec3 incoming = threat(target, d);
-		if (incoming != null && npc.getRandom().nextDouble() < c.d("npc.defendChance")) {
-			for (NpcMoves.Move m : moves) {
-				if (m.role() == NpcMoves.Role.DEFENSE && ready(m)) {
-					threat = incoming;
-					start(m, incoming);
-					return;
-				}
-			}
+	/** Raises a ready defence against something coming at the NPC. True if it did. */
+	private boolean defend(LivingEntity target, double d) {
+		NpcMoves.Move defence = null;
+		for (NpcMoves.Move m : moves) {
+			if (m.role() == NpcMoves.Role.DEFENSE && ready(m)) defence = m;
 		}
+		if (defence == null || toggle != null) return false;
+		Vec3 incoming = threat(target, d);
+		if (incoming == null || npc.getRandom().nextDouble() >= cfg().d("npc.defendChance")) return false;
+		threat = incoming;
+		start(defence, incoming);
+		return current != null;
+	}
+
+	private void decide(LivingEntity target, double d, boolean see) {
 		if (toggle != null || !see) return;
 		List<NpcMoves.Move> options = new ArrayList<>();
 		List<Integer> weights = new ArrayList<>();
@@ -305,10 +314,12 @@ public class BenderCombatGoal extends Goal {
 	// ================================================================== movement and aim
 
 	private void move(LivingEntity target, double d, boolean see) {
-		boolean rooted = current != null && (current.use() == NpcMoves.Use.CHARGE || current.role() == NpcMoves.Role.DEFENSE);
+		// charging, defending and aiming the boulder at the target happen standing still
+		boolean rooted = current != null && (current.use() == NpcMoves.Use.CHARGE || current.use() == NpcMoves.Use.TAP_THEN_CLICK
+				|| current.role() == NpcMoves.Role.DEFENSE);
 		double want = toggle != null ? toggle.engage() : cfg().d("npc.preferredDistance");
 		if (!see || d > want + 8) {
-			if (!rooted) npc.getNavigation().moveTo(target, 1.0);
+			if (!rooted && (npc.tickCount % 10 == 0 || npc.getNavigation().isDone())) npc.getNavigation().moveTo(target, 1.0);
 			return;
 		}
 		npc.getNavigation().stop();

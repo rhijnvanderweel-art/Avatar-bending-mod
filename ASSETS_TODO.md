@@ -117,6 +117,14 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg` | Twister forms: swirling rise |
 | `src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg` | Vortex Beam loop: swirling suction wind (loops) |
 
+### Avatar
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_end.ogg` | Avatar State fades: the chord sinks away with a long breath |
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg` | Avatar State held (client loop on the avatar): a low hum with a faint sung chord |
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_start.ogg` | Avatar State begins: rising rush, a deep boom and a swelling sung chord |
+
 ### Bloodbending
 
 | File | What it is |
@@ -163,6 +171,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png` | 64x64 Avatar State eye glow on the player skin layout (emissive layer) |
 | `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/rock.png` | 64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave |
@@ -241,6 +250,16 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png` | 42x22 sub-element hotbar frame (2 wells, violet trim) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/vertical_hotbar.png` | 22x182 vertical frame for the normal hotbar while fighting |
 
+### Items
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png` | Spawn egg of the air bender |
+| `src/main/resources/assets/avatarbending/textures/item/earth_bender_spawn_egg.png` | Spawn egg of the earth bender |
+| `src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png` | Spawn egg of the fire bender |
+| `src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png` | Spawn egg of the fire nation soldier |
+| `src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png` | Spawn egg of the water bender |
+
 ### Lightning
 
 | File | What it is |
@@ -258,6 +277,32 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/icon.png` | 128x128 mod icon (mod menu / launcher) |
+
+### NPC
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/npc/notice.ogg` | A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance |
+
+### NPC skins
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_0.png` | Hostile bender skin air_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_1.png` | Hostile bender skin air_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_2.png` | Hostile bender skin air_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/earth_0.png` | Hostile bender skin earth_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/earth_1.png` | Hostile bender skin earth_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/earth_2.png` | Hostile bender skin earth_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/fire_0.png` | Hostile bender skin fire_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/fire_1.png` | Hostile bender skin fire_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/fire_2.png` | Hostile bender skin fire_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png` | Hostile bender skin soldier_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_1.png` | Hostile bender skin soldier_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_2.png` | Hostile bender skin soldier_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/water_0.png` | Hostile bender skin water_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/water_1.png` | Hostile bender skin water_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/water_2.png` | Hostile bender skin water_2 (64x64 player layout) |
 
 ### Particles
 

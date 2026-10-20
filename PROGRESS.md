@@ -365,3 +365,40 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The cooldown counts game time (it also runs while nobody sleeps, and not while the server is off).
 - The shockwave throws people back but does no damage, so the state never kills by itself.
 
+## Phase 9 — Hostile benders
+
+**Done** (build: see the end of this section)
+
+- **Five hostile NPCs**: Air Bender, Water Bender, Fire Bender, Earth Bender and Fire Nation Soldier (a firebender in armour). Player-shaped, so the same bending pose layer animates them, and they use the **real abilities through the same framework as players**: the same checks, stamina, cooldowns, animations, 3D effects, particles and sounds. Fire daggers, stone fists / armour and the water whip show on them like on players.
+- **Abilities** (config whitelist `npc.abilities.<variant>`, defaults from the spec): air Gust, Vortex Beam, Gale Slash; water Tide Shield, Water Whip, Crashing Wave; fire Fireball, Flame Stream, Fire Daggers; earth Stone Wall, Boulder Throw, Stone Fists; soldier like fire. Nothing that destroys terrain (Stone Wall is temporary and puts back what was there).
+- **Limits**: no advantages (no full-moon or noon versions), no sub-elements (no bloodbending or lightning), no avatar state, no bending exp, blue fire chance 0 (`npc.blueFireChance`); water benders carry their own water (`npc.waterIgnoresSource`).
+- **Behaviour** (`BenderCombatGoal`): hostile to players only (creative and spectator players are left alone); they never target each other, villagers or animals, and only fight back against players. They wander and look around, notice a player within 24 blocks (`npc.noticeRange`), shout and take their fighting stance, then:
+  - turn to aim exactly like a player aiming with the mouse (a little ahead of a moving target for ranged moves) and press, hold, charge, release, toggle and left-click their abilities;
+  - keep their preferred distance (8 blocks) for ranged moves, strafing from side to side while they face you, and walk around obstacles to reach you when they cannot see you;
+  - take out their close-combat toggle (whip, daggers, fists) when you are close or now and then to close in, then fight at arm's length (the whip a bit further) with strikes and combos;
+  - raise their defence (Tide Shield, Stone Wall) when a projectile or a bending effect flies at them, or when you aim a running ability at them (75% of the time, `npc.defendChance`);
+  - stand still while charging, defending and aiming a boulder (they throw it at you once it is in front of them);
+  - pause briefly between moves; give up after 20 s without seeing you.
+- **Stats**: 24 health, drop 10 XP (vanilla XP, config `npc.health`, `npc.xp`), speed and notice range in the config.
+- **Spawning**: natural, rare (config weights), in the overworld, day and night, never on Peaceful. Element by biome through biome tags `avatarbending:npc_spawns/<element>` (data files you can edit): fire in desert, badlands, savanna and stony peaks; water at rivers, beaches, stony shores, snowy plains, ice spikes, snowy taiga and swamps; earth in mountains, badlands and windswept hills; air in plains, meadows and high peaks. Fire Nation soldiers anywhere at a low weight and more often in the fire lands.
+- **Looks**: 15 generated placeholder skins (3 per variant, different skin tones and hair): Air Nomads in yellow and orange robes with a sash and the blue arrow on the head, Water Tribe warriors in blue parkas with white fur, Fire Nation benders in dark red and black with gold trim and a topknot pin, Earth Kingdom benders in green and tan, soldiers in red armour with a dark helmet and a face mask. All original pixel art (`tools/npc_skins.py`).
+- **Spawn eggs** for all five (spawn eggs tab of the creative menu), and `/bending debug spawnnpc <air|water|fire|earth|soldier>` (spawns one 3 blocks in front of you, facing you).
+- **Sounds**: hurt, death and a mutter now and then (vanilla human-like voice files), and a battle cry with a stance swish when they notice you (synthesized); their abilities make the same sounds as players'.
+- **Achievements**: "Duel" (defeat a hostile bender) and "Outnumbered" (defeat five within 60 seconds) are active.
+- Config: the new `npc` section (health, speed, notice range, xp, blue fire chance, water source, preferred and melee distance, think interval, pause between moves, defend chance, threat range, give-up time, ability lists, spawn weights, Outnumbered count and window).
+
+**Animations:** NPCs use the existing ability animations and the fighting-stance animation — implemented, not visually verified on NPCs.
+
+**Sounds:** all NPC sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- Fire Nation soldiers spawn more often "near the Fire Temple" once the temple exists (phase 11); until then they spawn more often in the fire lands (desert, badlands, savanna).
+- Everything compiles against 26.3; I could not run the game, so how well they fight is untested. All AI numbers are in the config.
+
+**Deviations**
+
+- The spec says "use defensive abilities when an attack is coming": they react to projectiles and bending effects flying at them and to a player aiming a running ability at them, not to plain melee swings.
+- Hostile benders can hurt each other with area attacks (the abilities hit everyone in their area, as for players), but they never fight each other.
+- While the Water Bender's whip is out it only lashes (the whip blocks every other ability, for players too).
+

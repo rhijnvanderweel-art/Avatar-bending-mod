@@ -326,3 +326,35 @@ Setup: creative world with cheats, survival mode for the trigger (`/gamemode sur
 - `avatar/state_end`: the head drops and the body sags forward, the arms hang a little in front, a breath, then the avatar straightens up.
 - The eyes glow pulses slowly and follows the head (look up/down, turn); the orbs keep circling while you walk and fight.
 
+## Phase 9 — Hostile benders
+
+Setup: survival world (`/gamemode survival`) with cheats, normal difficulty. Spawn them with `/bending debug spawnnpc fire` (or air, water, earth, soldier) or the spawn eggs (creative menu, spawn eggs tab). Watch from a distance first; `/gamemode creative` makes them ignore you.
+
+- [ ] **Looks**: each of the five has its own outfit (Air Nomad robes with the blue arrow, Water Tribe parka with white fur, Fire Nation red and black with gold, Earth Kingdom green and tan, soldier in red armour with a dark helmet and face mask); spawn several: different skin tones and hair. Names: "Air Bender", "Water Bender", "Fire Bender", "Earth Bender", "Fire Nation Soldier".
+- [ ] **Noticing**: walk up to 20 blocks away: it shouts, takes a fighting stance (arms come up) and turns to you. In creative it does not react.
+- [ ] **Fire Bender / Soldier**: throws fireballs from range (they lead you a bit when you run sideways), uses Flame Stream at 2–7 blocks, takes out fire daggers when you are close and slashes in combos (right, left, double thrust). Strafes from side to side while facing you. Every attack has the same effects and sounds as a player's.
+- [ ] **Air Bender**: Gust from range, Vortex Beam pulls you in, Gale Slash after a short charge (standing still while charging).
+- [ ] **Water Bender**: no lake needed. Crashing Wave after a charge; takes out the whip and lashes you (you drip water); shoot an arrow or a fireball at it: it raises a Tide Shield that stops it.
+- [ ] **Earth Bender**: raises a boulder, stands still a moment, throws it at you; fights close with stone fists; throw a fireball / shoot an arrow at it: a Stone Wall rises (and goes away again, putting back the ground).
+- [ ] **No spam**: after a few moves it waits (stamina and cooldowns, same numbers as players).
+- [ ] **Limits**: at full moon (`/bending debug moon force`) the Water Bender's moves are the normal ones (no huge wave, one-arm whip); at noon the Fire Bender has no Inferno Blast; none of them uses bloodbending or lightning.
+- [ ] **Hostile to players only**: spawn two of them next to a zombie, a villager and a cow: they never attack them or each other. Hit one with an arrow from a skeleton you made angry: it does not turn on the skeleton. Hit it yourself: it fights you.
+- [ ] **Giving up**: hide behind a wall for 20 s: it gives up (drops the stance) and wanders again.
+- [ ] **Death**: hurt and death sounds; it drops XP. "Duel" when you defeat the first one; defeat five within a minute: "Outnumbered" (`/bending debug spawnnpc` five times).
+- [ ] **Spawning**: in a desert / badlands / savanna world area, stay a while (or `/tick sprint 6000`): fire benders and soldiers turn up now and then; river/beach/snowy biomes: water benders; mountains: earth (and air on the peaks); plains: air. Never on Peaceful (`/difficulty peaceful` removes them).
+- [ ] **Relog**: an NPC keeps its skin after a reload of the world.
+
+**2 players**
+
+- [ ] B sees everything an NPC does exactly as A does: its animations, fireballs, daggers, whip, shield, wall, boulder, with the same sounds.
+- [ ] Both players fight one NPC: it targets the one who notices it first, switches to the one who hits it.
+- [ ] B joins while an NPC has its daggers / fists / whip out: B sees them right away.
+- [ ] A Water Bender NPC freezes nobody (Deep Freeze is not in its list), but A can freeze it (whip it first) and B can see it frozen in its pose; A can bloodbend it at full moon.
+
+**Animation review** (third person, front, side and back; `/bending debug slowmo 0.25`)
+
+- NPC fighting stance when it notices you: arms come up into a guard, like a player pressing R.
+- Every NPC move uses the player animation of that ability: check that the arms point where the attack goes (it turns its whole body and head to aim, so a fireball leaves its hand towards you, not to the side).
+- While strafing sideways the legs walk sideways and the upper body stays turned to you; no snapping of the body between moves.
+- Close combat: fire daggers and stone fists on both hands, combos play as for players.
+
