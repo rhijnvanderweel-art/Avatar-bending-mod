@@ -138,7 +138,7 @@ public final class Freezes {
 			if (e.isRemoved() || !e.isAlive()) {
 				it.remove();
 				Restraints.release(e);
-				if (f.hovering) Hover.forget(e.getUUID());
+				if (f.hovering) Hover.stop(e); // a player who died frozen in the air respawns with their own flight state
 				continue;
 			}
 			if (e.level().getGameTime() >= f.until || e.isInLava()) {

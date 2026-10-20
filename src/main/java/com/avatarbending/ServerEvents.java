@@ -2,6 +2,11 @@ package com.avatarbending;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -11,6 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 
@@ -19,6 +26,8 @@ import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
 import com.avatarbending.ability.air.WindSpheres;
 import com.avatarbending.ability.earth.EarthGuards;
+import com.avatarbending.ability.water.Freezes;
+import com.avatarbending.ability.water.WaterAbilities;
 import com.avatarbending.ability.fire.FlameGuards;
 import com.avatarbending.ability.lightning.Redirects;
 import com.avatarbending.anim.AnimationRegistry;
@@ -72,6 +81,7 @@ public final class ServerEvents {
 			TempLights.clearAll(server);
 			TempBlocks.clearAll(server);
 			EarthGuards.clear();
+			WaterAbilities.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -95,6 +105,7 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
+			Hover.repair(newPlayer);
 			ServerNetworking.sendInitialState(newPlayer);
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
@@ -103,6 +114,13 @@ public final class ServerEvents {
 		});
 
 		EntityTrackingEvents.START_TRACKING.register(AnimationSync::onStartTracking);
+
+		// frozen (Deep Freeze) and bloodbent (Puppet Master) players cannot attack, use or break anything
+		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> restrained(player));
+		AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> restrained(player));
+		UseItemCallback.EVENT.register((player, level, hand) -> restrained(player));
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> restrained(player));
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> restrained(player));
 
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
@@ -124,6 +142,14 @@ public final class ServerEvents {
 		});
 	}
 
+	private static InteractionResult restrained(Player player) {
+		if (!player.level().isClientSide()) {
+			Restraints.Kind kind = Restraints.kind(player);
+			if (kind == Restraints.Kind.FROZEN || kind == Restraints.Kind.PUPPETED) return InteractionResult.FAIL;
+		}
+		return InteractionResult.PASS;
+	}
+
 	private static void loadData(MinecraftServer server) {
 		AnimationRegistry.load(server.getResourceManager());
 		SoundCueLoader.load(server.getResourceManager());
@@ -132,6 +158,7 @@ public final class ServerEvents {
 	private static void tick(MinecraftServer server) {
 		Scheduler.tick(server);
 		AbilityRunner.tick(server);
+		Freezes.tick(server);
 		BlockJobs.tick(server);
 		TempLights.tick(server);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {

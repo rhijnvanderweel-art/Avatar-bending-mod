@@ -251,7 +251,7 @@
         "staminaPerSecond": 0.0,
         "height": 4.0,
         "speed": 0.55,
-        "acceleration": 0.08,
+        "acceleration": 0.2,
         "stillTicks": 100,
         "stillSpeed": 0.04,
         "maxWaterDepthSearch": 6,
@@ -263,7 +263,8 @@
           "_comment": "Water Spout (Full Moon): the same, but anyone the column bumps into takes damage every hitInterval ticks.",
           "damage": 2.0,
           "knockback": 0.35
-        }
+        },
+        "maxTicks": 24000
       },
       "tide_shield": {
         "_comment": "Water 2: hold right click (base slot). A curved shield of water in front of you blocks every bending attack, projectile and creature from the front. Hits wear it down (fire twice as fast); it bursts when worn out.",
@@ -435,9 +436,8 @@
         "aimDegrees": 6.0,
         "durationTicks": 160,
         "burnOutTicks": 900,
-        "moveSpeed": 0.21,
-        "jumpStrength": 0.42,
-        "maxDistance": 24.0
+        "maxDistance": 24.0,
+        "speedModifier": 1.0
       },
       "disarm": {
         "_comment": "Bloodbending 2 (sub hotbar, only during a full moon): look at a player or mob within range: their hand twitches open and they drop what they hold. Afterwards you are burned out for burnOutTicks.",

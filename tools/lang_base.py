@@ -34,6 +34,10 @@ L["entity.avatarbending.tailwind"] = "Tailwind"
 L["entity.avatarbending.fire_projectile"] = "Fire Blast"
 L["entity.avatarbending.earth_boulder"] = "Boulder"
 L["entity.avatarbending.dust_cloud"] = "Dust Cloud"
+L["entity.avatarbending.water_spout"] = "Water Spout"
+L["entity.avatarbending.water_wave"] = "Wave"
+L["entity.avatarbending.ice_spike"] = "Ice Spike"
+L["entity.avatarbending.water_blob"] = "Water"
 L["element.avatarbending.fire.desc"] = (
     "Power and drive. Firebenders hit hard and fast with fireballs, flames and blades of fire. Ember Skin: "
     "flames and lava cannot burn you. The sun at its highest fuels your greatest attack, and the most skilled "
@@ -189,6 +193,11 @@ for reason, text in [
         ("on_ground", "Stand on solid ground to use %s."),
         ("no_ground", "There is no ground below to use %s."),
         ("not_in_water", "%s cannot be ridden in water."),
+        ("not_wet", "The target must be soaked (Wet) to freeze it."),
+        ("no_target", "Look at someone (or at water) to use %s."),
+        ("needs_full_moon", "%s only works under a full moon."),
+        ("not_on_water", "%s needs a lake, river or the sea under you."),
+        ("small_water", "This water is too small for %s."),
         ("avatar.not_avatar", "Only the Avatar chooses slots."),
         ("avatar.bad_slot", "That slot does not exist."),
         ("avatar.already_chosen", "That slot is already chosen."),

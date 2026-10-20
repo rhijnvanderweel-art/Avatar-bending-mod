@@ -103,6 +103,14 @@ public abstract class ActiveAbility {
 		return false;
 	}
 
+	/**
+	 * Toggles only: true if pressing the ability's slot again should go to the ability (as RIGHT_PRESS) instead of
+	 * toggling it off (Frost Barrage fires a spike; sneak + right click still puts it away).
+	 */
+	public boolean wantsRightPress(boolean sneaking) {
+		return false;
+	}
+
 	// ------------------------------------------------------------------ helpers
 
 	public AbilityDef def() {

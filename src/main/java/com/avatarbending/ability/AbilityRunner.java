@@ -126,7 +126,7 @@ public final class AbilityRunner {
 			case RIGHT_PRESS -> {
 				if (!b.fighting()) return;
 				if (!sub && slot == 0) pressBase(b, s);
-				else pressSlot(b, s, slotAbility(b, sub, slot));
+				else pressSlot(b, s, slotAbility(b, sub, slot), sneaking);
 			}
 			case RIGHT_RELEASE -> releaseRight(b, s);
 			case LEFT_PRESS, LEFT_RELEASE -> {
@@ -159,10 +159,15 @@ public final class AbilityRunner {
 		return def != null && isUnlocked(b, def);
 	}
 
-	private static void pressSlot(Bender b, Session s, AbilityDef def) {
+	private static void pressSlot(Bender b, Session s, AbilityDef def, boolean sneaking) {
 		if (def == null) return;
 		if (def.activation() == AbilityDef.ActivationType.TOGGLE) {
 			ActiveAbility running = s.active.get(def.id());
+			if (running != null && running.wantsRightPress(sneaking)) {
+				running.input(InputAction.RIGHT_PRESS);
+				cleanup(s);
+				return;
+			}
 			if (running != null) {
 				running.toggleOff();
 				cleanup(s);
@@ -243,9 +248,8 @@ public final class AbilityRunner {
 			AvatarBending.LOGGER.warn("Ability {} is not implemented yet", def.id());
 			return failNull(b, s, FailReason.NOT_IMPLEMENTED, def);
 		}
-		boolean fullMoon = def.element() == Element.WATER && !def.isSub() && b.hasAdvantage(Advantage.MOON)
-				&& TimeConditions.isFullMoon(b.level());
-		boolean noon = def == Abilities.INFERNO_BLAST && b.hasAdvantage(Advantage.SUN) && TimeConditions.isNoon(b.level());
+		boolean fullMoon = fullMoonVariant(b, def);
+		boolean noon = noonVariant(b, def);
 		String section = def.configSection() + (fullMoon ? ".fullMoon" : noon ? ".noon" : "");
 		float cost = BendingConfig.get().has(section + ".staminaCost")
 				? BendingConfig.get().f(section + ".staminaCost") : BendingConfig.get().f(def.configSection() + ".staminaCost");
@@ -269,6 +273,14 @@ public final class AbilityRunner {
 		active.start(fullMoon, noon);
 		cleanup(s);
 		return active;
+	}
+
+	private static boolean fullMoonVariant(Bender b, AbilityDef def) {
+		return def.element() == Element.WATER && !def.isSub() && b.hasAdvantage(Advantage.MOON) && TimeConditions.isFullMoon(b.level());
+	}
+
+	private static boolean noonVariant(Bender b, AbilityDef def) {
+		return def == Abilities.INFERNO_BLAST && b.hasAdvantage(Advantage.SUN) && TimeConditions.isNoon(b.level());
 	}
 
 	private static ActiveAbility failNull(Bender b, Session s, FailReason reason, AbilityDef def) {
@@ -371,7 +383,8 @@ public final class AbilityRunner {
 		ActiveAbility active = ability.create(b);
 		active.debug = true;
 		s.active.put(def.id(), active);
-		active.start(false, false);
+		// animtest shows the full-moon / noon variant when it is (or is forced to be) full moon / noon
+		active.start(fullMoonVariant(b, def), noonVariant(b, def));
 		cleanup(s);
 		return active;
 	}

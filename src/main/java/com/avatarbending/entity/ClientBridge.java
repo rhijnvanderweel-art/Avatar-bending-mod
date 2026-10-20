@@ -12,6 +12,14 @@ public interface ClientBridge {
 	default void effectTick(BendingEffectEntity entity) {
 	}
 
+	/**
+	 * Movement keys of the local player if {@code rider} is them (x = strafe left, y = forward, each -1..1), else null.
+	 * Water Spout is steered on its rider's own client, like a boat.
+	 */
+	default net.minecraft.world.phys.Vec2 localMoveInput(net.minecraft.world.entity.Entity rider) {
+		return null;
+	}
+
 	final class Holder {
 		static ClientBridge instance = NONE;
 

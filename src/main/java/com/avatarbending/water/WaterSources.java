@@ -138,4 +138,35 @@ public final class WaterSources {
 		}
 		return false;
 	}
+
+	/**
+	 * Connected water source blocks around {@code start}, counted up to {@code cap} (Water Spout needs a big body of
+	 * water: a lake, a river or the sea, not a puddle).
+	 */
+	public static int bodySize(ServerLevel level, BlockPos start, int cap) {
+		if (!isSourceBlock(level, start)) return 0;
+		Set<BlockPos> seen = new HashSet<>();
+		ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+		queue.add(start.immutable());
+		while (!queue.isEmpty() && seen.size() < cap) {
+			BlockPos p = queue.poll();
+			if (!seen.add(p)) continue;
+			for (Direction dir : Direction.values()) {
+				BlockPos n = p.relative(dir);
+				if (!seen.contains(n) && isSourceBlock(level, n)) queue.add(n);
+			}
+		}
+		return seen.size();
+	}
+
+	/** The water block the entity is in or standing on (up to two blocks below its feet), or null. */
+	public static BlockPos waterAtFeet(ServerLevel level, net.minecraft.world.entity.Entity e) {
+		BlockPos feet = BlockPos.containing(e.getX(), e.getY() + 0.2, e.getZ());
+		for (int dy = 0; dy <= 2; dy++) {
+			BlockPos p = feet.below(dy);
+			if (level.getFluidState(p).is(Fluids.WATER)) return p;
+			if (!level.getBlockState(p).isAir() && level.getFluidState(p).isEmpty()) return null;
+		}
+		return null;
+	}
 }

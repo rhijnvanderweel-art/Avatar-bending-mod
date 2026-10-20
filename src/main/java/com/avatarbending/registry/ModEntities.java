@@ -13,8 +13,12 @@ import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.entity.DustCloud;
 import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.FireProjectile;
+import com.avatarbending.entity.IceSpike;
 import com.avatarbending.entity.TailwindEntity;
 import com.avatarbending.entity.TwisterEntity;
+import com.avatarbending.entity.WaterBlob;
+import com.avatarbending.entity.WaterSpout;
+import com.avatarbending.entity.WaterWave;
 
 /** Effect entities. None of them are saved; all update every tick so other players see them move smoothly. */
 public final class ModEntities {
@@ -36,6 +40,19 @@ public final class ModEntities {
 	public static final EntityType<TailwindEntity> TAILWIND = register("tailwind",
 			EntityType.Builder.<TailwindEntity>of(TailwindEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
 					.updateInterval(20).noSave().fireImmune());
+
+	public static final EntityType<WaterSpout> WATER_SPOUT = register("water_spout",
+			EntityType.Builder.<WaterSpout>of(WaterSpout::new, MobCategory.MISC).sized(1.0f, 4.0f).clientTrackingRange(10)
+					.updateInterval(1).noSave().fireImmune());
+	public static final EntityType<WaterWave> WATER_WAVE = register("water_wave",
+			EntityType.Builder.<WaterWave>of(WaterWave::new, MobCategory.MISC).sized(3.0f, 2.0f).clientTrackingRange(10)
+					.updateInterval(1).noSave().fireImmune());
+	public static final EntityType<IceSpike> ICE_SPIKE = register("ice_spike",
+			EntityType.Builder.<IceSpike>of(IceSpike::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(8)
+					.updateInterval(1).noSave().fireImmune());
+	public static final EntityType<WaterBlob> WATER_BLOB = register("water_blob",
+			EntityType.Builder.<WaterBlob>of(WaterBlob::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
+					.updateInterval(1).noSave().fireImmune());
 
 	private ModEntities() {
 	}

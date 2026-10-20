@@ -1,0 +1,34 @@
+package com.avatarbending.ability.blood;
+
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+
+import com.avatarbending.ability.Aim;
+import com.avatarbending.ability.Restraints;
+import com.avatarbending.bender.Bender;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.registry.ModEffects;
+import com.avatarbending.world.TimeConditions;
+
+/** Shared rules of bloodbending: full moon only, a living target in the aim, and the burn-out it costs afterwards. */
+final class Bloodbending {
+	private Bloodbending() {
+	}
+
+	static LivingEntity target(Bender b, String section) {
+		var c = BendingConfig.get().section(section);
+		return Aim.entity(b.entity(), c.d("range"), c.d("aimDegrees"), e -> !(e instanceof ArmorStand) && !Restraints.isRestrained(e));
+	}
+
+	/** Start check: full moon (also with /bending debug moon force) and someone to bend. */
+	static String check(Bender b, String section) {
+		if (!TimeConditions.isFullMoon(b.level())) return "needs_full_moon";
+		return target(b, section) == null ? "no_target" : null;
+	}
+
+	/** Bloodbending takes everything out of the bender: no bending for a while (game rule do_burn_out). */
+	static void burnOut(LivingEntity e, int ticks) {
+		if (ticks > 0) e.addEffect(new MobEffectInstance(ModEffects.BURN_OUT, ticks, 0, false, true, true));
+	}
+}
