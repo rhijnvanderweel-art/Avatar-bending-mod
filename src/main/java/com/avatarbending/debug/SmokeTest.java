@@ -100,6 +100,13 @@ public final class SmokeTest {
 		StringBuilder column = new StringBuilder();
 		for (int dy = -16; dy <= 2; dy++) column.append(dy + y).append('=').append(spirit.getBlockState(new BlockPos(0, y + dy, 0)).getBlock()).append(' ');
 		AvatarBending.LOGGER.info("Smoke test: column at 0,0: {}", column);
+		// a vanilla block of the template (a birch log of the first tree) and a plain setBlock in this dimension
+		AvatarBending.LOGGER.info("Smoke test: tree log at -8,{},-6: {}; sea lantern at -10,{},3: {}", y + 1,
+				spirit.getBlockState(new BlockPos(-8, y + 1, -6)).getBlock(), y, spirit.getBlockState(new BlockPos(-10, y, 3)).getBlock());
+		BlockPos probe = new BlockPos(40, y, 40);
+		boolean set = spirit.setBlock(probe, ModBlocks.SPIRIT_STONE.defaultBlockState(), 3);
+		AvatarBending.LOGGER.info("Smoke test: setBlock spirit stone at {}: {} -> {}", probe, set, spirit.getBlockState(probe).getBlock());
+		spirit.setBlock(probe, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
 		if (!spirit.getBlockState(new BlockPos(0, y, 0)).is(ModBlocks.SPIRIT_WATER)) problems.add("no spirit water in the island's pond");
 		if (!spirit.getBlockState(new BlockPos(0, y, 7)).is(ModBlocks.SPIRIT_GRASS)) problems.add("no spirit grass where arrivals stand");
 		int fish = spirit.getEntitiesOfClass(SpiritFish.class, new AABB(-16, y - 8, -16, 16, y + 8, 16)).size();

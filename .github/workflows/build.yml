@@ -41,7 +41,7 @@ jobs:
           mkdir -p run
           echo "eula=true" > run/eula.txt
           AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
-          grep -E "SMOKE TEST|Smoke test|ERROR|Exception|Caused by" server.log | head -120 || true
+          grep -E "SMOKE TEST|Smoke test|Spirit World|ERROR|WARN|Exception|Caused by" server.log | head -150 || true
           grep -q "SMOKE TEST PASSED" server.log
           if grep -E "/ERROR\]|ERROR " server.log | grep -qi "avatarbending"; then echo "mod errors in the server log"; exit 1; fi
       - name: keep server log
