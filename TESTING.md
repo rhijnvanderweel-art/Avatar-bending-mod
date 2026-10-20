@@ -388,3 +388,38 @@ Setup: creative world with cheats. Items are in the creative menu (waterskin and
 - `air/staff_glide`: lying in the glide pose, both arms reach up from the shoulders to the glider bar, slightly apart, swaying a little; the glider sits above the back between the hands.
 - `common/read_scroll`: both hands hold the scroll open in front of the chest, head bowed, then lowered.
 
+
+## Phase 11 — Structures and the Spirit World
+
+Setup: creative world with cheats, a new world (structures only appear in newly generated chunks). Find structures with `/locate structure avatarbending:fire_temple` (also `northern_water_tribe`, `hamas_village`, `irohs_tea_camp`) and `/tp` there. Become the avatar with `/element @s avatar`; `/bending debug unlockall` gives every avatar choice (pick Fire 8 = Inferno Blast for slot 7 in the skill tree when testing the temple). `/bending debug noon force` makes it noon.
+
+- [ ] **Fire Temple**: a black-and-red pagoda with three roofs at the foot of a volcano with a lava crater and lava channels; the path of black stone with braziers; inside, the red mat with a gold sun in the middle, braziers, lanterns, a gold sun on the back wall, a chest (blaze powder, fire charges, gold, iron, coal …). Fire Nation soldiers appear inside at night (survival).
+- [ ] **Temple meditation**: avatar with Fire 8, standing on the mat, out of fighting mode: sneak and stay still: after 1 s you sit cross-legged (F5); a sun ring under the crosshair fills; embers rise around you. Without noon: "The temple waits for the sun at its highest. Come back at noon." With `/bending debug noon force`: after 20 s, a ring of flames, a gong, the firebending scroll pops up in front of you. Meditate again with the scroll in your bag: "The scroll is already here.". Read it: "You feel the sun fueling you …". Then meditating again: "The sun already fuels you.". Avatar without Fire 8 / another bender: only "The temple is quiet. Your mind is calm.".
+- [ ] **Meditation pose**: moving, jumping, letting go of sneak, entering fighting mode (R) or being hit stands you up (soft breath). Sneaking at a ledge while looking down, or with a block in hand, does not sit you down.
+- [ ] **Northern Water Tribe**: ice wall ring with a gate, canal with bridges, ice domes, the palace; inside, the oasis: white floor, a round green island with flowers and lanterns, the glowing pond, Tui (white) and La (black) circling opposite each other, tails swinging.
+- [ ] **Oasis is sacred**: in survival, the oasis stone, grass, water and the meditation mat cannot be broken; a bucket does not pick up the oasis water; TNT next to it leaves it; a piston does not move it; water bending (as a water bender, away from rain and snow) does not use the pond as a source. Hitting, shooting, burning or `/kill`ing Tui or La does nothing; right click: "Tui, the moon, circles La without end.".
+- [ ] **Moon blessing**: avatar without an extra advantage (water-main avatars already have the moon): stand still and look at the pond for 30 s: a moon ring fills; then moonlight falls, a silvery chord, the chat line "Your connection with the moon feels stronger as ever. You'll be at your strongest if there's full moon.". Moving or looking away resets the ring. An avatar who read the firebending scroll first: "You already learned an extra advantage. The avatar can only learn one.". After learning the moon, reading a firebending scroll gives the same refusal.
+- [ ] **Mini-game**: avatar meditating on the oasis island for 10 s: the veil calls (rising shimmer) and the timing bar opens; you stay seated. Space when the beam is inside the glow: a bell and a moon fills; three in a row: chord, "The veil parts…", and you cross over. Miss: dull tone, "Your focus breaks.", the screen closes, "The connection slips away. Meditate again to try once more."; meditating again within 10 s: "Your spirit is restless …". Esc counts as a miss. A non-avatar meditating there: "The oasis is peaceful …".
+- [ ] **Spirit World**: the screen washes white-blue; you stand on a floating island in a pale glowing haze facing the pond; the spirit Tui and La glow, see-through, with a halo and a light trail; a soft choir loop and far chimes; motes drift. "Beyond the Veil".
+- [ ] **Safety**: jump off the island: you are caught and put back ("The spirits catch you …"), no fall damage. Try to break or place a block (survival): nothing happens; a water bucket does nothing. Log out on the island and log back in: you are back at the oasis. Die there (`/kill @s`): you respawn at your normal spawn point.
+- [ ] **Leaving**: meditate 10 s anywhere on the island (moon ring, "Waking up"): you wake up at the oasis where you meditated. `/bending debug spiritworld enter` / `leave` work from anywhere (leave returns to where you entered).
+- [ ] **Dialogue**: right click a spirit fish: the box at the bottom, portrait and name, letters appearing one by one with blips (Tui lower, La higher), the two take turns starting with the one you clicked; Space skips to the end of a line, then the next; options hover/click sounds.
+  - With the moon (or the sun) learned: the offer names "the moon's blessing" (or "the sun's fire"); Accept → "Yes, make the trade" → pulse, choir, red threads, "It is done …"; the sub-element bar now has bloodbending (usable at full moon: `/bending debug moon force`); the moon advantage is gone (look at the oasis again: the ring fills again and it can be learned again — one extra at a time); a water-main avatar keeps their own moon; "A Fair Trade".
+  - Without an extra advantage: "You come with empty hands …", no trade option.
+  - Already a bloodbender: "The water inside living things already answers you." Not the avatar (`/element @s water`, then `/bending debug spiritworld enter`): "You are not the Avatar …".
+- [ ] **Hama's village**: four houses around a well, Hama's dark house up the terrace with cobwebs and candles; her chest always holds the bloodbending scroll.
+- [ ] **Iroh's tea camp**: tent, tea table with teapot, fire with a kettle; the chest has the lightning scroll about 3 times in 10 (check a few camps).
+- [ ] **Grand Tour**: the achievement shows 0/4 and fills as you enter each of the four structures.
+
+**2 players**
+
+- [ ] B sees A sit down cross-legged and stand up again, and the motes around A at the temple and the oasis.
+- [ ] B sees Tui and La circling at the same place as A sees them (same moment of the circle).
+- [ ] When A crosses into the Spirit World, B (near A at the oasis) sees the column of light and hears the crossing; A disappears. B can follow (B must be an avatar and play the mini-game, or use the debug command) and then sees A on the island.
+- [ ] B sees the red threads of A's trade from next to A.
+- [ ] A in the Spirit World logging out and in: comes back at the oasis, B sees A appear there.
+
+**Animation review** (third person, front, side and back; `/bending debug slowmo 0.25`)
+
+- `common/meditate`: the body sinks into a seated pose with the hips just above the ground (no crouch lean, the back straight), legs pointing forward and crossing in front, both forearms reaching forward and in so the hands meet in the lap; a slow breath every 4 s (the body and arms rise and fall a little); the head follows the view. Blends in over half a second from the sneak pose and back out when standing up.
+- Tui and La: the body sways a little, the tail and tail fin swing behind it in a wave, the side fins flap gently, the fish rolls a little as it turns along the circle; the spirit fish glow and the halo pulses slowly.

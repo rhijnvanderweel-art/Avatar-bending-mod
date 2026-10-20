@@ -439,3 +439,50 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The wind staff has a crafting recipe (the spec does not say where it comes from): sticks, orange wool and a feather.
 - Gliding uses Minecraft's own elytra flight (pose, physics, fireworks) with the staff as the glider, so it behaves exactly like elytra flight and the server's movement checks accept it.
 
+
+## Phase 11 — Structures and the Spirit World
+
+**Done** (build green on GitHub Actions, run #104; download the `avatarbending-jar` artifact from that run)
+
+- **Five structures**, built from code as Minecraft structure templates (`tools/gen_structures.py`, original builds, no copied artwork), placed by world generation as jigsaw structures:
+  - **Fire Temple** (badlands, eroded and wooded badlands, savanna plateau, windswept savanna, desert): a stepped black-and-red pagoda with three roof tiers, a gold sun on the back wall, braziers, lanterns and a black stone path to a **volcano** with a lava crater, glowing cracks and lava running down three channels. The main room holds the **meditation mat** (red with a gold sun) and a chest of Fire Nation supplies. Fire Nation soldiers spawn inside its bounds.
+  - **Northern Water Tribe** (ice spikes, snowy plains, snowy taiga): a ring of ice walls with crenellations and a gate, a canal with ice bridges, ice-dome houses, and the tiered **ice palace** whose main room holds the **spirit oasis**: moon-white stone, a round island of bright grass with flowers and glowing lanterns, the pond in the middle, moonlight from the ceiling, and **Tui and La** (a white and a black koi) circling each other in the pond.
+  - **Hama's village** (swamp, plains, taiga): four small wooden houses around a well; **Hama's house** apart, up a terrace, dark and lonely, with cobwebs, candles, dried herbs and her chest with the **bloodbending scroll** (always).
+  - **Iroh's tea camp** (cherry grove): a tent, a tea table with cushions and a teapot, a fire with a kettle, and a chest with a **30 % chance of the lightning scroll** plus tea-time supplies.
+  - The **spirit island** template (placed by code in the Spirit World).
+- **The spirit oasis** is indestructible (stone, grass and water cannot be mined, blown up or moved). Its water is a block that only looks like water (translucent, animated, slightly lower than a full block, glows softly): it cannot be picked up with a bucket, never drains or flows, and is never a bending source. Wading through it slows you a little and puts out fire. **Tui and La** cannot be hurt, pushed, burned or killed (not even with `/kill`); right-clicking one at the oasis shows a line about them.
+- **Meditation**: sneak while standing still, outside fighting mode, for 1 second (looking roughly ahead, no block in hand) and you sit down cross-legged with the hands in the lap, breathing slowly; everyone sees it. A singing-bowl sound starts it, a soft breath ends it. Moving, letting go of sneak, fighting mode or a hit stands you up. At special places a ring of pixels below the crosshair fills while you meditate (sun or moon), with motes rising around you:
+  - **Fire Temple at noon**: an avatar who chose Fire 8 (Inferno Blast) meditating 20 s on the mat: flames ring the spot, a gong, and the **firebending scroll** appears in front of them ("Flames rise around you, and a scroll appears in front of you."). Not noon: "The temple waits for the sun at its highest. Come back at noon." Already has the sun: "The sun already fuels you."
+  - **Spirit oasis**: an avatar meditating 10 s on the oasis island gets the **mini-game** (other benders: "The oasis is peaceful. Only the Avatar can cross into the Spirit World from here.").
+- **The moon blessing**: an avatar (who does not already have the moon advantage) who looks at the oasis for 30 s without moving learns it: "Your connection with the moon feels stronger as ever. You'll be at your strongest if there's full moon." (moonlight falls around them, a silvery chord). If they already have an extra advantage (the sun): "You already learned an extra advantage. The avatar can only learn one."
+- **Mini-game** (pixel UI, night-blue box with a silver frame): a beam of moonlight sweeps back and forth along a bar; press Space (or click) while it is inside the glowing zone. Three hits in a row (three moons fill up; each hit rings a higher bell, the zone shrinks and the beam speeds up) open the veil; one miss breaks it (a dull falling tone, "Your focus breaks."), and you can try again after 10 s. Esc gives up. A soft tick each time the beam turns.
+- **The Spirit World** (`avatarbending:spirit_world`): a small dimension of pale, glowing haze with a floating island (mint spirit grass, lavender stone hanging in points below, glowing pale trees with blossoms, flowers and lanterns) and the spirit pond with the **spirit Tui and La**: glowing, see-through koi with a soft halo, leaving a trail of light. A choir-like ambience loop with far-off chimes, drifting motes. Crossing either way: a column of light, a deep rush and a chime (heard by everyone near), and your screen washes white-blue and clears.
+  - **Leaving**: talk to Tui or La ("Return to the oasis"), or meditate 10 s anywhere on the island; you wake up where you began your meditation.
+  - **Safe**: falling off the island catches you and puts you back ("The spirits catch you and set you back on the island."); logging out inside brings you back out when you join again; dying respawns you normally; nothing can be built or broken there (except in creative). The island is built the first time anyone enters and kept.
+- **Dialogue with Tui and La**: right click a spirit fish. A dialogue box at the bottom of the screen with the speaker's portrait and name; the text appears letter by letter with a blip per letter (Tui deep, La high); Tui and La take turns. Space / Enter / click finishes a line or goes on. Then the choices (hover and click sounds, an opening and closing chime):
+  - with an extra advantage: they offer **bloodbending in exchange for every learned extra advantage** (the moon's blessing and/or the sun's fire); "Accept the trade" asks once more ("Yes, make the trade"); then a heartbeat-like pulse, a dark choir, red threads flowing from the spirits to the avatar; bloodbending is learned and the extra advantage is gone. The main element's own advantage and the passives are never taken. "A Fair Trade".
+  - without an extra advantage: nothing to give, so no trade (decision).
+  - already a bloodbender, or not the avatar: they say so.
+  - "Stay a while" closes the dialogue; "Return to the oasis" leaves the Spirit World.
+- **Sounds**: 21 new synthesized ones (spirit ambience loop, chime, meditation start/end, the veil calling, mini-game tick/hit/success/fail, crossing, arrival, veil in/out, scroll appears, moon learned, the trade, dialogue open/close/hover/choose/next, plus the letter blip from phase 2).
+- **Animation**: `common/meditate` (looping, full body).
+- **Achievements**: "Grand Tour" (visit all four structures; shows 0/4), "Beyond the Veil" (enter the Spirit World), "A Fair Trade" (hidden challenge). All 24 achievements are now active.
+- **Debug**: `/bending debug spiritworld enter|leave`.
+- Config: `spirit.*` (meditation times, look range, island height, fall catch depth, talk range, fish orbit, mini-game hits / zone / shrink / speed / retry / timeout).
+
+**Animations:** `common/meditate` — implemented, not visually verified. The fish swimming (tail, fins, roll) — implemented, not visually verified.
+
+**Sounds:** all phase 11 sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- None of the structures has been seen in a generated world yet; their look was checked only in top-down / side previews of the templates. How often they appear (spacing) may need tuning after playing.
+- Structure placement (spacing, separation) and the 30 % lightning scroll chance live in data-pack JSON files, not in the config file (see Deviations).
+
+**Deviations**
+
+- The plan said big structures would be split into several jigsaw pieces; each structure is one template instead (the Fire Temple with its volcano is 80 x 42 x 52), which keeps the build in one piece.
+- Structure placement and the loot chance are data-pack files (`structure_set`, `loot_table`), not `config/avatarbending.json`: Minecraft reads them while the world generates, before the mod's config could change them. A data pack can still change them.
+- The Northern Water Tribe also generates in snowy taiga (not snowy slopes, where an ice town would sit on a mountainside), and the Fire Temple in desert (not stony peaks).
+- Fire Nation soldiers spawn inside the Fire Temple instead of at a raised weight in the whole biome.
+- Leaving the Spirit World by meditating, and the trade's second confirmation, are additions (the spec only says leaving returns to the oasis).
