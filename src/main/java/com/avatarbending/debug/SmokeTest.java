@@ -87,6 +87,19 @@ public final class SmokeTest {
 			return;
 		}
 		int y = BendingConfig.get().i("spirit.islandY");
+		// where did the island's blocks land? (log the first spirit water and grass found, and a column through the middle)
+		int water = 0;
+		BlockPos firstWater = null;
+		for (BlockPos q : BlockPos.betweenClosed(-20, y - 20, -20, 20, y + 20, 20)) {
+			if (spirit.getBlockState(q).is(ModBlocks.SPIRIT_WATER)) {
+				if (firstWater == null) firstWater = q.immutable();
+				water++;
+			}
+		}
+		AvatarBending.LOGGER.info("Smoke test: {} spirit water blocks, first at {}", water, firstWater);
+		StringBuilder column = new StringBuilder();
+		for (int dy = -16; dy <= 2; dy++) column.append(dy + y).append('=').append(spirit.getBlockState(new BlockPos(0, y + dy, 0)).getBlock()).append(' ');
+		AvatarBending.LOGGER.info("Smoke test: column at 0,0: {}", column);
 		if (!spirit.getBlockState(new BlockPos(0, y, 0)).is(ModBlocks.SPIRIT_WATER)) problems.add("no spirit water in the island's pond");
 		if (!spirit.getBlockState(new BlockPos(0, y, 7)).is(ModBlocks.SPIRIT_GRASS)) problems.add("no spirit grass where arrivals stand");
 		int fish = spirit.getEntitiesOfClass(SpiritFish.class, new AABB(-16, y - 8, -16, 16, y + 8, 16)).size();

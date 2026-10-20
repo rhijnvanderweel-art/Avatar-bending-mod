@@ -147,10 +147,10 @@ public final class SpiritWorld {
 			return false;
 		}
 		BlockPos origin = new BlockPos(-ISLAND_SIZE / 2, islandY() - ISLAND_TOP, -ISLAND_SIZE / 2);
-		template.get().placeInWorld(spirit, origin, origin, new StructurePlaceSettings(), spirit.getRandom(), Block.UPDATE_CLIENTS);
+		boolean ok = template.get().placeInWorld(spirit, origin, origin, new StructurePlaceSettings(), spirit.getRandom(), Block.UPDATE_CLIENTS);
 		saved.placed = true;
 		saved.setDirty();
-		AvatarBending.LOGGER.info("Placed the Spirit World island at {}", origin);
+		AvatarBending.LOGGER.info("Placed the Spirit World island at {} (template {}, placed {})", origin, template.get().getSize(), ok);
 		return true;
 	}
 
