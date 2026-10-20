@@ -15,14 +15,22 @@ import net.minecraft.world.entity.ai.goal.GoalSelector;
 import com.avatarbending.ability.Restraints;
 
 /**
- * A frozen or bloodbent mob's own goals may not move, jump or look (attack goals included, they need those too): the
- * freeze holds it still, Puppet Master steers it through its move and jump controls instead.
+ * A frozen or bloodbent mob does not think for itself: its whole AI step (sensing, targeting, goals, the brain of
+ * piglins, wardens, breezes and the like, navigation and its move/look/jump controls) is skipped. The freeze holds it
+ * still; Puppet Master runs its move and jump controls itself. Its goals also may not move, jump or look, so no goal
+ * keeps running from before the hold.
  */
 @Mixin(Mob.class)
 public abstract class MobMixin {
 	@Shadow
 	@Final
 	protected GoalSelector goalSelector;
+
+	@Inject(method = "serverAiStep", at = @At("HEAD"), cancellable = true)
+	private void avatarbending$held(CallbackInfo ci) {
+		Restraints.Kind kind = Restraints.kind((LivingEntity) (Object) this);
+		if (kind == Restraints.Kind.FROZEN || kind == Restraints.Kind.PUPPETED) ci.cancel();
+	}
 
 	@Inject(method = "updateControlFlags", at = @At("TAIL"))
 	private void avatarbending$restrained(CallbackInfo ci) {

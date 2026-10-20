@@ -72,6 +72,13 @@ public final class Freezes {
 
 	public static void init() {
 		DamageReducers.add(Freezes::onHurt);
+		// a held creature cannot strike (slimes and magma cubes hurt by touch, outside their AI)
+		DamageReducers.add((target, source, amount) -> source.getEntity() instanceof LivingEntity attacker
+				&& source.getDirectEntity() == attacker && heldStill(attacker) ? 0f : amount);
+	}
+
+	private static boolean heldStill(LivingEntity e) {
+		return Restraints.is(e, Restraints.Kind.FROZEN) || Restraints.is(e, Restraints.Kind.PUPPETED);
 	}
 
 	/** A new id for a full-moon block of ice holding several creatures. */

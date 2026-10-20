@@ -19,6 +19,7 @@ import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.util.Motion;
 
 /**
  * Every bending hit goes through here. The damage types are tagged {@code bypasses_armor},
@@ -112,6 +113,6 @@ public final class BendingDamage {
 		else flat = flat.normalize();
 		Vec3 push = flat.scale(s).add(0, lift, 0);
 		target.setDeltaMovement(target.getDeltaMovement().scale(0.25));
-		target.push(push); // adds the velocity and marks it for sync to clients
+		Motion.add(target, push); // also reaches a player target's own client
 	}
 }

@@ -453,3 +453,6 @@ Defaults chosen where the spec or brief left room (I may change any of these on 
 53. **Frost Barrage**: 7 spikes (3 big at full moon), 1 shot per second, 4.5 (9) damage, leftovers lie 5 s then melt.
 54. **Bloodbending** works only during a full moon (vanilla moon phase at night, or `/bending debug moon force`), on any creature but armour stands within 16 blocks; Puppet Master 8 s, steering relative to the bloodbender's view, then 45 s burn-out; Disarm drops the main-hand item (off hand if the main hand is empty), then 20 s burn-out.
 55. **Water against fire**: water hits put out burning targets; water abilities put out up to 24 fire blocks per check in their volume and quench fireballs and fire slashes (steam); fire bending melts Deep Freeze ice.
+56. **Holds are per kind** (frozen, controlled, stunned): ending one never frees an entity from another. A held mob's whole AI step is skipped (goals and brain); Puppet Master runs the mob's move and jump controls itself. Direct hits from a held creature do no damage.
+57. **Velocity sync**: every bending push marks the velocity for sync to the pushed player as well (vanilla's `syncVelocity`, what a hit sets), not only to the players watching.
+58. **Animtest is harmless to the world too**: no pushes, no fire put out, no water frozen, no one bloodbent; the visuals and sounds still play.

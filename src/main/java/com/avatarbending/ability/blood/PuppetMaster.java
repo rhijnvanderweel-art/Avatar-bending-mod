@@ -135,6 +135,9 @@ final class PuppetMaster extends ActiveAbility {
 			mob.setYHeadRot(yaw);
 		}
 		if (in.jump() && mob.onGround()) mob.getJumpControl().jump();
+		// the mob's own AI step is skipped while it is held (MobMixin): run its controls here
+		mob.getMoveControl().tick();
+		mob.getJumpControl().tick();
 	}
 
 	@Override
