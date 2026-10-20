@@ -442,7 +442,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 11 — Structures and the Spirit World
 
-**Done** (build green on GitHub Actions, run #104; download the `avatarbending-jar` artifact from that run)
+**Done** (build and server smoke test green on GitHub Actions; download the `avatarbending-jar` artifact from the latest run)
 
 - **Five structures**, built from code as Minecraft structure templates (`tools/gen_structures.py`, original builds, no copied artwork), placed by world generation as jigsaw structures:
   - **Fire Temple** (badlands, eroded and wooded badlands, savanna plateau, windswept savanna, desert): a stepped black-and-red pagoda with three roof tiers, a gold sun on the back wall, braziers, lanterns and a black stone path to a **volcano** with a lava crater, glowing cracks and lava running down three channels. The main room holds the **meditation mat** (red with a gold sun) and a chest of Fire Nation supplies. Fire Nation soldiers spawn inside its bounds.
@@ -476,7 +476,9 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 **Not done / known issues**
 
-- None of the structures has been seen in a generated world yet; their look was checked only in top-down / side previews of the templates. How often they appear (spacing) may need tuning after playing.
+- None of the structures has been seen in a generated world yet; their look was checked in top-down / side previews of the templates, and the new **CI server smoke test** places every template on a real 26.3 server and checks its key blocks (see below). How often they appear (spacing) may need tuning after playing.
+
+**CI server smoke test (new)**: every build now also starts a dedicated 26.3 server with the mod (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`). It loads the whole data pack (dimension, biome, structures, loot tables, advancements), builds the Spirit World island, places the four structure templates and checks their key blocks (meditation mat, oasis water, the chests), Tui and La, then stops; the build fails without "SMOKE TEST PASSED" or with mod errors in the log. It found one real bug right away: 26.3 reads template palette entries as `{id, properties}` instead of `{Name, Properties}`, so every structure would have generated as air (fixed in `tools/gen_structures.py`). The Spirit World island also repairs itself if its pond is ever missing, so arrivals can never fall into an empty void.
 - Structure placement (spacing, separation) and the 30 % lightning scroll chance live in data-pack JSON files, not in the config file (see Deviations).
 
 **Deviations**

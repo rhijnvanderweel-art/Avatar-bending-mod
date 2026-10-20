@@ -26,6 +26,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
@@ -36,7 +37,9 @@ import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Fx;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
+import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.registry.ModAttachments;
+import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.world.Scheduler;
 
@@ -137,20 +140,27 @@ public final class SpiritWorld {
 		p.sendOverlayMessage(Component.translatable("message.avatarbending.spirit.left"));
 	}
 
-	/** Places the island once. Returns false if the template is missing (then nobody is sent in). */
+	/**
+	 * Places the island the first time, and puts it back if its pond is gone (a broken island would leave arrivals
+	 * falling into the void). Tui and La are only placed again if they are missing. Returns false if the template is
+	 * missing (then nobody is sent in).
+	 */
 	public static boolean ensureIsland(ServerLevel spirit) {
 		Saved saved = saved(spirit.getServer());
-		if (saved.placed) return true;
+		BlockPos pond = new BlockPos(0, islandY(), 0);
+		if (saved.placed && spirit.getBlockState(pond).is(ModBlocks.SPIRIT_WATER)) return true;
 		Optional<StructureTemplate> template = spirit.getServer().getStructureTemplateManager().get(ISLAND);
 		if (template.isEmpty()) {
 			AvatarBending.LOGGER.error("Structure template {} is missing; cannot build the Spirit World island", ISLAND);
 			return false;
 		}
 		BlockPos origin = new BlockPos(-ISLAND_SIZE / 2, islandY() - ISLAND_TOP, -ISLAND_SIZE / 2);
-		boolean ok = template.get().placeInWorld(spirit, origin, origin, new StructurePlaceSettings(), spirit.getRandom(), Block.UPDATE_CLIENTS);
+		boolean fishThere = !spirit.getEntitiesOfClass(SpiritFish.class, new AABB(pond).inflate(ISLAND_SIZE)).isEmpty();
+		StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(fishThere);
+		template.get().placeInWorld(spirit, origin, origin, settings, spirit.getRandom(), Block.UPDATE_CLIENTS);
+		AvatarBending.LOGGER.info("{} the Spirit World island at {}", saved.placed ? "Repaired" : "Placed", origin);
 		saved.placed = true;
 		saved.setDirty();
-		AvatarBending.LOGGER.info("Placed the Spirit World island at {} (template {}, placed {})", origin, template.get().getSize(), ok);
 		return true;
 	}
 
@@ -158,6 +168,7 @@ public final class SpiritWorld {
 	public static void tick(ServerPlayer p) {
 		if (!in(p) || p.isSpectator()) return;
 		if (p.getY() < islandY() - BendingConfig.get().d("spirit.fallCatchDepth")) {
+			ensureIsland((ServerLevel) p.level());
 			Vec3 at = arrival();
 			p.teleport(new TeleportTransition((ServerLevel) p.level(), at, Vec3.ZERO, 180f, 0f, TeleportTransition.DO_NOTHING));
 			p.resetFallDistance();
