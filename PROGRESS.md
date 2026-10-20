@@ -335,7 +335,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 8 — Avatar
 
-**Done** (build: see the end of this section)
+**Done** (build green on GitHub Actions, run #88; download the `avatarbending-jar` artifact from that run)
 
 - **Slots, main element, passives and advantages** (built in phases 2–3, checked again now): avatar slot 1 is the main element's abilities 1 + 2 and decides the main element; slots 2–7 offer abilities 3–8 of the four elements, slot 7 air 8, air 9, fire 8 or earth 8. Abilities of the main element do +20% damage. Only the main element's passive works (Light Step, Ember Skin, Grounded, Water Bond's rain/cold bonus). Water-main avatars have the moon advantage built in, fire-main avatars the sun advantage; the one extra advantage is learned at the spirit oasis / the Fire Temple (phase 11). The avatar gets no sub-bending (only through the Spirit World trade, phase 11).
 - **Avatar State** (the spec's passive): an avatar in fighting mode who takes a blow that would kill them does not die if the state is ready (once every 5 Minecraft days of game time, 120000 ticks; `/kill` and the void are not stopped):
