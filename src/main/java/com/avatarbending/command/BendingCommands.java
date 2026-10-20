@@ -28,6 +28,7 @@ import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.sounds.SoundSource;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.spirit.SpiritWorld;
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.ability.AbilityRegistry;
@@ -143,6 +144,18 @@ public final class BendingCommands {
 									Benders.data(p).setAvatarStateReadyAt(0);
 									Benders.syncData(p);
 									return ok(c, "avatarstate_ready");
+								})))
+						.then(Commands.literal("spiritworld")
+								.then(Commands.literal("enter").executes(c -> {
+									ServerPlayer p = c.getSource().getPlayerOrException();
+									if (SpiritWorld.in(p)) return fail(c, "spiritworld_already");
+									return SpiritWorld.enter(p) ? ok(c, "spiritworld_enter") : fail(c, "spiritworld_missing");
+								}))
+								.then(Commands.literal("leave").executes(c -> {
+									ServerPlayer p = c.getSource().getPlayerOrException();
+									if (!SpiritWorld.in(p)) return fail(c, "spiritworld_not_in");
+									SpiritWorld.leave(p);
+									return ok(c, "spiritworld_leave");
 								})))
 						.then(Commands.literal("sound").then(Commands.argument("id", StringArgumentType.greedyString())
 								.suggests((c, b) -> {

@@ -5,6 +5,46 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/meditation_mat.png",
+  "category": "Blocks",
+  "description": "16x16 Meditation mat in the Fire Temple"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World grass, side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World grass, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit oasis grass, side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit oasis grass, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit oasis stone (indestructible moon-white stone)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_stone.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World stone"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_water.png",
+  "category": "Blocks",
+  "description": "16x256 spirit oasis water, 16 animated frames (translucent)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/glider.png",
   "category": "Items",
   "description": "Open wind staff glider (128x64, GliderVisuals model)"
@@ -133,6 +173,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_2.png",
   "category": "NPC skins",
   "description": "Hostile bender skin water_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/spirit/la.png",
+  "category": "Entities",
+  "description": "32x32 La koi texture (box model in SpiritFishRenderer)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png",
+  "category": "Entities",
+  "description": "32x32 Tui koi texture (box model in SpiritFishRenderer)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",
@@ -618,6 +668,46 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_selected.png",
   "category": "Screens",
   "description": "32x22 nine-slice tab (selected)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/dialogue_box.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice spirit dialogue box (night blue, silver frame)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_marker.png",
+  "category": "Screens",
+  "description": "5x18 swinging marker of the mini-game"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_track.png",
+  "category": "Screens",
+  "description": "32x14 nine-slice track of the meditation mini-game"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_zone.png",
+  "category": "Screens",
+  "description": "8x10 nine-slice glowing zone of the mini-game (tinted)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_empty.png",
+  "category": "Screens",
+  "description": "9x9 empty moon (hits still needed in the mini-game)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_full.png",
+  "category": "Screens",
+  "description": "9x9 full moon (a hit in the mini-game)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_la.png",
+  "category": "Screens",
+  "description": "32x32 La portrait (black koi in a round pond)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_tui.png",
+  "category": "Screens",
+  "description": "32x32 Tui portrait (white koi in a round pond)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png",

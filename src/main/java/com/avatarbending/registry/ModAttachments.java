@@ -8,6 +8,7 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.bender.RuntimeState;
+import com.avatarbending.spirit.SpiritWorld;
 import com.avatarbending.util.Codecs;
 
 /** Per-entity data. Everything about a bender is stored on the player (or NPC), never on the world. */
@@ -32,6 +33,10 @@ public final class ModAttachments {
 			builder -> builder
 					.initializer(() -> PublicBenderState.EMPTY)
 					.syncWith(Codecs.viaNbt(PublicBenderState.CODEC), AttachmentSyncPredicate.all()));
+
+	/** Where a player inside the Spirit World goes back to when leaving. Saved; not kept on death (death leaves the Spirit World). */
+	public static final AttachmentType<SpiritWorld.Return> SPIRIT_RETURN = AttachmentRegistry.create(AvatarBending.id("spirit_return"),
+			builder -> builder.persistent(SpiritWorld.Return.CODEC));
 
 	private ModAttachments() {
 	}

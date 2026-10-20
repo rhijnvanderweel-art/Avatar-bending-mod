@@ -2511,5 +2511,194 @@
       }
     ],
     "subtitle": "subtitles.avatarbending.dialogue.blip"
+  },
+  "dialogue.open": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/open",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.open"
+  },
+  "dialogue.close": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/close",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.close"
+  },
+  "dialogue.hover": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/hover",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.hover"
+  },
+  "dialogue.choose": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/choose",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.choose"
+  },
+  "dialogue.next": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/next",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.next"
+  },
+  "spirit.ambience": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/ambience",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.ambience"
+  },
+  "spirit.chime": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/chime",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.chime"
+  },
+  "spirit.meditate_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/meditate_start",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.meditate_start"
+  },
+  "spirit.meditate_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/meditate_end",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.meditate_end"
+  },
+  "spirit.veil_calls": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/veil_calls",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.veil_calls"
+  },
+  "spirit.minigame_tick": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_tick",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_tick"
+  },
+  "spirit.minigame_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_hit",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_hit"
+  },
+  "spirit.minigame_success": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_success",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_success"
+  },
+  "spirit.minigame_fail": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_fail",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_fail"
+  },
+  "spirit.cross": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/cross",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.cross"
+  },
+  "spirit.arrive": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/arrive",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.arrive"
+  },
+  "spirit.veil_in": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/veil_in",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.veil_in"
+  },
+  "spirit.veil_out": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/veil_out",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.veil_out"
+  },
+  "spirit.scroll_appears": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/scroll_appears",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.scroll_appears"
+  },
+  "spirit.moon_learned": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/moon_learned",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.moon_learned"
+  },
+  "spirit.trade": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/trade",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.trade"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "avatarbending:spirit_world",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "avatarbending:spirit_meadow",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

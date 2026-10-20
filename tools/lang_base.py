@@ -323,6 +323,72 @@ for key, text in [
     L["message.avatarbending.scroll." + key] = text
 L["message.avatarbending.staff.not_air"] = "Only air benders can use the wind staff."
 
+# ------------------------------------------------------------------ structures and the Spirit World (phase 11)
+for bid, name in [("spirit_oasis_stone", "Spirit Oasis Stone"), ("spirit_oasis_grass", "Spirit Oasis Grass"),
+                  ("spirit_water", "Spirit Water"), ("spirit_grass", "Spirit Grass"), ("spirit_stone", "Spirit Stone"),
+                  ("meditation_mat", "Meditation Mat")]:
+    L["block.avatarbending." + bid] = name
+L["entity.avatarbending.spirit_fish"] = "Spirit Fish"
+L["entity.avatarbending.spirit_fish.tui"] = "Tui"
+L["entity.avatarbending.spirit_fish.la"] = "La"
+L["biome.avatarbending.spirit_meadow"] = "Spirit Meadow"
+for key, text in [
+        ("spirit.fish_tui", "Tui, the moon, circles La without end."),
+        ("spirit.fish_la", "La, the ocean, circles Tui without end."),
+        ("spirit.entered", "You crossed into the Spirit World."),
+        ("spirit.left", "You wake up where you began your meditation."),
+        ("spirit.caught", "The spirits catch you and set you back on the island."),
+        ("meditate.temple_calm", "The temple is quiet. Your mind is calm."),
+        ("meditate.temple_known", "The sun already fuels you."),
+        ("meditate.temple_noon", "The temple waits for the sun at its highest. Come back at noon."),
+        ("meditate.temple_have", "The scroll is already here."),
+        ("meditate.temple_scroll", "Flames rise around you, and a scroll appears in front of you."),
+        ("meditate.oasis_calm", "The oasis is peaceful. Only the Avatar can cross into the Spirit World from here."),
+        ("meditate.oasis_retry", "Your spirit is restless. Breathe for a moment before you try again."),
+        ("meditate.minigame_failed", "The connection slips away. Meditate again to try once more."),
+        ("moon.learned", "Your connection with the moon feels stronger as ever. You'll be at your strongest if there's full moon."),
+        ("moon.one_extra", "You already learned an extra advantage. The avatar can only learn one."),
+]:
+    L["message.avatarbending." + key] = text
+for key, text in [("temple", "Meditating under the sun"), ("oasis", "Reaching for the Spirit World"), ("moon", "The moon is watching"),
+                  ("wake", "Waking up")]:
+    L["hud.avatarbending.meditate." + key] = text
+for key, text in [
+        ("minigame.title", "Calm Your Spirit"),
+        ("minigame.hint", "Press Space when the moonlight is inside the glow"),
+        ("minigame.won", "The veil parts..."),
+        ("minigame.missed", "Your focus breaks."),
+        ("minigame.keys", "Space / click: focus    Esc: give up"),
+        ("dialogue.title", "Tui and La"),
+        ("dialogue.accept", "Accept the trade"),
+        ("dialogue.stay", "Stay a while"),
+        ("dialogue.return", "Return to the oasis"),
+        ("dialogue.confirm_yes", "Yes, make the trade"),
+        ("dialogue.confirm_no", "Not yet"),
+]:
+    L["screen.avatarbending." + key] = text
+for key, text in [
+        ("greet", "Avatar. You crossed the veil to find us."),
+        ("offer_1", "We are the moon and the ocean: push and pull, always circling one another."),
+        ("offer_2", "You carry a gift that was not born with you: %s."),
+        ("offer_3", "Give it back to us, and we will teach you to feel the water inside every living thing. Bloodbending."),
+        ("offer_4", "What belongs to your own element stays yours. Only what you learned elsewhere returns to us. "
+                    "Once given, it cannot be taken back."),
+        ("nothing_1", "You come with empty hands. We trade only for what was given to you beyond your own element."),
+        ("nothing_2", "Learn the moon's blessing at the oasis, or the sun's fire at the temple, and return to us."),
+        ("known_1", "The water inside living things already answers you."),
+        ("known_2", "There is nothing more we can give. Go in peace, Avatar."),
+        ("done_1", "It is done. The tides inside every living thing will answer you now."),
+        ("done_2", "That power only wakes under the full moon. Use it wisely."),
+        ("not_avatar_1", "You are not the Avatar. How did you find your way here?"),
+        ("not_avatar_2", "Only the bridge between the worlds may bargain with spirits. Go back to your world."),
+        ("trading", "Then close your eyes..."),
+        ("gift.moon", "the moon's blessing"),
+        ("gift.sun", "the sun's fire"),
+        ("gift.and", "%s and %s"),
+]:
+    L["dialogue.avatarbending." + key] = text
+
 # ------------------------------------------------------------------ commands
 for key, text in [
         ("element", "%s is now a bender of %s"),
@@ -354,6 +420,11 @@ for key, text in [
         ("avatarstate_ready", "Avatar State ready again"),
         ("spawnnpc", "Spawned a %s"),
         ("spawnnpc_failed", "Could not spawn it here"),
+        ("spiritworld_enter", "Entered the Spirit World"),
+        ("spiritworld_leave", "Left the Spirit World"),
+        ("spiritworld_already", "You are already in the Spirit World"),
+        ("spiritworld_not_in", "You are not in the Spirit World"),
+        ("spiritworld_missing", "The Spirit World could not be opened (see the server log)"),
 ]:
     L["command.avatarbending." + key] = text
 

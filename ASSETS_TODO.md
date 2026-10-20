@@ -127,6 +127,19 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg` | Avatar State held (client loop on the avatar): a low hum with a faint sung chord |
 | `src/main/resources/assets/avatarbending/sounds/avatar/state_start.ogg` | Avatar State begins: rising rush, a deep boom and a swelling sung chord |
 
+### Blocks
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/block/meditation_mat.png` | 16x16 Meditation mat in the Fire Temple |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png` | 16x16 Spirit World grass, side |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png` | 16x16 Spirit World grass, top |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png` | 16x16 Spirit oasis grass, side |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png` | 16x16 Spirit oasis grass, top |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png` | 16x16 Spirit oasis stone (indestructible moon-white stone) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_stone.png` | 16x16 Spirit World stone |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_water.png` | 16x256 spirit oasis water, 16 animated frames (translucent) |
+
 ### Bloodbending
 
 | File | What it is |
@@ -198,6 +211,13 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire_small.png` | 16x16 fire element symbol (HUD badge, avatar skill tree nodes) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png` | 32x32 water element symbol (element selection, skill tree header) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water_small.png` | 16x16 water element symbol (HUD badge, avatar skill tree nodes) |
+
+### Entities
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/spirit/la.png` | 32x32 La koi texture (box model in SpiritFishRenderer) |
+| `src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png` | 32x32 Tui koi texture (box model in SpiritFishRenderer) |
 
 ### Failure
 
@@ -292,6 +312,19 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/lightning/redirect_ready.ogg` | Redirect ready: a short tense crackle |
 | `src/main/resources/assets/avatarbending/sounds/lightning/strike.ogg` | Lightning strike: sharp crack with a ripping tail |
 | `src/main/resources/assets/avatarbending/sounds/lightning/stunned.ogg` | Stunned: a nasty buzzing jolt |
+
+### Meditation
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/meditate_end.ogg` | Standing up from meditation: a soft breath out |
+| `src/main/resources/assets/avatarbending/sounds/spirit/meditate_start.ogg` | Sitting down to meditate: a long breath in and a low singing bowl |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_fail.ogg` | Mini-game missed: a dull, falling tone and a sigh |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_hit.ogg` | Mini-game: a hit in the glow (a clear bell, higher each time in code) |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_success.ogg` | Mini-game won: three bells and a swelling chord, the veil opens |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_tick.ogg` | Mini-game: the moonbeam turns at an end of the bar (soft tick) |
+| `src/main/resources/assets/avatarbending/sounds/spirit/moon_learned.ogg` | The moon blessing is learned at the oasis: silvery shimmer and a rising chord |
+| `src/main/resources/assets/avatarbending/sounds/spirit/scroll_appears.ogg` | The firebending scroll appears in the Fire Temple: a burst of flame and a gong |
 
 ### Mod icon
 
@@ -398,12 +431,38 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_hover.png` | 32x22 nine-slice tab (hover) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_normal.png` | 32x22 nine-slice tab (normal) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_selected.png` | 32x22 nine-slice tab (selected) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/dialogue_box.png` | 32x32 nine-slice spirit dialogue box (night blue, silver frame) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_marker.png` | 5x18 swinging marker of the mini-game |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_track.png` | 32x14 nine-slice track of the meditation mini-game |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_zone.png` | 8x10 nine-slice glowing zone of the mini-game (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_empty.png` | 9x9 empty moon (hits still needed in the mini-game) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_full.png` | 9x9 full moon (a hit in the mini-game) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_la.png` | 32x32 La portrait (black koi in a round pond) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_tui.png` | 32x32 Tui portrait (white koi in a round pond) |
+
+### Spirit World
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/ambience.ogg` | Spirit World ambience (biome loop): a hushed choir-like pad, slow wind and faint shimmer |
+| `src/main/resources/assets/avatarbending/sounds/spirit/arrive.ogg` | Arriving on the spirit island (or caught after falling): a soft landing chime |
+| `src/main/resources/assets/avatarbending/sounds/spirit/chime.ogg` | A far-off chime now and then in the Spirit World (biome addition) |
+| `src/main/resources/assets/avatarbending/sounds/spirit/cross.ogg` | Crossing the veil (heard by everyone near): a deep rush and a bright chime |
+| `src/main/resources/assets/avatarbending/sounds/spirit/trade.ogg` | The trade with Tui and La: a deep pulse like a heartbeat, a dark choir and a tide rushing in |
+| `src/main/resources/assets/avatarbending/sounds/spirit/veil_calls.ogg` | The mini-game opens: the veil calls, a rising shimmer over a low hum |
+| `src/main/resources/assets/avatarbending/sounds/spirit/veil_in.ogg` | Screen veil when entering (UI): a bright swell |
+| `src/main/resources/assets/avatarbending/sounds/spirit/veil_out.ogg` | Screen veil when leaving (UI): a falling swell |
 
 ### Spirit World dialogue
 
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg` | One letter appearing in the spirit dialogue box (pitched per speaker in code) |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/choose.ogg` | A dialogue option picked: a clear single bell |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/close.ogg` | Spirit dialogue closes: the two notes falling |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/hover.ogg` | Mouse over a dialogue option: a tiny glassy tick |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/next.ogg` | Next line of dialogue: a soft page-like puff |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/open.ogg` | Spirit dialogue opens: a soft rising two-note chime |
 
 ### Status
 

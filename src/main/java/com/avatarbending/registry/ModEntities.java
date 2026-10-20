@@ -15,13 +15,17 @@ import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.EarthWaveMount;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.entity.IceSpike;
+import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.entity.TailwindEntity;
 import com.avatarbending.entity.TwisterEntity;
 import com.avatarbending.entity.WaterBlob;
 import com.avatarbending.entity.WaterSpout;
 import com.avatarbending.entity.WaterWave;
 
-/** Effect entities. None of them are saved; all update every tick so other players see them move smoothly. */
+/**
+ * Effect entities (none of them are saved; all update every tick so other players see them move smoothly) and the
+ * spirit fish.
+ */
 public final class ModEntities {
 	public static final EntityType<AirProjectile> AIR_PROJECTILE = register("air_projectile",
 			EntityType.Builder.<AirProjectile>of(AirProjectile::new, MobCategory.MISC).sized(0.6f, 0.6f).clientTrackingRange(8)
@@ -59,6 +63,11 @@ public final class ModEntities {
 	public static final EntityType<WaterBlob> WATER_BLOB = register("water_blob",
 			EntityType.Builder.<WaterBlob>of(WaterBlob::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
 					.updateInterval(1).noSave().fireImmune());
+
+	/** Tui and La: saved with the structure they live in (the oasis, the Spirit World island). */
+	public static final EntityType<SpiritFish> SPIRIT_FISH = register("spirit_fish",
+			EntityType.Builder.<SpiritFish>of(SpiritFish::new, MobCategory.MISC).sized(0.9f, 0.45f).clientTrackingRange(8)
+					.updateInterval(20).fireImmune());
 
 	private ModEntities() {
 	}

@@ -295,6 +295,32 @@ and the subtitle strings). One line per sound event and per cue.
 | Id | Trigger | Volume | Pitch | Source | Status |
 |---|---|---|---|---|---|
 | `avatarbending:dialogue.blip` | Each letter of spirit dialogue (Tui pitch 0.75, La pitch 1.35, +-0.06) | 0.5 | 1 ± 0.05 | synth `dialogue/blip` | implemented, not heard |
+| `avatarbending:dialogue.open` | Spirit dialogue opens (UI) | 0.6 | 1 ± 0.05 | synth `dialogue/open` | implemented, not heard |
+| `avatarbending:dialogue.close` | Spirit dialogue closes (UI) | 0.55 | 1 ± 0.05 | synth `dialogue/close` | implemented, not heard |
+| `avatarbending:dialogue.hover` | Mouse over a dialogue option (UI) | 0.35 | 1 ± 0.05 | synth `dialogue/hover` | implemented, not heard |
+| `avatarbending:dialogue.choose` | Dialogue option picked (UI) | 0.6 | 1 ± 0.05 | synth `dialogue/choose` | implemented, not heard |
+| `avatarbending:dialogue.next` | Next dialogue line (UI) | 0.4 | 1 ± 0.05 | synth `dialogue/next` | implemented, not heard |
+| `avatarbending:spirit.ambience` | Spirit World ambience: biome loop (minecraft:audio/ambient_sounds) | 0.5 | 1 ± 0.05 | synth `spirit/ambience` | implemented, not heard |
+| `avatarbending:spirit.chime` | A far-off chime now and then (biome ambience addition) | 0.35 | 1 ± 0.05 | synth `spirit/chime` | implemented, not heard |
+| `avatarbending:spirit.veil_calls` | The meditation mini-game opens (played at the avatar) | 0.7 | 1 ± 0.05 | synth `spirit/veil_calls` | implemented, not heard |
+| `avatarbending:spirit.cross` | Someone crosses the veil (positional, at both ends) | 0.9 | 1 ± 0.05 | synth `spirit/cross` | implemented, not heard |
+| `avatarbending:spirit.arrive` | Arriving on the spirit island, or caught after falling off it | 0.7 | 1 ± 0.05 | synth `spirit/arrive` | implemented, not heard |
+| `avatarbending:spirit.veil_in` | Screen veil when entering the Spirit World (UI) | 0.6 | 1 ± 0.05 | synth `spirit/veil_in` | implemented, not heard |
+| `avatarbending:spirit.veil_out` | Screen veil when leaving the Spirit World (UI) | 0.6 | 1 ± 0.05 | synth `spirit/veil_out` | implemented, not heard |
+| `avatarbending:spirit.trade` | The trade with Tui and La is made | 0.9 | 1 ± 0.05 | synth `spirit/trade` | implemented, not heard |
+
+## Meditation
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:spirit.meditate_start` | A bender sits down to meditate | 0.5 | 1 ± 0.05 | synth `spirit/meditate_start` | implemented, not heard |
+| `avatarbending:spirit.meditate_end` | A bender stands up from meditation | 0.35 | 1 ± 0.05 | synth `spirit/meditate_end` | implemented, not heard |
+| `avatarbending:spirit.minigame_tick` | Mini-game: the moonbeam turns (UI) | 0.35 | 1 ± 0.05 | synth `spirit/minigame_tick` | implemented, not heard |
+| `avatarbending:spirit.minigame_hit` | Mini-game: a hit (UI; pitch rises with each hit) | 0.6 | 1 ± 0.05 | synth `spirit/minigame_hit` | implemented, not heard |
+| `avatarbending:spirit.minigame_success` | Mini-game won (UI) | 0.75 | 1 ± 0.05 | synth `spirit/minigame_success` | implemented, not heard |
+| `avatarbending:spirit.minigame_fail` | Mini-game missed or given up (UI) | 0.6 | 1 ± 0.05 | synth `spirit/minigame_fail` | implemented, not heard |
+| `avatarbending:spirit.scroll_appears` | The firebending scroll appears in the Fire Temple | 0.9 | 1 ± 0.05 | synth `spirit/scroll_appears` | implemented, not heard |
+| `avatarbending:spirit.moon_learned` | The moon blessing is learned at the oasis | 0.85 | 1 ± 0.05 | synth `spirit/moon_learned` | implemented, not heard |
 
 ## Cues
 

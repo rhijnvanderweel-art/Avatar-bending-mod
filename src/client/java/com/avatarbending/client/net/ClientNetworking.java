@@ -49,9 +49,12 @@ public final class ClientNetworking {
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenScreen.TYPE, (p, ctx) -> ScreenOpener.open(p.screen(), p.args()));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Puppet.TYPE, (p, ctx) -> LocalRestraint.onPuppet(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Fx.TYPE, (p, ctx) -> com.avatarbending.client.fx.FxPlayer.play(p));
+		ClientPlayNetworking.registerGlobalReceiver(Payloads.MeditationProgress.TYPE, (p, ctx) ->
+				com.avatarbending.client.hud.SpiritHud.progress(p.kind(), p.progress()));
 
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientState.reset();
+			com.avatarbending.client.hud.SpiritHud.reset();
 			PoseLayer.clear();
 			ClientSounds.stopAllLoops();
 			BendingConfig.resetToLocal();

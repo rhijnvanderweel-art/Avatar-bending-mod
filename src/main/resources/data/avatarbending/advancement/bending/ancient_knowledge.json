@@ -1,5 +1,5 @@
 {
-  "parent": "avatarbending:bending/choose_your_path",
+  "parent": "avatarbending:bending/grand_tour",
   "display": {
     "icon": {
       "id": "avatarbending:achievement_icon",

@@ -23,6 +23,7 @@ import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.registry.ModAttachments;
+import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModEffects;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModGameRules;
@@ -42,6 +43,7 @@ public class AvatarBending implements ModInitializer {
 		ModEffects.init();
 		ModGameRules.init();
 		ModSounds.init();
+		ModBlocks.init();
 		ModItems.init();
 		ModEntities.init();
 		Npcs.init();

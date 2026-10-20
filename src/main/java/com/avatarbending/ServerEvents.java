@@ -49,6 +49,10 @@ import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
+import com.avatarbending.spirit.Meditation;
+import com.avatarbending.spirit.Minigame;
+import com.avatarbending.spirit.SpiritTrade;
+import com.avatarbending.spirit.SpiritWorld;
 import com.avatarbending.world.BlockJobs;
 import com.avatarbending.world.Scheduler;
 import com.avatarbending.world.TempBlocks;
@@ -86,12 +90,19 @@ public final class ServerEvents {
 			EarthGuards.clear();
 			WaterAbilities.clear();
 			Npcs.clear();
+			Meditation.clear();
+			Minigame.clear();
+			SpiritTrade.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
 		// temporary earth (walls) never drops anything: breaking it just puts back what was there
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
 				!(level instanceof ServerLevel sl && TempBlocks.brokenByPlayer(sl, pos)));
+		// nothing is built or broken in the Spirit World (creative excepted)
+		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> SpiritWorld.mayEdit(player));
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> SpiritWorld.guardUse(player, player.getItemInHand(hand)));
+		UseItemCallback.EVENT.register((player, level, hand) -> SpiritWorld.guardUse(player, player.getItemInHand(hand)));
 
 		ServerPlayerEvents.JOIN.register(player -> {
 			Hover.repair(player);
@@ -99,6 +110,7 @@ public final class ServerEvents {
 			if (!Benders.data(player).hasElement()) {
 				player.sendSystemMessage(Component.translatable("message.avatarbending.choose_hint"));
 			}
+			SpiritWorld.onJoin(player);
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
@@ -109,10 +121,14 @@ public final class ServerEvents {
 			Passives.forget(player.getUUID());
 			Npcs.forget(player.getUUID());
 			WindStaffItem.forget(player.getUUID());
+			Meditation.forget(player.getUUID());
+			Minigame.forget(player.getUUID());
+			SpiritTrade.forget(player.getUUID());
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
 			AvatarState.reset(newPlayer);
+			Meditation.forget(newPlayer.getUUID());
 			Hover.repair(newPlayer);
 			ServerNetworking.sendInitialState(newPlayer);
 		});
@@ -170,12 +186,15 @@ public final class ServerEvents {
 		Freezes.tick(server);
 		BlockJobs.tick(server);
 		TempLights.tick(server);
+		Minigame.tick(server);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			PlayerBender b = new PlayerBender(p);
 			Stamina.tick(b);
 			Passives.tick(p, b);
 			AvatarState.tick(p);
 			WindStaffItem.tick(p);
+			Meditation.tick(p);
+			SpiritWorld.tick(p);
 			b.runtime().expireCooldowns(p.level().getGameTime());
 			ServerNetworking.syncRuntime(p, false);
 		}

@@ -23,7 +23,7 @@ import com.avatarbending.client.sound.ClientSounds;
  */
 public abstract class BendingScreen extends Screen {
 	protected final List<PixelButton> buttons = new ArrayList<>();
-	private final HoverSound hoverSound = new HoverSound();
+	protected final HoverSound hoverSound = new HoverSound();
 	private Object hoveredThisFrame;
 	private List<FormattedCharSequence> tooltip;
 	protected boolean silentClose;

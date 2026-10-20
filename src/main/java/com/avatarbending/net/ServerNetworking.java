@@ -21,6 +21,8 @@ import com.avatarbending.bender.ElementService;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.RuntimeState;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.spirit.Minigame;
+import com.avatarbending.spirit.SpiritTrade;
 
 /** Payload registration and the server-side handlers for client intents. */
 public final class ServerNetworking {
@@ -39,6 +41,8 @@ public final class ServerNetworking {
 		c2s.register(Payloads.SetLayout.TYPE, Payloads.SetLayout.CODEC);
 		c2s.register(Payloads.SetKey.TYPE, Payloads.SetKey.CODEC);
 		c2s.register(Payloads.AvatarChoose.TYPE, Payloads.AvatarChoose.CODEC);
+		c2s.register(Payloads.MinigameResult.TYPE, Payloads.MinigameResult.CODEC);
+		c2s.register(Payloads.SpiritChoice.TYPE, Payloads.SpiritChoice.CODEC);
 
 		var s2c = PayloadTypeRegistry.clientboundPlay();
 		s2c.register(Payloads.Stamina.TYPE, Payloads.Stamina.CODEC);
@@ -53,6 +57,7 @@ public final class ServerNetworking {
 		s2c.register(Payloads.OpenScreen.TYPE, Payloads.OpenScreen.CODEC);
 		s2c.register(Payloads.Fx.TYPE, Payloads.Fx.CODEC);
 		s2c.register(Payloads.Puppet.TYPE, Payloads.Puppet.CODEC);
+		s2c.register(Payloads.MeditationProgress.TYPE, Payloads.MeditationProgress.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.ChooseElement.TYPE, (p, ctx) -> {
 			Element e;
@@ -65,6 +70,8 @@ public final class ServerNetworking {
 		});
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.FightingMode.TYPE, (p, ctx) -> setFighting(ctx.player(), p.on()));
+		ServerPlayNetworking.registerGlobalReceiver(Payloads.MinigameResult.TYPE, (p, ctx) -> Minigame.result(ctx.player(), p.success()));
+		ServerPlayNetworking.registerGlobalReceiver(Payloads.SpiritChoice.TYPE, (p, ctx) -> SpiritTrade.choose(ctx.player(), p.choice()));
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.SelectSlot.TYPE, (p, ctx) -> {
 			RuntimeState r = Benders.runtime(ctx.player());

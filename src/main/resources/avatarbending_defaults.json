@@ -170,6 +170,28 @@
     "outnumberedCount": 5,
     "outnumberedWindowTicks": 1200
   },
+  "spirit": {
+    "meditationStartTicks": 20,
+    "templeMeditationTicks": 400,
+    "oasisMeditationTicks": 200,
+    "oasisLookTicks": 600,
+    "oasisLookRange": 24.0,
+    "islandY": 64,
+    "fallCatchDepth": 40.0,
+    "talkRange": 6.0,
+    "fishOrbitRadius": 1.6,
+    "fishOrbitTicks": 240,
+    "minigame": {
+      "hits": 3,
+      "zoneWidth": 0.24,
+      "zoneShrink": 0.72,
+      "sweepsPerSecond": 0.9,
+      "speedUp": 1.22,
+      "minTicks": 30,
+      "retryTicks": 200,
+      "timeoutTicks": 1200
+    }
+  },
   "abilities": {
     "air": {
       "gust": {

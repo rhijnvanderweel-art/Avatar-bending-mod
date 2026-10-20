@@ -1197,6 +1197,152 @@ def avatar_state_loop():
     return s.loopable(s.mix((s.lowpass(hum, 400), 0.8, 0), (chord, 0.25, 0), (air, 1.0, 0)), 0.3)
 
 
+# =================================================================== spirit world, meditation, dialogue
+
+def soft_bell(dur, f, decay=0.9):
+    """A glassy temple bell: few partials, slow decay."""
+    return bell(dur, f, decay, partials=((1.0, 1.0), (2.01, 0.35), (3.0, 0.12), (4.2, 0.05)))
+
+
+@sound("spirit/ambience", "Spirit World", "Spirit World ambience (biome loop): a hushed choir-like pad, slow wind and faint shimmer")
+def spirit_ambience():
+    dur = 8.0
+    t = s.t_axis(dur)
+    chord = pad(dur, [146.83, 220.0, 293.66, 369.99], 250, 1800)
+    chord *= 0.55 + 0.45 * np.sin(2 * np.pi * t / dur) ** 2  # one slow breath per loop
+    wind = s.bandpass(s.pink(dur), 300, 1600) * (0.6 + 0.4 * np.sin(2 * np.pi * 2 * t / dur + 1.0))
+    shimmer = s.bandpass(s.white(dur), 5000, 9000) * (0.5 + 0.5 * np.sin(2 * np.pi * 4 * t / dur)) * 0.25
+    return s.loopable(s.reverb(s.mix((chord, 0.35, 0), (wind, 0.18, 0), (shimmer, 0.12, 0)), wet=0.4, tail=0.5), 0.6)
+
+
+@sound("spirit/chime", "Spirit World", "A far-off chime now and then in the Spirit World (biome addition)")
+def spirit_chime():
+    notes = [880.0, 1174.66, 1318.51]
+    out = s.mix(*[(soft_bell(2.2, f), 0.5, i * 0.18) for i, f in enumerate(notes)])
+    return s.fade(s.reverb(out, wet=0.5, tail=1.2), fout=0.4)
+
+
+@sound("spirit/meditate_start", "Meditation", "Sitting down to meditate: a long breath in and a low singing bowl")
+def spirit_meditate_start():
+    breath = whoosh(1.2, 400, 1400, q=1.2, peak=0.25)
+    bowl = soft_bell(2.4, 196.0, 1.4)
+    return s.fade(s.reverb(s.mix((breath, 0.35, 0), (bowl, 0.5, 0.35)), wet=0.35, tail=0.8), fout=0.4)
+
+
+@sound("spirit/meditate_end", "Meditation", "Standing up from meditation: a soft breath out")
+def spirit_meditate_end():
+    return s.fade(whoosh(0.7, 1200, 350, q=1.2, peak=0.3), fout=0.2)
+
+
+@sound("spirit/veil_calls", "Spirit World", "The mini-game opens: the veil calls, a rising shimmer over a low hum")
+def spirit_veil_calls():
+    rise = s.osc(1.6, 220, 660, "sine") * s.env_swell(1.6, 0.7, 1.5)
+    shimmer = s.bandpass(s.white(1.6), 3000, 8000) * s.env_swell(1.6, 0.8, 2.0) * 0.4
+    hum = s.osc(1.6, 110, 110, "sine") * s.env_swell(1.6, 0.5, 1.2)
+    return s.fade(s.reverb(s.mix((rise, 0.35, 0), (shimmer, 0.4, 0), (hum, 0.4, 0)), wet=0.4, tail=0.8), fout=0.3)
+
+
+@sound("spirit/minigame_tick", "Meditation", "Mini-game: the moonbeam turns at an end of the bar (soft tick)")
+def spirit_minigame_tick():
+    return s.fade(s.osc(0.06, 1500, 1300, "tri") * s.env_exp(0.06, 0.001, 0.015) * 0.6)
+
+
+@sound("spirit/minigame_hit", "Meditation", "Mini-game: a hit in the glow (a clear bell, higher each time in code)")
+def spirit_minigame_hit():
+    return s.fade(s.reverb(soft_bell(1.0, 659.25, 0.6), wet=0.3, tail=0.5), fout=0.2)
+
+
+@sound("spirit/minigame_success", "Meditation", "Mini-game won: three bells and a swelling chord, the veil opens")
+def spirit_minigame_success():
+    bells = s.mix(*[(soft_bell(1.6, f, 0.8), 0.5, i * 0.12) for i, f in enumerate([659.25, 783.99, 987.77])])
+    chord = pad(1.8, [329.63, 493.88, 659.25]) * s.env_swell(1.8, 0.5, 1.5)
+    return s.fade(s.reverb(s.mix((bells, 0.6, 0), (chord, 0.35, 0.2)), wet=0.4, tail=1.0), fout=0.4)
+
+
+@sound("spirit/minigame_fail", "Meditation", "Mini-game missed: a dull, falling tone and a sigh")
+def spirit_minigame_fail():
+    fall = s.osc(0.7, 330, 140, "tri") * s.env_exp(0.7, 0.005, 0.25)
+    sour = s.osc(0.7, 349, 150, "sine") * s.env_exp(0.7, 0.005, 0.25)
+    sigh = whoosh(0.6, 900, 300, q=1.0, peak=0.4)
+    return s.fade(s.mix((fall, 0.5, 0), (sour, 0.3, 0), (sigh, 0.25, 0.1)), fout=0.2)
+
+
+@sound("spirit/cross", "Spirit World", "Crossing the veil (heard by everyone near): a deep rush and a bright chime")
+def spirit_cross():
+    rush = whoosh(1.4, 120, 3000, q=1.6, peak=0.55)
+    chime = soft_bell(2.0, 1046.5, 0.9)
+    low = s.osc(1.4, 70, 45, "sine") * s.env_exp(1.4, 0.01, 0.5)
+    return s.fade(s.reverb(s.mix((rush, 0.6, 0), (chime, 0.35, 0.5), (low, 0.6, 0.4)), wet=0.4, tail=1.0), fout=0.4)
+
+
+@sound("spirit/arrive", "Spirit World", "Arriving on the spirit island (or caught after falling): a soft landing chime")
+def spirit_arrive():
+    out = s.mix((soft_bell(1.8, 783.99, 0.9), 0.4, 0), (soft_bell(1.8, 1174.66, 0.9), 0.3, 0.1), (whoosh(0.6, 2000, 500, q=1.0, peak=0.3), 0.25, 0))
+    return s.fade(s.reverb(out, wet=0.4, tail=0.8), fout=0.3)
+
+
+@sound("spirit/veil_in", "Spirit World", "Screen veil when entering (UI): a bright swell")
+def spirit_veil_in():
+    sw = s.bandpass(s.white(1.4), 2000, 9000) * s.env_swell(1.4, 0.3, 1.5)
+    tone = pad(1.4, [523.25, 783.99]) * s.env_swell(1.4, 0.3, 1.5)
+    return s.fade(s.reverb(s.mix((sw, 0.3, 0), (tone, 0.25, 0)), wet=0.4, tail=0.6), fout=0.3)
+
+
+@sound("spirit/veil_out", "Spirit World", "Screen veil when leaving (UI): a falling swell")
+def spirit_veil_out():
+    sw = s.bandpass(s.white(1.4), 800, 5000) * s.env_swell(1.4, 0.3, 1.5)
+    tone = pad(1.4, [392.0, 261.63]) * s.env_swell(1.4, 0.3, 1.5)
+    return s.fade(s.reverb(s.mix((sw, 0.3, 0), (tone, 0.25, 0)), wet=0.4, tail=0.6), fout=0.3)
+
+
+@sound("spirit/scroll_appears", "Meditation", "The firebending scroll appears in the Fire Temple: a burst of flame and a gong")
+def spirit_scroll_appears():
+    flame = s.lowpass(flame_bed(1.0, 150, 2500, 60.0), 4000) * s.env_swell(1.0, 0.25, 2.0)
+    gong = bell(2.6, 98.0, 1.5, partials=((1.0, 1.0), (1.48, 0.5), (2.1, 0.35), (2.9, 0.2), (4.1, 0.1)))
+    return s.fade(s.reverb(s.mix((flame, 0.5, 0), (gong, 0.6, 0.15)), wet=0.35, tail=1.0), fout=0.5)
+
+
+@sound("spirit/moon_learned", "Meditation", "The moon blessing is learned at the oasis: silvery shimmer and a rising chord")
+def spirit_moon_learned():
+    chord = pad(2.4, [293.66, 440.0, 587.33, 739.99]) * s.env_swell(2.4, 0.4, 1.4)
+    shimmer = s.bandpass(s.white(2.4), 6000, 11000) * s.env_swell(2.4, 0.5, 1.6) * 0.3
+    bells = s.mix(*[(soft_bell(1.6, f, 0.8), 0.3, 0.3 + i * 0.2) for i, f in enumerate([1174.66, 1479.98, 1760.0])])
+    return s.fade(s.reverb(s.mix((chord, 0.4, 0), (shimmer, 0.4, 0), (bells, 0.5, 0)), wet=0.45, tail=1.2), fout=0.5)
+
+
+@sound("spirit/trade", "Spirit World", "The trade with Tui and La: a deep pulse like a heartbeat, a dark choir and a tide rushing in")
+def spirit_trade():
+    beats = s.mix(*[(s.osc(0.35, 70, 40, "sine") * s.env_exp(0.35, 0.003, 0.09), 0.9, t0) for t0 in (0.0, 0.28, 0.9, 1.18)])
+    choir = pad(2.6, [110.0, 130.81, 164.81, 207.65], 200, 1500) * s.env_swell(2.6, 0.55, 1.4)
+    tide = whoosh(2.0, 200, 1800, q=1.3, peak=0.6)
+    return s.fade(s.reverb(s.mix((beats, 0.7, 0), (choir, 0.4, 0.3), (tide, 0.35, 0.5)), wet=0.4, tail=1.0), fout=0.5)
+
+
+@sound("dialogue/open", "Spirit World dialogue", "Spirit dialogue opens: a soft rising two-note chime")
+def dialogue_open():
+    return s.fade(s.reverb(s.mix((soft_bell(0.9, 587.33, 0.5), 0.4, 0), (soft_bell(0.9, 880.0, 0.5), 0.35, 0.09)), wet=0.3, tail=0.5))
+
+
+@sound("dialogue/close", "Spirit World dialogue", "Spirit dialogue closes: the two notes falling")
+def dialogue_close():
+    return s.fade(s.reverb(s.mix((soft_bell(0.8, 880.0, 0.4), 0.35, 0), (soft_bell(0.8, 587.33, 0.4), 0.35, 0.08)), wet=0.3, tail=0.4))
+
+
+@sound("dialogue/hover", "Spirit World dialogue", "Mouse over a dialogue option: a tiny glassy tick")
+def dialogue_hover():
+    return s.fade(s.osc(0.05, 2400, 2300, "sine") * s.env_exp(0.05, 0.001, 0.012) * 0.6)
+
+
+@sound("dialogue/choose", "Spirit World dialogue", "A dialogue option picked: a clear single bell")
+def dialogue_choose():
+    return s.fade(s.reverb(soft_bell(0.8, 783.99, 0.4), wet=0.25, tail=0.4))
+
+
+@sound("dialogue/next", "Spirit World dialogue", "Next line of dialogue: a soft page-like puff")
+def dialogue_next():
+    return s.fade(whoosh(0.18, 2500, 1200, q=1.0, peak=0.3) * 0.6)
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

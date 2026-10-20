@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src/main/resources/data/avatarbending"
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
 NS = "avatarbending"
-ACTIVE_PHASE = 10
+ACTIVE_PHASE = 11
 
 TASK, GOAL, CHALLENGE = "task", "goal", "challenge"
 
@@ -28,9 +28,10 @@ def bending(event: str, min_value: float | None = None) -> dict:
 
 
 def location(structure: str) -> dict:
+    # 26.3 format (as vanilla's adventuring_time): one entity_properties condition, component-style predicate keys
     return OrderedDict(trigger="minecraft:location", conditions=OrderedDict(
-        player=[OrderedDict(condition="minecraft:entity_properties", entity="this",
-                            predicate=OrderedDict(location=OrderedDict(structures=f"{NS}:{structure}")))]))
+        player=OrderedDict(type="minecraft:entity_properties", entity="this",
+                           predicate={"minecraft:location": OrderedDict(structures=f"{NS}:{structure}")})))
 
 
 # id: (parent, frame, hidden, phase, criteria)

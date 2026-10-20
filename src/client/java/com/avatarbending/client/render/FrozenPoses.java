@@ -25,9 +25,10 @@ public final class FrozenPoses {
 	private static final Map<Integer, Snap> SNAPS = new HashMap<>();
 	/**
 	 * Humanoid details the player renderer fills in after the living-entity part (crouch, swim, riding), applied at the
-	 * model instead: a frozen crouch, and "stands on its ride" for Water Spout and Crashing Wave riders.
+	 * model instead: a frozen crouch, "stands on its ride" for Water Spout and Crashing Wave riders, and no crouch while
+	 * meditating.
 	 */
-	public record Humanoid(boolean frozen, float swim, boolean crouch, boolean standingRider) {
+	public record Humanoid(boolean frozen, float swim, boolean crouch, boolean standingRider, boolean meditating) {
 	}
 
 	public static final RenderStateDataKey<Humanoid> HUMANOID = RenderStateDataKey.create(() -> "avatarbending:frozen_humanoid");
@@ -75,8 +76,9 @@ public final class FrozenPoses {
 	/** Frozen humanoid details to apply at the model (see {@link #HUMANOID}), or null. */
 	public static Humanoid humanoid(LivingEntity e, boolean standingRider) {
 		Snap snap = frozen(e) ? SNAPS.get(e.getId()) : null;
-		if (snap == null && !standingRider) return null;
-		return new Humanoid(snap != null, snap == null ? 0f : snap.swim, snap != null && snap.crouch, standingRider);
+		boolean meditating = Benders.publicState(e).visual("common.meditate") != 0;
+		if (snap == null && !standingRider && !meditating) return null;
+		return new Humanoid(snap != null, snap == null ? 0f : snap.swim, snap != null && snap.crouch, standingRider, meditating);
 	}
 
 	/** At the start of HumanoidModel.setupAnim. */
@@ -84,6 +86,8 @@ public final class FrozenPoses {
 		Humanoid d = h.getData(HUMANOID);
 		if (d == null) return;
 		if (d.standingRider()) h.isPassenger = false;
+		// meditating: the player holds sneak, but sits cross-legged instead of crouching (animation common/meditate)
+		if (d.meditating()) h.isCrouching = false;
 		if (d.frozen()) {
 			h.swimAmount = d.swim();
 			h.isCrouching = d.crouch();

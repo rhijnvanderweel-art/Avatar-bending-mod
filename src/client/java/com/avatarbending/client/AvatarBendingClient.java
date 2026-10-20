@@ -30,6 +30,9 @@ import com.avatarbending.client.fx.FireParticle;
 import com.avatarbending.client.fx.WaterClientFx;
 import com.avatarbending.client.fx.WaterParticle;
 import com.avatarbending.client.hud.AvatarHud;
+import com.avatarbending.client.hud.SpiritHud;
+import com.avatarbending.client.render.SpiritFishRenderer;
+import com.avatarbending.client.fx.SpiritClientFx;
 import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.hud.StaminaHud;
 import com.avatarbending.client.input.FightingInput;
@@ -86,6 +89,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("stamina"), StaminaHud::extract);
 		// Avatar State flash and edge glow, under the rest of the HUD
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("spirit"), SpiritHud::extract);
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
@@ -134,6 +138,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.EARTH_WAVE, EarthWaveRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, IceSpikeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_BLOB, WaterBlobRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SPIRIT_FISH, SpiritFishRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -169,5 +174,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EarthClientFx.register();
 		WaterClientFx.register();
 		AvatarClientFx.register();
+		SpiritClientFx.register();
 	}
 }

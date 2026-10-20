@@ -168,6 +168,36 @@
   "seconds": 0.045
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/choose.ogg",
+  "category": "Spirit World dialogue",
+  "description": "A dialogue option picked: a clear single bell",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/close.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Spirit dialogue closes: the two notes falling",
+  "seconds": 1.28
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/hover.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Mouse over a dialogue option: a tiny glassy tick",
+  "seconds": 0.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/next.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Next line of dialogue: a soft page-like puff",
+  "seconds": 0.18
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/open.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Spirit dialogue opens: a soft rising two-note chime",
+  "seconds": 1.49
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_break.ogg",
   "category": "Earth",
   "description": "Stone Armor shatters: a sharp crack and a burst of rubble",
@@ -592,6 +622,102 @@
   "category": "NPC",
   "description": "A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance",
   "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/ambience.ogg",
+  "category": "Spirit World",
+  "description": "Spirit World ambience (biome loop): a hushed choir-like pad, slow wind and faint shimmer",
+  "seconds": 7.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/arrive.ogg",
+  "category": "Spirit World",
+  "description": "Arriving on the spirit island (or caught after falling): a soft landing chime",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/chime.ogg",
+  "category": "Spirit World",
+  "description": "A far-off chime now and then in the Spirit World (biome addition)",
+  "seconds": 3.76
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/cross.ogg",
+  "category": "Spirit World",
+  "description": "Crossing the veil (heard by everyone near): a deep rush and a bright chime",
+  "seconds": 3.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/meditate_end.ogg",
+  "category": "Meditation",
+  "description": "Standing up from meditation: a soft breath out",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/meditate_start.ogg",
+  "category": "Meditation",
+  "description": "Sitting down to meditate: a long breath in and a low singing bowl",
+  "seconds": 3.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_fail.ogg",
+  "category": "Meditation",
+  "description": "Mini-game missed: a dull, falling tone and a sigh",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_hit.ogg",
+  "category": "Meditation",
+  "description": "Mini-game: a hit in the glow (a clear bell, higher each time in code)",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_success.ogg",
+  "category": "Meditation",
+  "description": "Mini-game won: three bells and a swelling chord, the veil opens",
+  "seconds": 3.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_tick.ogg",
+  "category": "Meditation",
+  "description": "Mini-game: the moonbeam turns at an end of the bar (soft tick)",
+  "seconds": 0.06
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/moon_learned.ogg",
+  "category": "Meditation",
+  "description": "The moon blessing is learned at the oasis: silvery shimmer and a rising chord",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/scroll_appears.ogg",
+  "category": "Meditation",
+  "description": "The firebending scroll appears in the Fire Temple: a burst of flame and a gong",
+  "seconds": 3.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/trade.ogg",
+  "category": "Spirit World",
+  "description": "The trade with Tui and La: a deep pulse like a heartbeat, a dark choir and a tide rushing in",
+  "seconds": 3.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/veil_calls.ogg",
+  "category": "Spirit World",
+  "description": "The mini-game opens: the veil calls, a rising shimmer over a low hum",
+  "seconds": 2.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/veil_in.ogg",
+  "category": "Spirit World",
+  "description": "Screen veil when entering (UI): a bright swell",
+  "seconds": 2.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/veil_out.ogg",
+  "category": "Spirit World",
+  "description": "Screen veil when leaving (UI): a falling swell",
+  "seconds": 2.0
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg",

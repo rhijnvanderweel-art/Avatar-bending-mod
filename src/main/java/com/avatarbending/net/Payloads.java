@@ -25,6 +25,30 @@ public final class Payloads {
 
 	// ================================================================== client -> server
 
+	/** The meditation mini-game ended: three hits in a row, or a miss / the screen was closed. */
+	public record MinigameResult(boolean success) implements CustomPacketPayload {
+		public static final Type<MinigameResult> TYPE = newType("minigame_result");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MinigameResult> CODEC = StreamCodec.of(
+				(buf, p) -> buf.writeBoolean(p.success), buf -> new MinigameResult(buf.readBoolean()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/** An option picked in the spirit dialogue: {@code trade}, {@code leave} or {@code close}. */
+	public record SpiritChoice(String choice) implements CustomPacketPayload {
+		public static final Type<SpiritChoice> TYPE = newType("spirit_choice");
+		public static final StreamCodec<RegistryFriendlyByteBuf, SpiritChoice> CODEC = StreamCodec.of(
+				(buf, p) -> buf.writeUtf(p.choice, 32), buf -> new SpiritChoice(buf.readUtf(32)));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Element chosen in the element selection screen. */
 	public record ChooseElement(String element) implements CustomPacketPayload {
 		public static final Type<ChooseElement> TYPE = newType("choose_element");
@@ -348,6 +372,21 @@ public final class Payloads {
 					buf.writeInt(p.seed);
 				}, buf -> new Fx(buf.readUtf(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(),
 						buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/** Progress of a meditation (kind: Meditation.TEMPLE, OASIS, MOON, WAKE; NONE hides the ring). */
+	public record MeditationProgress(int kind, float progress) implements CustomPacketPayload {
+		public static final Type<MeditationProgress> TYPE = newType("meditation_progress");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MeditationProgress> CODEC = StreamCodec.of(
+				(buf, p) -> {
+					buf.writeVarInt(p.kind);
+					buf.writeFloat(p.progress);
+				}, buf -> new MeditationProgress(buf.readVarInt(), buf.readFloat()));
 
 		@Override
 		public Type<? extends CustomPacketPayload> type() {

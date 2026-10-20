@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.client.ClientState;
+import com.avatarbending.client.hud.SpiritHud;
 import com.avatarbending.client.sound.ClientSounds;
 
 /** Opens the mod's screens (from keys or from the server's OpenScreen packet). */
@@ -18,6 +19,18 @@ public final class ScreenOpener {
 		switch (screen) {
 			case "element_select" -> openElementSelect(true);
 			case "skill_tree" -> openSkillTree();
+			case "spirit_minigame" -> Minecraft.getInstance().gui.setScreen(new MinigameScreen(args));
+			case "spirit_minigame_close" -> {
+				if (Minecraft.getInstance().gui.screen() instanceof MinigameScreen m) m.cancelled();
+			}
+			case "spirit_dialogue" -> {
+				if (Minecraft.getInstance().gui.screen() instanceof SpiritDialogueScreen d) {
+					d.update(args);
+				} else {
+					Minecraft.getInstance().gui.setScreen(new SpiritDialogueScreen(args));
+				}
+			}
+			case "spirit_flash" -> SpiritHud.veil(args.isEmpty() ? "enter" : args.getFirst());
 			default -> {
 			}
 		}
