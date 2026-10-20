@@ -16,6 +16,7 @@ import com.avatarbending.bender.Benders;
  * state comes back when the last one ends, and on the next join if the server stopped in between.
  */
 public final class Hover {
+	/** Saved with the player while a hover holds them: 1 = flight was granted, 2 = only the flying speed was changed. */
 	private static final String FLAG = "hover_flight";
 	private static final String OLD_FLAG = "sky_tempest_flight";
 
@@ -44,8 +45,8 @@ public final class Hover {
 			if (!abilities.mayfly) {
 				abilities.mayfly = true;
 				h.grantedMayfly = true;
-				Benders.data(p).setStat(FLAG, 1);
 			}
+			Benders.data(p).setStat(FLAG, h.grantedMayfly ? 1 : 2);
 			h.flySpeed = abilities.getFlyingSpeed();
 			abilities.flying = true;
 			abilities.setFlyingSpeed(0f);
@@ -93,7 +94,8 @@ public final class Hover {
 	/** On join: undo a hover left over from a server stop (also the flag of older versions of Sky Tempest). */
 	public static void repair(ServerPlayer p) {
 		HOLDS.remove(p.getUUID());
-		if (Benders.data(p).stat(FLAG) > 0 || Benders.data(p).stat(OLD_FLAG) > 0) restore(p, true, 0.05f);
+		int flag = (int) Benders.data(p).stat(FLAG);
+		if (flag > 0 || Benders.data(p).stat(OLD_FLAG) > 0) restore(p, flag != 2, 0.05f);
 	}
 
 	public static void forget(UUID id) {

@@ -2,7 +2,6 @@ package com.avatarbending.ability;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -305,12 +304,14 @@ public final class AbilityRunner {
 
 	/** Called once per server tick. */
 	public static void tick(MinecraftServer server) {
-		for (Iterator<Map.Entry<UUID, Session>> it = SESSIONS.entrySet().iterator(); it.hasNext(); ) {
-			Session s = it.next().getValue();
+		// A snapshot: an ability's tick can kill another bender, whose death handler removes their session.
+		for (Map.Entry<UUID, Session> entry : new ArrayList<>(SESSIONS.entrySet())) {
+			Session s = entry.getValue();
+			if (SESSIONS.get(entry.getKey()) != s) continue;
 			LivingEntity e = s.bender.entity();
 			if (e.isRemoved() || !e.isAlive()) {
 				endSession(s, e.isAlive() ? EndReason.LOGOUT : EndReason.DEATH);
-				it.remove();
+				SESSIONS.remove(entry.getKey(), s);
 				continue;
 			}
 			tickSession(s);

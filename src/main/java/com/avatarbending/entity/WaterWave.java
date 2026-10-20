@@ -19,6 +19,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.ability.water.WaterAbilities;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.combat.FallGuard;
@@ -58,6 +59,9 @@ public class WaterWave extends BendingEffectEntity {
 	private double steerDegrees;
 	private LivingEntity rider;
 	private int stateAge;
+	/** Ticks in a row with no ground under the wave (it pours off a cliff). */
+	private int airTicks;
+	private static final int MAX_AIR_TICKS = 8;
 	private boolean hitAny;
 	private final Map<UUID, Integer> lastHit = new HashMap<>();
 	/** Client: own tick count when the state last changed (for the crash and fade animations). */
@@ -164,7 +168,7 @@ public class WaterWave extends BendingEffectEntity {
 				if (stateAge >= CRASH_TICKS) end();
 			}
 			case FADING -> {
-				move(level, speed * Math.max(0, 1 - stateAge / (double) FADE_TICKS));
+				if (!move(level, speed * Math.max(0, 1 - stateAge / (double) FADE_TICKS))) end();
 				if (!isRemoved()) sweep(level, 0.5);
 				if (stateAge >= FADE_TICKS) end();
 			}
@@ -188,34 +192,43 @@ public class WaterWave extends BendingEffectEntity {
 				setYRot(yawOf(dir));
 			}
 		}
-		if (wallAhead(level)) {
+		if (wallAhead(level) || !move(level, speed)) {
 			crash(level);
 			return;
 		}
-		move(level, speed);
 		if (isRemoved()) return;
 		travelled += speed;
 		sweep(level, 1.0);
-		if (life % 4 == 0) WaterCombat.quench(level, box());
+		if (!harmless && life % 4 == 0) WaterCombat.quench(level, box());
 		if (life % 3 == 0) Fx.send(level, "water.wave_trail", position(), dir, size(), big() ? 1 : 0);
 		if (travelled >= range) setState(FADING);
 	}
 
-	/** One step forward, following the ground (the wave pours down slopes and rolls up small steps). */
-	private void move(ServerLevel level, double step) {
+	/**
+	 * One step forward, following the ground: the wave pours down slopes and rolls up steps of one block. Returns false
+	 * if the ground ahead rises more than that (a tree trunk, a pillar, a house corner): the wave breaks on it. Over a
+	 * drop with no ground in reach it falls and, after a few ticks of that, has poured away.
+	 */
+	private boolean move(ServerLevel level, double step) {
 		Vec3 next = position().add(dir.scale(step));
 		Double ground = groundAt(level, next);
-		double y = ground == null ? getY() - 0.5 : ground;
-		if (getY() - y > 12) { // poured off a cliff
-			end();
-			return;
+		if (ground != null && ground - getY() > 1.05) return false;
+		if (ground == null) {
+			if (++airTicks > MAX_AIR_TICKS) {
+				end();
+				return true;
+			}
+			setPos(next.x, getY() - 0.5, next.z);
+			return true;
 		}
-		setPos(next.x, y, next.z);
+		airTicks = 0;
+		setPos(next.x, ground, next.z);
+		return true;
 	}
 
-	/** Top of the ground under a point: up to two blocks up or six down; water counts as ground (waves roll on lakes). */
+	/** Top of the ground under a point: from one block up to seven down; water counts as ground (waves roll on lakes). */
 	private static Double groundAt(ServerLevel level, Vec3 at) {
-		BlockPos start = BlockPos.containing(at.x, at.y + 2.0, at.z);
+		BlockPos start = BlockPos.containing(at.x, at.y + 1.0, at.z);
 		for (int dy = 0; dy <= 8; dy++) {
 			BlockPos p = start.below(dy);
 			BlockState s = level.getBlockState(p);
@@ -250,6 +263,7 @@ public class WaterWave extends BendingEffectEntity {
 		Fx.send(level, "water.wave_crash", front, dir, size(), big() ? 1 : 0);
 		BendingSounds.play(level, front, "water.wave_crash", big() ? 1.4f : 1f);
 		sweep(level, 0.3);
+		if (harmless) return;
 		for (Entity e : level.getEntities(this, box().inflate(1.0), e -> e instanceof LivingEntity && e != rider && e != ownerEntity())) {
 			Motion.add(e, dir.scale(-0.3).add(0, 0.25, 0)); // thrown back off the wall a little
 		}
@@ -261,11 +275,14 @@ public class WaterWave extends BendingEffectEntity {
 		for (Entity e : level.getEntities(this, box(), e -> e != rider && e.isAlive() && !e.isSpectator()
 				&& (e instanceof LivingEntity || e instanceof ItemEntity) && e.getVehicle() != this)) {
 			if (e instanceof LivingEntity le && isOwner(le)) continue;
-			Vec3 push = dir.scale(speed * carry * strength).add(0, e.onGround() ? 0.12 : 0.02, 0);
-			Motion.set(e, push);
-			e.resetFallDistance();
+			// a Tide Shield facing the wave parts the water: its holder stays put (the hit below wears the shield down)
+			boolean shielded = e instanceof LivingEntity living && WaterAbilities.shielded(living, position().subtract(dir.scale(2)).add(0, 1, 0));
+			if (!harmless && !shielded) {
+				Motion.set(e, dir.scale(speed * carry * strength).add(0, e.onGround() ? 0.12 : 0.02, 0));
+				e.resetFallDistance();
+			}
 			if (!(e instanceof LivingEntity le) || owner == null) continue;
-			WaterCombat.douse(le);
+			if (!harmless) WaterCombat.douse(le);
 			Integer last = lastHit.get(le.getUUID());
 			boolean due = last == null || (hitInterval > 0 && life - last >= hitInterval);
 			if (!due) continue;

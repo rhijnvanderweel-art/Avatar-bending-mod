@@ -5,9 +5,11 @@ import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -25,6 +27,8 @@ import com.avatarbending.net.Fx;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.water.WaterCombat;
 import com.avatarbending.water.WaterSources;
+import com.avatarbending.world.Scheduler;
+import com.avatarbending.world.TempBlocks;
 
 /**
  * Water 4 (tap): look at a Wet creature and freeze it solid where it stands (fire benders thaw sooner). Look at water
@@ -79,8 +83,12 @@ final class DeepFreeze extends ActiveAbility {
 	protected void onEvent(String event) {
 		if (!event.equals("release")) return;
 		boolean done = false;
-		if (target != null && target.isAlive()) done = freezeCreatures();
-		else if (water != null) done = freezeWater(level(), water, cfg().i("waterRadius"));
+		if (target != null && target.isAlive()) {
+			// a Tide Shield facing the bender takes the cold instead
+			boolean blocked = !harmless() && WaterAbilities.shieldTakes(target, entity().getEyePosition(), cfg().f("shieldWear"));
+			done = !blocked && freezeCreatures();
+		}
+		else if (water != null) done = freezeWater(level(), water, cfg().i("waterRadius"), cfg().i("waterMeltTicks"), harmless());
 		fired(done);
 		startCooldown();
 		finish(EndReason.FINISHED);
@@ -113,8 +121,17 @@ final class DeepFreeze extends ActiveAbility {
 		return true;
 	}
 
-	/** The water surface within {@code radius} of the aimed block freezes (frosted ice, which melts back by itself). */
-	static boolean freezeWater(ServerLevel level, BlockPos center, int radius) {
+	private static Vec3 at(BlockPos top) {
+		return Vec3.atCenterOf(top).add(0, 0.6, 0);
+	}
+
+	/**
+	 * The water surface within {@code radius} of the aimed block freezes into temporary ice that turns back into water
+	 * after {@code meltTicks} (also when the server stops). Water anyone is in stays water, so nobody is trapped under
+	 * the ice. Harmless (animtest): the effect only.
+	 */
+	static boolean freezeWater(ServerLevel level, BlockPos center, int radius, int meltTicks, boolean harmless) {
+		List<BlockPos> placed = new ArrayList<>();
 		BlockPos top = center;
 		while (WaterSources.isSourceBlock(level, top.above()) && top.getY() < center.getY() + 8) top = top.above();
 		int frozen = 0;
@@ -123,18 +140,29 @@ final class DeepFreeze extends ActiveAbility {
 				if (dx * dx + dz * dz > radius * radius + radius) continue;
 				for (int dy = -1; dy <= 1; dy++) {
 					BlockPos p = top.offset(dx, dy, dz);
-					if (WaterSources.isSourceBlock(level, p) && level.getBlockState(p.above()).isAir()) {
-						level.setBlock(p, Blocks.FROSTED_ICE.defaultBlockState(), 3);
+					if (!WaterSources.isSourceBlock(level, p) || !level.getBlockState(p.above()).isAir()) continue;
+					if (!level.getEntitiesOfClass(Entity.class, new AABB(p).expandTowards(0, 1, 0), e -> !e.isSpectator()).isEmpty()) break;
+					if (harmless || TempBlocks.place(level, p, Blocks.ICE.defaultBlockState())) {
 						frozen++;
-						break;
+						if (!harmless) placed.add(p.immutable());
 					}
+					break;
 				}
 			}
 		}
 		if (frozen > 0) {
-			Vec3 at = Vec3.atCenterOf(top).add(0, 0.6, 0);
+			Vec3 at = at(top);
 			Fx.send(level, "water.freeze_water", at, Vec3.ZERO, radius, 0);
 			BendingSounds.play(level, at, "water.freeze", 1.2f);
+		}
+		if (!placed.isEmpty()) {
+			// it melts from the edge inwards over the last second
+			for (BlockPos p : placed) {
+				double d = Math.sqrt(p.distSqr(top)) / Math.max(1, radius);
+				Scheduler.later(meltTicks + (int) ((1 - d) * 20), () -> TempBlocks.remove(level, p, false));
+			}
+			BlockPos surface = top;
+			Scheduler.later(meltTicks, () -> BendingSounds.play(level, at(surface), "water.ice_melt", 1f));
 		}
 		return frozen > 0;
 	}

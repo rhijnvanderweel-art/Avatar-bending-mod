@@ -313,7 +313,7 @@
         }
       },
       "deep_freeze": {
-        "_comment": "Water 4: tap. Look at a Wet target to freeze it solid where it stands (frozen mid-move, cannot act); fire benders thaw sooner. Look at water instead to freeze a big patch of it (radius waterRadius) into ice that melts away by itself.",
+        "_comment": "Water 4: tap. Look at a Wet target to freeze it solid where it stands (frozen mid-move, cannot act); fire benders thaw sooner. Look at water instead to freeze a big patch of it (radius waterRadius) into ice that melts back into water after waterMeltTicks (water someone is in stays water).",
         "cooldown": 1200,
         "staminaCost": 16.0,
         "range": 16.0,
@@ -321,6 +321,8 @@
         "freezeTicks": 100,
         "fireBenderFreezeTicks": 50,
         "waterRadius": 7,
+        "waterMeltTicks": 300,
+        "shieldWear": 8.0,
         "spreadRadius": 0.0,
         "damageMultiplier": 1.0,
         "fullMoon": {
@@ -426,7 +428,7 @@
     "blood": {
       "puppet_master": {
         "_comment": "Bloodbending 1 (sub hotbar, only during a full moon): look at a player or mob within range to take control of their body for durationTicks: WASD and jump move them (relative to where you look), while you stand still. Afterwards you are burned out for burnOutTicks.",
-        "cooldown": 0,
+        "cooldown": 400,
         "staminaCost": 10.0,
         "range": 16.0,
         "aimDegrees": 6.0,
@@ -437,7 +439,7 @@
       },
       "disarm": {
         "_comment": "Bloodbending 2 (sub hotbar, only during a full moon): look at a player or mob within range: their hand twitches open and they drop what they hold. Afterwards you are burned out for burnOutTicks.",
-        "cooldown": 0,
+        "cooldown": 200,
         "staminaCost": 6.0,
         "range": 16.0,
         "aimDegrees": 6.0,

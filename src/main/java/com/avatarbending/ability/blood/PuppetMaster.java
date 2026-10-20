@@ -50,14 +50,17 @@ final class PuppetMaster extends ActiveAbility {
 	@Override
 	protected void onStart() {
 		ConfigTree.Section c = cfg();
-		target = Bloodbending.target(bender, def.configSection());
+		target = harmless() ? null : Bloodbending.target(bender, def.configSection());
+		if (target != null && Bloodbending.shieldStops(bender, target)) target = null;
 		if (target == null) {
-			// animtest with nobody in front: show the animation only
+			// animtest never takes anyone's body: the animation only. A Tide Shield in the way: nothing happens.
 			if (harmless()) playAnim("blood/puppet_master_start");
 			else finish(EndReason.INTERRUPTED);
 			return;
 		}
 		LivingEntity user = entity();
+		// the bender's keys now belong to the puppet: a water spout under them would follow the same keys
+		if (user.isPassenger()) user.stopRiding();
 		Restraints.restrain(target, Restraints.Kind.PUPPETED, 10);
 		if (target instanceof Mob mob) {
 			mob.getNavigation().stop();
@@ -99,7 +102,7 @@ final class PuppetMaster extends ActiveAbility {
 		float yaw = user.getYRot();
 		if (target instanceof ServerPlayer tp) {
 			ServerNet.send(tp, new Payloads.Puppet(true, yaw, pack(keys)));
-		} else if (target instanceof Mob mob) {
+		} else if (target instanceof Mob mob && !Restraints.is(mob, Restraints.Kind.FROZEN)) {
 			drive(mob, keys, yaw, c.d("speedModifier"));
 		}
 		if (age % 10 == 0) {
@@ -140,7 +143,7 @@ final class PuppetMaster extends ActiveAbility {
 		Attr.clear(user, Attributes.MOVEMENT_SPEED, STILL);
 		Attr.clear(user, Attributes.JUMP_STRENGTH, NO_JUMP);
 		if (target != null) {
-			Restraints.release(target);
+			Restraints.release(target, Restraints.Kind.PUPPETED);
 			Benders.setPublic(target, Benders.publicState(target).withVisual(TARGET_VISUAL, 0));
 			if (target instanceof ServerPlayer tp) ServerNet.send(tp, new Payloads.Puppet(false, 0, 0));
 			if (target instanceof Mob mob) ((MobAccess) mob).avatarbending$updateControlFlags();

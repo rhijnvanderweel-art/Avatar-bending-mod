@@ -72,6 +72,19 @@ final class TideShield extends ActiveAbility {
 		UP.clear();
 	}
 
+	/** True if {@code target} holds up a Tide Shield facing {@code from}. */
+	static boolean shielded(LivingEntity target, Vec3 from) {
+		TideShield s = UP.get(target.getUUID());
+		return s != null && !s.ended() && s.faces(from);
+	}
+
+	/** Bending that is not damage (a freeze, bloodbending) comes from {@code from}: true if the shield took it. */
+	static boolean takes(LivingEntity target, Vec3 from, float wear) {
+		if (!shielded(target, from)) return false;
+		UP.get(target.getUUID()).absorb(wear, false, from);
+		return true;
+	}
+
 	@Override
 	protected void onStart() {
 		playAnim("water/tide_shield_start");
@@ -135,7 +148,7 @@ final class TideShield extends ActiveAbility {
 			finish(EndReason.FINISHED);
 			return;
 		}
-		if (!formed) return;
+		if (!formed || harmless()) return; // animtest: the shield is shown, it pushes and swallows nothing
 		LivingEntity user = entity();
 		Vec3 center = center();
 		Vec3 look = look();

@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Restraints;
@@ -38,6 +39,7 @@ public final class Freezes {
 
 	private static final class Frozen {
 		final LivingEntity entity;
+		final Level level;
 		final Vec3 pos;
 		final float yRot, xRot, bodyRot, headRot;
 		long until;
@@ -47,6 +49,7 @@ public final class Freezes {
 
 		Frozen(LivingEntity e, long until, int group, float multiplier, boolean hovering) {
 			this.entity = e;
+			this.level = e.level();
 			this.pos = e.position();
 			this.yRot = e.getYRot();
 			this.xRot = e.getXRot();
@@ -91,7 +94,9 @@ public final class Freezes {
 			Restraints.restrain(e, Restraints.Kind.FROZEN, (int) (old.until - level.getGameTime()));
 			return;
 		}
-		boolean hover = !e.onGround() && !e.isInWater();
+		// players need flight to stay up without a kick; mobs are put back in place every tick (see hold), so they never
+		// get NoGravity that could be saved with them
+		boolean hover = e instanceof ServerPlayer && !e.onGround() && !e.isInWater();
 		if (hover) Hover.start(e);
 		FROZEN.put(e.getUUID(), new Frozen(e, until, group, multiplier, hover));
 		Restraints.restrain(e, Restraints.Kind.FROZEN, ticks);
@@ -117,7 +122,7 @@ public final class Freezes {
 
 	private static void release(Frozen f, boolean shatter) {
 		LivingEntity e = f.entity;
-		Restraints.release(e);
+		Restraints.release(e, Restraints.Kind.FROZEN);
 		if (f.hovering) Hover.stop(e);
 		Benders.setPublic(e, Benders.publicState(e).withVisual(VISUAL, 0));
 		if (e instanceof Mob mob) ((MobAccess) mob).avatarbending$updateControlFlags();
@@ -137,11 +142,11 @@ public final class Freezes {
 			LivingEntity e = f.entity;
 			if (e.isRemoved() || !e.isAlive()) {
 				it.remove();
-				Restraints.release(e);
+				Restraints.release(e, Restraints.Kind.FROZEN);
 				if (f.hovering) Hover.stop(e); // a player who died frozen in the air respawns with their own flight state
 				continue;
 			}
-			if (e.level().getGameTime() >= f.until || e.isInLava()) {
+			if (e.level() != f.level || e.level().getGameTime() >= f.until || e.isInLava()) {
 				it.remove();
 				done.add(f);
 				continue;
@@ -217,7 +222,7 @@ public final class Freezes {
 
 	public static void clear() {
 		for (Frozen f : new ArrayList<>(FROZEN.values())) {
-			Restraints.release(f.entity);
+			Restraints.release(f.entity, Restraints.Kind.FROZEN);
 			if (f.hovering) Hover.stop(f.entity);
 		}
 		FROZEN.clear();

@@ -26,7 +26,8 @@ final class Disarm extends ActiveAbility {
 
 	@Override
 	protected void onStart() {
-		target = Bloodbending.target(bender, def.configSection());
+		target = harmless() ? null : Bloodbending.target(bender, def.configSection());
+		if (target != null && Bloodbending.shieldStops(bender, target)) target = null;
 		if (target == null && !harmless()) {
 			finish(EndReason.INTERRUPTED);
 			return;

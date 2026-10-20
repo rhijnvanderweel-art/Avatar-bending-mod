@@ -6,6 +6,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 
 import com.avatarbending.ability.Aim;
 import com.avatarbending.ability.Restraints;
+import com.avatarbending.ability.water.WaterAbilities;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModEffects;
@@ -25,6 +26,11 @@ final class Bloodbending {
 	static String check(Bender b, String section) {
 		if (!TimeConditions.isFullMoon(b.level())) return "needs_full_moon";
 		return target(b, section) == null ? "no_target" : null;
+	}
+
+	/** A Tide Shield held up against the bloodbender keeps the water in their body their own. */
+	static boolean shieldStops(Bender b, LivingEntity target) {
+		return WaterAbilities.shieldTakes(target, b.entity().getEyePosition(), 6f);
 	}
 
 	/** Bloodbending takes everything out of the bender: no bending for a while (game rule do_burn_out). */

@@ -94,7 +94,7 @@ final class WaterSpoutRide extends ActiveAbility {
 			finish(EndReason.FINISHED);
 			return;
 		}
-		if (age % 5 == 0) WaterCombat.quench(level(), columnBox(c.d("hitRadius")));
+		if (!harmless() && age % 5 == 0) WaterCombat.quench(level(), columnBox(c.d("hitRadius")));
 		float damage = c.f("damage");
 		if (damage > 0) bump(c, damage);
 	}

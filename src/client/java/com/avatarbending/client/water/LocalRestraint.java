@@ -56,15 +56,29 @@ public final class LocalRestraint {
 			puppeted = false;
 			return;
 		}
-		if (puppeted) {
+		if (puppeted && !frozen()) {
 			p.setYRot(puppetYaw);
 			p.setYHeadRot(puppetYaw);
 			p.setYBodyRot(puppetYaw);
 		}
 	}
 
+	/**
+	 * The local player is controlling a puppet (their own Puppet Master visual flag holds the target's id): their keys
+	 * still go to the server, which walks the puppet with them, but their own body does not move (not even swimming
+	 * or flying, which the server's speed modifier cannot stop).
+	 */
+	public static boolean controlling() {
+		LocalPlayer p = Minecraft.getInstance().player;
+		return p != null && Benders.publicState(p).visual("blood.puppet_master") > 0;
+	}
+
 	/** After the keyboard was read: replace the movement keys (see KeyboardInputMixin). */
 	public static void adjust(ClientInput input) {
+		if (controlling() && !frozen() && !puppeted) {
+			((ClientInputAccess) input).avatarbending$setMoveVector(Vec2.ZERO);
+			return;
+		}
 		if (frozen()) {
 			input.keyPresses = Input.EMPTY;
 			((ClientInputAccess) input).avatarbending$setMoveVector(Vec2.ZERO);

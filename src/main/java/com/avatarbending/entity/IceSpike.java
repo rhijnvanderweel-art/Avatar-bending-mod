@@ -203,7 +203,7 @@ public class IceSpike extends BendingEffectEntity {
 		}
 		setPos(to.x, to.y, to.z);
 		travelled += v.length();
-		if (life % 3 == 0) WaterCombat.quench(level, getBoundingBox().inflate(0.4));
+		if (!harmless && life % 3 == 0) WaterCombat.quench(level, getBoundingBox().inflate(0.4));
 		if (travelled > range) impact(level, position(), null);
 	}
 

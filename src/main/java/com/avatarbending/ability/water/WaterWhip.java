@@ -108,7 +108,7 @@ final class WaterWhip extends ActiveAbility {
 				hit = true;
 			}
 		}
-		WaterCombat.quench(level(), new AABB(from, to).inflate(0.6));
+		if (!harmless()) WaterCombat.quench(level(), new AABB(from, to).inflate(0.6));
 		if (wall.getType() != HitResult.Type.MISS) Fx.send(level(), "water.splash", to, dir.scale(-1), 0.7f, 0);
 		if (hit && !hitAny) {
 			hitAny = true;

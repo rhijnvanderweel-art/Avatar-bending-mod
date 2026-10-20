@@ -98,6 +98,7 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
+			Freezes.thaw(player, false); // before the player is saved, so a mid-air freeze's flight is not kept
 			AnimationSync.forget(player);
 			Progression.forget(player.getUUID());
 			FallGuard.forget(player.getUUID());
