@@ -1,19 +1,17 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Daggers off: a flick of both wrists out to the sides puts the flames out, arms drop.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers off: the arms flick out and down, snuffing the blades.",
   "length": 8,
   "layer": "upper",
+  "attach_arms": true,
   "blend_in": 1,
-  "blend_out": 4,
-  "cues": {
-    "start": "fire.daggers_off"
-  },
+  "blend_out": 3,
   "bones": {
     "right_arm": [
       {
         "t": 0,
         "rot": [
-          -55,
-          -15,
+          -118,
+          -26,
           10
         ]
       },
@@ -32,15 +30,16 @@
           0,
           0,
           0
-        ]
+        ],
+        "ease": "ease_in_out_quad"
       }
     ],
     "left_arm": [
       {
         "t": 0,
         "rot": [
-          -55,
-          15,
+          -106,
+          14,
           -10
         ]
       },
@@ -59,8 +58,69 @@
           0,
           0,
           0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          12,
+          0
         ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          8,
+          6,
+          3
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -10,
+          6,
+          -3
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
       }
     ]
+  },
+  "cues": {
+    "start": "fire.daggers_off"
   }
 }

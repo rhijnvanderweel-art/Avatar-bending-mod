@@ -1,115 +1,147 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Daggers guard (loop): blades up in front, a slow breathing bob.",
-  "length": 30,
-  "loop": true,
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers guard (loop): a light boxer's guard with a fire blade along each forearm, bouncing on the balls of the feet.",
+  "length": 16,
   "layer": "upper",
+  "attach_arms": true,
+  "loop": true,
   "blend_in": 3,
   "blend_out": 4,
   "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          12,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          6,
+          10,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 16,
+        "rot": [
+          4,
+          12,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
     "right_arm": [
       {
         "t": 0,
         "rot": [
-          -55,
-          -15,
+          -118,
+          -26,
           10
         ]
       },
       {
-        "t": 15,
+        "t": 8,
         "rot": [
-          -58,
-          -13,
+          -114,
+          -24,
           12
-        ]
+        ],
+        "ease": "ease_in_out_sine"
       },
       {
-        "t": 30,
+        "t": 16,
         "rot": [
-          -55,
-          -15,
+          -118,
+          -26,
           10
-        ]
+        ],
+        "ease": "ease_in_out_sine"
       }
     ],
     "left_arm": [
       {
         "t": 0,
         "rot": [
-          -55,
-          15,
+          -106,
+          14,
           -10
         ]
       },
       {
-        "t": 15,
+        "t": 8,
         "rot": [
-          -58,
-          13,
+          -102,
+          16,
           -12
-        ]
+        ],
+        "ease": "ease_in_out_sine"
       },
       {
-        "t": 30,
+        "t": 16,
         "rot": [
-          -55,
-          15,
+          -106,
+          14,
           -10
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          8,
+          6,
+          3
         ]
       }
     ],
-    "body": [
+    "left_leg": [
       {
         "t": 0,
         "rot": [
-          3,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 15,
-        "rot": [
-          4,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 30,
-        "rot": [
-          3,
-          0,
-          0
+          -10,
+          6,
+          -3
         ]
       }
-    ]
-  },
-  "first_person": {
-    "right_arm": [
+    ],
+    "root": [
       {
         "t": 0,
         "rot": [
-          -22,
-          -6,
-          4
+          0,
+          0,
+          0
         ]
       },
       {
-        "t": 15,
+        "t": 8,
         "rot": [
-          -24,
-          -5,
-          5
-        ]
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "ease": "ease_in_out_sine"
       },
       {
-        "t": 30,
+        "t": 16,
         "rot": [
-          -22,
-          -6,
-          4
-        ]
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
       }
     ]
   }

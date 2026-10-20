@@ -1,39 +1,34 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Dagger combo 3 (finisher): both blades pull back to the hips and thrust straight forward together ('hit'), body lunging, then back to guard.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 3: double thrust (finisher). Both blades are drawn back to the hips, then the bender lunges and drives both straight forward ('hit').",
   "length": 13,
   "layer": "overlay",
+  "attach_arms": true,
   "blend_in": 1,
   "blend_out": 3,
-  "events": {
-    "hit": 6
-  },
-  "cues": {
-    "hit": "fire.dagger_finisher"
-  },
   "bones": {
-    "right_arm": [
+    "body": [
       {
         "t": 0,
         "rot": [
-          -55,
-          -15,
-          10
+          4,
+          12,
+          0
         ]
       },
       {
-        "t": 3,
+        "t": 4,
         "rot": [
-          32,
-          -10,
-          10
+          -6,
+          0,
+          0
         ],
         "ease": "ease_out_quad"
       },
       {
         "t": 6,
         "rot": [
-          -96,
-          -5,
+          16,
+          0,
           0
         ],
         "ease": "ease_out_expo"
@@ -41,35 +36,101 @@
       {
         "t": 8,
         "rot": [
-          -94,
-          -6,
+          16,
+          0,
           0
         ]
       },
       {
         "t": 13,
         "rot": [
-          -55,
-          -15,
+          4,
+          12,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -118,
+          -26,
           10
         ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -30,
+          10,
+          6
+        ],
+        "pos": [
+          0,
+          0,
+          2
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -96,
+          -12,
+          0
+        ],
+        "pos": [
+          0,
+          0,
+          -3
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -96,
+          -12,
+          0
+        ],
+        "pos": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          -118,
+          -26,
+          10
+        ],
+        "ease": "ease_in_out_quad"
       }
     ],
     "left_arm": [
       {
         "t": 0,
         "rot": [
-          -55,
-          15,
+          -106,
+          14,
           -10
         ]
       },
       {
-        "t": 3,
+        "t": 4,
         "rot": [
-          32,
-          10,
-          -10
+          -30,
+          -10,
+          -6
+        ],
+        "pos": [
+          0,
+          0,
+          2
         ],
         "ease": "ease_out_quad"
       },
@@ -77,99 +138,160 @@
         "t": 6,
         "rot": [
           -96,
-          5,
+          12,
           0
+        ],
+        "pos": [
+          0,
+          0,
+          -3
         ],
         "ease": "ease_out_expo"
       },
       {
         "t": 8,
         "rot": [
-          -94,
-          6,
+          -96,
+          12,
           0
+        ],
+        "pos": [
+          0,
+          0,
+          -3
         ]
       },
       {
         "t": 13,
         "rot": [
-          -55,
-          15,
+          -106,
+          14,
           -10
-        ]
+        ],
+        "ease": "ease_in_out_quad"
       }
     ],
-    "body": [
+    "root": [
       {
         "t": 0,
         "rot": [
-          3,
+          0,
           0,
           0
         ]
       },
       {
-        "t": 3,
+        "t": 4,
         "rot": [
-          -6,
+          0,
           0,
           0
+        ],
+        "pos": [
+          0,
+          0,
+          1
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0.5,
+          -3
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0.5,
+          -3
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          8,
+          6,
+          3
         ]
       },
       {
         "t": 6,
         "rot": [
-          14,
+          22,
           0,
-          0
+          3
         ],
         "ease": "ease_out_expo"
       },
       {
         "t": 13,
         "rot": [
-          3,
-          0,
-          0
+          8,
+          6,
+          3
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -10,
+          6,
+          -3
         ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -30,
+          0,
+          -3
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -10,
+          6,
+          -3
+        ],
+        "ease": "ease_in_out_quad"
       }
     ]
   },
-  "first_person": {
-    "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -22,
-          -6,
-          4
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          10,
-          0,
-          4
-        ]
-      },
-      {
-        "t": 6,
-        "rot": [
-          -40,
-          -4,
-          0
-        ],
-        "ease": "ease_out_expo"
-      },
-      {
-        "t": 13,
-        "rot": [
-          -22,
-          -6,
-          4
-        ]
-      }
-    ]
+  "events": {
+    "hit": 6
+  },
+  "cues": {
+    "hit": "fire.dagger_finisher"
   }
 }

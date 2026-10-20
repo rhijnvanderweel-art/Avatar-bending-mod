@@ -60,6 +60,11 @@ public final class AnimationDef {
 	public final Map<Bone, List<Keyframe>> bones;
 	public final Map<Bone, List<Keyframe>> firstPerson;
 	public final Set<Bone> additive;
+	/**
+	 * The shoulders follow the torso's twist (like vanilla's attack swing) and arm yaw is read relative to the torso, so
+	 * punches that turn the body keep the arms on the shoulders.
+	 */
+	public final boolean attachArms;
 
 	private AnimationDef(String id, String rawJson, JsonObject o) {
 		this.id = id;
@@ -70,6 +75,7 @@ public final class AnimationDef {
 		this.blendOut = num(o, "blend_out", 4);
 		this.loop = o.has("loop") && o.get("loop").getAsBoolean();
 		this.hold = o.has("hold") && o.get("hold").getAsBoolean();
+		this.attachArms = o.has("attach_arms") && o.get("attach_arms").getAsBoolean();
 
 		Map<String, Float> ev = new HashMap<>();
 		if (o.has("events")) {

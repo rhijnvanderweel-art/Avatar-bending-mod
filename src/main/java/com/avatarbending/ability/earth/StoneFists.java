@@ -16,7 +16,7 @@ import com.avatarbending.net.Fx;
 
 /**
  * Earth 5 (toggle): stone gauntlets form around both hands (drawn for everyone). A quick left click punches; quick
- * punches chain into a three-hit combo (right hook, left hook, uppercut finisher that lifts the target). Holding the
+ * punches chain into a three-hit combo (right cross, left hook, uppercut finisher that lifts the target). Holding the
  * left button raises the stone fists as a block: hits from the front lose {@code blockReduction} of their damage while
  * it costs stamina. Toggled off, the rock falls from the arms to the ground.
  */

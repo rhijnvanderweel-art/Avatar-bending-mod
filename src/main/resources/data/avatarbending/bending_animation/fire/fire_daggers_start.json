@@ -1,16 +1,11 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Daggers on: the hands flick out to the sides as the blades ignite, then come up into a guard ('ready' starts the guard loop).",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers on: hands flick down and out as the blades ignite, then up into the guard ('ready').",
   "length": 8,
-  "hold": true,
   "layer": "upper",
+  "attach_arms": true,
+  "hold": true,
   "blend_in": 2,
   "blend_out": 3,
-  "events": {
-    "ready": 8
-  },
-  "cues": {
-    "start": "fire.daggers_on"
-  },
   "bones": {
     "right_arm": [
       {
@@ -33,8 +28,8 @@
       {
         "t": 8,
         "rot": [
-          -55,
-          -15,
+          -118,
+          -26,
           10
         ],
         "ease": "ease_out_back"
@@ -61,8 +56,8 @@
       {
         "t": 8,
         "rot": [
-          -55,
-          15,
+          -106,
+          14,
           -10
         ],
         "ease": "ease_out_back"
@@ -80,15 +75,14 @@
       {
         "t": 8,
         "rot": [
-          3,
-          0,
+          4,
+          12,
           0
-        ]
+        ],
+        "ease": "ease_in_out_quad"
       }
-    ]
-  },
-  "first_person": {
-    "right_arm": [
+    ],
+    "right_leg": [
       {
         "t": 0,
         "rot": [
@@ -98,21 +92,39 @@
         ]
       },
       {
-        "t": 3,
+        "t": 8,
         "rot": [
           8,
+          6,
+          3
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
           0,
-          10
+          0,
+          0
         ]
       },
       {
         "t": 8,
         "rot": [
-          -22,
-          -6,
-          4
-        ]
+          -10,
+          6,
+          -3
+        ],
+        "ease": "ease_in_out_quad"
       }
     ]
+  },
+  "events": {
+    "ready": 8
+  },
+  "cues": {
+    "start": "fire.daggers_on"
   }
 }

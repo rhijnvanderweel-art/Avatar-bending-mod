@@ -1,30 +1,70 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Dagger combo 1: right blade winds out to the side and slashes across ('hit'), body twisting with it, back to guard.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 1: right slash. The right blade rises high and out, then cuts diagonally down across the body as the torso turns ('hit').",
   "length": 9,
   "layer": "overlay",
+  "attach_arms": true,
   "blend_in": 1,
   "blend_out": 3,
-  "events": {
-    "hit": 4
-  },
-  "cues": {
-    "hit": "fire.dagger_swing"
-  },
   "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          12,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          0,
+          30,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          12,
+          -26,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 5,
+        "rot": [
+          12,
+          -28,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          4,
+          12,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
     "right_arm": [
       {
         "t": 0,
         "rot": [
-          -55,
-          -15,
+          -118,
+          -26,
           10
         ]
       },
       {
         "t": 2,
         "rot": [
-          -80,
-          40,
+          -160,
+          30,
           30
         ],
         "ease": "ease_out_quad"
@@ -32,100 +72,68 @@
       {
         "t": 4,
         "rot": [
-          -85,
-          -52,
-          -5
+          -70,
+          -44,
+          -10
         ],
         "ease": "ease_out_expo"
       },
       {
-        "t": 6,
+        "t": 5,
         "rot": [
-          -80,
-          -56,
-          -5
+          -66,
+          -46,
+          -12
         ]
       },
       {
         "t": 9,
         "rot": [
-          -55,
-          -15,
+          -118,
+          -26,
           10
-        ]
+        ],
+        "ease": "ease_in_out_quad"
       }
     ],
-    "body": [
+    "root": [
       {
         "t": 0,
         "rot": [
-          3,
           0,
-          0
-        ]
-      },
-      {
-        "t": 2,
-        "rot": [
-          2,
-          20,
+          0,
           0
         ]
       },
       {
         "t": 4,
         "rot": [
-          5,
-          -25,
+          0,
+          0,
           0
+        ],
+        "pos": [
+          0,
+          0,
+          -1
         ],
         "ease": "ease_out_expo"
       },
       {
         "t": 9,
         "rot": [
-          3,
+          0,
           0,
           0
-        ]
+        ],
+        "ease": "ease_in_out_quad"
       }
     ]
   },
-  "first_person": {
-    "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -22,
-          -6,
-          4
-        ]
-      },
-      {
-        "t": 2,
-        "rot": [
-          -30,
-          22,
-          14
-        ]
-      },
-      {
-        "t": 4,
-        "rot": [
-          -34,
-          -26,
-          -2
-        ],
-        "ease": "ease_out_expo"
-      },
-      {
-        "t": 9,
-        "rot": [
-          -22,
-          -6,
-          4
-        ]
-      }
-    ]
+  "events": {
+    "hit": 4
+  },
+  "cues": {
+    "hit": "fire.dagger_swing"
   }
 }

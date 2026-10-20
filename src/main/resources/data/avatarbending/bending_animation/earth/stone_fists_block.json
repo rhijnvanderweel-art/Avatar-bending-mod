@@ -1,81 +1,67 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Fists block (held): both stone forearms raised in front of the face.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Stone Fists block (held): both stone forearms raised in front of the face, the torso hunched behind them, the head tucked.",
   "length": 6,
-  "hold": true,
   "layer": "overlay",
+  "attach_arms": true,
+  "hold": true,
   "blend_in": 1,
   "blend_out": 3,
   "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          14,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          16,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      }
+    ],
     "right_arm": [
       {
         "t": 0,
         "rot": [
-          -62,
-          -24,
+          -130,
+          -30,
           8
         ]
       },
       {
         "t": 3,
         "rot": [
-          -100,
-          -40,
-          6
+          -150,
+          -22,
+          22
         ],
-        "ease": "ease_out_expo"
-      },
-      {
-        "t": 6,
-        "rot": [
-          -100,
-          -40,
-          6
-        ]
+        "ease": "ease_out_quad"
       }
     ],
     "left_arm": [
       {
         "t": 0,
         "rot": [
-          -62,
-          24,
+          -118,
+          12,
           -8
         ]
       },
       {
         "t": 3,
         "rot": [
-          -100,
-          40,
-          -6
+          -150,
+          22,
+          -22
         ],
-        "ease": "ease_out_expo"
-      },
-      {
-        "t": 6,
-        "rot": [
-          -100,
-          40,
-          -6
-        ]
-      }
-    ],
-    "body": [
-      {
-        "t": 0,
-        "rot": [
-          6,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          10,
-          0,
-          0
-        ]
+        "ease": "ease_out_quad"
       }
     ],
     "head": [
@@ -90,31 +76,11 @@
       {
         "t": 3,
         "rot": [
-          12,
+          14,
           0,
           0
-        ]
-      }
-    ]
-  },
-  "first_person": {
-    "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -24,
-          -8,
-          4
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          -44,
-          -16,
-          2
         ],
-        "ease": "ease_out_expo"
+        "ease": "ease_out_quad"
       }
     ]
   }

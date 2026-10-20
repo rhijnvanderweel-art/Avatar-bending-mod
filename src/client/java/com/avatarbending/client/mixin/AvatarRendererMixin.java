@@ -17,6 +17,7 @@ import net.minecraft.resources.Identifier;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
+import com.avatarbending.client.render.CombatArms;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.WaterLayers;
@@ -32,7 +33,8 @@ public abstract class AvatarRendererMixin {
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		PlayerModel model = (PlayerModel) ((AvatarRenderer<?>) (Object) this).getModel();
 		PoseLayer.Pose pose = PoseLayer.sample(mc.player, pt);
-		if (pose != null) PoseLayer.applyFirstPersonArm(arm, pose, arm == model.rightArm);
+		// the combat guard places the arm itself (CombatArms); otherwise the bending animation moves it
+		if (pose != null && !CombatArms.drawing) PoseLayer.applyFirstPersonArm(arm, pose, arm == model.rightArm);
 		PublicBenderState pub = Benders.publicState(mc.player);
 		if (pub.visual("fire.fire_daggers") != 0) {
 			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, pub.blueFire());

@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 import com.avatarbending.anim.AnimationDef;
@@ -51,6 +52,8 @@ public final class PoseLayer {
 		final boolean[] additive = new boolean[Bone.values().length];
 		final float[][] fpRot = new float[2][3];
 		final float[] fpWeight = new float[2];
+		/** Weight of the animations that attach the shoulders to the torso (see AnimationDef.attachArms). */
+		float attach;
 
 		public boolean isEmpty() {
 			for (float w : weight) if (w > 0) return false;
@@ -116,6 +119,20 @@ public final class PoseLayer {
 
 	// ------------------------------------------------------------------ sampling
 
+	/** An animation playing on one channel: its definition, time since it started (ticks) and current weight. */
+	public record Playing(AnimationDef def, float time, float weight) {
+	}
+
+	/** What an entity plays on a channel right now (first-person combat arms follow the strike), or null. */
+	public static Playing playing(Entity entity, Channel channel, float partialTick) {
+		EnumMap<Channel, Instance> map = PLAYING.get(entity.getId());
+		Instance inst = map == null ? null : map.get(channel);
+		if (inst == null) return null;
+		long now = now();
+		float w = weight(inst, now, partialTick);
+		return w <= 0 ? null : new Playing(inst.def, time(inst, now, partialTick), w);
+	}
+
 	/** Current pose of an entity, or null if it plays nothing. */
 	public static Pose sample(Entity entity, float partialTick) {
 		return sampleAt(entity, now(), partialTick);
@@ -149,6 +166,7 @@ public final class PoseLayer {
 				pose.weight[k] = Math.max(pose.weight[k], w);
 				pose.additive[k] = inst.def.additive.contains(bone);
 			}
+			if (inst.def.attachArms) pose.attach = Math.max(pose.attach, w);
 			sampleFirstPerson(inst, t, w, pose, r, p);
 		}
 		return pose.isEmpty() ? null : pose;
@@ -202,8 +220,21 @@ public final class PoseLayer {
 		applyPart(model.root(), pose, Bone.ROOT);
 		applyPart(model.head, pose, Bone.HEAD);
 		applyPart(model.body, pose, Bone.BODY);
+		// attached shoulders: the arm pivots turn with the torso and the torso's twist carries the arms with it
+		float a = pose.attach;
+		float by = model.body.yRot;
+		if (a > 0) {
+			model.rightArm.x += (-Mth.cos(by) * 5f - model.rightArm.x) * a;
+			model.rightArm.z += (Mth.sin(by) * 5f - model.rightArm.z) * a;
+			model.leftArm.x += (Mth.cos(by) * 5f - model.leftArm.x) * a;
+			model.leftArm.z += (-Mth.sin(by) * 5f - model.leftArm.z) * a;
+		}
 		applyPart(model.rightArm, pose, Bone.RIGHT_ARM);
 		applyPart(model.leftArm, pose, Bone.LEFT_ARM);
+		if (a > 0) {
+			model.rightArm.yRot += by * a;
+			model.leftArm.yRot += by * a;
+		}
 		applyPart(model.rightLeg, pose, Bone.RIGHT_LEG);
 		applyPart(model.leftLeg, pose, Bone.LEFT_LEG);
 	}
