@@ -15,8 +15,7 @@ import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.FrozenPoses;
-import com.avatarbending.entity.WaterSpout;
-import com.avatarbending.entity.WaterWave;
+import com.avatarbending.entity.StandingRide;
 
 /**
  * Samples the entity's bending animation once per frame and stores it (and the public bender state) on the render state;
@@ -33,8 +32,9 @@ public abstract class LivingEntityRendererMixin {
 		if (state instanceof HumanoidRenderState humanoid) {
 			state.setData(PoseLayer.POSE, frozenAt >= 0 ? PoseLayer.sampleAt(entity, frozenAt, 0f) : PoseLayer.sample(entity, partialTick));
 			state.setData(DaggerLayer.PUBLIC, Benders.publicState(entity));
-			// riding a Water Spout or a Crashing Wave: standing on it, not sitting (applied at the model, see HumanoidModelMixin)
-			boolean standing = entity.getVehicle() instanceof WaterSpout || entity.getVehicle() instanceof WaterWave;
+			// riding a Water Spout, a Crashing Wave or an Earth Wave: standing on it, not sitting (applied at the model, see
+			// HumanoidModelMixin)
+			boolean standing = entity.getVehicle() instanceof StandingRide;
 			humanoid.setData(FrozenPoses.HUMANOID, FrozenPoses.humanoid(entity, standing));
 		}
 		// Dust Veil: no name tag inside a dust cloud (LivingEntityRenderer decides name tags itself, so this is the place)

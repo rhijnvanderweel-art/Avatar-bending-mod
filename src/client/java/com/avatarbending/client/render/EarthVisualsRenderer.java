@@ -69,34 +69,9 @@ public final class EarthVisualsRenderer {
 	// ------------------------------------------------------------------ per bender
 
 	static void bender(PoseStack pose, SubmitNodeCollector c, LivingEntity e, PublicBenderState pub, Vec3 cam, float pt) {
-		if (pub.visual("earth.earth_wave") != 0) wave(pose, c, e, cam, pt);
 	}
 
 	/** A crest of rocks rolling under and behind the rider, rising and falling like a wave. */
-	private static void wave(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt) {
-		Vec3 at = e.getPosition(pt);
-		double yaw = Math.toRadians(e.getViewYRot(pt));
-		Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
-		Vec3 side = new Vec3(-fwd.z, 0, fwd.x);
-		float t = e.tickCount + pt;
-		int light = lightAt(e.level(), at);
-		for (int k = 0; k < 9; k++) {
-			double across = (k % 3 - 1) * 0.55;
-			double along = 0.3 - (k / 3) * 0.6;
-			double crest = Math.sin(t * 0.5 - k * 0.8);
-			Vec3 p = at.add(fwd.scale(along)).add(side.scale(across)).add(0, -0.35 + 0.18 * crest - (k / 3) * 0.12, 0).subtract(cam);
-			float size = (float) (0.55 + 0.1 * crest - (k / 3) * 0.08);
-			EntityRenderState st = state(t);
-			pose.pushPose();
-			pose.translate(p.x, p.y, p.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(k * 51f + t * 3f));
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(k * 23f + t * 6f));
-			pose.scale(size, size, size);
-			EarthModels.rock(c, EarthModels.chunk(), st, pose, light);
-			pose.popPose();
-		}
-	}
-
 	// ------------------------------------------------------------------ transients
 
 	static void transients(PoseStack pose, SubmitNodeCollector c, double now, Vec3 cam, ClientLevel level) {

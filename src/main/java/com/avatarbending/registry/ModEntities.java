@@ -12,6 +12,7 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.entity.DustCloud;
 import com.avatarbending.entity.EarthBoulder;
+import com.avatarbending.entity.EarthWaveMount;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.entity.IceSpike;
 import com.avatarbending.entity.TailwindEntity;
@@ -41,13 +42,16 @@ public final class ModEntities {
 			EntityType.Builder.<TailwindEntity>of(TailwindEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
 					.updateInterval(20).noSave().fireImmune());
 
-	// Players can ride these two. Minecraft refuses to let a player ride an entity type that cannot be saved, so they
+	// Players can ride these (and the earth wave below). Minecraft refuses to let a player ride an entity type that cannot be saved, so they
 	// are not marked noSave(); they still never end up in a save (BendingEffectEntity.shouldBeSaved).
 	public static final EntityType<WaterSpout> WATER_SPOUT = register("water_spout",
 			EntityType.Builder.<WaterSpout>of(WaterSpout::new, MobCategory.MISC).sized(1.0f, 4.0f).clientTrackingRange(10)
 					.updateInterval(1).fireImmune());
 	public static final EntityType<WaterWave> WATER_WAVE = register("water_wave",
 			EntityType.Builder.<WaterWave>of(WaterWave::new, MobCategory.MISC).sized(3.0f, 2.0f).clientTrackingRange(10)
+					.updateInterval(1).fireImmune());
+	public static final EntityType<EarthWaveMount> EARTH_WAVE = register("earth_wave",
+			EntityType.Builder.<EarthWaveMount>of(EarthWaveMount::new, MobCategory.MISC).sized(3.0f, 1.3f).clientTrackingRange(10)
 					.updateInterval(1).fireImmune());
 	public static final EntityType<IceSpike> ICE_SPIKE = register("ice_spike",
 			EntityType.Builder.<IceSpike>of(IceSpike::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(8)

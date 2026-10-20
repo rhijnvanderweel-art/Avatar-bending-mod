@@ -32,6 +32,7 @@ public final class EarthModels {
 	private static WindModel boulder;
 	private static WindModel gauntlet;
 	private static WindModel chunk;
+	private static WindModel slab;
 	private static HumanoidModel<HumanoidRenderState> armor;
 
 	private EarthModels() {
@@ -76,6 +77,23 @@ public final class EarthModels {
 		return LayerDefinition.create(mesh, 64, 64);
 	}
 
+	/** A heaved-up block of earth for the Earth Wave: a rough block with a broken, jutting top. Centred, one block. */
+	static LayerDefinition createSlab() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("main", CubeListBuilder.create().texOffs(0, 0).addBox(-8f, -8f, -8f, 16f, 16f, 16f), PartPose.ZERO);
+		root.addOrReplaceChild("jut1", CubeListBuilder.create().texOffs(0, 32).addBox(-3.5f, -3f, -3.5f, 7f, 6f, 7f),
+				PartPose.offsetAndRotation(3f, -8f, -2f, 0.3f, 0.5f, 0.2f));
+		root.addOrReplaceChild("jut2", CubeListBuilder.create().texOffs(28, 32).addBox(-3f, -2.5f, -3f, 6f, 5f, 6f),
+				PartPose.offsetAndRotation(-4f, -7.5f, 3f, -0.2f, 0.9f, -0.3f));
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	public static WindModel slab() {
+		if (slab == null) slab = new WindModel(createSlab().bakeRoot());
+		return slab;
+	}
+
 	public static WindModel boulder() {
 		if (boulder == null) boulder = new WindModel(createBoulder().bakeRoot());
 		return boulder;
@@ -102,6 +120,12 @@ public final class EarthModels {
 	/** Solid rock, lit by the world at {@code light}. */
 	public static void rock(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light) {
 		collector.submitModel(model, state, pose, RenderTypes.entitySolid(ROCK), light, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
+	}
+
+	/** Solid rock tinted by {@code argb} (the colour of the ground it was torn from). */
+	public static void rock(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light, int argb) {
+		collector.submitModel(model, state, pose, RenderTypes.entitySolid(ROCK), light, OverlayTexture.NO_OVERLAY, argb, null,
+				EntityRenderState.NO_OUTLINE);
 	}
 
 	/** Translucent drifting dust. */

@@ -42,6 +42,7 @@ import com.avatarbending.client.render.IceSpikeRenderer;
 import com.avatarbending.client.render.TwisterRenderer;
 import com.avatarbending.client.render.WaterBlobRenderer;
 import com.avatarbending.client.render.WaterLayers;
+import com.avatarbending.client.render.EarthWaveRenderer;
 import com.avatarbending.client.render.WaterSpoutRenderer;
 import com.avatarbending.client.render.WaterWaveRenderer;
 import com.avatarbending.client.water.LocalRestraint;
@@ -118,6 +119,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, DustCloudRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_SPOUT, WaterSpoutRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_WAVE, WaterWaveRenderer::new);
+		EntityRendererRegistry.register(ModEntities.EARTH_WAVE, EarthWaveRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, IceSpikeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_BLOB, WaterBlobRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)

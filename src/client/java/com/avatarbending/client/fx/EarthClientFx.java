@@ -130,11 +130,43 @@ public final class EarthClientFx {
 			}
 		});
 		FxPlayer.register("earth.wave_trail", (level, fx, q) -> {
+			// the Earth Wave rolling on: earth sprays off its sides and settles behind it
 			BlockState s = state(fx.color(), level, fx);
-			for (int k = 0; k < Math.max(2, (int) (6 * q)); k++) {
-				spawn(level, debris(s), fx.x() + rnd(0.6), fx.y() + 0.1, fx.z() + rnd(0.6), -fx.dx() * 0.15 + rnd(0.05), 0.12, -fx.dz() * 0.15 + rnd(0.05));
+			for (int k = 0; k < Math.max(3, (int) (10 * q)); k++) {
+				spawn(level, debris(s), fx.x() + rnd(2.0), fx.y() + 0.2 + RANDOM.nextDouble() * 0.8, fx.z() + rnd(2.0),
+						-fx.dx() * 0.2 + rnd(0.08), 0.15, -fx.dz() * 0.2 + rnd(0.08));
 			}
-			spawn(level, ModParticles.DUST, fx.x() - fx.dx(), fx.y() + 0.1, fx.z() - fx.dz(), rnd(0.03), 0.01, rnd(0.03));
+			for (int k = 0; k < Math.max(1, (int) (3 * q)); k++) {
+				spawn(level, ModParticles.DUST, fx.x() - fx.dx() * 2.5 + rnd(1.5), fx.y() + 0.1, fx.z() - fx.dz() * 2.5 + rnd(1.5), rnd(0.03), 0.01, rnd(0.03));
+			}
+			if (RANDOM.nextFloat() < 0.5f * q) {
+				EarthVisualsRenderer.chunk(new Vec3(fx.x() + rnd(1.6), fx.y() + 1.0, fx.z() + rnd(1.6)),
+						new Vec3(-fx.dx() * 0.12 + rnd(0.08), 0.18, -fx.dz() * 0.12 + rnd(0.08)), 0.18f + RANDOM.nextFloat() * 0.14f, 22f, RANDOM.nextInt(1000));
+			}
+		});
+		FxPlayer.register("earth.wave_rise", (level, fx, q) -> {
+			// the ground bursts up into the mound
+			BlockState s = state(fx.color(), level, fx);
+			for (int k = 0; k < Math.max(8, (int) (24 * q)); k++) {
+				spawn(level, debris(s), fx.x() + rnd(2.2), fx.y() + 0.3, fx.z() + rnd(2.2), rnd(0.15), 0.25 + RANDOM.nextDouble() * 0.2, rnd(0.15));
+			}
+			for (int k = 0; k < Math.max(4, (int) (10 * q)); k++) {
+				EarthVisualsRenderer.chunk(new Vec3(fx.x() + rnd(1.8), fx.y() + 0.4, fx.z() + rnd(1.8)), new Vec3(rnd(0.12), 0.3 + RANDOM.nextDouble() * 0.15, rnd(0.12)),
+						0.2f + RANDOM.nextFloat() * 0.2f, 26f, RANDOM.nextInt(1000));
+			}
+			EarthVisualsRenderer.dustRing(new Vec3(fx.x(), fx.y(), fx.z()), 3.5f, 30f);
+		});
+		FxPlayer.register("earth.wave_collapse", (level, fx, q) -> {
+			// the mound falls apart: blocks of earth tumble down and a ring of dust spreads
+			BlockState s = state(fx.color(), level, fx);
+			for (int k = 0; k < Math.max(8, (int) (20 * q)); k++) {
+				EarthVisualsRenderer.chunk(new Vec3(fx.x() + rnd(1.8), fx.y() + 0.4 + RANDOM.nextDouble() * fx.scale(), fx.z() + rnd(1.8)),
+						new Vec3(rnd(0.14), 0.05 + RANDOM.nextDouble() * 0.12, rnd(0.14)), 0.22f + RANDOM.nextFloat() * 0.22f, 28f, RANDOM.nextInt(1000));
+			}
+			for (int k = 0; k < Math.max(6, (int) (16 * q)); k++) {
+				spawn(level, debris(s), fx.x() + rnd(2.0), fx.y() + 0.2 + RANDOM.nextDouble(), fx.z() + rnd(2.0), rnd(0.12), 0.1, rnd(0.12));
+			}
+			EarthVisualsRenderer.dustRing(new Vec3(fx.x(), fx.y(), fx.z()), 4f, 34f);
 		});
 	}
 

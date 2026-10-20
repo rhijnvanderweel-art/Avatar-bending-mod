@@ -5,14 +5,10 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
@@ -20,19 +16,19 @@ import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.combat.FallGuard;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.util.Attr;
+import com.avatarbending.entity.EarthWaveMount;
 
 /**
- * Earth 8 (toggle): the ground under the bender rises into a rolling wave of earth that carries them (much faster,
- * steps up blocks, no fall damage); it is drawn for everyone under the rider. Anyone the wave runs into takes damage
- * and is thrown back hard. It cannot be ridden on water: in water it collapses.
+ * Earth 8 (toggle): the ground under the bender heaves up into a big rolling mound of earth that they stand on and
+ * steer with their movement keys (much faster than running; it rolls up steps of a block, down slopes, and stops at
+ * anything taller). Anyone the mound runs into takes damage and is thrown back hard. It cannot be ridden on water: on
+ * water it collapses. Sneak, or toggle again, to step off.
  */
 final class EarthWave extends ActiveAbility {
-	private static final Identifier SPEED = AvatarBending.id("earth_wave_speed");
-	private static final Identifier STEP = AvatarBending.id("earth_wave_step");
 	private final Map<UUID, Integer> lastHit = new HashMap<>();
 	private boolean hitAny;
-	/** Position last tick: players move on their client, so the server sees their motion only as position changes. */
+	private EarthWaveMount mount;
+	/** Mound position last tick (its movement decides where its front is). */
 	private Vec3 lastPos;
 
 	EarthWave(Bender bender) {
@@ -50,8 +46,13 @@ final class EarthWave extends ActiveAbility {
 	protected void onStart() {
 		ConfigTree.Section c = cfg();
 		LivingEntity e = entity();
-		Attr.set(e, Attributes.MOVEMENT_SPEED, SPEED, c.d("speedBonus"), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-		Attr.set(e, Attributes.STEP_HEIGHT, STEP, c.d("stepHeight") - 0.6, AttributeModifier.Operation.ADD_VALUE);
+		if (e.isPassenger()) e.stopRiding();
+		BlockPos ground = EarthCombat.groundBelow(level(), e.blockPosition().below(), 2);
+		double y = ground == null ? e.getY() : ground.getY() + 1.0;
+		int material = ground == null ? 0 : EarthCombat.stateId(level().getBlockState(ground));
+		mount = EarthWaveMount.spawn(bender, def, harmless(), new Vec3(e.getX(), y, e.getZ()), c.f("height"), material, c.i("maxTicks") + 40);
+		lastPos = mount.position();
+		com.avatarbending.net.Fx.send(level(), "earth.wave_rise", mount.position(), e.getLookAngle(), c.f("height"), material);
 		playAnim("earth/earth_wave_start");
 		setVisual(1);
 		fired(false);
@@ -66,19 +67,23 @@ final class EarthWave extends ActiveAbility {
 	protected void onTick() {
 		ConfigTree.Section c = cfg();
 		LivingEntity user = entity();
-		if (age > c.i("maxTicks") || user.isInWater()) {
+		if (mount == null || mount.isRemoved() || user.getVehicle() != mount || age > c.i("maxTicks")) {
 			finish(EndReason.FINISHED);
 			return;
 		}
+		if (age > 3 && mount.onFluid()) {
+			finish(EndReason.INTERRUPTED); // rolled onto water: the earth sinks away
+			return;
+		}
 		FallGuard.grant(user, 30);
-		Vec3 now = user.position();
-		Vec3 moved = lastPos == null ? Vec3.ZERO : now.subtract(lastPos);
+		Vec3 now = mount.position();
+		Vec3 moved = now.subtract(lastPos);
 		lastPos = now;
 		Vec3 flat = new Vec3(moved.x, 0, moved.z);
-		if (flat.lengthSqr() < 0.004) return; // standing still: the wave only rolls (and hits) while moving
+		if (flat.lengthSqr() < 0.004) return; // standing still: the mound only rolls (and hits) while moving
 		Vec3 dir = flat.normalize();
-		Vec3 front = user.position().add(dir.scale(1.1));
-		AABB box = new AABB(front, front).inflate(1.0, 1.2, 1.0).move(0, 0.8, 0);
+		Vec3 front = now.add(dir.scale(1.8));
+		AABB box = new AABB(front, front).inflate(1.6, 0.2, 1.6).expandTowards(0, c.f("height") + 1.8, 0);
 		for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, box, e -> e != user && e.isAlive() && !e.isSpectator())) {
 			Integer last = lastHit.get(e.getUUID());
 			if (last != null && age - last < c.i("hitCooldownTicks")) continue;
@@ -92,17 +97,19 @@ final class EarthWave extends ActiveAbility {
 			}
 		}
 		if (age % 3 == 0) {
-			BlockPos below = user.blockPosition().below();
-			com.avatarbending.net.Fx.send(level(), "earth.wave_trail", user.position(), dir, 1f,
-					EarthCombat.stateId(level().getBlockState(below)));
+			BlockPos below = BlockPos.containing(now.x, now.y - 0.5, now.z);
+			com.avatarbending.net.Fx.send(level(), "earth.wave_trail", now, dir, 1f, EarthCombat.stateId(level().getBlockState(below)));
 		}
 	}
 
 	@Override
 	protected void onEnd(EndReason reason) {
 		LivingEntity e = entity();
-		Attr.clear(e, Attributes.MOVEMENT_SPEED, SPEED);
-		Attr.clear(e, Attributes.STEP_HEIGHT, STEP);
+		if (mount != null) {
+			if (e.getVehicle() == mount) e.stopRiding();
+			com.avatarbending.net.Fx.send(level(), "earth.wave_collapse", mount.position(), e.getLookAngle(), cfg().f("height"), mount.material());
+			mount.discard();
+		}
 		FallGuard.grant(e, 40);
 		stopAnim("lower");
 		playAnim("earth/earth_wave_end");

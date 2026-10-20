@@ -37,7 +37,7 @@ import com.avatarbending.world.TempBlocks;
  * collapse. Its bender can ride on top; a full-moon wave also turns where its rider looks. It puts out fires it rolls
  * over and quenches fire attacks. Water is never placed in the world.
  */
-public class WaterWave extends BendingEffectEntity {
+public class WaterWave extends BendingEffectEntity implements StandingRide {
 	public static final int ROLLING = 0;
 	public static final int CRASHING = 1;
 	public static final int FADING = 2;

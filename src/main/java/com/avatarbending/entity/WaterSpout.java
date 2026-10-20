@@ -26,7 +26,7 @@ import com.avatarbending.registry.ModEntities;
  * player sees the column and the rider move together. It only ever moves over water: at the shore it stops. The
  * server side only checks the rules (still over water, not standing still for too long) through the ability.
  */
-public class WaterSpout extends BendingEffectEntity {
+public class WaterSpout extends BendingEffectEntity implements StandingRide {
 	private static final EntityDataAccessor<Float> HEIGHT = SynchedEntityData.defineId(WaterSpout.class, EntityDataSerializers.FLOAT);
 	private static final String CFG = "abilities.water.water_spout";
 
