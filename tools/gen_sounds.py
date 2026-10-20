@@ -766,6 +766,292 @@ def earth_wave_end():
     return s.fade(s.mix((r, 0.9, 0), (thud(0.4, 70, 35, 0.1), 0.6, 0.05), (clatter(1.0, 30) * s.env_exp(1.0, 0.05, 0.3), 0.5, 0.05)))
 
 
+# =================================================================== Water and bloodbending
+
+def splash(dur=0.5, lo=300, hi=4000, droplets=60.0):
+    """A splash: a burst of broadband water noise with droplet clicks falling off after it."""
+    burst = s.bandpass(s.white(dur), lo, hi) * s.env_exp(dur, 0.002, dur * 0.18)
+    drops = s.highpass(s.crackle(dur, droplets, 0.006), 1200) * s.env_exp(dur, 0.01, dur * 0.45)
+    body = s.lowpass(s.brown(dur), 400) * s.env_exp(dur, 0.002, dur * 0.12)
+    return s.mix((burst, 0.8, 0), (drops, 0.5, 0.02), (body, 0.6, 0))
+
+
+def bubbles(dur, rate=18.0, f_lo=300, f_hi=1100):
+    """Gurgling: short rising sine chirps at random times (each bubble rings up in pitch as it pops)."""
+    n = int(dur * s.SR)
+    out = np.zeros(n)
+    rng = np.random.default_rng(int(dur * 1000) + int(rate))
+    t = 0.0
+    while t < dur - 0.05:
+        f = rng.uniform(f_lo, f_hi)
+        d = rng.uniform(0.02, 0.06)
+        chirp = s.osc(d, f, f * 1.8, "sine") * s.env_exp(d, 0.002, d * 0.4)
+        i = int(t * s.SR)
+        out[i:i + len(chirp)] += chirp[: max(0, n - i)] * rng.uniform(0.3, 1.0)
+        t += rng.exponential(1.0 / rate)
+    return out
+
+
+def rush(dur, lo=200, hi=2500, lfo=0.7, depth=0.4):
+    """Rushing water: pink noise with a slowly moving band (spouts, waves, streams)."""
+    return wind_bed(dur, lo, hi, lfo, depth=depth)
+
+
+def ice_crackle(dur, density=90.0):
+    """Ice forming: dense sharp crackles with glassy pings."""
+    cr = s.highpass(s.crackle(dur, density, 0.0025), 2000)
+    pings = s.mix(*[(bell(0.25, f, 0.06), 0.25, k * dur / 7) for k, f in enumerate([2600, 3100, 2900, 3500, 2750, 3300, 3050])])
+    return s.fit(s.mix((cr, 1.0, 0), (pings, 0.6, 0)), len(cr))
+
+
+def glass(dur=0.6, f0=2400):
+    """Ice shattering: a cluster of bright inharmonic bells over a noisy crack."""
+    crack = s.highpass(s.white(0.08), 1500) * s.env_exp(0.08, 0.0005, 0.015)
+    ring = s.mix(*[(bell(dur, f0 * r, 0.12), 0.35, k * 0.012) for k, r in enumerate((1.0, 1.37, 1.71, 2.13, 2.6))])
+    return s.mix((crack, 1.0, 0), (ring, 0.8, 0.005), (s.highpass(s.crackle(dur, 70, 0.003), 2500) * s.env_exp(dur, 0.01, dur * 0.3), 0.6, 0))
+
+
+def heartbeat(dur=1.0, bpm=60):
+    """Two dull low thumps per beat (bloodbending)."""
+    out = np.zeros(int(dur * s.SR))
+    beat = 60.0 / bpm
+    t = 0.0
+    while t < dur - 0.25:
+        for off, amp in ((0.0, 1.0), (0.18, 0.7)):
+            th = s.osc(0.18, 70, 42, "sine") * s.env_exp(0.18, 0.004, 0.05)
+            i = int((t + off) * s.SR)
+            out[i:i + len(th)] += th[: max(0, len(out) - i)] * amp
+        t += beat
+    return out
+
+
+@sound("water/draw", "Water", "Water pulled from its source: a gurgling stream rushing upwards")
+def water_draw():
+    st = s.sweep_bandpass(s.pink(0.7), 300, 1800, q=1.4) * s.env_swell(0.7, 0.5, 1.6)
+    return s.fade(s.mix((st, 0.8, 0), (bubbles(0.7, 30), 0.5, 0)))
+
+
+@sound("water/steam", "Water", "Water meets fire: a sharp hiss of steam")
+def water_steam():
+    h = s.highpass(s.white(0.8), 3000) * s.env_exp(0.8, 0.005, 0.25)
+    return s.fade(s.mix((h, 1.0, 0), (s.highpass(s.crackle(0.5, 80, 0.002), 3000) * s.env_exp(0.5, 0.005, 0.12), 0.4, 0)))
+
+
+@sound("water/shield_form", "Water", "Tide Shield forms: a swirling whoosh that settles into a splash")
+def water_shield_form():
+    return s.fade(s.mix((whoosh(0.4, 400, 1600, q=1.4, peak=0.7), 0.8, 0), (splash(0.5), 0.6, 0.3)))
+
+
+@sound("water/shield_hit", "Water", "A hit on the Tide Shield: a heavy slap into water")
+def water_shield_hit():
+    return s.fade(s.mix((splash(0.45, 200, 3000, 40), 1.0, 0), (s.osc(0.2, 110, 60, "sine") * s.env_exp(0.2, 0.002, 0.05), 0.5, 0)))
+
+
+@sound("water/shield_hiss", "Water", "Fire on the Tide Shield: a splash that boils off into steam")
+def water_shield_hiss():
+    return s.fade(s.mix((splash(0.4), 0.7, 0), (water_steam(), 0.8, 0.05)))
+
+
+@sound("water/shield_burst", "Water", "Tide Shield worn out: it bursts and the water crashes down")
+def water_shield_burst():
+    return s.fade(s.mix((splash(0.9, 150, 4000, 90), 1.0, 0), (s.lowpass(s.brown(0.9), 300) * s.env_exp(0.9, 0.003, 0.2), 0.6, 0)))
+
+
+@sound("water/shield_end", "Water", "Tide Shield let go: the water pours down to the ground")
+def water_shield_end():
+    pour = rush(0.8, 300, 2000, 1.4, 0.3) * s.env_exp(0.8, 0.01, 0.3)
+    return s.fade(s.mix((pour, 0.8, 0), (splash(0.5), 0.5, 0.25)))
+
+
+@sound("water/whip_on", "Water", "Water Whip drawn: water spirals up around the arm")
+def water_whip_on():
+    sw = s.sweep_bandpass(s.pink(0.6), 300, 2400, q=1.8) * s.env_swell(0.6, 0.6, 1.8)
+    return s.fade(s.mix((sw, 0.8, 0), (bubbles(0.6, 26, 500, 1400), 0.4, 0.1)))
+
+
+@sound("water/whip_crack", "Water", "Water Whip lash: a whip crack with a spray of water")
+def water_whip_crack():
+    crack = s.bandpass(s.white(0.05), 1500, 7000) * s.env_exp(0.05, 0.0003, 0.008)
+    swish = whoosh(0.25, 2400, 600, q=1.6, peak=0.75)
+    return s.fade(s.mix((swish, 0.5, 0), (crack, 1.0, 0.18), (splash(0.3, 800, 5000, 50), 0.4, 0.19)))
+
+
+@sound("water/whip_hit", "Water", "The whip strikes someone: a wet slap")
+def water_whip_hit():
+    slap = s.bandpass(s.white(0.12), 400, 3500) * s.env_exp(0.12, 0.0005, 0.02)
+    return s.fade(s.mix((slap, 1.0, 0), (splash(0.35), 0.6, 0.01), (s.osc(0.15, 140, 70, "sine") * s.env_exp(0.15, 0.002, 0.04), 0.5, 0)))
+
+
+@sound("water/whip_off", "Water", "Water Whip let go: the water splashes to the ground")
+def water_whip_off():
+    return s.fade(splash(0.5, 200, 3500, 50))
+
+
+@sound("water/freeze_cast", "Water", "Deep Freeze cast: an icy shimmer")
+def water_freeze_cast():
+    sh = s.mix(*[(bell(0.6, f, 0.25), 0.3, k * 0.04) for k, f in enumerate([1900, 2533, 3020, 3800])])
+    return s.fade(s.mix((sh, 1.0, 0), (s.highpass(s.white(0.6), 5000) * s.env_swell(0.6, 0.3, 2.0), 0.15, 0)))
+
+
+@sound("water/freeze", "Water", "Something freezes solid: crackling ice closing in, and a creak")
+def water_freeze():
+    creak = s.osc(0.9, 180, 120, "saw") * s.env_swell(0.9, 0.6, 1.5) * 0.15
+    return s.fade(s.mix((ice_crackle(0.9, 120) * s.env_swell(0.9, 0.3, 1.2), 1.0, 0), (s.lowpass(creak, 900), 1.0, 0.1)))
+
+
+@sound("water/ice_shatter", "Water", "Ice shatters: a glassy crash")
+def water_ice_shatter():
+    return s.fade(glass(0.9, 2200))
+
+
+@sound("water/ice_melt", "Water", "Ice melts: trickling drips")
+def water_ice_melt():
+    drips = s.mix(*[(s.osc(0.06, f, f * 1.5, "sine") * s.env_exp(0.06, 0.002, 0.02), 0.4, k * 0.09) for k, f in enumerate([900, 1300, 1100, 1500, 1000, 1250])])
+    return s.fade(s.mix((drips, 1.0, 0), (rush(0.6, 800, 2500, 2.0, 0.2) * s.env_exp(0.6, 0.02, 0.2), 0.2, 0)))
+
+
+@sound("water/wave_charge", "Water", "Crashing Wave charging: water gathering and swirling around the bender")
+def water_wave_charge():
+    return s.fade(s.mix((rush(1.2, 150, 1200, 1.0, 0.4) * s.env_swell(1.2, 0.7, 1.4), 1.0, 0), (bubbles(1.2, 20, 300, 900), 0.3, 0)))
+
+
+@sound("water/wave_push", "Water", "Crashing Wave released: the bender's heavy push")
+def water_wave_push():
+    return s.fade(whoosh(0.4, 1400, 250, q=1.2, peak=0.25))
+
+
+@sound("water/wave_release", "Water", "The wave sets off: a surging roar")
+def water_wave_release():
+    roar = rush(1.0, 120, 1500, 0.8, 0.3) * s.env_exp(1.0, 0.05, 0.4)
+    return s.fade(s.mix((roar, 1.0, 0), (splash(0.6, 150, 3000, 60), 0.6, 0)))
+
+
+@sound("water/wave_crash", "Water", "The wave smashes against a wall: a crashing boom and spray")
+def water_wave_crash():
+    boom = s.osc(0.7, 75, 35, "sine") * s.env_exp(0.7, 0.003, 0.18)
+    return s.fade(s.mix((boom, 0.8, 0), (splash(1.2, 120, 5000, 120), 1.0, 0), (rush(1.2, 400, 3000, 1.5, 0.3) * s.env_exp(1.2, 0.05, 0.45), 0.5, 0.1)))
+
+
+@sound("water/wave_full", "Water", "Crashing Wave (Full Moon) fully charged: a shimmering surge")
+def water_wave_full():
+    shimmer = s.mix(*[(bell(1.0, f, 0.4), 0.3, k * 0.05) for k, f in enumerate([523, 784, 1046, 1568])])
+    return s.fade(s.reverb(s.mix((shimmer, 0.8, 0), (rush(1.0, 300, 2000, 2.0, 0.2) * s.env_swell(1.0, 0.3, 1.5), 0.6, 0)), wet=0.25, tail=0.6))
+
+
+@sound("water/spout_start", "Water", "Water Spout rises: a geyser surging up")
+def water_spout_start():
+    geyser = s.sweep_bandpass(s.pink(1.0), 200, 2500, q=1.1) * s.env_swell(1.0, 0.5, 1.2)
+    return s.fade(s.mix((geyser, 1.0, 0), (splash(0.5), 0.5, 0)))
+
+
+@sound("water/spout_end", "Water", "Water Spout collapses back into the water")
+def water_spout_end():
+    return s.fade(s.mix((splash(0.9, 120, 3500, 80), 1.0, 0), (s.lowpass(s.brown(0.6), 250) * s.env_exp(0.6, 0.01, 0.2), 0.5, 0.1)))
+
+
+@sound("water/icefall_rise", "Water", "Icefall: water rising high into the air")
+def water_icefall_rise():
+    return s.fade(s.mix((s.sweep_bandpass(s.pink(0.9), 250, 2200, q=1.5) * s.env_swell(0.9, 0.6, 1.5), 1.0, 0), (bubbles(0.9, 24), 0.4, 0)))
+
+
+@sound("water/icefall_freeze", "Water", "Icefall: the hanging water freezes and cracks into spikes")
+def water_icefall_freeze():
+    return s.fade(s.mix((ice_crackle(0.6, 140), 1.0, 0), (glass(0.5, 3000), 0.5, 0.3)))
+
+
+@sound("water/icefall_smash", "Water", "An Icefall spike smashes into the ground")
+def water_icefall_smash():
+    thud = s.osc(0.5, 90, 40, "sine") * s.env_exp(0.5, 0.002, 0.12)
+    return s.fade(s.mix((thud, 1.0, 0), (glass(0.8, 1800), 0.8, 0)))
+
+
+@sound("water/barrage_form", "Water", "Frost Barrage: water freezing into a ring of spikes")
+def water_barrage_form():
+    tink = s.mix(*[(bell(0.4, f, 0.1), 0.35, k * 0.06) for k, f in enumerate([2400, 2850, 3200, 2650, 3600, 3000, 3400])])
+    return s.fade(s.mix((ice_crackle(0.6, 70), 0.6, 0), (tink, 0.8, 0.05)))
+
+
+@sound("water/spike_fire", "Water", "An ice spike shot: a sharp icy whistle")
+def water_spike_fire():
+    whistle = s.osc(0.25, 3200, 1400, "sine") * s.env_exp(0.25, 0.005, 0.08)
+    return s.fade(s.mix((whoosh(0.25, 3000, 900, q=2.0, peak=0.2), 0.7, 0), (whistle, 0.3, 0)))
+
+
+@sound("water/spike_hit", "Water", "An ice spike hits: a thunk and a small shatter")
+def water_spike_hit():
+    thunk = s.osc(0.15, 180, 100, "tri") * s.env_exp(0.15, 0.001, 0.03)
+    return s.fade(s.mix((s.lowpass(thunk, 2000), 0.8, 0), (glass(0.4, 3000), 0.5, 0.01)))
+
+
+@sound("water/spike_drop", "Water", "Leftover ice spikes fall to the ground")
+def water_spike_drop():
+    tinks = s.mix(*[(glass(0.25, 2600 + k * 300), 0.4, k * 0.07) for k in range(4)])
+    return s.fade(tinks)
+
+
+@sound("water/spout_loop", "Water", "Water Spout: rushing, swirling water (loops)")
+def water_spout_loop():
+    return s.loopable(s.mix((rush(3.0, 200, 2200, 0.9, 0.35), 1.0, 0), (bubbles(3.0, 14, 300, 1000), 0.25, 0)), 0.3)
+
+
+@sound("water/wave_loop", "Water", "A rolling wave: surf roar (loops)")
+def water_wave_loop():
+    return s.loopable(s.mix((rush(3.0, 100, 1600, 0.5, 0.45), 1.0, 0), (s.highpass(s.crackle(3.0, 40, 0.004), 1500), 0.25, 0)), 0.3)
+
+
+@sound("water/shield_loop", "Water", "Tide Shield held: gently churning water (loops)")
+def water_shield_loop():
+    return s.loopable(s.mix((rush(3.0, 300, 1400, 0.6, 0.3), 0.7, 0), (bubbles(3.0, 10, 300, 900), 0.3, 0)), 0.3)
+
+
+@sound("water/whip_loop", "Water", "Water Whip held: soft sloshing (loops)")
+def water_whip_loop():
+    return s.loopable(s.mix((rush(3.0, 400, 1600, 1.2, 0.5), 0.5, 0), (bubbles(3.0, 8, 400, 1000), 0.3, 0)), 0.3)
+
+
+@sound("water/barrage_loop", "Water", "Frost Barrage held: a cold crystalline hum (loops)")
+def water_barrage_loop():
+    t = s.t_axis(3.0)
+    hum = (np.sin(2 * np.pi * 880 * t) * 0.15 + np.sin(2 * np.pi * 1320 * t) * 0.1) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t))
+    return s.loopable(s.mix((hum, 0.6, 0), (s.highpass(s.crackle(3.0, 6, 0.004), 3000), 0.4, 0)), 0.3)
+
+
+@sound("water/gather_loop", "Water", "Crashing Wave charging: water swirling round (loops)")
+def water_gather_loop():
+    return s.loopable(rush(3.0, 150, 1300, 1.0, 0.5), 0.3)
+
+
+@sound("water/blob_loop", "Water", "Icefall's water hanging in the air: sloshing and bubbling (loops)")
+def water_blob_loop():
+    return s.loopable(s.mix((rush(3.0, 300, 1200, 1.5, 0.5), 0.5, 0), (bubbles(3.0, 16, 250, 900), 0.6, 0)), 0.3)
+
+
+@sound("blood/seize", "Bloodbending", "Puppet Master takes hold: a deep heartbeat and a creak of joints")
+def blood_seize():
+    creak = s.lowpass(s.osc(0.6, 160, 90, "saw") * s.env_swell(0.6, 0.5, 1.5), 700) * 0.4
+    return s.fade(s.mix((heartbeat(0.9, 80), 1.0, 0), (creak, 0.7, 0.2), (s.lowpass(s.brown(0.9), 200) * s.env_swell(0.9, 0.5, 1.2), 0.4, 0)))
+
+
+@sound("blood/release", "Bloodbending", "Puppet Master lets go: a long fading exhale")
+def blood_release():
+    exhale = s.bandpass(s.pink(1.0), 300, 1500) * s.env_exp(1.0, 0.05, 0.35)
+    return s.fade(s.mix((exhale, 0.7, 0), (heartbeat(1.0, 50) * s.env_exp(1.0, 0.0, 0.4), 0.6, 0)))
+
+
+@sound("blood/disarm", "Bloodbending", "Disarm: a sharp twist and crack")
+def blood_disarm():
+    crack = s.bandpass(s.white(0.06), 800, 4000) * s.env_exp(0.06, 0.0005, 0.01)
+    thump = s.osc(0.25, 90, 50, "sine") * s.env_exp(0.25, 0.002, 0.06)
+    return s.fade(s.mix((thump, 0.8, 0), (crack, 1.0, 0.03)))
+
+
+@sound("blood/loop", "Bloodbending", "Puppet Master held: a slow heartbeat over a low drone (loops)")
+def blood_loop():
+    t = s.t_axis(3.0)
+    drone = s.lowpass(np.sin(2 * np.pi * 55 * t) * 0.3 + s.brown(3.0) * 0.5, 300)
+    return s.loopable(s.mix((heartbeat(3.0, 60), 1.0, 0), (drone, 0.4, 0)), 0.2)
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

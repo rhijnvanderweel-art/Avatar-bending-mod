@@ -1,3 +1,9 @@
+ambient/underwater/enter1
+ambient/underwater/enter2
+ambient/underwater/enter3
+ambient/underwater/exit1
+ambient/underwater/exit2
+ambient/underwater/exit3
 ambient/weather/end_flash1
 ambient/weather/end_flash2
 ambient/weather/end_flash3
@@ -338,6 +344,10 @@ block/tuff_bricks/step3
 block/tuff_bricks/step4
 block/tuff_bricks/step5
 block/tuff_bricks/step6
+dig/snow1
+dig/snow2
+dig/snow3
+dig/snow4
 dig/stone1
 dig/stone2
 dig/stone3
@@ -497,6 +507,9 @@ mob/breeze/whirl
 mob/breeze/wind_burst1
 mob/breeze/wind_burst2
 mob/breeze/wind_burst3
+mob/dolphin/splash1
+mob/dolphin/splash2
+mob/dolphin/splash3
 mob/evocation_illager/cast1
 mob/evocation_illager/cast2
 mob/evocation_illager/celebrate
@@ -663,6 +676,10 @@ mob/turtle/walk2
 mob/turtle/walk3
 mob/turtle/walk4
 mob/turtle/walk5
+mob/warden/heartbeat_1
+mob/warden/heartbeat_2
+mob/warden/heartbeat_3
+mob/warden/heartbeat_4
 mob/warden/sonic_boom1
 mob/warden/sonic_boom2
 mob/warden/sonic_boom3
@@ -692,6 +709,10 @@ random/levelup
 random/orb
 random/pop
 random/splash
+step/snow1
+step/snow2
+step/snow3
+step/snow4
 step/stone1
 step/stone2
 step/stone3

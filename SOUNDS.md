@@ -182,6 +182,70 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:earth.v_smash_heavy` | Vanilla layer: heavy mace smash | 0.8 | 1 ± 0.05 | vanilla `item/mace/smash_ground_heavy` | implemented, not heard |
 | `avatarbending:earth.v_smash_air` | Vanilla layer: mace swing | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_air1`, vanilla `item/mace/smash_air2`, vanilla `item/mace/smash_air3` | implemented, not heard |
 
+## Water
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:water.draw` | Water pulled from a source to the bender | 0.7 | 1 ± 0.05 | synth `water/draw` | implemented, not heard |
+| `avatarbending:water.steam` | Water meets fire (burning target, fire block, fireball) | 0.7 | 1 ± 0.05 | synth `water/steam` | implemented, not heard |
+| `avatarbending:water.shield_form` | Tide Shield forms | 0.8 | 1 ± 0.05 | synth `water/shield_form` | implemented, not heard |
+| `avatarbending:water.shield_hit` | Something hits the Tide Shield | 0.85 | 1 ± 0.05 | synth `water/shield_hit` | implemented, not heard |
+| `avatarbending:water.shield_hiss` | Fire hits the Tide Shield | 0.85 | 1 ± 0.05 | synth `water/shield_hiss` | implemented, not heard |
+| `avatarbending:water.shield_burst` | Tide Shield worn out and bursts | 1 | 1 ± 0.05 | synth `water/shield_burst` | implemented, not heard |
+| `avatarbending:water.shield_end` | Tide Shield let go | 0.7 | 1 ± 0.05 | synth `water/shield_end` | implemented, not heard |
+| `avatarbending:water.whip_on` | Water Whip drawn | 0.7 | 1 ± 0.05 | synth `water/whip_on` | implemented, not heard |
+| `avatarbending:water.whip_crack` | Water Whip lash lands | 0.9 | 1 ± 0.05 | synth `water/whip_crack` | implemented, not heard |
+| `avatarbending:water.whip_hit` | Water Whip hits someone | 0.85 | 1 ± 0.05 | synth `water/whip_hit` | implemented, not heard |
+| `avatarbending:water.whip_off` | Water Whip put away | 0.6 | 1 ± 0.05 | synth `water/whip_off` | implemented, not heard |
+| `avatarbending:water.freeze_cast` | Deep Freeze cast | 0.7 | 1 ± 0.05 | synth `water/freeze_cast` | implemented, not heard |
+| `avatarbending:water.freeze` | Something (or water) freezes | 1 | 1 ± 0.05 | synth `water/freeze` | implemented, not heard |
+| `avatarbending:water.ice_shatter` | A frozen block of ice shatters | 1 | 1 ± 0.05 | synth `water/ice_shatter` | implemented, not heard |
+| `avatarbending:water.ice_melt` | Ice around a frozen creature melts | 0.6 | 1 ± 0.05 | synth `water/ice_melt` | implemented, not heard |
+| `avatarbending:water.wave_charge` | Crashing Wave starts charging | 0.8 | 1 ± 0.05 | synth `water/wave_charge` | implemented, not heard |
+| `avatarbending:water.wave_push` | Crashing Wave released (the push) | 0.8 | 1 ± 0.05 | synth `water/wave_push` | implemented, not heard |
+| `avatarbending:water.wave_release` | The wave sets off | 1 | 1 ± 0.05 | synth `water/wave_release` | implemented, not heard |
+| `avatarbending:water.wave_crash` | The wave smashes against a wall | 1 | 1 ± 0.05 | synth `water/wave_crash` | implemented, not heard |
+| `avatarbending:water.wave_full` | Crashing Wave (Full Moon) fully charged | 0.9 | 1 ± 0.05 | synth `water/wave_full` | implemented, not heard |
+| `avatarbending:water.spout_start` | Water Spout rises | 1 | 1 ± 0.05 | synth `water/spout_start` | implemented, not heard |
+| `avatarbending:water.spout_end` | Water Spout collapses | 0.9 | 1 ± 0.05 | synth `water/spout_end` | implemented, not heard |
+| `avatarbending:water.icefall_rise` | Icefall: water rises into the air | 0.8 | 1 ± 0.05 | synth `water/icefall_rise` | implemented, not heard |
+| `avatarbending:water.icefall_freeze` | Icefall: the water freezes into spikes | 0.9 | 1 ± 0.05 | synth `water/icefall_freeze` | implemented, not heard |
+| `avatarbending:water.icefall_smash` | An Icefall spike lands | 1 | 1 ± 0.05 | synth `water/icefall_smash` | implemented, not heard |
+| `avatarbending:water.barrage_form` | Frost Barrage: spikes freeze around the bender | 0.8 | 1 ± 0.05 | synth `water/barrage_form` | implemented, not heard |
+| `avatarbending:water.spike_fire` | Frost Barrage fires a spike | 0.8 | 1 ± 0.05 | synth `water/spike_fire` | implemented, not heard |
+| `avatarbending:water.spike_hit` | An ice spike hits | 0.85 | 1 ± 0.05 | synth `water/spike_hit` | implemented, not heard |
+| `avatarbending:water.spike_drop` | Leftover spikes fall to the ground | 0.6 | 1 ± 0.05 | synth `water/spike_drop` | implemented, not heard |
+| `avatarbending:water.spout_loop` | Water Spout (client loop on the column) | 0.6 | 1 ± 0.05 | synth `water/spout_loop` | implemented, not heard |
+| `avatarbending:water.wave_loop` | A rolling wave (client loop on the wave) | 0.7 | 1 ± 0.05 | synth `water/wave_loop` | implemented, not heard |
+| `avatarbending:water.shield_loop` | Tide Shield held (client loop on the bender) | 0.4 | 1 ± 0.05 | synth `water/shield_loop` | implemented, not heard |
+| `avatarbending:water.whip_loop` | Water Whip held (client loop on the bender) | 0.3 | 1 ± 0.05 | synth `water/whip_loop` | implemented, not heard |
+| `avatarbending:water.barrage_loop` | Frost Barrage held (client loop on the bender) | 0.3 | 1 ± 0.05 | synth `water/barrage_loop` | implemented, not heard |
+| `avatarbending:water.gather_loop` | Crashing Wave charging (client loop on the bender) | 0.5 | 1 ± 0.05 | synth `water/gather_loop` | implemented, not heard |
+| `avatarbending:water.blob_loop` | Icefall's water in the air (client loop) | 0.5 | 1 ± 0.05 | synth `water/blob_loop` | implemented, not heard |
+| `avatarbending:water.v_splash` | Vanilla layer: splash | 0.6 | 1 ± 0.05 | vanilla `liquid/splash`, vanilla `liquid/splash2`, vanilla `random/splash` | implemented, not heard |
+| `avatarbending:water.v_heavy_splash` | Vanilla layer: heavy splash | 0.7 | 1 ± 0.05 | vanilla `liquid/heavy_splash` | implemented, not heard |
+| `avatarbending:water.v_swim` | Vanilla layer: swimming | 0.6 | 1 ± 0.05 | vanilla `liquid/swim1`, vanilla `liquid/swim2`, vanilla `liquid/swim3`, vanilla `liquid/swim4`, vanilla `liquid/swim5`, vanilla `liquid/swim6` | implemented, not heard |
+| `avatarbending:water.v_fill` | Vanilla layer: bucket fill | 0.6 | 1 ± 0.05 | vanilla `item/bucket/fill1`, vanilla `item/bucket/fill2`, vanilla `item/bucket/fill3` | implemented, not heard |
+| `avatarbending:water.v_empty` | Vanilla layer: bucket empty | 0.6 | 1 ± 0.05 | vanilla `item/bucket/empty1`, vanilla `item/bucket/empty2`, vanilla `item/bucket/empty3` | implemented, not heard |
+| `avatarbending:water.v_bubbles` | Vanilla layer: bubble column | 0.6 | 1 ± 0.05 | vanilla `block/bubble_column/upwards_ambient1`, vanilla `block/bubble_column/upwards_ambient2`, vanilla `block/bubble_column/upwards_ambient3` | implemented, not heard |
+| `avatarbending:water.v_whirl` | Vanilla layer: whirlpool | 0.6 | 1 ± 0.05 | vanilla `block/bubble_column/whirlpool_ambient1`, vanilla `block/bubble_column/whirlpool_ambient2`, vanilla `block/bubble_column/whirlpool_ambient3` | implemented, not heard |
+| `avatarbending:water.v_dolphin` | Vanilla layer: dolphin splash | 0.6 | 1 ± 0.05 | vanilla `mob/dolphin/splash1`, vanilla `mob/dolphin/splash2`, vanilla `mob/dolphin/splash3` | implemented, not heard |
+| `avatarbending:water.v_glass` | Vanilla layer: glass break | 0.6 | 1 ± 0.05 | vanilla `random/glass1`, vanilla `random/glass2`, vanilla `random/glass3` | implemented, not heard |
+| `avatarbending:water.v_crystal` | Vanilla layer: amethyst break | 0.6 | 1 ± 0.05 | vanilla `block/amethyst/break1`, vanilla `block/amethyst/break2`, vanilla `block/amethyst/break3`, vanilla `block/amethyst/break4` | implemented, not heard |
+| `avatarbending:water.v_snow` | Vanilla layer: powder snow break | 0.6 | 1 ± 0.05 | vanilla `block/powder_snow/break1`, vanilla `block/powder_snow/break2`, vanilla `block/powder_snow/break3`, vanilla `block/powder_snow/break4` | implemented, not heard |
+| `avatarbending:water.v_frost_step` | Vanilla layer: snow step | 0.6 | 1 ± 0.05 | vanilla `step/snow1`, vanilla `step/snow2`, vanilla `step/snow3`, vanilla `step/snow4` | implemented, not heard |
+
+## Bloodbending
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:blood.seize` | Puppet Master takes hold | 0.9 | 1 ± 0.05 | synth `blood/seize` | implemented, not heard |
+| `avatarbending:blood.release` | Puppet Master lets go | 0.7 | 1 ± 0.05 | synth `blood/release` | implemented, not heard |
+| `avatarbending:blood.disarm` | Disarm wrenches a hand open | 0.9 | 1 ± 0.05 | synth `blood/disarm` | implemented, not heard |
+| `avatarbending:blood.loop` | Puppet Master held (client loop on the bloodbender) | 0.6 | 1 ± 0.05 | synth `blood/loop` | implemented, not heard |
+| `avatarbending:blood.v_heartbeat` | Vanilla layer: warden heartbeat | 0.7 | 1 ± 0.05 | vanilla `mob/warden/heartbeat_1`, vanilla `mob/warden/heartbeat_2`, vanilla `mob/warden/heartbeat_3`, vanilla `mob/warden/heartbeat_4` | implemented, not heard |
+| `avatarbending:blood.v_underwater` | Vanilla layer: going under water (muffled rush) | 0.5 | 1 ± 0.05 | vanilla `ambient/underwater/enter1`, vanilla `ambient/underwater/enter2`, vanilla `ambient/underwater/enter3` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -265,3 +329,35 @@ and the subtitle strings). One line per sound event and per cue.
 | `earth.wave_start` | Earth Wave starts | `earth.wave_start` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0; `earth.v_deepslate_place` × 0.5, 0.6, +3 | implemented, not heard |
 | `earth.wave_hit` | Earth Wave knocks someone over | `earth.wave_hit` × 1, 1, +0; `earth.v_stone` × 0.5, 0.8, +0 | implemented, not heard |
 | `earth.wave_end` | Earth Wave settles | `earth.wave_end` × 1, 1, +0; `earth.v_stone_step` × 0.5, 0.7, +2 | implemented, not heard |
+| `water.draw` | Water pulled from a source | `water.draw` × 1, 1, +0; `water.v_fill` × 0.5, 1.2, +0 | implemented, not heard |
+| `water.steam` | Water meets fire | `water.steam` × 1, 1, +0; `fire.v_fizz` × 0.6, 1, +0 | implemented, not heard |
+| `water.shield_form` | Tide Shield forms | `water.shield_form` × 1, 1, +0; `water.v_swim` × 0.5, 1, +0 | implemented, not heard |
+| `water.shield_hit` | Tide Shield hit | `water.shield_hit` × 1, 1, +0; `water.v_splash` × 0.5, 1.1, +0 | implemented, not heard |
+| `water.shield_hiss` | Fire on the Tide Shield | `water.shield_hiss` × 1, 1, +0; `fire.v_fizz` × 0.6, 0.9, +0 | implemented, not heard |
+| `water.shield_burst` | Tide Shield bursts | `water.shield_burst` × 1, 1, +0; `water.v_heavy_splash` × 0.7, 1, +0 | implemented, not heard |
+| `water.shield_end` | Tide Shield let go | `water.shield_end` × 1, 1, +0; `water.v_empty` × 0.5, 1, +0 | implemented, not heard |
+| `water.whip_on` | Water Whip drawn | `water.whip_on` × 1, 1, +0; `water.v_fill` × 0.4, 1.3, +0 | implemented, not heard |
+| `water.whip_crack` | Water Whip lash lands | `water.whip_crack` × 1, 1, +0; `water.v_swim` × 0.4, 1.4, +0 | implemented, not heard |
+| `water.whip_hit` | Water Whip hits | `water.whip_hit` × 1, 1, +0; `water.v_splash` × 0.5, 1.2, +0 | implemented, not heard |
+| `water.whip_off` | Water Whip put away | `water.whip_off` × 1, 1, +0; `water.v_empty` × 0.5, 1.1, +0 | implemented, not heard |
+| `water.freeze_cast` | Deep Freeze cast | `water.freeze_cast` × 1, 1, +0; `water.v_crystal` × 0.4, 1.4, +0 | implemented, not heard |
+| `water.freeze` | Something freezes | `water.freeze` × 1, 1, +0; `water.v_snow` × 0.6, 0.9, +0; `water.v_crystal` × 0.4, 0.8, +4 | implemented, not heard |
+| `water.ice_shatter` | Ice shatters | `water.ice_shatter` × 1, 1, +0; `water.v_glass` × 0.7, 0.9, +0 | implemented, not heard |
+| `water.ice_melt` | Ice melts | `water.ice_melt` × 1, 1, +0; `water.v_swim` × 0.3, 1.5, +0 | implemented, not heard |
+| `water.wave_charge` | Crashing Wave charging | `water.wave_charge` × 1, 1, +0; `water.v_whirl` × 0.5, 1, +0 | implemented, not heard |
+| `water.wave_push` | Crashing Wave released | `water.wave_push` × 1, 1, +0; `fire.v_sweep` × 0.4, 0.7, +0 | implemented, not heard |
+| `water.wave_release` | The wave sets off | `water.wave_release` × 1, 1, +0; `water.v_heavy_splash` × 0.6, 0.8, +0 | implemented, not heard |
+| `water.wave_crash` | The wave smashes against a wall | `water.wave_crash` × 1, 1, +0; `water.v_heavy_splash` × 0.9, 0.7, +0; `water.v_splash` × 0.6, 0.8, +3 | implemented, not heard |
+| `water.wave_full` | Crashing Wave fully charged | `water.wave_full` × 1, 1, +0; `water.v_bubbles` × 0.5, 1.2, +0 | implemented, not heard |
+| `water.spout_start` | Water Spout rises | `water.spout_start` × 1, 1, +0; `water.v_bubbles` × 0.6, 1, +0; `water.v_dolphin` × 0.5, 0.8, +0 | implemented, not heard |
+| `water.spout_end` | Water Spout collapses | `water.spout_end` × 1, 1, +0; `water.v_heavy_splash` × 0.7, 0.9, +0 | implemented, not heard |
+| `water.icefall_rise` | Icefall: water rises | `water.icefall_rise` × 1, 1, +0; `water.v_fill` × 0.6, 0.8, +0 | implemented, not heard |
+| `water.icefall_freeze` | Icefall: the water freezes | `water.icefall_freeze` × 1, 1, +0; `water.v_crystal` × 0.6, 0.9, +0 | implemented, not heard |
+| `water.icefall_smash` | An Icefall spike lands | `water.icefall_smash` × 1, 1, +0; `water.v_glass` × 0.7, 0.8, +0; `earth.v_stone` × 0.5, 0.8, +0 | implemented, not heard |
+| `water.barrage_form` | Frost Barrage forms | `water.barrage_form` × 1, 1, +0; `water.v_crystal` × 0.5, 1.2, +0 | implemented, not heard |
+| `water.spike_fire` | Frost Barrage fires | `water.spike_fire` × 1, 1, +0; `water.v_frost_step` × 0.4, 1.4, +0 | implemented, not heard |
+| `water.spike_hit` | An ice spike hits | `water.spike_hit` × 1, 1, +0; `water.v_glass` × 0.4, 1.3, +0 | implemented, not heard |
+| `water.spike_drop` | Leftover spikes fall | `water.spike_drop` × 1, 1, +0; `water.v_crystal` × 0.3, 1.5, +3 | implemented, not heard |
+| `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
+| `blood.release` | Puppet Master lets go | `blood.release` × 1, 1, +0; `blood.v_heartbeat` × 0.5, 0.7, +0 | implemented, not heard |
+| `blood.disarm` | Disarm | `blood.disarm` × 1, 1, +0; `blood.v_heartbeat` × 0.6, 1.1, +0 | implemented, not heard |

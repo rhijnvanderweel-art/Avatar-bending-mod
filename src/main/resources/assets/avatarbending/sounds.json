@@ -1542,6 +1542,617 @@
     ],
     "subtitle": "subtitles.avatarbending.earth.v_smash_air"
   },
+  "water.draw": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/draw",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.draw"
+  },
+  "water.steam": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/steam",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.steam"
+  },
+  "water.shield_form": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_form",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_form"
+  },
+  "water.shield_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_hit"
+  },
+  "water.shield_hiss": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_hiss",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_hiss"
+  },
+  "water.shield_burst": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_burst"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_burst"
+  },
+  "water.shield_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_end",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_end"
+  },
+  "water.whip_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_on",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_on"
+  },
+  "water.whip_crack": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_crack",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_crack"
+  },
+  "water.whip_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_hit"
+  },
+  "water.whip_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_off",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_off"
+  },
+  "water.freeze_cast": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/freeze_cast",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.freeze_cast"
+  },
+  "water.freeze": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/freeze"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.freeze"
+  },
+  "water.ice_shatter": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/ice_shatter"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.ice_shatter"
+  },
+  "water.ice_melt": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/ice_melt",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.ice_melt"
+  },
+  "water.wave_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_charge",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_charge"
+  },
+  "water.wave_push": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_push",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_push"
+  },
+  "water.wave_release": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_release"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_release"
+  },
+  "water.wave_crash": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_crash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_crash"
+  },
+  "water.wave_full": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_full",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_full"
+  },
+  "water.spout_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spout_start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spout_start"
+  },
+  "water.spout_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spout_end",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spout_end"
+  },
+  "water.icefall_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/icefall_rise",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.icefall_rise"
+  },
+  "water.icefall_freeze": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/icefall_freeze",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.icefall_freeze"
+  },
+  "water.icefall_smash": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/icefall_smash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.icefall_smash"
+  },
+  "water.barrage_form": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/barrage_form",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.barrage_form"
+  },
+  "water.spike_fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spike_fire",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spike_fire"
+  },
+  "water.spike_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spike_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spike_hit"
+  },
+  "water.spike_drop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spike_drop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spike_drop"
+  },
+  "water.spout_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spout_loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spout_loop"
+  },
+  "water.wave_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_loop",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_loop"
+  },
+  "water.shield_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_loop",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_loop"
+  },
+  "water.whip_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_loop",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_loop"
+  },
+  "water.barrage_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/barrage_loop",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.barrage_loop"
+  },
+  "water.gather_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/gather_loop",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.gather_loop"
+  },
+  "water.blob_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/blob_loop",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.blob_loop"
+  },
+  "blood.seize": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/seize",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.seize"
+  },
+  "blood.release": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/release",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.release"
+  },
+  "blood.disarm": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/disarm",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.disarm"
+  },
+  "blood.loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.loop"
+  },
+  "water.v_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/splash",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/splash2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:random/splash",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_splash"
+  },
+  "water.v_heavy_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/heavy_splash",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_heavy_splash"
+  },
+  "water.v_swim": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/swim1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim6",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_swim"
+  },
+  "water.v_fill": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bucket/fill1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/fill2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/fill3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_fill"
+  },
+  "water.v_empty": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bucket/empty1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/empty2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/empty3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_empty"
+  },
+  "water.v_bubbles": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bubble_column/upwards_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/upwards_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/upwards_ambient3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_bubbles"
+  },
+  "water.v_whirl": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bubble_column/whirlpool_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/whirlpool_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/whirlpool_ambient3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_whirl"
+  },
+  "water.v_dolphin": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/dolphin/splash1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/dolphin/splash2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/dolphin/splash3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_dolphin"
+  },
+  "water.v_glass": {
+    "sounds": [
+      {
+        "name": "minecraft:random/glass1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_glass"
+  },
+  "water.v_crystal": {
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_crystal"
+  },
+  "water.v_snow": {
+    "sounds": [
+      {
+        "name": "minecraft:block/powder_snow/break1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/break2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/break3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/break4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_snow"
+  },
+  "water.v_frost_step": {
+    "sounds": [
+      {
+        "name": "minecraft:step/snow1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/snow2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/snow3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/snow4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_frost_step"
+  },
+  "blood.v_heartbeat": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.v_heartbeat"
+  },
+  "blood.v_underwater": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/underwater/enter1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/underwater/enter2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/underwater/enter3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.v_underwater"
+  },
   "dialogue.blip": {
     "sounds": [
       {

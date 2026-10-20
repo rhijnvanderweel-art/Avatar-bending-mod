@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/chill_out",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "moonlit"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.moonlit.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.moonlit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "moon": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "full_moon_use"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

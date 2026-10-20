@@ -1,0 +1,63 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Frost Barrage away: the hands drop and the remaining spikes fall.",
+  "length": 8,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -46,
+          -24,
+          18
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          10
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -46,
+          24,
+          -18
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          -10
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Disarm: the right hand shoots out towards the target, then twists sharply as if wrenching something open ('release').",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "events": {
+    "release": 6
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -90,
+          -10,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -86,
+          -10,
+          -70
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -70,
+          0,
+          -50
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          4,
+          -10,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          2,
+          -16,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -32,
+          -4,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -30,
+          -4,
+          -30
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

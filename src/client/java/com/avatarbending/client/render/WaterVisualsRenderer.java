@@ -215,7 +215,7 @@ public final class WaterVisualsRenderer {
 		if (group >= 2) {
 			if (!GROUPS_DRAWN.add(group)) return;
 			box = null;
-			for (Entity other : e.level().entitiesForRendering()) {
+			for (Entity other : Minecraft.getInstance().level.entitiesForRendering()) {
 				if (other instanceof LivingEntity le && Benders.publicState(le).visual("water.frozen") == group) {
 					box = box == null ? le.getBoundingBox() : box.minmax(le.getBoundingBox());
 				}

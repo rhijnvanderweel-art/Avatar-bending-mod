@@ -114,6 +114,30 @@
   "seconds": 2.15
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/disarm.ogg",
+  "category": "Bloodbending",
+  "description": "Disarm: a sharp twist and crack",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/loop.ogg",
+  "category": "Bloodbending",
+  "description": "Puppet Master held: a slow heartbeat over a low drone (loops)",
+  "seconds": 2.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/release.ogg",
+  "category": "Bloodbending",
+  "description": "Puppet Master lets go: a long fading exhale",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/seize.ogg",
+  "category": "Bloodbending",
+  "description": "Puppet Master takes hold: a deep heartbeat and a creak of joints",
+  "seconds": 0.9
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg",
   "category": "Spirit World dialogue",
   "description": "One letter appearing in the spirit dialogue box (pitched per speaker in code)",
@@ -586,5 +610,221 @@
   "category": "UI",
   "description": "Ability unlocked or avatar slot available: sparkle chime",
   "seconds": 1.68
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/barrage_form.ogg",
+  "category": "Water",
+  "description": "Frost Barrage: water freezing into a ring of spikes",
+  "seconds": 0.81
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/barrage_loop.ogg",
+  "category": "Water",
+  "description": "Frost Barrage held: a cold crystalline hum (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/blob_loop.ogg",
+  "category": "Water",
+  "description": "Icefall's water hanging in the air: sloshing and bubbling (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/draw.ogg",
+  "category": "Water",
+  "description": "Water pulled from its source: a gurgling stream rushing upwards",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/freeze.ogg",
+  "category": "Water",
+  "description": "Something freezes solid: crackling ice closing in, and a creak",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/freeze_cast.ogg",
+  "category": "Water",
+  "description": "Deep Freeze cast: an icy shimmer",
+  "seconds": 0.72
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/gather_loop.ogg",
+  "category": "Water",
+  "description": "Crashing Wave charging: water swirling round (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/ice_melt.ogg",
+  "category": "Water",
+  "description": "Ice melts: trickling drips",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/ice_shatter.ogg",
+  "category": "Water",
+  "description": "Ice shatters: a glassy crash",
+  "seconds": 0.953
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/icefall_freeze.ogg",
+  "category": "Water",
+  "description": "Icefall: the hanging water freezes and cracks into spikes",
+  "seconds": 0.853
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/icefall_rise.ogg",
+  "category": "Water",
+  "description": "Icefall: water rising high into the air",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/icefall_smash.ogg",
+  "category": "Water",
+  "description": "An Icefall spike smashes into the ground",
+  "seconds": 0.853
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_burst.ogg",
+  "category": "Water",
+  "description": "Tide Shield worn out: it bursts and the water crashes down",
+  "seconds": 0.92
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_end.ogg",
+  "category": "Water",
+  "description": "Tide Shield let go: the water pours down to the ground",
+  "seconds": 0.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_form.ogg",
+  "category": "Water",
+  "description": "Tide Shield forms: a swirling whoosh that settles into a splash",
+  "seconds": 0.82
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_hiss.ogg",
+  "category": "Water",
+  "description": "Fire on the Tide Shield: a splash that boils off into steam",
+  "seconds": 0.85
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_hit.ogg",
+  "category": "Water",
+  "description": "A hit on the Tide Shield: a heavy slap into water",
+  "seconds": 0.47
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_loop.ogg",
+  "category": "Water",
+  "description": "Tide Shield held: gently churning water (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spike_drop.ogg",
+  "category": "Water",
+  "description": "Leftover ice spikes fall to the ground",
+  "seconds": 0.513
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spike_fire.ogg",
+  "category": "Water",
+  "description": "An ice spike shot: a sharp icy whistle",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spike_hit.ogg",
+  "category": "Water",
+  "description": "An ice spike hits: a thunk and a small shatter",
+  "seconds": 0.463
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spout_end.ogg",
+  "category": "Water",
+  "description": "Water Spout collapses back into the water",
+  "seconds": 0.92
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spout_loop.ogg",
+  "category": "Water",
+  "description": "Water Spout: rushing, swirling water (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spout_start.ogg",
+  "category": "Water",
+  "description": "Water Spout rises: a geyser surging up",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/steam.ogg",
+  "category": "Water",
+  "description": "Water meets fire: a sharp hiss of steam",
+  "seconds": 0.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg",
+  "category": "Water",
+  "description": "Crashing Wave charging: water gathering and swirling around the bender",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_crash.ogg",
+  "category": "Water",
+  "description": "The wave smashes against a wall: a crashing boom and spray",
+  "seconds": 1.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_full.ogg",
+  "category": "Water",
+  "description": "Crashing Wave (Full Moon) fully charged: a shimmering surge",
+  "seconds": 1.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_loop.ogg",
+  "category": "Water",
+  "description": "A rolling wave: surf roar (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_push.ogg",
+  "category": "Water",
+  "description": "Crashing Wave released: the bender's heavy push",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_release.ogg",
+  "category": "Water",
+  "description": "The wave sets off: a surging roar",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_crack.ogg",
+  "category": "Water",
+  "description": "Water Whip lash: a whip crack with a spray of water",
+  "seconds": 0.51
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_hit.ogg",
+  "category": "Water",
+  "description": "The whip strikes someone: a wet slap",
+  "seconds": 0.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_loop.ogg",
+  "category": "Water",
+  "description": "Water Whip held: soft sloshing (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_off.ogg",
+  "category": "Water",
+  "description": "Water Whip let go: the water splashes to the ground",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_on.ogg",
+  "category": "Water",
+  "description": "Water Whip drawn: water spirals up around the arm",
+  "seconds": 0.7
  }
 ]

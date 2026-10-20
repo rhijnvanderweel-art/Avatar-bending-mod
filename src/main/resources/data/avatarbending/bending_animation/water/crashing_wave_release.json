@@ -1,0 +1,213 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Crashing Wave release: a lunge with both arms swinging up and driving forward and down, sending the wave ('release').",
+  "length": 12,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 4,
+  "events": {
+    "release": 5
+  },
+  "cues": {
+    "release": "water.wave_push"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          -12,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -16,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          18,
+          0,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -28,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -40,
+          0,
+          6
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          12,
+          0,
+          -8
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          24,
+          0,
+          -6
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -60,
+          -20,
+          40
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -160,
+          -10,
+          20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -70,
+          -14,
+          6
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -60,
+          20,
+          -40
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -160,
+          10,
+          -20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -70,
+          14,
+          -6
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -18,
+          0,
+          18
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -50,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -28,
+          -4,
+          4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

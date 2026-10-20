@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.shield_hit",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_splash",
+      "volume": 0.5,
+      "pitch": 1.1,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

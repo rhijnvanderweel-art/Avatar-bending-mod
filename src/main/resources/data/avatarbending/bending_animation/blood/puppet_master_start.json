@@ -1,0 +1,158 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Puppet Master: both arms rise towards the target with clawed hands, wrists twisting as the hold takes ('ready'); the head lowers in concentration.",
+  "length": 10,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "ready": 10
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -60,
+          -20,
+          -30
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -84,
+          -14,
+          -8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -78,
+          -14,
+          -14
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -60,
+          20,
+          30
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -84,
+          14,
+          8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -78,
+          14,
+          14
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          12,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -32,
+          -4,
+          -8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -30,
+          -4,
+          -6
+        ]
+      }
+    ]
+  }
+}

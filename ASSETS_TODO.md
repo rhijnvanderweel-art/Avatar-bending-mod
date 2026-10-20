@@ -110,6 +110,15 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg` | Twister forms: swirling rise |
 | `src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg` | Vortex Beam loop: swirling suction wind (loops) |
 
+### Bloodbending
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/blood/disarm.ogg` | Disarm: a sharp twist and crack |
+| `src/main/resources/assets/avatarbending/sounds/blood/loop.ogg` | Puppet Master held: a slow heartbeat over a low drone (loops) |
+| `src/main/resources/assets/avatarbending/sounds/blood/release.ogg` | Puppet Master lets go: a long fading exhale |
+| `src/main/resources/assets/avatarbending/sounds/blood/seize.ogg` | Puppet Master takes hold: a deep heartbeat and a creak of joints |
+
 ### Earth
 
 | File | What it is |
@@ -363,6 +372,47 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/ui/sub_switch.ogg` | Switching to or from the sub-element hotbar |
 | `src/main/resources/assets/avatarbending/sounds/ui/tab.ogg` | Switching a tab in the skill tree screen |
 | `src/main/resources/assets/avatarbending/sounds/ui/unlock.ogg` | Ability unlocked or avatar slot available: sparkle chime |
+
+### Water
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/water/barrage_form.ogg` | Frost Barrage: water freezing into a ring of spikes |
+| `src/main/resources/assets/avatarbending/sounds/water/barrage_loop.ogg` | Frost Barrage held: a cold crystalline hum (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/blob_loop.ogg` | Icefall's water hanging in the air: sloshing and bubbling (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/draw.ogg` | Water pulled from its source: a gurgling stream rushing upwards |
+| `src/main/resources/assets/avatarbending/sounds/water/freeze.ogg` | Something freezes solid: crackling ice closing in, and a creak |
+| `src/main/resources/assets/avatarbending/sounds/water/freeze_cast.ogg` | Deep Freeze cast: an icy shimmer |
+| `src/main/resources/assets/avatarbending/sounds/water/gather_loop.ogg` | Crashing Wave charging: water swirling round (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/ice_melt.ogg` | Ice melts: trickling drips |
+| `src/main/resources/assets/avatarbending/sounds/water/ice_shatter.ogg` | Ice shatters: a glassy crash |
+| `src/main/resources/assets/avatarbending/sounds/water/icefall_freeze.ogg` | Icefall: the hanging water freezes and cracks into spikes |
+| `src/main/resources/assets/avatarbending/sounds/water/icefall_rise.ogg` | Icefall: water rising high into the air |
+| `src/main/resources/assets/avatarbending/sounds/water/icefall_smash.ogg` | An Icefall spike smashes into the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_burst.ogg` | Tide Shield worn out: it bursts and the water crashes down |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_end.ogg` | Tide Shield let go: the water pours down to the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_form.ogg` | Tide Shield forms: a swirling whoosh that settles into a splash |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_hiss.ogg` | Fire on the Tide Shield: a splash that boils off into steam |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_hit.ogg` | A hit on the Tide Shield: a heavy slap into water |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_loop.ogg` | Tide Shield held: gently churning water (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/spike_drop.ogg` | Leftover ice spikes fall to the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/spike_fire.ogg` | An ice spike shot: a sharp icy whistle |
+| `src/main/resources/assets/avatarbending/sounds/water/spike_hit.ogg` | An ice spike hits: a thunk and a small shatter |
+| `src/main/resources/assets/avatarbending/sounds/water/spout_end.ogg` | Water Spout collapses back into the water |
+| `src/main/resources/assets/avatarbending/sounds/water/spout_loop.ogg` | Water Spout: rushing, swirling water (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/spout_start.ogg` | Water Spout rises: a geyser surging up |
+| `src/main/resources/assets/avatarbending/sounds/water/steam.ogg` | Water meets fire: a sharp hiss of steam |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg` | Crashing Wave charging: water gathering and swirling around the bender |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_crash.ogg` | The wave smashes against a wall: a crashing boom and spray |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_full.ogg` | Crashing Wave (Full Moon) fully charged: a shimmering surge |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_loop.ogg` | A rolling wave: surf roar (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_push.ogg` | Crashing Wave released: the bender's heavy push |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_release.ogg` | The wave sets off: a surging roar |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_crack.ogg` | Water Whip lash: a whip crack with a spray of water |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_hit.ogg` | The whip strikes someone: a wet slap |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_loop.ogg` | Water Whip held: soft sloshing (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_off.ogg` | Water Whip let go: the water splashes to the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_on.ogg` | Water Whip drawn: water spirals up around the arm |
 
 ## Still to come (generated in later phases)
 

@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.icefall_smash",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_glass",
+      "volume": 0.7,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_stone",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

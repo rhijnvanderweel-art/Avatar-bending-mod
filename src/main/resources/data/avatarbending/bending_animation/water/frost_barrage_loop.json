@@ -1,0 +1,90 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Frost Barrage held (loop): hands open at chest height, palms down, floating gently with the spikes.",
+  "length": 30,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -46,
+          -24,
+          18
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -50,
+          -22,
+          22
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -46,
+          -24,
+          18
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -46,
+          24,
+          -18
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -50,
+          22,
+          -22
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -46,
+          24,
+          -18
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -18,
+          -6,
+          6
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -20,
+          -6,
+          8
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -18,
+          -6,
+          6
+        ]
+      }
+    ]
+  }
+}

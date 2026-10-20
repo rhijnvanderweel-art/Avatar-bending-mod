@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.spout_start",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_bubbles",
+      "volume": 0.6,
+      "pitch": 1.0,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_dolphin",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}
