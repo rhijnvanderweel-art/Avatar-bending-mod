@@ -19,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from pixelart import Canvas, hexc, outline, save, shade  # noqa: E402
 import ability_icons  # noqa: E402
 import official_symbols  # noqa: E402
-import ui_textures  # noqa: E402
+import ui_textures
+import npc_skins  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -822,6 +823,7 @@ def main() -> None:
     gen_effect_textures()
     gen_avatar_textures()
     ui_textures.generate(TEX, register)
+    npc_skins.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"

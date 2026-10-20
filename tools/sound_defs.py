@@ -319,6 +319,14 @@ SOUNDS: list[S] = [
     S("avatar.v_anchor", "Avatar", "Vanilla layer: respawn anchor depletes", [van("block/respawn_anchor/deplete1"),
       van("block/respawn_anchor/deplete2")], 0.6),
     S("avatar.v_beacon_off", "Avatar", "Vanilla layer: beacon deactivates", [van("block/beacon/deactivate")], 0.7),
+    # ---------------------------------------------------------------- hostile benders (phase 9)
+    S("npc.hurt", "NPC", "A hostile bender gets hurt", [van("mob/pillager/hurt1"), van("mob/pillager/hurt2"), van("mob/pillager/hurt3")], 0.9,
+      1.05, subtitle="Bender hurts"),
+    S("npc.death", "NPC", "A hostile bender dies", [van("mob/pillager/death1"), van("mob/pillager/death2")], 1.0, 1.05, subtitle="Bender dies"),
+    S("npc.idle", "NPC", "A hostile bender wanders (now and then)", [van("mob/pillager/idle1"), van("mob/pillager/idle2"),
+      van("mob/pillager/idle3"), van("mob/pillager/idle4")], 0.5, 1.1, subtitle="Bender mutters"),
+    S("npc.notice_cry", "NPC", "Layer of the notice cue: a short battle cry", [synth("npc/notice")], 0.9, subtitle="Bender shouts"),
+    S("npc.v_hit", "NPC", "Vanilla layer: body hit", [van("damage/hit1"), van("damage/hit2"), van("damage/hit3")], 0.6),
     # ---------------------------------------------------------------- spirit world (registered now, used in phase 11)
     S("dialogue.blip", "Spirit World", "Each letter of spirit dialogue (Tui pitch 0.75, La pitch 1.35, +-0.06)", [synth("dialogue/blip")], 0.5),
 ]
@@ -449,6 +457,8 @@ CUES: list[Cue] = [
         Layer("avatar.v_conduit", 0.6, 1.2, 0.03, 4), Layer("avatar.v_thunder", 0.5, 1.3, 0.05, 16)]),
     Cue("avatar.state_end", "The Avatar State fades", [Layer("avatar.state_end"), Layer("avatar.v_beacon_off", 0.7, 0.9, 0.03),
         Layer("avatar.v_anchor", 0.4, 1.4, 0.05, 6)]),
+    Cue("npc.notice", "A hostile bender notices a player and takes its stance", [Layer("npc.notice_cry"),
+        Layer("ui.fighting_on", 0.8, 0.9, 0.05, 2)]),
     Cue("blood.seize", "Puppet Master takes hold", [Layer("blood.seize"), Layer("blood.v_heartbeat", 0.8, 0.9, 0.05),
                                                     Layer("blood.v_underwater", 0.4, 0.6, 0.05)]),
     Cue("blood.release", "Puppet Master lets go", [Layer("blood.release"), Layer("blood.v_heartbeat", 0.5, 0.7, 0.05)]),

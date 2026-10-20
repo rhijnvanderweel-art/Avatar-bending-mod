@@ -130,6 +130,38 @@
   "combat": {
     "fluidKnockbackCompensation": 2.2
   },
+  "npc": {
+    "health": 24.0,
+    "speed": 0.3,
+    "noticeRange": 24.0,
+    "xp": 10,
+    "blueFireChance": 0.0,
+    "waterIgnoresSource": true,
+    "preferredDistance": 8.0,
+    "meleeDistance": 2.6,
+    "thinkIntervalTicks": 8,
+    "pauseBetweenMovesTicks": 14,
+    "defendChance": 0.75,
+    "threatRange": 10.0,
+    "giveUpTicks": 400,
+    "abilities": {
+      "air": ["air.gust", "air.vortex_beam", "air.gale_slash"],
+      "water": ["water.tide_shield", "water.water_whip", "water.crashing_wave"],
+      "fire": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"],
+      "earth": ["earth.stone_wall", "earth.boulder_throw", "earth.stone_fists"],
+      "soldier": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"]
+    },
+    "spawnWeight": {
+      "air": 3,
+      "water": 3,
+      "fire": 3,
+      "earth": 3,
+      "soldier": 2,
+      "soldierFireLands": 4
+    },
+    "outnumberedCount": 5,
+    "outnumberedWindowTicks": 1200
+  },
   "abilities": {
     "air": {
       "gust": {

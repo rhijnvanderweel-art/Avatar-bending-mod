@@ -291,6 +291,12 @@ L["screen.avatarbending.settings.off"] = "Off"
 L["screen.avatarbending.settings.saved"] = "Saved to config/avatarbending.json"
 L["options.avatarbending.volume"] = "Avatar Bending"
 
+# ------------------------------------------------------------------ hostile benders (phase 9)
+for ent, name in [("air_bender", "Air Bender"), ("water_bender", "Water Bender"), ("fire_bender", "Fire Bender"),
+                  ("earth_bender", "Earth Bender"), ("fire_nation_soldier", "Fire Nation Soldier")]:
+    L["entity.avatarbending." + ent] = name
+    L["item.avatarbending." + ent + "_spawn_egg"] = name + " Spawn Egg"
+
 # ------------------------------------------------------------------ commands
 for key, text in [
         ("element", "%s is now a bender of %s"),
@@ -320,6 +326,8 @@ for key, text in [
         ("avatarstate_start", "Avatar State started (the cooldown is not used up)"),
         ("avatarstate_stop", "Avatar State ended"),
         ("avatarstate_ready", "Avatar State ready again"),
+        ("spawnnpc", "Spawned a %s"),
+        ("spawnnpc_failed", "Could not spawn it here"),
 ]:
     L["command.avatarbending." + key] = text
 

@@ -1052,6 +1052,20 @@ def blood_loop():
     return s.loopable(s.mix((heartbeat(3.0, 60), 1.0, 0), (drone, 0.4, 0)), 0.2)
 
 
+# =================================================================== hostile benders
+
+@sound("npc/notice", "NPC", "A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance")
+def npc_notice():
+    dur = 0.45
+    # a voiced burst: a saw at a low pitch through two vowel bands ("ah"), with a quick rise and fall
+    voice = s.osc(dur, 150, 120, "saw")
+    voice = s.bandpass(voice, 500, 1100) * 0.7 + s.bandpass(voice, 1100, 2600) * 0.35
+    breath = s.bandpass(s.white(dur), 900, 4000) * 0.25
+    body = (voice + breath) * s.env_exp(dur, 0.012, 0.12)
+    swish = whoosh(0.35, 600, 3500, q=2.2, peak=0.4)
+    return s.fade(s.reverb(s.mix((body, 1.0, 0.0), (swish, 0.5, 0.05)), wet=0.15, tail=0.3))
+
+
 # =================================================================== avatar
 
 def pad(dur, freqs, lo=300, hi=2600):

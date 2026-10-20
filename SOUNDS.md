@@ -259,6 +259,16 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:avatar.v_anchor` | Vanilla layer: respawn anchor depletes | 0.6 | 1 ± 0.05 | vanilla `block/respawn_anchor/deplete1`, vanilla `block/respawn_anchor/deplete2` | implemented, not heard |
 | `avatarbending:avatar.v_beacon_off` | Vanilla layer: beacon deactivates | 0.7 | 1 ± 0.05 | vanilla `block/beacon/deactivate` | implemented, not heard |
 
+## NPC
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:npc.hurt` | A hostile bender gets hurt | 0.9 | 1.05 ± 0.05 | vanilla `mob/pillager/hurt1`, vanilla `mob/pillager/hurt2`, vanilla `mob/pillager/hurt3` | implemented, not heard |
+| `avatarbending:npc.death` | A hostile bender dies | 1 | 1.05 ± 0.05 | vanilla `mob/pillager/death1`, vanilla `mob/pillager/death2` | implemented, not heard |
+| `avatarbending:npc.idle` | A hostile bender wanders (now and then) | 0.5 | 1.1 ± 0.05 | vanilla `mob/pillager/idle1`, vanilla `mob/pillager/idle2`, vanilla `mob/pillager/idle3`, vanilla `mob/pillager/idle4` | implemented, not heard |
+| `avatarbending:npc.notice_cry` | Layer of the notice cue: a short battle cry | 0.9 | 1 ± 0.05 | synth `npc/notice` | implemented, not heard |
+| `avatarbending:npc.v_hit` | Vanilla layer: body hit | 0.6 | 1 ± 0.05 | vanilla `damage/hit1`, vanilla `damage/hit2`, vanilla `damage/hit3` | implemented, not heard |
+
 ## Spirit World
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -373,6 +383,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.spike_drop` | Leftover spikes fall | `water.spike_drop` × 1, 1, +0; `water.v_crystal` × 0.3, 1.5, +3 | implemented, not heard |
 | `avatar.state_start` | The Avatar State begins | `avatar.state_start` × 1, 1, +0; `avatar.v_beacon` × 0.8, 0.8, +0; `avatar.v_conduit` × 0.6, 1.2, +4; `avatar.v_thunder` × 0.5, 1.3, +16 | implemented, not heard |
 | `avatar.state_end` | The Avatar State fades | `avatar.state_end` × 1, 1, +0; `avatar.v_beacon_off` × 0.7, 0.9, +0; `avatar.v_anchor` × 0.4, 1.4, +6 | implemented, not heard |
+| `npc.notice` | A hostile bender notices a player and takes its stance | `npc.notice_cry` × 1, 1, +0; `ui.fighting_on` × 0.8, 0.9, +2 | implemented, not heard |
 | `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
 | `blood.release` | Puppet Master lets go | `blood.release` × 1, 1, +0; `blood.v_heartbeat` × 0.5, 0.7, +0 | implemented, not heard |
 | `blood.disarm` | Disarm | `blood.disarm` × 1, 1, +0; `blood.v_heartbeat` × 0.6, 1.1, +0 | implemented, not heard |

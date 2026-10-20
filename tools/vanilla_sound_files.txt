@@ -344,6 +344,9 @@ block/tuff_bricks/step3
 block/tuff_bricks/step4
 block/tuff_bricks/step5
 block/tuff_bricks/step6
+damage/hit1
+damage/hit2
+damage/hit3
 dig/snow1
 dig/snow2
 dig/snow3
@@ -586,6 +589,15 @@ mob/irongolem/walk1
 mob/irongolem/walk2
 mob/irongolem/walk3
 mob/irongolem/walk4
+mob/pillager/death1
+mob/pillager/death2
+mob/pillager/hurt1
+mob/pillager/hurt2
+mob/pillager/hurt3
+mob/pillager/idle1
+mob/pillager/idle2
+mob/pillager/idle3
+mob/pillager/idle4
 mob/ravager/bite1
 mob/ravager/bite2
 mob/ravager/bite3

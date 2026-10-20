@@ -414,6 +414,42 @@ public final class AbilityRunner {
 		a.toggleOff();
 	}
 
+	// ================================================================== NPC benders (AI instead of input)
+
+	/** An NPC uses an ability: the same checks, costs and cooldowns as a key press. Returns the running instance or null. */
+	public static ActiveAbility npcStart(Bender b, AbilityDef def) {
+		Bender previous = Fx.swapSource(b);
+		try {
+			return tryStart(b, def);
+		} finally {
+			Fx.swapSource(previous);
+		}
+	}
+
+	/** Sends an input (release a hold or a charge, a left click) to one of an NPC's running abilities. */
+	public static boolean npcInput(Bender b, AbilityDef def, InputAction action) {
+		Session s = SESSIONS.get(b.entity().getUUID());
+		ActiveAbility a = s == null ? null : s.active.get(def.id());
+		if (a == null) return false;
+		Bender previous = Fx.swapSource(b);
+		try {
+			a.input(action);
+		} finally {
+			Fx.swapSource(previous);
+		}
+		cleanup(s);
+		return true;
+	}
+
+	/** Puts away one of an NPC's toggles (whip, daggers, fists). */
+	public static void npcToggleOff(Bender b, AbilityDef def) {
+		Session s = SESSIONS.get(b.entity().getUUID());
+		ActiveAbility a = s == null ? null : s.active.get(def.id());
+		if (a == null) return;
+		a.toggleOff();
+		cleanup(s);
+	}
+
 	/** Convenience for packet handlers. */
 	public static void handleInput(ServerPlayer player, InputAction action, boolean sub, int slot, boolean sneaking) {
 		handleInput(new PlayerBender(player), action, sub, slot, sneaking);

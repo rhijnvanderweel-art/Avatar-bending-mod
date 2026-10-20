@@ -49,6 +49,9 @@ import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.npc.BenderNpc;
+import com.avatarbending.npc.NpcVariant;
+import com.avatarbending.npc.Npcs;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.sound.BendingSounds;
@@ -120,6 +123,10 @@ public final class BendingCommands {
 								.then(Commands.literal("set").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 										.executes(c -> xp(c, false)))))
 						.then(Commands.literal("respec").executes(BendingCommands::respec))
+						.then(Commands.literal("spawnnpc").then(Commands.argument("variant", StringArgumentType.word())
+								.suggests((c, b) -> SharedSuggestionProvider.suggest(
+										java.util.Arrays.stream(NpcVariant.values()).map(NpcVariant::id).toList(), b))
+								.executes(BendingCommands::spawnNpc)))
 						.then(Commands.literal("avatarstate")
 								.then(Commands.literal("start").executes(c -> {
 									ServerPlayer p = c.getSource().getPlayerOrException();
@@ -207,6 +214,28 @@ public final class BendingCommands {
 		d.subElements().clear();
 		d.subElements().addAll(subs);
 		Benders.syncData(p);
+	}
+
+	/** A hostile bender three blocks in front of the player, facing them. */
+	private static int spawnNpc(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		NpcVariant variant;
+		try {
+			variant = NpcVariant.valueOf(StringArgumentType.getString(c, "variant").toUpperCase(Locale.ROOT));
+		} catch (IllegalArgumentException ex) {
+			return fail(c, "spawnnpc_failed");
+		}
+		net.minecraft.world.phys.Vec3 look = p.getLookAngle();
+		net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
+		if (flat.lengthSqr() < 1e-4) flat = new net.minecraft.world.phys.Vec3(0, 0, 1);
+		net.minecraft.world.phys.Vec3 at = p.position().add(flat.normalize().scale(3));
+		BenderNpc npc = Npcs.TYPES.get(variant).spawn(p.level(), net.minecraft.core.BlockPos.containing(at),
+				net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		if (npc == null) return fail(c, "spawnnpc_failed");
+		npc.snapTo(at.x, npc.getY(), at.z, p.getYRot() + 180f, 0f);
+		npc.setYHeadRot(p.getYRot() + 180f);
+		c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.spawnnpc", npc.getName()), true);
+		return 1;
 	}
 
 	private static int moon(CommandContext<CommandSourceStack> c, TimeConditions.Override o) {

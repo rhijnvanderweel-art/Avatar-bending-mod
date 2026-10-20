@@ -50,6 +50,81 @@
   "description": "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin air_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin air_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin air_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin earth_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin earth_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin earth_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/fire_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin fire_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/fire_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin fire_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/fire_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin fire_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin soldier_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin soldier_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin soldier_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin water_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin water_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin water_2 (64x64 player layout)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",
   "category": "Effects",
   "description": "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)"
@@ -653,6 +728,31 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'wind_at_your_back' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the air bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/earth_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the earth bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the fire bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the fire nation soldier"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the water bender"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png",

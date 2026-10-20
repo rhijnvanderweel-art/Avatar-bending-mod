@@ -522,6 +522,12 @@
   "seconds": 0.8
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/notice.ogg",
+  "category": "NPC",
+  "description": "A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance",
+  "seconds": 0.75
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg",
   "category": "Status",
   "description": "Burn-out ends: rising airy sparkle",

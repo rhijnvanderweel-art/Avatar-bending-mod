@@ -2236,6 +2236,81 @@
     ],
     "subtitle": "subtitles.avatarbending.avatar.v_beacon_off"
   },
+  "npc.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/pillager/hurt2",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/pillager/hurt3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.hurt"
+  },
+  "npc.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/death1"
+      },
+      {
+        "name": "minecraft:mob/pillager/death2"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.death"
+  },
+  "npc.idle": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/idle1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/pillager/idle2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/pillager/idle3",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/pillager/idle4",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.idle"
+  },
+  "npc.notice_cry": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/notice",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.notice_cry"
+  },
+  "npc.v_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:damage/hit1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:damage/hit2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:damage/hit3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.v_hit"
+  },
   "dialogue.blip": {
     "sounds": [
       {

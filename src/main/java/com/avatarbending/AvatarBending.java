@@ -21,6 +21,7 @@ import com.avatarbending.advancement.Achievements;
 import com.avatarbending.command.BendingCommands;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.npc.Npcs;
 import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModEffects;
 import com.avatarbending.registry.ModEntities;
@@ -43,6 +44,7 @@ public class AvatarBending implements ModInitializer {
 		ModSounds.init();
 		ModItems.init();
 		ModEntities.init();
+		Npcs.init();
 		ModParticles.init();
 		AirAbilities.register();
 		FireAbilities.register();

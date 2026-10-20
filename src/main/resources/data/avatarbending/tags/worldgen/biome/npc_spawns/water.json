@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:is_river",
+      "required": false
+    },
+    {
+      "id": "#minecraft:is_beach",
+      "required": false
+    },
+    "minecraft:stony_shore",
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_taiga",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ]
+}

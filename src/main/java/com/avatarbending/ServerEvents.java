@@ -45,6 +45,7 @@ import com.avatarbending.combat.Hover;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.npc.Npcs;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
 import com.avatarbending.world.BlockJobs;
@@ -83,6 +84,7 @@ public final class ServerEvents {
 			TempBlocks.clearAll(server);
 			EarthGuards.clear();
 			WaterAbilities.clear();
+			Npcs.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -104,6 +106,7 @@ public final class ServerEvents {
 			Progression.forget(player.getUUID());
 			FallGuard.forget(player.getUUID());
 			Passives.forget(player.getUUID());
+			Npcs.forget(player.getUUID());
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
