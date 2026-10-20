@@ -298,7 +298,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 7 playtest round 2
 
-**Done** (build green on GitHub Actions, run RUN_PENDING)
+**Done** (build green on GitHub Actions, run #78)
 
 - **Water Spout and riding Crashing Wave did nothing**: Minecraft 26.3 refuses to let a player ride an entity type that can never be saved, and both were registered that way, so the spout vanished in the same tick and the wave never picked you up. Both can be ridden now (they are still never written into a save). Jumping just before pressing *or* releasing Crashing Wave (within 12 ticks, `rideJumpWindowTicks`) now puts you on top of it.
 - **Water Spout looks like a water tornado** (img. 3 and 4): a twisting funnel, narrow at the water and wider at the top, with bands of white foam winding up around it; at the top you stand in a cup of swirling water up to the waist, its rim throwing spray; moving, the lower part bends and trails behind like a tornado. It is 6 blocks tall now.
