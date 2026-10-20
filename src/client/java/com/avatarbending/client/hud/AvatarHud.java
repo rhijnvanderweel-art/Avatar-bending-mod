@@ -27,7 +27,7 @@ public final class AvatarHud {
 
 	public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || mc.options.hideGui) return;
+		if (mc.player == null) return;
 		int w = g.guiWidth();
 		int h = g.guiHeight();
 		if (flashStrength > 0f) {

@@ -293,3 +293,36 @@ Setup: creative world with cheats, stand next to a lake or the sea (at least 64 
 - [ ] **Air Scooter** (third person): you stand on top of the ball, arms out, swaying a little; rider and ball bounce together in small hops; the ball rolls the way you face.
 - [ ] **Air Scooter** (first person): steer left/right and turn the mouse: the view banks into the turn, back to level when you ride straight; small bobs with the bounce. Nothing tilts when you are not on the scooter.
 - [ ] **2 players**: B sees A standing on the ball and bouncing.
+
+## Phase 8 — Avatar
+
+Setup: creative world with cheats, survival mode for the trigger (`/gamemode survival`), `/element @s avatar`, `/max @s`, `R`. Something deadly: `/summon zombie ~ ~ ~3` with a netherite sword (or player B), or simply `/damage @s 100 minecraft:generic` (normal damage, so it triggers). `/bending debug avatarstate ready` resets the 5-day cooldown between tries.
+
+- [ ] **Slots**: the skill tree's avatar tree: choose slot 1 = fire: slot 1 in the bar shows Fireball (tap) and Flame Stream (hold); fire abilities do 20% more damage than air ones of similar strength (zombie with `/data get entity @e[type=zombie,limit=1] Health` before/after); Ember Skin works (lava does not burn you), Light Step does not (fall damage is normal).
+- [ ] **Advantages**: avatar with water main: full-moon variants work (`/bending debug moon force`). Fire main: Inferno Blast's noon variant at noon (`/bending debug noon force`). Air or earth main: neither (until the oasis / Fire Temple in phase 11).
+- [ ] **Trigger**: in fighting mode, take a lethal blow (`/damage @s 100 minecraft:generic`): you do not die; health is full; "The Avatar State awakens!" over the hotbar; a light-blue flash on the screen; your character arches back with the arms flung out (F5); a sphere of light bursts out, a ring rolls over the ground, sparks and puffs of air, fire, water and dust fly outwards; nearby zombies are thrown back (no damage); "Glowing Eyes" achievement; the sound: a rising rush, a boom and a sung chord with a beacon/thunder layer.
+- [ ] **Not in fighting mode** (`R` off): the same blow kills you. **Cooldown**: right after a state ends, another lethal blow kills you. `/kill @s` always kills you.
+- [ ] **During the state**: F5: your eyes glow light blue (also at night / in a dark cave), four small orbs (wind ball, fireball, water drop, stone) circle you, a light-blue ring turns at your waist, sparks rise around you, a low hum. First person: the orbs circle low and wide (below your view), a faint blue glow pulses at the screen edges, a light-blue bar over the HUD medallion shrinks over 3 minutes.
+- [ ] **Boosted bending**: during the state every ability's burst has light-blue sparks and a ring on top; fireballs, gusts, boulders and waves trail light-blue sparks; damage is higher (zombie health before/after, ×1.5 on top of the main-element bonus); stamina refills faster.
+- [ ] **Harmful effects**: `/effect give @s poison 60` and set yourself on fire, then the lethal blow: the poison and the fire are gone.
+- [ ] **End**: after 3 minutes (or `/bending debug avatarstate stop`): "The Avatar State fades.", a fall of sparks, the body sags forward and straightens, a fading chord; eyes, orbs, ring and edge glow are gone. No "cooldown ready" ding at that moment.
+- [ ] **Relog** during the state: it is still on afterwards (eyes, orbs, timer) and ends on time.
+- [ ] **Death during the state** (`/kill @s`): after respawn no glowing eyes, no orbs.
+- [ ] **Element change** during the state (`/element @s fire`): it ends at once, without the fade show.
+- [ ] **Medallion gem**: when the state is ready, a small light-blue gem pulses in the medallion's top-right corner; after a state it is gone. The skill tree's Avatar State node: "Avatar State: ready" / "active, 2:41 left" / "ready again in 4d 23h".
+- [ ] `/bending debug avatarstate start` as an avatar: the state starts (no achievement, the cooldown is not used up); as a fire bender: "Only the avatar has an Avatar State".
+
+**2 players**
+
+- [ ] B sees A's Avatar State start (the arching animation, the light sphere, the ground ring, the sparks) and hears it; B standing within 7 blocks is thrown back, and B's screen flashes if B is close.
+- [ ] B sees A's glowing eyes (also in the dark), the circling orbs, the ring and the sparks, and hears the hum near A; B joins the server while A is in the state: B sees it right away.
+- [ ] B (water bender, full moon) tries Puppet Master or Disarm on A in the state: it does not take hold (as if a shield stopped it); B controls A with Puppet Master, then A takes a lethal blow: A enters the state and B's Puppet Master lets go.
+- [ ] B freezes A (Deep Freeze), then A takes a lethal blow: the ice shatters and A can move.
+- [ ] B hits A with fire bending in the state: A's own attacks back are visibly brighter (light-blue flares) and hurt more.
+
+**Animation review** (third person front, side, back; also as seen by player B; slow down with `/bending debug slowmo 0.25` + `/bending debug animtest avatar/state_start`)
+
+- `avatar/state_start`: for a moment the avatar curls in (head and body forward, arms crossing in front), then snaps back: the body arched, the head thrown back looking up, both arms flung out and up to the sides above shoulder height, the legs spread into a wide stance; holds that pose while the light rolls out, then settles back over about a second. First person: the right arm swings up and out.
+- `avatar/state_end`: the head drops and the body sags forward, the arms hang a little in front, a breath, then the avatar straightens up.
+- The eyes glow pulses slowly and follows the head (look up/down, turn); the orbs keep circling while you walk and fight.
+

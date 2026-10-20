@@ -332,3 +332,36 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - On the Air Scooter only the drawn model stands on the ball; your hitbox and first-person eye height stay on the ground (moving the real player up would change how the scooter moves, which you liked as it was).
+
+## Phase 8 — Avatar
+
+**Done** (build: see the end of this section)
+
+- **Slots, main element, passives and advantages** (built in phases 2–3, checked again now): avatar slot 1 is the main element's abilities 1 + 2 and decides the main element; slots 2–7 offer abilities 3–8 of the four elements, slot 7 air 8, air 9, fire 8 or earth 8. Abilities of the main element do +20% damage. Only the main element's passive works (Light Step, Ember Skin, Grounded, Water Bond's rain/cold bonus). Water-main avatars have the moon advantage built in, fire-main avatars the sun advantage; the one extra advantage is learned at the spirit oasis / the Fire Temple (phase 11). The avatar gets no sub-bending (only through the Spirit World trade, phase 11).
+- **Avatar State** (the spec's passive): an avatar in fighting mode who takes a blow that would kill them does not die if the state is ready (once every 5 Minecraft days of game time, 120000 ticks; `/kill` and the void are not stopped):
+  - full health, fire and every harmful effect gone, a Deep Freeze shattered, no fall damage for 5 s;
+  - a burst of light-blue light: a sphere of light flashes outwards, a ring rolls over the ground, sparks and the four elements fly out, a pillar of light rises; everyone within 7 blocks is thrown back (harder the closer they stand, no damage); the screen of everyone close flashes;
+  - for 3 minutes: **glowing blue eyes** (an emissive layer over the skin's eyes, seen by everyone, also in the dark), four element orbs (a wind ball, a fireball, a water drop and a stone) circling the avatar, a ring of light at the waist, light-blue sparks rising around them, a low hum; ×1.5 damage and ×1.3 knockback on everything, faster stamina regeneration, nobody can bloodbend them (a running Puppet Master lets go), and **every effect of every ability gets a light-blue flare on top** (projectiles, waves and boulders also trail sparks), so all of it looks bigger and brighter;
+  - on the avatar's own screen: a light-blue glow pulsing at the screen edges and a bar over the HUD medallion with the time left; when the state is ready, a small light-blue gem sits in the medallion's corner. The skill tree's Avatar State node says "ready", "active, 2:41 left" or "ready again in 3d 7h" (Minecraft days and hours);
+  - ends after 3 minutes with its own sound, a fall of sparks and an exhausted animation; ends silently on death, respawn and an element change; survives a relog (the end time is saved).
+- **Debug**: `/bending debug avatarstate start` (starts it without using up the cooldown and without the achievement), `… stop`, `… ready` (resets the 5-day cooldown).
+- **Animations**: `avatar/state_start` (curls in, then arches back with the arms flung out and up, head thrown back, wide stance) and `avatar/state_end` (sags forward, head bowed, then straightens).
+- **Sounds**: 3 synthesized (`avatar/state_start`: rising rush, deep boom and a swelling sung chord; `avatar/state_end`: the chord sinking away; `avatar/state_loop`: low hum with a faint chord) plus 5 vanilla layers (beacon on/off, conduit, distant thunder, respawn anchor) in 2 cues.
+- **Achievement**: "Glowing Eyes" (survive certain death in the Avatar State) is active.
+- Config: `avatar.shockwaveRadius`, `avatar.shockwaveStrength`, `avatar.shockwaveLift` (new), `avatar.stateDurationTicks`, `avatar.stateCooldownTicks`, `avatar.stateDamageMultiplier`, `avatar.stateKnockbackMultiplier`, `avatar.mainElementDamageBonus`, `stamina.avatarStateRegenMultiplier` (now all used).
+
+**Animations:** `avatar/state_start`, `avatar/state_end` — implemented, not visually verified.
+
+**Sounds:** all avatar sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- The glowing eyes sit where the default skins have their eyes (face row 12, columns 9–10 and 13–14). On a custom skin with the eyes somewhere else the glow is in that spot, not on the skin's eyes.
+- Everything compiles against 26.3; I could not run the game, so the trigger, the shockwave and the visuals are untested.
+
+**Deviations**
+
+- The spec says the state happens "when the avatar would die"; damage that ignores invulnerability (`/kill`, falling into the void) still kills, otherwise those could never end.
+- The cooldown counts game time (it also runs while nobody sleeps, and not while the server is off).
+- The shockwave throws people back but does no damage, so the state never kills by itself.
+
