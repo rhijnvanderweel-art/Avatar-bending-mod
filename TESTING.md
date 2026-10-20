@@ -268,3 +268,8 @@ Setup: creative world with cheats, stand next to a lake or the sea (at least 64 
 - `blood/disarm`: one clawed hand jerks sharply to the side.
 - Frozen creatures: any walk cycle, swing and bending pose stop on the frame they froze in (also for player B).
 - First person: the right arm movement is visible but small for every ability; the whip sleeve sits on the arm.
+
+## Phase 7 playtest fixes
+
+- [ ] New world: press `G`, pick an element, confirm; press `R` right away (without rejoining): fighting mode turns on and the ability bar shows that element's abilities.
+- [ ] Open the skill tree (`G` again) and move an ability to another slot, change a key in the Keys tab: the bar and the keys update at once.

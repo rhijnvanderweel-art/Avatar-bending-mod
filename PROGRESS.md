@@ -289,3 +289,9 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Bloodbending works on every creature except armour stands (undead and golems too), as the spec does not limit it.
 - Tide Shield also stops what is not damage when it comes from the front: Deep Freeze and bloodbending hit the shield (it wears down) instead of the holder, and a Crashing Wave parts around the holder instead of sweeping them along.
 - Puppet Master and Disarm get a short cooldown (20 s / 10 s) on top of the burn-out, so they cannot be chained when the `do_burn_out` game rule is off. Using Puppet Master while riding a Water Spout ends the ride (the same keys would steer both).
+
+## Phase 7 playtest fixes
+
+**Done** (build green on GitHub Actions, run RUN_PENDING)
+
+- **Choosing an element did not reach your own game**: after picking an element with `G`, pressing `R` still said "Choose your element first" until you rejoined the world. The server had the element, but your game never got the update: Fabric only sends an attachment when a different object is attached, and the bender data is changed in place. Every update (element, ability layout, keys, unlocks, exp) now goes out right away. This bug was there since phase 2; rejoining the world was the only thing that refreshed it.

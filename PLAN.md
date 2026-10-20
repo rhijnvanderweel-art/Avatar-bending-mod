@@ -456,3 +456,4 @@ Defaults chosen where the spec or brief left room (I may change any of these on 
 56. **Holds are per kind** (frozen, controlled, stunned): ending one never frees an entity from another. A held mob's whole AI step is skipped (goals and brain); Puppet Master runs the mob's move and jump controls itself. Direct hits from a held creature do no damage.
 57. **Velocity sync**: every bending push marks the velocity for sync to the pushed player as well (vanilla's `syncVelocity`, what a hit sets), not only to the players watching.
 58. **Animtest is harmless to the world too**: no pushes, no fire put out, no water frozen, no one bloodbent; the visuals and sounds still play.
+59. **Bender data sync**: the data is changed in place, and Fabric only syncs an attachment when a different object is attached; `Benders.syncData` therefore attaches a copy and then the original again, so the owner's client always gets the change and every reference stays the attached object.

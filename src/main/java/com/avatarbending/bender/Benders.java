@@ -35,9 +35,15 @@ public final class Benders {
 		if (!state.equals(publicState(entity))) entity.setAttached(ModAttachments.PUBLIC, state);
 	}
 
-	/** Re-sends the (mutated) bender data to its owner. */
+	/**
+	 * Re-sends the (mutated) bender data to its owner. Fabric only syncs an attachment when the attached object changes,
+	 * and the data is changed in place: so a copy goes in for a moment (that change is sent), then the same object goes
+	 * back (sent again, same content), and every reference the caller still holds stays the attached one.
+	 */
 	public static void syncData(ServerPlayer player) {
-		player.setAttached(ModAttachments.BENDER, data(player));
+		BenderData d = data(player);
+		player.setAttached(ModAttachments.BENDER, d.copy());
+		player.setAttached(ModAttachments.BENDER, d);
 	}
 
 	/** Rebuilds the public state from the private data (after element changes, login, respawn). */
