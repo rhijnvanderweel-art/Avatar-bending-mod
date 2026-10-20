@@ -31,17 +31,32 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build --no-daemon > build.log 2>&1 || (tail -40 build.log; exit 1)
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: avatarbending-jar
+          path: build/libs/
+      - name: server smoke test (starts a dedicated server with the mod, checks the data pack and the Spirit World, stops)
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
+          grep -E "SMOKE TEST|Smoke test|ERROR|Exception|Caused by" server.log | head -120 || true
+          grep -q "SMOKE TEST PASSED" server.log
+          if grep -E "/ERROR\]|ERROR " server.log | grep -qi "avatarbending"; then echo "mod errors in the server log"; exit 1; fi
+      - name: keep server log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: server-log
+          path: server.log
+          if-no-files-found: ignore
       - name: keep build log
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: build-log
           path: build.log
-      - name: capture build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: avatarbending-jar
-          path: build/libs/
 
   errors:
     needs: build

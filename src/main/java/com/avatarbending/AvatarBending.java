@@ -20,6 +20,7 @@ import com.avatarbending.ability.lightning.LightningAbilities;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.command.BendingCommands;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.debug.SmokeTest;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.registry.ModAttachments;
@@ -58,6 +59,7 @@ public class AvatarBending implements ModInitializer {
 		Achievements.init();
 		ServerNetworking.register();
 		ServerEvents.register();
+		SmokeTest.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> BendingCommands.register(dispatcher));
 		LOGGER.info("Avatar Bending initialized");
 	}

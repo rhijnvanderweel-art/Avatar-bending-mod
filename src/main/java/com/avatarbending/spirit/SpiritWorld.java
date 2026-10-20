@@ -138,7 +138,7 @@ public final class SpiritWorld {
 	}
 
 	/** Places the island once. Returns false if the template is missing (then nobody is sent in). */
-	private static boolean ensureIsland(ServerLevel spirit) {
+	public static boolean ensureIsland(ServerLevel spirit) {
 		Saved saved = saved(spirit.getServer());
 		if (saved.placed) return true;
 		Optional<StructureTemplate> template = spirit.getServer().getStructureTemplateManager().get(ISLAND);
