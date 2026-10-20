@@ -243,7 +243,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 7 — Water, full moon and bloodbending (CHECKPOINT)
 
-**Done** (build green on GitHub Actions, run RUN_PENDING; download the `avatarbending-jar` artifact from that run)
+**Done** (build green on GitHub Actions, run #62; download the `avatarbending-jar` artifact from that run)
 
 - **All seven water abilities, their full-moon versions, the passive and bloodbending**, on the shared framework (players and later NPC waterbenders):
   - *Water Bond* (passive): most water abilities need a water source within 8 blocks that you can see or reach through air (a wall in between blocks it). For water benders and water-main avatars, rain, cold biomes (taiga, snowy, icy, or a base temperature of 0.3 or less) count as a source.
