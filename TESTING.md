@@ -273,3 +273,15 @@ Setup: creative world with cheats, stand next to a lake or the sea (at least 64 
 
 - [ ] New world: press `G`, pick an element, confirm; press `R` right away (without rejoining): fighting mode turns on and the ability bar shows that element's abilities.
 - [ ] Open the skill tree (`G` again) and move an ability to another slot, change a key in the Keys tab: the bar and the keys update at once.
+
+## Phase 7 playtest round 2
+
+- [ ] **Water Spout**: in fighting mode, swim in a lake and double jump: a 6-block twisting water tornado lifts you; you stand in a swirl of water up to your waist, foam bands wind up the column, spray flies off the top. WASD steers it; moving, the lower column bends and trails behind you. No "flying is not enabled" kick.
+- [ ] **Crashing Wave ride**: jump, then press and hold to charge (or charge, then jump and release right away): you stand on top of the wave and ride it until it rolls out.
+- [ ] **Stone Fists** (third person, F5, front and side): the guard holds both stone fists up in front of the chin; left clicks: right cross (the body turns into it, the right shoulder comes forward with it), left hook (wide, then across at head height), uppercut (dip, then the fist rises overhead). Hold left click: forearms cross in front of the face. The arms stay attached to the shoulders through every twist.
+- [ ] **Stone Fists** (first person): both stone fists are up in front of you; each click shows its own motion (straight punch, hook from the side, uppercut from low), the hit lands as the fist reaches forward.
+- [ ] **Fire Daggers** (third and first person): a lighter guard with a blade on each forearm; right slash and left slash cut diagonally down across, the third strike pulls both blades back and lunges forward with both.
+- [ ] **Earth Wave**: a big mound of earth bursts up under you and you ride on top of it (WASD steers): about 4 blocks wide, a crest of earth leaning over the front with rocks tumbling, earth spraying off the sides; on grass the top is green turf over brown earth, on sand it is sand-coloured. It climbs 1-block steps, stops at a 2-block wall, collapses at water. Sneak: you step off and it falls apart. Running it into a zombie throws the zombie far.
+- [ ] **Full moon icons**: `/bending debug moon force` (as a water bender): within a second the water ability symbols in the hotbar and skill tree turn dark blue; `/bending debug moon auto` in the day: bright blue again.
+- [ ] **Source reach**: stand about 20 blocks from a lake (in sight of it): water abilities work; 30 blocks away: "No water in reach."
+- [ ] **2 players**: player B sees A's tornado spout, A riding the Crashing Wave and the Earth Wave mound, and A's new Stone Fists / Fire Daggers strikes with the arms attached to the shoulders.

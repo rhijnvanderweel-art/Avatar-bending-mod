@@ -295,3 +295,23 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Done** (build green on GitHub Actions, run #66)
 
 - **Choosing an element did not reach your own game**: after picking an element with `G`, pressing `R` still said "Choose your element first" until you rejoined the world. The server had the element, but your game never got the update: Fabric only sends an attachment when a different object is attached, and the bender data is changed in place. Every update (element, ability layout, keys, unlocks, exp) now goes out right away. This bug was there since phase 2; rejoining the world was the only thing that refreshed it.
+
+## Phase 7 playtest round 2
+
+**Done** (build green on GitHub Actions, run RUN_PENDING)
+
+- **Water Spout and riding Crashing Wave did nothing**: Minecraft 26.3 refuses to let a player ride an entity type that can never be saved, and both were registered that way, so the spout vanished in the same tick and the wave never picked you up. Both can be ridden now (they are still never written into a save). Jumping just before pressing *or* releasing Crashing Wave (within 12 ticks, `rideJumpWindowTicks`) now puts you on top of it.
+- **Water Spout looks like a water tornado** (img. 3 and 4): a twisting funnel, narrow at the water and wider at the top, with bands of white foam winding up around it; at the top you stand in a cup of swirling water up to the waist, its rim throwing spray; moving, the lower part bends and trails behind like a tornado. It is 6 blocks tall now.
+- **Stone Fists and Fire Daggers animations, redone**:
+  - Third person: the shoulders now follow the torso when it twists (before, a punch turned the body and left the arms floating off the shoulders). New guards and strikes, checked with a pose preview tool (`tools/pose_preview.py`): Stone Fists has an orthodox boxer's guard, a right cross, a left hook, a dipping right uppercut and a forearm block in front of the face; Fire Daggers has a lighter guard on the balls of the feet, a right and a left diagonal slash and a lunging double thrust.
+  - First person: both fists are up in a guard (before, only the right arm showed, turned by scaled third-person angles), and every strike has its own first-person motion (straight punch, hook, uppercut, slash, thrust, block) that lands on the strike's hit frame. The stone gauntlets and fire blades sit on both arms.
+- **Earth Wave is a big wave of earth now**: a mound about 4 blocks wide and 1.4 tall rises under you (blocks in the ground's own colour, turf keeps its green top) and you ride on top of it, steering with WASD (`rideSpeed`). A crest of earth leans over the front with rocks tumbling over it; earth sprays off the sides and settles behind; it bursts out of the ground at the start and falls apart at the end. It rolls up 1-block steps and down slopes, stops at taller walls, collapses on water; sneak to step off. Anyone it runs into is hit and thrown back as before.
+- **Full moon**: the water ability symbols (hotbar, skill tree) turn dark blue while your full-moon versions are active (including `/bending debug moon force`).
+- **Water source reach** is 24 blocks (was 8); the search tries the nearest water first, so the bigger range costs little.
+
+**Animations:** the new Stone Fists, Fire Daggers and Earth Wave poses and the first-person combat arms — implemented, checked in the pose preview tool, not visually verified in the game.
+
+**Deviations**
+
+- Stone Fists' first strike is a right cross now (was a right hook), the second a left hook, the third an uppercut.
+- Earth Wave is ridden (a vehicle under you, steered with your movement keys) instead of making you run faster on foot.
