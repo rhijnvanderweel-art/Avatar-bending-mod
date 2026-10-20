@@ -42,7 +42,11 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	private static final EntityDataAccessor<Boolean> BLUE_FIRE = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.BOOLEAN);
 
 	private final NpcVariant variant;
-	private final NpcBender bender = new NpcBender(this);
+	/**
+	 * Created on first use: Mob's constructor calls {@link #registerGoals()} (whose combat goal keeps the bender)
+	 * before this class's field initializers run, so a field initializer would hand the goal null.
+	 */
+	private NpcBender bender;
 	private BenderCombatGoal combat;
 
 	public BenderNpc(EntityType<? extends BenderNpc> type, Level level, NpcVariant variant) {
@@ -87,6 +91,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 
 	@Override
 	public Bender bender() {
+		if (bender == null) bender = new NpcBender(this);
 		return bender;
 	}
 
@@ -118,8 +123,8 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		if (!(level() instanceof ServerLevel)) return;
 		// after movement: face the aim again, so the abilities ticking at the end of the server tick fire where it looks
 		if (combat != null) combat.reaim();
-		Stamina.tick(bender);
-		bender.runtime().expireCooldowns(level().getGameTime());
+		Stamina.tick(bender());
+		bender().runtime().expireCooldowns(level().getGameTime());
 		boolean fighting = getTarget() != null;
 		Benders.setPublic(this, Benders.publicState(this).withElement(variant.element(), blueFire()).withFighting(fighting));
 	}
