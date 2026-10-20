@@ -200,7 +200,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 ## Phase 6 — Earth
 
-**Done** (build green on GitHub Actions, run RUN_PENDING; download the `avatarbending-jar` artifact from that run)
+**Done** (build green on GitHub Actions, run 48; download the `avatarbending-jar` artifact from that run)
 
 - **All eight earth abilities and the passive**, on the shared framework (players and later NPC earthbenders):
   - *Grounded* (passive, since phase 2): earthbenders and earth-main avatars never take suffocation damage (sand, gravel, any block).
