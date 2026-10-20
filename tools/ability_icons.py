@@ -18,6 +18,8 @@ from pixelart import Canvas, hexc, outline, save
 TILES = {
     "air": ("#3a1d06", "#7a3f0c", "#b8661a", "#fbf0d2", "#f7c55a"),
     "water": ("#0a1f45", "#123a7a", "#2a5fb8", "#e6f6ff", "#7fc8f8"),
+    # the same water symbols under a full moon: deep night blue with moonlit glyphs
+    "water_moon": ("#020617", "#06123a", "#0f2463", "#d6e2ff", "#7d97e0"),
     "fire": ("#2a0508", "#5e0d14", "#9c1a28", "#ffd166", "#f46036"),
     "earth": ("#16260e", "#2b4a1c", "#4b6e33", "#e3cf96", "#9fc27f"),
     "lightning": ("#0b0b26", "#1d1f52", "#343a86", "#ffffff", "#9fd8ff"),
@@ -417,7 +419,15 @@ def generate(tex: Path, register: Callable[[Path, str, str], None]) -> list[str]
         save(icon(group, draw), path)
         register(path, "Ability symbols", f"16x16 symbol of {ability_id} (hotbar, skill tree, info panel, toast)")
         done.append(ability_id)
+        if group == "water" and name in MOON_VARIANTS:
+            mpath = tex / f"gui/sprites/ability/{group}/{name}_moon.png"
+            save(icon("water_moon", draw), mpath)
+            register(mpath, "Ability symbols", f"16x16 dark blue full-moon symbol of {ability_id}")
     return done
+
+
+# water abilities with a full-moon version: their symbol turns dark blue while it is active
+MOON_VARIANTS = {"water_spout", "tide_shield", "water_whip", "deep_freeze", "crashing_wave", "icefall", "frost_barrage"}
 
 
 def small_symbol(img32: Image.Image) -> Image.Image:

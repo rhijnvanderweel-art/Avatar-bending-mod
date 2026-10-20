@@ -124,6 +124,12 @@ public abstract class BendingEffectEntity extends Entity {
 		return false;
 	}
 
+	/** Bending effects live only as long as the ability that made them: never written to a save. */
+	@Override
+	public boolean shouldBeSaved() {
+		return false;
+	}
+
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 	}

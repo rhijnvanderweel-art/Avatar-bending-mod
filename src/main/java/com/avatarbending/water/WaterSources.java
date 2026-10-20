@@ -1,7 +1,10 @@
 package com.avatarbending.water;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
@@ -28,7 +31,7 @@ import com.avatarbending.bender.Element;
 import com.avatarbending.config.BendingConfig;
 
 /**
- * The water-source rule (PLAN.md §9): a still water block within {@code water.sourceRange} that the bender can see,
+ * The water-source rule (PLAN.md §9): a still water block within {@code water.sourceRange} (24) that the bender can see,
  * or that is connected to the bender through air. Rain and cold biomes remove the need, but only for water benders
  * and water-main avatars (Water Bond passive). A worn, filled waterskin counts for the abilities that allow it.
  */
@@ -78,31 +81,24 @@ public final class WaterSources {
 		return fluid.is(Fluids.WATER) && fluid.isSource();
 	}
 
-	/** Nearest usable water source, or null. */
+	/** Nearest usable water source, or null. Candidates are tried nearest first, so the first usable one wins. */
 	public static BlockPos findSource(Bender b) {
 		ServerLevel level = b.level();
 		int range = BendingConfig.get().i("water.sourceRange");
 		Vec3 eye = b.entity().getEyePosition();
 		BlockPos origin = b.entity().blockPosition();
-		BlockPos best = null;
-		double bestDist = Double.MAX_VALUE;
-		Set<BlockPos> airConnected = null;
+		List<BlockPos> candidates = new ArrayList<>();
 		for (BlockPos p : BlockPos.betweenClosed(origin.offset(-range, -range, -range), origin.offset(range, range, range))) {
-			if (!isSourceBlock(level, p)) continue;
-			double d = Vec3.atCenterOf(p).distanceToSqr(eye);
-			if (d > (double) range * range || d >= bestDist) continue;
-			BlockPos pos = p.immutable();
-			boolean ok = canSee(level, b, pos);
-			if (!ok) {
-				if (airConnected == null) airConnected = airRegion(level, origin, range);
-				ok = touchesRegion(pos, airConnected);
-			}
-			if (ok) {
-				best = pos;
-				bestDist = d;
-			}
+			if (Vec3.atCenterOf(p).distanceToSqr(eye) <= (double) range * range && isSourceBlock(level, p)) candidates.add(p.immutable());
 		}
-		return best;
+		candidates.sort(Comparator.comparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
+		Set<BlockPos> airConnected = null;
+		for (BlockPos pos : candidates) {
+			if (canSee(level, b, pos)) return pos;
+			if (airConnected == null) airConnected = airRegion(level, origin, range);
+			if (touchesRegion(pos, airConnected)) return pos;
+		}
+		return null;
 	}
 
 	private static boolean canSee(ServerLevel level, Bender b, BlockPos target) {

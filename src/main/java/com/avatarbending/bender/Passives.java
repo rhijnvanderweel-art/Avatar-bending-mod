@@ -16,6 +16,7 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Attr;
+import com.avatarbending.world.TimeConditions;
 
 /**
  * Passives of the main element, re-checked once a second so element changes, avatar choices and respawns are picked up
@@ -25,11 +26,14 @@ import com.avatarbending.util.Attr;
  * fall-damage-multiplier attribute.</li>
  * <li>Ember Skin (fire): fire immune (see {@code EntityMixin}); flagged in the public state so client and server agree.
  * A soft sizzle plays when fire or lava touches the bender.</li>
+ * <li>Moon (water benders, water-main avatars, avatars who learned it): flagged in the public state while it is full
+ * moon, so the client shows the full-moon (dark blue) ability icons.</li>
  * </ul>
  */
 public final class Passives {
 	public static final Identifier LIGHT_STEP = AvatarBending.id("light_step");
 	public static final String EMBER_SKIN = "fire.ember_skin";
+	public static final String MOONLIT = "water.moonlit";
 	private static final Map<UUID, Long> LAST_SIZZLE = new HashMap<>();
 
 	private Passives() {
@@ -51,6 +55,15 @@ public final class Passives {
 		PublicBenderState pub = Benders.publicState(entity);
 		if ((pub.visual(EMBER_SKIN) != 0) != ember) Benders.setPublic(entity, pub.withVisual(EMBER_SKIN, ember ? 1 : 0));
 		if (ember && entity.isOnFire()) entity.clearFire();
+		// full-moon versions active for this bender: their water icons turn dark blue (read by the client)
+		boolean moonlit = bender != null && bender.hasAdvantage(Advantage.MOON) && TimeConditions.isFullMoon(entity.level());
+		pub = Benders.publicState(entity);
+		if ((pub.visual(MOONLIT) != 0) != moonlit) Benders.setPublic(entity, pub.withVisual(MOONLIT, moonlit ? 1 : 0));
+	}
+
+	/** True while the bender's water abilities are in their full-moon versions (synced, readable on the client). */
+	public static boolean moonlit(LivingEntity entity) {
+		return Benders.publicState(entity).visual(MOONLIT) != 0;
 	}
 
 	/** Fire benders and fire-main avatars: never burn (read on both sides from the synced public state). */

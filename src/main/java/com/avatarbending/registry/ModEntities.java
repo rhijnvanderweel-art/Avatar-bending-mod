@@ -41,12 +41,14 @@ public final class ModEntities {
 			EntityType.Builder.<TailwindEntity>of(TailwindEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
 					.updateInterval(20).noSave().fireImmune());
 
+	// Players can ride these two. Minecraft refuses to let a player ride an entity type that cannot be saved, so they
+	// are not marked noSave(); they still never end up in a save (BendingEffectEntity.shouldBeSaved).
 	public static final EntityType<WaterSpout> WATER_SPOUT = register("water_spout",
 			EntityType.Builder.<WaterSpout>of(WaterSpout::new, MobCategory.MISC).sized(1.0f, 4.0f).clientTrackingRange(10)
-					.updateInterval(1).noSave().fireImmune());
+					.updateInterval(1).fireImmune());
 	public static final EntityType<WaterWave> WATER_WAVE = register("water_wave",
 			EntityType.Builder.<WaterWave>of(WaterWave::new, MobCategory.MISC).sized(3.0f, 2.0f).clientTrackingRange(10)
-					.updateInterval(1).noSave().fireImmune());
+					.updateInterval(1).fireImmune());
 	public static final EntityType<IceSpike> ICE_SPIKE = register("ice_spike",
 			EntityType.Builder.<IceSpike>of(IceSpike::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(8)
 					.updateInterval(1).noSave().fireImmune());

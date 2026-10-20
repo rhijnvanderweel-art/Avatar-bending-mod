@@ -6,6 +6,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ChargedAbility;
+import com.avatarbending.ability.InputAction;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.WaterWave;
@@ -21,6 +22,7 @@ import com.avatarbending.water.WaterDraw;
 final class CrashingWave extends ChargedAbility {
 	private boolean ride;
 	private boolean fullFlash;
+	private int lastJump = -1000;
 
 	CrashingWave(Bender bender) {
 		super(bender, Abilities.CRASHING_WAVE);
@@ -44,8 +46,8 @@ final class CrashingWave extends ChargedAbility {
 	@Override
 	protected void onStart() {
 		LivingEntity e = entity();
-		// "jump right before using it": in the air when the button goes down
-		ride = !e.onGround() && !e.isInWater() && !e.isPassenger();
+		// "jump right before using it": in the air when the button goes down (or see unleash)
+		ride = airborne(e);
 		WaterDraw.draw(bender, e.position().add(lookFlat().scale(1.2)).add(0, 0.6, 0));
 		super.onStart();
 		setVisual(1);
@@ -65,10 +67,22 @@ final class CrashingWave extends ChargedAbility {
 		}
 	}
 
+	private static boolean airborne(LivingEntity e) {
+		return !e.onGround() && !e.isInWater() && !e.isPassenger();
+	}
+
+	@Override
+	protected void onInput(InputAction action) {
+		super.onInput(action);
+		if (action == InputAction.JUMP || action == InputAction.DOUBLE_JUMP) lastJump = age;
+	}
+
 	@Override
 	protected void unleash() {
 		ConfigTree.Section c = cfg();
 		LivingEntity e = entity();
+		// also a jump just before letting go, or still in the air from one
+		if (!e.isPassenger() && (airborne(e) || age - lastJump <= c.i("rideJumpWindowTicks"))) ride = true;
 		float p = fullFlash ? 1f : power;
 		Vec3 dir = lookFlat();
 		Vec3 start = e.position().add(dir.scale(ride ? 0.2 : 1.6));

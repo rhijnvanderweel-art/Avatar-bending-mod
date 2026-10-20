@@ -104,10 +104,10 @@
   },
   "water": {
     "_comment": "Water bending in general. Sources: still water blocks within sourceRange that you can see or reach through air (rain and cold biomes count as a source for water benders). Wet: the soaked status from water hits (Deep Freeze needs it).",
-    "sourceRange": 8,
+    "sourceRange": 24,
     "spoutMinBodySize": 64,
     "coldBiomeMaxTemperature": 0.3,
-    "airSearchLimit": 1500,
+    "airSearchLimit": 15000,
     "extinguishBurning": true,
     "extinguishFireBlocks": true,
     "fireProjectilesQuenched": true
@@ -334,7 +334,7 @@
         }
       },
       "crashing_wave": {
-        "_comment": "Water 5: charge. Release to send a wave rolling forward along the ground; a longer charge makes it bigger, faster and stronger. It carries everyone it hits with it until it has rolled out. Jump just before pressing to ride on top of it. Walls stop it (it smashes against them).",
+        "_comment": "Water 5: charge. Release to send a wave rolling forward along the ground; a longer charge makes it bigger, faster and stronger. It carries everyone it hits with it until it has rolled out. Jump just before pressing or releasing (within rideJumpWindowTicks) to ride on top of it. Walls stop it (it smashes against them).",
         "cooldown": 200,
         "staminaCost": 14.0,
         "maxChargeTicks": 40,
@@ -351,6 +351,7 @@
         "knockbackMin": 0.6,
         "knockbackMax": 1.4,
         "hitInterval": 0,
+        "rideJumpWindowTicks": 12,
         "carryStrength": 0.85,
         "wallTolerance": 3,
         "steerable": false,

@@ -230,9 +230,19 @@
   "description": "16x16 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.crashing_wave"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.deep_freeze"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png",
@@ -240,14 +250,29 @@
   "description": "16x16 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.frost_barrage"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of water.icefall (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.icefall"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of water.tide_shield (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.tide_shield"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png",
@@ -260,9 +285,19 @@
   "description": "16x16 symbol of water.water_spout (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.water_spout"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of water.water_whip (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 dark blue full-moon symbol of water.water_whip"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png",
