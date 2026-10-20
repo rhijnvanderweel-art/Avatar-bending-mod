@@ -402,16 +402,29 @@ public final class AbilityRunner {
 
 	/** Starts an ability without any checks or costs, marked harmless (no damage, cooldown or exp). */
 	public static ActiveAbility debugStart(Bender b, AbilityDef def) {
+		// animtest shows the full-moon / noon variant when it is (or is forced to be) full moon / noon
+		return forceStart(b, def, true, fullMoonVariant(b, def), noonVariant(b, def));
+	}
+
+	/**
+	 * Starts an ability without any checks or costs, as the given variant; {@code harmless} as in animtest. The CI
+	 * gameplay test uses it (not harmless) to run every ability for real.
+	 */
+	public static ActiveAbility forceStart(Bender b, AbilityDef def, boolean harmless, boolean fullMoon, boolean noon) {
 		Ability ability = AbilityRegistry.get(def.id());
 		if (ability == null) return null;
 		Session s = session(b);
 		ActiveAbility old = s.active.remove(def.id());
 		if (old != null) old.finish(EndReason.DEBUG);
 		ActiveAbility active = ability.create(b);
-		active.debug = true;
+		active.debug = harmless;
 		s.active.put(def.id(), active);
-		// animtest shows the full-moon / noon variant when it is (or is forced to be) full moon / noon
-		active.start(fullMoonVariant(b, def), noonVariant(b, def));
+		Bender previous = Fx.swapSource(b);
+		try {
+			active.start(fullMoon, noon);
+		} finally {
+			Fx.swapSource(previous);
+		}
 		cleanup(s);
 		return active;
 	}

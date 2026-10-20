@@ -29,8 +29,9 @@ import com.avatarbending.spirit.SpiritWorld;
 /**
  * A start-up check for CI (only when the environment variable {@code AVATARBENDING_SMOKE_TEST} is set): a dedicated
  * server starts with the mod, which loads every data-pack file (dimension, biome, structures, loot tables,
- * advancements) and the server half of the mod; then this builds the Spirit World island, checks what it can and
- * stops the server. The CI job fails unless the log says "SMOKE TEST PASSED" and shows no mod errors.
+ * advancements) and the server half of the mod; then this builds the Spirit World island, places every structure
+ * template, runs the {@link GameplayTest} (NPC fights and every ability) and stops the server. The CI job fails
+ * unless the log says "SMOKE TEST PASSED" and shows no mod errors.
  */
 public final class SmokeTest {
 	private static final List<String> STRUCTURES = List.of("fire_temple", "northern_water_tribe", "hamas_village", "irohs_tea_camp");
@@ -52,6 +53,22 @@ public final class SmokeTest {
 			AvatarBending.LOGGER.error("Smoke test crashed", e);
 			problems.add("crash: " + e);
 		}
+		ServerLevel spirit = SpiritWorld.level(server);
+		if (spirit == null) {
+			finish(server, problems);
+			return;
+		}
+		// then the gameplay test (minutes of game time); it calls back when done
+		try {
+			new GameplayTest(server, spirit, problems, () -> finish(server, problems)).start();
+		} catch (RuntimeException e) {
+			AvatarBending.LOGGER.error("Gameplay test crashed", e);
+			problems.add("gameplay test crash: " + e);
+			finish(server, problems);
+		}
+	}
+
+	private static void finish(MinecraftServer server, List<String> problems) {
 		if (problems.isEmpty()) {
 			AvatarBending.LOGGER.info("SMOKE TEST PASSED");
 		} else {

@@ -93,6 +93,11 @@ public final class TempBlocks {
 		level.setBlock(key.pos, water ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 	}
 
+	/** How many temporary blocks exist right now (the CI gameplay test checks none are left). */
+	public static int count() {
+		return BLOCKS.size();
+	}
+
 	/** Server stopping: every temporary block goes. */
 	public static void clearAll(MinecraftServer server) {
 		for (Map.Entry<Key, Placed> e : new ArrayList<>(BLOCKS.entrySet())) {

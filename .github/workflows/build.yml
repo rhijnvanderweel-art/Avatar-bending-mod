@@ -40,6 +40,8 @@ jobs:
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
+          # never pause the empty server (the gameplay test runs for minutes with no player), no watchdog
+          printf "pause-when-empty-seconds=0\nmax-tick-time=-1\nonline-mode=false\n" > run/server.properties
           AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
           grep -E "SMOKE TEST|Smoke test|Spirit World|ERROR|WARN|Exception|Caused by" server.log | head -150 || true
           grep -q "SMOKE TEST PASSED" server.log

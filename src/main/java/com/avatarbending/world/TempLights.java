@@ -97,6 +97,11 @@ public final class TempLights {
 		saved(server).remove(key);
 	}
 
+	/** How many temporary lights exist right now (the CI gameplay test checks none are left). */
+	public static int count() {
+		return LIGHTS.size();
+	}
+
 	/** Server stopping: every temporary light goes. */
 	public static void clearAll(MinecraftServer server) {
 		for (Map.Entry<Key, Light> e : LIGHTS.entrySet()) remove(server, e.getKey(), e.getValue().waterlogged);
