@@ -1,17 +1,215 @@
 # Avatar Bending (Minecraft 26.3, Fabric)
 
-A Fabric mod based on *Avatar: The Last Airbender*: air, water, fire and earth bending, the Avatar, sub-bending (lightning and bloodbending), hostile benders, scrolls, temples and a small Spirit World.
+A Fabric mod based on *Avatar: The Last Airbender*. Choose an element and learn to bend it: air, water, fire, earth, or become the Avatar and master all four. It adds sub-bending (lightning and bloodbending), the Avatar State, hostile benders, the waterskin, the wind staff and ancient scrolls, four structures to find, and a small Spirit World where Tui and La wait.
 
-**Status: in development.** See `PROGRESS.md` for what works so far and `TESTING.md` for how to try it.
+Everything is server-authoritative and built for multiplayer: other players see your bending, poses and effects, and hear your sounds.
 
-## Requirements
+> **Status.** All twelve planned phases are implemented and every build passes on GitHub Actions, including a dedicated-server test that starts the game, generates the structures and runs every ability (see *Testing* below). It has **not been played in the game client yet**: animations are marked "implemented, not visually verified" and sounds "implemented, not heard" in `PROGRESS.md`. All textures and sounds are generated placeholders (listed in `ASSETS_TODO.md`).
 
-- Minecraft Java Edition 26.3
-- Fabric Loader 0.19.5 or newer
-- Fabric API 0.164.0+26.3
-- Java 25 (bundled with the official launcher)
+---
 
-For multiplayer (LAN, Essential, dedicated server) every player and the server need the mod.
+## Installing
+
+You need:
+
+- Minecraft Java Edition **26.3**
+- **Fabric Loader** 0.19.5 or newer
+- **Fabric API** 0.164.0+26.3
+- Java 25 (the official launcher brings it)
+
+Put `avatarbending-<version>.jar` and Fabric API into your `mods` folder. In multiplayer (LAN, a dedicated server, Essential), the server and every player need the mod.
+
+The jar of every commit is on the repository's **Actions** page: open the latest green "build" run and download the `avatarbending-jar` artifact.
+
+---
+
+## Getting started
+
+1. Join a world. A chat line tells you to press **G** to choose your element.
+2. Pick a card (Air, Water, Fire, Earth or the Avatar), read it, then press **Become …**. The choice is permanent (an operator can change it with `/element`).
+3. Press **R** to enter fighting mode. Your hotbar turns into the bending bar: seven ability slots, your stamina bar and your element's badge. Your normal hotbar moves to the side (Alt + mouse wheel still changes the held item).
+4. Select a slot with **1–7** (or the mouse wheel) and **right click** to bend. Some abilities are a tap, some you hold, some you charge and release, some you switch on and off.
+5. Bending earns bending exp. New abilities unlock as you go; press **K** for the skill tree to see them, read what they do and place them in your fighting hotbar.
+
+### Controls
+
+| Key | Default | What it does |
+|---|---|---|
+| Fighting mode | `R` | Bending bar on / off |
+| Skill tree | `K` | Skill tree, fighting hotbar layout, your keys, settings |
+| Choose element | `G` | Element selection (only while you have none) |
+| Ability slots | `1`–`7`, mouse wheel | Select a slot (in fighting mode); the keys can be changed per player in the skill tree |
+| Sub-element bar | `↑` / `↓` | Switch to your 2-slot lightning / bloodbending bar and back |
+| Sub-element slots | `←` / `→` | Pick sub-slot 1 or 2 |
+| Right click | | Bend with the selected slot (tap, hold, charge or toggle) |
+| Left click | | A toggle's own action (Fire Daggers and Stone Fists strike, Boulder Throw throws, …) |
+
+With food, a bow, a shield or another usable item in hand, right click uses the item as usual. R, K and G are in Options → Controls under "Avatar Bending".
+
+### Stamina, cooldowns and burn-out
+
+Every ability costs stamina (held abilities drain it while held); it refills when you stop bending for a moment. Running completely empty causes **burn-out**: you cannot bend for a while. Each ability has its own cooldown, shown on its slot. Burn-out can be turned off with the game rule `avatarbending:do_burn_out`.
+
+---
+
+## The elements
+
+Slot 1 is your element's permanent base slot: a tap and a hold of right click are two different abilities there. The other abilities unlock with bending exp and go into slots 2–7.
+
+### Air
+
+| Ability | How |
+|---|---|
+| Light Step (passive) | You take only 3/10 of normal fall damage |
+| Gust | Slot 1, tap: a blast of air that throws targets back |
+| Vortex Beam | Slot 1, hold (empty hand): a vortex that drags what it catches to you |
+| Air Scooter | Toggle: ride a spinning ball of air (sneak + jump to get off) |
+| Gale Slash | Charge: a blade of air |
+| Stomp Burst | Charge: stamp the ground and blast everything around you away |
+| Twister | Tap: a tornado that drags enemies in; walk into your own to be launched into the sky |
+| Wind Sphere | Toggle: a protective bubble (sneak + right click a nearby creature to give it to them) |
+| Sky Tempest | Tap: launch high into the air, hang there and fire blades of air where you look |
+| Tailwind | Tap: a strong wind; those moving with it run faster, against it slower |
+
+### Water
+
+| Ability | How |
+|---|---|
+| Water Bond (passive) | Rain and cold biomes always give you enough water |
+| Water Spout | Double jump in a big body of water: ride a column of water |
+| Tide Shield | Slot 1, hold: a wall of water that blocks hits and projectiles |
+| Water Whip | Toggle: a whip of water (left click lashes) |
+| Deep Freeze | Tap: freeze a wet target solid |
+| Crashing Wave | Charge: a wave that you can ride |
+| Icefall | Tap: ice spikes rain down |
+| Frost Barrage | Toggle: fire ice spikes with right click |
+
+Water abilities need a water source within reach (a lake, a river, rain, a cold biome, or a full waterskin worn on your chest). Under the **full moon** they become their stronger full-moon variants.
+
+### Fire
+
+| Ability | How |
+|---|---|
+| Ember Skin (passive) | Fire and lava cannot burn you (other firebenders' attacks still hurt, without setting you alight) |
+| Fireball | Slot 1, tap |
+| Flame Stream | Slot 1, hold: a stream of fire |
+| Crescent Kick | Tap: an arc of fire that cuts through blocks and lights wood |
+| Flame Guard | Tap: a brief shield of fire |
+| Rising Slash | Tap: a tall wall of fire that cuts into the terrain |
+| Fire Slam | Tap: gather and slam a burst of fire |
+| Fire Daggers | Toggle: two daggers of fire (left click combo) |
+| Inferno Blast | Hold: a huge stream of fire; at **noon** with the sun advantage it becomes Inferno Blast (Noon), which carves through terrain |
+
+About one in ten firebenders is born with **blue fire**.
+
+### Earth
+
+| Ability | How |
+|---|---|
+| Grounded (passive) | No suffocation damage |
+| Stone Wall | Slot 1, hold: raise a wall of earth |
+| Boulder Throw | Slot 1, tap to raise a boulder, left click to throw it |
+| Rising Pillar | Hold: rise on a pillar of earth |
+| Stone Armor | Toggle: armour of stone (much less damage, slower) |
+| Stone Fists | Toggle: stone fists (left click combo, hold left click to block) |
+| Dust Veil | Toggle: a cloud of dust that blinds enemies and hides name tags |
+| Sky Crash | Tap: drop a boulder from the sky on your target |
+| Earth Wave | Toggle: ride a wave of earth |
+
+Earth raised by bending is temporary: it goes back when you let go.
+
+### Sub-bending
+
+- **Lightning** (fire benders who mastered fire): *Lightning Strike* (charge) and *Redirect* (catch a bolt aimed at you and send it back). Learned from the lightning scroll.
+- **Bloodbending** (water benders who mastered water, or the Avatar through Tui and La): *Puppet Master* (control a creature) and *Disarm*. Only works under the full moon. Learned from Hama's scroll.
+
+### The Avatar
+
+The Avatar builds a path through all four elements in the skill tree: slot 1 decides the **main element** (its abilities deal more damage and only its passive applies), and slots 2–7 are permanent choices between abilities of the other elements. The Avatar owns the advantage of its main element (the moon for water, the sun for fire) and can learn **one** extra advantage.
+
+**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, glowing eyes, a shockwave, stronger and brighter bending for three minutes. It then needs five Minecraft days to recover.
+
+---
+
+## Items
+
+- **Waterskin** (bundle + lead + string): wear it on your chest, fill it at any water. It is a water source when nothing else is in reach.
+- **Wind staff** (sticks, orange wool, a feather): for air benders and the Avatar. Jump twice to glide on it like elytra, right click while gliding to boost. On the ground in fighting mode, right click on slot 1 swings a long blade of air. Held in the main hand it makes air bending stronger.
+- **Scrolls** (bloodbending, firebending, lightning): right click to read; if you are fit for the technique you learn it and the scroll is used up.
+
+---
+
+## Places to find
+
+| Structure | Where | What is there |
+|---|---|---|
+| **Fire Temple** | Badlands, savanna plateaus, deserts | A pagoda at the foot of a volcano. An Avatar who chose Fire 8 and meditates on the temple's mat at noon for 20 seconds receives the **firebending scroll** (the sun advantage). Fire Nation soldiers guard it. |
+| **Northern Water Tribe** | Snowy plains, ice spikes, snowy taiga | An ice town with walls, ice houses and the palace with the **spirit oasis**, where Tui and La circle in the pond. An Avatar who looks at the oasis for 30 seconds without moving learns the **moon advantage**. |
+| **Hama's village** | Swamps, plains, taiga | Small houses and Hama's lonely house with a chest holding the **bloodbending scroll**. |
+| **Iroh's tea camp** | Cherry groves | A tent and a tea table; its chest has a 30 % chance of the **lightning scroll**. |
+
+Visiting all four earns *Grand Tour*. Operators can use `/locate structure avatarbending:fire_temple` (also `northern_water_tribe`, `hamas_village`, `irohs_tea_camp`).
+
+### Meditation and the Spirit World
+
+**Meditate** by sneaking while standing still (outside fighting mode) for a second: you sit down cross-legged. A ring under the crosshair shows progress at special places.
+
+An Avatar who meditates on the oasis island for 10 seconds is offered a way into the **Spirit World**: a short timing game (press Space when the moonlight is inside the glow, three times in a row). The Spirit World is a floating island in a glowing haze, with the spirit forms of **Tui and La**. Right click one to talk: if you carry an extra advantage (the moon's blessing or the sun's fire), they offer **bloodbending** in exchange for it. Your main element's own advantage and your passives are never taken.
+
+To leave, choose "Return to the oasis" in the dialogue or meditate for 10 seconds anywhere on the island. Falling off the island, logging out or dying never leaves you stuck: you are caught, brought back out on your next join, or respawn normally.
+
+---
+
+## Hostile benders
+
+Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. They target players only. Spawn eggs are in the creative menu.
+
+---
+
+## Achievements
+
+24 achievements in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade* and *True Blue*.
+
+---
+
+## Commands
+
+| Command | What |
+|---|---|
+| `/element <players> <air\|water\|fire\|earth\|avatar>` | Set a player's element (resets their progress) |
+| `/max <players>` | Unlock everything for a player |
+| `/gamerule avatarbending:do_burn_out true\|false` | Burn-out on or off |
+| `/bending debug cooldowns reset` · `stamina refill` · `unlockall` | Testing helpers |
+| `/bending debug moon force\|auto` · `noon force\|auto` | Force the full moon / noon |
+| `/bending debug bluefire true\|false\|roll` · `xp add\|set <n>` · `respec` | Blue fire, bending exp, reset avatar choices |
+| `/bending debug avatarstate start\|stop\|ready` | Avatar State |
+| `/bending debug spawnnpc <variant>` | Spawn a hostile bender |
+| `/bending debug spiritworld enter\|leave` | Enter or leave the Spirit World |
+| `/bending debug animtest <ability or animation>` · `animtest stop` | Loop an ability (harmless) or an animation on yourself |
+| `/bending debug slowmo <factor>\|off` · `sound <id>` · `config reload` | Slow motion, play a sound, reload the config |
+
+`/element`, `/max` and the debug commands need operator permission (or the permission nodes `avatarbending:command.element`, `avatarbending:command.max` and `avatarbending:command.debug` with a permissions mod).
+
+---
+
+## Configuration
+
+Everything that can be tuned is in **one file**: `config/avatarbending.json`, written on first start. Times are in ticks (20 ticks = 1 second). Missing keys are filled in from the defaults, so deleting a key restores its default. `/bending debug config reload` applies changes without a restart; the server sends its numbers to every client so cooldowns and stamina shown in the HUD match.
+
+Sections: `client` (effect quality, mod volume, particle limits, HUD), `input`, `stamina`, `exp`, `cooldowns`, `burnOut`, `air`, `water`, `fire`, `earth`, `avatar`, `passives`, `world` (noon window, night, griefing, block change budget), `animation`, `sound`, `combat`, `items`, `npc`, `spirit` (meditation times, mini-game, Spirit World), `debug` and `abilities.<id>` (every ability's cost, cooldown, damage, range, duration and its full-moon / noon / staff variants).
+
+Two settings live in data-pack files instead, because the game reads them while generating the world: structure spacing (`data/avatarbending/worldgen/structure_set/`) and chest loot (`data/avatarbending/loot_table/chests/`).
+
+**Block damage**: bending only breaks or changes blocks when the game rule `mobGriefing` is on and `world.bendingGriefing` is true. It never breaks containers or unbreakable blocks, and large jobs are spread over several ticks.
+
+The mod volume is an extra "Avatar Bending" slider in Music & Sounds.
+
+---
+
+## Testing
+
+- `TESTING.md` lists what to check in game, phase by phase, with two-player checks and an animation review.
+- Every push builds on GitHub Actions and then starts a **dedicated 26.3 server** with the mod (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`), which checks that the data pack loads (dimension, biome, structures, loot tables, advancements), builds the Spirit World island, places all structure templates, lets every hostile bender variant fight a target, runs **every ability for real** (normal, full-moon and noon variants) and checks that nothing is left behind (effect entities, temporary blocks and lights, running abilities). The build fails if anything goes wrong.
 
 ## Building
 
@@ -19,15 +217,19 @@ For multiplayer (LAN, Essential, dedicated server) every player and the server n
 ./gradlew build
 ```
 
-The jar is written to `build/libs/`. Every push also builds on GitHub Actions and uploads the jar as an artifact.
+The jar is written to `build/libs/`.
+
+Placeholder textures, sounds, structures, language and achievements are generated by the scripts in `tools/` (Python 3 with Pillow, numpy and scipy, and ffmpeg): `gen_textures.py`, `gen_sounds.py`, `sound_defs.py`, `gen_structures.py`, `gen_lang.py`, `gen_advancements.py`.
 
 ## Documents
 
 - `PLAN.md` — architecture, decisions and phases
-- `PROGRESS.md` — what is done, known issues, deviations
-- `TESTING.md` — what to check in-game per phase
-- `IMAGES.md` — the reference images and where they are used
+- `PROGRESS.md` — what is done per phase, known issues, deviations
+- `TESTING.md` — what to check in game
+- `IMAGES.md` — the reference images and how they were used
 - `SOUNDS.md` — every sound and where it comes from
 - `ASSETS_TODO.md` — every placeholder texture and sound to replace
 
-Placeholder art and sounds are generated by the scripts in `tools/` (Python 3 with Pillow, numpy, scipy, and ffmpeg).
+## Art and credits
+
+All textures, models, structures and sounds are original placeholders made for this mod by the generator scripts; nothing is copied from the show or from other mods. The one exception, at the owner's request, is the four official element symbols, redrawn as pixel art. *Avatar: The Last Airbender* belongs to its owners; this is a fan project.

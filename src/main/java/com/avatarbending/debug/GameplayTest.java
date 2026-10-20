@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -133,8 +135,9 @@ final class GameplayTest {
 
 	/** A motionless iron golem with a lot of health. */
 	private Mob target(BlockPos at) {
-		Mob golem = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.COMMAND);
-		if (golem == null) throw new IllegalStateException("could not create an iron golem");
+		// looked up by id: the vanilla field names of entity types moved around between versions
+		Entity made = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("iron_golem")).create(level, EntitySpawnReason.COMMAND);
+		if (!(made instanceof Mob golem)) throw new IllegalStateException("could not create an iron golem");
 		golem.snapTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 90f, 0f);
 		golem.setNoAi(true);
 		golem.setPersistenceRequired();
