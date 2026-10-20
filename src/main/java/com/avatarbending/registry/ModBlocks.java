@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.block.MeditationMatBlock;
@@ -41,8 +40,9 @@ public final class ModBlocks {
 	private ModBlocks() {
 	}
 
+	/** Unbreakable like bedrock (pistons never move blocks with a destroy time of -1), blast-proof, no drops. */
 	private static BlockBehaviour.Properties sacred() {
-		return BlockBehaviour.Properties.of().strength(-1f, 3600000f).noLootTable().pushReaction(PushReaction.BLOCK);
+		return BlockBehaviour.Properties.of().strength(-1f, 3600000f).noLootTable();
 	}
 
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties props) {

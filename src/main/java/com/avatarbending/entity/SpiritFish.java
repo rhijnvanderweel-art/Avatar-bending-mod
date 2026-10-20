@@ -47,7 +47,6 @@ public class SpiritFish extends Entity {
 		super(type, level);
 		this.noPhysics = true;
 		this.setNoGravity(true);
-		this.setInvulnerable(true);
 	}
 
 	@Override
