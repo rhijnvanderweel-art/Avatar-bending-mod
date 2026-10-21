@@ -237,8 +237,8 @@ def _(g):
            "....MMDMM.....",
            "....MDMM......",
            "....D.........",
-           "..............",
-           "..LLLLLLLLLL..",
+           "......LL.LL...",
+           "..LLLLLLLLLLL.",
            ".............."])
 
 
@@ -263,40 +263,34 @@ def _(g):
 
 @glyph("air.vortex_beam")
 def _(g):
-    # a sideways vortex whose narrow end points back at you: it pulls
+    # a tornado lying on its side, its tip an arrow pointing back at you: it pulls
     g.art(["..............",
-           "...........LL.",
-           ".........WWLL.",
-           "...D.....WWLL.",
-           "..DD...LLWWLL.",
-           ".DDD.WWLLWWLL.",
-           "DDDD.WWLLWWLL.",
-           "DDDD.WWLLWWLL.",
-           ".DDD.WWLLWWLL.",
-           "..DD...LLWWLL.",
-           "...D.....WWLL.",
-           ".........WWLL.",
-           "...........LL.",
+           "...........LW.",
+           ".........LWLW.",
+           "........WLWLW.",
+           "..D...WLWLWLW.",
+           ".DD..LWLWLWLW.",
+           "DDD.WLWLWLWLW.",
+           "DDD.WLWLWLWLW.",
+           "DDD.WLWLWLWLW.",
+           ".DD..LWLWLWLW.",
+           "..D.....WLWLW.",
+           "..........WLW.",
+           "...........LW.",
            ".............."])
 
 
 @glyph("air.air_scooter")
 def _(g):
     # the bender balancing on a spinning ball of air, speed lines behind
-    g.art(["..............",
-           "......PP......",
-           "......PP......",
-           ".....PPPP.....",
-           "......PP......",
-           ".....P..P.....",
-           ".....LLLL.....",
-           "....LMMLLL....",
-           "WW.LMLLDLLL...",
-           "...LLLLDLLL...",
-           "WW.LLLDLLLL...",
-           "....LDDLLL....",
-           "WW...LLLL.....",
-           ".............."])
+    g.figure(4, 0)
+    g.art(["......LLLL....",
+           ".....LMMLLL...",
+           "WW..LMLLDLLL..",
+           "....LLLLDLLL..",
+           "WW..LLLDLLLL..",
+           ".....LDDLLL...",
+           "WW....LLLL...."], 0, 6)
 
 
 @glyph("air.gale_slash")
@@ -320,33 +314,35 @@ def _(g):
 
 @glyph("air.staff_slash")
 def _(g):
-    # the wind staff and the long blade of air it throws
-    g.line([(1.5, 12.5), (8.5, 5.5)], 2.0, "B")
-    g.art(["..WW"], 8, 3)
-    g.art(["..............",
-           "...MMMMMMMM...",
-           ".MMWWWWWWWWMM.",
-           "MW........WWM.",
-           "............M."], 0, 0)
+    # the wind staff swung in a wide arc, throwing a long blade of air
+    g.arc(0.5, 13.5, 11.2, -84, -72, 1.3, "W")
+    g.arc(0.5, 13.5, 11.2, -74, -16, 2.6, "W")
+    g.arc(0.5, 13.5, 11.2, -18, -4, 1.3, "W")
+    g.arc(0.5, 13.5, 10.2, -66, -24, 1.0, "M")
+    g.line([(1, 13), (6.5, 7.5)], 2.0, "B")
+    g.art(["DD", "DD"], 6, 6)
 
 
 @glyph("air.stomp_burst")
 def _(g):
-    # stamp down, and a ring of air blasts out along the ground
-    g.art(["......WW......",
-           "......WW......",
-           "......WW......",
-           "....WWWWWW....",
-           ".....WWWW.....",
-           "......WW......",
-           "..............",
-           "...LLLLLLLL...",
+    # a boot stamps down and a ring of air blasts out along the ground
+    g.art(["...LLLLLLLL...",
            ".LL........LL.",
-           "LL...DDDD...LL",
+           "LL..........LL",
            ".LL........LL.",
-           "...LLLLLLLL...",
-           "..............",
-           ".............."])
+           "...LLLLLLLL..."], 0, 7)
+    boot = Grid()
+    boot.art(["..M......M....",
+              "..M......M....",
+              "..............",
+              ".....WWW......",
+              ".....WWW......",
+              ".....WWW......",
+              ".....WWW......",
+              ".....WWWW.....",
+              ".....WWWWWW...",
+              ".....DDDDDD..."])
+    g.over(boot)
 
 
 @glyph("air.twister")
@@ -370,32 +366,26 @@ def _(g):
 
 @glyph("air.wind_sphere")
 def _(g):
-    # the bender inside a protective bubble of air
-    g.disc(7, 7, 5.2, "S")
-    g.ring(7, 7, 5.2, 6.4, "L")
-    g.arc(7, 7, 4.3, 195, 255, 1.0, "W")
-    g.art(["PP", "PP"], 6, 3)
-    g.art(["PPPP", ".PP.", "P..P"], 5, 5)
-    g.art([".PP.", "P..P"], 5, 7)
+    # the bender safe inside a bubble of air, an arrow about to bounce off
+    g.ring(5.5, 8.5, 4.2, 5.4, "L")
+    g.arc(5.5, 8.5, 3.5, 200, 250, 1.0, "W")
+    g.figure(3, 6)
+    g.art(["...R",
+           "R.R.",
+           "RR..",
+           "RRR."], 10, 0)
 
 
 @glyph("air.sky_tempest")
 def _(g):
-    # up high, hanging on the wind and firing blades below
-    g.art(["......PP......",
-           "......PP......",
-           "..PPPPPPPPPP..",
-           "......PP......",
-           ".....PPPP.....",
-           ".....P..P.....",
+    # high up on the wind, firing blades down in every direction
+    g.figure(4, 0)
+    g.art(["....LLLLLL....",
            "..............",
-           "....LLLLLL....",
-           "..............",
-           ".W..........W.",
-           ".WW........WW.",
-           "..WWW....WWW..",
-           "...WW....WW...",
-           ".............."])
+           "..WW......WW..",
+           ".WW...WW...WW.",
+           "WW....WW....WW",
+           "......WW......"], 0, 7)
 
 
 @glyph("air.tailwind")
@@ -441,67 +431,56 @@ def _(g):
 @glyph("water.water_spout")
 def _(g):
     # the bender riding a spinning column of water
-    g.art(["......PP......",
-           "......PP......",
-           ".....PPPP.....",
-           "......PP......",
-           ".....P..P.....",
-           "....WWWWWW....",
-           "....MLLLLM....",
-           ".....LDLL.....",
-           ".....LLDL.....",
-           ".....LDLL.....",
-           ".....LLDL.....",
-           "....LLDLLL....",
-           "..MLLLLLLLLM..",
-           "MMMMMMMMMMMMMM"])
+    g.figure(4, 0)
+    g.art(["....WWWWWW....",
+           ".....LLDD.....",
+           ".....LDDL.....",
+           "....LDDLLD....",
+           "....DDLLDD....",
+           "...LDLLDDLL...",
+           "..MLLLDDLLLM..",
+           "MMMMMMMMMMMMMM"], 0, 6)
 
 
 @glyph("water.tide_shield")
 def _(g):
     # a wall of water stopping an incoming arrow
-    g.art(["..............",
-           "...WWW........",
-           "..WMMMW.......",
-           "..MLLLM.......",
-           "..MLLLL.......",
-           "..MLLLL.......",
-           "..MLLLL..R....",
-           "..MLLLL.RRRRRR",
-           "..MLLLL..R....",
-           "..MLLLL.......",
-           "..MLLLL.......",
-           "..MLLLL.......",
-           ".MLLLLLD......",
+    g.art(["...WWWW.......",
+           "..WMMMMWW.....",
+           "..MLLLLMMW....",
+           "..MLLDL..W....",
+           "..MLLDL.......",
+           "..MLDLLL......",
+           "..MLDLLL..R...",
+           "..MLDLLL.RRRRR",
+           "..MLLDLL..R...",
+           "..MLLDLL......",
+           ".MLLLDLLL.....",
+           ".MLLLLDLL.....",
+           "MLLLLLLLLL....",
            ".............."])
 
 
 @glyph("water.water_whip")
 def _(g):
-    # a lash of water swung from the hand, cracking at the tip
-    g.line([(2.5, 10.5), (4.5, 8.5), (7, 9), (9, 7.5), (10, 4.5), (11.5, 2.5)], 2.0, "L")
-    g.line([(3, 10), (4.5, 8.5), (7, 9), (9, 7.5)], 1.0, "M")
+    # a lash of water swung from the fist, cracking at the tip
+    pts = [(2.5, 10), (4, 7.5), (6.5, 6.5), (8.5, 7.8), (10.5, 7.2), (11.8, 4.5), (12.3, 2.5)]
+    g.line(pts, 2.6, "L")
+    g.line(pts[:4], 1.0, "M")
     g.art(["PPP", "PPP", "PP."], 0, 10)
     g.art(["W.W", ".W.", "W.W"], 11, 0)
 
 
 @glyph("water.deep_freeze")
 def _(g):
-    # a figure frozen solid inside a block of ice
-    g.art(["..............",
-           ".WWWWWWWWWWWW.",
-           ".WWIIIIIIIIIL.",
-           ".WIIIIDDIIIIL.",
-           ".WIIIIDDIIIIL.",
-           ".WIIIDDDDIIIL.",
-           ".WIIIIDDIIIIL.",
-           ".WIIIIDDIIIIL.",
-           ".WIIIDIIDIIIL.",
-           ".WIIIDIIDIIIL.",
-           ".WIIIIIIIIIIL.",
-           ".WIIIIIIIIIIL.",
-           ".LLLLLLLLLLLL.",
-           ".............."])
+    # the target frozen solid inside a block of ice
+    g.rect(1, 1, 12, 12, "I")
+    g.rect(1, 1, 12, 1, "W")
+    g.rect(1, 1, 1, 12, "W")
+    g.rect(12, 2, 12, 12, "L")
+    g.rect(2, 12, 12, 12, "L")
+    g.art(["WW", "W."], 2, 2)
+    g.figure(4, 4, "D")
 
 
 @glyph("water.crashing_wave")
@@ -526,55 +505,42 @@ def _(g):
 @glyph("water.icefall")
 def _(g):
     # ice spikes smashing down onto the ground
-    g.art(["..M.......M...",
-           "..M...M...M...",
-           "......M.......",
-           ".WIL......WIL.",
-           ".WIL.WIIL.WIL.",
-           ".WIL.WIIL.WIL.",
-           "..I..WIIL..I..",
-           "..I..WIIL..I..",
-           ".....WIIL.....",
-           "......WI......",
-           "......WI......",
-           "..............",
-           "DDDDD.MM.DDDDD",
-           "DDDDDDDDDDDDDD"])
+    for cx, top, w, ln in ((2.5, 2.5, 3.6, 6), (7, 1, 4.6, 10), (11.5, 2.5, 3.6, 6)):
+        g.poly([(cx - w / 2, top), (cx + w / 2, top), (cx, top + ln)], "I")
+        g.poly([(cx - w / 2, top), (cx - 0.3, top), (cx - 0.3, top + ln)], "W")
+    g.rect(2, 0, 2, 1, "M")
+    g.rect(11, 0, 11, 1, "M")
+    g.rect(0, 12, 13, 13, "D")
+    g.art(["W....W"], 4, 11)
 
 
 @glyph("water.frost_barrage")
 def _(g):
     # a volley of ice spikes shooting out
-    g.art(["..............",
-           "......WWWWI...",
-           "..MM..IIIIIII.",
-           "......LLLLI...",
-           "..............",
-           "...WWWWI......",
-           "M..IIIIIII....",
-           "...LLLLI......",
-           "..............",
-           ".....WWWWI....",
-           ".MM..IIIIIII..",
-           ".....LLLLI....",
-           "..............",
-           ".............."])
+    for x0, y, ln in ((6, 2.5, 7.5), (3, 6.5, 9.5), (5, 10.5, 7.5)):
+        g.poly([(x0, y - 1.6), (x0 + ln, y), (x0, y + 1.6)], "I")
+        g.poly([(x0, y - 1.6), (x0 + ln, y), (x0, y)], "W")
+    g.line([(2, 2.5), (4, 2.5)], 1.0, "L")
+    g.line([(0, 6.5), (1, 6.5)], 1.0, "L")
+    g.line([(1, 10.5), (3, 10.5)], 1.0, "L")
 
+
+# ------------------------------------------------------------------------------------------------ blood
 
 @glyph("blood.puppet_master")
 def _(g):
     # a hand pulling strings tied to a figure
-    g.art(["..............",
+    g.art(["....MMMMMM....",
            "...MMMMMMMM...",
            "...MMMMMMMM...",
-           "...M.M..M.M...",
-           "...L.L..L.L...",
-           "...L..L.L.L...",
-           "...P..L...P...",
-           "...P..PP..P...",
+           "..M..M..M..M..",
+           "..L..L..L..L..",
+           "..L..L..L..L..",
+           "..P..LPPL..P..",
+           "...P.LPPL.P...",
            "....PPPPPP....",
            "......PP......",
-           "......PP......",
+           ".....PPPP.....",
            ".....P..P.....",
            ".....P..P.....",
            ".............."])
@@ -582,20 +548,20 @@ def _(g):
 
 @glyph("blood.disarm")
 def _(g):
-    # the target's sword falls out of their hand
-    g.art(["..............",
-           "........B.....",
-           "........B.....",
-           "......GGGGG...",
-           ".M......GW....",
-           ".MM.....GW....",
-           ".MM.....GW....",
-           "MMMMM...GW....",
-           ".MM.....GW....",
-           ".M......GW....",
-           "........GW....",
-           "........GW....",
-           ".........W....",
+    # the target's sword drops from their grip
+    g.art(["...G..........",
+           "...B..........",
+           "...B......MM..",
+           ".GGGGG....MM..",
+           "..GVG.....MM..",
+           "..GVG.....MM..",
+           "..GVG.....MM..",
+           "..GVG...MMMMMM",
+           "..GVG....MMMM.",
+           "..GVG.....MM..",
+           "..GVG.........",
+           "...V..........",
+           "..............",
            ".............."])
 
 
@@ -604,20 +570,17 @@ def _(g):
 @glyph("fire.ember_skin")
 def _(g):
     # standing in flames without burning
-    g.art(["..............",
-           "......PP......",
-           "..L...PP...L..",
-           ".LL..PPPP..LL.",
-           ".LML..PP..LML.",
-           "LMML..PP..LMML",
-           "LMYL.P..P.LYML",
-           "LMYML....LMYML",
-           ".LMYLLLLLLYML.",
-           ".DLMMMMMMMMLD.",
-           "..DDDDDDDDDD..",
-           "..............",
-           "..............",
-           ".............."])
+    g.art([".L..........L.",
+           ".LL.........LL",
+           "LML.........ML",
+           "LML.........ML",
+           "LMML......LMML",
+           "LMYL......LYML",
+           ".LMYL....LYML.",
+           "DLMMMMMMMMMMLD",
+           "DDLLMMMMMMLLDD",
+           ".DDDDDDDDDDDD."], 0, 2)
+    g.figure(4, 1)
 
 
 @glyph("fire.fireball")
@@ -644,45 +607,56 @@ def _(g):
     # a wide arc of fire swept by a kick
     g.arc(7, 15, 10.5, 205, 335, 2.6, "L")
     g.arc(7, 15, 10.5, 215, 325, 1.0, "M")
-    g.art(["PPP", "PPP", "PPPP", "PPPP"], 0, 9)
+    g.arc(7, 15, 7.6, 222, 318, 1.0, "D")
+    for x, y in ((3, 5), (7, 3), (11, 5)):
+        g.poly([(x - 1, y + 1.2), (x + 0.5, y - 2), (x + 1.2, y + 1.2)], "L")
 
 
 @glyph("fire.flame_guard")
 def _(g):
     # a shield of fire that sends the blow back where it came from
     g.art(["..............",
-           ".LLLLLLL......",
-           ".LMMMMML...RRR",
-           ".LMMDMML..R...",
+           ".LLLLLLL.....R",
+           ".LMMMMML....R.",
+           ".LMMDMML...R..",
+           ".LMDDMML..R...",
            ".LMDDDML.R....",
-           ".LMDWDML.R....",
-           ".LMDDDML.R....",
-           "..LMDML...R...",
-           "..LMMML....RRR",
-           "...LML....RRRR",
-           "...LML.....RR.",
-           "....L.........",
+           ".LMDWDMLR.....",
+           "..LMDML..R....",
+           "..LMMML...R...",
+           "...LML.....R.R",
+           "...LML......RR",
+           "....L......RRR",
            "..............",
            ".............."])
 
 
 @glyph("fire.rising_slash")
 def _(g):
-    # a tall blade of fire rising out of a cut in the ground
-    g.poly([(7, 0.5), (9.5, 4), (9, 7), (10, 10), (9.5, 12), (5, 12), (4.5, 9), (6, 6), (5, 3)], "L")
-    g.poly([(7.2, 3), (8.5, 6), (8, 8.5), (8.8, 11.5), (6.2, 11.5), (5.8, 9), (7, 6.5)], "M")
-    g.art(["HHHH,,,,,,HHHH", "HHHHH,,,,HHHHH"], 0, 12)
-    g.rect(5, 12, 8, 12, "W")
+    # a slash of fire rising out of a cut in the ground
+    g.line([(6, 12.5), (7, 9)], 3.4, "L")
+    g.line([(7, 9), (8.2, 5)], 2.6, "L")
+    g.line([(8.2, 5), (9, 2)], 1.8, "L")
+    g.line([(9, 2), (9.4, 0.3)], 1.0, "L")
+    g.line([(6.4, 12), (7.2, 8.5), (8.2, 5)], 1.0, "M")
+    g.rect(0, 12, 13, 13, "H")
+    g.rect(5, 12, 7, 12, "W")
+    g.rect(2, 4, 2, 7, "M")
+    g.rect(12, 6, 12, 9, "M")
 
 
 @glyph("fire.fire_slam")
 def _(g):
     # a fireball slammed into the ground bursts
-    g.disc(7, 2.5, 2.4, "L")
-    g.disc(7, 2.7, 1.3, "M")
-    g.poly([(1, 11.5), (2.5, 8), (4, 9), (5, 6.5), (7, 8), (9, 6.5), (10, 9), (11.5, 8), (13, 11.5)], "L")
-    g.poly([(3.5, 11.5), (5, 9.5), (7, 10), (9, 9.5), (10.5, 11.5)], "M")
+    g.poly([(4.6, 7), (5.5, 2.5), (6.5, 4.5), (7, 0.3), (7.5, 4.5), (8.5, 2.5), (9.4, 7)], "D")
+    g.disc(7, 7.5, 2.7, "L")
+    g.disc(7, 8, 1.6, "M")
+    g.line([(4.5, 11.5), (1, 8.5)], 1.3, "M")
+    g.line([(9.5, 11.5), (13, 8.5)], 1.3, "M")
+    g.line([(3.5, 11.5), (0.5, 11.5)], 1.0, "L")
+    g.line([(10.5, 11.5), (13.5, 11.5)], 1.0, "L")
     g.rect(0, 12, 13, 13, "H")
+    g.rect(5, 11, 8, 11, "W")
 
 
 @glyph("fire.fire_daggers")
@@ -717,35 +691,34 @@ def _(g):
 
 @glyph("lightning.redirect")
 def _(g):
-    # lightning caught, bent around and sent away
-    g.line([(0.5, 1), (3, 3.5), (2, 5), (4.5, 7.5)], 1.8, "L")
-    g.arc(7.5, 7.5, 3.2, 180, 360, 1.8, "W")
-    g.line([(10.7, 7.5), (11.5, 4)], 1.8, "W")
-    g.art(["...W..", "..WWW.", ".WWWWW"], 8, 0)
+    # lightning caught, bent around and sent back up
+    g.line([(1, 0.5), (3.5, 3.5), (1.8, 5), (4, 8)], 1.8, "L")
+    g.arc(7, 8, 3, 180, 360, 1.8, "W")
+    g.line([(10, 8), (10, 4.5)], 1.8, "W")
+    g.poly([(7.4, 5.2), (10, 1.3), (12.6, 5.2)], "W")
 
 
 # ------------------------------------------------------------------------------------------------ earth
 
 @glyph("earth.grounded")
 def _(g):
-    # a figure inside solid rock, unharmed
-    g.art(["..............",
-           ".....PPPP.....",
-           ".....PPPP.....",
-           "..............",
+    # a figure stuck inside solid rock, and fine
+    g.art(["..........E...",
+           "...........E.E",
+           "............E."])
+    g.art(["WWWWWWWWWWWWWW",
            "MMMMMMMMMMMMMM",
-           "MLMMPPPPPPMMLM",
-           "MMMMMPPPPMMMMM",
-           "DDDDDDPPDDDDDD",
-           "MMMMMMPPMMMMMM",
-           "MLMMMPMMPMMMLM",
-           "MMMMMPMMPMMMMM",
-           "DDDDDDDDDDDDDD",
-           "MMMMLMMMMMLMMM",
-           "MMMMMMMMMMMMMM"])
-    g.art(["PP", "PP"], 6, 1)
-    g.art(["_", "_"], 5, 1)
-    g.art(["_", "_"], 8, 1)
+           "MLMMMMMMMMMMLM",
+           "DDDMMMMMMMMDDD",
+           "MMMMMMMMMMMMMM",
+           "MMLMMMMMMMMLMM",
+           "DDDDMMMMMMDDDD",
+           "MMMMMMMMMMMMMM",
+           "MLMMMMMMMMMMMM",
+           "MMMMMMMMMMMMLM"], 0, 4)
+    fig = Grid()
+    fig.figure(4, 6)
+    g.over(fig)
 
 
 @glyph("earth.stone_wall")
@@ -771,12 +744,12 @@ def _(g):
 def _(g):
     # a boulder hurled through the air
     g.disc(9.5, 5.5, 3.6, "M")
-    g.disc(10.2, 6.2, 2.6, "L")
-    g.disc(10.4, 5.9, 1.6, "M")
+    g._each(lambda x, y: (x - 9.5) ** 2 + (y - 5.5) ** 2 <= 3.6 ** 2 and (x - 9.5) + (y - 5.5) > 1.6, "L")
     g.art(["WW", "W."], 7, 3)
-    g.line([(1, 9.5), (4.5, 6.5)], 1.0, "W")
-    g.line([(2.5, 12.5), (6, 9.5)], 1.0, "W")
-    g.rect(0, 13, 4, 13, "D")
+    g.line([(1, 3.5), (4.5, 3.5)], 1.0, "W")
+    g.line([(0, 6.5), (4.5, 6.5)], 1.0, "W")
+    g.line([(1.5, 9.5), (5, 9.5)], 1.0, "W")
+    g.rect(0, 13, 13, 13, "D")
 
 
 @glyph("earth.rising_pillar")
@@ -822,15 +795,15 @@ def _(g):
     # a fist of stone punching
     g.art(["..............",
            "..............",
-           "....MMMMM.....",
-           "...MWWWWWM....",
-           "LLLMMMMMMMM.W.",
-           "LLLDDDDDDDM...",
-           "LLLMMMMMMMM.WW",
-           "LLLDDDDDDDM...",
-           "LLLMMMMMMMM.W.",
-           "...MLLLLLLM...",
-           "....LLLLLL....",
+           "....MMMMMM....",
+           "...MWWWWWWM...",
+           "LLLMDDDDDD..W.",
+           "LLLMMMMMMMM...",
+           "LLLMDDDDDD..WW",
+           "LLLWWWWWMMM...",
+           "LLLWWWWWDD..W.",
+           "...MMMMMMMM...",
+           "....MMMMMM....",
            "..............",
            "..............",
            ".............."])
@@ -839,45 +812,49 @@ def _(g):
 @glyph("earth.dust_veil")
 def _(g):
     # a dust cloud nobody can see through
-    g.disc(4, 8, 3.6, "M")
-    g.disc(8.5, 6, 4.4, "M")
-    g.disc(10.5, 9, 3.2, "M")
-    g.rect(1, 9, 12, 11, "M")
-    g.art(["....WWWW....",
-           "..WWWKKWWW..",
-           "..WWWKKWWW..",
-           "....WWWW...."], 1, 6)
-    g.line([(2, 12), (12, 2)], 1.6, "R")
+    g.disc(3.5, 9, 3.3, "M")
+    g.disc(7, 6.5, 4.4, "M")
+    g.disc(10.5, 9, 3.3, "M")
+    g.rect(1, 9, 12, 12, "M")
+    g.rect(1, 11, 12, 12, "L")
+    eye = Grid()
+    eye.art(["....VVVVVV....",
+             "..VVVVKKVVVV..",
+             "..VVVVKKVVVV..",
+             "....VVVVVV...."], 0, 5)
+    g.over(eye)
+    slash = Grid()
+    slash.line([(2.5, 11.5), (11.5, 2.5)], 1.5, "R")
+    g.over(slash)
 
 
 @glyph("earth.sky_crash")
 def _(g):
     # a huge boulder falling from the sky onto the ground
-    g.disc(7, 5.5, 4.4, "M")
-    g.disc(7.8, 6.3, 3.2, "L")
-    g.disc(7.4, 5.6, 2.2, "M")
-    g.art(["WW", "W."], 4, 2)
-    g.art(["D.D...D...D.D", "DDDD.D.D.DDDD"], 0, 12)
-    g.art(["L.....L", "L.....L"], 3, 0)
+    g.disc(7, 7.3, 4.4, "M")
+    g._each(lambda x, y: (x - 7) ** 2 + (y - 7.3) ** 2 <= 4.4 ** 2 and (x - 7) + (y - 7.3) > 2.2, "L")
+    g.art(["WW", "W."], 4, 4)
+    g.rect(3, 0, 3, 2, "W")
+    g.rect(7, 0, 7, 1, "W")
+    g.rect(11, 0, 11, 2, "W")
+    g.rect(0, 12, 13, 13, "D")
+    g.art(["L............L", "LL..........LL"], 0, 9)
 
 
 @glyph("earth.earth_wave")
 def _(g):
     # the bender riding a rolling wave of earth
-    g.art(["..............",
-           "......PP......",
-           "......PP......",
-           ".....PPPP.....",
-           "......PP......",
-           ".....P..P.....",
-           "....MMMMMM....",
-           "...MMMMMMMMW..",
-           "..MLMMDMMMMMW.",
-           ".MLLMMMDMMMLM.",
-           "MLLDLMMMDMLLM.",
-           "LLDLLLMMMDLLLM",
-           "DDDDDDDDDDDDDD",
-           ".............."])
+    g.figure(4, 0)
+    g.art(["WWW...........",
+           "..............",
+           ".WWW.........."], 0, 2)
+    g.art([".....MMMMMW...",
+           "....MMMMMMMW..",
+           "...LMMDMMMMMW.",
+           "..LLMMMDMMMMM.",
+           ".LLDLMMMDMMML.",
+           "LLDLLLMMMDMLL.",
+           "DDDDDDDDDDDDDD"], 0, 6)
 
 
 # ------------------------------------------------------------------------------------------------ avatar
@@ -885,13 +862,20 @@ def _(g):
 @glyph("avatar.avatar_state")
 def _(g):
     # eyes blazing with light, the four elements around
-    g.disc(7, 7.5, 5.2, "S")
-    g.art(["WWW..WWW"], 3, 6)
-    g.art(["LLL..LLL"], 3, 7)
-    g.rect(0, 0, 1, 1, "a")
-    g.rect(12, 0, 13, 1, "w")
-    g.rect(0, 12, 1, 13, "f")
-    g.rect(12, 12, 13, 13, "e")
+    g.art(["aa....LL....ww",
+           "aa.L..LL..L.ww",
+           "....L....L....",
+           ".....SSSS.....",
+           "....SSSSSS....",
+           "...SSSSSSSS...",
+           "LLLVVVSSVVVLLL",
+           "...SSSSSSSS...",
+           "....SSSSSS....",
+           ".....SSSS.....",
+           "...SSSSSSSS...",
+           "..SSSSSSSSSS..",
+           "ff.SSSSSSSS.ee",
+           "ff.SSSSSSSS.ee"])
 
 
 def group_of(ability_id: str) -> str:
