@@ -116,7 +116,7 @@ About one in ten firebenders is born with **blue fire**.
 | Sky Crash | Tap: drop a boulder from the sky on your target |
 | Earth Wave | Toggle: ride a wave of earth |
 
-Earth raised by bending is temporary: it goes back when you let go.
+Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined.
 
 ### Sub-bending
 
@@ -125,7 +125,7 @@ Earth raised by bending is temporary: it goes back when you let go.
 
 ### The Avatar
 
-The Avatar builds a path through all four elements in the skill tree: slot 1 decides the **main element** (its abilities deal more damage and only its passive applies), and slots 2–7 are permanent choices between abilities of the other elements. The Avatar owns the advantage of its main element (the moon for water, the sun for fire) and can learn **one** extra advantage.
+The Avatar builds a path through all four elements in the skill tree: slot 1 decides the **main element** (its abilities deal more damage and only its passive applies), and slots 2–7 are permanent choices between abilities of the other elements. The Avatar owns the advantage of its main element (the moon for water, the sun for fire) and, once the main element is chosen, can learn **one** extra advantage.
 
 **Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, glowing eyes, a shockwave, stronger and brighter bending for three minutes. It then needs five Minecraft days to recover.
 
@@ -154,7 +154,7 @@ Visiting all four earns *Grand Tour*. Operators can use `/locate structure avata
 
 **Meditate** by sneaking while standing still (outside fighting mode) for a second: you sit down cross-legged. A ring under the crosshair shows progress at special places.
 
-An Avatar who meditates on the oasis island for 10 seconds is offered a way into the **Spirit World**: a short timing game (press Space when the moonlight is inside the glow, three times in a row). The Spirit World is a floating island in a glowing haze, with the spirit forms of **Tui and La**. Right click one to talk: if you carry an extra advantage (the moon's blessing or the sun's fire), they offer **bloodbending** in exchange for it. Your main element's own advantage and your passives are never taken.
+An Avatar who meditates on the oasis island for 10 seconds is offered a way into the **Spirit World**: a short timing game (press Space when the moonlight is inside the glow, three times in a row). The Spirit World is a floating island in a glowing haze, with the spirit forms of **Tui and La**. Right click one to talk: if you carry an extra advantage (the moon's blessing or the sun's fire), they offer **bloodbending** in exchange for it. The trade is final: the extra advantage can never be learned again. Your main element's own advantage and your passives are never taken.
 
 To leave, choose "Return to the oasis" in the dialogue or meditate for 10 seconds anywhere on the island. Falling off the island, logging out or dying never leaves you stuck: you are caught, brought back out on your next join, or respawn normally.
 
@@ -162,7 +162,7 @@ To leave, choose "Return to the oasis" in the dialogue or meditate for 10 second
 
 ## Hostile benders
 
-Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. They target players only. Spawn eggs are in the creative menu.
+Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. Their bending hits deal 60 % of a player's (`npc.damageMultiplier`). They target players only and keep looking for one who hides for 20 seconds. Spawn eggs are in the creative menu.
 
 ---
 
@@ -200,7 +200,7 @@ Sections: `client` (effect quality, mod volume, particle limits, HUD), `input`, 
 
 Two settings live in data-pack files instead, because the game reads them while generating the world: structure spacing (`data/avatarbending/worldgen/structure_set/`) and chest loot (`data/avatarbending/loot_table/chests/`).
 
-**Block damage**: bending only breaks or changes blocks when the game rule `mobGriefing` is on and `world.bendingGriefing` is true. It never breaks containers or unbreakable blocks, and large jobs are spread over several ticks.
+**Block damage**: bending only breaks or changes blocks when the game rule `mobGriefing` is on and `world.bendingGriefing` is true. It never breaks containers or unbreakable blocks, never changes anything in the Spirit World, and large jobs are spread over several ticks.
 
 The mod volume is an extra "Avatar Bending" slider in Music & Sounds.
 
@@ -209,7 +209,7 @@ The mod volume is an extra "Avatar Bending" slider in Music & Sounds.
 ## Testing
 
 - `TESTING.md` lists what to check in game, phase by phase, with two-player checks and an animation review.
-- Every push builds on GitHub Actions and then starts a **dedicated 26.3 server** with the mod (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`), which checks that the data pack loads (dimension, biome, structures, loot tables, advancements), builds the Spirit World island, places all structure templates, lets every hostile bender variant fight a target, runs **every ability for real** (normal, full-moon and noon variants) and checks that nothing is left behind (effect entities, temporary blocks and lights, running abilities). The build fails if anything goes wrong.
+- Every push builds on GitHub Actions and then starts a **dedicated 26.3 server** with the mod (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`), which checks that the data pack loads (dimension, biome, structures, loot tables, advancements), builds the Spirit World island, places all structure templates, lets every hostile bender variant fight a target, runs **every ability for real** (normal, full-moon and noon variants; the ranged attacks must hurt a target 10 blocks ahead) and checks that nothing is left behind (effect entities, temporary blocks and lights, running abilities). The build fails if anything goes wrong.
 
 ## Building
 

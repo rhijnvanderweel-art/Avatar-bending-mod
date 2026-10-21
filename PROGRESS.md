@@ -488,3 +488,41 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The Northern Water Tribe also generates in snowy taiga (not snowy slopes, where an ice town would sit on a mountainside), and the Fire Temple in desert (not stony peaks).
 - Fire Nation soldiers spawn inside the Fire Temple instead of at a raised weight in the whole biome.
 - Leaving the Spirit World by meditating, and the trade's second confirmation, are additions (the spec only says leaving returns to the oasis).
+
+## Phase 12 — Review, gameplay test, balance, performance, polish
+
+**Done** (build, server smoke test and gameplay test green on GitHub Actions; download the `avatarbending-jar` artifact from the latest run)
+
+- **CI gameplay test**: after the smoke test, the server plays the mod by itself for about a minute (game time at 5x speed, in arenas built in the Spirit World):
+  - **Fights**: each hostile bender variant gets a sturdy, motionless iron golem as its target for 30 s and must hurt it. The log shows every 5 s what each NPC is doing (its move, toggle, distance and stamina).
+  - **Every ability**: every implemented ability is started for real by an NPC caster facing a golem 10 blocks away, then driven like a player would (holds released, charges let go, toggles used and put away, Boulder Throw clicked), first normally, then the full-moon, noon and sub-element variants. The caster is rested before every run. The log shows each run's length, why it ended and the damage dealt; the ranged attacks must hurt the golem.
+  - **Leftovers**: no effect entities, temporary blocks or lights left behind, no ability still running.
+- **Bugs the gameplay test found**: hostile benders crashed the server as soon as they got a target (the combat goal was built before the NPC's bender existed); hostile benders with Fire Daggers or Stone Fists out stopped just outside their own strike reach and never swung (they now close in, and reach counts the target's size); full-moon variants in a long fight ended at once because burn-out and stamina carried over (test-side).
+- **Whole-mod review**: six read-only reviews (ability framework; air, fire and lightning; earth, water and blood; Avatar, NPCs, items and the Spirit World; client rendering and effects; client UI, input and network), about 65 findings, each traced in the code; all fixed except one (see known issues). The main ones:
+  - **Exploits**: an avatar could learn the moon before choosing a main element and trade it away for free bloodbending; a traded advantage could be learned again; firebending scrolls could be farmed by stashing them and meditating again; a charge ability drained during the charge fired for free; Redirect's stun could be skipped by leaving fighting mode; spectators and dead players could bend with a modified client.
+  - **World safety**: removing a temporary block deleted whatever stood there by then (a block a player built after an explosion or a melt); players could mine temporary blocks (decision 40 says they cannot); fire melting Deep Freeze ice left a stale record and put water in the Nether; Rising Pillar pushed its rider into a low ceiling and dropped them to their death when it crumbled with griefing off; Sky Crash did nothing under any ceiling; Crescent Kick flew through walls it was not allowed to cut; bending and items could still change the Spirit World island.
+  - **Combat**: projectiles hit players behind walls (and wide blades round corners); bending hit the caster's own horse; Stomp Burst pushed players whose damage was refused (no PvP, team mates, shields); a frozen bender's attacks already in flight did no damage; Tailwind's speed change could stay on after a dimension change; two Wind Spheres on one holder broke each other; Deep Freeze could ice over a diver; covered water counted as a visible source.
+  - **Progress and state**: changing element left the sub-element hotbar active, so the main hotbar did nothing; leaving the End through the exit portal ended the Avatar State; a refused hotbar edit left the client showing its own guess; a hand-edited key name crashed the client every tick; logging out on a Crashing Wave dropped you from the air on the next join; hostile benders forgot a hiding player after 3 s; the meditation stillness check could be skipped by holding sneak through a teleport; the Spirit dialogue could hang on "trading…" while the fish swam out of range.
+  - **Client**: a replaced animation dipped to the vanilla pose for a few ticks between start / loop / end and between combo strikes (now a crossfade); frozen creatures lost their bending pose a second into the freeze; loop sounds were never forgotten (a slow leak holding old levels) and never restarted after a sound reload; Frost Barrage spikes stuttered on old worlds (float game time) and jumped when their bender turned; instant-use items (pearls, splash potions, rods, buckets, flint and steel, eyes of ender, spawn eggs, scrolls) bent instead of being used in fighting mode; hotbar keys were swallowed for spectators and even when the ability slots were rebound elsewhere.
+  - **Memory**: per-creature maps (animations, fall guards, holds, the fireball's fist, frozen poses) now forget creatures that despawn or unload.
+- **Balance** (decisions 83, 84): hostile benders deal 60 % of a player's bending damage (`npc.damageMultiplier`; bending ignores armour). Fire Daggers and Stone Fists strike at most every 10 ticks (the swing's length): about 8 to 9 damage per second over a combo instead of about 14. Staff Slash's cooldown is 24 ticks instead of 14 (it out-damaged every base attack). In the gameplay test's 30 s fights the fire and earth benders now deal about 90 to 110 damage to a motionless target, water about 55, air about 25 (air spends its stamina on Vortex Beam).
+- **Performance**: config values are resolved once and cached (they were split and looked up every frame); the water source search (a cube of 117,649 blocks, twice per water ability start) only reads chunk sections that hold water and is cached per tick; effect particles of far away water and earth effects and gliders are skipped; the animation sampling allocates less per frame.
+- **Polish**: the crossfades and frozen poses above; Fire Dagger slashes keep their arc at every particle quality; bolts, rings and chunks from before a dimension change no longer show in the new one.
+- **README** for the finished mod (install, controls, every element and ability, sub-bending, the Avatar, items, places, the Spirit World, hostile benders, achievements, commands, configuration, testing, building).
+
+**Animations:** the crossfade between animations and the frozen pose for the whole freeze — implemented, not visually verified. No new animation files.
+
+**Sounds:** no new sounds. Loop sounds restarting after a sound reload and starting silently at volume 0 — implemented, not heard.
+
+**Not done / known issues**
+
+- The mod has still not been played in a client. Everything the server does is now exercised by the CI gameplay test, but every animation, effect, sound and screen is "implemented, not visually verified / not heard".
+- **Endermen can pick up a temporary dirt block** from a Stone Wall raised from dirt or grass (with `mobGriefing` on). Fabric has no event for the enderman's block taking, and a mixin into its goal could not be checked against 26.3 here.
+- A hostile bender given Sky Tempest in the config whose chunk unloads mid-hover is saved without gravity (NPCs do not have Sky Tempest by default).
+- The client effect code still scans the rendered entity list once per effect family per tick; each check is cheap, so it was kept.
+- Structure spacing and the balance numbers are tuned from the code and the gameplay test, not from playing.
+
+**Deviations**
+
+- The Spirit World forbids using any item on a block (not only placing blocks): lighting, stripping, tilling, flattening and spawn eggs could all change the shared island, which only repairs its pond.
+- The extra fire-lands weight for Fire Nation soldiers is off by default (`npc.spawnWeight.soldierFireLands` 0), matching Phase 11's "soldiers spawn inside the Fire Temple"; it was still on.

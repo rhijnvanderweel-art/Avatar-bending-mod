@@ -404,7 +404,7 @@ Setup: creative world with cheats, a new world (structures only appear in newly 
 - [ ] **Safety**: jump off the island: you are caught and put back ("The spirits catch you …"), no fall damage. Try to break or place a block (survival): nothing happens; a water bucket does nothing. Log out on the island and log back in: you are back at the oasis. Die there (`/kill @s`): you respawn at your normal spawn point.
 - [ ] **Leaving**: meditate 10 s anywhere on the island (moon ring, "Waking up"): you wake up at the oasis where you meditated. `/bending debug spiritworld enter` / `leave` work from anywhere (leave returns to where you entered).
 - [ ] **Dialogue**: right click a spirit fish: the box at the bottom, portrait and name, letters appearing one by one with blips (Tui lower, La higher), the two take turns starting with the one you clicked; Space skips to the end of a line, then the next; options hover/click sounds.
-  - With the moon (or the sun) learned: the offer names "the moon's blessing" (or "the sun's fire"); Accept → "Yes, make the trade" → pulse, choir, red threads, "It is done …"; the sub-element bar now has bloodbending (usable at full moon: `/bending debug moon force`); the moon advantage is gone (look at the oasis again: the ring fills again and it can be learned again — one extra at a time); a water-main avatar keeps their own moon; "A Fair Trade".
+  - With the moon (or the sun) learned: the offer names "the moon's blessing" (or "the sun's fire"); Accept → "Yes, make the trade" → pulse, choir, red threads, "It is done …"; the sub-element bar now has bloodbending (usable at full moon: `/bending debug moon force`); the moon advantage is gone for good (look at the oasis again: "You gave your extra advantage to the spirits. It does not come back."); a water-main avatar keeps their own moon; "A Fair Trade".
   - Without an extra advantage: "You come with empty hands …", no trade option.
   - Already a bloodbender: "The water inside living things already answers you." Not the avatar (`/element @s water`, then `/bending debug spiritworld enter`): "You are not the Avatar …".
 - [ ] **Hama's village**: four houses around a well, Hama's dark house up the terrace with cobwebs and candles; her chest always holds the bloodbending scroll.
@@ -423,3 +423,47 @@ Setup: creative world with cheats, a new world (structures only appear in newly 
 
 - `common/meditate`: the body sinks into a seated pose with the hips just above the ground (no crouch lean, the back straight), legs pointing forward and crossing in front, both forearms reaching forward and in so the hands meet in the lap; a slow breath every 4 s (the body and arms rise and fall a little); the head follows the view. Blends in over half a second from the sneak pose and back out when standing up.
 - Tui and La: the body sways a little, the tail and tail fin swing behind it in a wave, the side fins flap gently, the fish rolls a little as it turns along the circle; the spirit fish glow and the halo pulses slowly.
+
+## Phase 12 — Review fixes, balance and polish
+
+Setup: creative world with cheats unless a step says survival. Most steps re-check a fix from the Phase 12 review; the phase entry in PROGRESS.md explains each one.
+
+- [ ] **Charge without stamina**: start charging Gale Slash with a little more stamina than its minimum, turn on Air Scooter and let its upkeep drain you while you keep charging; release: the charge fizzles (no blade), no free attack.
+- [ ] **Spectators**: in fighting mode with Stone Fists out, `/gamemode spectator`: the fists end, the number keys 1–9 open the spectator menu again, nothing bends.
+- [ ] **Instant-use items in fighting mode** (survival): with an ender pearl, a splash potion, a snowball, a fishing rod, a water bucket, flint and steel and a spawn egg in hand, right click throws, casts, pours, lights and spawns as normal instead of bending. Food, bow and shield still work; an empty hand or a stick bends.
+- [ ] **Rebound slots**: in the skill tree's keys tab bind the slots to Z, X, C …; in fighting mode the number keys switch the held item again.
+- [ ] **Avatar extra advantage**: a new avatar (`/element @s avatar`) looks at the oasis for 30 s before choosing slot 1: "The moon is silent. Choose your main element first." After choosing a main element: the moon is learned. Trade it to Tui and La; then look at the oasis again: "You gave your extra advantage to the spirits. It does not come back."; a firebending scroll says the same. With Fire 8 chosen and the moon learned, meditating at the temple at noon: "The flames stay low. You already learned an extra advantage." (no scroll).
+- [ ] **One scroll a day**: avatar with Fire 8 and no extra advantage, noon forced: meditate on the temple mat, get the scroll, put it in a chest, meditate again: "The temple gave you its scroll today. Come back another day."; after a game day (`/time add 24000`, noon forced again) a new one appears.
+- [ ] **Temporary blocks** (survival, `mobGriefing` on): a Stone Wall cannot be mined (no cracks finish, nothing breaks). Blow a hole in it with TNT, place a block of your own in the hole, release the wall: your block stays.
+- [ ] **Rising Pillar**: in a room 4 blocks high the pillar stops with two blocks of head room under the ceiling (you are never pushed into it). With `/gamerule mobGriefing false` rise 30 blocks and let go: the pillar crumbles under you and you land without damage.
+- [ ] **Sky Crash in a cave** (or the Nether): the boulder falls from just under the ceiling and lands on the target ring.
+- [ ] **Walls stop projectiles**: a villager (or B) right behind a one-block wall is not hit by Gust, Gale Slash, Fireball or Crescent Kick aimed at the wall; with `mobGriefing false` Crescent Kick stops at the first wall.
+- [ ] **Own mount**: riding a horse, Gust, Gale Slash, Fire Slam, Flame Stream, Lightning Strike, Vortex Beam and Stomp Burst never hurt or push the horse.
+- [ ] **Redirect**: tap Redirect and press R (fighting mode off) before the window ends: you are stunned anyway.
+- [ ] **Tailwind across dimensions**: stand in your own Tailwind running with the wind (faster), go through a Nether portal: your speed is normal on the other side.
+- [ ] **Wind Sphere**: airbender B has a sphere up; A gives B a sphere: B's own one ends (pop sound), A's protects B; when A's ends, B has no invisible sphere left.
+- [ ] **Fire in the Nether**: Fireball at ice placed in the Nether: the ice is gone, no water appears.
+- [ ] **Deep Freeze over a diver**: someone swimming 2 blocks under the surface: the surface above them stays open water.
+- [ ] **Spirit World island** (survival): Fire Slam, Crescent Kick and Earth Wave change no blocks; flint and steel, an axe on a log, a hoe or a shovel on grass, a spawn egg on the ground do nothing.
+- [ ] **Hostile benders**: a fire bender and an earth bender with their daggers / fists out walk up to you and strike (they no longer hover just out of reach). Hide behind a wall: they keep looking for you for about 20 s.
+- [ ] **End exit**: in the Avatar State, enter the End's exit portal (after the credits): the Avatar State goes on, its timer under the medallion keeps counting.
+- [ ] **Element change**: a firebender with the lightning bar selected gets `/element @s air`: the main bar is active and the air abilities work at once.
+- [ ] **Logout on a wave**: log out while riding a Crashing Wave, log back in: you stand on the ground below, no fall damage.
+- [ ] **Loop sounds**: set the Avatar Bending volume to 0, start a Twister, raise the volume while it runs: its roar is heard. Press F3+T during an Air Scooter ride: the scooter's sound comes back.
+- [ ] **Balance feel**: Fire Daggers and Stone Fists combos swing at a steady rhythm, each swing seen to its end; a hostile fire bender's daggers hurt about as much as a zombie on hard.
+
+**2 players**
+
+- [ ] A on a horse, B next to the horse: A's Gust and Fire Slam hit B, never the horse.
+- [ ] B crouches right behind a one-block wall: A's Fireball and Gale Slash hit the wall, not B.
+- [ ] A raises a Stone Wall: B cannot mine it.
+- [ ] A and B both start Staff Slash at the same moment: each blade leans the way its own swing goes.
+- [ ] B watches A chain Flame Stream (start, loop, end) and a Fire Daggers combo: the arms never drop to the walking pose in between.
+- [ ] A freezes a creature mid-fireball (Deep Freeze): B sees it hold the throwing pose for the whole freeze, not snap back after a second.
+
+**Animation review** (third person, front, side and back; `/bending debug slowmo 0.25`)
+
+- Chains on one channel (any `*_start` → `*_loop` → `*_end`, every combo strike to the next): the new pose blends over the old one; bones only the old animation moved ease back to the walking pose as the new one comes in; nothing drops to the vanilla pose for a frame.
+- Full-body after upper-body (e.g. Sky Tempest after Fireball) and back: the lower body eases in and out instead of snapping.
+- A creature frozen mid-animation keeps that frame (arms, legs, head) for the whole freeze and takes up its normal pose when the ice breaks.
+- Frost Barrage spikes circle smoothly around the bender even in an old world (`/time add` a few million ticks first), and turn with the bender without jumping.

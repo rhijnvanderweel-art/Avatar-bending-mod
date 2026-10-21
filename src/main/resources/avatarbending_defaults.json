@@ -310,7 +310,7 @@
       },
       "staff_slash": {
         "_comment": "Wind staff, weapon mode: right click on the base slot with the staff in hand (fighting mode) throws a long blade of air instead of Gust. Short cooldown, long range, good knockback. Range is before the staff's air range bonus.",
-        "cooldown": 14,
+        "cooldown": 24,
         "staminaCost": 6.0,
         "damage": 5.0,
         "width": 2.4,
@@ -614,7 +614,7 @@
         "knockback": 0.45,
         "finisherKnockback": 1.0,
         "igniteSeconds": 3.0,
-        "strikeTicks": 7,
+        "strikeTicks": 10,
         "comboResetTicks": 26,
         "maxTicks": 1200
       },
@@ -740,7 +740,7 @@
         "knockback": 0.55,
         "finisherKnockback": 0.6,
         "finisherKnockbackUp": 0.6,
-        "strikeTicks": 7,
+        "strikeTicks": 10,
         "comboResetTicks": 26,
         "blockReduction": 0.7,
         "blockStaminaPerTick": 0.15,
