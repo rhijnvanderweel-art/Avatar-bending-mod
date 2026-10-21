@@ -89,7 +89,7 @@ public final class IrohDialogue {
 		if (EvilMeter.band(p) != EvilMeter.Band.CALM) return TROUBLED;
 		iroh.giveScroll();
 		ItemStack scroll = new ItemStack(ModItems.LIGHTNING_SCROLL);
-		if (!p.getInventory().add(scroll)) p.drop(scroll, false);
+		if (!p.getInventory().add(scroll)) p.spawnAtLocation(p.level(), scroll);
 		BendingSounds.play(p, "npc.iroh.gift");
 		return GIFT;
 	}

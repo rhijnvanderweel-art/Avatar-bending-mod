@@ -74,6 +74,7 @@ public final class PartsStructure extends Structure {
 			int ox = cx + centre.getX() - localCentre.getX();
 			int oz = cz + centre.getZ() - localCentre.getZ();
 			if (part.mode() == Part.Mode.GROUND) {
+				// its height comes later, column by column; its box only needs to be near the ground (set below)
 				ground.add(new Placed(part, rotation, new BlockPos(ox, 0, oz)));
 				continue;
 			}
@@ -91,10 +92,13 @@ public final class PartsStructure extends Structure {
 					context.heightAccessor(), context.randomState());
 		}
 		var templates = context.structureTemplateManager();
+		int groundY = centreY;
 		return Optional.of(new GenerationStub(new BlockPos(cx, centreY, cz), builder -> {
 			// buildings and natural parts first: the ground parts then follow the reshaped ground
 			for (Placed p : rigid) builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin()));
-			for (Placed p : ground) builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin()));
+			for (Placed p : ground) {
+				builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin().atY(groundY - p.part().ground())));
+			}
 		}));
 	}
 

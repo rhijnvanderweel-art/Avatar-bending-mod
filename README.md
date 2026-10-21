@@ -143,12 +143,14 @@ The Avatar builds a path through all four elements in the skill tree: slot 1 dec
 
 | Structure | Where | What is there |
 |---|---|---|
-| **Fire Temple** | Badlands, savanna plateaus, deserts | A pagoda at the foot of a volcano. An Avatar who chose Fire 8 and meditates on the temple's mat at noon for 20 seconds receives the **firebending scroll** (the sun advantage). Fire Nation soldiers guard it. |
-| **Northern Water Tribe** | Snowy plains, ice spikes, snowy taiga | An ice town with walls, ice houses and the palace with the **spirit oasis**, where Tui and La circle in the pond. An Avatar who looks at the oasis for 30 seconds without moving learns the **moon advantage**. |
-| **Hama's village** | Swamps, plains, taiga | Small houses and Hama's lonely house with a chest holding the **bloodbending scroll**. |
-| **Iroh's tea camp** | Cherry groves | A tent and a tea table; its chest has a 30 % chance of the **lightning scroll**. |
+| **Fire Temple** | Badlands, savanna plateaus, deserts | A pagoda at the foot of a volcano, both sitting naturally on the land. At noon a beam of sunlight falls through a hidden shaft in the roof onto the meditation mat. An Avatar who chose Fire 8 and meditates there at noon for 20 seconds receives the **firebending scroll** (the sun advantage). Fire Nation soldiers guard it. |
+| **Northern Water Tribe** | Snowy plains, ice spikes, snowy taiga | An ice town whose walls follow the hills, with ice houses, a canal and the great tiered ice palace around the **spirit oasis**, where Tui and La circle in the pond. Peaceful **Water Tribe benders** live there (they fight back if you attack one). An Avatar who looks at the oasis for 30 seconds without moving learns the **moon advantage**. |
+| **Hama's village** | Swamps, plains, taiga | Small houses and, set apart, Hama's house. **Hama** herself lives there: she waterbends and bloodbends (at any time of night or day) and attacks whoever comes. Defeat her for **Hama's Key**, which opens her **locked chest** with the **bloodbending scroll**. Break the chest instead and everything in it is lost. |
+| **Iroh's tea camp** | Cherry groves | A tent and a tea table, and **Iroh**. Right click him to talk: he offers tea, and gives his **lightning scroll** to a calm fire bender who mastered fire — once; after that he has none to give, whoever asks. If your **evil meter** is high (you killed villagers, peaceful benders, pets, players...), he attacks you instead, with fire and lightning, and you only get the scroll by defeating him. |
 
 Visiting all four earns *Grand Tour*. Operators can use `/locate structure avatarbending:fire_temple` (also `northern_water_tribe`, `hamas_village`, `irohs_tea_camp`).
+
+**The evil meter.** Every player has one. Killing those who did you no harm raises it: a villager or wandering trader 3 points, a peaceful Water Tribe bender 4, someone's pet 2, another player 2, a golem 1, any other bender 1, Iroh himself 6 (Hama: nothing). It fades by 1 point every game day. Below 5 Iroh greets you warmly; from 5 he is wary and keeps his scroll from you; from 10 he attacks you on sight. Operators: `/bending debug evil` shows it, `/bending debug evil set <n>` sets it.
 
 ### Meditation and the Spirit World
 

@@ -501,3 +501,29 @@ Setup: creative world with cheats; `/element @s <element>` and `/bending debug u
 - `fire/fire_daggers_*` (guard, start, end, three combo strikes): see the Fire Daggers step above; the guard and strikes should match the quality of Stone Fists.
 - Water Spout forming: the swirl opens, the column grows from the water with the rider on top, no jump at the end of the rise.
 - Stone Wall push uses `earth/boulder_throw` (a forward shove); the bridge uses `earth/stone_wall_start` and `earth/stone_wall_end` (both palms lift the stone, then lower).
+
+## Requests round 2 (Hama, Iroh, structures)
+
+Setup: creative world with cheats. `/locate structure avatarbending:<name>` finds each structure; `/place structure avatarbending:<name>` puts one where you stand (the ground there is reshaped the same way; on ground too steep for it the command fails, like in world generation).
+
+- [ ] **Structures sit on the land**: find (or `/place`) each of the four on hilly ground. No big flat platform: every building stands at its own height with a short earth bank or a cut into the slope around it (about 6 blocks), paths and the ice wall run up and down with the hills, the volcano's flanks run into the ground. Nothing floats, no doorway is buried.
+- [ ] **Water Tribe palace**: a grand tiered ice palace with a broad staircase, columns, arched windows and moon/wave ornaments; inside, the spirit oasis with Tui and La still works (look at it 30 s as an Avatar: moon advantage; meditate on it: the Spirit World).
+- [ ] **Peaceful tribe benders**: six walk around the town and stay there; they do not attack you; right click one: a greeting in chat. Hit one: it and the tribe benders around fight back; after you run off they calm down. On Peaceful they stay.
+- [ ] **Hama**: walk up to her house: she says a line in chat and attacks with water and bloodbending (also by day). Puppet Master drags you towards her, then she is briefly worn out. Below a third of her health she shouts; defeated, she drops **Hama's Key**.
+- [ ] **Hama's chest**: right click without the key: the lock rattles and "It's locked". With the key: the lock opens (sound), the key is gone and the chest opens with the bloodbending scroll inside. In another village, break the locked chest instead: nothing drops.
+- [ ] **Iroh, calm**: `/bending debug evil set 0`, right click Iroh: a dialogue box with his portrait; "Have a cup of tea": Regeneration for a few seconds and a word of advice. "Ask about lightning" as a fire bender who unlocked every fire ability (`/element @s fire`, `/max @s`): he gives the lightning scroll. Ask again (or a second player): he already gave it away. As a water bender: "fire does not answer you"; as a fire bender who is not a master: "come back".
+- [ ] **Iroh, wary**: `/bending debug evil set 6`: he greets you warily and refuses the lightning scroll ("a troubled heart").
+- [ ] **Iroh, evil**: `/bending debug evil set 12` (or kill a few villagers): he says a line and attacks with fire, Flame Guard and Lightning Strike. Defeated, he drops the lightning scroll if he still had it, nothing if he already gave it away.
+- [ ] **Evil meter**: `/bending debug evil set 0`, kill a villager: `/bending debug evil` shows 3; wait a game day (`/time add 24000`): 2.
+- [ ] **Sunbeam**: in the Fire Temple at noon (`/time set 6000`) a beam of warm light falls from the golden lenses in the ceiling onto the mat, with motes drifting in it and now and then a soft shimmer; it fades out an hour or so either side of noon and is weak in rain. From outside, the temple's top shows a golden ornament, not a hole.
+
+**2 players**
+
+- [ ] A talks to Iroh and gets the scroll; B then asks the same Iroh: he has none left.
+- [ ] A attacks a tribe bender: the tribe goes after A, not B.
+- [ ] Both see the sunbeam in the temple at noon.
+- [ ] A fights Hama; B sees her bloodbend A (A is dragged towards her).
+
+**Animation review**
+
+- Hama and Iroh use the existing water, bloodbending, fire and lightning animations on the player model (Hama with slim arms); check their skins front, side and back.

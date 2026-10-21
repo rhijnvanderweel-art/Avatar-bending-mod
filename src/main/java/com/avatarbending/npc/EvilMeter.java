@@ -9,11 +9,10 @@ import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.entity.SpiritFish;
 
 /**
  * How much harm a player has done (decision 104): points for killing those who did them no harm (villagers and
- * traders, golems, someone's pet, other players, the peaceful Water Tribe, Iroh, Tui and La) and a little for every
+ * traders, golems, someone's pet, other players, the peaceful Water Tribe, Iroh) and a little for every
  * other bender, fading by {@code evil.decayPerDay} each game day. Iroh reads it: calm (talks and may give his scroll),
  * wary (talks, keeps the scroll) or evil (attacks). Saved in the player's bending data (stats), kept on death.
  */
@@ -89,8 +88,6 @@ public final class EvilMeter {
 			points = c.d("evil.villager");
 		} else if (type.equals("minecraft:iron_golem") || type.equals("minecraft:snow_golem")) {
 			points = c.d("evil.golem");
-		} else if (victim instanceof SpiritFish) {
-			points = c.d("evil.spiritFish");
 		} else if (victim instanceof OwnableEntity pet && pet.getOwnerReference() != null) {
 			points = c.d("evil.pet");
 		}

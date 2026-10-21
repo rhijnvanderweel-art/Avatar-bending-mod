@@ -9,6 +9,7 @@ Called from tools/gen_textures.py (generate(TEX, register)).
 """
 from __future__ import annotations
 
+import math
 import random
 from pathlib import Path
 
@@ -719,20 +720,35 @@ IROH_PALETTE = {
     # warm dark eyes
     "e": "#f1ebe2", "k": "#2a1b14", "i": "#5c3b26",
     # warm grey hair and beard, the red tie of the topknot
-    "W": "#f4f2ed", "H": "#dedad2", "G": "#c0bbb2", "g": "#9f9990", "D": "#7c766e", "z": "#8a2a20",
+    "W": "#f4f2ed", "H": "#dedad2", "G": "#c0bbb2", "g": "#9f9990", "D": "#7c766e", "z": "#6e2418",
     # maroon tunic: highlight, light, base, shade, deep
-    "A": "#aa4239", "B": "#903230", "R": "#782727", "r": "#5f1e21", "q": "#461518",
+    "A": "#a03b34", "B": "#8e312f", "R": "#782727", "r": "#5f1e21", "q": "#461518",
     # darker red-brown trim
     "Y": "#7c3c2c", "T": "#5e2b1f", "t": "#431b12",
     # khaki undershirt
     "J": "#ecdcb5", "K": "#d6c196", "j": "#b59f77",
     # olive-brown sash
-    "V": "#8f7c48", "v": "#726136", "u": "#574a28", "U": "#3d331c",
+    "Z": "#ab9760", "V": "#8f7c48", "v": "#726136", "u": "#574a28", "U": "#3d331c",
     # dark brown trousers
     "E": "#634937", "b": "#4c3627", "x": "#39281c", "X": "#281b12",
     # boots
     "w": "#45342a", "Q": "#2e221b", "c": "#19120e",
 }
+
+
+IROH_FRONT = """
+    RTJJJJTR
+    RrTKKTrR
+    rRRTTBRr
+    rRBBTYBr
+    rBBTYBBr
+    rBBTYBRr
+    rRTYRRrr
+    qrTYrrrq
+    VVVVVZVu
+    uvvvUVuU
+    qrTYrvur
+    qrTYrvuq"""
 
 
 def iroh() -> Image.Image:
@@ -799,9 +815,9 @@ def iroh() -> Image.Image:
     s.grid("hat", "right", hat_right)
     s.grid("hat", "left", mirror(hat_right))
     s.grid("hat", "back", """
-        ...WH...
+        ...HG...
+        ..gWHg..
         ...zz...
-        ........
         gG....Gg
         GGgGGgGG
         GGGgGGGG
@@ -809,20 +825,10 @@ def iroh() -> Image.Image:
         ........""")
     s.fill("hat", lambda f, x, y, w, h: "g" if y < 5 else "G", faces=["bottom"])
 
-    # ---- body: crossed tunic over the khaki undershirt, round belly, wide sash
-    s.grid("body", "front", """
-        BTKKKKTB
-        RBTKKTBR
-        RBBTTYBr
-        rBABTYRr
-        rRATYBRr
-        rRTYBRRr
-        rRTYRRrq
-        qrTYrrrq
-        VVVVVVVV
-        uvvvvvvu
-        rRTYRRrr
-        qrTYrrrq""")
+    # ---- body: crossed tunic over the khaki undershirt, the round belly (lit in the middle, shadowed under it and at
+    # the flanks), the wide sash with its knot and hanging ends
+    front = IROH_FRONT
+    s.grid("body", "front", front)
     s.grid("body", "back", """
         BBTTTTBB
         RBBTTBBR
@@ -853,19 +859,15 @@ def iroh() -> Image.Image:
     s.grid("body", "left", mirror(side))
     s.fill("body", lambda f, x, y, w, h: "T" if 2 <= x <= 5 and y in (1, 2) else "B", faces=["top"])
     s.fill("body", lambda f, x, y, w, h: "q", faces=["bottom"])
-    s.grid("jacket", "front", """
-        .TGHHGT.
-        .BTgGTB.
-        RBBTTYBr
-        rBABTYRr
-        rRATYBRr
-        rRTYBRRr
-        rRTYRRrq
-        qrTYrrrq
-        VVVVVuVV
-        uvvvvVvu
-        rRTYRvur
-        ........""")
+    # the outer layer: the tunic over the undershirt (the V stays open), the beard's tip on the chest, the sash
+    # with its knot and hanging ends
+    rows = [list(r) for r in front.split()]
+    for y in range(12):
+        for x in range(8):
+            if rows[y][x] in "KJj" or y == 11:
+                rows[y][x] = "."
+    rows[0][3], rows[0][4] = "G", "g"
+    s.grid("jacket", "front", " ".join("".join(r) for r in rows))
     s.grid("jacket", "back", """
         .BTTTTB.
         ........
@@ -949,7 +951,7 @@ def iroh() -> Image.Image:
         if face == "left":
             return "x"
         if face == "front":
-            return "Ebbx"[x] if y < 6 else "bbxx"[x] if y < 8 else "xbbX"[x]
+            return "xEbb"[x] if y < 6 else "xbbb"[x] if y < 8 else "xbbx"[x]
         if face == "back":
             return "bxbb"[x] if y < 6 else "xbbx"[x]
         return "E" if x in (1, 2) and y < 4 else "b" if x in (1, 2) else "x"
@@ -973,6 +975,7 @@ def iroh() -> Image.Image:
     s.mirror_part("right_leg", "left_leg")
     s.mirror_part("right_pants", "left_pants")
     s.fill("left_pants", lambda f, x, y, w, h: "YRrr"[x] if y < 4 else None, faces=["front"])
+    s.grid("left_pants", "front", "\n".join([".vu.", ".vu.", ".vu.", ".UU."] + ["...."] * 8))
     return s.img
 
 

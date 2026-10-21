@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -81,7 +82,8 @@ final class WorldTest {
 				ChunkPos chunk = new ChunkPos((FAR + i * 512) >> 4, FAR >> 4);
 				i++;
 				StructureStart start = holder.get().value().generate(holder.get(), level.dimension(), server.registryAccess(), generator,
-						generator.getBiomeSource(), randomState.sampler(), randomState, server.getStructureTemplateManager(), level.getSeed(), chunk, 0,
+						generator.getBiomeSource(), randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState,
+						level.getStructureTemplateManager(), level.getSeed(), chunk, 0,
 						level, b -> true);
 				if (!start.isValid()) {
 					problems.add(name + ": the structure could not be generated");
