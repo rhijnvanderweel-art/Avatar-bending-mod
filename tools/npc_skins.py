@@ -558,9 +558,9 @@ def hama() -> Image.Image:
         NNNNNNNN
         BBBcVcBB
         nnnnnnnn
-        rRquRRRr
-        rRquRRrr
-        rrquRrrr""")
+        rRqURRRr
+        rRqURRrr
+        rrqURrrr""")
     s.grid("body", "back", """
         UUcCCcUU
         UUUccUUU
@@ -601,8 +601,8 @@ def hama() -> Image.Image:
         NNNNNNNN
         BBBcVcBB
         nnnnnnnn
-        rRquRRRr
-        rRquRRrr
+        rRqURRRr
+        rRqURRrr
         ........""")
     s.grid("jacket", "back", """
         .cCCCCc.
@@ -659,12 +659,16 @@ def hama() -> Image.Image:
             return None
         if y == 9:
             return "c"
-        if face == "left":
+        if face == "left":  # the inner side, in the shadow of the body
             return "r" if y > 1 else "R"
         if y <= 1:
             return "u" if face == "front" and x == 1 and y == 0 else "U"
-        if face == "front" and x == 0 and 3 <= y <= 8:
-            return "r"  # a fold down the sleeve
+        if face == "front":  # lit along the outer edge, shaded along the inner one
+            return ("U" if y < 5 else "R") if x == 0 else "R" if x == 1 else "r"
+        if face == "right":  # the outer side: a long fold of the wide sleeve
+            if (x, y) in ((2, 4), (2, 5), (1, 6), (1, 7)):
+                return "r"
+            return "U" if x == 3 and y < 6 else "R" if y < 8 else "r"
         if face == "back" and x == 2 and y >= 4:
             return "q"
         return "R" if y < 6 else "r"
@@ -694,7 +698,7 @@ def hama() -> Image.Image:
             return "q"
         if face == "front":
             # the robe's front edge; column 3 overlaps the other leg's column 0 (same colour there, so no flicker)
-            return ("rUqu" if y < 4 else "rRqu" if y < 7 else "rrqu")[x]
+            return ("rUqU" if y < 4 else "rRqU" if y < 7 else "rrqU")[x]
         if face == "back":
             return "rRrr"[x] if y < 6 else "rrqr"[x]
         return "R" if x in (1, 2) and y < 7 else "r"
@@ -706,7 +710,7 @@ def hama() -> Image.Image:
     # the left leg is not a mirror where the robe's front edge runs: a fold instead
     def left_skirt(face, x, y, w, h):
         if face == "front" and y < 10:
-            return ("uUrR" if y < 4 else "uRrr" if y < 7 else "urqr")[x]
+            return ("UUrR" if y < 4 else "URrr" if y < 7 else "Urqr")[x]
         return None
 
     s.fill("left_pants", left_skirt, faces=["front"])
@@ -720,7 +724,7 @@ IROH_PALETTE = {
     # warm dark eyes
     "e": "#f1ebe2", "k": "#2a1b14", "i": "#5c3b26",
     # warm grey hair and beard, the red tie of the topknot
-    "W": "#f4f2ed", "H": "#dedad2", "G": "#c0bbb2", "g": "#9f9990", "D": "#7c766e", "z": "#6e2418",
+    "W": "#f4f2ed", "H": "#dedad2", "G": "#c0bbb2", "g": "#9f9990", "D": "#7c766e", "z": "#4a1a12",
     # maroon tunic: highlight, light, base, shade, deep
     "A": "#a03b34", "B": "#8e312f", "R": "#782727", "r": "#5f1e21", "q": "#461518",
     # darker red-brown trim
@@ -775,11 +779,11 @@ def iroh() -> Image.Image:
     s.grid("head", "right", right)
     s.grid("head", "left", mirror(right))
     s.grid("head", "back", """
-        SLhHGhLS
+        SLhGGhLS
         SLLGgLLS
-        SSSgGSSS
-        gGSgGSGg
-        GGgGGgGG
+        SSSGgSSS
+        gGgzzgGg
+        GGHGGHGG
         GGGgGGGG
         gGGGGGGg
         DgGggGgD""")
@@ -809,16 +813,16 @@ def iroh() -> Image.Image:
         ........
         gG......
         GGg.....
-        GGG...GG
-        GGGG.GGG
-        gGGGGGGG"""
+        GgG...HG
+        GGgG.GHG
+        gGGgGgGH"""
     s.grid("hat", "right", hat_right)
     s.grid("hat", "left", mirror(hat_right))
     s.grid("hat", "back", """
         ...HG...
-        ..gWHg..
-        ...zz...
-        gG....Gg
+        ...WG...
+        ...Gg...
+        gGgzzgGg
         GGgGGgGG
         GGGgGGGG
         gGGGGGGg
@@ -926,12 +930,16 @@ def iroh() -> Image.Image:
             return "T" if face != "left" else "t"
         if y == 7:
             return "Y" if face in ("front", "right") else "T"
-        if face == "left":
+        if face == "left":  # the inner side, in the shadow of the body
             return "r" if y > 1 else "R"
         if y <= 1:
             return "A" if face == "right" and x == 2 and y == 0 else "B"
-        if face == "front" and x == 0:
-            return "r"
+        if face == "front":  # lit along the outer edge, shaded along the inner one
+            return ("B" if y < 5 else "R") if x == 0 else "R" if x < 3 else "r"
+        if face == "right":  # the outer side: a fold of the wide sleeve
+            if (x, y) in ((2, 3), (2, 4), (1, 5), (1, 6)):
+                return "r"
+            return "B" if x == 3 and y < 5 else "R" if y < 6 else "r"
         return "R" if y < 5 else "r"
 
     s.fill("right_sleeve", sleeve)
@@ -1313,6 +1321,166 @@ def tribe(n: int) -> Image.Image:
     return s.img
 
 
+# ------------------------------------------------------------------ dialogue portraits (48x48, transparent background)
+# Head-and-shoulders busts of Hama and Iroh in the palettes of their skins, drawn from shaded shapes (light from the
+# upper left) and outlined like the item icons.
+
+class Portrait:
+    def __init__(self, palette: dict[str, str]):
+        self.img = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
+        self.pal = {k: hexc(v) for k, v in palette.items()}
+
+    def put(self, x: int, y: int, key: str) -> None:
+        if 0 <= x < 48 and 0 <= y < 48 and key:
+            self.img.putpixel((x, y), self.pal[key])
+
+    def region(self, inside, colour) -> None:
+        """Paint every pixel whose centre passes inside(x, y) with colour(x, y) (a palette key or None)."""
+        for y in range(48):
+            for x in range(48):
+                if inside(x + 0.5, y + 0.5):
+                    self.put(x, y, colour(x + 0.5, y + 0.5))
+
+    def pixels(self, pts: str, key: str) -> None:
+        """'x,y x,y ...'"""
+        for pt in pts.split():
+            x, y = pt.split(",")
+            self.put(int(x), int(y), key)
+
+    def outline(self, key: str) -> None:
+        src = self.img.copy()
+        for y in range(48):
+            for x in range(48):
+                if src.getpixel((x, y))[3]:
+                    continue
+                if any(0 <= x + dx < 48 and 0 <= y + dy < 48 and src.getpixel((x + dx, y + dy))[3]
+                       for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    self.img.putpixel((x, y), self.pal[key])
+
+
+def ell(cx, cy, rx, ry):
+    return lambda x, y: ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1
+
+
+def lit(x, y, cx, cy, rx, ry, tones: str, bias=0.0) -> str:
+    """The tone (dark .. light letters) of a point on a shaded ellipse, light from the upper left and the front."""
+    nx, ny = (x - cx) / rx, (y - cy) / ry
+    nz = math.sqrt(max(0.0, 1 - nx * nx - ny * ny))
+    b = -0.45 * nx - 0.5 * ny + 0.55 * nz + bias  # about -0.5 .. 1
+    i = int((b + 0.35) / 1.25 * len(tones))
+    return tones[max(0, min(len(tones) - 1, i))]
+
+
+def portrait_iroh() -> Image.Image:
+    pal = dict(IROH_PALETTE, o="#e0907c", O="#2a1810")
+    pt = Portrait(pal)
+    cx = 23.5
+    # robe: maroon shoulders, khaki undershirt in the V, dark trim
+    pt.region(ell(cx, 53, 23, 16.5), lambda x, y: lit(x, y, cx, 50, 26, 18, "qrRBA"))
+    pt.region(lambda x, y: y > 35 and abs(x - cx) < (47 - y) * 0.62, lambda x, y: "K" if x < cx + 1 else "j")
+    pt.region(lambda x, y: y > 35 and (47 - y) * 0.62 <= abs(x - cx) < (47 - y) * 0.62 + 2.2,
+              lambda x, y: "T" if abs(x - cx) > (47 - y) * 0.62 + 1 else "Y")
+    # the topknot peeking over the crown, grey hair round the back and sides of the head
+    pt.region(ell(cx, 7.0, 3.6, 2.2), lambda x, y: lit(x, y, cx, 7.0, 3.6, 2.2, "gGHW"))
+    pt.pixels("21,8 22,8 23,8 24,8 25,8", "z")
+    pt.region(lambda x, y: ell(cx, 18.5, 13.2, 8.6)(x, y) and y > 12.5, lambda x, y: lit(x, y, cx, 18, 13.2, 8.6, "DgGGH"))
+    # ears in front of the hair
+    for ex in (11.7, 35.3):
+        pt.region(ell(ex, 22.6, 2.1, 2.8), lambda x, y, ex=ex: "s" if abs(x - ex) < 0.7 and 21 < y < 24.5 else "S")
+    # head: bald crown and a broad face
+    pt.region(ell(cx, 20.5, 11, 12.2), lambda x, y: lit(x, y, cx, 20.5, 11, 12.2, "dsSLLhh"))
+    pt.pixels("18,11 19,11 20,11 17,12 18,12 19,12 18,13", "W")  # the shine on the crown
+    pt.pixels("19,14 20,14 21,14 26,14 27,14", "L")  # forehead lines
+    # rosy cheeks and the big round nose
+    for chx in (16.8, 30.2):
+        pt.region(ell(chx, 24.2, 2.5, 1.6), lambda x, y: "o")
+    pt.region(ell(cx, 23.4, 3.0, 3.1), lambda x, y: lit(x, y, cx, 23.4, 3.0, 3.1, "PPpph"))
+    # bushy white brows that droop at the outer ends, kind eyes with a glint, smile creases under them
+    pt.pixels("15,18 16,17 17,16 18,16 19,16 20,16 21,17 14,19 15,19 16,18 17,17 18,17 19,17 20,17", "H")
+    pt.pixels("26,17 27,16 28,16 29,16 30,16 31,17 32,18 33,19 32,19 31,18 30,17 29,17 28,17 27,17", "H")
+    pt.pixels("17,16 18,16 28,16 29,16 14,19 33,19", "W")
+    pt.pixels("17,20 18,20 19,20 28,20 29,20 30,20", "O")
+    pt.pixels("17,21 18,21 19,21 28,21 29,21 30,21", "k")
+    pt.pixels("17,20 29,20", "e")
+    pt.pixels("16,22 17,22 19,22 20,22 27,22 28,22 30,22 31,22", "s")
+    # beard: sideburns down the jaw into a full, fairly short grey beard
+    beard = lambda x, y: (ell(cx, 29, 12.2, 10.5)(x, y) and y > 25) or (ell(cx, 34.5, 8.5, 5.5)(x, y) and y > 30)
+    side = lambda x, y: (x < 15 or x > 32) and 19.5 < y < 30 and ell(cx, 20.5, 11, 12.2)(x, y)
+    pt.region(lambda x, y: beard(x, y) or side(x, y), lambda x, y: lit(x, y, cx, 29, 13, 11, "DggGGH", bias=-0.08))
+    # moustache: a light sweep under the nose drooping to both sides, the smile under it
+    pt.region(lambda x, y: 26 < y < 29 and abs(x - cx) < 8.4 - (y - 26) * 1.1,
+              lambda x, y: "W" if y < 27 and abs(x - cx) < 4 else "H" if abs(x - cx) < 6.5 else "G")
+    pt.pixels("21,29 22,30 23,30 24,30 25,30 26,29", "m")
+    # strands in the beard
+    pt.pixels("17,31 17,32 20,34 20,35 23,36 23,37 26,34 26,35 29,31 29,32 14,25 14,26 33,25 33,26", "g")
+    pt.pixels("18,30 21,32 24,33 27,32 30,29 15,23 32,23", "H")
+    pt.outline("O")
+    return pt.img
+
+
+def portrait_hama() -> Image.Image:
+    pal = dict(HAMA_PALETTE, O="#1c1016", e="#d8d0c6", y="#4a3a3e")
+    pt = Portrait(pal)
+    cx = 23.5
+    # the bun behind the crown with its hair stick
+    pt.pixels("35,1 34,2 33,3", "P")
+    pt.region(ell(29.5, 7.2, 4.2, 3.6), lambda x, y: lit(x, y, 29.5, 7.2, 4.2, 3.6, "DgGHH"))
+    pt.pixels("32,4 31,5", "p")
+    pt.pixels("27,8 29,9 31,8", "g")
+    # plum robe with the crossed collar: the dark outer collar, the lighter maroon inner collar, a little skin
+    pt.region(ell(cx, 54, 21.5, 17), lambda x, y: lit(x, y, cx, 50, 24, 18, "qrRRUu"))
+    v = lambda y: (47 - y) * 0.3 - 1.2
+    pt.region(lambda x, y: y > 36 and abs(x - cx) < v(y) + 3.4,
+              lambda x, y: "q" if abs(x - cx) >= v(y) + 2.2 else "V" if abs(x - cx) >= v(y) + 1.4 and y < 40 else "C")
+    pt.region(lambda x, y: y > 36 and abs(x - cx) < v(y), lambda x, y: "s")
+    # thin neck with its tendons
+    pt.region(lambda x, y: 29 < y < 39 and abs(x - cx) < 4.0,
+              lambda x, y: "d" if abs(x - cx) > 3.0 else "S" if x < cx else "s")
+    pt.pixels("21,33 21,34 21,35 26,33 26,34 26,35", "d")
+    # silver hair pulled tight round the head, combed back from a centre part in strands
+    def hair(x, y):
+        k = lit(x, y, cx, 16.5, 10.6, 12, "DgGGHW", bias=-0.1)
+        ang = math.atan2(y - 6, x - cx)
+        if int(ang * 9) % 3 == 0 and k in "GHW":
+            k = "gGH"["GHW".index(k)]
+        return k
+    pt.region(ell(cx, 18.2, 10.6, 11.8), hair)
+    # gaunt face with a narrowing jaw, the hairline high on the forehead
+    def face(x, y):
+        rx = 9.2 if y < 22 else 9.2 - (y - 22) * 0.24
+        return ((x - cx) / rx) ** 2 + ((y - 20) / 12) ** 2 <= 1 and y > 11.5 + ((x - cx) / 9.2) ** 2 * 7.5
+    pt.region(face, lambda x, y: lit(x, y, cx, 19, 9.2, 12, "dsSSLh", bias=-0.15 if y > 24 else 0.05))
+    pt.pixels("23,6 23,7 23,8 23,9 23,10", "g")
+    # small hair loops hanging at the temples
+    for lx in (13.6, 33.4):
+        pt.region(lambda x, y, lx=lx: 0.85 <= math.hypot((x - lx) / 1.25, (y - 20.5) / 2.1) <= 1.75,
+                  lambda x, y: "H" if y < 20 else "G" if y < 22 else "g")
+    # forehead lines, a frown crease, sharp dark brows slanting down to the nose, heavy lids over narrow eyes
+    pt.pixels("20,14 21,14 22,14 25,14 26,14 27,14", "s")
+    pt.pixels("22,16 22,17 25,16 25,17", "w")
+    pt.pixels("15,16 16,16 17,16 18,17 19,17 20,18 21,18 32,16 31,16 30,16 29,17 28,17 27,18 26,18", "y")
+    pt.pixels("16,17 17,17 30,17 31,17", "b")
+    pt.pixels("16,19 17,19 18,19 19,19 20,19 27,19 28,19 29,19 30,19 31,19", "d")
+    pt.pixels("17,20 18,20 19,20 20,20 27,20 28,20 29,20 30,20", "k")
+    pt.pixels("16,20 31,20", "w")
+    pt.pixels("18,20 29,20", "e")
+    pt.pixels("17,21 18,21 19,21 20,21 27,21 28,21 29,21 30,21", "w")
+    # long thin nose
+    pt.pixels("23,18 23,19 23,20 23,21 23,22 23,23", "h")
+    pt.pixels("24,19 24,20 24,21 24,22 24,23 24,24", "S")
+    pt.pixels("22,25 25,25", "d")
+    pt.pixels("23,25 24,25", "L")
+    # hollow cheeks, deep folds down to a thin, downturned mouth
+    pt.pixels("15,23 16,24 16,25 32,23 31,24 31,25", "w")
+    pt.pixels("20,24 20,25 19,26 27,24 27,25 28,26", "w")
+    pt.pixels("21,28 22,28 23,28 24,28 25,28 26,28", "m")
+    pt.pixels("20,29 27,29", "m")
+    pt.pixels("22,29 23,29 24,29 25,29", "l")
+    pt.pixels("23,31 24,31", "s")
+    pt.outline("O")
+    return pt.img
+
+
 def generate(tex: Path, register) -> None:
     for name, img in skins().items():
         path = tex / f"entity/npc/{name}.png"
@@ -1322,3 +1490,20 @@ def generate(tex: Path, register) -> None:
         path = tex / f"item/{EGG_IDS[variant]}_spawn_egg.png"
         save(egg(base, spot), path)
         register(path, "Items", f"Spawn egg of the {EGG_IDS[variant].replace('_', ' ')}")
+    story = {"hama_0": (hama(), "Hama: old waterbender in a plum robe, silver bun with a hair stick (SLIM model, 3px arms)"),
+             "iroh_0": (iroh(), "Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model)")}
+    for n, who in enumerate(("young woman with a braid", "man with a wolf tail", "elder in a fur hood")):
+        story[f"tribe_{n}"] = (tribe(n), f"Northern Water Tribe villager, {who} (wide model)")
+    for name, (img, desc) in story.items():
+        path = tex / f"entity/npc/{name}.png"
+        save(img, path)
+        register(path, "NPC skins", f"{desc}; 64x64 player layout, both layers")
+    for entity, (base, spot), who in (("hama", ("#5f2644", "#d9dbe2"), "Hama"), ("iroh", ("#7a2626", "#dcd8cf"), "Iroh"),
+                                      ("water_tribe_bender", ("#86b5df", "#25406f"), "Water Tribe bender")):
+        path = tex / f"item/{entity}_spawn_egg.png"
+        save(egg(base, spot), path)
+        register(path, "Items", f"Spawn egg of {who}")
+    for name, fn in (("iroh", portrait_iroh), ("hama", portrait_hama)):
+        path = tex / f"gui/sprites/dialogue/{name}.png"
+        save(fn(), path)
+        register(path, "Screens", f"48x48 dialogue portrait of {name.capitalize()} (head and shoulders, transparent)")

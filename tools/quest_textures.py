@@ -257,7 +257,7 @@ def sun_lens() -> Image.Image:
             d = math.hypot(x - 7.5, y - 7.5)
             ring = 0.5 + 0.5 * math.cos(d * 1.9)
             a = int(78 + 50 * max(0.0, 1 - d / 7.5) + 18 * ring)
-            r, g, b = 255, int(196 + 34 * max(0.0, 1 - d / 7.5)), int(84 + 60 * max(0.0, 1 - d / 6))
+            r, g, b = 255, int(186 + 38 * max(0.0, 1 - d / 7.5)), int(56 + 64 * max(0.0, 1 - d / 6))
             img.putpixel((x, y), (r, g, min(255, b), min(170, a)))
     for (x, y) in ((3, 3), (4, 3), (3, 4), (11, 12), (12, 11)):
         img.putpixel((x, y), (255, 248, 220, 200))

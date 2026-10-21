@@ -5,6 +5,26 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, sides and back, with a ring handle"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, lid seen from above"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/meditation_mat.png",
   "category": "Blocks",
   "description": "16x16 Meditation mat in the Fire Temple"
@@ -43,6 +63,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_water.png",
   "category": "Blocks",
   "description": "16x256 spirit oasis water, 16 animated frames (translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
+  "category": "Blocks",
+  "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/glider.png",
@@ -145,6 +170,16 @@
   "description": "Hostile bender skin fire_2 (64x64 player layout)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/hama_0.png",
+  "category": "NPC skins",
+  "description": "Hama: old waterbender in a plum robe, silver bun with a hair stick (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/iroh_0.png",
+  "category": "NPC skins",
+  "description": "Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model); 64x64 player layout, both layers"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png",
   "category": "NPC skins",
   "description": "Hostile bender skin soldier_0 (64x64 player layout)"
@@ -158,6 +193,21 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_2.png",
   "category": "NPC skins",
   "description": "Hostile bender skin soldier_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/tribe_0.png",
+  "category": "NPC skins",
+  "description": "Northern Water Tribe villager, young woman with a braid (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/tribe_1.png",
+  "category": "NPC skins",
+  "description": "Northern Water Tribe villager, man with a wolf tail (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/tribe_2.png",
+  "category": "NPC skins",
+  "description": "Northern Water Tribe villager, elder in a fur hood (wide model); 64x64 player layout, both layers"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_0.png",
@@ -443,6 +493,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png",
   "category": "Ability symbols",
   "description": "16x16 dark blue full-moon symbol of water.water_whip"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/hama.png",
+  "category": "Screens",
+  "description": "48x48 dialogue portrait of Hama (head and shoulders, transparent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/iroh.png",
+  "category": "Screens",
+  "description": "48x48 dialogue portrait of Iroh (head and shoulders, transparent)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png",
@@ -865,6 +925,21 @@
   "description": "Firebending scroll icon"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/hama_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of Hama"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/hamas_key.png",
+  "category": "Items",
+  "description": "Hama's key: old iron key with a blue and white charm (opens her locked chest)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/iroh_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of Iroh"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png",
   "category": "Items",
   "description": "Lightning scroll icon"
@@ -873,6 +948,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png",
   "category": "Items",
   "description": "Spawn egg of the water bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/water_tribe_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of Water Tribe bender"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/waterskin.png",
@@ -893,6 +973,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/wind_staff_model.png",
   "category": "Items",
   "description": "Texture atlas of the wind staff's 3D in-hand model (models/item/wind_staff_in_hand.json)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/misc/sun_beam.png",
+  "category": "Effects",
+  "description": "16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png",

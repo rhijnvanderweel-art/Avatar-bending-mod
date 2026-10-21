@@ -23,6 +23,7 @@ import ui_textures
 import npc_skins  # noqa: E402
 import item_textures  # noqa: E402
 import spirit_textures  # noqa: E402
+import quest_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -828,6 +829,7 @@ def main() -> None:
     npc_skins.generate(TEX, register)
     item_textures.generate(TEX, register)
     spirit_textures.generate(TEX, register)
+    quest_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"
