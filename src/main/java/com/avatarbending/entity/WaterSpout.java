@@ -64,6 +64,22 @@ public class WaterSpout extends BendingEffectEntity implements StandingRide {
 		return this.entityData.get(HEIGHT);
 	}
 
+	/**
+	 * The column's height right now: it rises out of the water over {@code riseTicks} (fast, then easing in), and the
+	 * rider rises with it; after that the full {@link #height()}.
+	 */
+	public float currentHeight(float partialTick) {
+		int rise = Math.max(1, BendingConfig.get().i(CFG + ".riseTicks"));
+		float t = Math.min(1f, (tickCount + partialTick) / rise);
+		float eased = 1f - (1f - t) * (1f - t) * (1f - t);
+		return Math.max(0.35f, height() * eased);
+	}
+
+	/** True while the column is still rising out of the water. */
+	public boolean rising() {
+		return tickCount < BendingConfig.get().i(CFG + ".riseTicks");
+	}
+
 	@Override
 	public LivingEntity getControllingPassenger() {
 		return getFirstPassenger() instanceof LivingEntity le ? le : null;
@@ -74,15 +90,15 @@ public class WaterSpout extends BendingEffectEntity implements StandingRide {
 		return getPassengers().isEmpty();
 	}
 
-	/** The rider stands on top of the column. */
+	/** The rider stands on top of the column (and rises with it while it forms). */
 	@Override
 	protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-		move.accept(passenger, getX(), getY() + height(), getZ());
+		move.accept(passenger, getX(), getY() + currentHeight(0f), getZ());
 	}
 
 	@Override
 	public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-		return position().add(0, height(), 0);
+		return position().add(0, currentHeight(0f), 0);
 	}
 
 	@Override

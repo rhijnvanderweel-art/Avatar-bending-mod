@@ -134,7 +134,7 @@ public class EarthWaveMount extends BendingEffectEntity implements StandingRide 
 		wish = wish.scale(c.d("rideSpeed"));
 		velocity = velocity.add(wish.subtract(velocity).scale(c.d("rideAcceleration")));
 		Vec3 next = position().add(velocity);
-		Double ground = groundAt(next);
+		Double ground = supportAt(next);
 		double y;
 		if (ground == null) {
 			y = getY() - 0.5; // over a drop: the mound pours down
@@ -142,11 +142,26 @@ public class EarthWaveMount extends BendingEffectEntity implements StandingRide 
 			velocity = Vec3.ZERO; // a wall or a step taller than a block: the mound stops against it
 			next = position();
 			y = getY();
+		} else if (ground > getY()) {
+			// up a step: onto it at once (part way up, the mound would be inside the step, and the server refuses that)
+			y = ground;
 		} else {
-			y = ground > getY() ? getY() + (ground - getY()) * 0.6 : Math.max(ground, getY() - 0.6);
+			// down: only once the whole mound is past the edge (supportAt is the highest ground under it), then smoothly
+			y = Math.max(ground, getY() - 0.6);
 		}
 		setPos(next.x, y, next.z);
 		setYRot(rider.getYRot());
+	}
+
+	/** The highest ground under the mound's footprint at {@code at} (its centre and corners), or null over a drop. */
+	private Double supportAt(Vec3 at) {
+		double half = getBbWidth() * 0.5;
+		Double best = null;
+		for (double[] o : new double[][] {{0, 0}, {-half, -half}, {half, -half}, {-half, half}, {half, half}}) {
+			Double g = groundAt(at.add(o[0], 0, o[1]));
+			if (g != null && (best == null || g > best)) best = g;
+		}
+		return best;
 	}
 
 	/** Top of the ground under a point: from a block and a bit above down to six below, or null over a drop. */

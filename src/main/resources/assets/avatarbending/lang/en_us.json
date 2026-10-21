@@ -100,7 +100,7 @@
   "ability.avatarbending.earth.stone_fists": "Stone Fists",
   "ability.avatarbending.earth.stone_fists.desc": "Toggle to encase your hands in stone. Left click to punch in a combo, hold left click to block. The rocks crumble away when you stop.",
   "ability.avatarbending.earth.dust_veil": "Dust Veil",
-  "ability.avatarbending.earth.dust_veil.desc": "Toggle a large dust cloud. Inside it nobody can see further than three blocks, except you: you see everyone in it outlined. Long cooldown.",
+  "ability.avatarbending.earth.dust_veil.desc": "Toggle a huge dust cloud. Inside it nobody, player or creature, can see further than two blocks, except you: you see everyone in it outlined. Long cooldown.",
   "ability.avatarbending.earth.sky_crash": "Sky Crash",
   "ability.avatarbending.earth.sky_crash.desc": "Call a huge boulder down from the sky. A direct hit is devastating, the impact knocks back anyone nearby and breaks blocks. Long cooldown.",
   "ability.avatarbending.earth.earth_wave": "Earth Wave",

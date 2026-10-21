@@ -55,7 +55,9 @@ public final class ModEntities {
 			EntityType.Builder.<WaterWave>of(WaterWave::new, MobCategory.MISC).sized(3.0f, 2.0f).clientTrackingRange(10)
 					.updateInterval(1).fireImmune());
 	public static final EntityType<EarthWaveMount> EARTH_WAVE = register("earth_wave",
-			EntityType.Builder.<EarthWaveMount>of(EarthWaveMount::new, MobCategory.MISC).sized(3.0f, 1.3f).clientTrackingRange(10)
+			// a narrow collision box: the mound is moved by its rider's client, and the server refuses a vehicle move whose
+			// box runs into a block, so a 3-block-wide box could never roll up a step or down a ledge (it is drawn 3 wide)
+			EntityType.Builder.<EarthWaveMount>of(EarthWaveMount::new, MobCategory.MISC).sized(0.3f, 1.3f).clientTrackingRange(10)
 					.updateInterval(1).fireImmune());
 	public static final EntityType<IceSpike> ICE_SPIKE = register("ice_spike",
 			EntityType.Builder.<IceSpike>of(IceSpike::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(8)

@@ -131,8 +131,8 @@ ABILITIES = [
      "slower. Too much damage breaks it. Long cooldown."),
     ("earth.stone_fists", "Stone Fists", "Toggle to encase your hands in stone. Left click to punch in a combo, hold "
      "left click to block. The rocks crumble away when you stop."),
-    ("earth.dust_veil", "Dust Veil", "Toggle a large dust cloud. Inside it nobody can see further than three blocks, "
-     "except you: you see everyone in it outlined. Long cooldown."),
+    ("earth.dust_veil", "Dust Veil", "Toggle a huge dust cloud. Inside it nobody, player or creature, can see further "
+     "than two blocks, except you: you see everyone in it outlined. Long cooldown."),
     ("earth.sky_crash", "Sky Crash", "Call a huge boulder down from the sky. A direct hit is devastating, the impact "
      "knocks back anyone nearby and breaks blocks. Long cooldown."),
     ("earth.earth_wave", "Earth Wave", "Toggle to ride a rolling wave of earth. Anyone in its way is thrown back "

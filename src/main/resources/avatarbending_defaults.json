@@ -323,11 +323,12 @@
     },
     "water": {
       "water_spout": {
-        "_comment": "Water 1: double jump while fighting in a big body of water (at least water.spoutMinBodySize connected source blocks). A spinning column of water carries you above the water: steer with WASD, much faster than swimming; other abilities still work. It never runs out, but ends when you stand still for stillTicks, leave the water or sneak.",
+        "_comment": "Water 1: double jump while fighting in a big body of water (at least water.spoutMinBodySize connected source blocks). A spinning column of water rises out of the water in riseTicks and carries you above it: steer with WASD, much faster than swimming; other abilities still work. It never runs out, but ends when you stand still for stillTicks, leave the water or sneak.",
         "cooldown": 60,
         "staminaCost": 6.0,
         "staminaPerSecond": 0.0,
         "height": 6.0,
+        "riseTicks": 16,
         "speed": 0.55,
         "acceleration": 0.2,
         "stillTicks": 100,
@@ -761,13 +762,13 @@
         "maxTicks": 1200
       },
       "dust_veil": {
-        "_comment": "Earth 6: toggle. A big dust cloud: inside, nobody sees further than 3 blocks and name tags vanish; the bender sees everyone in it outlined. Untoggling pulls the cloud apart.",
+        "_comment": "Earth 6: toggle. A big dust cloud: inside, nobody sees further than visibility blocks (players get a thick fog, creatures lose their targets) and name tags vanish; only the bender sees through it, everyone in it outlined. Untoggling pulls the cloud apart.",
         "cooldown": 1200,
         "staminaCost": 18.0,
         "staminaPerSecond": 0.5,
-        "radius": 9.0,
-        "height": 6.0,
-        "visibility": 3.0,
+        "radius": 14.0,
+        "height": 9.0,
+        "visibility": 2.0,
         "maxTicks": 600,
         "followsBender": false
       },

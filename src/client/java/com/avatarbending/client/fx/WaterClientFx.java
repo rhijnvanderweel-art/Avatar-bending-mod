@@ -212,18 +212,37 @@ public final class WaterClientFx {
 		float q = FxPlayer.quality();
 		if (entity instanceof WaterSpout s) {
 			ClientSounds.loop("spout:" + s.getId(), s, "water.spout_loop", 0.9f, 1f);
-			for (int k = 0; k < Math.max(1, (int) (3 * q)); k++) {
+			double h = s.currentHeight(0f);
+			if (s.tickCount == 1) {
+				// the water is torn up where the spout forms: a ring of spray thrown outwards
+				for (int k = 0; k < Math.max(6, (int) (18 * q)); k++) {
+					double a = k * Math.PI * 2 / Math.max(6, (int) (18 * q));
+					spawn(level, ModParticles.SPRAY, s.getX() + Math.cos(a) * 0.8, s.getY() + 0.1, s.getZ() + Math.sin(a) * 0.8,
+							Math.cos(a) * 0.22, 0.12 + RANDOM.nextDouble() * 0.08, Math.sin(a) * 0.22);
+				}
+			}
+			if (s.rising()) {
+				// while it rises: water spiralling up the forming column
+				for (int k = 0; k < Math.max(1, (int) (4 * q)); k++) {
+					double f = RANDOM.nextDouble();
+					double a = s.tickCount * 0.6 + f * Math.PI * 4;
+					double r = 0.5 + f * 0.5;
+					spawn(level, ModParticles.SPRAY, s.getX() + Math.cos(a) * r, s.getY() + f * h, s.getZ() + Math.sin(a) * r,
+							-Math.sin(a) * 0.12, 0.18, Math.cos(a) * 0.12);
+				}
+			}
+			for (int k = 0; k < Math.max(1, (int) (2 * q)); k++) {
 				double a = RANDOM.nextDouble() * Math.PI * 2;
 				spawn(level, ModParticles.SPRAY, s.getX() + Math.cos(a) * 1.1, s.getY() + 0.1, s.getZ() + Math.sin(a) * 1.1, Math.cos(a) * 0.08, 0.05, Math.sin(a) * 0.08);
 			}
-			if (RANDOM.nextFloat() < 0.8f * q) {
-				spawn(level, ModParticles.WATER_DROP, s.getX() + rnd(0.6), s.getY() + RANDOM.nextDouble() * s.height(), s.getZ() + rnd(0.6), rnd(0.08), 0, rnd(0.08));
+			if (RANDOM.nextFloat() < 0.6f * q) {
+				spawn(level, ModParticles.WATER_DROP, s.getX() + rnd(0.6), s.getY() + RANDOM.nextDouble() * h, s.getZ() + rnd(0.6), rnd(0.08), 0, rnd(0.08));
 			}
-			// spray flung off the cup's rim around the rider
-			for (int k = 0; k < Math.max(1, (int) (2 * q)); k++) {
+			// a little spray off the cup's rim around the rider
+			if (!s.rising() && RANDOM.nextFloat() < 0.7f * q) {
 				double a = RANDOM.nextDouble() * Math.PI * 2;
-				spawn(level, ModParticles.SPRAY, s.getX() + Math.cos(a) * 1.3, s.getY() + s.height() + 0.8, s.getZ() + Math.sin(a) * 1.3,
-						Math.cos(a) * 0.14 - Math.sin(a) * 0.06, 0.06 + RANDOM.nextDouble() * 0.06, Math.sin(a) * 0.14 + Math.cos(a) * 0.06);
+				spawn(level, ModParticles.SPRAY, s.getX() + Math.cos(a) * 1.2, s.getY() + h + 0.5, s.getZ() + Math.sin(a) * 1.2,
+						Math.cos(a) * 0.12 - Math.sin(a) * 0.05, 0.05 + RANDOM.nextDouble() * 0.05, Math.sin(a) * 0.12 + Math.cos(a) * 0.05);
 			}
 		} else if (entity instanceof WaterWave w) {
 			ClientSounds.loop("wave:" + w.getId(), w, "water.wave_loop", w.big() ? 1.4f : 1f, w.big() ? 0.8f : 1f);
