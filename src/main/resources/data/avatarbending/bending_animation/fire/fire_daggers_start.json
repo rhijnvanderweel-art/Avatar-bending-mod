@@ -43,7 +43,7 @@
           16,
           0
         ],
-        "ease": "ease_out_back"
+        "ease": "ease_out_quart"
       }
     ],
     "right_arm": [
@@ -71,7 +71,7 @@
           -27,
           8
         ],
-        "ease": "ease_out_back"
+        "ease": "ease_out_quart"
       }
     ],
     "left_arm": [
@@ -99,7 +99,7 @@
           -3,
           -6
         ],
-        "ease": "ease_out_back"
+        "ease": "ease_out_quart"
       }
     ],
     "right_leg": [
@@ -132,7 +132,7 @@
           -0.05,
           1.01
         ],
-        "ease": "ease_out_back"
+        "ease": "ease_out_quart"
       }
     ],
     "left_leg": [
@@ -165,7 +165,7 @@
           -0.05,
           1.01
         ],
-        "ease": "ease_out_back"
+        "ease": "ease_out_quart"
       }
     ],
     "root": [
@@ -193,7 +193,7 @@
           0,
           0
         ],
-        "ease": "ease_out_back"
+        "ease": "ease_out_quart"
       }
     ]
   }

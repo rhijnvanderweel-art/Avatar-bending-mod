@@ -40,7 +40,7 @@ PARTS = {
 # and scaled by BLADE_WIDTH (across) and BLADE_LEN (along the blade)
 BLADE_BOXES = [((-1.3, -0.45, -7), (2.6, 0.9, 5.5)), ((-0.95, -0.35, -10), (1.9, 0.7, 3.2)), ((-0.5, -0.25, -12), (1, 0.5, 2.2))]
 BLADE_FIST = 10.0
-BLADE_TILT = 90.0
+BLADE_TILT = 80.0
 BLADE_ROLL = 90.0
 BLADE_WIDTH = 1.0
 BLADE_LEN = 0.8
