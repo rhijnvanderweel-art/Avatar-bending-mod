@@ -1,25 +1,36 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 3: double thrust (finisher). Both blades are drawn back to the hips, then the bender lunges and drives both straight forward ('hit').",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 3: double thrust (finisher). The bender squares up and draws both blades back to the hips, then lunges off the rear leg and drives both straight forward ('hit').",
   "length": 13,
   "layer": "overlay",
   "attach_arms": true,
   "blend_in": 1,
   "blend_out": 3,
+  "additive": [
+    "body",
+    "right_leg",
+    "left_leg"
+  ],
+  "events": {
+    "hit": 6
+  },
+  "cues": {
+    "hit": "fire.dagger_finisher"
+  },
   "bones": {
     "body": [
       {
         "t": 0,
         "rot": [
-          4,
-          12,
+          5,
+          16,
           0
         ]
       },
       {
-        "t": 4,
+        "t": 3.5,
         "rot": [
-          -6,
-          0,
+          -2,
+          2,
           0
         ],
         "ease": "ease_out_quad"
@@ -27,7 +38,7 @@
       {
         "t": 6,
         "rot": [
-          16,
+          14,
           0,
           0
         ],
@@ -36,16 +47,17 @@
       {
         "t": 8,
         "rot": [
-          16,
+          15,
           0,
           0
-        ]
+        ],
+        "ease": "linear"
       },
       {
         "t": 13,
         "rot": [
-          4,
-          12,
+          5,
+          16,
           0
         ],
         "ease": "ease_in_out_quad"
@@ -55,58 +67,54 @@
       {
         "t": 0,
         "rot": [
-          -118,
-          -26,
-          10
+          -110,
+          -28,
+          8
         ]
       },
       {
-        "t": 4,
+        "t": 3.5,
         "rot": [
-          -30,
-          10,
-          6
-        ],
-        "pos": [
-          0,
-          0,
-          2
+          12,
+          1,
+          10
         ],
         "ease": "ease_out_quad"
       },
       {
         "t": 6,
         "rot": [
-          -96,
+          -85,
           -12,
           0
         ],
         "pos": [
           0,
           0,
-          -3
+          -1.5
         ],
         "ease": "ease_out_expo"
       },
       {
         "t": 8,
         "rot": [
-          -96,
+          -87,
           -12,
           0
         ],
         "pos": [
           0,
           0,
-          -3
-        ]
+          -1.5
+        ],
+        "ease": "linear"
       },
       {
         "t": 13,
         "rot": [
-          -118,
-          -26,
-          10
+          -110,
+          -28,
+          8
         ],
         "ease": "ease_in_out_quad"
       }
@@ -115,58 +123,196 @@
       {
         "t": 0,
         "rot": [
-          -106,
-          14,
-          -10
+          -102,
+          -4,
+          -6
         ]
       },
       {
-        "t": 4,
+        "t": 3.5,
         "rot": [
-          -30,
-          -10,
-          -6
-        ],
-        "pos": [
-          0,
-          0,
-          2
+          14,
+          -5,
+          -10
         ],
         "ease": "ease_out_quad"
       },
       {
         "t": 6,
         "rot": [
-          -96,
+          -85,
           12,
           0
         ],
         "pos": [
           0,
           0,
-          -3
+          -1.5
         ],
         "ease": "ease_out_expo"
       },
       {
         "t": 8,
         "rot": [
-          -96,
+          -87,
           12,
           0
         ],
         "pos": [
           0,
           0,
-          -3
-        ]
+          -1.5
+        ],
+        "ease": "linear"
       },
       {
         "t": 13,
         "rot": [
-          -106,
-          14,
-          -10
+          -102,
+          -4,
+          -6
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          9,
+          8,
+          4
+        ],
+        "pos": [
+          0.29,
+          -0.05,
+          1.01
+        ]
+      },
+      {
+        "t": 3.5,
+        "rot": [
+          6,
+          8,
+          4
+        ],
+        "pos": [
+          -0.01,
+          -0.01,
+          -0.42
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          26,
+          8,
+          4
+        ],
+        "pos": [
+          0.0,
+          -0.36,
+          2.9
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          26,
+          8,
+          4
+        ],
+        "pos": [
+          0.0,
+          -0.41,
+          3.11
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 13,
+        "rot": [
+          9,
+          8,
+          4
+        ],
+        "pos": [
+          0.29,
+          -0.05,
+          1.01
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -12,
+          4,
+          -3
+        ],
+        "pos": [
+          0.29,
+          -0.05,
+          1.01
+        ]
+      },
+      {
+        "t": 3.5,
+        "rot": [
+          -22,
+          4,
+          -3
+        ],
+        "pos": [
+          -0.01,
+          -0.01,
+          -0.42
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -34,
+          4,
+          -3
+        ],
+        "pos": [
+          0.0,
+          -0.36,
+          2.9
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -34,
+          4,
+          -3
+        ],
+        "pos": [
+          0.0,
+          -0.41,
+          3.11
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -12,
+          4,
+          -3
+        ],
+        "pos": [
+          0.29,
+          -0.05,
+          1.01
         ],
         "ease": "ease_in_out_quad"
       }
@@ -181,7 +327,7 @@
         ]
       },
       {
-        "t": 4,
+        "t": 3.5,
         "rot": [
           0,
           0,
@@ -189,8 +335,8 @@
         ],
         "pos": [
           0,
-          0,
-          1
+          0.5,
+          1.2
         ],
         "ease": "ease_out_quad"
       },
@@ -203,7 +349,7 @@
         ],
         "pos": [
           0,
-          0.5,
+          0.8,
           -3
         ],
         "ease": "ease_out_expo"
@@ -217,9 +363,10 @@
         ],
         "pos": [
           0,
-          0.5,
+          0.8,
           -3
-        ]
+        ],
+        "ease": "linear"
       },
       {
         "t": 13,
@@ -230,68 +377,6 @@
         ],
         "ease": "ease_in_out_quad"
       }
-    ],
-    "right_leg": [
-      {
-        "t": 0,
-        "rot": [
-          8,
-          6,
-          3
-        ]
-      },
-      {
-        "t": 6,
-        "rot": [
-          22,
-          0,
-          3
-        ],
-        "ease": "ease_out_expo"
-      },
-      {
-        "t": 13,
-        "rot": [
-          8,
-          6,
-          3
-        ],
-        "ease": "ease_in_out_quad"
-      }
-    ],
-    "left_leg": [
-      {
-        "t": 0,
-        "rot": [
-          -10,
-          6,
-          -3
-        ]
-      },
-      {
-        "t": 6,
-        "rot": [
-          -30,
-          0,
-          -3
-        ],
-        "ease": "ease_out_expo"
-      },
-      {
-        "t": 13,
-        "rot": [
-          -10,
-          6,
-          -3
-        ],
-        "ease": "ease_in_out_quad"
-      }
     ]
-  },
-  "events": {
-    "hit": 6
-  },
-  "cues": {
-    "hit": "fire.dagger_finisher"
   }
 }

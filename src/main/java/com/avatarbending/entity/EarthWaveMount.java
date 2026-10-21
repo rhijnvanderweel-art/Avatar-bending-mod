@@ -146,8 +146,11 @@ public class EarthWaveMount extends BendingEffectEntity implements StandingRide 
 			// up a step: onto it at once (part way up, the mound would be inside the step, and the server refuses that)
 			y = ground;
 		} else {
-			// down: only once the whole mound is past the edge (supportAt is the highest ground under it), then smoothly
-			y = Math.max(ground, getY() - 0.6);
+			// down: only once the whole mound is past the edge, where it is and where it goes (the server checks the drop
+			// at the old spot first, then the move sideways), then smoothly
+			Double here = supportAt(position());
+			double floor = here == null ? ground : Math.max(ground, Math.min(here, getY()));
+			y = Math.max(floor, getY() - 0.6);
 		}
 		setPos(next.x, y, next.z);
 		setYRot(rider.getYRot());

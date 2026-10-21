@@ -5,10 +5,12 @@ the same pivots, rotation order (Z * Y * X) and blending as the game's pose laye
 keyframes can be checked without starting the game.
 
     python3 tools/pose_preview.py earth/stone_fists_combo_1 [more ids ...] [--times 0,2,4,6] [--out preview.png]
-        [--base earth/stone_fists_loop]
+        [--base earth/stone_fists_loop] [--blade] [--views front,front-left,right] [--size 220]
 
 Each row is one moment of the animation; the columns show the model from the front, the front-right, its right side
-and from above. With --base, the animation is drawn over that (looping) animation, like an overlay over a guard.
+and from above (--views picks others: front-left, left, back). With --base, the animation is drawn over that (looping)
+animation, like an overlay over a guard. --blade draws the Fire Daggers blades in the fists the way the game's
+DaggerLayer places them (automatic for fire/fire_daggers_* animations).
 """
 from __future__ import annotations
 
@@ -31,6 +33,18 @@ PARTS = {
     "right_leg": ((-1.9, 12, 0), (-2, 0, -2), (4, 12, 4), (60, 60, 120)),
     "left_leg": ((1.9, 12, 0), (-2, 0, -2), (4, 12, 4), (90, 90, 150)),
 }
+
+# Fire Daggers blade: the boxes of FireModels.createDagger (blade along -z from the fist), placed the way DaggerLayer.submit
+# does it (keep in sync): BLADE_FIST pixels down the arm from its pivot, turned BLADE_TILT degrees about the arm's x axis
+# (90 = straight on along the arm), BLADE_ROLL degrees about its own length (90 = broad side facing the arm's sides)
+# and scaled by BLADE_WIDTH (across) and BLADE_LEN (along the blade)
+BLADE_BOXES = [((-1.3, -0.45, -7), (2.6, 0.9, 5.5)), ((-0.95, -0.35, -10), (1.9, 0.7, 3.2)), ((-0.5, -0.25, -12), (1, 0.5, 2.2))]
+BLADE_FIST = 10.0
+BLADE_TILT = 90.0
+BLADE_ROLL = 90.0
+BLADE_WIDTH = 1.0
+BLADE_LEN = 0.8
+BLADE_COL = (255, 170, 30)
 
 C1 = 1.70158
 C3 = C1 + 1
@@ -86,7 +100,7 @@ def clamp(bone: str, r):
     if bone in ("right_arm", "left_arm"):
         r[0] = max(-200.0, min(100.0, r[0]))  # animation.maxArmPitchDegrees = 200 (see the config)
     elif bone == "body":
-        r[1] = max(-60.0, min(60.0, r[1]))
+        r[1] = max(-75.0, min(75.0, r[1]))  # animation.maxBodyYawDegrees = 75
     return r
 
 
@@ -119,7 +133,28 @@ def app(m, v):
     return [sum(m[i][k] * v[k] for k in range(3)) for i in range(3)]
 
 
-def model_boxes(pose: dict, attach: bool):
+def blade_local(right: bool):
+    """Corners of each blade box in the arm's own frame (pixels from the arm's pivot)."""
+    m = mul(rot_zyx(0.0, 0.0, math.radians(BLADE_TILT)), rot_zyx(math.radians(BLADE_ROLL), 0.0, 0.0))
+    hx = -1.0 if right else 1.0
+    boxes = []
+    for origin, size in BLADE_BOXES:
+        # drawn a little thicker than the real blade so it shows from every side
+        size = (size[0], max(size[1], 1.4), size[2])
+        origin = (origin[0], -size[1] / 2, origin[2])
+        corners = []
+        for dx in (0, 1):
+            for dy in (0, 1):
+                for dz in (0, 1):
+                    v = [(origin[0] + dx * size[0]) * BLADE_WIDTH, (origin[1] + dy * size[1]) * BLADE_WIDTH,
+                         (origin[2] + dz * size[2]) * BLADE_LEN]
+                    v = app(m, v)
+                    corners.append([v[0] + hx, v[1] + BLADE_FIST, v[2]])
+        boxes.append(corners)
+    return boxes
+
+
+def model_boxes(pose: dict, attach: bool, blade: bool = False):
     """Each part as (8 corners in model space, colour), after the pose (and the shoulder attachment)."""
     parts = {}
     for name, (pivot, origin, size, col) in PARTS.items():
@@ -138,17 +173,22 @@ def model_boxes(pose: dict, attach: bool):
     out = []
     for name, (pivot, rot, pos, origin, size, col) in parts.items():
         m = rot_zyx(rot[2], rot[1], rot[0])
+
+        def place(v):
+            w = app(m, v)
+            w = [w[i] + pivot[i] + pos[i] for i in range(3)]
+            w = app(rr, w)
+            return [w[i] + root_pos[i] for i in range(3)]
+
         corners = []
         for dx in (0, 1):
             for dy in (0, 1):
                 for dz in (0, 1):
-                    v = [origin[0] + dx * size[0], origin[1] + dy * size[1], origin[2] + dz * size[2]]
-                    w = app(m, v)
-                    w = [w[i] + pivot[i] + pos[i] for i in range(3)]
-                    w = app(rr, w)
-                    w = [w[i] + root_pos[i] for i in range(3)]
-                    corners.append(w)
+                    corners.append(place([origin[0] + dx * size[0], origin[1] + dy * size[1], origin[2] + dz * size[2]]))
         out.append((name, corners, col))
+        if blade and name in ("right_arm", "left_arm"):
+            for box in blade_local(name == "right_arm"):
+                out.append((name + "_blade", [place(v) for v in box], BLADE_COL))
     return out
 
 
@@ -188,6 +228,8 @@ def render(boxes, view_yaw: float, view_pitch: float, size=220, scale=5.2) -> Im
 
 
 VIEWS = [("front", 0, 8), ("front-right", 40, 12), ("right side", 90, 6), ("above", 0, 70)]
+EXTRA_VIEWS = {"front-left": ("front-left", -40, 12), "left": ("left side", -90, 6), "back": ("back", 180, 8),
+               "front": VIEWS[0], "front-right": VIEWS[1], "right": VIEWS[2], "above": VIEWS[3]}
 
 
 def main() -> None:
@@ -196,7 +238,11 @@ def main() -> None:
     ap.add_argument("--times", default="")
     ap.add_argument("--base", default="")
     ap.add_argument("--out", default="")
+    ap.add_argument("--blade", action="store_true")
+    ap.add_argument("--views", default="")
+    ap.add_argument("--size", type=int, default=220)
     args = ap.parse_args()
+    views = [EXTRA_VIEWS[v] for v in args.views.split(",")] if args.views else VIEWS
     rows = []
     for anim_id in args.ids:
         anim = load(anim_id)
@@ -206,12 +252,13 @@ def main() -> None:
         for t in times:
             layers = ([(base, t)] if base else []) + [(anim, t)]
             pose, attach = pose_of(layers)
-            boxes = model_boxes(pose, attach or bool(base and base.get("attach_arms")))
-            rows.append((f"{anim_id} t={t}", [render(boxes, yaw, pitch) for _, yaw, pitch in VIEWS]))
-    w, h = 220, 220
-    sheet = Image.new("RGB", (w * len(VIEWS), (h + 14) * len(rows) + 14), (255, 255, 255))
+            blade = args.blade or "fire_daggers" in anim_id
+            boxes = model_boxes(pose, attach or bool(base and base.get("attach_arms")), blade)
+            rows.append((f"{anim_id} t={t}", [render(boxes, yaw, pitch, args.size, args.size * 5.2 / 220) for _, yaw, pitch in views]))
+    w, h = args.size, args.size
+    sheet = Image.new("RGB", (w * len(views), (h + 14) * len(rows) + 14), (255, 255, 255))
     d = ImageDraw.Draw(sheet)
-    for i, (name, _, _) in enumerate(VIEWS):
+    for i, (name, _, _) in enumerate(views):
         d.text((i * w + 4, 2), name, fill=(0, 0, 0))
     for r, (label, imgs) in enumerate(rows):
         y = 14 + r * (h + 14)

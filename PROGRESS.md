@@ -526,3 +526,32 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - The Spirit World forbids using any item on a block (not only placing blocks): lighting, stripping, tilling, flattening and spawn eggs could all change the shared island, which only repairs its pond.
 - The extra fire-lands weight for Fire Nation soldiers is off by default (`npc.spawnWeight.soldierFireLands` 0), matching Phase 11's "soldiers spawn inside the Fire Temple"; it was still on.
+
+## Requests round (after Phase 12)
+
+**Done**
+
+- **Water Spout** forms instead of popping up: a swirl opens on the water, then the column rises out of it in 0.8 s (`riseTicks`) with the rider standing on top the whole way and water spiralling up it, a ring of spray where it starts. The tornado is simpler: fewer rings, two foam bands instead of three, a low two-ring cup instead of four rings and a water blob, four rim splashes instead of seven, one ring at the foot.
+- **Fire Daggers**: DAGGERS_PLACEHOLDER
+- **Earth Wave** rolls up and down single steps. The cause: the mound is moved by its rider's client and the server refuses any vehicle move whose collision box runs into a block; its box was three blocks wide and climbed a step only part way per tick. It now has a narrow box (it is still drawn three blocks wide), climbs a step at once and drops only when its whole footprint is past the edge.
+- **Bloodbending burn-out**: 10 s after Puppet Master (was 45 s), 5 s after Disarm (was 20 s).
+- **Earth 3** is two moves now (decision 92): **looking down**, the Rising Pillar, which now also works in mid-air (it forms at once from the ground below up to your feet, or as floating rock with no ground in reach, then rises while held); **looking ahead**, a flat 2-wide **stone bridge** starts forming exactly at the point you look at (up to 40 blocks) and grows back to you, 2 blocks a tick, level all the way: at the height of the ground under you when the point is at eye level, 6 blocks higher when the point is 6 blocks higher. It stays with griefing on, otherwise it crumbles after 10 s from the far end (fall protection for whoever is on it).
+- **Water sources**: water within 3 blocks always counts, seen or not; further away the surface is checked as well as the middle of the block. (The search itself was correct in every shore layout traced; this makes the case "right next to water but out of sight" impossible.)
+- **Stone Wall push**: a left click while the wall stands (held, or up to 1.5 s after letting go) slides it 8 blocks forward, a block a tick, following the ground up and down single blocks; everyone in its way is hurt (6) and knocked back once and kept ahead of it; it breaks up against anything it cannot pass and crumbles where it stops. The left button no longer mines or attacks while the wall stands. The CI gameplay test pushes a wall into its target.
+- **Dust Veil**: radius 14 (was 9), 9 high (was 6); inside, sight is 2 blocks (was 3) for everyone but its bender, and creatures are blinded too: a mob in the cloud, or after someone in it or seen through it, loses that target unless it is within 2 blocks (hostile benders included).
+- **Ability icons**: ICONS_PLACEHOLDER
+- **Fire Slam** explodes only where its fireball hits a block or a creature; over a drop it flies on until it lands, at the end of its range it fades.
+- **Flame Guard** (decision 94): in its window every attack is blocked, bending or not (arrows, swords, crits, a mace, a creeper's blast), except Lightning Strike, and the attacker takes exactly that damage. Falls, lava and drowning go through.
+- **Icefall** comes down in about 1.5 s (was 2.5 s). **Wet** lasts twice as long (Water Whip 10 s, full-moon Frost Barrage 16 s; the other water moves never soaked and still do not).
+
+**Animations:** Fire Daggers (all six), the Water Spout forming and the Stone Wall push and bridge gestures (existing animations) — implemented, not visually verified.
+
+**Sounds:** no new sound files: the push reuses the earth heave and wave-hit sounds, the bridge the pillar start and stone sounds — implemented, not heard.
+
+**Not done / known issues**
+
+- A config file written by an older version keeps its own values (for example a `sourceRange` of 8); delete a key to get the new default.
+
+**Deviations**
+
+- The bridge is part of Earth 3 (Rising Pillar keeps its name and slot); which one you get depends on where you look (decision 92).

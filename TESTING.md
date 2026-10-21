@@ -467,3 +467,37 @@ Setup: creative world with cheats unless a step says survival. Most steps re-che
 - Full-body after upper-body (e.g. Sky Tempest after Fireball) and back: the lower body eases in and out instead of snapping.
 - A creature frozen mid-animation keeps that frame (arms, legs, head) for the whole freeze and takes up its normal pose when the ice breaks.
 - Frost Barrage spikes circle smoothly around the bender even in an old world (`/time add` a few million ticks first), and turn with the bender without jumping.
+
+## Requests round (after Phase 12)
+
+Setup: creative world with cheats; `/element @s <element>` and `/bending debug unlockall`.
+
+- [ ] **Water Spout forms**: double jump in a lake (fighting mode): a swirl opens on the water, then the column rises out of it in under a second with you on top and water spiralling up it; no popping in at full height. The column is calmer than before (fewer rings, two foam bands, a low cup), with spray at its foot.
+- [ ] **Fire Daggers**: from the front, the side and behind (F5, or a second player), the guard holds both blades forward; each slash winds up, cuts across with the body turning into it and recovers; the finisher steps in with a double thrust; no arm passes through the body and the blades point the way the hands do.
+- [ ] **Earth Wave**: ride it up a single block step and down one: it rolls over both; a two-block step still stops it.
+- [ ] **Bloodbending burn-out**: after Puppet Master (full moon) you can bend again after about 10 s, after Disarm after about 5 s.
+- [ ] **Earth 3, pillar**: look down and hold: the pillar rises as before. Jump off a cliff, look down and press it mid-air: a column forms at once under your feet from the ground below and you stand on it, then it rises while held. High over the void (`/tp ~ 300 ~` in the End, or far above the ground): a chunk of floating rock forms under you.
+- [ ] **Earth 3, bridge**: look across a ravine at a point on the far side at eye level and press it: a flat 2-wide stone bridge starts forming right there and grows back to you at the level of the ground you stand on. Look at a point 6 blocks higher than your eyes: the bridge forms at that height and ends above your head. It stays (griefing on); with `/gamerule mobGriefing false` it crumbles after 10 s, starting at the far end, and whoever stands on it lands without damage.
+- [ ] **Water next to you**: stand on the bank right next to a pond (also behind a slab, or with the water one block lower than the bank) and use Water Whip: it works.
+- [ ] **Stone Wall push**: hold to raise the wall, left click: it slides 8 blocks forward, steps up and down single blocks, knocks back and hurts whoever is in its way (once each), and crumbles where it stops (also against a tree). Let go of the button and left click within about a second and a half: it is pushed too; later it crumbles as before.
+- [ ] **Dust Veil**: the cloud is much bigger; inside, a second player sees about 2 blocks; a zombie or skeleton that was after you loses you when you are in the cloud and more than 2 blocks away, and finds you again when you step out; a hostile bender too.
+- [ ] **Ability icons**: every icon in the hotbar, the skill tree and the unlock toast is a clear picture of what the ability does; abilities of one element are easy to tell apart; the full-moon water icons are the same pictures on the night-blue tile.
+- [ ] **Fire Slam**: aimed over a cliff, the fireball flies on down and explodes where it lands, never in mid-air.
+- [ ] **Flame Guard**: time it against a skeleton's arrow, a zombie's hit, a sword crit from a second player and a mace smash: you take nothing and the attacker takes that damage. Against a firebender's fireball and an airbender's Gust: blocked and reflected. Lightning Strike still hits you. Falling into lava during the guard still burns.
+- [ ] **Icefall** smashes down about a second sooner than before.
+- [ ] **Wet** from Water Whip lasts about 10 s (Deep Freeze can follow up for longer).
+
+**2 players**
+
+- [ ] B sees A's Water Spout rise out of the water with A on it, and the spray.
+- [ ] B watches A's Fire Daggers combo from the side and from behind: it reads as clean slashes and a thrust.
+- [ ] A pushes a Stone Wall into B: B is hit and pushed once, and sees the wall slide and crumble.
+- [ ] A builds a bridge across a ravine; B walks across it too.
+- [ ] B (inside A's Dust Veil) sees about 2 blocks; A sees B outlined.
+- [ ] B hits A with a sword while A's Flame Guard is up: B takes the hit's damage, A takes none.
+
+**Animation review** (third person, front, side and back; `/bending debug slowmo 0.25`)
+
+- `fire/fire_daggers_*` (guard, start, end, three combo strikes): see the Fire Daggers step above; the guard and strikes should match the quality of Stone Fists.
+- Water Spout forming: the swirl opens, the column grows from the water with the rider on top, no jump at the end of the rise.
+- Stone Wall push uses `earth/boulder_throw` (a forward shove); the bridge uses `earth/stone_wall_start` and `earth/stone_wall_end` (both palms lift the stone, then lower).

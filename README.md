@@ -76,12 +76,12 @@ Slot 1 is your element's permanent base slot: a tap and a hold of right click ar
 | Ability | How |
 |---|---|
 | Water Bond (passive) | Rain and cold biomes always give you enough water |
-| Water Spout | Double jump in a big body of water: ride a column of water |
+| Water Spout | Double jump in a big body of water: a column of water rises out of it and carries you |
 | Tide Shield | Slot 1, hold: a wall of water that blocks hits and projectiles |
 | Water Whip | Toggle: a whip of water (left click lashes) |
 | Deep Freeze | Tap: freeze a wet target solid |
 | Crashing Wave | Charge: a wave that you can ride |
-| Icefall | Tap: ice spikes rain down |
+| Icefall | Tap: water rises, freezes into spikes and smashes down in front of you |
 | Frost Barrage | Toggle: fire ice spikes with right click |
 
 Water abilities need a water source within reach (a lake, a river, rain, a cold biome, or a full waterskin worn on your chest). Under the **full moon** they become their stronger full-moon variants.
@@ -96,7 +96,7 @@ Water abilities need a water source within reach (a lake, a river, rain, a cold 
 | Crescent Kick | Tap: an arc of fire that cuts through blocks and lights wood |
 | Flame Guard | Tap at the right moment: a brief shield of fire that blocks any attack (not Lightning Strike) and turns its damage back on the attacker |
 | Rising Slash | Tap: a tall wall of fire that cuts into the terrain |
-| Fire Slam | Tap: gather and slam a burst of fire |
+| Fire Slam | Tap: gather a fireball and slam it down; it explodes where it hits the ground or someone |
 | Fire Daggers | Toggle: two daggers of fire (left click combo) |
 | Inferno Blast | Hold: a huge stream of fire; at **noon** with the sun advantage it becomes Inferno Blast (Noon), which carves through terrain |
 
@@ -107,14 +107,14 @@ About one in ten firebenders is born with **blue fire**.
 | Ability | How |
 |---|---|
 | Grounded (passive) | No suffocation damage |
-| Stone Wall | Slot 1, hold: raise a wall of earth |
+| Stone Wall | Slot 1, hold: raise a wall of earth; left click while it stands to push it forward into anyone in its way |
 | Boulder Throw | Slot 1, tap to raise a boulder, left click to throw it |
-| Rising Pillar | Hold: rise on a pillar of earth |
+| Rising Pillar | Look down and hold: rise on a pillar of earth (also in mid-air). Look ahead: a flat stone bridge forms from the point you look at back to you |
 | Stone Armor | Toggle: armour of stone (much less damage, slower) |
 | Stone Fists | Toggle: stone fists (left click combo, hold left click to block) |
-| Dust Veil | Toggle: a cloud of dust that blinds enemies and hides name tags |
+| Dust Veil | Toggle: a huge cloud of dust; inside, nobody but you (players and creatures alike) sees further than 2 blocks, and name tags vanish |
 | Sky Crash | Tap: drop a boulder from the sky on your target |
-| Earth Wave | Toggle: ride a wave of earth |
+| Earth Wave | Toggle: ride a wave of earth (it rolls up and down single steps) |
 
 Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined.
 
