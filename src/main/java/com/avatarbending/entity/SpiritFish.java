@@ -97,6 +97,12 @@ public class SpiritFish extends Entity {
 		}
 	}
 
+	/** The middle of the circle it swims (its own spot until the centre is known). */
+	public Vec3 pondCenter() {
+		if (!this.entityData.get(HAS_CENTER)) return position();
+		return new Vec3(this.entityData.get(CENTER_X), this.entityData.get(CENTER_Y), this.entityData.get(CENTER_Z));
+	}
+
 	/** Where the fish is at a given game time: on a circle around the pond's centre, Tui and La half a turn apart. */
 	private Vec3 orbit(long time) {
 		double period = Math.max(20, BendingConfig.get().d("spirit.fishOrbitTicks"));

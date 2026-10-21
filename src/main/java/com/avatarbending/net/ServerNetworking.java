@@ -90,6 +90,7 @@ public final class ServerNetworking {
 			if (action == null) return;
 			RuntimeState r = Benders.runtime(ctx.player());
 			int slot = p.sub() ? Math.clamp(p.slot(), 0, 1) : Math.clamp(p.slot(), 0, BenderData.SLOTS - 1);
+			if (p.sub() && AbilityRunner.subElementOf(new com.avatarbending.bender.PlayerBender(ctx.player())) == null) return;
 			if (p.sub()) {
 				r.setSubActive(true);
 				r.setSubSlot(slot);
@@ -103,10 +104,17 @@ public final class ServerNetworking {
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.SetLayout.TYPE, (p, ctx) -> {
 			ServerPlayer player = ctx.player();
 			BenderData d = Benders.data(player);
-			if (p.slot() < 1 || p.slot() >= BenderData.SLOTS) return;
+			// a refused edit is answered with the real layout, so the client does not keep showing its own guess
+			if (p.slot() < 1 || p.slot() >= BenderData.SLOTS) {
+				Benders.syncData(player);
+				return;
+			}
 			if (!p.abilityId().isEmpty()) {
 				var def = com.avatarbending.ability.Abilities.byId(p.abilityId());
-				if (def == null || !com.avatarbending.ability.Abilities.slottableFor(d).contains(def)) return;
+				if (def == null || !com.avatarbending.ability.Abilities.slottableFor(d).contains(def)) {
+					Benders.syncData(player);
+					return;
+				}
 				for (int k = 1; k < BenderData.SLOTS; k++) {
 					if (d.layout().get(k).equals(def.id())) d.setSlot(k, "");
 				}
@@ -117,6 +125,8 @@ public final class ServerNetworking {
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.SetKey.TYPE, (p, ctx) -> {
 			if (!KeyBindings.KEY_BINDINGS.contains(p.binding())) return;
+			// only key names the client can parse back (an unknown name would throw there every tick)
+			if (!p.keyName().isEmpty() && !KeyBindings.validKeyName(p.keyName())) return;
 			BenderData d = Benders.data(ctx.player());
 			if (p.keyName().isEmpty()) d.keys().remove(p.binding());
 			else d.keys().put(p.binding(), p.keyName());

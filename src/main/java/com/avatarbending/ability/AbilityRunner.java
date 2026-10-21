@@ -253,6 +253,8 @@ public final class AbilityRunner {
 	public static ActiveAbility tryStart(Bender b, AbilityDef def) {
 		Session s = session(b);
 		LivingEntity e = b.entity();
+		// the client never sends input for these, so this only stops modified clients (and stale queued input)
+		if (!e.isAlive() || e.isRemoved() || e.isSpectator()) return null;
 		if (b.element() == null) return failNull(b, s, FailReason.NO_ELEMENT, def);
 		if (!isUnlocked(b, def)) return failNull(b, s, FailReason.LOCKED, def);
 		if (!b.fighting() && b.player() != null) return failNull(b, s, FailReason.NOT_FIGHTING, def);
@@ -353,7 +355,8 @@ public final class AbilityRunner {
 		}
 		if (s.active.isEmpty()) return;
 		EndReason forced = null;
-		if (isBurnedOut(b.entity())) forced = EndReason.BURN_OUT;
+		if (b.entity().isSpectator()) forced = EndReason.INTERRUPTED;
+		else if (isBurnedOut(b.entity())) forced = EndReason.BURN_OUT;
 		else if (Restraints.isRestrained(b.entity())) forced = EndReason.RESTRAINED;
 		else if (!b.fighting() && b.player() != null) forced = EndReason.LEFT_FIGHTING;
 		for (ActiveAbility a : new ArrayList<>(s.active.values())) {

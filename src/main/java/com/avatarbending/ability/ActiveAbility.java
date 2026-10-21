@@ -274,7 +274,8 @@ public abstract class ActiveAbility {
 		float drain = 0;
 		if (def.activation() == AbilityDef.ActivationType.HOLD && holding) drain = cfg().f("staminaPerTick");
 		if (def.activation() == AbilityDef.ActivationType.TOGGLE) drain = cfg().f("staminaPerSecond") / 20f;
-		if (drain <= 0) return true;
+		// the animtest loop costs nothing (PLAN decision 29)
+		if (drain <= 0 || debug) return true;
 		staminaSpent += drain;
 		return Stamina.drain(bender, drain);
 	}

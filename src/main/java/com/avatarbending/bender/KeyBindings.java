@@ -27,6 +27,11 @@ public final class KeyBindings {
 		};
 	}
 
+	/** The form of vanilla's key names ({@code key.keyboard.z}, {@code key.mouse.4}), short. */
+	public static boolean validKeyName(String name) {
+		return name.length() <= 48 && name.matches("key\\.(keyboard|mouse)\\.[a-z0-9._]+");
+	}
+
 	public static String keyOf(BenderData d, String binding) {
 		return d.keys().getOrDefault(binding, defaultKey(binding));
 	}

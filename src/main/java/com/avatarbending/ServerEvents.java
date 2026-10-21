@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -17,6 +18,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -124,10 +126,24 @@ public final class ServerEvents {
 			Meditation.forget(player.getUUID());
 			Minigame.forget(player.getUUID());
 			SpiritTrade.forget(player.getUUID());
+			Restraints.forget(player.getUUID());
+			com.avatarbending.ability.fire.FireAbilities.forget(player.getUUID());
+		});
+		// creatures that despawn or unload never die or log out: drop what was kept about them (a long-running server
+		// would otherwise collect an entry for every hostile bender that ever fought)
+		ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
+			// (their running abilities end on the runner's next tick, which ends sessions of removed entities)
+			if (entity instanceof ServerPlayer || !(entity instanceof LivingEntity)) return;
+			AnimationSync.forget(entity);
+			FallGuard.forget(entity.getUUID());
+			Restraints.forget(entity.getUUID());
+			com.avatarbending.ability.fire.FireAbilities.forget(entity.getUUID());
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
-			AbilityRunner.endAll(oldPlayer, EndReason.DEATH);
-			AvatarState.reset(newPlayer);
+			// alive: leaving the End through the exit portal (a respawn, not a death); the Avatar State goes on
+			AbilityRunner.endAll(oldPlayer, alive ? EndReason.INTERRUPTED : EndReason.DEATH);
+			if (!alive) AvatarState.reset(newPlayer);
+			else Benders.refreshPublic(newPlayer);
 			Meditation.forget(newPlayer.getUUID());
 			Hover.repair(newPlayer);
 			ServerNetworking.sendInitialState(newPlayer);
@@ -161,9 +177,11 @@ public final class ServerEvents {
 					BendingSounds.play(level, entity.position(), "air.light_step", 1f); // Light Step softened it
 				}
 			}
-			if (!WindSpheres.allowDamage(entity, source, amount)) return false;
-			AbilityRunner.onHurt(entity, source, amount);
-			return true;
+			return WindSpheres.allowDamage(entity, source, amount);
+		});
+		// hits that really landed (not a shield block, not absorbed by the hurt cooldown) break concentration
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (!blocked && damageTaken > 0) AbilityRunner.onHurt(entity, source, damageTaken);
 		});
 	}
 

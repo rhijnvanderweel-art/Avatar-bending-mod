@@ -101,7 +101,12 @@ public final class Meditation {
 		boolean minigame = Minigame.isOpen(p);
 		boolean calm = (p.isShiftKeyDown() || minigame) && p.onGround() && p.isAlive() && !p.isSpectator() && !p.isPassenger()
 				&& !p.isSleeping() && !p.isFallFlying() && !p.isInWater() && !Benders.runtime(p).fighting() && p.hurtTime == 0;
-		if (calm && s.anchor != null && p.position().distanceToSqr(s.anchor) > 0.01) calm = false;
+		// no spot yet (just teleported, just joined, sneak held all along): standing still starts counting from here
+		if (calm && s.anchor == null) {
+			s.anchor = p.position();
+			s.still = 0;
+		}
+		if (calm && p.position().distanceToSqr(s.anchor) > 0.01) calm = false;
 		if (!calm) {
 			if (s.meditating >= 0) end(p, s);
 			s.still = 0;
@@ -218,13 +223,26 @@ public final class Meditation {
 		BenderData d = Benders.data(p);
 		if (d.element() != Element.AVATAR || !Abilities.INFERNO_BLAST.id().equals(d.avatarChoice(7))) return hint(p, s, "temple_calm");
 		if (new PlayerBender(p).hasAdvantage(Advantage.SUN)) return hint(p, s, "temple_known");
+		// no scroll for an avatar who could not learn from it anyway
+		String block = d.extraAdvantageBlock();
+		if (block != null) return hint(p, s, "temple_" + block);
 		if (!TimeConditions.isNoon(p.level())) return hint(p, s, "temple_noon");
 		return true;
 	}
 
+	/** Stat: 1 + the game day (game time / 24000, not the settable day time) the temple last gave this player a scroll. */
+	private static final String TEMPLE_DAY = "temple_scroll_day";
+
 	/** The firebending scroll appears in front of the avatar (unless one is already there or in their bag). */
 	private static void templeReward(ServerPlayer p) {
 		ServerLevel level = p.level();
+		// one scroll a day: putting it away (a chest, a bundle, a friend) and meditating again gives no second one
+		BenderData d = Benders.data(p);
+		long day = level.getGameTime() / 24000L + 1;
+		if (d.stat(TEMPLE_DAY) == day) {
+			p.sendOverlayMessage(Component.translatable("message.avatarbending.meditate.temple_given"));
+			return;
+		}
 		Inventory inv = p.getInventory();
 		for (int i = 0; i < inv.getContainerSize(); i++) {
 			if (inv.getItem(i).is(ModItems.FIREBENDING_SCROLL)) {
@@ -244,6 +262,7 @@ public final class Meditation {
 		ItemEntity scroll = new ItemEntity(level, at.x, at.y, at.z, new ItemStack(ModItems.FIREBENDING_SCROLL), 0, 0.12, 0);
 		scroll.setPickUpDelay(30);
 		level.addFreshEntity(scroll);
+		d.setStat(TEMPLE_DAY, day);
 		Fx.send(level, "spirit.scroll", at, Vec3.ZERO, 1f, 0xFFB040);
 		BendingSounds.play(p, "spirit.scroll_appears");
 		p.sendOverlayMessage(Component.translatable("message.avatarbending.meditate.temple_scroll"));
@@ -277,8 +296,11 @@ public final class Meditation {
 		int need = BendingConfig.get().i("spirit.oasisLookTicks");
 		if (s.look < need) return s.look / (float) need;
 		s.lookDone = true;
-		if (!d.learnedAdvantages().isEmpty()) {
-			p.sendOverlayMessage(Component.translatable("message.avatarbending.moon.one_extra"));
+		// the extra advantage needs a main element to go with (else the moon, learned first, could later double as
+		// the main element's own advantage and be traded away for free)
+		String block = d.avatarChoice(1) == null ? "choose_main" : d.extraAdvantageBlock();
+		if (block != null) {
+			p.sendOverlayMessage(Component.translatable("message.avatarbending.moon." + block));
 			BendingSounds.play(p, "item.scroll_fail");
 			return 0;
 		}

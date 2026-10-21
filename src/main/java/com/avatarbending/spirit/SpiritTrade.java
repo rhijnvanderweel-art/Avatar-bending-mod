@@ -68,8 +68,9 @@ public final class SpiritTrade {
 		Integer fishId = TALKING.get(p.getUUID());
 		if (fishId == null || !SpiritWorld.in(p)) return;
 		Entity fish = p.level().getEntity(fishId);
-		double range = BendingConfig.get().d("spirit.talkRange");
-		if (!(fish instanceof SpiritFish f) || fish.distanceToSqr(p) > range * range) return;
+		// measured from the pond's middle: the fish keeps swimming its circle while the lines play
+		double range = BendingConfig.get().d("spirit.talkRange") + BendingConfig.get().d("spirit.fishOrbitRadius");
+		if (!(fish instanceof SpiritFish f) || f.pondCenter().distanceToSqr(p.position()) > range * range) return;
 		switch (choice) {
 			case "trade" -> trade(p, f);
 			case "leave" -> {
@@ -83,9 +84,15 @@ public final class SpiritTrade {
 	}
 
 	private static void trade(ServerPlayer p, SpiritFish fish) {
-		if (!OFFER.equals(state(p))) return;
+		if (!OFFER.equals(state(p))) {
+			// the client waits for an answer: tell it how things stand now
+			ServerNet.send(p, new Payloads.OpenScreen("spirit_dialogue", List.of(String.valueOf(fish.variant()), state(p))));
+			return;
+		}
 		BenderData d = Benders.data(p);
 		d.learnedAdvantages().clear();
+		// the trade is final: the extra advantage cannot be learned again afterwards
+		d.setStat(BenderData.EXTRA_TRADED, 1);
 		d.subElements().add(SubElement.BLOOD);
 		Benders.syncData(p);
 		Benders.refreshPublic(p);

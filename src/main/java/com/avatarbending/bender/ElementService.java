@@ -33,6 +33,12 @@ public final class ElementService {
 		AbilityRunner.endAll(new PlayerBender(player), com.avatarbending.ability.EndReason.ELEMENT_CHANGED);
 		BenderData d = Benders.data(player);
 		d.setElement(element);
+		// the old element's sub hotbar is gone: back to the main bar (else every click went to an empty sub slot)
+		RuntimeState r = Benders.runtime(player);
+		r.setSubActive(false);
+		r.setSubSlot(0);
+		// avatar slots of a new avatar are announced again
+		for (int slot = 1; slot <= BenderData.SLOTS; slot++) d.setStat("avatar_slot_notified_" + slot, 0);
 		boolean blue = false;
 		if (element == Element.FIRE) {
 			blue = player.getRandom().nextDouble() < BendingConfig.get().d("fire.blueFireChance");

@@ -86,7 +86,8 @@ public class ScrollItem extends Item {
 	private static String firebending(BenderData d) {
 		if (d.element() != Element.AVATAR || !Abilities.INFERNO_BLAST.id().equals(d.avatarChoice(7))) return "fire.not_fit";
 		if (d.mainElement() == Element.FIRE || d.learnedAdvantages().contains(Advantage.SUN)) return "fire.known";
-		if (!d.learnedAdvantages().isEmpty()) return "fire.one_extra";
+		String block = d.extraAdvantageBlock();
+		if (block != null) return "fire." + block;
 		d.learnedAdvantages().add(Advantage.SUN);
 		return "fire.learned";
 	}

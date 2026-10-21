@@ -29,6 +29,11 @@ public final class Restraints {
 				.merge(kind, e.level().getGameTime() + ticks, Math::max);
 	}
 
+	/** The creature is gone (despawned, logged out): its holds go with it. */
+	public static void forget(UUID id) {
+		HOLDS.remove(id);
+	}
+
 	/** Ends one kind of hold; the others stay. */
 	public static void release(LivingEntity e, Kind kind) {
 		EnumMap<Kind, Long> holds = HOLDS.get(e.getUUID());

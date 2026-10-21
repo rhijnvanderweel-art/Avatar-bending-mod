@@ -71,7 +71,7 @@ final class KeysTab implements SkillTreeScreen.Tab {
 			return Component.translatable("screen.avatarbending.keys.listening");
 		}
 		BenderData d = s.data();
-		return InputConstants.getKey(KeyBindings.keyOf(d, binding)).getDisplayName();
+		return com.avatarbending.client.input.FightingInput.key(KeyBindings.keyOf(d, binding)).getDisplayName();
 	}
 
 	private void listen(String binding) {

@@ -9,6 +9,11 @@ public final class FireAbilities {
 	private FireAbilities() {
 	}
 
+	/** Per-bender state kept between uses, dropped when the bender is gone. */
+	public static void forget(java.util.UUID id) {
+		Fireball.forget(id);
+	}
+
 	public static void register() {
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FIREBALL, Fireball::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FLAME_STREAM, FlameStream::new));

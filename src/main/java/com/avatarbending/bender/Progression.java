@@ -161,6 +161,8 @@ public final class Progression {
 			}
 			if (main == Element.AVATAR) return "bad_choice";
 			d.setAvatarChoice(1, main.id());
+			// an advantage learned before (old saves) that the main element now gives anyway is not an extra one
+			d.learnedAdvantages().removeIf(a -> a.owner() == main);
 			for (AbilityDef base : Abilities.baseOf(main)) {
 				if (base != null) d.unlocked().add(base.id());
 			}

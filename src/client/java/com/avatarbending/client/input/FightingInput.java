@@ -184,8 +184,17 @@ public final class FightingInput {
 	}
 
 	private static boolean isDown(String keyName) {
-		InputConstants.Key key = InputConstants.getKey(keyName);
+		InputConstants.Key key = key(keyName);
 		return key != InputConstants.UNKNOWN && InputConstants.isKeyDown(key.getValue());
+	}
+
+	/** Vanilla throws on a name it does not know (a hand-edited or old save): treat it as unbound. */
+	public static InputConstants.Key key(String keyName) {
+		try {
+			return InputConstants.getKey(keyName);
+		} catch (IllegalArgumentException e) {
+			return InputConstants.UNKNOWN;
+		}
 	}
 
 	/** Rising edge of a named keyboard key. */

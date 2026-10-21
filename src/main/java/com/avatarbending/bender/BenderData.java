@@ -89,6 +89,7 @@ public final class BenderData {
 		this.avatarChoices.clear();
 		this.learnedAdvantages.clear();
 		this.subElements.clear();
+		this.stats.remove(EXTRA_TRADED);
 		this.blueFire = false;
 		resetLayout();
 	}
@@ -185,6 +186,16 @@ public final class BenderData {
 
 	public boolean hasSub(SubElement sub) {
 		return subElements.contains(sub);
+	}
+
+	/** Stat set once the extra advantage was traded to the spirits (bloodbending): it is never learned again. */
+	public static final String EXTRA_TRADED = "extra_advantage_traded";
+
+	/** Why the avatar cannot learn an extra advantage now ("one_extra", "traded"), or null if they can. */
+	public String extraAdvantageBlock() {
+		if (!learnedAdvantages.isEmpty()) return "one_extra";
+		if (stat(EXTRA_TRADED) > 0) return "traded";
+		return null;
 	}
 
 	// ------------------------------------------------------------ stats (achievement counters)

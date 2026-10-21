@@ -22,6 +22,11 @@ final class Fireball extends ActiveAbility {
 		super(bender, Abilities.FIREBALL);
 	}
 
+	/** A bender that is gone (logged out, despawned) no longer needs its next fist remembered. */
+	static void forget(UUID id) {
+		LEFT_NEXT.remove(id);
+	}
+
 	@Override
 	protected void onStart() {
 		UUID id = entity().getUUID();

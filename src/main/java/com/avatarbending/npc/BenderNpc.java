@@ -80,13 +80,19 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8f));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		// players only: they fight back against a player who hits them and go after players they notice
-		this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
+		// a player out of sight is chased for npc.giveUpTicks, not vanilla's 3 seconds
+		int memory = BendingConfig.get().i("npc.giveUpTicks");
+		HurtByTargetGoal retaliate = new HurtByTargetGoal(this) {
 			@Override
 			public boolean canUse() {
 				return BenderNpc.this.getLastHurtByMob() instanceof Player && super.canUse();
 			}
-		});
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+		};
+		retaliate.setUnseenMemoryTicks(memory);
+		this.targetSelector.addGoal(1, retaliate);
+		NearestAttackableTargetGoal<Player> notice = new NearestAttackableTargetGoal<>(this, Player.class, true);
+		notice.setUnseenMemoryTicks(memory);
+		this.targetSelector.addGoal(2, notice);
 	}
 
 	@Override

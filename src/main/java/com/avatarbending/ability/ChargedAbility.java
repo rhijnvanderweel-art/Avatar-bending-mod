@@ -1,7 +1,6 @@
 package com.avatarbending.ability;
 
 import com.avatarbending.bender.Bender;
-import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 
 /**
@@ -41,17 +40,21 @@ public abstract class ChargedAbility extends ActiveAbility {
 
 	@Override
 	protected void onRelease() {
-		if (released) return;
-		released = true;
+		if (released || ended()) return;
 		holding = false;
 		float minFraction = BendingConfig.get().f("stamina.chargeMinFraction");
 		power = Math.max(minFraction, charge());
 		float cost = cfg().f("staminaCost") * power;
 		if (!harmless() && !spend(cost)) {
-			// not enough left for the full charge: release at the minimum (already checked affordable at the start)
+			// not enough left for the full charge: release at the minimum; if a toggle's upkeep or other attacks drained
+			// even that during the charge, the charge fizzles (nothing is free)
 			power = minFraction;
-			Stamina.spend(bender, cfg().f("staminaCost") * power);
+			if (!spend(cfg().f("staminaCost") * power)) {
+				finish(EndReason.NO_STAMINA);
+				return;
+			}
 		}
+		released = true;
 		playAnim(releaseAnim());
 	}
 

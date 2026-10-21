@@ -36,6 +36,7 @@ import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
 import com.avatarbending.npc.BenderNpc;
+import com.avatarbending.registry.ModEffects;
 import com.avatarbending.npc.NpcAim;
 import com.avatarbending.npc.NpcVariant;
 import com.avatarbending.npc.Npcs;
@@ -288,9 +289,10 @@ final class GameplayTest {
 		lane.caster.snapTo(lane.home.getX() + 0.5, lane.home.getY() + 1, lane.home.getZ() + 0.5, -90f, 0f);
 		lane.caster.setDeltaMovement(Vec3.ZERO);
 		lane.caster.setHealth(lane.caster.getMaxHealth());
-		// every run starts rested: the lane runs one ability after another, and a drained caster would end the later
-		// runs (the full-moon and noon variants) at once for lack of stamina
+		// every run starts rested: the lane runs one ability after another, and a drained or burned-out caster would
+		// end the later runs (the full-moon and noon variants) at once
 		Stamina.refill(lane.caster.bender());
+		lane.caster.removeEffect(ModEffects.BURN_OUT);
 		lane.golem.setHealth(lane.golem.getMaxHealth());
 		lane.dealt = 0;
 		NpcAim.face(lane.caster, lane.golem.position().add(0, 1.2, 0));
