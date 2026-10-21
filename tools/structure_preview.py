@@ -657,6 +657,7 @@ class Placed:
 
 def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief: float = 4.0, seed: int = 1,
              log=print) -> Scene:
+    """Places a parts structure on a synthetic hilly terrain the way PartsStructure / PartPiece do it."""
     surf, soil, deep = TERRAIN.get(name, TERRAIN["hamas_village"])
     parts = struct["parts"]
     placed = []
@@ -674,16 +675,17 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
                 wx, wz = pl.world_xz(lx, lz)
                 xs.append(wx)
                 zs.append(wz)
-    m = 10
+    m = 12
     x0, x1, z0, z1 = min(xs) - m, max(xs) + m, min(zs) - m, max(zs) + m
     W, D = x1 - x0 + 1, z1 - z0 + 1
     Hn = heightmap(W, D, relief, seed)
     ymax_t = max(pl.t.size[1] for pl in placed)
-    y0 = int(Hn.min()) - 14
+    y0 = int(Hn.min()) - 16
     Y = int(Hn.max()) + ymax_t + 16 - y0
     sc = Scene((W, Y, D), origin=(x0, y0, z0))
     g = sc.grid
     s_surf, s_soil, s_deep = sc.sid(surf), sc.sid(soil), sc.sid(deep)
+    natural = {s_surf, s_soil, s_deep}
     for x in range(W):
         for z in range(D):
             h = Hn[x, z] - y0
@@ -691,112 +693,137 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
             g[x, max(0, h - 3):h, z] = s_soil
             g[x, h, z] = s_surf
 
-    def top(x, z):  # grid coords: y of the highest non-air block
-        col = np.nonzero(g[x, :, z])[0]
+    def top(gx, gz):  # grid y of the highest non-air block
+        col = np.nonzero(g[gx, :, gz])[0]
         return int(col[-1]) if len(col) else 0
+
+    def inside(wx, wz):
+        return x0 <= wx <= x1 and z0 <= wz <= z1
 
     heights = []
     pads: dict = {}
-    order = [pl for pl in placed if pl.part.get("mode", "building") != "ground"] + [pl for pl in placed if pl.part.get("mode") == "ground"]
-    for pl in order:
+    rigid = [pl for pl in placed if pl.part.get("mode", "building") != "ground"]
+    ground_parts = [pl for pl in placed if pl.part.get("mode") == "ground"]
+    for pl in rigid:
         mode = pl.part.get("mode", "building")
         gl = pl.part.get("ground", 0)
         cols = pl.columns()
-        tname = pl.part["template"]
-        if mode in ("building", "natural"):
-            hs = [Hn[wx - x0, wz - z0] for (wx, wz) in cols]
-            h0 = int(np.median(hs))
-            heights.append((tname, h0))
-            if mode == "building":
-                pad = [c for c, lst in cols.items() if any(y == gl and s != gs.AIR for y, s in lst)]
-                ph = [Hn[wx - x0, wz - z0] for (wx, wz) in pad]
-                ms = pl.part.get("max_slope", 6)
-                if ph and max(ph) - min(ph) > ms:
-                    log(f"  ! {name}: {tname} pad slope {max(ph) - min(ph)} > max_slope {ms} (site would be skipped)")
-                for c in pad:
-                    if c in pads:
-                        log(f"  ! {name}: pads of {tname} and {pads[c]} overlap at {c}")
-                    pads[c] = tname
-                padset = set(pad)
-                blend = pl.part.get("blend", 6)
-                # cut above the floor, fill below the template's lowest block
-                for (wx, wz) in pad:
-                    gx, gz = wx - x0, wz - z0
-                    hn = Hn[gx, gz] - y0
-                    low = min(y for y, s in cols[(wx, wz)] if s != gs.AIR) - gl + h0 - y0
-                    g[gx, h0 - y0 + 1:, gz] = 0
-                    if hn < low - 1:
-                        g[gx, hn + 1:low, gz] = s_soil
-                # blend around the pad: a 1:1 slope back to the natural terrain
-                if pad:
-                    pa = np.array(pad)
-                    bx0, bx1 = pa[:, 0].min() - blend, pa[:, 0].max() + blend
-                    bz0, bz1 = pa[:, 1].min() - blend, pa[:, 1].max() + blend
-                    for wx in range(bx0, bx1 + 1):
-                        for wz in range(bz0, bz1 + 1):
-                            if (wx, wz) in padset or not (x0 <= wx <= x1 and z0 <= wz <= z1):
-                                continue
-                            d = np.sqrt(((pa - (wx, wz)) ** 2).sum(axis=1)).min()
-                            if d > blend:
-                                continue
-                            gx, gz = wx - x0, wz - z0
-                            hc = top(gx, gz) + y0
-                            di = int(math.ceil(d))
-                            lo, hi = h0 - (di - 1), h0 + (di - 1)
-                            if hc < lo:
-                                g[gx, hc - y0:lo - y0, gz] = s_soil
-                                g[gx, lo - y0, gz] = s_surf
-                            elif hc > hi:
-                                g[gx, hi - y0 + 1:, gz] = 0
-                                g[gx, hi - y0, gz] = s_surf
-            else:
-                fill = sc.sid(pl.part.get("fill", "minecraft:blackstone"))
-                for (wx, wz), lst in cols.items():
-                    gx, gz = wx - x0, wz - z0
-                    if not (0 <= gx < W and 0 <= gz < D):
+        tname = pl.part["template"].split("/")[-1]
+        # the median and spread of 9 samples over the bounding box (corners, edge middles, centre)
+        bx = [c[0] for c in cols]
+        bz = [c[1] for c in cols]
+        sx_ = (min(bx), (min(bx) + max(bx)) // 2, max(bx))
+        sz_ = (min(bz), (min(bz) + max(bz)) // 2, max(bz))
+        samples = sorted(int(Hn[a - x0, b - z0]) for a in sx_ for b in sz_)
+        h0, spread = samples[4], samples[8] - samples[0]
+        heights.append((tname, h0))
+        if mode == "building":
+            ms = pl.part.get("max_slope", 6)
+            if spread > ms:
+                log(f"  ! {name}: {tname} ground spread {spread} > max_slope {ms} (site skipped)")
+            pad = [c for c, lst in cols.items() if any(y == gl and st != gs.AIR for y, st in lst)]
+            for c in pad:
+                if c in pads:
+                    log(f"  ! {name}: pads of {tname} and {pads[c]} overlap at {c}")
+                pads[c] = tname
+            blend = pl.part.get("blend", 6)
+            pa = np.array(pad)
+            for wx in range(min(bx) - blend, max(bx) + blend + 1):
+                for wz in range(min(bz) - blend, max(bz) + blend + 1):
+                    if not inside(wx, wz):
                         continue
-                    nonair = [y for y, s in lst if s != gs.AIR]
-                    if not nonair:
+                    d = float(np.sqrt(((pa - (wx, wz)) ** 2).sum(axis=1)).min())
+                    if d > blend:
                         continue
-                    low = min(nonair) - gl + h0 - y0
-                    hn = Hn[gx, gz] - y0
-                    if hn < low - 1:
-                        g[gx, hn + 1:low, gz] = fill
+                    allowed = int(math.floor(d))
+                    gx, gz = wx - x0, wz - z0
+                    tp = top(gx, gz) + y0
+                    target = max(h0 - allowed, min(h0 + allowed, tp))
+                    if target > tp:
+                        g[gx, tp - y0 + 1:target - y0, gz] = s_soil
+                        g[gx, target - y0, gz] = s_surf
+                    elif target < tp:
+                        for yy in range(target - y0 + 1, tp - y0 + 1):
+                            if g[gx, yy, gz] in natural:
+                                g[gx, yy, gz] = 0
+                        if g[gx, target - y0, gz] in natural:
+                            g[gx, target - y0, gz] = s_surf
+        for (wx, wz), lst in cols.items():
+            gx, gz = wx - x0, wz - z0
+            if not inside(wx, wz):
+                continue
+            for y, st in lst:
+                yy = y - gl + h0 - y0
+                if 0 <= yy < Y:
+                    g[gx, yy, gz] = sc.sid(st)
+        if mode == "natural":
+            fill = sc.sid(pl.part.get("fill", "minecraft:stone"))
             for (wx, wz), lst in cols.items():
-                gx, gz = wx - x0, wz - z0
-                if not (0 <= gx < W and 0 <= gz < D):
+                if not inside(wx, wz):
                     continue
-                for y, s in lst:
-                    yy = y - gl + h0 - y0
-                    if 0 <= yy < Y:
-                        g[gx, yy, gz] = sc.sid(s)
-            for (ex, ey, ez), nbt in pl.t.entities:
-                dx, dz = rot_offset(ex - pl.cx - 0.5, ez - pl.cz - 0.5, pl.r)
-                sc.entities.append((pl.px + dx + 0.5 - x0, ey - gl + h0 - y0, pl.pz + dz + 0.5 - z0, nbt.get("id", "?")))
-        else:  # ground: every column on its own top block
-            if pl.t.entities:
-                log(f"  ! {name}: ground part {tname} has entities")
-            for (wx, wz), lst in cols.items():
-                gx, gz = wx - x0, wz - z0
-                if not (0 <= gx < W and 0 <= gz < D):
+                nonair = [y for y, st in lst if st != gs.AIR]
+                if not nonair:
                     continue
-                if (wx, wz) in pads and any(s != gs.AIR for _, s in lst):
-                    log(f"  ! {name}: ground part {tname} covers the pad of {pads[(wx, wz)]} at {(wx, wz)}")
-                    pads[(wx, wz)] = pads[(wx, wz)] + "+ground"
-                hc = top(gx, gz)
-                for y, s in lst:
-                    if s.split("[")[0] in ("minecraft:water", "minecraft:lava", "avatarbending:spirit_water"):
-                        log(f"  ! {name}: ground part {tname} holds {s}")
-                    yy = y - gl + hc
-                    if 0 <= yy < Y:
-                        g[gx, yy, gz] = sc.sid(s)
+                gx, gz = wx - x0, wz - z0
+                yy = min(nonair) - gl + h0 - y0 - 1
+                n = 0
+                while yy > 0 and n < 32 and g[gx, yy, gz] == 0:
+                    g[gx, yy, gz] = fill
+                    yy -= 1
+                    n += 1
+        for (ex, ey, ez), nbt in pl.t.entities:
+            dx, dz = rot_offset(ex - pl.cx - 0.5, ez - pl.cz - 0.5, pl.r)
+            sc.entities.append((pl.px + dx + 0.5 - x0, ey - gl + h0 - y0, pl.pz + dz + 0.5 - z0, nbt.get("id", "?")))
+    for pl in ground_parts:  # every column on its own top block
+        gl = pl.part.get("ground", 0)
+        tname = pl.part["template"].split("/")[-1]
+        for (wx, wz), lst in pl.columns().items():
+            if not inside(wx, wz):
+                continue
+            gx, gz = wx - x0, wz - z0
+            if (wx, wz) in pads and any(st != gs.AIR for _, st in lst):
+                log(f"  ! {name}: ground part {tname} covers the pad of {pads[(wx, wz)]} at {(wx, wz)}")
+            hc = top(gx, gz)
+            while hc > 0 and Look(sc.states[g[gx, hc, gz]]).kind != "full" and sc.states[g[gx, hc, gz]].split("[")[0] not in (
+                    "minecraft:water", "avatarbending:spirit_water"):
+                hc -= 1
+            for y, st in lst:
+                yy = y - gl + hc
+                if 0 <= yy < Y:
+                    g[gx, yy, gz] = sc.sid(st)
     if heights:
         hs = [h for _, h in heights]
         ms = struct.get("max_slope", 12)
-        msg = ", ".join(f"{t.split('/')[-1]}={h}" for t, h in heights)
+        msg = ", ".join(f"{t}={h}" for t, h in heights)
         log(f"  {name}: part ground heights {msg}; spread {max(hs) - min(hs)} (max_slope {ms})"
             + ("  ! site would be skipped" if max(hs) - min(hs) > ms else ""))
     return sc
+
+
+def plan(sc: Scene, p: int = 4, title: str | None = None) -> Image.Image:
+    """Top-down map: the colour of the highest block, lighter with height."""
+    looks = [None] + [Look(s) for s in sc.states[1:]]
+    g = sc.grid
+    W, H, D = g.shape
+    solid = g > 0
+    ys = np.where(solid.any(axis=1), H - 1 - np.argmax(solid[:, ::-1, :], axis=1), 0)
+    tops = np.take_along_axis(g, ys[:, None, :], axis=1)[:, 0, :]
+    cols = np.zeros((len(looks), 3), dtype=np.float32)
+    for i, lk in enumerate(looks[1:], 1):
+        cols[i] = lk.top
+    lo, hi = ys[tops > 0].min(), ys.max()
+    f = 0.6 + 0.4 * (ys - lo) / max(1, hi - lo)
+    img = cols[tops] * f[:, :, None]
+    img = img.transpose(1, 0, 2)  # rows: z, columns: x
+    big = np.repeat(np.repeat(img, p, axis=0), p, axis=1)
+    out = Image.fromarray(np.clip(big, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(out)
+    for (ex, ey, ez, kind) in sc.entities:
+        col = ENTITY_COLORS.get(kind, (255, 60, 200))
+        d.ellipse([ex * p - 3, ez * p - 3, ex * p + 3, ez * p + 3], fill=col, outline=(0, 0, 0))
+    if title:
+        d.text((6, 6), title, fill=(20, 20, 30))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ main
@@ -830,6 +857,7 @@ def main():
     ap.add_argument("--keep-x", type=int)
     ap.add_argument("--keep-z", type=int)
     ap.add_argument("--elevation", default=None, help="south, north, east or west: a flat side view")
+    ap.add_argument("--plan", action="store_true", help="also a top-down map of each structure")
     ap.add_argument("--rotation", type=int, default=0)
     ap.add_argument("--relief", type=float, default=4.0)
     ap.add_argument("--seed", type=int, default=1)
@@ -862,6 +890,8 @@ def main():
         if cut:
             cut_scene(sc, **cut)
         k = a.scale or 3
+        if a.plan:
+            save(plan(sc, title=f"{sn} plan, rotation {a.rotation}"), out / f"{sn}__plan_r{a.rotation}_s{a.seed}{a.suffix}.png")
         for v in views:
             r = {"se": 0, "ne": 1, "nw": 2, "sw": 3}[v]
             img = render(rotate_scene(sc, r), k=k, title=f"{sn} on hills, rotation {a.rotation}, view {v}")

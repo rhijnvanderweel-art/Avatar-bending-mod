@@ -205,7 +205,8 @@
         "xp": 8
       }
     },
-    "_comment_speech": "speechRange: players within this distance read what Hama, Iroh and the tribe say. bloodBurnOutScale: NPC bloodbenders (Hama) are burned out for this share of the normal time."
+    "_comment_speech": "speechRange: players within this distance read what Hama, Iroh and the tribe say. bloodBurnOutScale: NPC bloodbenders (Hama) are burned out for this share of the normal time. puppetTicks: how long an NPC bloodbender (Hama) holds her puppet.",
+    "puppetTicks": 70
   },
   "spirit": {
     "meditationStartTicks": 20,

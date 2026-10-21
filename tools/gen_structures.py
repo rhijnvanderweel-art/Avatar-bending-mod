@@ -351,8 +351,9 @@ def rect_faces(x0, z0, x1, z1):
 
 
 def wave(i: int, row: int) -> bool:
-    """A running wave of blue ice in a two-row frieze: row 1 is the upper row."""
-    return (i % 6) in ((1, 2, 3) if row else (4, 5, 0)) if False else ((i + (0 if row else 3)) % 6) < 3 and (i % 3 != (2 if row else 0))
+    """A running wave of blue ice in a two-row frieze (row 1 is the upper row): up for two, across, down for two."""
+    k = i % 6
+    return k in (2, 3, 4, 5) if row else k in (5, 0, 1, 2)
 
 
 def crescent(r_out: float, r_in: float, shift: tuple[float, float]):
@@ -366,11 +367,89 @@ def crescent(r_out: float, r_in: float, shift: tuple[float, float]):
     return out
 
 
+def palace_tier(t: Template, x0, z0, x1, z1, y0, y1, step: int, windows: str, frieze2: bool, atrium: bool, door=None):
+    """One tier of the ice palace: packed ice walls on a blue ice base course, quartz pilasters standing out from the
+    wall every `step` blocks and carrying a quartz cornice, a wave frieze, windows in the bays, a battlement with ice
+    pinnacles on the corners, and a roof that is open in the middle (the atrium) unless `atrium` is False."""
+    t.fill(x0 + 1, y0, z0 + 1, x1 - 1, y1, z1 - 1, AIR)
+    frieze = (y1 - 1, y1) if frieze2 else (y1,)
+    for normal, left, cols in rect_faces(x0, z0, x1, z1):
+        right = OPPOSITE[left]
+        nx, nz = normal
+        last = len(cols) - 1
+        for i, (x, z) in enumerate(cols):
+            pil = i % step == 0
+            b = i % step
+            for y in range(y0, y1 + 1):
+                if y == y0:
+                    s = BI
+                elif y in frieze:
+                    s = BI if (wave(i, frieze.index(y)) if frieze2 else i % 2 == 1) else SQZ
+                elif pil:
+                    s = QPIL
+                else:
+                    s = PI
+                t.set(x, y, z, s)
+            if door and door(x, z):
+                continue
+            if pil:  # the pilaster standing out from the wall
+                t.set(x + nx, y0, z + nz, SQZ)
+                t.fill(x + nx, y0 + 1, z + nz, x + nx, y1 - 1, z + nz, QPIL)
+                t.set(x + nx, y1, z + nz, CQZ)
+                continue
+            mid = step // 2
+            if windows == "arched" and 2 <= b <= step - 2:  # 3 wide, arched, with a sill
+                for y in range(y0 + 2, y0 + 5):
+                    t.set(x, y, z, LB_PANE)
+                t.set(x, y0 + 5, z, stairs("quartz", left, "top") if b == mid - 1 else stairs("quartz", right, "top") if b == mid + 1 else LB_PANE)
+                if b == mid:
+                    t.set(x, y0 + 6, z, CQZ)
+                t.set(x + nx, y0 + 1, z + nz, slab("smooth_quartz", "top"))
+            elif windows == "tall" and b == mid:
+                t.fill(x, y0 + 1, z, x, y1 - 2, z, LB_PANE)
+                t.set(x, y1 - 1, z, CQZ)
+            elif windows == "small" and b == mid:
+                t.fill(x, y0 + 1, z, x, y1 - 1, z, LB_PANE)
+            elif windows == "wide" and 1 <= b <= step - 1 and abs(b - mid) <= 1:
+                t.set(x, y0 + 1, z, LB_PANE)
+                t.set(x, y0 + 2, z, stairs("quartz", left, "top") if b == mid - 1 else stairs("quartz", right, "top") if b == mid + 1 else LB_PANE)
+    # corner piers
+    for (cx_, cz_) in ((x0 - 1, z0 - 1), (x1 + 1, z0 - 1), (x0 - 1, z1 + 1), (x1 + 1, z1 + 1)):
+        t.set(cx_, y0, cz_, SQZ)
+        t.fill(cx_, y0 + 1, cz_, cx_, y1, cz_, QPIL)
+    # the cornice (one block out, on the pilasters), the roof, the battlement and the pinnacles
+    ry = y1 + 1
+    for x in range(x0 - 1, x1 + 2):
+        for z in range(z0 - 1, z1 + 2):
+            ring = x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)
+            if ring:
+                if x in (x0 - 1, x1 + 1) and z in (z0 - 1, z1 + 1):
+                    t.set(x, ry, z, CQZ)
+                    t.set(x, ry + 1, z, CQZ)
+                    t.set(x, ry + 2, z, QPIL)
+                    t.set(x, ry + 3, z, "minecraft:end_rod[facing=up]")
+                    continue
+                face = "south" if z == z0 - 1 else "north" if z == z1 + 1 else "east" if x == x0 - 1 else "west"
+                t.set(x, ry, z, stairs("quartz", face, "top"))
+                i = (x - x0) if z in (z0 - 1, z1 + 1) else (z - z0)
+                t.set(x, ry + 1, z, CQZ if i % step == 0 else slab("quartz"))
+            elif not atrium or not (x0 + 3 <= x <= x1 - 3 and z0 + 3 <= z <= z1 - 3):
+                t.set(x, ry, z, SNOW if (x in (x0, x1) or z in (z0, z1)) else QBR)
+                if x in (x0, x1) or z in (z0, z1):
+                    t.set(x, ry + 1, z, "minecraft:snow[layers=2]")
+    if atrium:  # sea lanterns round the rim of the opening, shining down into the atrium
+        for x in range(x0 + 2, x1 - 1):
+            for z in range(z0 + 2, z1 - 1):
+                on_rim = x in (x0 + 2, x1 - 2) or z in (z0 + 2, z1 - 2)
+                if on_rim and ((x - x0) % 4 == 0 if z in (z0 + 2, z1 - 2) else (z - z0) % 4 == 0):
+                    t.set(x, ry, z, SEA)
+
+
 def nwt_palace() -> Template:
     g = 1
     P = g + 4  # the terrace floor layer (people stand at P + 1)
     W, D = 45, 39
-    t = Template(W, P + 43, D)
+    t = Template(W, P + 44, D)
     cx, cz = 22, 14  # the tower's axis (and the oasis)
 
     # ---------------------------------------------------------------- the platform, with chamfered back corners
@@ -379,17 +458,27 @@ def nwt_palace() -> Template:
     def plat(x, z):
         return X0 <= x <= X1 and Z0 <= z <= Z1 and (z - Z0) + min(x - X0, X1 - x) >= 4
 
+    def edge(x, z):
+        return plat(x, z) and not all(plat(x + dx, z + dz) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+
     for x in range(X0, X1 + 1):
         for z in range(Z0, Z1 + 1):
             if not plat(x, z):
                 continue
-            edge = not all(plat(x + dx, z + dz) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            if edge:
+            if edge(x, z):
                 t.set(x, g - 1, z, PI)
                 t.set(x, g, z, BI)
-                pil = (x % 4 == 2) if z in (Z0, Z1) else (z % 4 == 3)
-                for y in range(g + 1, P):
-                    t.set(x, y, z, QPIL if pil else QBR)
+                k = (x - 2) % 4 if z in (Z0, Z1) else (z - 3) % 4 if x in (X0, X1) else 0
+                if k == 0:  # pilaster
+                    t.fill(x, g + 1, z, x, P - 1, z, QPIL)
+                else:  # a blind arch over a panel of packed ice
+                    t.fill(x, g + 1, z, x, P - 2, z, PI)
+                    left = {(0, 1): "west", (0, -1): "east", (1, 0): "south", (-1, 0): "north"}
+                    nrm = (0, 1) if z == Z1 else (0, -1) if z == Z0 else (1, 0) if x == X1 else (-1, 0)
+                    lft = left.get(nrm, "west")
+                    if nrm in ((0, -1), (1, 0)):
+                        k = 4 - k
+                    t.set(x, P - 1, z, stairs("quartz", lft, "top") if k == 1 else stairs("quartz", OPPOSITE[lft], "top") if k == 3 else QBR)
                 t.set(x, P, z, SQZ)
             else:
                 t.fill(x, g, z, x, P - 1, z, SNOW)
@@ -397,20 +486,18 @@ def nwt_palace() -> Template:
     # the terrace floor: a border of smooth quartz, a blue walk from the stairs to the door
     for x in range(X0 + 1, X1):
         for z in range(Z0 + 1, Z1):
-            if plat(x, z) and (x in (X0 + 1, X1 - 1) or z == Z1 - 1):
+            if plat(x, z) and not edge(x, z) and (edge(x - 1, z) or edge(x + 1, z) or edge(x, z - 1) or edge(x, z + 1)):
                 t.set(x, P, z, SQZ)
-    for z in range(27, Z1):
+    for z in range(27, Z1 + 1):
         for x in range(19, 26):
             t.set(x, P, z, BI if x in (19, 25) else PI)
     # the parapet on the platform's edge: posts over the pilasters, slabs between, open at the stairs
     for x in range(X0, X1 + 1):
         for z in range(Z0, Z1 + 1):
-            if not plat(x, z) or all(plat(x + dx, z + dz) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            if not edge(x, z) or (z == Z1 and 15 <= x <= 29):
                 continue
-            if z == Z1 and 16 <= x <= 28:
-                continue
-            post = (x % 4 == 2) if z in (Z0, Z1) else (z % 4 == 3)
-            t.set(x, P + 1, z, CQZ if post else slab("smooth_quartz"))
+            k = (x - 2) % 4 if z in (Z0, Z1) else (z - 3) % 4 if x in (X0, X1) else 1
+            t.set(x, P + 1, z, CQZ if k == 0 else slab("smooth_quartz"))
 
     # ---------------------------------------------------------------- the broad staircase, pools and waterfalls
     for i, z in enumerate(range(32, 36)):
@@ -419,116 +506,61 @@ def nwt_palace() -> Template:
             t.fill(x, g, z, x, y - 1, z, QBR)
             t.set(x, y, z, stairs("quartz", "north"))
         for x in (15, 29):  # the stair cheeks with a sloping coping
-            t.fill(x, g, z, x, y, z, QBR)
+            t.fill(x, g, z, x, y, z, QBR if i % 2 else PI)
             t.set(x, y + 1, z, stairs("smooth_quartz", "north"))
-    t.set(15, P + 1, Z1, CQZ)
-    t.set(29, P + 1, Z1, CQZ)
-    t.set(15, P + 2, Z1, SOUL_LANTERN)
-    t.set(29, P + 2, Z1, SOUL_LANTERN)
+    for x in (15, 29):
+        t.set(x, P + 1, Z1, CQZ)
+        t.set(x, P + 2, Z1, SOUL_LANTERN)
     for z in range(36, 39):  # the landing at the foot
         for x in range(14, 31):
             t.set(x, g, z, BI if (z == 37 and x % 2 == 0) else QBR)
+    for z in range(32, 36):
+        t.set(14, g, z, QBR)
+        t.set(30, g, z, QBR)
     # totems at the foot of the stairs
     for x in (15, 29):
-        for k, s in enumerate((CQZ, BI, PI, BI, CQZ, SOUL_LANTERN)):
+        for k, s in enumerate((CQZ, BI, PI, CQZ, BI, QPIL, SQZ, SOUL_LANTERN)):
             t.set(x, g + 1 + k, 36, s)
-        t.set(x, g + 4, 36, BI)
-    # the pools under the waterfalls
-    for (a0, a1) in ((3, 14), (30, 41)):
+        for side in (-1, 1):
+            t.set(x + side, g + 6, 36, stairs("quartz", "east" if side < 0 else "west", "top"))
+    # the pools under the waterfalls, the waterfalls out of the platform
+    for (a0, a1, fall) in ((3, 13, 8), (31, 41, 36)):
         for x in range(a0, a1 + 1):
             for z in range(32, 37):
                 rim = x in (a0, a1) or z == 36
                 t.set(x, g - 1, z, PI if rim else BI)
                 t.set(x, g, z, PI if rim else "minecraft:water")
                 if rim:
-                    t.set(x, g + 1, z, BI if (x in (a0, a1) and z == 36) else slab("smooth_quartz"))
-    for x in (5, 12, 32, 39):
-        t.set(x, P - 1, Z1, "minecraft:water")
-        for y in range(g + 1, P):
-            t.set(x, y, Z1 + 1, FALLING_WATER)
-        t.set(x, P, Z1 + 1, stairs("smooth_quartz", "north", "top"))
+                    t.set(x, g + 1, z, CQZ if (x in (a0, a1) and z == 36) else slab("smooth_quartz"))
+        t.set(a0, g + 2, 36, SOUL_LANTERN)
+        t.set(a1, g + 2, 36, SOUL_LANTERN)
+        for x in range(fall - 1, fall + 2):
+            t.set(x, P - 1, Z1, "minecraft:water")
+            for y in range(g + 1, P):
+                t.set(x, y, Z1 + 1, FALLING_WATER)
+            t.set(x, P, Z1 + 1, stairs("smooth_quartz", "north", "top"))
+            t.set(x, P - 2, Z1, BI)
+        for x in (fall - 2, fall + 2):
+            t.fill(x, g + 1, Z1, x, P - 1, Z1, CQZ)
 
-    # ---------------------------------------------------------------- the tower: five stepped tiers around an atrium
-    tiers = [
-        # y0, y1, glass rows, arch row, capital row, frieze rows
-        (P + 1, P + 9, (P + 3, P + 5), P + 6, P + 7, (P + 8, P + 9)),
-        (P + 11, P + 15, (P + 12, P + 12), P + 13, P + 14, (P + 15,)),
-        (P + 17, P + 20, (P + 18, P + 18), None, P + 19, (P + 20,)),
-        (P + 22, P + 25, (P + 23, P + 23), None, P + 24, (P + 25,)),
-        (P + 27, P + 29, (P + 28, P + 28), None, None, (P + 29,)),
+    # ---------------------------------------------------------------- the tower: five stepped tiers round an atrium
+    tiers = [  # (x0, z0, x1, z1), y0, y1, pilaster step, windows, two-row frieze
+        ((10, 2, 34, 26), P + 1, P + 9, 6, "arched", True),
+        ((12, 4, 32, 24), P + 11, P + 15, 4, "tall", False),
+        ((14, 6, 30, 22), P + 17, P + 20, 4, "small", False),
+        ((16, 8, 28, 20), P + 22, P + 25, 6, "wide", False),
+        ((18, 10, 26, 18), P + 27, P + 29, 4, "small", False),
     ]
-    rects = [(10 + 2 * n, 2 + 2 * n, 34 - 2 * n, 26 - 2 * n) for n in range(len(tiers))]
-    for n, ((x0, z0, x1, z1), (y0, y1, glass, arch, cap, frieze)) in enumerate(zip(rects, tiers)):
-        # interior air (the atrium), walls
-        t.fill(x0 + 1, y0, z0 + 1, x1 - 1, y1, z1 - 1, AIR)
-        for normal, left, cols in rect_faces(x0, z0, x1, z1):
-            right = OPPOSITE[left]
-            for i, (x, z) in enumerate(cols):
-                corner = i in (0, len(cols) - 1)
-                pil = i % 4 == 0
-                for y in range(y0, y1 + 1):
-                    s = PI
-                    if y == y0:
-                        s = SQZ
-                    elif y in frieze:
-                        row = frieze.index(y) if len(frieze) == 2 else 1
-                        s = BI if wave(i, row) else SQZ
-                        if len(frieze) == 1:
-                            s = BI if i % 2 else SQZ
-                    elif pil and cap is not None and y == cap:
-                        s = CQZ
-                    elif pil:
-                        s = QPIL
-                    if corner and y not in frieze:
-                        s = QPIL if y != cap else CQZ
-                    t.set(x, y, z, s)
-                # windows in the middle of each bay
-                b = i % 4
-                if not pil and not corner:
-                    for y in range(glass[0], glass[1] + 1):
-                        if n <= 1 or b == 2:
-                            t.set(x, y, z, LB_PANE)
-                    if arch is not None:
-                        if b == 1:
-                            t.set(x, arch, z, stairs("quartz", left, "top"))
-                        elif b == 3:
-                            t.set(x, arch, z, stairs("quartz", right, "top"))
-                        else:
-                            t.set(x, arch, z, LB_PANE)
-                    if n == 0:  # sills
-                        t.set(x + normal[0], glass[0] - 1, z + normal[1], slab("smooth_quartz", "top"))
-        # the cornice and the roof with the opening of the atrium (closed on the top tier)
-        ry = y1 + 1
-        last = n == len(tiers) - 1
-        for x in range(x0 - 1, x1 + 2):
-            for z in range(z0 - 1, z1 + 2):
-                if x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1):
-                    if x in (x0 - 1, x1 + 1) and z in (z0 - 1, z1 + 1):
-                        t.set(x, ry, z, CQZ)
-                        continue
-                    face = "south" if z == z0 - 1 else "north" if z == z1 + 1 else "east" if x == x0 - 1 else "west"
-                    t.set(x, ry, z, stairs("quartz", face, "top"))
-                elif last or not (x0 + 3 <= x <= x1 - 3 and z0 + 3 <= z <= z1 - 3):
-                    t.set(x, ry, z, SNOW if (x in (x0, x1) or z in (z0, z1)) else QBR)
-        # sea lanterns on the rim of the atrium opening, a battlement on the ledge
-        if not last:
-            for x in range(x0 + 2, x1 - 1):
-                for z in (z0 + 2, z1 - 2):
-                    if (x - x0) % 4 == 0:
-                        t.set(x, ry, z, SEA)
-            for z in range(z0 + 2, z1 - 1):
-                for x in (x0 + 2, x1 - 2):
-                    if (z - z0) % 4 == 0:
-                        t.set(x, ry, z, SEA)
-            for normal, left, cols in rect_faces(x0, z0, x1, z1):
-                for i, (x, z) in enumerate(cols):
-                    t.set(x, ry + 1, z, CQZ if i % 4 == 0 else slab("quartz"))
-            for normal, left, cols in rect_faces(x0 + 1, z0 + 1, x1 - 1, z1 - 1):
-                for (x, z) in cols:
-                    t.set(x, ry + 1, z, "minecraft:snow[layers=2]")
+    door_cols = {(x, 26) for x in range(19, 26)}
+    for n, ((x0, z0, x1, z1), y0, y1, step, win, f2) in enumerate(tiers):
+        palace_tier(t, x0, z0, x1, z1, y0, y1, step, win, f2, atrium=n < len(tiers) - 1,
+                    door=(lambda x, z: (x, z) in door_cols) if n == 0 else None)
 
     # ---------------------------------------------------------------- the main portal
-    x0, z0, x1, z1 = rects[0]
+    z1 = 26
+    for x in range(19, 26):
+        for y in range(P + 1, P + 8):
+            t.set(x, y, z1, PI)
     t.fill(20, P + 1, z1, 24, P + 5, z1, AIR)
     t.set(20, P + 6, z1, stairs("quartz", "west", "top"))
     t.set(24, P + 6, z1, stairs("quartz", "east", "top"))
@@ -539,70 +571,92 @@ def nwt_palace() -> Template:
     t.set(22, P + 8, z1, CQZ)
     for x in (19, 25):  # jambs
         t.fill(x, P + 1, z1, x, P + 7, z1, QPIL)
-        t.set(x, P + 8, z1, CQZ)
-    for x in (18, 26):  # free-standing columns in front of the portal
-        t.fill(x, P + 1, z1 + 1, x, P + 7, z1 + 1, QPIL)
-        t.set(x, P + 8, z1 + 1, CQZ)
-        t.set(x, P + 9, z1 + 1, SOUL_LANTERN)
-    # the moon over the door: a small crescent of sea lanterns in the second tier's front
-    for (a, b) in crescent(1.6, 1.3, (0.9, 0.5)):
-        t.set(cx + a, P + 13 + b, rects[1][3], SEA)
+    for x in (18, 26):  # columns in front of the portal, lanterns on them
+        t.set(x, P + 1, z1 + 1, SQZ)
+        t.fill(x, P + 2, z1 + 1, x, P + 8, z1 + 1, QPIL)
+        t.set(x, P + 9, z1 + 1, CQZ)
+    for x in range(18, 27):  # a small crescent-crowned pediment over the portal
+        t.set(x, P + 10, z1 + 1, stairs("quartz", "north", "top") if x not in (18, 26) else CQZ)
+    for (a, b) in crescent(2.2, 1.8, (0.9, 0.6)):
+        if b >= -1:
+            t.set(cx + a, P + 12 + b, z1 - 1, SEA)
 
     # ---------------------------------------------------------------- the wings: colonnades on both sides of the tower
     for side in (-1, 1):
-        xo = cx + side * 19  # outer column line (x 3 or 41)
-        xi = cx + side * 13  # next to the tower wall (x 9 or 35)
-        xs = sorted((xo, xi))
+        xo = cx + side * 19  # the outer column line (x 3 or 41)
+        xi = cx + side * 13  # next to the tower's pilasters (x 9 or 35)
+        xs = range(min(xo, xi), max(xo, xi) + 1)
+        inward = "east" if side < 0 else "west"
         for z in range(6, 27):
-            for x in range(xs[0], xs[1] + 1):
+            for x in xs:
                 t.set(x, P + 6, z, SNOW)
-            t.set(xo, P + 5, z, SQZ)
-            t.set(xo - side, P + 6, z, stairs("quartz", DIRS[(side, 0)] if False else ("east" if side < 0 else "west"), "top"))
-            if (z - 6) % 4 == 0 or z == 26:
-                t.fill(xo, P + 1, z, xo, P + 4, z, QPIL)
+            t.set(xo, P + 5, z, BI if z % 2 else SQZ)
+            t.set(xo - side, P + 6, z, stairs("quartz", inward, "top"))
+            col = (z - 6) % 4 == 0 or z == 26
+            if col:
+                t.set(xo, P + 1, z, SQZ)
+                t.fill(xo, P + 2, z, xo, P + 4, z, QPIL)
                 t.set(xo, P + 5, z, CQZ)
-            t.set(xo, P + 7, z, CQZ if (z - 6) % 4 == 0 else slab("quartz"))
-        for x in range(xs[0], xs[1] + 1):
+            t.set(xo, P + 7, z, CQZ if col else slab("quartz"))
+        for x in xs:
             for z in (5, 27):
                 t.set(x, P + 6, z, stairs("quartz", "south" if z == 5 else "north", "top"))
-            t.set(x, P + 5, 26, SQZ if x != xo else CQZ)
-            t.set(x, P + 7, 26, CQZ if x == xo else slab("quartz"))
-            if x != xo and (x - xo) % 3 == 0:
-                t.fill(x, P + 1, 26, x, P + 4, 26, QPIL)
+            t.set(x, P + 5, 26, BI if x % 2 else SQZ)
+            t.set(x, P + 7, 26, CQZ if (x - xo) % 3 == 0 else slab("quartz"))
+            if (x - xo) % 3 == 0:
+                t.set(x, P + 1, 26, SQZ)
+                t.fill(x, P + 2, 26, x, P + 4, 26, QPIL)
+                t.set(x, P + 5, 26, CQZ)
         t.set(xo, P + 8, 26, SOUL_LANTERN)
         t.set(xo, P + 8, 6, SOUL_LANTERN)
-        # whalebone tusks at the front corners of the terrace, curving in over the walk
-        for k, (dx, dy) in enumerate(((0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (3, 7), (4, 7))):
-            t.set(cx + side * (17 - dx), P + dy, 29, BONE if k < 7 else "minecraft:bone_block[axis=x]")
+        # whalebone tusks before the wing, curving together into a pointed arch
+        mid = (xo + xi) // 2
+        for k, (dx, dy) in enumerate(((3, 1), (3, 2), (3, 3), (3, 4), (2, 5), (2, 6), (1, 7))):
+            t.set(mid - dx, P + dy, 28, BONE)
+            t.set(mid + dx, P + dy, 28, BONE)
+        t.set(mid, P + 8, 28, BONE)
+        t.set(mid, P + 7, 28, AIR)
 
     # ---------------------------------------------------------------- the moon emblem on top
-    my = P + 36
-    top_y = tiers[-1][1] + 1
+    top_y = tiers[-1][2] + 1  # the top roof layer
+    my = top_y + 7
     t.fill(19, top_y + 1, 12, 25, top_y + 1, 16, SQZ)
-    for (a, b) in disc(4.4):
+    for x in (19, 25):
+        for z in (12, 16):
+            t.set(x, top_y + 2, z, CQZ)
+            t.set(x, top_y + 3, z, SOUL_LANTERN)
+    for (a, b) in disc(5.4):
         x, y = cx + a, my + b
         d = math.hypot(a, b)
         for z in (13, 14, 15):
-            if d > 3.4:
-                t.set(x, y, z, CQZ if (a + b) % 2 == 0 else QZ)
-            elif z == 14:
-                t.set(x, y, z, QZ)
+            if d > 4.4:
+                t.set(x, y, z, CQZ if z == 14 else QZ)
             else:
-                t.set(x, y, z, BI)
-    for (a, b) in crescent(2.9, 2.4, (1.2, 0.6)):
+                t.set(x, y, z, BI if z != 14 else QZ)
+    for (a, b) in crescent(3.6, 3.0, (1.6, 0.9)):
         for z in (13, 15):
             t.set(cx + a, my + b, z, SEA)
-    t.set(cx, my + 5, 14, "minecraft:end_rod[facing=up]")
+    for (a, b) in ((-1, -4), (0, -4), (1, -4), (-2, -3), (2, -3)):
+        pass
+    for z in (13, 15):  # waves under the moon
+        for a in range(-3, 4):
+            t.set(cx + a, my - 3 - (1 if a % 3 == 0 else 0), z, PI)
+    t.set(cx, my + 6, 14, "minecraft:end_rod[facing=up]")
 
     # ---------------------------------------------------------------- inside: the oasis hall
-    x0, z0, x1, z1 = rects[0]
+    x0, z0, x1, z1 = tiers[0][0]
     for x in range(x0 + 1, x1):
         for z in range(z0 + 1, z1):
             d = math.hypot(x - cx, z - cz)
-            t.set(x, P, z, BI if 7.3 < d <= 8.3 else QBR)
+            s = QBR
+            if 7.3 < d <= 8.3:
+                s = BI
+            elif d > 8.3 and (abs(x - cx) == abs(z - cz)):
+                s = PI
+            t.set(x, P, z, s)
     for z in range(22, z1):
         for x in (21, 22, 23):
-            t.set(x, P + 1, z, "minecraft:light_blue_carpet")
+            t.set(x, P + 1, z, "minecraft:light_blue_carpet" if x == 22 else "minecraft:white_carpet")
     for (a, b) in disc(7.3):
         x, z = cx + a, cz + b
         d = math.hypot(a, b)
@@ -615,18 +669,25 @@ def nwt_palace() -> Template:
             t.set(x, P + 1, z, "avatarbending:spirit_oasis_grass")
         else:
             t.set(x, P + 1, z, "avatarbending:spirit_oasis_stone")
-    for (fx, fz) in ((-5, 0), (5, 1), (0, -5), (1, 5), (-4, -3), (4, 3), (-3, 4), (3, -4)):
+    for (fx, fz) in ((-5, 0), (5, 1), (0, -5), (1, 5), (-4, -3), (4, 3), (-3, 4), (3, -4), (-5, 2), (5, -2)):
         t.set(cx + fx, P + 2, cz + fz, "minecraft:lily_of_the_valley")
     for (lx, lz) in ((-6, -6), (6, -6), (-6, 6), (6, 6)):
         t.set(cx + lx, P + 1, cz + lz, "avatarbending:spirit_oasis_stone")
         t.set(cx + lx, P + 2, cz + lz, SEA)
-    # columns around the oasis, lanterns on top
+    # columns round the oasis with soul lanterns on top
     for (px, pz) in ((cx - 9, cz - 9), (cx + 9, cz - 9), (cx - 9, cz + 9), (cx + 9, cz + 9)):
-        t.fill(px, P + 1, pz, px, P + 6, pz, QPIL)
+        t.set(px, P + 1, pz, SQZ)
+        t.fill(px, P + 2, pz, px, P + 6, pz, QPIL)
         t.set(px, P + 7, pz, CQZ)
         t.set(px, P + 8, pz, SOUL_LANTERN)
+    # blue banners between the windows
+    for z in (8, 20):
+        t.set(x0 + 1, P + 6, z, "minecraft:light_blue_wall_banner[facing=east]")
+        t.set(x1 - 1, P + 6, z, "minecraft:light_blue_wall_banner[facing=west]")
+    for x in (16, 28):
+        t.set(x, P + 6, z0 + 1, "minecraft:light_blue_wall_banner[facing=south]")
     # the moon hanging over the pond on a beam of end rods from the top of the atrium
-    top_in = tiers[-1][1]
+    top_in = tiers[-1][2]
     moon_y = P + 19
     for y in range(moon_y + 2, top_in + 1):
         t.set(cx, y, cz, "minecraft:end_rod[facing=down]")

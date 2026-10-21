@@ -18,6 +18,7 @@ import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
+import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.mixin.MobAccess;
 import com.avatarbending.net.Fx;
@@ -92,7 +93,9 @@ final class PuppetMaster extends ActiveAbility {
 			if (age > c.i("durationTicks")) finish(EndReason.FINISHED);
 			return;
 		}
-		if (!target.isAlive() || target.isRemoved() || target.level() != user.level() || age > c.i("durationTicks")
+		// an NPC (Hama) lets go sooner than a player would: npc.puppetTicks
+		int duration = bender.player() == null ? BendingConfig.get().i("npc.puppetTicks") : c.i("durationTicks");
+		if (!target.isAlive() || target.isRemoved() || target.level() != user.level() || age > duration
 				|| target.distanceTo(user) > c.d("maxDistance") || AvatarState.active(target)) {
 			finish(EndReason.FINISHED);
 			return;
