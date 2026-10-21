@@ -46,6 +46,7 @@ public final class IrohDialogue {
 		TALKING.put(p.getUUID(), iroh.getId());
 		iroh.getNavigation().stop();
 		iroh.getLookControl().setLookAt(p);
+		BendingSounds.play(iroh, "npc.iroh.voice");
 		send(p, GREET);
 	}
 

@@ -979,6 +979,351 @@ def iroh() -> Image.Image:
     return s.img
 
 
+# Friendly Northern Water Tribe villagers: light-blue or navy parkas with white fur, a patterned hem band, fur-topped
+# boots; darker tan skin. Hair keys are digits (1 highlight .. 4 deep).
+TRIBE_COMMON = {
+    "F": "#f4f2ed", "f": "#dcd8ce", "x": "#b6b0a4",  # fur
+    "e": "#efebe5", "m": "#5a2c22", "l": "#9a5648", "r": "#b9705a",  # eye white, mouth, lips, blush
+    "O": "#8a6142", "o": "#6c4a31", "Q": "#4c3221",  # boot leather
+    "z": "#e6dcc4",  # bone bead
+}
+TRIBE = [
+    {   # young woman: light-blue parka with navy trim, long coat over brown leggings
+        "L": "#c58f66", "S": "#ab7552", "s": "#915d3f", "d": "#764731", "i": "#3a74b8", "b": "#3a2418",
+        "1": "#6e4834", "2": "#4d3022", "3": "#352015", "4": "#25160e",
+        "A": "#a9cdec", "B": "#86b5df", "C": "#6898c9", "E": "#4b79ab", "T": "#25406f", "t": "#1a2e52",
+        "P": "#5c4434", "p": "#45321f",
+    },
+    {   # man: navy parka with light-blue trim, dark leather trousers
+        "L": "#b57d55", "S": "#9a6541", "s": "#7f5134", "d": "#653e26", "i": "#2b558f", "b": "#20140d",
+        "1": "#4a3426", "2": "#2e1f16", "3": "#1e140d", "4": "#120b07", "v": "#7a5a48",
+        "A": "#40609a", "B": "#2e4878", "C": "#22375d", "E": "#182847", "T": "#86b5df", "t": "#6898c9",
+        "P": "#4a3a30", "p": "#352920",
+    },
+    {   # elder: slate-blue parka with white pattern and a fur-rimmed hood, grey hair and beard
+        "L": "#bd875f", "S": "#a26d4a", "s": "#875839", "d": "#6b432b", "i": "#3f6fa6", "b": "#9a978f",
+        "1": "#eeece6", "2": "#cfccc4", "3": "#a9a59c", "4": "#86827a",
+        "A": "#7486ad", "B": "#5a6c94", "C": "#465677", "E": "#33405a", "T": "#e8e4da", "t": "#25406f",
+        "P": "#5e554c", "p": "#463f38",
+    },
+]
+
+
+def tribe_head(s: Drawn, n: int) -> None:
+    if n == 0:  # dark brown hair parted in the middle, loops at the temples, a long braid down the back
+        s.grid("head", "front", """
+            21122112
+            22SLLS22
+            2SLLLLS2
+            S33SS33S
+            SeiSSieS
+            SrSssSrS
+            SSSllSSS
+            dSSSSSSd""")
+        side = """
+            21121122
+            22212222
+            32222LS2
+            3322SLSS
+            33222sSS
+            3322SSSS
+            33223SSs
+            432233sd"""
+        s.grid("head", "right", side)
+        s.grid("head", "left", mirror(side))
+        s.grid("head", "back", """
+            21122112
+            22122122
+            32222223
+            32212223
+            33222233
+            33222233
+            43222234
+            44322344""")
+        s.fill("head", lambda f, x, y, w, h: "12"[(x + y) % 2] if 2 <= x <= 5 else "2", faces=["top"])
+        s.fill("head", lambda f, x, y, w, h: "3" if y < 4 else "d", faces=["bottom"])
+        s.grid("hat", "front", """
+            21122112
+            ........
+            2......2
+            2......2
+            3......3
+            3......3
+            ........
+            ........""")
+        hat_side = """
+            21121122
+            22212221
+            ......22
+            .....3.2
+            .....3.3
+            ......33
+            ........
+            ........"""
+        s.grid("hat", "right", hat_side)
+        s.grid("hat", "left", mirror(hat_side))
+        s.grid("hat", "back", """
+            21122112
+            ...12...
+            ...31...
+            ...13...
+            ...31...
+            ...13...
+            ...31...
+            ...13...""")
+        s.fill("hat", lambda f, x, y, w, h: "12"[(x + y) % 2] if 2 <= x <= 5 else "2", faces=["top"])
+    elif n == 1:  # shaved sides, a strip of hair over the top gathered into a wolf tail
+        s.grid("head", "front", """
+            vv1221vv
+            SSSSSSSS
+            SSLLLLSS
+            SbbSSbbS
+            SeiSSieS
+            SSSssSSS
+            SmSSSSmS
+            dSmmmmSd""")
+        side = """
+            vvvvvvvv
+            vvvvvvvv
+            vvvvvvSS
+            vvvSsSSS
+            vvvsdSLS
+            vvvssSSS
+            vvvSSSSS
+            vvSSSSSd"""
+        s.grid("head", "right", side)
+        s.grid("head", "left", mirror(side))
+        s.grid("head", "back", """
+            vv2112vv
+            vv3223vv
+            vv3333vv
+            vvvvvvvv
+            vvvvvvvv
+            vvvvvvvv
+            vvvvvvvv
+            SvvvvvvS""")
+        s.fill("head", lambda f, x, y, w, h: ("2112"[x - 2] if y % 3 else "2332"[x - 2]) if 2 <= x <= 5 else "v",
+               faces=["top"])
+        s.fill("head", lambda f, x, y, w, h: "d", faces=["bottom"])
+        s.grid("hat", "front", """
+            ..1121..
+            ........
+            ........
+            ........
+            ........
+            ........
+            ........
+            ........""")
+        s.grid("hat", "back", """
+            ..2112..
+            ...12...
+            ...zz...
+            ...21...
+            ...12...
+            ...32...
+            ....3...
+            ........""")
+        s.fill("hat", lambda f, x, y, w, h: ("1211"[x - 2] if y % 2 else "2121"[x - 2]) if 2 <= x <= 5 else None,
+               faces=["top"])
+    else:  # grey hair, grey brows and a short grey beard under a fur-rimmed hood
+        s.grid("head", "front", """
+            21122112
+            2SLLLLS2
+            SsSLLSsS
+            SbbSSbbS
+            SeiSSieS
+            SrSssSrS
+            2313313S""".replace("2313313S", "23mmmm32") + """
+            22222222""")
+        side = """
+            21121122
+            22222222
+            3222SSSS
+            3322SLSS
+            3322sSSS
+            3322SSS2
+            33222S22
+            43322222"""
+        s.grid("head", "right", side)
+        s.grid("head", "left", mirror(side))
+        s.fill("head", lambda f, x, y, w, h: "2" if (x + y) % 3 else "3", faces=["back", "top"])
+        s.fill("head", lambda f, x, y, w, h: "3", faces=["bottom"])
+        # the hood: parka cloth all round, white fur round the face
+        s.grid("hat", "front", """
+            FfFFFFfF
+            F......F
+            f......f
+            F......F
+            F......f
+            f......F
+            F......F
+            x......x""")
+        hood_side = """
+            CBBABBfF
+            CBBBBBFf
+            CCBBBBfF
+            CCBBBBFF
+            ECBBBBfF
+            ECCBBBFf
+            ECCCBBfF
+            EECCCBxx"""
+        s.grid("hat", "right", hood_side)
+        s.grid("hat", "left", mirror(hood_side))
+        s.grid("hat", "back", """
+            CBBAABBC
+            CBBBBBBC
+            CBBBBBBC
+            CCBBBBCC
+            CCBBBBCC
+            ECCBBCCE
+            ECCCCCCE
+            EEECCEEE""")
+        s.grid("hat", "top", """
+            CBBBBBBC
+            BBAAABBB
+            BAAAAABB
+            BBAAABBB
+            BBBABBBB
+            CBBBBBBC
+            fFFfFFfF
+            FfFFfFFf""")
+
+
+def tribe(n: int) -> Image.Image:
+    s = Drawn(dict(TRIBE_COMMON, **TRIBE[n]))
+    tribe_head(s, n)
+    long_coat = n != 1
+    # ---- parka: fur collar, the front panel with its trimmed edge, a patterned band above the fur hem
+    s.grid("body", "front", """
+        FfFFFFfF
+        CBAATBBC
+        CBAATEBC
+        CBBBTEBC
+        CBBBTEBC
+        CBBBTECC
+        CBBBTECC
+        CCBBTECE
+        TTTTTTTT
+        TzTTzTTz""".replace("TzTTzTTz", "tTFtTFtT" if n != 2 else "TtFtTtFt") + """
+        FfFFFFfF
+        fxfffxfx""")
+    s.grid("body", "back", """
+        FfFFFFfF
+        CBAAABBC
+        CBBAABBC
+        CBBBBBBC
+        CBBBBBBC
+        CCBBBBCC
+        CCBBBBCC
+        ECCBBCCE
+        TTTTTTTT
+        tTFtTFtT
+        FfFFFFfF
+        fxfffxfx""")
+    side = """
+        FfFF
+        CBBC
+        CBBC
+        CBBC
+        CBBC
+        CBBC
+        CCBC
+        ECCE
+        TTTT
+        tTFt
+        FfFF
+        fxff"""
+    s.grid("body", "right", side)
+    s.grid("body", "left", mirror(side))
+    s.fill("body", lambda f, x, y, w, h: "F" if f == "top" else "x", faces=["top", "bottom"])
+    if n == 0:  # her braid runs down the back of the parka
+        s.grid("jacket", "back", """
+            FFf13fFF
+            ...31...
+            ...13...
+            ...31...
+            ...13...
+            ...31...
+            ...zz...
+            ...23...
+            ...32...
+            ........
+            ........
+            ........""")
+    else:
+        s.grid("jacket", "back", "FFfFFfFF " + "........ " * 11)
+    s.grid("jacket", "front", "FfFFFFfF " + "........ " * 11)
+    s.grid("jacket", "right", "FfFF " + ".... " * 11)
+    s.grid("jacket", "left", "FFfF " + ".... " * 11)
+    if long_coat:  # the fur hem sits on the legs instead
+        for face in ("front", "back", "right", "left"):
+            x0, y0, w, h = s.parts["body"][face]
+            for y in (10, 11):
+                for x in range(w):
+                    s.img.putpixel((x0 + x, y0 + y), s.img.getpixel((x0 + x, y0 + 7)))
+
+    # ---- sleeves with fur cuffs, bare hands
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "B"
+        if face == "bottom":
+            return "s"
+        if y >= 10:
+            return "S" if face in ("front", "right") else "s"
+        if y == 9:
+            return "F" if face != "left" else "f"
+        if y == 8:
+            return "T" if face != "left" else "t"
+        if face == "left":
+            return "C"
+        return "A" if y <= 1 and face != "back" else "B" if y < 6 else "C"
+
+    s.fill("right_arm", arm)
+    s.fill("right_sleeve", lambda f, x, y, w, h: ("F" if f != "left" else "f") if y == 9 and f not in ("top", "bottom") else None)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    # ---- legs: trousers into fur-topped boots; the long coats go on to the knees with their fur hem
+    def leg(face, x, y, w, h):
+        if face == "bottom":
+            return "Q"
+        if face == "top":
+            return "p"
+        if y >= 8:
+            if y == 8:
+                return "F" if face != "left" else "f"
+            return "O" if face == "front" and y == 9 else "o" if y < 11 else "Q"
+        return "P" if face in ("front", "right") and x in (1, 2) else "p"
+
+    s.fill("right_leg", leg)
+
+    def coat(face, x, y, w, h):
+        if face in ("top", "bottom") or y > 8:
+            return None
+        if y == 8:
+            return "F" if face != "left" else "f"  # boot fur, with volume
+        if not long_coat:
+            return None
+        if y > 5:
+            return None
+        if y == 5:
+            return "fF"[(x + y) % 2]
+        if y == 4:
+            return "f" if face == "left" else "x" if (x + y) % 3 == 0 else "F"
+        if y == 3:
+            return "T"
+        if face == "front":
+            return "CBBT"[x]
+        return "C" if face == "left" else "BBCC"[x] if face == "back" else "CBBC"[x]
+
+    s.fill("right_pants", coat)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+    if long_coat:  # the front edge only on the right leg's half
+        s.fill("left_pants", lambda f, x, y, w, h: "TBBC"[x] if y < 3 else None, faces=["front"])
+    return s.img
+
+
 def generate(tex: Path, register) -> None:
     for name, img in skins().items():
         path = tex / f"entity/npc/{name}.png"
