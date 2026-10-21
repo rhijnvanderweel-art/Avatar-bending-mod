@@ -52,8 +52,6 @@ public final class NpcMoves {
 			Map.entry("earth.stone_wall", new Profile(Role.DEFENSE, Use.HOLD, 0, 32, 40, 0)),
 			Map.entry("earth.boulder_throw", new Profile(Role.RANGED, Use.TAP_THEN_CLICK, 3, 16, 14, 0)),
 			Map.entry("earth.stone_fists", new Profile(Role.MELEE, Use.TOGGLE, 0, 3.0, 9, 0)),
-			// the shards orbit until clicked off: a toggle, fired from a distance
-			Map.entry("water.frost_barrage", new Profile(Role.RANGED, Use.TOGGLE, 3, 16, 12, 8.0)),
 			Map.entry("fire.flame_guard", new Profile(Role.DEFENSE, Use.TAP, 0, 32, 0, 0)),
 			Map.entry("blood.puppet_master", new Profile(Role.RANGED, Use.TAP, 3, 14, 0, 0)),
 			Map.entry("blood.disarm", new Profile(Role.RANGED, Use.TAP, 2, 12, 0, 0)),

@@ -163,7 +163,7 @@
       "fire": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"],
       "earth": ["earth.stone_wall", "earth.boulder_throw", "earth.stone_fists"],
       "soldier": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"],
-      "hama": ["water.water_whip", "water.crashing_wave", "water.frost_barrage", "water.tide_shield", "blood.puppet_master", "blood.disarm"],
+      "hama": ["water.water_whip", "water.crashing_wave", "water.tide_shield", "blood.puppet_master", "blood.disarm"],
       "iroh": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers", "fire.flame_guard", "lightning.lightning_strike"],
       "tribe": ["water.tide_shield", "water.water_whip", "water.crashing_wave"]
     },
