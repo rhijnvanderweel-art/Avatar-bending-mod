@@ -30,6 +30,13 @@ public final class ScreenOpener {
 					Minecraft.getInstance().gui.setScreen(new SpiritDialogueScreen(args));
 				}
 			}
+			case "iroh_dialogue" -> {
+				if (Minecraft.getInstance().gui.screen() instanceof IrohDialogueScreen d) {
+					d.update(args);
+				} else {
+					Minecraft.getInstance().gui.setScreen(new IrohDialogueScreen(args));
+				}
+			}
 			case "spirit_flash" -> SpiritHud.veil(args.isEmpty() ? "enter" : args.getFirst());
 			default -> {
 			}

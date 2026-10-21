@@ -269,6 +269,19 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:npc.idle` | A hostile bender wanders (now and then) | 0.5 | 1.1 ± 0.05 | vanilla `mob/pillager/idle1`, vanilla `mob/pillager/idle2`, vanilla `mob/pillager/idle3`, vanilla `mob/pillager/idle4` | implemented, not heard |
 | `avatarbending:npc.notice_cry` | Layer of the notice cue: a short battle cry | 0.9 | 1 ± 0.05 | synth `npc/notice` | implemented, not heard |
 | `avatarbending:npc.v_hit` | Vanilla layer: body hit | 0.6 | 1 ± 0.05 | vanilla `damage/hit1`, vanilla `damage/hit2`, vanilla `damage/hit3` | implemented, not heard |
+| `avatarbending:npc.hama.voice` | Hama says something (a chat line): a dry, low old woman's murmur | 0.9 | 1 ± 0.05 | synth `npc/hama_voice` | implemented, not heard |
+| `avatarbending:npc.iroh.voice` | Iroh says something (a chat line or dialogue): a warm low 'hm-hm' | 0.9 | 1 ± 0.05 | synth `npc/iroh_voice` | implemented, not heard |
+| `avatarbending:npc.tribe.voice` | A Water Tribe bender says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |
+| `avatarbending:npc.iroh.tea` | Iroh pours you a cup of tea | 0.8 | 1 ± 0.05 | synth `npc/tea_pour` | implemented, not heard |
+| `avatarbending:npc.iroh.gift` | Iroh hands over his lightning scroll | 0.9 | 1 ± 0.05 | synth `npc/scroll_gift` | implemented, not heard |
+
+## Blocks
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:block.hamas_chest.locked` | Hama's chest tried without the key: the padlock rattles | 0.9 | 1 ± 0.05 | synth `block/chest_locked` | implemented, not heard |
+| `avatarbending:block.hamas_chest.unlock` | Hama's key turns in the lock and the padlock drops | 1 | 1 ± 0.05 | synth `block/chest_unlock` | implemented, not heard |
+| `avatarbending:block.sun_lens.shimmer` | Now and then at noon, under the Fire Temple's sun lens: a soft shimmer of light | 0.6 | 1 ± 0.05 | synth `block/sun_shimmer` | implemented, not heard |
 
 ## Items
 

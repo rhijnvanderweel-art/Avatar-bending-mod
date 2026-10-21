@@ -138,6 +138,24 @@
   "seconds": 2.6
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg",
+  "category": "Blocks",
+  "description": "A locked chest tried: wood knocks and an iron padlock rattles",
+  "seconds": 0.71
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg",
+  "category": "Blocks",
+  "description": "A key turns with two clicks, the padlock clunks open and drops, the lid creaks",
+  "seconds": 1.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg",
+  "category": "Blocks",
+  "description": "Noon light in the Fire Temple: a soft, warm shimmer of high bells",
+  "seconds": 3.0
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/blood/disarm.ogg",
   "category": "Bloodbending",
   "description": "Disarm: a sharp twist and crack",
@@ -618,10 +636,40 @@
   "seconds": 0.8
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/hama_voice.ogg",
+  "category": "NPC",
+  "description": "Hama speaks: a dry, creaky murmur of an old woman, falling at the end",
+  "seconds": 1.07
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/iroh_voice.ogg",
+  "category": "NPC",
+  "description": "Iroh speaks: a warm, low, amused 'hm-hm'",
+  "seconds": 0.88
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/npc/notice.ogg",
   "category": "NPC",
   "description": "A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance",
   "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/scroll_gift.ogg",
+  "category": "NPC",
+  "description": "Iroh hands over a scroll: paper rustle and a warm low chime",
+  "seconds": 2.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/tea_pour.ogg",
+  "category": "NPC",
+  "description": "Tea poured into a cup: a thin stream with bubbles, then a soft clink of the cup",
+  "seconds": 1.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/tribe_voice.ogg",
+  "category": "NPC",
+  "description": "A Water Tribe bender speaks: a short, friendly call",
+  "seconds": 0.76
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/spirit/ambience.ogg",

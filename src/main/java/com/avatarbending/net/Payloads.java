@@ -37,6 +37,18 @@ public final class Payloads {
 		}
 	}
 
+	/** An option picked in Iroh's dialogue: {@code tea}, {@code lightning} or {@code close}. */
+	public record IrohChoice(String choice) implements CustomPacketPayload {
+		public static final Type<IrohChoice> TYPE = newType("iroh_choice");
+		public static final StreamCodec<RegistryFriendlyByteBuf, IrohChoice> CODEC = StreamCodec.of(
+				(buf, p) -> buf.writeUtf(p.choice, 32), buf -> new IrohChoice(buf.readUtf(32)));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** An option picked in the spirit dialogue: {@code trade}, {@code leave} or {@code close}. */
 	public record SpiritChoice(String choice) implements CustomPacketPayload {
 		public static final Type<SpiritChoice> TYPE = newType("spirit_choice");

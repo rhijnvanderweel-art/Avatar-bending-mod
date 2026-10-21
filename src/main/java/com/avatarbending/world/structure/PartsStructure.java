@@ -1,0 +1,128 @@
+package com.avatarbending.world.structure;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+
+/**
+ * A structure made of several template parts, each placed at its own ground height instead of on one flat platform
+ * (decision 101). The layout is turned by a random rotation as a whole; every part then meets the ground its own way
+ * ({@link Part.Mode}): buildings get their ground filled and cut to their floor with a slope back to the natural
+ * terrain ({@link PartPiece}), ground parts (paths, walls) follow the terrain column by column, natural parts (the
+ * volcano) are filled underneath.
+ * <p>
+ * The site is skipped where the ground does not suit it: a building whose footprint varies by more than its
+ * {@code max_slope}, building or natural parts whose ground heights differ by more than the structure's
+ * {@code max_slope}, or a building standing mostly in water.
+ */
+public final class PartsStructure extends Structure {
+	public static final MapCodec<PartsStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+			settingsCodec(i),
+			Codec.INT.optionalFieldOf("max_slope", 12).forGetter(s -> s.maxSlope),
+			Part.CODEC.listOf().fieldOf("parts").forGetter(s -> s.parts)
+	).apply(i, PartsStructure::new));
+
+	/** The gameplay test places structures on whatever ground it has: the site checks are skipped while this is set. */
+	public static volatile boolean ignoreSiteChecks;
+
+	private final int maxSlope;
+	private final List<Part> parts;
+
+	private PartsStructure(StructureSettings settings, int maxSlope, List<Part> parts) {
+		super(settings);
+		this.maxSlope = maxSlope;
+		this.parts = List.copyOf(parts);
+	}
+
+	private record Placed(Part part, Rotation rotation, BlockPos origin) {
+	}
+
+	@Override
+	protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+		ChunkPos chunk = context.chunkPos();
+		int cx = chunk.getMiddleBlockX();
+		int cz = chunk.getMiddleBlockZ();
+		Rotation layout = Rotation.getRandom(context.random());
+		boolean check = !ignoreSiteChecks;
+		List<Placed> rigid = new ArrayList<>();
+		List<Placed> ground = new ArrayList<>();
+		int lowest = Integer.MAX_VALUE;
+		int highest = Integer.MIN_VALUE;
+		int centreY = Integer.MIN_VALUE;
+		for (Part part : parts) {
+			StructureTemplate template = context.structureTemplateManager().getOrCreate(part.template());
+			Rotation rotation = layout.getRotated(part.rotation());
+			// the part turns around its centre: put that centre on its (turned) layout position
+			BlockPos centre = new BlockPos(part.x(), 0, part.z()).rotate(layout);
+			BlockPos localCentre = new BlockPos(template.getSize().getX() / 2, 0, template.getSize().getZ() / 2).rotate(rotation);
+			int ox = cx + centre.getX() - localCentre.getX();
+			int oz = cz + centre.getZ() - localCentre.getZ();
+			if (part.mode() == Part.Mode.GROUND) {
+				ground.add(new Placed(part, rotation, new BlockPos(ox, 0, oz)));
+				continue;
+			}
+			BoundingBox box = template.getBoundingBox(new BlockPos(ox, 0, oz), rotation, BlockPos.ZERO, Mirror.NONE);
+			Ground g = ground(context, box);
+			if (check && part.mode() == Part.Mode.BUILDING && (g.spread > part.maxSlope() || g.wet > 2)) return Optional.empty();
+			lowest = Math.min(lowest, g.median);
+			highest = Math.max(highest, g.median);
+			if (centreY == Integer.MIN_VALUE) centreY = g.median;
+			rigid.add(new Placed(part, rotation, new BlockPos(ox, g.median - part.ground(), oz)));
+		}
+		if (check && !rigid.isEmpty() && highest - lowest > maxSlope) return Optional.empty();
+		if (centreY == Integer.MIN_VALUE) {
+			centreY = context.chunkGenerator().getFirstOccupiedHeight(cx, cz, Heightmap.Types.WORLD_SURFACE_WG,
+					context.heightAccessor(), context.randomState());
+		}
+		var templates = context.structureTemplateManager();
+		return Optional.of(new GenerationStub(new BlockPos(cx, centreY, cz), builder -> {
+			// buildings and natural parts first: the ground parts then follow the reshaped ground
+			for (Placed p : rigid) builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin()));
+			for (Placed p : ground) builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin()));
+		}));
+	}
+
+	/** Median, spread and wet samples of the natural ground over a footprint (corners, edge middles, centre). */
+	private record Ground(int median, int spread, int wet) {
+	}
+
+	private static Ground ground(GenerationContext context, BoundingBox box) {
+		ChunkGenerator gen = context.chunkGenerator();
+		int[] xs = {box.minX(), (box.minX() + box.maxX()) / 2, box.maxX()};
+		int[] zs = {box.minZ(), (box.minZ() + box.maxZ()) / 2, box.maxZ()};
+		int[] tops = new int[9];
+		int wet = 0;
+		int n = 0;
+		for (int x : xs) {
+			for (int z : zs) {
+				int surface = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+				int floor = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
+				if (surface > floor) wet++;
+				tops[n++] = surface;
+			}
+		}
+		Arrays.sort(tops);
+		return new Ground(tops[4], tops[8] - tops[0], wet);
+	}
+
+	@Override
+	public StructureType<?> type() {
+		return ModStructures.PARTS;
+	}
+}

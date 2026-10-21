@@ -51,17 +51,26 @@ public final class NpcMoves {
 			Map.entry("fire.fire_daggers", new Profile(Role.MELEE, Use.TOGGLE, 0, 3.0, 10, 0)),
 			Map.entry("earth.stone_wall", new Profile(Role.DEFENSE, Use.HOLD, 0, 32, 40, 0)),
 			Map.entry("earth.boulder_throw", new Profile(Role.RANGED, Use.TAP_THEN_CLICK, 3, 16, 14, 0)),
-			Map.entry("earth.stone_fists", new Profile(Role.MELEE, Use.TOGGLE, 0, 3.0, 9, 0)));
+			Map.entry("earth.stone_fists", new Profile(Role.MELEE, Use.TOGGLE, 0, 3.0, 9, 0)),
+			Map.entry("water.frost_barrage", new Profile(Role.RANGED, Use.TAP, 3, 16, 0, 0)),
+			Map.entry("fire.flame_guard", new Profile(Role.DEFENSE, Use.TAP, 0, 32, 0, 0)),
+			Map.entry("blood.puppet_master", new Profile(Role.RANGED, Use.TAP, 3, 14, 0, 0)),
+			Map.entry("blood.disarm", new Profile(Role.RANGED, Use.TAP, 2, 12, 0, 0)),
+			Map.entry("lightning.lightning_strike", new Profile(Role.RANGED, Use.CHARGE, 5, 26, 26, 0)));
 
 	private NpcMoves() {
 	}
 
-	/** The moves of a variant, from the config whitelist (unknown ids and sub-element abilities are skipped). */
+	/**
+	 * The moves of a variant, from the config whitelist (unknown ids are skipped, and sub-element abilities unless the
+	 * variant knows that sub-element: Hama bloodbends, Iroh bends lightning).
+	 */
 	public static List<Move> of(NpcVariant variant) {
 		List<Move> moves = new ArrayList<>();
 		for (String id : BendingConfig.get().strings("npc.abilities." + variant.id())) {
 			AbilityDef def = Abilities.byId(id);
-			if (def == null || def.isSub() || def.isPassive() || def.activation() == AbilityDef.ActivationType.TRIGGER) {
+			if (def == null || (def.isSub() && def.sub() != variant.sub()) || def.isPassive()
+					|| def.activation() == AbilityDef.ActivationType.TRIGGER) {
 				AvatarBending.LOGGER.warn("npc.abilities.{}: '{}' cannot be used by NPC benders", variant.id(), id);
 				continue;
 			}

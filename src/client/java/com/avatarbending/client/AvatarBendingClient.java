@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -48,6 +49,7 @@ import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.FireProjectileRenderer;
 import com.avatarbending.client.render.IceSpikeRenderer;
 import com.avatarbending.client.render.NpcRenderer;
+import com.avatarbending.client.render.SunLensRenderer;
 import com.avatarbending.client.render.TwisterRenderer;
 import com.avatarbending.client.render.WaterBlobRenderer;
 import com.avatarbending.client.render.WaterLayers;
@@ -66,6 +68,7 @@ import com.avatarbending.entity.WaterWave;
 import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.npc.Npcs;
+import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModParticles;
 import com.avatarbending.client.sound.ClientSounds;
@@ -153,7 +156,12 @@ public class AvatarBendingClient implements ClientModInitializer {
 		});
 		EntityRendererRegistry.register(ModEntities.TAILWIND, NoopRenderer::new);
 		// hostile benders: player-shaped, same pose layer and bending layers as players
-		for (var type : Npcs.TYPES.values()) EntityRendererRegistry.register(type, NpcRenderer::new);
+		BlockEntityRendererRegistry.register(ModBlocks.SUN_LENS_ENTITY, SunLensRenderer::new);
+		Npcs.TYPES.forEach((variant, type) -> {
+			// Hama has slim arms
+			if (variant == com.avatarbending.npc.NpcVariant.HAMA) EntityRendererRegistry.register(type, ctx -> new NpcRenderer(ctx, true));
+			else EntityRendererRegistry.register(type, NpcRenderer::new);
+		});
 		// scooter ball, wind sphere, vortex rings and shockwaves around benders, in world space (shows in first person too)
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> BenderVisualsRenderer.submit(ctx.poseStack(), ctx.submitNodeCollector()));
 		ClientBridge.install(new ClientBridge() {

@@ -1343,6 +1343,94 @@ def dialogue_next():
     return s.fade(whoosh(0.18, 2500, 1200, q=1.0, peak=0.3) * 0.6)
 
 
+# =================================================================== Hama, Iroh, the Water Tribe (requests round 2)
+
+def voiced(dur, f0, f1, bands=((450, 1000, 0.7), (1100, 2500, 0.35)), breath=0.25, attack=0.02, tau=0.18, vibrato=0.0):
+    """A wordless voice: a saw through vowel bands with some breath."""
+    t = s.t_axis(dur)
+    voice = s.osc(dur, f0, f1, "saw")
+    if vibrato:
+        voice = voice * (1.0 + vibrato * np.sin(2 * np.pi * 7.0 * t))
+    out = np.zeros_like(voice)
+    for lo, hi, amp in bands:
+        out += s.bandpass(voice, lo, hi) * amp
+    out += s.bandpass(s.white(dur), 800, 3800) * breath
+    return out * s.env_exp(dur, attack, tau)
+
+
+@sound("npc/hama_voice", "NPC", "Hama speaks: a dry, creaky murmur of an old woman, falling at the end")
+def npc_hama_voice():
+    a = voiced(0.32, 235, 215, bands=((550, 1100, 0.6), (1300, 2900, 0.4)), breath=0.35, tau=0.14, vibrato=0.08)
+    b = voiced(0.42, 225, 170, bands=((500, 1000, 0.6), (1200, 2700, 0.35)), breath=0.4, tau=0.2, vibrato=0.1)
+    return s.fade(s.reverb(s.mix((a, 0.9, 0.0), (b, 1.0, 0.3)), wet=0.18, tail=0.35))
+
+
+@sound("npc/iroh_voice", "NPC", "Iroh speaks: a warm, low, amused 'hm-hm'")
+def npc_iroh_voice():
+    hum = ((250, 600, 0.9), (700, 1400, 0.25))
+    a = voiced(0.22, 112, 118, bands=hum, breath=0.08, tau=0.12)
+    b = voiced(0.34, 120, 98, bands=hum, breath=0.08, tau=0.18)
+    return s.fade(s.reverb(s.mix((a, 1.0, 0.0), (b, 1.0, 0.24)), wet=0.15, tail=0.3))
+
+
+@sound("npc/tribe_voice", "NPC", "A Water Tribe bender speaks: a short, friendly call")
+def npc_tribe_voice():
+    a = voiced(0.36, 165, 190, bands=((500, 1150, 0.7), (1200, 2600, 0.35)), breath=0.15, tau=0.16)
+    return s.fade(s.reverb(a, wet=0.2, tail=0.4))
+
+
+@sound("npc/tea_pour", "NPC", "Tea poured into a cup: a thin stream with bubbles, then a soft clink of the cup")
+def npc_tea_pour():
+    dur = 1.3
+    stream = s.sweep_bandpass(s.pink(dur), 900, 1600, q=2.5) * s.env_swell(dur, 0.35, 1.5) * 0.6
+    bubbles = np.zeros(int(dur * s.SR))
+    rng = np.random.default_rng(7)
+    for _ in range(26):
+        at = int(rng.uniform(0.05, 1.05) * s.SR)
+        b = s.osc(0.04, rng.uniform(500, 1100), rng.uniform(900, 1600), "sine") * s.env_exp(0.04, 0.002, 0.012)
+        bubbles[at:at + len(b)] += b[:max(0, len(bubbles) - at)] * 0.35
+    clink = bell(0.5, 2350, 0.12) * 0.35
+    return s.fade(s.reverb(s.mix((stream, 1.0, 0.0), (bubbles, 1.0, 0.0), (clink, 1.0, 1.1)), wet=0.12, tail=0.3))
+
+
+@sound("npc/scroll_gift", "NPC", "Iroh hands over a scroll: paper rustle and a warm low chime")
+def npc_scroll_gift():
+    rustle = s.bandpass(s.white(0.45), 1500, 6000) * s.env_swell(0.45, 0.3, 2.0) * 0.5
+    chime = soft_bell(1.6, 392.0, 0.8) * 0.7 + soft_bell(1.6, 587.33, 0.7) * 0.4
+    return s.fade(s.reverb(s.mix((rustle, 1.0, 0.0), (chime, 1.0, 0.25)), wet=0.25, tail=0.6))
+
+
+@sound("block/chest_locked", "Blocks", "A locked chest tried: wood knocks and an iron padlock rattles")
+def block_chest_locked():
+    knock = s.lowpass(s.white(0.08), 600) * s.env_exp(0.08, 0.001, 0.02)
+    out = [(knock, 1.0, 0.0)]
+    for k, (at, f) in enumerate(((0.03, 1850), (0.11, 2400), (0.17, 2050), (0.26, 2600))):
+        out.append((bell(0.25, f, 0.05, partials=((1.0, 1.0), (2.7, 0.4), (5.1, 0.2))), 0.4 - k * 0.05, at))
+    return s.fade(s.reverb(s.mix(*out), wet=0.1, tail=0.2))
+
+
+@sound("block/chest_unlock", "Blocks", "A key turns with two clicks, the padlock clunks open and drops, the lid creaks")
+def block_chest_unlock():
+    click1 = s.highpass(s.white(0.03), 2500) * s.env_exp(0.03, 0.0005, 0.006)
+    click2 = s.highpass(s.white(0.03), 2200) * s.env_exp(0.03, 0.0005, 0.006)
+    clunk = s.lowpass(s.white(0.3), 900) * s.env_exp(0.3, 0.001, 0.04) + bell(0.3, 900, 0.06) * 0.3
+    drop = bell(0.4, 1600, 0.08, partials=((1.0, 1.0), (2.6, 0.4))) * 0.4
+    creak = s.bandpass(s.osc(0.55, 230, 160, "saw"), 300, 1400) * s.env_swell(0.55, 0.4, 1.5) * 0.35
+    return s.fade(s.reverb(s.mix((click1, 0.8, 0.0), (click2, 0.8, 0.12), (clunk, 1.0, 0.28), (drop, 1.0, 0.45), (creak, 1.0, 0.6)),
+                           wet=0.12, tail=0.3))
+
+
+@sound("block/sun_shimmer", "Blocks", "Noon light in the Fire Temple: a soft, warm shimmer of high bells")
+def block_sun_shimmer():
+    dur = 2.2
+    parts = []
+    for k, f in enumerate((1318.5, 1567.98, 1975.5, 2349.3, 2637.0)):
+        parts.append((soft_bell(dur - 0.15 * k, f, 0.9) * 0.25, 1.0, 0.12 * k))
+    pad = s.lowpass(s.pink(dur), 2500) * s.env_swell(dur, 0.4, 1.5) * 0.08
+    parts.append((pad, 1.0, 0.0))
+    return s.fade(s.reverb(s.mix(*parts), wet=0.35, tail=0.8))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

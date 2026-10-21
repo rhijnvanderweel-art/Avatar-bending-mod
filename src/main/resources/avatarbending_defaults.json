@@ -103,7 +103,9 @@
     "nightEnd": 23000,
     "bendingBlockDrops": false,
     "protectBlockEntities": true,
-    "lightsPerSourceTicks": 4
+    "lightsPerSourceTicks": 4,
+    "sunBeamFadeTicks": 1500,
+    "_comment_sunBeam": "sunBeamFadeTicks: the Fire Temple's noon sunbeam fades in and out over this many ticks before and after the noon window (noonCenterTime +- noonWindow)."
   },
   "water": {
     "_comment": "Water bending in general. Sources: still water blocks within sourceRange that you can see or reach through air, and any within nearSourceRange (rain and cold biomes count as a source for water benders). Wet: the soaked status from water hits (Deep Freeze needs it).",
@@ -160,7 +162,10 @@
       "water": ["water.tide_shield", "water.water_whip", "water.crashing_wave"],
       "fire": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"],
       "earth": ["earth.stone_wall", "earth.boulder_throw", "earth.stone_fists"],
-      "soldier": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"]
+      "soldier": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"],
+      "hama": ["water.water_whip", "water.crashing_wave", "water.frost_barrage", "water.tide_shield", "blood.puppet_master", "blood.disarm"],
+      "iroh": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers", "fire.flame_guard", "lightning.lightning_strike"],
+      "tribe": ["water.tide_shield", "water.water_whip", "water.crashing_wave"]
     },
     "spawnWeight": {
       "air": 3,
@@ -171,7 +176,36 @@
       "soldierFireLands": 0
     },
     "outnumberedCount": 5,
-    "outnumberedWindowTicks": 1200
+    "outnumberedWindowTicks": 1200,
+    "speechRange": 24.0,
+    "bloodBurnOutScale": 0.25,
+    "characters": {
+      "_comment": "Hama (her village), Iroh (his tea camp) and the peaceful Water Tribe benders (the ice village). They never despawn and stay within homeRadius of where they were placed. noticeRange: how far they notice players (Hama attacks everyone she sees, Iroh only players whose evil meter is high). Iroh: talkRange for the dialogue, teaRegenTicks of Regeneration for a cup of tea.",
+      "hama": {
+        "health": 70.0,
+        "damageMultiplier": 0.85,
+        "noticeRange": 14.0,
+        "homeRadius": 6,
+        "xp": 40
+      },
+      "iroh": {
+        "health": 90.0,
+        "damageMultiplier": 0.9,
+        "noticeRange": 20.0,
+        "homeRadius": 6,
+        "xp": 60,
+        "talkRange": 6.0,
+        "teaRegenTicks": 100
+      },
+      "tribe": {
+        "health": 30.0,
+        "damageMultiplier": 0.6,
+        "noticeRange": 20.0,
+        "homeRadius": 24,
+        "xp": 8
+      }
+    },
+    "_comment_speech": "speechRange: players within this distance read what Hama, Iroh and the tribe say. bloodBurnOutScale: NPC bloodbenders (Hama) are burned out for this share of the normal time."
   },
   "spirit": {
     "meditationStartTicks": 20,
@@ -194,6 +228,20 @@
       "retryTicks": 200,
       "timeoutTicks": 1200
     }
+  },
+  "evil": {
+    "_comment": "The evil meter (per player): points for each kill, fading by decayPerDay every game day. Iroh talks to calm players (below irohWary), keeps his scroll from wary ones and attacks players at irohHostile or more. Hama gives no points.",
+    "villager": 3.0,
+    "golem": 1.0,
+    "pet": 2.0,
+    "player": 2.0,
+    "peacefulBender": 4.0,
+    "hostileBender": 1.0,
+    "iroh": 6.0,
+    "spiritFish": 10.0,
+    "decayPerDay": 1.0,
+    "irohWary": 5.0,
+    "irohHostile": 10.0
   },
   "abilities": {
     "air": {

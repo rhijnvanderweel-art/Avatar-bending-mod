@@ -11,11 +11,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.Vec3i;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
@@ -29,8 +24,8 @@ import com.avatarbending.spirit.SpiritWorld;
 /**
  * A start-up check for CI (only when the environment variable {@code AVATARBENDING_SMOKE_TEST} is set): a dedicated
  * server starts with the mod, which loads every data-pack file (dimension, biome, structures, loot tables,
- * advancements) and the server half of the mod; then this builds the Spirit World island, places every structure
- * template, runs the {@link GameplayTest} (NPC fights and every ability) and stops the server. The CI job fails
+ * advancements) and the server half of the mod; then this places every overworld structure ({@link WorldTest}), builds
+ * the Spirit World island, runs the {@link GameplayTest} (NPC fights and every ability) and stops the server. The CI job fails
  * unless the log says "SMOKE TEST PASSED" and shows no mod errors.
  */
 public final class SmokeTest {
@@ -52,6 +47,13 @@ public final class SmokeTest {
 		} catch (RuntimeException e) {
 			AvatarBending.LOGGER.error("Smoke test crashed", e);
 			problems.add("crash: " + e);
+		}
+		// every overworld structure placed for real, then Hama's key, Iroh's scroll and the evil meter
+		try {
+			WorldTest.run(server, problems);
+		} catch (RuntimeException e) {
+			AvatarBending.LOGGER.error("World test crashed", e);
+			problems.add("world test crash: " + e);
 		}
 		ServerLevel spirit = SpiritWorld.level(server);
 		if (spirit == null) {
@@ -78,27 +80,9 @@ public final class SmokeTest {
 		server.halt(false);
 	}
 
-	/** Places a template at (x, 100, 3000) and counts one kind of block in it. */
-	private static void placeAndCount(MinecraftServer server, ServerLevel level, String name, int x, Block block, List<String> problems) {
-		Optional<StructureTemplate> t = server.getStructureTemplateManager().get(AvatarBending.id(name));
-		if (t.isEmpty()) return;
-		BlockPos origin = new BlockPos(x, 100, 3000);
-		t.get().placeInWorld(level, origin, origin, new StructurePlaceSettings(), level.getRandom(), Block.UPDATE_CLIENTS);
-		Vec3i size = t.get().getSize();
-		int count = 0;
-		int solid = 0;
-		for (BlockPos q : BlockPos.betweenClosed(origin, origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
-			BlockState state = level.getBlockState(q);
-			if (state.is(block)) count++;
-			if (!state.isAir()) solid++;
-		}
-		AvatarBending.LOGGER.info("Smoke test: {} placed: {} blocks, {} x {}", name, solid, count, block);
-		if (count == 0) problems.add(name + ": no " + block + " after placing the template");
-	}
-
 	private static void check(MinecraftServer server, List<String> problems) {
-		List<String> templates = new ArrayList<>(STRUCTURES);
-		templates.add("spirit_island");
+		// the overworld structures' part templates are checked by placing the structures (WorldTest)
+		List<String> templates = List.of("spirit_island");
 		for (String name : templates) {
 			Optional<StructureTemplate> t = server.getStructureTemplateManager().get(AvatarBending.id(name));
 			if (t.isEmpty()) problems.add("structure template missing: " + name);
@@ -132,11 +116,6 @@ public final class SmokeTest {
 			if (spirit.getBlockState(q).is(ModBlocks.SPIRIT_WATER)) water++;
 		}
 		if (water < 20) problems.add("the island's pond has only " + water + " spirit water blocks");
-		// every structure template, placed far out in the Spirit World: its key blocks must be there
-		placeAndCount(server, spirit, "fire_temple", 2000, ModBlocks.MEDITATION_MAT, problems);
-		placeAndCount(server, spirit, "northern_water_tribe", 2200, ModBlocks.SPIRIT_WATER, problems);
-		placeAndCount(server, spirit, "hamas_village", 2400, Blocks.CHEST, problems);
-		placeAndCount(server, spirit, "irohs_tea_camp", 2600, Blocks.CHEST, problems);
 		if (!spirit.getBlockState(new BlockPos(0, y, 0)).is(ModBlocks.SPIRIT_WATER)) problems.add("no spirit water in the island's pond");
 		if (!spirit.getBlockState(new BlockPos(0, y, 7)).is(ModBlocks.SPIRIT_GRASS)) problems.add("no spirit grass where arrivals stand");
 		int fish = spirit.getEntitiesOfClass(SpiritFish.class, new AABB(-16, y - 8, -16, 16, y + 8, 16)).size();

@@ -53,6 +53,7 @@ import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
 import com.avatarbending.spirit.Meditation;
 import com.avatarbending.spirit.Minigame;
+import com.avatarbending.npc.IrohDialogue;
 import com.avatarbending.spirit.SpiritTrade;
 import com.avatarbending.spirit.SpiritWorld;
 import com.avatarbending.world.BlockJobs;
@@ -95,6 +96,7 @@ public final class ServerEvents {
 			Meditation.clear();
 			Minigame.clear();
 			SpiritTrade.clear();
+			IrohDialogue.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -127,6 +129,7 @@ public final class ServerEvents {
 			Meditation.forget(player.getUUID());
 			Minigame.forget(player.getUUID());
 			SpiritTrade.forget(player.getUUID());
+			IrohDialogue.forget(player.getUUID());
 			Restraints.forget(player.getUUID());
 			com.avatarbending.ability.fire.FireAbilities.forget(player.getUUID());
 			com.avatarbending.entity.TailwindEntity.forget(player.getUUID());

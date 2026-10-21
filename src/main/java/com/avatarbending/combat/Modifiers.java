@@ -20,7 +20,7 @@ public final class Modifiers {
 		if (b.isAvatar() && def.element() == b.mainElement()) m *= c.f("avatar.mainElementDamageBonus");
 		if (b.blueFire() && def.element() == Element.FIRE) m *= c.f("fire.blueFireDamageMultiplier");
 		if (def.element() == Element.AIR && WindStaffItem.empowers(b.entity())) m *= c.f("items.windStaff.airDamageMultiplier");
-		if (b instanceof NpcBender) m *= c.f("npc.damageMultiplier");
+		if (b instanceof NpcBender npc) m *= npc.damageMultiplier();
 		return m;
 	}
 

@@ -1,18 +1,28 @@
 package com.avatarbending.npc;
 
+import java.util.EnumSet;
+
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -20,6 +30,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
@@ -30,12 +41,21 @@ import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
+import com.avatarbending.registry.ModItems;
 import com.avatarbending.sound.ModSounds;
 
 /**
- * A hostile bender: a player-shaped monster that bends with the real abilities through the same framework as players
- * (same checks, stamina, cooldowns, animations, effects and sounds), driven by {@link BenderCombatGoal} instead of
- * keys. Hostile to players only: it never targets other mobs, and only fights back against players.
+ * An NPC bender: a player-shaped mob that bends with the real abilities through the same framework as players (same
+ * checks, stamina, cooldowns, animations, effects and sounds), driven by {@link BenderCombatGoal} instead of keys. It
+ * only ever fights players.
+ * <ul>
+ * <li>Hostile benders hunt the players they notice and despawn like monsters.</li>
+ * <li>Hama hunts every player who comes near her house; defeated, she drops the key to her locked chest.</li>
+ * <li>Iroh only attacks players whose {@link EvilMeter evil meter} is high (or who attack him); everyone else can talk
+ * to him (right click, {@link IrohDialogue}). Defeated, he drops his lightning scroll if he has not given it away.</li>
+ * <li>The Water Tribe benders are peaceful: attack one and the tribe benders nearby fight back.</li>
+ * </ul>
+ * Characters and the tribe stay near their home (where they were placed), never despawn, and stay on Peaceful.
  */
 public class BenderNpc extends Monster implements Benders.BenderProvider {
 	private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.INT);
@@ -48,19 +68,31 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	 */
 	private NpcBender bender;
 	private BenderCombatGoal combat;
+	/** Iroh: his lightning scroll is gone (given away or dropped). One scroll per Iroh, whoever gets it. */
+	private boolean scrollGiven;
+	private boolean lowHealthSaid;
+	private long nextSpeech;
 
 	public BenderNpc(EntityType<? extends BenderNpc> type, Level level, NpcVariant variant) {
 		super(type, level);
 		this.variant = variant;
-		this.xpReward = BendingConfig.get().i("npc.xp");
+		this.xpReward = variant.resident() ? character().i("xp") : BendingConfig.get().i("npc.xp");
+		addVariantGoals();
+		if (variant.resident()) setPersistenceRequired();
 	}
 
-	public static AttributeSupplier.Builder createAttributes() {
+	/** The variant's own settings ({@code npc.characters.<id>}); only for the characters and the tribe. */
+	ConfigTree.Section character() {
+		return BendingConfig.get().section("npc.characters." + variant.id());
+	}
+
+	public static AttributeSupplier.Builder createAttributes(NpcVariant variant) {
 		ConfigTree c = BendingConfig.get();
+		String own = "npc.characters." + variant.id() + ".";
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, c.d("npc.health"))
+				.add(Attributes.MAX_HEALTH, variant.resident() ? c.d(own + "health") : c.d("npc.health"))
 				.add(Attributes.MOVEMENT_SPEED, c.d("npc.speed"))
-				.add(Attributes.FOLLOW_RANGE, c.d("npc.noticeRange"))
+				.add(Attributes.FOLLOW_RANGE, variant.resident() ? c.d(own + "noticeRange") : c.d("npc.noticeRange"))
 				.add(Attributes.ATTACK_DAMAGE, 2.0);
 	}
 
@@ -71,15 +103,19 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		builder.define(BLUE_FIRE, false);
 	}
 
+	/** The goals every NPC bender has (the variant is not known yet here, see the constructor). */
 	@Override
 	protected void registerGoals() {
 		combat = new BenderCombatGoal(this);
 		this.goalSelector.addGoal(0, new FloatGoal(this));
 		this.goalSelector.addGoal(2, combat);
-		this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8f));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-		// players only: they fight back against a player who hits them and go after players they notice
+	}
+
+	/** Who it fights and where it walks, by variant. */
+	private void addVariantGoals() {
+		// players only: they fight back against a player who hits them
 		// a player out of sight is chased for npc.giveUpTicks, not vanilla's 3 seconds
 		int memory = BendingConfig.get().i("npc.giveUpTicks");
 		HurtByTargetGoal retaliate = new HurtByTargetGoal(this) {
@@ -87,12 +123,37 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 			public boolean canUse() {
 				return BenderNpc.this.getLastHurtByMob() instanceof Player && super.canUse();
 			}
+
+			@Override
+			protected void alertOther(Mob mob, LivingEntity target) {
+				// the tribe stands together, nobody else joins in
+				if (mob instanceof BenderNpc other && other.variant == NpcVariant.TRIBE) super.alertOther(mob, target);
+			}
 		};
+		if (variant == NpcVariant.TRIBE) retaliate.setAlertOthers();
 		retaliate.setUnseenMemoryTicks(memory);
 		this.targetSelector.addGoal(1, retaliate);
-		NearestAttackableTargetGoal<Player> notice = new NearestAttackableTargetGoal<>(this, Player.class, true);
-		notice.setUnseenMemoryTicks(memory);
-		this.targetSelector.addGoal(2, notice);
+		switch (variant.kind()) {
+			case HOSTILE -> {
+				this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+				NearestAttackableTargetGoal<Player> notice = new NearestAttackableTargetGoal<>(this, Player.class, true);
+				notice.setUnseenMemoryTicks(memory);
+				this.targetSelector.addGoal(2, notice);
+			}
+			case CHARACTER -> {
+				this.goalSelector.addGoal(4, new HomeGoal());
+				// Hama: everyone; Iroh: only players whose evil meter is high
+				NearestAttackableTargetGoal<Player> notice = new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+						(target, level) -> variant != NpcVariant.IROH
+								|| target instanceof ServerPlayer p && EvilMeter.band(p) == EvilMeter.Band.EVIL);
+				notice.setUnseenMemoryTicks(memory);
+				this.targetSelector.addGoal(2, notice);
+			}
+			case PEACEFUL -> {
+				this.goalSelector.addGoal(4, new HomeGoal());
+				this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
+			}
+		}
 	}
 
 	@Override
@@ -113,13 +174,23 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		return this.entityData.get(BLUE_FIRE);
 	}
 
+	/** Iroh: has his scroll already gone to someone? */
+	public boolean scrollGiven() {
+		return scrollGiven;
+	}
+
+	void giveScroll() {
+		scrollGiven = true;
+	}
+
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason,
 			SpawnGroupData groupData) {
-		this.entityData.set(SKIN, getRandom().nextInt(NpcVariant.SKINS));
-		if (variant.element() == com.avatarbending.bender.Element.FIRE) {
+		this.entityData.set(SKIN, getRandom().nextInt(variant.skins()));
+		if (variant.element() == com.avatarbending.bender.Element.FIRE && variant.hostile()) {
 			this.entityData.set(BLUE_FIRE, getRandom().nextDouble() < BendingConfig.get().d("npc.blueFireChance"));
 		}
+		if (variant.resident()) setHomeTo(blockPosition(), character().i("homeRadius"));
 		return super.finalizeSpawn(level, difficulty, reason, groupData);
 	}
 
@@ -132,12 +203,133 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	public void tick() {
 		super.tick();
 		if (!(level() instanceof ServerLevel)) return;
+		if (variant.resident() && !hasHome()) setHomeTo(blockPosition(), character().i("homeRadius"));
 		// after movement: face the aim again, so the abilities ticking at the end of the server tick fire where it looks
 		if (combat != null) combat.reaim();
 		Stamina.tick(bender());
 		bender().runtime().expireCooldowns(level().getGameTime());
 		boolean fighting = getTarget() != null;
 		Benders.setPublic(this, Benders.publicState(this).withElement(variant.element(), blueFire()).withFighting(fighting));
+		if (fighting && !lowHealthSaid && variant.kind() == NpcVariant.Kind.CHARACTER && getHealth() < getMaxHealth() * 0.3f) {
+			lowHealthSaid = true;
+			say("low");
+		}
+	}
+
+	@Override
+	public void setTarget(LivingEntity target) {
+		LivingEntity before = getTarget();
+		super.setTarget(target);
+		if (target instanceof Player && before != target && level() instanceof ServerLevel) {
+			switch (variant) {
+				case HAMA -> say("notice");
+				case IROH -> say(target instanceof ServerPlayer p && EvilMeter.band(p) == EvilMeter.Band.EVIL ? "notice_evil" : "defend");
+				case TRIBE -> say("defend");
+				default -> {
+				}
+			}
+		}
+	}
+
+	/** A line over the heads of the players around (characters and the tribe only), at most every few seconds. */
+	void say(String line) {
+		if (!variant.resident() || !(level() instanceof ServerLevel)) return;
+		long now = level().getGameTime();
+		if (now < nextSpeech) return;
+		nextSpeech = now + 60;
+		NpcSpeech.say(this, variant.id() + "." + line);
+	}
+
+	@Override
+	protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+		if (hand != InteractionHand.MAIN_HAND || (variant != NpcVariant.IROH && variant != NpcVariant.TRIBE)) {
+			return super.mobInteract(player, hand);
+		}
+		if (getTarget() != null) return InteractionResult.PASS;
+		if (player instanceof ServerPlayer p) {
+			if (variant == NpcVariant.IROH) {
+				if (EvilMeter.band(p) == EvilMeter.Band.EVIL) setTarget(p);
+				else IrohDialogue.open(p, this);
+			} else {
+				getLookControl().setLookAt(p);
+				NpcSpeech.sayTo(p, this, "tribe.greet_" + getRandom().nextInt(4));
+			}
+		}
+		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	public void die(DamageSource source) {
+		if (level() instanceof ServerLevel && variant.kind() == NpcVariant.Kind.CHARACTER) {
+			nextSpeech = 0;
+			say("defeated");
+		}
+		super.die(source);
+	}
+
+	@Override
+	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
+		super.dropCustomDeathLoot(level, source, killedByPlayer);
+		if (variant == NpcVariant.HAMA) {
+			spawnAtLocation(level, new ItemStack(ModItems.HAMAS_KEY));
+		} else if (variant == NpcVariant.IROH && !scrollGiven) {
+			scrollGiven = true;
+			spawnAtLocation(level, new ItemStack(ModItems.LIGHTNING_SCROLL));
+		}
+	}
+
+	// ------------------------------------------------------------------ residents: home, persistence, peace
+
+	@Override
+	public boolean removeWhenFarAway(double distance) {
+		return !variant.resident() && super.removeWhenFarAway(distance);
+	}
+
+	@Override
+	public boolean requiresCustomPersistence() {
+		return variant.resident() || super.requiresCustomPersistence();
+	}
+
+	/** The peaceful ones keep you up only while they are fighting you. */
+	@Override
+	public boolean isPreventingPlayerRest(ServerLevel level, Player player) {
+		if (variant == NpcVariant.IROH || variant == NpcVariant.TRIBE) return getTarget() == player;
+		return super.isPreventingPlayerRest(level, player);
+	}
+
+	/** Golems and other mobs leave Iroh and the tribe alone unless they are fighting. */
+	@Override
+	public boolean canBeSeenAsEnemy() {
+		if (variant == NpcVariant.IROH || variant == NpcVariant.TRIBE) return getTarget() != null && super.canBeSeenAsEnemy();
+		return super.canBeSeenAsEnemy();
+	}
+
+	@Override
+	public SoundSource getSoundSource() {
+		return variant == NpcVariant.IROH || variant == NpcVariant.TRIBE ? SoundSource.NEUTRAL : super.getSoundSource();
+	}
+
+	/** Walks back home when there is nothing to fight and it is too far away. */
+	private final class HomeGoal extends Goal {
+		HomeGoal() {
+			setFlags(EnumSet.of(Flag.MOVE));
+		}
+
+		@Override
+		public boolean canUse() {
+			return getTarget() == null && hasHome() && !isWithinHome();
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return getTarget() == null && !getNavigation().isDone();
+		}
+
+		@Override
+		public void start() {
+			BlockPos home = getHomePosition();
+			getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.9);
+		}
 	}
 
 	@Override
@@ -145,13 +337,26 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		super.addAdditionalSaveData(output);
 		output.putInt("Skin", skin());
 		output.putBoolean("BlueFire", blueFire());
+		output.putBoolean("ScrollGiven", scrollGiven);
+		if (hasHome()) {
+			BlockPos home = getHomePosition();
+			output.putBoolean("HasAvatarHome", true);
+			output.putInt("AvatarHomeX", home.getX());
+			output.putInt("AvatarHomeY", home.getY());
+			output.putInt("AvatarHomeZ", home.getZ());
+		}
 	}
 
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
-		this.entityData.set(SKIN, Math.floorMod(input.getIntOr("Skin", 0), NpcVariant.SKINS));
+		this.entityData.set(SKIN, Math.floorMod(input.getIntOr("Skin", 0), variant.skins()));
 		this.entityData.set(BLUE_FIRE, input.getBooleanOr("BlueFire", false));
+		this.scrollGiven = input.getBooleanOr("ScrollGiven", false);
+		if (variant.resident() && input.getBooleanOr("HasAvatarHome", false)) {
+			setHomeTo(new BlockPos(input.getIntOr("AvatarHomeX", 0), input.getIntOr("AvatarHomeY", 0), input.getIntOr("AvatarHomeZ", 0)),
+					character().i("homeRadius"));
+		}
 	}
 
 	@Override

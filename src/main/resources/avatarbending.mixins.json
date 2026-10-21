@@ -9,6 +9,7 @@
 		"MobMixin",
 		"PistonBaseBlockMixin",
 		"PlayerMixin",
+		"StructureTemplateAccess",
 		"WindStaffGlideMixin"
 	],
 	"injectors": {

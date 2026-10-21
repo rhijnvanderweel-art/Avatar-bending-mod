@@ -37,9 +37,10 @@ import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 
 /**
- * Registers the hostile benders: one entity type and spawn egg per variant, natural spawns (rare, overworld, never
- * on Peaceful; element by biome through the biome tags {@code avatarbending:npc_spawns/<variant>}), and the "Duel" and
- * "Outnumbered" achievements.
+ * Registers the NPC benders: one entity type and spawn egg per variant; natural spawns for the hostile ones (rare,
+ * overworld, never on Peaceful; element by biome through the biome tags {@code avatarbending:npc_spawns/<variant>})
+ * while Hama, Iroh and the Water Tribe only come with their structures; the "Duel" and "Outnumbered" achievements and
+ * the evil meter's kill points.
  */
 public final class Npcs {
 	public static final Map<NpcVariant, EntityType<BenderNpc>> TYPES = new EnumMap<>(NpcVariant.class);
@@ -52,13 +53,16 @@ public final class Npcs {
 	public static void init() {
 		for (NpcVariant v : NpcVariant.values()) {
 			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AvatarBending.id(v.entityId()));
-			EntityType<BenderNpc> type = FabricEntityType.Builder.<BenderNpc>createMob((t, level) -> new BenderNpc(t, level, v),
-							MobCategory.MONSTER, b -> b
+			// the characters and the tribe live in their structures: not monsters for the mob caps, and kept on Peaceful
+			MobCategory category = v == NpcVariant.IROH || v == NpcVariant.TRIBE ? MobCategory.CREATURE : MobCategory.MONSTER;
+			EntityType.Builder<BenderNpc> builder = FabricEntityType.Builder.<BenderNpc>createMob((t, level) -> new BenderNpc(t, level, v),
+							category, b -> b
 									.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 											Monster::checkAnyLightMonsterSpawnRules)
-									.defaultAttributes(BenderNpc::createAttributes))
-					.sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(8).notInPeaceful()
-					.build(key);
+									.defaultAttributes(() -> BenderNpc.createAttributes(v)))
+					.sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(8);
+			if (v.hostile()) builder = builder.notInPeaceful();
+			EntityType<BenderNpc> type = builder.build(key);
 			TYPES.put(v, Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type));
 
 			ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, AvatarBending.id(v.entityId() + "_spawn_egg"));
@@ -72,13 +76,16 @@ public final class Npcs {
 		registerSpawns();
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
-			if (entity instanceof BenderNpc && source.getEntity() instanceof ServerPlayer p) defeated(p);
+			if (!(source.getEntity() instanceof ServerPlayer p)) return;
+			if (entity instanceof BenderNpc) defeated(p);
+			EvilMeter.onKill(p, entity);
 		});
 	}
 
 	private static void registerSpawns() {
 		ConfigTree c = BendingConfig.get();
 		for (NpcVariant v : NpcVariant.values()) {
+			if (v.resident()) continue; // they live in their structures
 			int weight = c.i("npc.spawnWeight." + v.id());
 			if (weight <= 0) continue;
 			if (v == NpcVariant.SOLDIER) {

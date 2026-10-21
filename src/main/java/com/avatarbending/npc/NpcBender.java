@@ -12,8 +12,8 @@ import com.avatarbending.registry.ModAttachments;
 
 /**
  * An NPC bender as the ability framework sees it: its element, its own stamina and cooldowns (same rules as players),
- * no advantages, no sub-elements, no avatar state, no bending exp. Always "in fighting mode". Water benders carry their
- * own water (config {@code npc.waterIgnoresSource}).
+ * no advantages, no avatar state, no bending exp; only Hama (blood) and Iroh (lightning) know a sub-element. Always "in
+ * fighting mode". Water benders carry their own water (config {@code npc.waterIgnoresSource}).
  */
 public final class NpcBender implements Bender {
 	private final BenderNpc npc;
@@ -58,7 +58,19 @@ public final class NpcBender implements Bender {
 
 	@Override
 	public boolean hasSub(SubElement sub) {
-		return false;
+		return sub != null && npc.variant().sub() == sub;
+	}
+
+	/** Hama has bloodbent for so long that she no longer waits for the full moon. */
+	@Override
+	public boolean bloodbendsAnytime() {
+		return npc.variant() == NpcVariant.HAMA;
+	}
+
+	/** The share of a player's damage its bending deals (the characters and the tribe have their own). */
+	public float damageMultiplier() {
+		if (npc.variant().resident()) return npc.character().f("damageMultiplier");
+		return BendingConfig.get().f("npc.damageMultiplier");
 	}
 
 	@Override

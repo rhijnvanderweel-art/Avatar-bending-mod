@@ -403,6 +403,579 @@ def egg(base: str, spot: str) -> Image.Image:
     return img
 
 
+# ------------------------------------------------------------------ story characters (drawn pixel by pixel)
+# Hama (slim model), Iroh and the friendly Northern Water Tribe villagers. Every face of every part is a small grid
+# of palette letters ('.' = leave as it is: transparent on the outer layer), or a rule that picks a letter per pixel.
+# The outer layer carries the volume: hair, buns, beards, collars, sashes and the skirts of long robes.
+
+SLIM_PARTS = dict(PARTS, right_arm=box(40, 16, 3, 12, 4), right_sleeve=box(40, 32, 3, 12, 4),
+                  left_arm=box(32, 48, 3, 12, 4), left_sleeve=box(48, 48, 3, 12, 4))
+MIRROR_FACES = {"front": "front", "back": "back", "top": "top", "bottom": "bottom", "right": "left", "left": "right"}
+
+
+def mirror(rows: str) -> str:
+    return " ".join(r[::-1] for r in rows.split())
+
+
+class Drawn:
+    def __init__(self, palette: dict[str, str], slim: bool = False):
+        self.img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        self.pal = {k: hexc(v) for k, v in palette.items()}
+        self.parts = SLIM_PARTS if slim else PARTS
+
+    def grid(self, part: str, face: str, rows: str) -> None:
+        x0, y0, w, h = self.parts[part][face]
+        rows = rows.split()
+        assert len(rows) == h and all(len(r) == w for r in rows), (part, face, [len(r) for r in rows])
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    self.img.putpixel((x0 + x, y0 + y), self.pal[ch])
+
+    def fill(self, part: str, fn, faces=None) -> None:
+        """fn(face, x, y, w, h) -> palette letter, or None / '.' to leave the pixel."""
+        for face, (x0, y0, w, h) in self.parts[part].items():
+            if faces and face not in faces:
+                continue
+            for y in range(h):
+                for x in range(w):
+                    k = fn(face, x, y, w, h)
+                    if k and k != ".":
+                        self.img.putpixel((x0 + x, y0 + y), self.pal[k])
+
+    def mirror_part(self, src: str, dst: str) -> None:
+        """Copy a limb onto the other one, mirrored (outer side stays outside)."""
+        for face, (x0, y0, w, h) in self.parts[src].items():
+            dx0, dy0, _, _ = self.parts[dst][MIRROR_FACES[face]]
+            for y in range(h):
+                for x in range(w):
+                    self.img.putpixel((dx0 + w - 1 - x, dy0 + y), self.img.getpixel((x0 + x, y0 + y)))
+
+
+HAMA_PALETTE = {
+    # skin: highlight, light, base, shade, deep shade, wrinkle, lips, mouth line
+    "h": "#c99e7a", "L": "#b98c69", "S": "#a67858", "s": "#916347", "d": "#774e38", "w": "#865a41",
+    "l": "#6e3b33", "m": "#4a2622",
+    # eyes: dim white, pupil
+    "i": "#4a3836", "k": "#1a1113",
+    # silver-white hair, grey brows
+    "W": "#f7f7f9", "H": "#e0e1e7", "G": "#c2c4cd", "g": "#9fa2ae", "D": "#7b7f8c", "b": "#5e5a62",
+    # dark hair stick
+    "P": "#22161a", "p": "#4e3834",
+    # plum robe: highlight, light, base, shade, deep
+    "u": "#8c3f63", "U": "#743252", "R": "#5f2644", "r": "#4a1b35", "q": "#331025",
+    # lighter maroon inner collar / lining
+    "V": "#b65466", "C": "#983a4e", "c": "#76283a",
+    # charcoal sash
+    "x": "#59514f", "N": "#403a3c", "B": "#2c2729", "n": "#1c181a",
+    # shoes
+    "E": "#3e2e2a", "F": "#2b1f1c", "f": "#1a1210",
+}
+
+
+def hama() -> Image.Image:
+    s = Drawn(HAMA_PALETTE, slim=True)
+    # ---- head: a gaunt old face, narrow cold eyes under sharp slanted brows, thin downturned mouth
+    s.grid("head", "front", """
+        DgGHHGgD
+        gSLhhLSg
+        sbLhhLbs
+        sbbSSbbs
+        sikLLkis
+        dLwSswLd
+        dswllwsd
+        dsSSSSsd""")
+    right = """
+        GHHWHHGg
+        gGHHWHGg
+        DgGHGgSs
+        DggsSSLs
+        DDgdsSSs
+        DDgssSSd
+        DDsSSSsd
+        sDsssdsd"""
+    s.grid("head", "right", right)
+    s.grid("head", "left", mirror(right))
+    s.grid("head", "back", """
+        GHHWWHHG
+        gGHHHHGg
+        DgGHHGgD
+        DDgGGgDD
+        DDgGGgDD
+        DDDggDDD
+        sDDDDDDs
+        ssDDDDss""")
+    s.fill("head", lambda f, x, y, w, h: "g" if x in (0, 7) or (x + y) % 3 == 0 else "G", faces=["top"])
+    s.fill("head", lambda f, x, y, w, h: "D" if y < 3 else "d", faces=["bottom"])
+    # hat: the hair combed back from a centre part, the two small loops at the temples, the bun and its stick
+    s.grid("hat", "top", """
+        gGGHGGGg
+        gGHGHHGg
+        GHWHWHHG
+        GHWHWWHG
+        gHHGHWHg
+        gGHgHHGg
+        gGGgGHGg
+        gGHgHHGg""")
+    s.grid("hat", "front", """
+        gGHHHHGg
+        ........
+        ........
+        G......G
+        g......g
+        D......D
+        ........
+        ........""")
+    hat_right = """
+        GHHWHHGG
+        gGHHWHG.
+        ......G.
+        .....G.G
+        ......gg
+        .......D
+        ........
+        ........"""
+    s.grid("hat", "right", hat_right)
+    s.grid("hat", "left", mirror(hat_right))
+    s.grid("hat", "back", """
+        GHHWWHHP
+        ..DGGDP.
+        .DGHWpD.
+        .gHWpGg.
+        .gGHGgD.
+        .DgGgDD.
+        ..DDDD..
+        ........""")
+    # ---- body: crossed collar with the lighter inner collar at the neck, wide charcoal sash with a cord
+    s.grid("body", "front", """
+        UqCssCqU
+        UUqCCqUU
+        RUUUqUUR
+        RRUquURR
+        RRRquRRR
+        rRquRRRr
+        NNNNNNNN
+        BBBcVcBB
+        nnnnnnnn
+        rRquRRRr
+        rRquRRrr
+        rrquRrrr""")
+    s.grid("body", "back", """
+        UUcCCcUU
+        UUUccUUU
+        RUUUUUUR
+        RRUUUURR
+        rRRRRRRr
+        rRRRRRRr
+        NNNNNNNN
+        BBBBBBBB
+        nnnnnnnn
+        rRRrRRRr
+        rRrRRrRr
+        rrrRrrrr""")
+    side = """
+        UUUU
+        RUUR
+        RRRR
+        RRRR
+        rRRr
+        rRRr
+        NNNN
+        BBBB
+        nnnn
+        rRRr
+        rRrr
+        rrRr"""
+    s.grid("body", "right", side)
+    s.grid("body", "left", mirror(side))
+    s.fill("body", lambda f, x, y, w, h: "C" if 2 <= x <= 5 and y in (1, 2) else "U", faces=["top"])
+    s.fill("body", lambda f, x, y, w, h: "q", faces=["bottom"])
+    s.grid("jacket", "front", """
+        .qC..Cq.
+        ..qCCq..
+        ........
+        ........
+        ........
+        ........
+        NNNNNNNN
+        BBBcVcBB
+        nnnnnnnn
+        rRquRRRr
+        rRquRRrr
+        ........""")
+    s.grid("jacket", "back", """
+        .cCCCCc.
+        ........
+        ........
+        ........
+        ........
+        ..xNNN..
+        NNxBBnNN
+        BBccccBB
+        nnNBBnnn
+        rRnnnnRr
+        rRrRRrRr
+        ........""")
+    # (the bottom row stays empty: it would overlap the top of the skirt on the legs and flicker)
+    jside = """
+        ....
+        ....
+        ....
+        ....
+        ....
+        ....
+        NNNN
+        BBBB
+        nnnn
+        rRRr
+        rRrr
+        ...."""
+    s.grid("jacket", "right", jside)
+    s.grid("jacket", "left", mirror(jside))
+
+    # ---- arms (slim): sleeves to the wrists with a lined cuff, thin old hands
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "U"
+        if face == "bottom":
+            return "s"
+        if y == 10:
+            return {"front": "S", "back": "s", "right": "S", "left": "s"}[face]
+        if y == 11:
+            return {"front": "L", "back": "s", "right": "S", "left": "d"}[face]
+        if y == 9:
+            return "q"
+        if y <= 1:
+            return "U" if face in ("front", "right") else "R"
+        if face == "left":
+            return "r"
+        return "R" if y < 7 else "r"
+
+    s.fill("right_arm", arm)
+
+    def sleeve(face, x, y, w, h):
+        if face in ("top", "bottom") or y >= 10:
+            return None
+        if y == 9:
+            return "c"
+        if face == "left":
+            return "r" if y > 1 else "R"
+        if y <= 1:
+            return "u" if face == "front" and x == 1 and y == 0 else "U"
+        if face == "front" and x == 0 and 3 <= y <= 8:
+            return "r"  # a fold down the sleeve
+        if face == "back" and x == 2 and y >= 4:
+            return "q"
+        return "R" if y < 6 else "r"
+
+    s.fill("right_sleeve", sleeve)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    # ---- legs: the robe to the ankles (the outer layer makes them one long skirt), dark shoes
+    def leg(face, x, y, w, h):
+        if face == "bottom":
+            return "f"
+        if face == "top":
+            return "r"
+        if y == 11:
+            return {"front": "E" if x in (1, 2) else "F", "back": "f"}.get(face, "F")
+        return "q" if face == "left" else "r"
+
+    s.fill("right_leg", leg)
+
+    def skirt(face, x, y, w, h):
+        if face in ("top", "bottom") or y == 11:
+            return None
+        if y == 10:
+            return "c"
+        if face == "left":
+            return "q"
+        if face == "front":
+            # the robe's front edge; column 3 overlaps the other leg's column 0 (same colour there, so no flicker)
+            return ("rUqu" if y < 4 else "rRqu" if y < 7 else "rrqu")[x]
+        if face == "back":
+            return "rRrr"[x] if y < 6 else "rrqr"[x]
+        return "R" if x in (1, 2) and y < 7 else "r"
+
+    s.fill("right_pants", skirt)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+
+    # the left leg is not a mirror where the robe's front edge runs: a fold instead
+    def left_skirt(face, x, y, w, h):
+        if face == "front" and y < 10:
+            return ("uUrR" if y < 4 else "uRrr" if y < 7 else "urqr")[x]
+        return None
+
+    s.fill("left_pants", left_skirt, faces=["front"])
+    return s.img
+
+
+IROH_PALETTE = {
+    # light tan skin, rosy cheeks and nose
+    "h": "#f3cda6", "L": "#e6b88f", "S": "#d4a27b", "s": "#bb8865", "d": "#9b6a4c",
+    "o": "#df9580", "p": "#eba88c", "P": "#c47f69", "m": "#6e3a30",
+    # warm dark eyes
+    "e": "#f1ebe2", "k": "#2a1b14", "i": "#5c3b26",
+    # warm grey hair and beard, the red tie of the topknot
+    "W": "#f4f2ed", "H": "#dedad2", "G": "#c0bbb2", "g": "#9f9990", "D": "#7c766e", "z": "#8a2a20",
+    # maroon tunic: highlight, light, base, shade, deep
+    "A": "#aa4239", "B": "#903230", "R": "#782727", "r": "#5f1e21", "q": "#461518",
+    # darker red-brown trim
+    "Y": "#7c3c2c", "T": "#5e2b1f", "t": "#431b12",
+    # khaki undershirt
+    "J": "#ecdcb5", "K": "#d6c196", "j": "#b59f77",
+    # olive-brown sash
+    "V": "#8f7c48", "v": "#726136", "u": "#574a28", "U": "#3d331c",
+    # dark brown trousers
+    "E": "#634937", "b": "#4c3627", "x": "#39281c", "X": "#281b12",
+    # boots
+    "w": "#45342a", "Q": "#2e221b", "c": "#19120e",
+}
+
+
+def iroh() -> Image.Image:
+    s = Drawn(IROH_PALETTE)
+    # ---- head: bald crown, grey hair round the sides and back, bushy brows, big rosy nose, full beard
+    s.grid("head", "front", """
+        LhhhhhhL
+        SLhhhhLS
+        SLLLLLLS
+        sHWLLWHs
+        GekLLkeG
+        GoSppSoG
+        GHWHHWHG
+        GggDDggG""")
+    right = """
+        LhhhhhLS
+        SLLLLLLS
+        SSSSSSSS
+        gGgSsSSs
+        GGgsdSSG
+        GGGssSGG
+        GGGGSGGG
+        gGGGGGGG"""
+    s.grid("head", "right", right)
+    s.grid("head", "left", mirror(right))
+    s.grid("head", "back", """
+        SLhHGhLS
+        SLLGgLLS
+        SSSgGSSS
+        gGSgGSGg
+        GGgGGgGG
+        GGGgGGGG
+        gGGGGGGg
+        DgGggGgD""")
+    s.grid("head", "top", """
+        SLLHGLLS
+        LLhGghLL
+        LhhWhhhL
+        LhWhhhhL
+        LhhhhhhL
+        LLhhhhLL
+        SLLhhLLS
+        SLLLLLLS""")
+    s.fill("head", lambda f, x, y, w, h: "g" if y < 5 else "G", faces=["bottom"])
+    # hat: sideburns and beard with volume, bushy hair at the sides and back, the topknot
+    s.grid("hat", "front", """
+        ........
+        ........
+        ........
+        ........
+        G......G
+        G......G
+        GH....HG
+        Ggg..ggG""")
+    hat_right = """
+        ........
+        ........
+        ........
+        gG......
+        GGg.....
+        GGG...GG
+        GGGG.GGG
+        gGGGGGGG"""
+    s.grid("hat", "right", hat_right)
+    s.grid("hat", "left", mirror(hat_right))
+    s.grid("hat", "back", """
+        ...WH...
+        ...zz...
+        ........
+        gG....Gg
+        GGgGGgGG
+        GGGgGGGG
+        gGGGGGGg
+        ........""")
+    s.fill("hat", lambda f, x, y, w, h: "g" if y < 5 else "G", faces=["bottom"])
+
+    # ---- body: crossed tunic over the khaki undershirt, round belly, wide sash
+    s.grid("body", "front", """
+        BTKKKKTB
+        RBTKKTBR
+        RBBTTYBr
+        rBABTYRr
+        rRATYBRr
+        rRTYBRRr
+        rRTYRRrq
+        qrTYrrrq
+        VVVVVVVV
+        uvvvvvvu
+        rRTYRRrr
+        qrTYrrrq""")
+    s.grid("body", "back", """
+        BBTTTTBB
+        RBBTTBBR
+        RBBBBBBR
+        rRBBBBRr
+        rRRBBRRr
+        rRRRRRRr
+        rRRRRRRr
+        qrRrrRrq
+        VVVVVVVV
+        uvvvvvvu
+        rRrRRrRr
+        qrrRrrrq""")
+    side = """
+        BBBB
+        RBBR
+        RRRR
+        rRRr
+        rRRr
+        rRRr
+        rRRr
+        qrrq
+        VVVV
+        uvvu
+        rRRr
+        qrrq"""
+    s.grid("body", "right", side)
+    s.grid("body", "left", mirror(side))
+    s.fill("body", lambda f, x, y, w, h: "T" if 2 <= x <= 5 and y in (1, 2) else "B", faces=["top"])
+    s.fill("body", lambda f, x, y, w, h: "q", faces=["bottom"])
+    s.grid("jacket", "front", """
+        .TGHHGT.
+        .BTgGTB.
+        RBBTTYBr
+        rBABTYRr
+        rRATYBRr
+        rRTYBRRr
+        rRTYRRrq
+        qrTYrrrq
+        VVVVVuVV
+        uvvvvVvu
+        rRTYRvur
+        ........""")
+    s.grid("jacket", "back", """
+        .BTTTTB.
+        ........
+        ........
+        ........
+        ........
+        ........
+        ........
+        ........
+        VVVVVVVV
+        uvvvvvvu
+        rRrRRrRr
+        ........""")
+    jside = """
+        ....
+        ....
+        ....
+        ....
+        ....
+        ....
+        ....
+        ....
+        VVVV
+        uvvu
+        rRRr
+        ...."""
+    s.grid("jacket", "right", jside)
+    s.grid("jacket", "left", mirror(jside))
+
+    # ---- arms: wide sleeves with dark trim, khaki undersleeve at the wrist
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "B"
+        if face == "bottom":
+            return "s"
+        if y >= 10:
+            if y == 10:
+                return "S" if face in ("front", "right") else "s"
+            return {"front": "L", "right": "S", "left": "s", "back": "s"}[face]
+        if y == 9:
+            return "K" if face in ("front", "right") else "j"
+        if y == 8:
+            return "T"
+        if face == "left":
+            return "r"
+        return "B" if y <= 1 else "R" if y < 6 else "r"
+
+    s.fill("right_arm", arm)
+
+    def sleeve(face, x, y, w, h):
+        if face in ("top", "bottom"):
+            return "B" if face == "top" else None
+        if y >= 9:
+            return None
+        if y == 8:
+            return "T" if face != "left" else "t"
+        if y == 7:
+            return "Y" if face in ("front", "right") else "T"
+        if face == "left":
+            return "r" if y > 1 else "R"
+        if y <= 1:
+            return "A" if face == "right" and x == 2 and y == 0 else "B"
+        if face == "front" and x == 0:
+            return "r"
+        return "R" if y < 5 else "r"
+
+    s.fill("right_sleeve", sleeve)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    # ---- legs: loose dark trousers into boots, the tunic's skirt on the outer layer
+    def leg(face, x, y, w, h):
+        if face == "bottom":
+            return "c"
+        if face == "top":
+            return "b"
+        if y >= 9:
+            if y == 9:
+                return "w"
+            return "w" if face == "front" and y == 11 and x in (1, 2) else "Q"
+        if face == "left":
+            return "x"
+        if face == "front":
+            return "Ebbx"[x] if y < 6 else "bbxx"[x] if y < 8 else "xbbX"[x]
+        if face == "back":
+            return "bxbb"[x] if y < 6 else "xbbx"[x]
+        return "E" if x in (1, 2) and y < 4 else "b" if x in (1, 2) else "x"
+
+    s.fill("right_leg", leg)
+
+    def skirt(face, x, y, w, h):
+        if face in ("top", "bottom") or y > 9:
+            return None
+        if y >= 5:
+            return "w" if y == 9 else None  # the boot cuff
+        if y == 4:
+            return "T" if face != "left" else "t"
+        if face == "front":
+            return "rRTY"[x]
+        if face == "left":
+            return "q"
+        return "rRRr"[x] if face == "back" else "R" if x in (1, 2) else "r"
+
+    s.fill("right_pants", skirt)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+    s.fill("left_pants", lambda f, x, y, w, h: "YRrr"[x] if y < 4 else None, faces=["front"])
+    return s.img
+
+
 def generate(tex: Path, register) -> None:
     for name, img in skins().items():
         path = tex / f"entity/npc/{name}.png"

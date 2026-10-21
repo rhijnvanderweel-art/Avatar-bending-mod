@@ -29,8 +29,8 @@ import com.avatarbending.util.Attr;
  * Bloodbending 1 (sub hotbar, tap, full moon only): the bender seizes the body of the player or mob they look at for
  * {@code durationTicks}. The bender's own movement keys (and jump) now walk the target, in the direction the bender
  * looks, while the bender cannot move. The target cannot move by itself, attack or bend. Players are steered on their
- * own client (the keys are sent to them every tick), mobs through their move and jump controls. Afterwards the bender
- * is burned out.
+ * own client (the keys are sent to them every tick), mobs through their move and jump controls. An NPC bender (Hama)
+ * drags its puppet towards itself. Afterwards the bender is burned out.
  */
 final class PuppetMaster extends ActiveAbility {
 	/** Visual flag on the controlled creature: the entity id of whoever controls it. */
@@ -99,7 +99,9 @@ final class PuppetMaster extends ActiveAbility {
 		}
 		// keep the hold fresh; it lapses by itself a moment after the ability ends, whatever happens
 		Restraints.restrain(target, Restraints.Kind.PUPPETED, 10);
-		Input keys = user instanceof ServerPlayer p ? p.getLastClientInput() : Input.EMPTY;
+		// an NPC (Hama) has no keys: she drags her puppet towards her ("back", as she faces it), then holds it still
+		Input keys = user instanceof ServerPlayer p ? p.getLastClientInput()
+				: new Input(false, target.distanceTo(user) > 3.0, false, false, false, false, false);
 		float yaw = user.getYRot();
 		if (target instanceof ServerPlayer tp) {
 			ServerNet.send(tp, new Payloads.Puppet(true, yaw, pack(keys)));

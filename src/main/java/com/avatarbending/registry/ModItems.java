@@ -55,6 +55,8 @@ public final class ModItems {
 	public static final Item BLOODBENDING_SCROLL = scroll("bloodbending_scroll", ScrollItem.Kind.BLOODBENDING);
 	public static final Item FIREBENDING_SCROLL = scroll("firebending_scroll", ScrollItem.Kind.FIREBENDING);
 	public static final Item LIGHTNING_SCROLL = scroll("lightning_scroll", ScrollItem.Kind.LIGHTNING);
+	/** Hama drops it when she is defeated; it opens her locked chest (used up). */
+	public static final Item HAMAS_KEY = register("hamas_key", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
 	private ModItems() {
 	}
@@ -71,7 +73,7 @@ public final class ModItems {
 	public static void init() {
 		WaterskinItem.install();
 		addToTab("tools_and_utilities", List.of(WATERSKIN, WIND_STAFF));
-		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL));
+		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY));
 	}
 
 	private static void addToTab(String vanillaTab, List<Item> items) {

@@ -9,6 +9,7 @@ import com.avatarbending.ability.Restraints;
 import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.ability.water.WaterAbilities;
 import com.avatarbending.bender.Bender;
+import com.avatarbending.bender.Benders;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModEffects;
 import com.avatarbending.world.TimeConditions;
@@ -23,9 +24,9 @@ final class Bloodbending {
 		return Aim.entity(b.entity(), c.d("range"), c.d("aimDegrees"), e -> !(e instanceof ArmorStand) && !Restraints.isRestrained(e));
 	}
 
-	/** Start check: full moon (also with /bending debug moon force) and someone to bend. */
+	/** Start check: full moon (also with /bending debug moon force; Hama needs none) and someone to bend. */
 	static String check(Bender b, String section) {
-		if (!TimeConditions.isFullMoon(b.level())) return "needs_full_moon";
+		if (!b.bloodbendsAnytime() && !TimeConditions.isFullMoon(b.level())) return "needs_full_moon";
 		return target(b, section) == null ? "no_target" : null;
 	}
 
@@ -37,8 +38,12 @@ final class Bloodbending {
 		return AvatarState.active(target) || WaterAbilities.shieldTakes(target, b.entity().getEyePosition(), 6f);
 	}
 
-	/** Bloodbending takes everything out of the bender: no bending for a while (game rule do_burn_out). */
+	/**
+	 * Bloodbending takes everything out of the bender: no bending for a while (game rule do_burn_out). NPC benders
+	 * (Hama) recover faster: {@code npc.bloodBurnOutScale} of it.
+	 */
 	static void burnOut(LivingEntity e, int ticks) {
+		if (Benders.of(e) instanceof com.avatarbending.npc.NpcBender) ticks = Math.round(ticks * BendingConfig.get().f("npc.bloodBurnOutScale"));
 		if (ticks > 0) e.addEffect(new MobEffectInstance(ModEffects.BURN_OUT, ticks, 0, false, true, true));
 	}
 }

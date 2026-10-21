@@ -27,6 +27,7 @@ import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModEffects;
 import com.avatarbending.registry.ModEntities;
+import com.avatarbending.world.structure.ModStructures;
 import com.avatarbending.registry.ModGameRules;
 import com.avatarbending.registry.ModItems;
 import com.avatarbending.registry.ModParticles;
@@ -47,6 +48,7 @@ public class AvatarBending implements ModInitializer {
 		ModBlocks.init();
 		ModItems.init();
 		ModEntities.init();
+		ModStructures.init();
 		Npcs.init();
 		ModParticles.init();
 		AirAbilities.register();

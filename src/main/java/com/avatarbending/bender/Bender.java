@@ -35,6 +35,11 @@ public interface Bender {
 
 	boolean inAvatarState();
 
+	/** Bloodbending without the full moon (Hama only). */
+	default boolean bloodbendsAnytime() {
+		return false;
+	}
+
 	/** NPC water benders carry their own water (configurable). */
 	boolean ignoresWaterSource();
 

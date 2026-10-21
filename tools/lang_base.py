@@ -434,6 +434,68 @@ for key, text in [
 ]:
     L["command.avatarbending." + key] = text
 
+# ------------------------------------------------------------------ Hama, Iroh and the Water Tribe (requests round 2)
+for ent, name in [("hama", "Hama"), ("iroh", "Iroh"), ("water_tribe_bender", "Water Tribe Bender")]:
+    L["entity.avatarbending." + ent] = name
+    L["item.avatarbending." + ent + "_spawn_egg"] = name + " Spawn Egg"
+L["block.avatarbending.hamas_chest"] = "Hama's Locked Chest"
+L["block.avatarbending.sun_lens"] = "Sun Lens"
+L["item.avatarbending.hamas_key"] = "Hama's Key"
+L["message.avatarbending.hamas_chest.locked"] = "It's locked. Whoever owns this chest keeps the key close."
+L["message.avatarbending.hamas_chest.unlocked"] = "The old lock gives way."
+L["chat.avatarbending.npc_says"] = "<%s> %s"
+for key, text in [
+        ("evil", "Evil meter: %s (Iroh: %s)"),
+        ("evil.calm", "calm, will talk and may teach"),
+        ("evil.wary", "wary, will talk but keeps his scroll"),
+        ("evil.evil", "will attack"),
+]:
+    L["command.avatarbending." + key] = text
+L["screen.avatarbending.dialogue.iroh_title"] = "Iroh"
+L["screen.avatarbending.dialogue.iroh_tea"] = "Have a cup of tea"
+L["screen.avatarbending.dialogue.iroh_lightning"] = "Ask about lightning"
+L["screen.avatarbending.dialogue.iroh_bye"] = "Say goodbye"
+# Iroh's dialogue (original lines in his spirit, not quotes)
+for key, text in [
+        ("greet_calm_1", "Ah, a traveller! Come, sit by the fire. The water is nearly boiling, and tea is always better with company."),
+        ("greet_calm_2", "So, what brings you to my little camp? Thirst, curiosity, or both?"),
+        ("greet_wary_1", "Hm. You walk with a heavy shadow behind you, friend. I can see it even from here."),
+        ("greet_wary_2", "Still, no one is refused a cup of tea at my fire. Sit, if you like. But keep your hands where I can see them."),
+        ("tea", "Here you are. Jasmine, my favourite. Drink it slowly: a hurried cup is a wasted cup."),
+        ("proverb_0", "Fire is not only for burning. It also warms cold hands and boils water for tea. Remember that."),
+        ("proverb_1", "When the road ahead looks dark, take a moment to look back at how far you have already walked."),
+        ("proverb_2", "A strong flame starts with a calm breath. Anger only makes smoke."),
+        ("proverb_3", "Tea leaves only show their true flavour in hot water. People are much the same."),
+        ("proverb_4", "There is no shame in resting. Even the sun goes down every evening, and it rises again all the same."),
+        ("proverb_5", "Pride is a heavy pack to carry on a long journey. Put it down, and see how far you can walk."),
+        ("thinking", "Hmm..."),
+        ("lightning_ask", "Lightning? Ah. It is the coldest kind of fire. You must let your feelings go before it will answer you."),
+        ("gift_1", "You have mastered your flames, and your heart is calm. That is rarer than you might think."),
+        ("gift_2", "Take this scroll. It holds what I know of lightning. Practise with care, and never let it pass through your heart."),
+        ("given_away", "I am sorry, my friend. I already gave my scroll to another student. What I had to give, I have given."),
+        ("not_fire", "Lightning is born from fire, and fire does not answer you. But tea? Tea answers everyone."),
+        ("not_master", "Your flames are still young. Master every form of fire first, then come back, and we will talk about lightning."),
+        ("known", "You already carry the lightning inside you. Remember: in through the stomach, out through the fingers, never through the heart."),
+        ("troubled", "Lightning in the hands of a troubled heart only brings ruin. Find your peace first, and then come back to me."),
+]:
+    L["dialogue.avatarbending.iroh." + key] = text
+# what the characters and the tribe say in chat
+for key, text in [
+        ("hama.notice", "Another one, sniffing around an old woman's house... You should have stayed in the village."),
+        ("hama.low", "No! I will never be locked away again!"),
+        ("hama.defeated", "Take the key, then... You will never understand what they took from me."),
+        ("iroh.notice_evil", "I have heard what you have done. I am sorry, but I cannot let you walk away from here."),
+        ("iroh.defend", "There is no need for this! ...But if you insist, I will answer."),
+        ("iroh.low", "I am getting far too old for this."),
+        ("iroh.defeated", "Perhaps... the tea... will have to wait."),
+        ("tribe.defend", "You dare attack us in our own city? Benders, to me!"),
+        ("tribe.greet_0", "The moon watches over our city. Welcome, traveller."),
+        ("tribe.greet_1", "Mind the ice by the canal, it gets slippery at night."),
+        ("tribe.greet_2", "Have you seen the oasis in the palace? Tui and La swim there, always circling."),
+        ("tribe.greet_3", "Push and pull, like the tide. That is all waterbending is, really."),
+]:
+    L["npc.avatarbending." + key] = text
+
 # ------------------------------------------------------------------ achievements (24)
 ACHIEVEMENTS = [
     ("choose_your_path", "Choose Your Path", "Pick the element you were born to bend."),

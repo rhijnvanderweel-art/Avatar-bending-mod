@@ -123,6 +123,10 @@ public final class BendingCommands {
 										.executes(c -> xp(c, true))))
 								.then(Commands.literal("set").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 										.executes(c -> xp(c, false)))))
+						.then(Commands.literal("evil")
+								.executes(c -> evil(c, -1))
+								.then(Commands.literal("set").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
+										.executes(c -> evil(c, DoubleArgumentType.getDouble(c, "amount"))))))
 						.then(Commands.literal("respec").executes(BendingCommands::respec))
 						.then(Commands.literal("spawnnpc").then(Commands.argument("variant", StringArgumentType.word())
 								.suggests((c, b) -> SharedSuggestionProvider.suggest(
@@ -275,6 +279,17 @@ public final class BendingCommands {
 		BenderData d = Benders.data(p);
 		Progression.addExp(p, add ? amount : amount - d.exp(), true);
 		c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.xp", String.format(Locale.ROOT, "%.1f", d.exp())), false);
+		return 1;
+	}
+
+	/** Shows (amount < 0) or sets the player's evil meter and what Iroh makes of it. */
+	private static int evil(CommandContext<CommandSourceStack> c, double amount) throws CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		if (amount >= 0) com.avatarbending.npc.EvilMeter.set(p, amount);
+		double v = com.avatarbending.npc.EvilMeter.points(p);
+		String band = com.avatarbending.npc.EvilMeter.band(p).name().toLowerCase(Locale.ROOT);
+		c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.evil", String.format(Locale.ROOT, "%.1f", v),
+				Component.translatable("command.avatarbending.evil." + band)), false);
 		return 1;
 	}
 

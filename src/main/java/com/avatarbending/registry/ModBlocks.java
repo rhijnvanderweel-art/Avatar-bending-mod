@@ -1,5 +1,6 @@
 package com.avatarbending.registry;
 
+import java.util.Set;
 import java.util.function.Function;
 
 import net.minecraft.core.Registry;
@@ -10,15 +11,19 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.block.HamasChestBlock;
 import com.avatarbending.block.MeditationMatBlock;
 import com.avatarbending.block.SpiritWaterBlock;
+import com.avatarbending.block.SunLensBlock;
+import com.avatarbending.block.SunLensBlockEntity;
 
 /**
- * The sacred blocks of the structures: the spirit oasis (stone, grass, water), the Spirit World island (grass, stone)
+ * Hama's locked chest, and the sacred blocks of the structures: the spirit oasis (stone, grass, water), the Spirit World island (grass, stone)
  * and the Fire Temple's meditation mat. All of them are indestructible like bedrock (no mining, blast-proof, pistons
  * cannot move them, bending cannot break them) and drop nothing. They have items for creative builders and
  * {@code /give}, but are not in the creative tabs.
@@ -36,6 +41,19 @@ public final class ModBlocks {
 			sacred().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST));
 	public static final Block MEDITATION_MAT = register("meditation_mat", MeditationMatBlock::new,
 			sacred().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).noOcclusion());
+	/** Golden glass over the Fire Temple's mat; draws the noon sunbeam (sacred like the mat). */
+	public static final Block SUN_LENS = register("sun_lens", SunLensBlock::new,
+			sacred().mapColor(MapColor.GOLD).sound(SoundType.GLASS).noOcclusion().isValidSpawn((s, l, p, t) -> false)
+					.isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	public static final BlockEntityType<SunLensBlockEntity> SUN_LENS_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			AvatarBending.id("sun_lens"), new BlockEntityType<>(SunLensBlockEntity::new, Set.of(SUN_LENS)));
+	/**
+	 * Hama's locked chest: opened only with her key (it then becomes a normal chest with her loot); breaking it gives
+	 * nothing. Hard to break, blast-proof.
+	 */
+	public static final Block HAMAS_CHEST = register("hamas_chest", HamasChestBlock::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).strength(4f, 1200f).noLootTable()
+					.noOcclusion());
 
 	private ModBlocks() {
 	}

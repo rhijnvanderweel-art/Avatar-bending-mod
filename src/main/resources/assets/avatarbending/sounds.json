@@ -2311,6 +2311,77 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.v_hit"
   },
+  "npc.hama.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/hama_voice",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.hama.voice"
+  },
+  "npc.iroh.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/iroh_voice",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.iroh.voice"
+  },
+  "npc.tribe.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tribe_voice",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.tribe.voice"
+  },
+  "npc.iroh.tea": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tea_pour",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.iroh.tea"
+  },
+  "npc.iroh.gift": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/scroll_gift",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.iroh.gift"
+  },
+  "block.hamas_chest.locked": {
+    "sounds": [
+      {
+        "name": "avatarbending:block/chest_locked",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.hamas_chest.locked"
+  },
+  "block.hamas_chest.unlock": {
+    "sounds": [
+      {
+        "name": "avatarbending:block/chest_unlock"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.hamas_chest.unlock"
+  },
+  "block.sun_lens.shimmer": {
+    "sounds": [
+      {
+        "name": "avatarbending:block/sun_shimmer",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.sun_lens.shimmer"
+  },
   "item.waterskin_equip": {
     "sounds": [
       {

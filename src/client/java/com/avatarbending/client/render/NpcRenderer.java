@@ -12,15 +12,16 @@ import com.avatarbending.npc.BenderNpc;
 import com.avatarbending.npc.NpcVariant;
 
 /**
- * Hostile benders: the player model (with its outer skin layer) and a generated skin per variant. As humanoid models
+ * NPC benders: the player model (with its outer skin layer; slim arms for Hama) and the skins of their variant. As humanoid models
  * they get the same bending pose layer as players, and the same fire dagger, stone armour / fists and water layers.
  */
 public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.State, HumanoidModel<NpcRenderer.State>> {
-	private static final Identifier[][] SKINS = new Identifier[NpcVariant.values().length][NpcVariant.SKINS];
+	private static final Identifier[][] SKINS = new Identifier[NpcVariant.values().length][];
 
 	static {
 		for (NpcVariant v : NpcVariant.values()) {
-			for (int k = 0; k < NpcVariant.SKINS; k++) {
+			SKINS[v.ordinal()] = new Identifier[v.skins()];
+			for (int k = 0; k < v.skins(); k++) {
 				SKINS[v.ordinal()][k] = AvatarBending.id("textures/entity/npc/" + v.id() + "_" + k + ".png");
 			}
 		}
@@ -32,7 +33,12 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 	}
 
 	public NpcRenderer(EntityRendererProvider.Context context) {
-		super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.5f);
+		this(context, false);
+	}
+
+	/** Slim: the player model with 3-pixel arms (Hama). */
+	public NpcRenderer(EntityRendererProvider.Context context, boolean slim) {
+		super(context, new HumanoidModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER)), 0.5f);
 		addLayer(new DaggerLayer<>(this));
 		addLayer(new EarthLayers<>(this));
 		addLayer(new WaterLayers<>(this));
@@ -47,7 +53,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 	public void extractRenderState(BenderNpc entity, State state, float partialTick) {
 		super.extractRenderState(entity, state, partialTick);
 		state.variant = entity.variant();
-		state.skin = Math.floorMod(entity.skin(), NpcVariant.SKINS);
+		state.skin = Math.floorMod(entity.skin(), entity.variant().skins());
 	}
 
 	@Override
