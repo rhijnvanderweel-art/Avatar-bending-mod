@@ -33,6 +33,10 @@ town centre).
   - spirit_island:        the island of the Spirit World (placed by code, not by worldgen): spirit grass over a stone
                           underside, a pond with the spirit Tui and La, glowing pale trees.
 
+Building also checks the rules of the parts format (no overlapping pads, ground parts off the pads and without water,
+lava or entities) and the sun shaft (glass on top, only air down to the lenses, only air from the lenses to the mat),
+and removes templates that are no longer built (the old single templates and jigsaw pools included).
+
 Run from the repository root:  python3 tools/gen_structures.py
 Preview pictures (isometric, on synthetic hills):  python3 tools/structure_preview.py   (see its docstring)
 All buildings are original; the pictures in reference/ were only looked at for the general idea.
@@ -367,7 +371,8 @@ def crescent(r_out: float, r_in: float, shift: tuple[float, float]):
     return out
 
 
-def palace_tier(t: Template, x0, z0, x1, z1, y0, y1, step: int, windows: str, frieze2: bool, atrium: bool, door=None):
+def palace_tier(t: Template, x0, z0, x1, z1, y0, y1, step: int, windows: str, frieze2: bool, atrium: bool, door=None,
+                proud: bool = True):
     """One tier of the ice palace: packed ice walls on a blue ice base course, quartz pilasters standing out from the
     wall every `step` blocks and carrying a quartz cornice, a wave frieze, windows in the bays, a battlement with ice
     pinnacles on the corners, and a roof that is open in the middle (the atrium) unless `atrium` is False."""
@@ -392,10 +397,12 @@ def palace_tier(t: Template, x0, z0, x1, z1, y0, y1, step: int, windows: str, fr
                 t.set(x, y, z, s)
             if door and door(x, z):
                 continue
-            if pil:  # the pilaster standing out from the wall
+            if pil and proud:  # the pilaster standing out from the wall
                 t.set(x + nx, y0, z + nz, SQZ)
                 t.fill(x + nx, y0 + 1, z + nz, x + nx, y1 - 1, z + nz, QPIL)
                 t.set(x + nx, y1, z + nz, CQZ)
+                continue
+            if pil:
                 continue
             mid = step // 2
             if windows == "arched" and 2 <= b <= step - 2:  # 3 wide, arched, with a sill
@@ -554,7 +561,7 @@ def nwt_palace() -> Template:
     door_cols = {(x, 26) for x in range(19, 26)}
     for n, ((x0, z0, x1, z1), y0, y1, step, win, f2) in enumerate(tiers):
         palace_tier(t, x0, z0, x1, z1, y0, y1, step, win, f2, atrium=n < len(tiers) - 1,
-                    door=(lambda x, z: (x, z) in door_cols) if n == 0 else None)
+                    door=(lambda x, z: (x, z) in door_cols) if n == 0 else None, proud=n < 2)
 
     # ---------------------------------------------------------------- the main portal
     z1 = 26
@@ -571,15 +578,23 @@ def nwt_palace() -> Template:
     t.set(22, P + 8, z1, CQZ)
     for x in (19, 25):  # jambs
         t.fill(x, P + 1, z1, x, P + 7, z1, QPIL)
-    for x in (18, 26):  # columns in front of the portal, lanterns on them
+    for x in (18, 26):  # columns in front of the portal
         t.set(x, P + 1, z1 + 1, SQZ)
         t.fill(x, P + 2, z1 + 1, x, P + 8, z1 + 1, QPIL)
         t.set(x, P + 9, z1 + 1, CQZ)
-    for x in range(18, 27):  # a small crescent-crowned pediment over the portal
-        t.set(x, P + 10, z1 + 1, stairs("quartz", "north", "top") if x not in (18, 26) else CQZ)
-    for (a, b) in crescent(2.2, 1.8, (0.9, 0.6)):
-        if b >= -1:
-            t.set(cx + a, P + 12 + b, z1 - 1, SEA)
+    # a stepped pediment over the portal with the full moon in it
+    for k in range(4):
+        for x in range(18 + k, 27 - k):
+            edge = x in (18 + k, 26 - k)
+            if k == 0:
+                t.set(x, P + 10, z1 + 1, CQZ if edge else stairs("quartz", "north", "top"))
+                continue
+            t.set(x, P + 10 + k, z1 + 1, (stairs("quartz", "east", "bottom") if x == 18 + k else stairs("quartz", "west", "bottom"))
+                  if edge else (BI if k < 3 else QZ))
+            t.set(x, P + 10 + k, z1, QZ)
+    t.set(cx, P + 11, z1 + 1, SEA)
+    t.set(cx, P + 12, z1 + 1, SEA)
+    t.set(cx, P + 14, z1 + 1, "minecraft:end_rod[facing=up]")
 
     # ---------------------------------------------------------------- the wings: colonnades on both sides of the tower
     for side in (-1, 1):
@@ -633,11 +648,9 @@ def nwt_palace() -> Template:
                 t.set(x, y, z, CQZ if z == 14 else QZ)
             else:
                 t.set(x, y, z, BI if z != 14 else QZ)
-    for (a, b) in crescent(3.6, 3.0, (1.6, 0.9)):
+    for (a, b) in crescent(3.7, 2.9, (1.7, 1.0)):
         for z in (13, 15):
             t.set(cx + a, my + b, z, SEA)
-    for (a, b) in ((-1, -4), (0, -4), (1, -4), (-2, -3), (2, -3)):
-        pass
     for z in (13, 15):  # waves under the moon
         for a in range(-3, 4):
             t.set(cx + a, my - 3 - (1 if a % 3 == 0 else 0), z, PI)
@@ -680,6 +693,19 @@ def nwt_palace() -> Template:
         t.fill(px, P + 2, pz, px, P + 6, pz, QPIL)
         t.set(px, P + 7, pz, CQZ)
         t.set(px, P + 8, pz, SOUL_LANTERN)
+    # a dais with the chief's seat at the back of the hall
+    for x in range(18, 27):
+        for z in (3, 4):
+            t.set(x, P + 1, z, slab("smooth_quartz") if z == 4 or x in (18, 26) else SQZ)
+    t.set(cx, P + 2, 3, stairs("quartz", "north"))
+    t.set(cx - 1, P + 2, 3, stairs("quartz", "east"))
+    t.set(cx + 1, P + 2, 3, stairs("quartz", "west"))
+    t.fill(cx, P + 3, 3, cx, P + 4, 3, BI)
+    t.set(cx, P + 5, 3, CQZ)
+    for x in (19, 25):
+        t.set(x, P + 2, 3, SOUL_LANTERN)
+    for (lx, lz) in ((x0 + 2, cz - 6), (x0 + 2, cz + 6), (x1 - 2, cz - 6), (x1 - 2, cz + 6), (cx - 6, z0 + 2), (cx + 6, z0 + 2)):
+        t.set(lx, P + 9, lz, SOUL_HANGING)
     # blue banners between the windows
     for z in (8, 20):
         t.set(x0 + 1, P + 6, z, "minecraft:light_blue_wall_banner[facing=east]")
@@ -743,17 +769,11 @@ def nwt_gate() -> Template:
         t.fill(5, g + 1, z, 5, g + 9, z, QPIL)
         t.fill(11, g + 1, z, 11, g + 9, z, QPIL)
     t.set(8, g + 7, 4, SOUL_HANGING)
-    # the emblem above the arch, outside and inside
+    # the moon above the arch, outside and inside: a disc of sea lanterns in a quartz ring
     for z in (6, 2):
-        for (a, b) in crescent(1.6, 1.3, (0.9, 0.5)):
-            t.set(8 + a, g + 10 + b, z, SEA)
+        for (a, b) in disc(1.9):
+            t.set(8 + a, g + 11 + b, z, SEA if math.hypot(a, b) < 1.2 else QZ)
         t.set(8, g + 9, z, CQZ)
-    for x in range(6, 11):
-        t.set(x, g + 8, 6, BI if x % 2 == 0 else SQZ)
-        t.set(x, g + 8, 2, BI if x % 2 == 0 else SQZ)
-    for x in (2, 14):
-        for z in (0, 8):
-            t.set(x, g + 4, z if z == 0 else 8, SOUL_LANTERN if False else AIR)
     for x in (2, 14):
         t.set(x, g + 15, 4, SOUL_LANTERN)
         for z in (0, 8):
@@ -792,7 +812,7 @@ def nwt_ring(R: int, gate_half: int) -> Template:
                     s = SNOW
                 t.set(x, y, z, s)
             if in_tower:
-                if tw > 2.4 and (int(ang * 3) % 2 == 0 if False else (x + z) % 2 == 0):
+                if tw > 2.4 and (x + z) % 2 == 0:
                     t.set(x, top + 1, z, PI)
                     t.set(x, top + 2, z, slab("smooth_quartz"))
                 if tw <= 0.5:
@@ -859,9 +879,6 @@ def ice_dome(big: bool) -> Template:
     for x in (c - 1, c, c + 1):
         t.set(x, 1, zd, "minecraft:white_carpet" if x == c else "minecraft:light_gray_carpet")
         t.set(x, 1, zd + 1, "minecraft:brown_carpet" if x == c else "minecraft:white_carpet")
-    rx = c + 3 if big else c - 3
-    for x in (rx - 1, rx + 1) if big else (rx,):
-        pass
     if big:
         for x in (c + 3, c + 5):
             t.set(x, 1, zd - 1, "minecraft:spruce_fence")
@@ -891,7 +908,7 @@ def ice_dome(big: bool) -> Template:
         t.set(c + 2, 1, c - 1, LANTERN)
     t.set(c, r + 1, c, SEA if big else BI)
     if big:
-        t.entity(c + 1.5 + 0.5, 1, zd + 1.5, npc("water_tribe_bender"))
+        t.entity(c + 2.5, 1, zd + 1.5, npc("water_tribe_bender"))
     return t
 
 
@@ -911,8 +928,8 @@ def nwt_canal(length: int, bridges: list[tuple[int, int]]) -> Template:
     for (bx, w) in bridges:
         for x in range(bx - 1, bx + w + 1):
             rail = x in (bx - 1, bx + w)
-            for z in range(0, 9):
-                t.set(x, g + 1, z, AIR) if 2 <= z <= 6 else None
+            for z in range(2, 7):
+                t.set(x, g + 1, z, AIR)
             if not rail:
                 t.set(x, g, 0, PI)
                 t.set(x, g, 8, PI)
@@ -954,16 +971,16 @@ def northern_water_tribe():
         "canal": nwt_canal(33, [(4, 3), (14, 5), (26, 3)]),
     }
     parts = [
-        Part("palace", 0, -18, ground=1, blend=8, max_slope=8),
+        Part("palace", 0, -18, ground=1, blend=8, max_slope=10),
         Part("gate", 0, NWT_R - 1, ground=1, max_slope=6),
-        Part("canal", 0, 14, ground=2, max_slope=6),
+        Part("canal", 0, 14, ground=2, max_slope=7),
     ]
     for (x, z, big) in NWT_HOUSES:
-        parts.append(Part("ice_house" if big else "ice_hut", x, z, door_rotation((0, 1), towards(x, z)), ground=0, max_slope=5))
+        parts.append(Part("ice_house" if big else "ice_hut", x, z, door_rotation((0, 1), towards(x, z)), ground=0, max_slope=6))
     templates["streets"] = nwt_streets(parts, templates)
     parts.append(Part("wall", 0, 0, mode="ground", ground=2))
     parts.append(Part("streets", 0, 0, mode="ground", ground=0))
-    return templates, parts, 12, {}
+    return templates, parts, 14, {}
 
 
 def nwt_streets(parts: list[Part], templates: dict[str, Template]) -> Template:
@@ -981,7 +998,7 @@ def nwt_streets(parts: list[Part], templates: dict[str, Template]) -> Template:
         if (x, z) in taken or math.hypot(x, z) > NWT_R - 3:
             return
         if s is None:
-            s = PI if rnd.random() < 0.8 else (SNOW if rnd.random() < 0.6 else BI)
+            s = PI if rnd.random() < 0.88 else SNOW
         t.set(x + c, 0, z + c, s)
 
     def lamp(x, z):
@@ -1039,28 +1056,33 @@ RNB, NB, PB, PBB = "minecraft:red_nether_bricks", "minecraft:nether_bricks", "mi
 GOLD, OCHRE = "minecraft:gold_block", "minecraft:yellow_terracotta"
 SUN_LENS = "avatarbending:sun_lens"
 MAT = "avatarbending:meditation_mat"
-VOLCANO_H, VOLCANO_SKIRT = 36, 10
+VOLCANO_H, VOLCANO_SKIRT = 44, 10
 
 
 def volcano() -> Template:
-    """The volcano: a broad cone with a crater lake of lava, glowing cracks, lava running down three channels and smoke
-    from signal fires hidden in the crater. A natural part: its layer VOLCANO_SKIRT is the ground layer, and the cone
-    continues below it as a skirt so that on a slope the flanks run down into the terrain."""
+    """The volcano: a broad cone rising to a crater rim, a lava lake down in the crater, glowing cracks, lava running
+    down three channels and smoke from signal fires hidden in the crater. A natural part: its layer VOLCANO_SKIRT is
+    the ground layer, and the cone continues below it as a skirt, so that on a slope the flanks run down into the
+    terrain. Only the shell is built; the game fills the gap under it down to the ground."""
     rnd = random.Random(14)
     H, K = VOLCANO_H, VOLCANO_SKIRT
-    R0 = 23
+    R0, RT = 27.0, 7.5  # radius at the ground and at the rim
 
     def radius(y, ang):  # y above the ground layer (negative in the skirt)
-        f = y / H
-        base = R0 * (1 - f) ** 1.15 + 3.5
-        return base * (1 + 0.06 * math.sin(5 * ang + 1.3) + 0.04 * math.sin(11 * ang + 0.4))
+        f = min(1.0, y / H)
+        base = RT + (R0 - RT) * (1 - f) ** 1.2 if f >= 0 else R0 + (R0 - RT) * 1.2 * (-y / H)
+        return base * (1 + 0.07 * math.sin(5 * ang + 1.3) + 0.04 * math.sin(11 * ang + 0.4) + 0.03 * math.sin(17 * ang))
 
-    S = 2 * int(radius(-K, 0) * 1.12) + 3
+    def crater(y):  # the crater's inner radius at height y (0 below it)
+        return 0.0 if y < H - 8 else 3.6 + (y - (H - 8)) * 0.4
+
+    lava_y = H - 5
+    S = 2 * int(radius(-K, 0) * 1.15) + 3
     c = S // 2
-    t = Template(S, H + K + 1, S)
-    rock = ["minecraft:basalt[axis=y]", "minecraft:blackstone", "minecraft:smooth_basalt", "minecraft:tuff", "minecraft:blackstone"]
-    crater_top = H - 9
-    for ly in range(H + K):
+    t = Template(S, H + K + 2, S)
+    rock = ["minecraft:basalt[axis=y]", "minecraft:blackstone", "minecraft:smooth_basalt", "minecraft:tuff", "minecraft:blackstone",
+            "minecraft:blackstone"]
+    for ly in range(H + K + 1):
         y = ly - K
         f = max(0.0, y / H)
         for x in range(S):
@@ -1070,36 +1092,41 @@ def volcano() -> Template:
                 d = math.hypot(x - c, z - c) + rnd.uniform(-0.6, 0.6)
                 if d > r:
                     continue
-                if y >= crater_top and d < 7.5 - (H - y) * 0.15:
-                    # inside the crater: lava lake at the bottom, air above
-                    t.set(x, ly, z, "minecraft:lava" if y <= H - 6 else AIR)
+                ci = crater(y)
+                if d < ci:
+                    if y <= lava_y:
+                        t.set(x, ly, z, "minecraft:lava")
+                    else:
+                        t.set(x, ly, z, AIR)
                     continue
-                if d < r - 4 and ly > 0:
-                    continue  # the inside of the cone stays as it is (filled in by the game below the shell)
+                if d < r - 4 and not (ci and d < ci + 2.5):
+                    continue  # inside the shell: the game fills the gap under it down to the ground
                 state = rnd.choice(rock)
-                if y > 0 and rnd.random() < 0.06 + 0.25 * f:
+                if y > 0 and rnd.random() < 0.04 + 0.22 * f:
                     state = "minecraft:magma_block"
+                if ci and d < ci + 1.2 and y > lava_y - 2:
+                    state = "minecraft:magma_block" if rnd.random() < 0.5 else "minecraft:basalt[axis=y]"
                 t.set(x, ly, z, state)
     # glowing cracks and lava running down three channels from the rim
     for ang in (0.6, 2.4, 4.3):
-        for step in range(0, 18):
-            y = H - 6 - step
+        for step in range(0, 24):
+            y = H - 3 - step
             r = radius(y, ang)
             x = int(round(c + math.cos(ang) * (r - 0.5)))
             z = int(round(c + math.sin(ang) * (r - 0.5)))
             t.set(x, y + K, z, "minecraft:magma_block")
-            t.set(x, y + K + 1, z, "minecraft:lava" if step < 12 else "minecraft:magma_block")
+            t.set(x, y + K + 1, z, "minecraft:lava" if step < 16 else "minecraft:magma_block")
             for side in (-1, 1):
                 sx = int(round(x - math.sin(ang) * side))
                 sz = int(round(z + math.cos(ang) * side))
                 t.set(sx, y + K + 1, sz, "minecraft:polished_basalt[axis=y]")
-    # smoke: signal fires hidden in the crater rim
+    # smoke: signal fires hidden in the crater wall above the lava
     for ang in range(0, 360, 60):
         a = math.radians(ang)
-        x = int(round(c + math.cos(a) * 6))
-        z = int(round(c + math.sin(a) * 6))
-        t.set(x, H - 6 + K, z, "minecraft:hay_block[axis=y]")
-        t.set(x, H - 5 + K, z, "minecraft:campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]")
+        x = int(round(c + math.cos(a) * (crater(lava_y + 1) + 0.6)))
+        z = int(round(c + math.sin(a) * (crater(lava_y + 1) + 0.6)))
+        t.set(x, lava_y + K, z, "minecraft:hay_block[axis=y]")
+        t.set(x, lava_y + K + 1, z, "minecraft:campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]")
     return t
 
 
@@ -1125,18 +1152,13 @@ def pagoda_roof(t: Template, x0, z0, x1, z1, y, rings, keep: set):
         t.set(cx_, y + 1, cz_, stairs("nether_brick", fx))
         t.set(cx_, y + 2, cz_, OCHRE)
         t.set(cx_, y - 1, cz_, HANGING_LANTERN)
-    # the eave's underside trim
-    for x in range(x0 + 1, x1):
-        for z in (z0, z1):
-            if (x - x0) % 2 == 0:
-                t.set(x, y - 1, z, stairs("nether_brick", "south" if z == z0 else "north", "top")) if False else None
 
 
 def fire_temple_building() -> Template:
     """The temple at the foot of the volcano, its door facing west (-x). Ground layer 1."""
     g = 1
     W, D = 38, 29
-    t = Template(W, g + 30, D)
+    t = Template(W, g + 31, D)
     cx, cz = 19, 14
     shaft = {(cx + a, cz + b) for a in (-1, 0, 1) for b in (-1, 0, 1)}
     # ---- the stepped plinth (three steps) and a forecourt with a gateway on the west
@@ -1257,6 +1279,7 @@ def fire_temple_building() -> Template:
         t.set(x, fy + 6, z1 - 1, "minecraft:red_wall_banner[facing=north]")
     # the ceiling: dark beams, lanterns, the gold frame round the nine sun lenses right above the mat
     cy = top + 1
+    pagoda_roof(t, x0 - 3, z0 - 3, x1 + 3, z1 + 3, cy, 3, shaft)
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1):
             t.set(x, cy, z, PB)
@@ -1269,8 +1292,7 @@ def fire_temple_building() -> Template:
     for a in range(-2, 3):
         for b in range(-2, 3):
             t.set(cx + a, cy, cz + b, GOLD if max(abs(a), abs(b)) == 2 else SUN_LENS)
-    # ---- roof 1, tier 2, roof 2, tier 3, roof 3
-    pagoda_roof(t, x0 - 3, z0 - 3, x1 + 3, z1 + 3, cy, 3, shaft)
+    # ---- tier 2, roof 2, tier 3, roof 3
     tiers = [(cx - 7, cz - 7, cx + 7, cz + 7, cy + 3, cy + 6), (cx - 4, cz - 4, cx + 4, cz + 4, cy + 10, cy + 12)]
     roofs = [(cx - 9, cz - 9, cx + 9, cz + 9, cy + 7, 3), (cx - 6, cz - 6, cx + 6, cz + 6, cy + 13, 3)]
     for (a0, b0, a1, b1, y0, y1), (r0, s0, r1, s1, ry, rings) in zip(tiers, roofs):
@@ -1288,9 +1310,9 @@ def fire_temple_building() -> Template:
                     if y == y1:
                         s = OCHRE if not corner else PB
                     t.set(x, y, z, s)
-                    if edge and not corner and y == y0 + 1 and (x - a0) % 4 == 2 if z in (b0, b1) else (z - b0) % 4 == 2:
-                        if y0 < y < y1:
-                            t.set(x, y, z, "minecraft:red_stained_glass_pane")
+                    k = (x - a0) if z in (b0, b1) else (z - b0)
+                    if not corner and k % 4 == 2 and y0 < y < y1:
+                        t.set(x, y, z, "minecraft:red_stained_glass_pane")
         pagoda_roof(t, r0, s0, r1, s1, ry, rings, shaft)
     # ---- the sun shaft: lined with red nether bricks and gold bands, open from the lenses to the crown
     crown_y = roofs[-1][4] + roofs[-1][5]  # the layer just above the last roof
@@ -1311,10 +1333,11 @@ def fire_temple_building() -> Template:
             if max(abs(a), abs(b)) == 2:
                 t.set(cx + a, gy, cz + b, GOLD)
                 t.set(cx + a, gy + 1, cz + b, GOLD if (a + b) % 2 == 0 else OCHRE)
+                t.set(cx + a, gy + 2, cz + b, GOLD)
                 if abs(a) == 2 and abs(b) == 2 or a == 0 or b == 0:
-                    t.set(cx + a, gy + 2, cz + b, GOLD)
+                    t.set(cx + a, gy + 3, cz + b, GOLD)
                 if abs(a) == 2 and abs(b) == 2:
-                    t.set(cx + a, gy + 3, cz + b, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
+                    t.set(cx + a, gy + 4, cz + b, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
     for a in range(-3, 4):
         for b in range(-3, 4):
             if max(abs(a), abs(b)) == 3:
@@ -1349,7 +1372,7 @@ def fire_temple():
     templates = {"volcano": volcano(), "temple": fire_temple_building(), "path": fire_path()}
     vr = templates["volcano"].size[0] // 2
     parts = [
-        Part("volcano", -vr - 2, 0, mode="natural", ground=VOLCANO_SKIRT, fill="minecraft:blackstone"),
+        Part("volcano", -vr + 2, 0, mode="natural", ground=VOLCANO_SKIRT, fill="minecraft:blackstone"),
         Part("temple", 21, 0, ground=1, blend=8, max_slope=8),
         Part("path", -6, 0, mode="ground", ground=0),
     ]
@@ -1461,9 +1484,9 @@ def timber_house(w: int, d: int, *, planks: str, log: str, roof: str, footing: s
         for k in range(half + 1):
             za, zb = z0 - 1 + k, z1 + 1 - k
             y = wall_top + 1 + k
-            if za < zb:
-                t.set(x, y - 1, za + 1, stairs(roof, "north", "top")) if k else None
-                t.set(x, y - 1, zb - 1, stairs(roof, "south", "top")) if k else None
+            if za < zb and k:
+                t.set(x, y - 1, za + 1, stairs(roof, "north", "top"))
+                t.set(x, y - 1, zb - 1, stairs(roof, "south", "top"))
     if chimney:
         cxm = x1 - 1
         for y in range(g, wall_top + half + 3):
@@ -1543,7 +1566,7 @@ def hama_house() -> Template:
             t.set(x, g + 1, z, "minecraft:dead_bush" if (x + z) % 3 == 0 else AIR)
     t.set(x1 + 1, g + 1, z1 + 2, "minecraft:dark_oak_fence")
     t.set(x1 + 1, g + 2, z1 + 2, SOUL_LANTERN)
-    t.entity(x0 + 5.5, g + 1, z0 + 5.5, npc("hama"))
+    t.entity(x0 + 6.5, g + 1, z0 + 3.5, npc("hama"))
     return t
 
 
@@ -1668,7 +1691,7 @@ def hamas_village():
     }
     wx, wz = WELL
     parts = [
-        Part("well", wx, wz, ground=1, max_slope=4),
+        Part("well", wx, wz, ground=1, max_slope=5),
         Part("house_oak", wx, wz - 13, "none", ground=2, max_slope=6),           # north of the square, door south
         Part("house_spruce", wx - 1, wz + 12, "180", ground=2, max_slope=6),    # south, door north
         Part("house_small", wx - 13, wz - 7, "none", ground=2, max_slope=6),    # north-west, door south
@@ -1678,7 +1701,7 @@ def hamas_village():
     ]
     templates["paths"] = hama_paths(parts, templates)
     parts.append(Part("paths", 0, 0, mode="ground", ground=0))
-    return templates, parts, 10, {}
+    return templates, parts, 12, {}
 
 
 # =============================================================================================== iroh's tea camp
@@ -1736,7 +1759,7 @@ def irohs_camp() -> Template:
     t.set(c - 6, g + 1, c, LANTERN)
     t.set(c + 6, g + 1, c - 1, "minecraft:potted_cherry_sapling")
     # Iroh, standing by his table
-    t.entity(tx + 1.5 + 0.5, g + 1, tzz + 1.5, npc("iroh"))
+    t.entity(tx + 1.5, g + 1, tzz + 1.5, npc("iroh"))
     return t
 
 

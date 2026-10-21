@@ -1,15 +1,136 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "avatarbending:parts",
   "biomes": "#avatarbending:has_structure/northern_water_tribe",
-  "max_distance_from_center": 80,
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
-  "size": 1,
-  "spawn_overrides": {},
-  "start_height": {
-    "absolute": 0
-  },
-  "start_pool": "avatarbending:northern_water_tribe/start",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_thin",
-  "use_expansion_hack": false
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 14,
+  "parts": [
+    {
+      "template": "avatarbending:northern_water_tribe/palace",
+      "x": 0,
+      "z": -18,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 1,
+      "blend": 8,
+      "max_slope": 10
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/gate",
+      "x": 0,
+      "z": 45,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 1,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/canal",
+      "x": 0,
+      "z": 14,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 2,
+      "blend": 6,
+      "max_slope": 7
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_house",
+      "x": -32,
+      "z": -12,
+      "rotation": "counterclockwise_90",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_house",
+      "x": 32,
+      "z": -12,
+      "rotation": "clockwise_90",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_house",
+      "x": -33,
+      "z": 8,
+      "rotation": "counterclockwise_90",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_house",
+      "x": 33,
+      "z": 8,
+      "rotation": "clockwise_90",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_hut",
+      "x": -22,
+      "z": 26,
+      "rotation": "180",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_hut",
+      "x": 22,
+      "z": 26,
+      "rotation": "180",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_hut",
+      "x": -11,
+      "z": 33,
+      "rotation": "180",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/ice_hut",
+      "x": 11,
+      "z": 33,
+      "rotation": "180",
+      "mode": "building",
+      "ground": 0,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/wall",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "ground",
+      "ground": 2
+    },
+    {
+      "template": "avatarbending:northern_water_tribe/streets",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "ground",
+      "ground": 0
+    }
+  ]
 }

@@ -21,7 +21,6 @@ plants and the like get their rough shape. Entities are drawn as coloured marker
 from __future__ import annotations
 
 import argparse
-import hashlib
 import math
 import sys
 from pathlib import Path
@@ -88,7 +87,8 @@ COLORS: dict[str, tuple] = {
     "minecraft:cobblestone": (127, 127, 127), "minecraft:mossy_cobblestone": (110, 118, 94), "minecraft:stone_bricks": (122, 121, 122),
     "minecraft:mossy_stone_bricks": (115, 121, 105), "minecraft:cracked_stone_bricks": (118, 117, 118), "minecraft:smooth_stone": (159, 159, 159),
     "minecraft:andesite": (136, 136, 137), "minecraft:polished_andesite": (132, 135, 134), "minecraft:bricks": (150, 97, 83),
-    "minecraft:moss_block": (89, 109, 45), "minecraft:hay_block": ((166, 139, 12), (148, 116, 18)),
+    "minecraft:moss_block": (89, 109, 45), "minecraft:deepslate_tiles": (54, 54, 56), "minecraft:deepslate_bricks": (70, 70, 72),
+    "minecraft:cobbled_deepslate": (77, 77, 80), "minecraft:stripped_cherry_log": (215, 145, 150), "minecraft:hay_block": ((166, 139, 12), (148, 116, 18)),
     "minecraft:barrel": ((134, 100, 58), (106, 80, 48)), "minecraft:crafting_table": ((120, 73, 42), (130, 104, 70)),
     "minecraft:chest": (160, 110, 45), "minecraft:cauldron": (73, 72, 74), "minecraft:water_cauldron": (73, 72, 74),
     "minecraft:composter": (110, 75, 40), "minecraft:smoker": (90, 85, 80), "minecraft:furnace": (110, 110, 110),
@@ -206,8 +206,10 @@ def base_material(name: str) -> str | None:
                     return f"{ns}:{cand}"
             if suf == "_candle":
                 return "minecraft:candle"
-            if stem.endswith("_wool"):
-                return f"{ns}:{stem}"
+            if suf in ("_bed", "_banner", "_wall_banner"):
+                colour = stem[:-5] if stem.endswith("_wall") else stem
+                if f"minecraft:{colour}_wool" in COLORS:
+                    return f"minecraft:{colour}_wool"
     return None
 
 
@@ -412,11 +414,6 @@ class Iso:
 
 FULL = (0, 1, 0, 1, 0, 1)
 SHADE = {"top": 1.0, "pz": 0.82, "px": 0.64}
-
-
-def jitter(x, y, z):
-    h = (x * 73856093) ^ (y * 19349663) ^ (z * 83492791)
-    return 1.0 + ((h & 255) / 255.0 - 0.5) * 0.08
 
 
 def render(sc: Scene, k: int = 3, bg=((112, 150, 196), (178, 200, 222)), title: str | None = None) -> Image.Image:
