@@ -37,12 +37,11 @@ PARTS = {
 # Fire Daggers blade: the boxes of FireModels.createDagger (blade along -z from the fist), placed the way DaggerLayer.submit
 # does it (keep in sync): BLADE_FIST pixels down the arm from its pivot, turned BLADE_TILT degrees about the arm's x axis
 # (90 = straight on along the arm), BLADE_ROLL degrees about its own length (90 = broad side facing the arm's sides)
-# and scaled by BLADE_WIDTH (across) and BLADE_LEN (along the blade)
+# and scaled by BLADE_LEN along its length
 BLADE_BOXES = [((-1.3, -0.45, -7), (2.6, 0.9, 5.5)), ((-0.95, -0.35, -10), (1.9, 0.7, 3.2)), ((-0.5, -0.25, -12), (1, 0.5, 2.2))]
 BLADE_FIST = 10.0
 BLADE_TILT = 80.0
 BLADE_ROLL = 90.0
-BLADE_WIDTH = 1.0
 BLADE_LEN = 0.8
 BLADE_COL = (255, 170, 30)
 
@@ -88,7 +87,7 @@ def sample(anim: dict, bone: str, t: float):
     for a, b in zip(keys, keys[1:]):
         if t <= b["t"]:
             span = max(1e-4, b["t"] - a["t"])
-            w = EASE[b.get("ease", "linear")]((t - a["t"]) / span)
+            w = EASE[b.get("ease", "ease_in_out_sine")]((t - a["t"]) / span)  # the game's default (AnimationDef)
             ra, pa = rp(a)
             rb, pb = rp(b)
             return [ra[i] + (rb[i] - ra[i]) * w for i in range(3)], [pa[i] + (pb[i] - pa[i]) * w for i in range(3)]
@@ -146,8 +145,7 @@ def blade_local(right: bool):
         for dx in (0, 1):
             for dy in (0, 1):
                 for dz in (0, 1):
-                    v = [(origin[0] + dx * size[0]) * BLADE_WIDTH, (origin[1] + dy * size[1]) * BLADE_WIDTH,
-                         (origin[2] + dz * size[2]) * BLADE_LEN]
+                    v = [origin[0] + dx * size[0], origin[1] + dy * size[1], (origin[2] + dz * size[2]) * BLADE_LEN]
                     v = app(m, v)
                     corners.append([v[0] + hx, v[1] + BLADE_FIST, v[2]])
         boxes.append(corners)

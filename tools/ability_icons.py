@@ -33,6 +33,8 @@ COMMON = {
     "G": "#c9ced8",  # steel
     "K": "#101014",  # pupil, deep shadow
     "Y": "#ffe14d",  # yellow
+    "V": "#ffffff",  # eye white
+    "E": "#7fd06a",  # green: unharmed / fine
 }
 
 # per element: tile frame, tile background, glyph outline and glyph colours
@@ -123,6 +125,33 @@ class Grid:
     def mirror(self) -> None:
         """Flip left-right."""
         self.p = [row[::-1] for row in self.p]
+
+    def over(self, layer: "Grid") -> None:
+        """Lay another grid on top, with a dark outline where it covers this one."""
+        for y in range(N):
+            for x in range(N):
+                if layer.p[y][x] in EMPTY:
+                    continue
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < N and 0 <= ny < N and layer.p[ny][nx] in EMPTY and self.p[ny][nx] not in EMPTY:
+                        self.p[ny][nx] = "k"
+        for y in range(N):
+            for x in range(N):
+                if layer.p[y][x] not in EMPTY:
+                    self.p[y][x] = layer.p[y][x]
+
+    def figure(self, x0: int, y0: int, ch: str = "P") -> None:
+        """The bender: a 6x6 person with the arms out."""
+        self.art([s.replace("P", ch) for s in FIGURE], x0, y0)
+
+
+FIGURE = ["..PP..",
+          "..PP..",
+          "PPPPPP",
+          "..PP..",
+          ".PPPP.",
+          ".P..P."]
 
 
 def _seg_dist(px, py, a, b):

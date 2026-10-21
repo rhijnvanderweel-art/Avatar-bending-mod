@@ -1,5 +1,5 @@
 """Generates the Stone Fists and Fire Daggers animations (guard, strikes, block) with attached shoulders."""
-import json, sys
+import json, math, sys
 from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "src/main/resources/data/avatarbending/bending_animation"
 HEAD = "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso."
@@ -87,14 +87,16 @@ def stone_fists_on_off():
     }, blend_in=1, blend_out=3)
 
 # ---------------------------------------------------------------- Fire Daggers
-# A knife fighter's guard: left side forward, both fists low in front of the chest with the blades pointing forward at
-# the opponent. The blade comes out of the bottom of the fist along the arm, leaning towards the thumb (DaggerLayer), so
-# the arms are kept below shoulder height: a raised arm would point the blade at the sky. Every pose is a whole-body
-# pose and all bones share the keyframe times, so the torso twist, the arms and the step move together. The torso and
-# the legs are additive: on a standing player that is the same as setting them, but a walking (or sneaking, riding)
-# bender keeps vanilla's leg motion under the stance instead of sliding along with frozen legs. The legs are moved
-# with the hips when the torso leans, so the torso never comes away from them.
-import math
+# In third person the blade comes out of the end of the fist and runs on along the arm, leaning 10 degrees towards the
+# thumb (client/render/DaggerLayer), so it points where the arm points: the guard holds the fists up like Stone Fists
+# (lead fist out in front, rear fist under the chin) and both blades point forward at the opponent, the slashes sweep
+# the blade with the arm from high over the shoulder down through the centre, and the thrust drives the arms (and
+# blades) straight forward. Arm angles were aimed at fist positions and checked for arms or blades through the head or
+# torso with tools/pose_preview.py (--blade draws the blades the way DaggerLayer does). Every pose is a whole-body pose
+# and all bones share the keyframe times, so the torso twist, the arms and the step move together. The torso and the
+# legs are additive: on a standing player that is the same as setting them, but a walking (or sneaking, riding) bender
+# keeps vanilla's leg motion under the stance instead of sliding along with frozen legs. The legs move with the hips
+# when the torso leans, so the torso never comes away from them.
 
 def dpose(body, r, l, rl, ll, root=(0, 0, 0), rp=(0, 0, 0), lp=(0, 0, 0)):
     return {"body": body, "right_arm": r, "left_arm": l, "right_leg": rl, "left_leg": ll, "root": root, "rp": rp, "lp": lp}
