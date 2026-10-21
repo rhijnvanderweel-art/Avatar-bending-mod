@@ -92,6 +92,18 @@ public final class BendingDamage {
 	}
 
 	/**
+	 * Flame Guard turning a blocked attack back on its attacker: exactly {@code amount}, as fire from the guard. It goes
+	 * past every defense, so it can never be blocked and bounced back again (two guards would trade it forever).
+	 */
+	public static float reflect(Bender guard, LivingEntity target, float amount) {
+		if (target == guard.entity() || !target.isAlive() || amount <= 0) return 0;
+		ServerLevel level = guard.level();
+		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(Kind.FIRE.key()),
+				guard.entity(), guard.entity());
+		return target.hurtServer(level, source, amount) ? amount : 0;
+	}
+
+	/**
 	 * True if {@code e} shares a ride with the bender (the horse or happy ghast they sit on, someone riding with them):
 	 * bending leaves its own mount alone, as it leaves the bender alone.
 	 */

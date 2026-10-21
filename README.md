@@ -94,7 +94,7 @@ Water abilities need a water source within reach (a lake, a river, rain, a cold 
 | Fireball | Slot 1, tap |
 | Flame Stream | Slot 1, hold: a stream of fire |
 | Crescent Kick | Tap: an arc of fire that cuts through blocks and lights wood |
-| Flame Guard | Tap: a brief shield of fire |
+| Flame Guard | Tap at the right moment: a brief shield of fire that blocks any attack (not Lightning Strike) and turns its damage back on the attacker |
 | Rising Slash | Tap: a tall wall of fire that cuts into the terrain |
 | Fire Slam | Tap: gather and slam a burst of fire |
 | Fire Daggers | Toggle: two daggers of fire (left click combo) |

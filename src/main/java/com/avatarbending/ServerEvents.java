@@ -179,6 +179,7 @@ public final class ServerEvents {
 					BendingSounds.play(level, entity.position(), "air.light_step", 1f); // Light Step softened it
 				}
 			}
+			if (!FlameGuards.allowDamage(entity, source, amount)) return false;
 			return WindSpheres.allowDamage(entity, source, amount);
 		});
 		// hits that really landed (not a shield block, not absorbed by the hurt cooldown) break concentration

@@ -27,7 +27,7 @@ import com.avatarbending.world.TempLights;
 
 /**
  * Fire 6 (tap): both hands gather a fireball overhead ("gather" frame), then slam it down ("release" frame) onto the
- * ground {@code reach} blocks ahead. Where it lands it explodes: damage with falloff, burning and knockback in
+ * ground {@code reach} blocks ahead. Where it hits a block or a creature it explodes (never in mid-air): damage with falloff, burning and knockback in
  * {@code radius}, a crater of broken soft blocks and scattered fires (both only if griefing is allowed).
  */
 final class FireSlam extends ActiveAbility {
@@ -60,8 +60,9 @@ final class FireSlam extends ActiveAbility {
 		boolean harmless = harmless();
 		Bender owner = bender;
 		AbilityDef ability = def;
+		// it explodes only where it hits a block or a creature: over a drop it flies on down until it lands
 		FireProjectile.spawn(bender, def, harmless, FireProjectile.SLAM, overhead, path, 1.2, 1.3f, 0, 0, 0, 0,
-				path.length() + 0.6, 0f).onImpact(at -> explode(owner, ability, harmless, c, at));
+				path.length() + 16, 0f).onImpact(at -> explode(owner, ability, harmless, c, at));
 		fired(false);
 		startCooldown();
 		finish(EndReason.FINISHED);

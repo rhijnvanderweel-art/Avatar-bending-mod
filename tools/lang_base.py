@@ -103,12 +103,12 @@ ABILITIES = [
      "in front of you. Up to five seconds at a time."),
     ("fire.crescent_kick", "Crescent Kick", "Kick a horizontal arc of fire that cuts through blocks in its way and "
      "sets wood alight."),
-    ("fire.flame_guard", "Flame Guard", "Time it right and you block any firebending attack completely. Lightning "
-     "cannot be blocked this way."),
+    ("fire.flame_guard", "Flame Guard", "Time it right and any attack that hits you (bending, arrows, blades, even "
+     "a mace) is blocked completely and the attacker takes the damage instead. Lightning cannot be blocked this way."),
     ("fire.rising_slash", "Rising Slash", "Slash upwards to send a tall, slightly crooked wall of fire that carves a "
      "clean cut into the terrain and sets things alight. Short cooldown."),
-    ("fire.fire_slam", "Fire Slam", "Gather a fireball and slam it into the ground for a fiery explosion that breaks "
-     "and burns blocks."),
+    ("fire.fire_slam", "Fire Slam", "Gather a fireball and slam it down: it explodes where it hits the ground or "
+     "someone, breaking and burning blocks."),
     ("fire.fire_daggers", "Fire Daggers", "Toggle to form a blade of fire in each hand. Left click to strike in a "
      "combo; hits knock back and set targets on fire."),
     ("fire.inferno_blast", "Inferno Blast", "Plant your feet and blast fire from both fists: far stronger than Flame "
@@ -122,11 +122,11 @@ ABILITIES = [
     # earth
     ("earth.grounded", "Grounded", "Passive. You never take suffocation damage, whatever block you are stuck in."),
     ("earth.stone_wall", "Stone Wall", "Hold right click to raise a wall of stone in front of you. It blocks every "
-     "ability except lightning."),
+     "ability except lightning. Left click while it stands to push it forward into anyone in its way."),
     ("earth.boulder_throw", "Boulder Throw", "Stamp to raise a boulder that floats where you stood. Left click it to "
      "hurl it where you look. Left alone too long, it sinks back. One boulder at a time."),
-    ("earth.rising_pillar", "Rising Pillar", "Hold to raise a stone pillar from the ground beneath you, up to 200 "
-     "blocks tall. In mid-air it rises from the ground below you."),
+    ("earth.rising_pillar", "Rising Pillar", "Look down and hold to raise a stone pillar under you (in mid-air it "
+     "forms under your feet at once). Look ahead to make a flat stone bridge form from the point you look at back to you."),
     ("earth.stone_armor", "Stone Armor", "Toggle a full suit of rock: 65% less damage taken, but you move four times "
      "slower. Too much damage breaks it. Long cooldown."),
     ("earth.stone_fists", "Stone Fists", "Toggle to encase your hands in stone. Left click to punch in a combo, hold "

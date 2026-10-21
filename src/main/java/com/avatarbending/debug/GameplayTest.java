@@ -66,7 +66,7 @@ final class GameplayTest {
 	/** Ticks between two runs of a lane (long enough for Sky Crash's boulder and Icefall's spikes to come down). */
 	private static final int RUN_GAP = 70;
 	/** Attacks that must hurt a motionless target 10 blocks straight ahead (the others are close range, defences or utility). */
-	private static final java.util.Set<String> MUST_HIT = java.util.Set.of("air.gust", "air.gale_slash", "air.sky_tempest",
+	private static final java.util.Set<String> MUST_HIT = java.util.Set.of("air.gust", "air.gale_slash", "air.sky_tempest", "earth.stone_wall",
 			"fire.fireball", "fire.crescent_kick", "fire.rising_slash", "fire.inferno_blast", "earth.boulder_throw",
 			"water.crashing_wave", "water.frost_barrage", "lightning.lightning_strike");
 
@@ -313,9 +313,18 @@ final class GameplayTest {
 		int hold = BendingConfig.get().i("debug.animtestHoldTicks");
 		int toggle = BendingConfig.get().i("debug.animtestToggleTicks");
 		switch (a.def().activation()) {
-			case HOLD, CHARGE -> later(hold, name + " release", () -> {
-				if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
-			});
+			case HOLD, CHARGE -> {
+				// Stone Wall: pushed with a left click while it stands
+				if (a.def() == Abilities.STONE_WALL) later(hold - 6, name + " push", () -> {
+					if (a.ended() || !a.wantsLeftClick()) return;
+					NpcAim.face(lane.caster, lane.golem.position().add(0, 1.2, 0));
+					AbilityRunner.debugInput(a, InputAction.LEFT_PRESS);
+					AbilityRunner.debugInput(a, InputAction.LEFT_RELEASE);
+				});
+				later(hold, name + " release", () -> {
+					if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
+				});
+			}
 			case TOGGLE -> {
 				for (int t = 16; t < toggle - 8; t += 9) {
 					later(t, name + " use", () -> {

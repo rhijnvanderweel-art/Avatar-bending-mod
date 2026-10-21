@@ -106,8 +106,9 @@
     "lightsPerSourceTicks": 4
   },
   "water": {
-    "_comment": "Water bending in general. Sources: still water blocks within sourceRange that you can see or reach through air (rain and cold biomes count as a source for water benders). Wet: the soaked status from water hits (Deep Freeze needs it).",
+    "_comment": "Water bending in general. Sources: still water blocks within sourceRange that you can see or reach through air, and any within nearSourceRange (rain and cold biomes count as a source for water benders). Wet: the soaked status from water hits (Deep Freeze needs it).",
     "sourceRange": 24,
+    "nearSourceRange": 3.0,
     "spoutMinBodySize": 64,
     "coldBiomeMaxTemperature": 0.3,
     "airSearchLimit": 15000,
@@ -378,7 +379,7 @@
         "strikeTicks": 12,
         "knockback": 0.45,
         "knockbackUp": 0.15,
-        "wetSeconds": 5.0,
+        "wetSeconds": 10.0,
         "maxTicks": 1200,
         "bothArms": false,
         "fullMoon": {
@@ -459,12 +460,12 @@
         "staminaCost": 16.0,
         "riseHeight": 6.0,
         "forward": 5.0,
-        "riseTicks": 16,
-        "hangTicks": 24,
+        "riseTicks": 10,
+        "hangTicks": 10,
         "spikes": 6,
         "spread": 2.2,
         "spikeSize": 1.0,
-        "fallSpeed": 1.2,
+        "fallSpeed": 1.8,
         "damage": 5.0,
         "hitRadius": 1.2,
         "knockback": 0.35,
@@ -500,7 +501,7 @@
           "spikeSize": 1.9,
           "damage": 9.0,
           "knockback": 0.7,
-          "wetSeconds": 8.0
+          "wetSeconds": 16.0
         }
       }
     },
@@ -512,7 +513,7 @@
         "range": 16.0,
         "aimDegrees": 6.0,
         "durationTicks": 160,
-        "burnOutTicks": 900,
+        "burnOutTicks": 200,
         "maxDistance": 24.0,
         "speedModifier": 1.0
       },
@@ -522,7 +523,7 @@
         "staminaCost": 6.0,
         "range": 16.0,
         "aimDegrees": 6.0,
-        "burnOutTicks": 400
+        "burnOutTicks": 100
       }
     },
     "fire": {
@@ -566,7 +567,7 @@
         "maxBlocksCut": 48
       },
       "flame_guard": {
-        "_comment": "Fire 4: tap at the right moment. Blocks every firebending attack completely for a short window (not Lightning Strike).",
+        "_comment": "Fire 4: tap at the right moment. For a short window every attack (bending or not, except Lightning Strike) is blocked completely and its damage goes back to the attacker.",
         "cooldown": 60,
         "staminaCost": 10.0,
         "guardTicks": 14,
@@ -679,7 +680,7 @@
     },
     "earth": {
       "stone_wall": {
-        "_comment": "Earth 1: hold right click (base slot). A wall of stone rises from the ground in front and stays while held; it blocks every ability, projectile and creature except lightning. It crumbles when released.",
+        "_comment": "Earth 1: hold right click (base slot). A wall of stone rises from the ground in front and stays while held; it blocks every ability, projectile and creature except lightning. Released, it stands pushWindowTicks longer, then crumbles. Left click while it stands: it slides forward pushDistance blocks (one block per pushTicksPerBlock), hitting whoever is in its way, then crumbles.",
         "cooldown": 40,
         "staminaCost": 8.0,
         "staminaPerTick": 0.18,
@@ -688,7 +689,14 @@
         "width": 5,
         "height": 4,
         "riseTicks": 5,
-        "crumbleTicks": 6
+        "crumbleTicks": 6,
+        "pushWindowTicks": 30,
+        "pushCost": 4.0,
+        "pushDistance": 8,
+        "pushTicksPerBlock": 1,
+        "pushDamage": 6.0,
+        "pushKnockback": 1.2,
+        "pushKnockbackUp": 0.35
       },
       "boulder_throw": {
         "_comment": "Earth 2: tap right click (base slot). A stomp raises a boulder that floats where you stood; left click while looking at it throws it where you look. Only one boulder at a time; it sinks back after a while.",
@@ -707,7 +715,7 @@
         "blocksBroken": 8
       },
       "rising_pillar": {
-        "_comment": "Earth 3: hold. A 2x2 stone pillar rises from the ground under you (also mid-air: it starts at the ground below) while held, up to 200 blocks from its base. The pillar stays.",
+        "_comment": "Earth 3: hold. Looking down (steeper than pillarPitch degrees): a 2x2 stone pillar rises under you while held, up to maxHeight blocks from its base; in mid-air it forms at once up to your feet (from the ground within groundSearch, or as a chunk of floating rock floatingDepth blocks deep). Looking ahead: a flat 2-wide stone bridge forms from the point you look at (up to bridgeRange away) back to you, bridgeBlocksPerTick blocks a tick, level all the way at the height of the ground under you moved up or down as far as that point is above or below your eyes (at most bridgeMaxRise). The stone stays if permanent and griefing is on; otherwise the pillar crumbles soon after release and the bridge after bridgeStayTicks.",
         "cooldown": 80,
         "staminaCost": 8.0,
         "staminaPerTick": 0.15,
@@ -715,7 +723,13 @@
         "blocksPerTick": 1.0,
         "groundSearch": 64,
         "maxTicks": 400,
-        "permanent": true
+        "permanent": true,
+        "pillarPitch": 45.0,
+        "floatingDepth": 3,
+        "bridgeRange": 40.0,
+        "bridgeMaxRise": 16,
+        "bridgeBlocksPerTick": 2.0,
+        "bridgeStayTicks": 200
       },
       "stone_armor": {
         "_comment": "Earth 4: toggle. A full suit of rock: 65% less damage from everything (bending too), but four times slower. It breaks after absorbing too much damage.",

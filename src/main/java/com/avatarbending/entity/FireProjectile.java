@@ -151,11 +151,8 @@ public class FireProjectile extends BendingEffectEntity {
 		if (isRemoved()) return;
 		travelled += v.length();
 		if (travelled >= range) {
-			if (kind() == SLAM && impact != null) {
-				impact.accept(position());
-			} else {
-				Fx.send(level, "fire.fade", position(), v.normalize(), size(), color());
-			}
+			// out of range it fades; Fire Slam's ball explodes only where it hits a block or a creature
+			Fx.send(level, "fire.fade", position(), v.normalize(), size(), color());
 			discard();
 		}
 	}

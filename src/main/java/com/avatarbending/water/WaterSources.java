@@ -135,8 +135,11 @@ public final class WaterSources {
 			}
 		}
 		candidates.sort(Comparator.comparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
+		// water right beside the bender always counts, seen or not (a bank, a slab or the bender's own body in the way)
+		double near = BendingConfig.get().d("water.nearSourceRange");
 		Set<BlockPos> airConnected = null;
 		for (BlockPos pos : candidates) {
+			if (Vec3.atCenterOf(pos).distanceToSqr(eye) <= near * near) return pos;
 			if (canSee(level, b, pos)) return pos;
 			if (airConnected == null) airConnected = airRegion(level, origin, range);
 			if (touchesRegion(pos, airConnected)) return pos;
@@ -144,10 +147,15 @@ public final class WaterSources {
 		return null;
 	}
 
+	/** Visible: a clear line from the eyes to the water's surface or to its middle. */
 	private static boolean canSee(ServerLevel level, Bender b, BlockPos target) {
 		Vec3 eye = b.entity().getEyePosition();
-		BlockHitResult hit = level.clip(new ClipContext(eye, Vec3.atCenterOf(target), ClipContext.Block.COLLIDER,
-				ClipContext.Fluid.NONE, b.entity()));
+		Vec3 middle = Vec3.atCenterOf(target);
+		return clearTo(level, b, eye, middle.add(0, 0.4, 0), target) || clearTo(level, b, eye, middle, target);
+	}
+
+	private static boolean clearTo(ServerLevel level, Bender b, Vec3 eye, Vec3 point, BlockPos target) {
+		BlockHitResult hit = level.clip(new ClipContext(eye, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, b.entity()));
 		// a hit counts only on the water block itself (or a hair from it): the top of the slab or block covering it
 		// is not the water
 		return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(target)

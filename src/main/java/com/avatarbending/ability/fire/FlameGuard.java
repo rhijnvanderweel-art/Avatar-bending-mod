@@ -6,9 +6,9 @@ import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
 
 /**
- * Fire 4 (tap, timing): the arms cross and a shield of flame flares up for {@code guardTicks}. Any firebending attack
- * that lands in that window is blocked completely (see {@link FlameGuards}); Lightning Strike is not fire and gets
- * through.
+ * Fire 4 (tap, timing): the arms cross and a shield of flame flares up for {@code guardTicks}. Any attack that lands
+ * in that window is blocked completely and its damage goes back to the attacker (see {@link FlameGuards}); Lightning
+ * Strike gets through.
  */
 final class FlameGuard extends ActiveAbility {
 	private int guardUntil = -1;

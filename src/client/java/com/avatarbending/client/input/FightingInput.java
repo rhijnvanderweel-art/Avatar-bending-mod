@@ -38,7 +38,7 @@ import net.minecraft.network.chat.Component;
 public final class FightingInput {
 	/** Abilities that, while running, take over the left mouse button (no vanilla attack/mining). */
 	private static final Set<String> CAPTURES_LEFT_CLICK = Set.of("water.water_whip", "fire.fire_daggers",
-			"earth.stone_fists", "earth.boulder_throw");
+			"earth.stone_fists", "earth.boulder_throw", "earth.stone_wall");
 
 	private static final Map<String, Boolean> KEY_STATE = new HashMap<>();
 	private static boolean useDown;
