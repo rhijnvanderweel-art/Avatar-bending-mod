@@ -46,6 +46,13 @@ public final class FxPlayer {
 		h.play(mc.level, fx, quality());
 	}
 
+	/** True if an entity is further from the camera than {@code client.fxCullDistance} (its particles are skipped). */
+	public static boolean culled(net.minecraft.world.entity.Entity e) {
+		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
+		double cull = BendingConfig.local().d("client.fxCullDistance");
+		return e.distanceToSqr(cam) > cull * cull;
+	}
+
 	/** Particle multiplier from the effect-quality setting (low / normal / high). */
 	public static float quality() {
 		String q = BendingConfig.local().s("client.effectQuality");

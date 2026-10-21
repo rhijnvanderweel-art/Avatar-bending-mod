@@ -278,8 +278,10 @@ public final class FireClientFx {
 		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
 		int index = Math.round(fx.scale());
 		// right slash sweeps right to left, left slash left to right, the finisher thrusts straight ahead
-		for (int k = 0; k < Math.max(4, (int) (12 * q)); k++) {
-			double t = k / 11.0;
+		// the particle count follows the quality setting; the arc (and the thrust's length) does not
+		int count = Math.max(4, (int) (12 * q));
+		for (int k = 0; k < count; k++) {
+			double t = k / (double) (count - 1);
 			Vec3 p;
 			if (index == 2) {
 				p = new Vec3(fx.x(), fx.y(), fx.z()).add(dir.scale(t * 1.6));

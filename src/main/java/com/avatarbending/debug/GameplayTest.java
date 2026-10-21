@@ -32,6 +32,7 @@ import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
 import com.avatarbending.bender.Element;
+import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
 import com.avatarbending.npc.BenderNpc;
@@ -61,6 +62,12 @@ final class GameplayTest {
 	private static final int ARENA_Y = 120;
 	private static final int ARENA_Z = 6000;
 	private static final int ABILITY_TIMEOUT = 20 * 30;
+	/** Ticks between two runs of a lane (long enough for Sky Crash's boulder and Icefall's spikes to come down). */
+	private static final int RUN_GAP = 70;
+	/** Attacks that must hurt a motionless target 10 blocks straight ahead (the others are close range, defences or utility). */
+	private static final java.util.Set<String> MUST_HIT = java.util.Set.of("air.gust", "air.gale_slash", "air.sky_tempest",
+			"fire.fireball", "fire.crescent_kick", "fire.rising_slash", "fire.inferno_blast", "earth.boulder_throw",
+			"water.crashing_wave", "water.frost_barrage", "lightning.lightning_strike");
 
 	private final MinecraftServer server;
 	private final ServerLevel level;
@@ -281,6 +288,9 @@ final class GameplayTest {
 		lane.caster.snapTo(lane.home.getX() + 0.5, lane.home.getY() + 1, lane.home.getZ() + 0.5, -90f, 0f);
 		lane.caster.setDeltaMovement(Vec3.ZERO);
 		lane.caster.setHealth(lane.caster.getMaxHealth());
+		// every run starts rested: the lane runs one ability after another, and a drained caster would end the later
+		// runs (the full-moon and noon variants) at once for lack of stamina
+		Stamina.refill(lane.caster.bender());
 		lane.golem.setHealth(lane.golem.getMaxHealth());
 		lane.dealt = 0;
 		NpcAim.face(lane.caster, lane.golem.position().add(0, 1.2, 0));
@@ -344,10 +354,11 @@ final class GameplayTest {
 				problems.add(name + " was still running after " + ABILITY_TIMEOUT / 20 + " s");
 				a.finish(EndReason.DEBUG);
 			}
-			// projectiles and waves still on their way land in the gap before the next run
-			later(30, "next ability", () -> {
+			// projectiles, waves and falling boulders still on their way land in the gap before the next run
+			later(RUN_GAP, "next ability", () -> {
 				lane.dealt += lane.golem.getMaxHealth() - lane.golem.getHealth();
-				AvatarBending.LOGGER.info("Gameplay test: {} ran {} ticks, dealt {}", name, waited, lane.dealt);
+				AvatarBending.LOGGER.info("Gameplay test: {} ran {} ticks ({}), dealt {}", name, waited, a.endReason(), lane.dealt);
+				if (MUST_HIT.contains(a.def().id()) && lane.dealt <= 0) problems.add(name + " never hurt the target 10 blocks in front");
 				nextRun(lane);
 			});
 		});

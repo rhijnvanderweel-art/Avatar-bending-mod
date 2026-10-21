@@ -43,6 +43,7 @@ public abstract class ActiveAbility {
 	/** Stamina actually spent on this use, for the exp award. */
 	protected float staminaSpent;
 	private boolean ended;
+	private EndReason endReason;
 	private boolean firedOnce;
 	/** Started by /bending debug animtest. */
 	boolean debug;
@@ -123,6 +124,11 @@ public abstract class ActiveAbility {
 
 	public boolean ended() {
 		return ended;
+	}
+
+	/** Why it ended (null while it runs). */
+	public EndReason endReason() {
+		return endReason;
 	}
 
 	protected LivingEntity entity() {
@@ -234,6 +240,7 @@ public abstract class ActiveAbility {
 	public final void finish(EndReason reason) {
 		if (ended) return;
 		ended = true;
+		endReason = reason;
 		try {
 			onEnd(reason);
 		} finally {

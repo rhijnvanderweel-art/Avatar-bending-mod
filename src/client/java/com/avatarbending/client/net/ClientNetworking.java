@@ -56,6 +56,7 @@ public final class ClientNetworking {
 			ClientState.reset();
 			com.avatarbending.client.hud.SpiritHud.reset();
 			PoseLayer.clear();
+			com.avatarbending.client.render.FrozenPoses.clear();
 			ClientSounds.stopAllLoops();
 			BendingConfig.resetToLocal();
 		});

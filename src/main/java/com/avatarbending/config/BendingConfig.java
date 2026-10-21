@@ -152,6 +152,9 @@ public final class BendingConfig {
 			obj = next.getAsJsonObject();
 		}
 		obj.add(parts[parts.length - 1], value);
+		// the server's tree shares the client section with the local one
+		local.invalidate();
+		active.invalidate();
 		dirty = true;
 		lastChange = System.currentTimeMillis();
 	}

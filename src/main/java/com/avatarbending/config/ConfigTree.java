@@ -3,9 +3,11 @@ package com.avatarbending.config;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 
 /**
@@ -18,6 +20,12 @@ public final class ConfigTree {
 	private final JsonObject defaults;
 	private final Set<String> reportedMissing = new HashSet<>();
 	private final MissingKeyReporter reporter;
+	/**
+	 * Resolved paths (values are read every tick and every frame; splitting the path and walking the JSON each time
+	 * adds up). Cleared by {@link #invalidate} when the tree is edited in place.
+	 */
+	private final Map<String, JsonElement> cache = new ConcurrentHashMap<>();
+	private static final JsonElement MISSING = JsonNull.INSTANCE;
 
 	public interface MissingKeyReporter {
 		void missing(String path);
@@ -81,7 +89,12 @@ public final class ConfigTree {
 	}
 
 	public boolean has(String path) {
-		return lookup(root, path) != null || lookup(defaults, path) != null;
+		return resolve(path) != null;
+	}
+
+	/** Forget resolved paths (after a value of this tree was changed in place). */
+	public void invalidate() {
+		cache.clear();
 	}
 
 	/** A view rooted at {@code prefix}; used for per-ability parameter sections. */
@@ -90,10 +103,19 @@ public final class ConfigTree {
 	}
 
 	JsonElement find(String path) {
-		JsonElement e = lookup(root, path);
-		if (e == null) e = lookup(defaults, path);
+		JsonElement e = resolve(path);
 		if (e == null && reportedMissing.add(path)) reporter.missing(path);
 		return e;
+	}
+
+	private JsonElement resolve(String path) {
+		JsonElement e = cache.get(path);
+		if (e == null) {
+			e = lookup(root, path);
+			if (e == null) e = lookup(defaults, path);
+			cache.put(path, e == null ? MISSING : e);
+		}
+		return e == MISSING ? null : e;
 	}
 
 	static JsonElement lookup(JsonObject obj, String path) {

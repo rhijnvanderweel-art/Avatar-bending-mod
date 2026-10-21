@@ -14,6 +14,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 import com.avatarbending.anim.AnimationDef;
 import com.avatarbending.anim.AnimationDef.Bone;
@@ -21,6 +22,7 @@ import com.avatarbending.anim.AnimationDef.Channel;
 import com.avatarbending.anim.AnimationDef.Keyframe;
 import com.avatarbending.anim.AnimationRegistry;
 import com.avatarbending.anim.Easing;
+import com.avatarbending.client.render.FrozenPoses;
 import com.avatarbending.config.BendingConfig;
 
 /**
@@ -36,11 +38,24 @@ public final class PoseLayer {
 	public static final RenderStateDataKey<Pose> POSE = RenderStateDataKey.create(() -> "avatarbending:pose");
 	private static final float DEG = (float) (Math.PI / 180.0);
 
-	private record Instance(AnimationDef def, long startTick, int seed, int targetId, long stopTick) {
+	/**
+	 * One playing animation. {@code from} holds what it replaced (same channel, or the FULL / UPPER / LOWER ones it
+	 * pushed out): those keep posing the body while this one blends in, so a start to loop to end chain or the next
+	 * combo strike crossfades instead of dipping back to the vanilla pose in between.
+	 */
+	private record Instance(AnimationDef def, long startTick, int seed, int targetId, long stopTick, Instance[] from) {
 		Instance stopped(long at) {
-			return new Instance(def, startTick, seed, targetId, at);
+			return new Instance(def, startTick, seed, targetId, at, from);
+		}
+
+		Instance alone() {
+			return from.length == 0 ? this : new Instance(def, startTick, seed, targetId, stopTick, NONE);
 		}
 	}
+
+	private static final Instance[] NONE = new Instance[0];
+	/** Sampling order: lower-priority channels first, so OVERLAY wins where both define a bone. */
+	private static final Channel[] ORDER = {Channel.LOWER, Channel.UPPER, Channel.FULL, Channel.OVERLAY};
 
 	private static final Map<Integer, EnumMap<Channel, Instance>> PLAYING = new HashMap<>();
 
@@ -71,13 +86,19 @@ public final class PoseLayer {
 		AnimationDef def = AnimationRegistry.get(animId);
 		if (def == null) return;
 		EnumMap<Channel, Instance> map = PLAYING.computeIfAbsent(entityId, id -> new EnumMap<>(Channel.class));
+		List<Instance> from = new java.util.ArrayList<>(2);
+		Instance same = map.remove(def.channel);
+		if (same != null) from.add(same.alone());
 		if (def.channel == Channel.FULL) {
-			map.remove(Channel.UPPER);
-			map.remove(Channel.LOWER);
+			Instance upper = map.remove(Channel.UPPER);
+			Instance lower = map.remove(Channel.LOWER);
+			if (upper != null) from.add(upper.alone());
+			if (lower != null) from.add(lower.alone());
 		} else if (def.channel == Channel.UPPER || def.channel == Channel.LOWER) {
-			map.remove(Channel.FULL);
+			Instance full = map.remove(Channel.FULL);
+			if (full != null) from.add(full.alone());
 		}
-		map.put(def.channel, new Instance(def, startTick, seed, targetId, Long.MAX_VALUE));
+		map.put(def.channel, new Instance(def, startTick, seed, targetId, Long.MAX_VALUE, from.toArray(NONE)));
 	}
 
 	public static void stop(int entityId, String channel) {
@@ -108,11 +129,16 @@ public final class PoseLayer {
 		long now = mc.level.getGameTime();
 		for (Iterator<Map.Entry<Integer, EnumMap<Channel, Instance>>> it = PLAYING.entrySet().iterator(); it.hasNext(); ) {
 			Map.Entry<Integer, EnumMap<Channel, Instance>> e = it.next();
-			if (mc.level.getEntity(e.getKey()) == null) {
+			Entity entity = mc.level.getEntity(e.getKey());
+			if (entity == null) {
 				it.remove();
 				continue;
 			}
+			// a frozen creature is drawn at the frame it froze in, so its animations must outlive their real end
+			if (entity instanceof LivingEntity living && FrozenPoses.frozen(living)) continue;
 			e.getValue().values().removeIf(i -> weight(i, now, 0) <= 0 && now - i.startTick > i.def.blendIn + 1);
+			// once blended in, what it replaced is no longer needed
+			e.getValue().replaceAll((c, i) -> i.from.length > 0 && now - i.startTick > i.def.blendIn ? i.alone() : i);
 			if (e.getValue().isEmpty()) it.remove();
 		}
 	}
@@ -143,33 +169,57 @@ public final class PoseLayer {
 		EnumMap<Channel, Instance> map = PLAYING.get(entity.getId());
 		if (map == null || map.isEmpty()) return null;
 		Pose pose = new Pose();
-		float[] r = new float[3];
-		float[] p = new float[3];
-		// lower-priority channels first, so OVERLAY wins where both define a bone
-		for (Channel c : List.of(Channel.LOWER, Channel.UPPER, Channel.FULL, Channel.OVERLAY)) {
+		float[] r = SCRATCH_R.get();
+		float[] p = SCRATCH_P.get();
+		float maxArmPitch = BendingConfig.get().f("animation.maxArmPitchDegrees");
+		float maxBodyYaw = BendingConfig.get().f("animation.maxBodyYawDegrees");
+		for (Channel c : ORDER) {
 			Instance inst = map.get(c);
 			if (inst == null) continue;
 			float w = weight(inst, now, partialTick);
-			if (w <= 0) continue;
-			float t = time(inst, now, partialTick);
-			for (Bone bone : inst.def.bones.keySet()) {
-				if (!inst.def.sample(inst.def.bones, bone, t, r, p)) continue;
-				int k = bone.ordinal();
-				clamp(bone, r);
-				// a higher channel fades in over what a lower channel already posed, instead of snapping to it
-				boolean layered = pose.weight[k] > 0;
-				for (int a = 0; a < 3; a++) {
-					float nr = r[a] * DEG;
-					pose.rot[k][a] = layered ? pose.rot[k][a] + (nr - pose.rot[k][a]) * w : nr;
-					pose.pos[k][a] = layered ? pose.pos[k][a] + (p[a] - pose.pos[k][a]) * w : p[a];
+			// what this animation replaced: full strength on the bones both pose (the new one blends over it), fading
+			// out on the bones only the old one posed
+			if (w < 1) {
+				for (Instance old : inst.from) {
+					float ow = weight(old, now, partialTick);
+					if (ow > 0) layer(pose, old, inst.def, now, partialTick, ow, w, r, p, maxArmPitch, maxBodyYaw);
 				}
-				pose.weight[k] = Math.max(pose.weight[k], w);
-				pose.additive[k] = inst.def.additive.contains(bone);
 			}
-			if (inst.def.attachArms) pose.attach = Math.max(pose.attach, w);
-			sampleFirstPerson(inst, t, w, pose, r, p);
+			if (w > 0) layer(pose, inst, null, now, partialTick, w, 0f, r, p, maxArmPitch, maxBodyYaw);
 		}
 		return pose.isEmpty() ? null : pose;
+	}
+
+	private static final ThreadLocal<float[]> SCRATCH_R = ThreadLocal.withInitial(() -> new float[3]);
+	private static final ThreadLocal<float[]> SCRATCH_P = ThreadLocal.withInitial(() -> new float[3]);
+
+	/**
+	 * Adds one animation to a pose with weight {@code w}. For an animation being replaced, {@code successor} is the one
+	 * replacing it and {@code successorWeight} how far that has blended in: bones the successor does not pose fade out
+	 * by that much.
+	 */
+	private static void layer(Pose pose, Instance inst, AnimationDef successor, long now, float partialTick, float w, float successorWeight,
+			float[] r, float[] p, float maxArmPitch, float maxBodyYaw) {
+		float t = time(inst, now, partialTick);
+		for (Bone bone : inst.def.bones.keySet()) {
+			if (!inst.def.sample(inst.def.bones, bone, t, r, p)) continue;
+			float bw = successor != null && !successor.bones.containsKey(bone) ? w * (1 - successorWeight) : w;
+			if (bw <= 0) continue;
+			int k = bone.ordinal();
+			clamp(bone, r, maxArmPitch, maxBodyYaw);
+			// a higher channel fades in over what a lower channel already posed, instead of snapping to it
+			boolean layered = pose.weight[k] > 0;
+			for (int a = 0; a < 3; a++) {
+				float nr = r[a] * DEG;
+				pose.rot[k][a] = layered ? pose.rot[k][a] + (nr - pose.rot[k][a]) * bw : nr;
+				pose.pos[k][a] = layered ? pose.pos[k][a] + (p[a] - pose.pos[k][a]) * bw : p[a];
+			}
+			pose.weight[k] = Math.max(pose.weight[k], bw);
+			pose.additive[k] = inst.def.additive.contains(bone);
+		}
+		float aw = successor != null && !successor.attachArms ? w * (1 - successorWeight) : w;
+		if (inst.def.attachArms) pose.attach = Math.max(pose.attach, aw);
+		sampleFirstPerson(inst, t, successor != null ? w * (1 - successorWeight) : w, pose, r, p);
 	}
 
 	private static void sampleFirstPerson(Instance inst, float t, float w, Pose pose, float[] r, float[] p) {
@@ -203,13 +253,11 @@ public final class PoseLayer {
 	}
 
 	/** Keeps rotations in a range that cannot fold arms through the torso (limits in the config). */
-	private static void clamp(Bone bone, float[] r) {
+	private static void clamp(Bone bone, float[] r, float maxArmPitch, float maxBodyYaw) {
 		if (bone == Bone.RIGHT_ARM || bone == Bone.LEFT_ARM) {
-			float max = BendingConfig.get().f("animation.maxArmPitchDegrees");
-			r[0] = Math.clamp(r[0], -max, max * 0.5f);
+			r[0] = Math.clamp(r[0], -maxArmPitch, maxArmPitch * 0.5f);
 		} else if (bone == Bone.BODY) {
-			float max = BendingConfig.get().f("animation.maxBodyYawDegrees");
-			r[1] = Math.clamp(r[1], -max, max);
+			r[1] = Math.clamp(r[1], -maxBodyYaw, maxBodyYaw);
 		}
 	}
 

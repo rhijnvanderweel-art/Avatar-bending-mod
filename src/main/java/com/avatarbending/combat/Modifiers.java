@@ -6,6 +6,7 @@ import com.avatarbending.bender.Element;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.item.WindStaffItem;
+import com.avatarbending.npc.NpcBender;
 
 /** Damage and knockback multipliers that apply on top of an ability's own numbers. */
 public final class Modifiers {
@@ -19,6 +20,7 @@ public final class Modifiers {
 		if (b.isAvatar() && def.element() == b.mainElement()) m *= c.f("avatar.mainElementDamageBonus");
 		if (b.blueFire() && def.element() == Element.FIRE) m *= c.f("fire.blueFireDamageMultiplier");
 		if (def.element() == Element.AIR && WindStaffItem.empowers(b.entity())) m *= c.f("items.windStaff.airDamageMultiplier");
+		if (b instanceof NpcBender) m *= c.f("npc.damageMultiplier");
 		return m;
 	}
 

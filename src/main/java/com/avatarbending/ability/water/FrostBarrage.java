@@ -30,10 +30,16 @@ public final class FrostBarrage extends ActiveAbility {
 
 	/**
 	 * Where spike {@code i} of {@code n} floats around a bender at game time {@code t}: a slowly turning ring around
-	 * the upper body, alternating between chest and head height. Shared by the server and the renderer.
+	 * the upper body, alternating between chest and head height. Shared by the server and the renderer (which passes
+	 * the frame's interpolated time and facing). The time is a double: a float game time loses the partial tick after
+	 * a few days of world time.
 	 */
-	public static Vec3 orbit(LivingEntity e, int i, int n, float t, boolean big) {
-		double a = Math.toRadians(-e.getYRot()) + i * Math.PI * 2 / Math.max(1, n) + t * 0.035;
+	public static Vec3 orbit(LivingEntity e, int i, int n, double t, boolean big) {
+		return orbit(e, i, n, t, big, e.getYRot());
+	}
+
+	public static Vec3 orbit(LivingEntity e, int i, int n, double t, boolean big, float yaw) {
+		double a = Math.toRadians(-yaw) + i * Math.PI * 2 / Math.max(1, n) + t * 0.035;
 		double r = (big ? 1.25 : 0.95) * Math.max(0.6, e.getBbWidth() / 0.6);
 		double h = e.getBbHeight() * (i % 2 == 0 ? 0.62 : 0.88) + Math.sin(t * 0.12 + i) * 0.05;
 		return e.position().add(Math.sin(a) * r, h, Math.cos(a) * r);

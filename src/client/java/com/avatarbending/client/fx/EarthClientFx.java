@@ -200,7 +200,8 @@ public final class EarthClientFx {
 	/** Effect entity ticks: boulders shed dust and debris, dust clouds swirl and hum. */
 	public static void effectTick(BendingEffectEntity entity) {
 		ClientLevel level = Minecraft.getInstance().level;
-		if (level == null) return;
+		// far away effects spend no particles (the budget is shared with what happens near the camera)
+		if (level == null || FxPlayer.culled(entity)) return;
 		float q = FxPlayer.quality();
 		if (entity instanceof EarthBoulder b) {
 			int s = b.state();

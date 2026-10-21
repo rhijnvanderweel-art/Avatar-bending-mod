@@ -37,7 +37,7 @@ public final class GliderClientFx {
 				String key = "glide:" + e.getId();
 				wanted.add(key);
 				ClientSounds.loop(key, le, "item.staff_glide_loop", (float) Math.min(1.0, 0.35 + speed), (float) (0.9 + Math.min(0.4, speed * 0.3)));
-				if (RANDOM.nextFloat() < 0.6f * q) {
+				if (RANDOM.nextFloat() < 0.6f * q && !FxPlayer.culled(le)) {
 					double yaw = Math.toRadians(le.getYRot());
 					Vec3 side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
 					Vec3 mid = le.position().add(le.getLookAngle().scale(0.85)).add(0, 1.0, 0);

@@ -36,6 +36,23 @@ public final class FrozenPoses {
 	private FrozenPoses() {
 	}
 
+	/**
+	 * Once per client tick: forgets creatures that thawed or are gone. Off-screen entities are never rendered, so
+	 * {@link #apply} alone would keep an old snapshot for a mob that thawed out of view and froze again later.
+	 */
+	public static void tick() {
+		var level = Minecraft.getInstance().level;
+		if (level == null) {
+			SNAPS.clear();
+			return;
+		}
+		SNAPS.keySet().removeIf(id -> !(level.getEntity(id) instanceof LivingEntity e) || !frozen(e));
+	}
+
+	public static void clear() {
+		SNAPS.clear();
+	}
+
 	public static boolean frozen(LivingEntity e) {
 		return Benders.publicState(e).visual("water.frozen") != 0;
 	}
@@ -57,7 +74,6 @@ public final class FrozenPoses {
 		}
 		Snap snap = SNAPS.get(e.getId());
 		if (snap == null) {
-			if (SNAPS.size() > 256) SNAPS.clear();
 			var level = Minecraft.getInstance().level;
 			SNAPS.put(e.getId(), new Snap(level == null ? 0 : level.getGameTime(), s.ageInTicks, s.walkAnimationPos, s.walkAnimationSpeed,
 					s.bodyRot, s.yRot, s.xRot, s instanceof ArmedEntityRenderState a ? a.swingAnimation : 0f,

@@ -68,6 +68,7 @@ import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModParticles;
+import com.avatarbending.client.sound.ClientSounds;
 
 public class AvatarBendingClient implements ClientModInitializer {
 	@Override
@@ -78,6 +79,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			FightingInput.tick(mc);
 			PoseLayer.tick();
+			com.avatarbending.client.render.FrozenPoses.tick();
+			ClientSounds.tick();
 			ScooterRide.tick(mc);
 			BendingConfig.saveIfDirty();
 		});

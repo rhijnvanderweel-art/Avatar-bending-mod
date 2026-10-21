@@ -1,5 +1,6 @@
 package com.avatarbending.client.render;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -46,16 +47,21 @@ public final class BenderVisualsRenderer {
 		SHOCKWAVES.add(new Shockwave(pos, radius, life, level.getGameTime()));
 	}
 
+	/** The level the transient effects belong to (weak: a level left behind must not stay in memory through this). */
+	private static WeakReference<ClientLevel> lastLevel = new WeakReference<>(null);
+
 	public static void submit(PoseStack pose, SubmitNodeCollector collector) {
 		Minecraft mc = Minecraft.getInstance();
 		ClientLevel level = mc.level;
-		if (level == null) {
+		if (level == null) return;
+		// a new level (dimension change, another server): bolts, chunks and rings started in the old one are gone
+		if (lastLevel.get() != level) {
+			lastLevel = new WeakReference<>(level);
 			SHOCKWAVES.clear();
 			FireVisualsRenderer.clear();
 			EarthVisualsRenderer.clear();
 			WaterVisualsRenderer.clear();
 			AvatarVisuals.clear();
-			return;
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		Vec3 cam = mc.gameRenderer.mainCamera().position();

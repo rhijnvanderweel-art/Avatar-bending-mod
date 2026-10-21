@@ -139,20 +139,22 @@ public final class WaterVisualsRenderer {
 
 	/** Frost Barrage: the spikes floating around the bender's chest and head, all pointing where they look. */
 	private static void barrage(PoseStack pose, SubmitNodeCollector c, LivingEntity e, int n, boolean big, Vec3 cam, float pt, boolean self) {
-		float time = (float) (e.level().getGameTime() + pt);
+		double time = e.level().getGameTime() + (double) pt;
+		float spin = (float) (time % 3600.0);
+		float yaw = e.getViewYRot(pt);
 		Vec3 at = lerpPos(e, pt);
 		float size = big ? 1.9f : 1f;
-		EntityRenderState st = state(time);
+		EntityRenderState st = state(spin);
 		int light = EarthVisualsRenderer.lightAt(e.level(), at.add(0, 1, 0));
 		for (int i = 0; i < n; i++) {
-			Vec3 p = FrostBarrage.orbit(e, i, n, time, big).subtract(e.position()).add(at);
+			Vec3 p = FrostBarrage.orbit(e, i, n, time, big, yaw).subtract(e.position()).add(at);
 			if (self && p.distanceToSqr(e.getEyePosition(pt)) < 0.4) continue; // keep the view clear
 			Vec3 rel = p.subtract(cam);
 			pose.pushPose();
 			pose.translate(rel.x, rel.y, rel.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(-e.getViewYRot(pt)));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
 			WindModels.rotate(pose, Axis.XP.rotationDegrees(e.getViewXRot(pt)));
-			WindModels.rotate(pose, Axis.ZP.rotationDegrees((time * 4f + i * 50f) % 360f));
+			WindModels.rotate(pose, Axis.ZP.rotationDegrees((spin * 4f + i * 50f) % 360f));
 			float s = size * 0.55f;
 			pose.translate(0f, 0f, -0.6f * s);
 			pose.scale(s, s, s);

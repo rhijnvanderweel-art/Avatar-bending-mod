@@ -35,10 +35,14 @@ public final class ClientSounds {
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(h.value(), p, 1f));
 	}
 
-	/** Starts (or keeps) a loop that follows an entity; key identifies it so it can be stopped. */
+	/**
+	 * Starts (or keeps) a loop that follows an entity; key identifies it so it can be stopped. Callers call this every
+	 * tick while the loop is wanted, so a loop the sound engine dropped (sound reload, new audio device) starts again.
+	 */
 	public static void loop(String key, Entity entity, String soundId, float volume, float pitch) {
 		Loop existing = LOOPS.get(key);
-		if (existing != null && !existing.isStopped()) return;
+		if (alive(existing)) return;
+		if (existing != null) existing.end();
 		Holder<SoundEvent> h = ModSounds.get(soundId);
 		if (h == null) return;
 		Loop loop = new Loop(h.value(), entity, volume, pitch);
@@ -52,8 +56,21 @@ public final class ClientSounds {
 	}
 
 	public static boolean hasLoop(String key) {
-		Loop l = LOOPS.get(key);
-		return l != null && !l.isStopped();
+		return alive(LOOPS.get(key));
+	}
+
+	/** Playing for real: not stopped, its entity still there, and the sound engine still has it. */
+	private static boolean alive(Loop l) {
+		return l != null && !l.isStopped() && !l.ending && !l.entity.isRemoved() && Minecraft.getInstance().getSoundManager().isActive(l);
+	}
+
+	/** Once per client tick: forgets loops that ended (effect entities that are gone never call {@link #stopLoop}). */
+	public static void tick() {
+		LOOPS.values().removeIf(l -> {
+			if (alive(l)) return false;
+			l.end();
+			return true;
+		});
 	}
 
 	public static void stopAllLoops() {
@@ -84,6 +101,12 @@ public final class ClientSounds {
 
 		void end() {
 			ending = true;
+		}
+
+		/** Keeps running (and so keeps its place) while the mod volume is at 0, and is heard as soon as it goes up. */
+		@Override
+		public boolean canStartSilent() {
+			return true;
 		}
 
 		@Override
