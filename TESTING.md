@@ -450,7 +450,7 @@ Setup: creative world with cheats unless a step says survival. Most steps re-che
 - [ ] **Element change**: a firebender with the lightning bar selected gets `/element @s air`: the main bar is active and the air abilities work at once.
 - [ ] **Logout on a wave**: log out while riding a Crashing Wave, log back in: you stand on the ground below, no fall damage.
 - [ ] **Loop sounds**: set the Avatar Bending volume to 0, start a Twister, raise the volume while it runs: its roar is heard. Press F3+T during an Air Scooter ride: the scooter's sound comes back.
-- [ ] **Balance feel**: Fire Daggers and Stone Fists combos swing at a steady rhythm, each swing seen to its end; a hostile fire bender's daggers hurt about as much as a zombie on hard.
+- [ ] **Balance feel**: Fire Daggers and Stone Fists combos swing at a steady rhythm, each swing seen to its end; a hostile fire bender's dagger strikes hurt a little less than a zombie on hard (2.4, the third strike 3.9), but bending ignores armour.
 
 **2 players**
 
