@@ -785,7 +785,7 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
                     pads[(wx, wz)] = pads[(wx, wz)] + "+ground"
                 hc = top(gx, gz)
                 for y, s in lst:
-                    if "water" in s or "lava" in s:
+                    if s.split("[")[0] in ("minecraft:water", "minecraft:lava", "avatarbending:spirit_water"):
                         log(f"  ! {name}: ground part {tname} holds {s}")
                     yy = y - gl + hc
                     if 0 <= yy < Y:

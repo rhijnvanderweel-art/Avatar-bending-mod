@@ -996,7 +996,7 @@ TRIBE = [
     },
     {   # man: navy parka with light-blue trim, dark leather trousers
         "L": "#b57d55", "S": "#9a6541", "s": "#7f5134", "d": "#653e26", "i": "#2b558f", "b": "#20140d",
-        "1": "#4a3426", "2": "#2e1f16", "3": "#1e140d", "4": "#120b07", "v": "#7a5a48",
+        "1": "#4a3426", "2": "#2e1f16", "3": "#1e140d", "4": "#120b07", "v": "#5c4a42",
         "A": "#40609a", "B": "#2e4878", "C": "#22375d", "E": "#182847", "T": "#86b5df", "t": "#6898c9",
         "P": "#4a3a30", "p": "#352920",
     },
@@ -1040,7 +1040,7 @@ def tribe_head(s: Drawn, n: int) -> None:
             33222233
             43222234
             44322344""")
-        s.fill("head", lambda f, x, y, w, h: "12"[(x + y) % 2] if 2 <= x <= 5 else "2", faces=["top"])
+        s.fill("head", lambda f, x, y, w, h: "32122123"[x], faces=["top"])
         s.fill("head", lambda f, x, y, w, h: "3" if y < 4 else "d", faces=["bottom"])
         s.grid("hat", "front", """
             21122112
@@ -1071,7 +1071,7 @@ def tribe_head(s: Drawn, n: int) -> None:
             ...13...
             ...31...
             ...13...""")
-        s.fill("hat", lambda f, x, y, w, h: "12"[(x + y) % 2] if 2 <= x <= 5 else "2", faces=["top"])
+        s.fill("hat", lambda f, x, y, w, h: ("22112212" if y % 3 else "32122123")[x], faces=["top"])
     elif n == 1:  # shaved sides, a strip of hair over the top gathered into a wolf tail
         s.grid("head", "front", """
             vv1221vv
@@ -1080,8 +1080,8 @@ def tribe_head(s: Drawn, n: int) -> None:
             SbbSSbbS
             SeiSSieS
             SSSssSSS
-            SmSSSSmS
-            dSmmmmSd""")
+            SsSmmSsS
+            dSSSSSSd""")
         side = """
             vvvvvvvv
             vvvvvvvv
@@ -1105,17 +1105,8 @@ def tribe_head(s: Drawn, n: int) -> None:
         s.fill("head", lambda f, x, y, w, h: ("2112"[x - 2] if y % 3 else "2332"[x - 2]) if 2 <= x <= 5 else "v",
                faces=["top"])
         s.fill("head", lambda f, x, y, w, h: "d", faces=["bottom"])
-        s.grid("hat", "front", """
-            ..1121..
-            ........
-            ........
-            ........
-            ........
-            ........
-            ........
-            ........""")
         s.grid("hat", "back", """
-            ..2112..
+            ........
             ...12...
             ...zz...
             ...21...
@@ -1123,8 +1114,6 @@ def tribe_head(s: Drawn, n: int) -> None:
             ...32...
             ....3...
             ........""")
-        s.fill("hat", lambda f, x, y, w, h: ("1211"[x - 2] if y % 2 else "2121"[x - 2]) if 2 <= x <= 5 else None,
-               faces=["top"])
     else:  # grey hair, grey brows and a short grey beard under a fur-rimmed hood
         s.grid("head", "front", """
             21122112
@@ -1133,7 +1122,7 @@ def tribe_head(s: Drawn, n: int) -> None:
             SbbSSbbS
             SeiSSieS
             SrSssSrS
-            2313313S""".replace("2313313S", "23mmmm32") + """
+            S21mm12S
             22222222""")
         side = """
             21121122

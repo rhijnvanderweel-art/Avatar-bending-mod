@@ -38,8 +38,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
+import com.avatarbending.bender.SubElement;
 import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.npc.BenderNpc;
 import com.avatarbending.npc.EvilMeter;
@@ -212,6 +214,8 @@ final class WorldTest {
 		for (FakePlayer p : List.of(first, second)) {
 			ElementService.assign(p, Element.FIRE);
 			ElementService.max(p);
+			// /max teaches fire benders lightning too: a master who has not learned it yet is what Iroh is for
+			Benders.data(p).subElements().remove(SubElement.LIGHTNING);
 			EvilMeter.set(p, 0);
 			IrohDialogue.open(p, iroh);
 			IrohDialogue.choose(p, "lightning");

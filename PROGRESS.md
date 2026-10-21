@@ -555,3 +555,33 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - The bridge is part of Earth 3 (Rising Pillar keeps its name and slot); which one you get depends on where you look (decision 92).
+
+## Requests round 2 (Hama, Iroh, structures)
+
+**Done**
+
+- **Structures fit the land** (decision 101): the four overworld structures are no longer one big template on a flattened platform. They use our own structure type `avatarbending:parts`: each structure is a set of parts placed at their own height. Buildings sit at the median height of the ground under them; the ground beneath their floor is filled with the local soil, the ground above it is cut away, and around them it slopes back to the natural terrain within about 6 blocks (only natural ground is ever cut). Paths and the Water Tribe's ice wall follow the hills column by column. The volcano is filled underneath with its own rock so its flanks reach the ground. Sites where a building would stand on a steep slope or in water are skipped. `/place structure avatarbending:<name>` uses the same rules. STRUCTURES_PLACEHOLDER
+- **Hama** (decision 102) lives in her house: a waterbender with her own slim-armed skin who attacks every player she sees there (Water Whip, Crashing Wave, Frost Barrage, Tide Shield, Puppet Master, Disarm). She bloodbends without the full moon; Puppet Master drags her victim towards her, and she is worn out only briefly afterwards. She talks in chat (spotting you, at low health, defeated). Defeated, she drops **Hama's Key**.
+- **Hama's Locked Chest**: without the key the padlock rattles ("It's locked..."); with the key the key is used up, the lock opens with a sound and it becomes a normal chest with her loot (the bloodbending scroll and her things), opened for you at once. Broken, it drops nothing.
+- **Iroh** (decision 103) lives at his tea camp: a firebender with lightning and his own skin (Fireball, Flame Stream, Fire Daggers, Flame Guard as his defence, Lightning Strike). Right click: a dialogue with his portrait, letter by letter like Tui and La's, with three choices: a cup of tea (Regeneration for a few seconds and a word of advice, six different ones), ask about lightning, or goodbye. He gives his **lightning scroll** to a calm fire bender who mastered fire and does not know lightning yet, **once per Iroh** (for anyone after that he has given it away); otherwise he explains why not (not a fire bender, not a master yet, already knows it, or a troubled heart). If your evil meter is high he attacks you on sight instead (and he fights back against anyone who hits him); defeated, he drops the scroll if he still has it. The camp chest no longer has a scroll.
+- **Evil meter** (decision 104), per player, kept on death: killing a villager or trader +3, a peaceful tribe bender +4, someone's pet +2, another player +2, a golem +1, any other bender +1, Iroh +6 (Hama 0); it fades by 1 per game day. Below 5 Iroh is warm, from 5 wary (keeps his scroll), from 10 hostile. `/bending debug evil [set <n>]` shows or sets it.
+- **Peaceful Water Tribe benders** (decision 106): six live in the Northern Water Tribe with their own skins. They stay in town, never despawn (also on Peaceful), greet you when you right click them and only fight a player who attacks one of them; then the tribe benders around join in. Golems and other mobs leave them and Iroh alone.
+- **The Fire Temple's sun shaft** (decision 105): a hidden shaft runs from the main room's ceiling straight up through the temple, closed at the top by glass inside a golden ornament, so no hole shows from outside. Nine **sun lenses** (golden glass) close the ceiling over the mat; around noon a beam of warm sunlight falls through them onto the mat (fading in and out about an hour either side of noon, weaker in rain, only while the lenses see the sky), with motes drifting down it and now and then a soft shimmer.
+- **Skins**: SKINS_PLACEHOLDER
+- **Water Tribe palace**: PALACE_PLACEHOLDER
+- **Sounds** (8 new, synthesized): Hama's, Iroh's and the tribe's voices (a short murmur with every chat line), tea pouring, Iroh handing over the scroll, the padlock rattling, the lock opening, the sunbeam's shimmer.
+- **CI**: the smoke test now generates and places all four structures for real on the test server (far away, site checks off) and checks their key blocks and residents (the 9 sun lenses and a clear shaft from the sky to the mat, Tui and La, the tribe, Hama, her chest, Iroh), then tries Hama's key on her chest, Iroh's one scroll with two fake players, and the evil meter.
+
+**Animations:** no new animations; Hama, Iroh and the tribe use the existing water, bloodbending, fire and lightning animations — implemented, not visually verified.
+
+**Sounds:** the eight above — implemented, not heard.
+
+**Not done / known issues**
+
+- None of the new structures has been seen in a generated world yet (reviewed in rendered previews; the CI test places them on a real server).
+- Hama, Iroh and the tribe stay on Peaceful (they belong to their homes), so Hama still fights there.
+
+**Deviations**
+
+- Hama bloodbends without the full moon (her mastery); players still need it.
+- The evil meter has no HUD; Iroh's greeting and the debug command show it.
