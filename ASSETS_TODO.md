@@ -131,6 +131,13 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg` | A locked chest tried: wood knocks and an iron padlock rattles |
+| `src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg` | A key turns with two clicks, the padlock clunks open and drops, the lid creaks |
+| `src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg` | Noon light in the Fire Temple: a soft, warm shimmer of high bells |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png` | 16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element) |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png` | 16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png` | 16x16 Hama's locked chest, sides and back, with a ring handle |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png` | 16x16 Hama's locked chest, lid seen from above |
 | `src/main/resources/assets/avatarbending/textures/block/meditation_mat.png` | 16x16 Meditation mat in the Fire Temple |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png` | 16x16 Spirit World grass, side |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png` | 16x16 Spirit World grass, top |
@@ -139,6 +146,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png` | 16x16 Spirit oasis stone (indestructible moon-white stone) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_stone.png` | 16x16 Spirit World stone |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_water.png` | 16x256 spirit oasis water, 16 animated frames (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/sun_lens.png` | 16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame |
 
 ### Bloodbending
 
@@ -196,6 +204,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png` | 64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs |
 | `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
+| `src/main/resources/assets/avatarbending/textures/misc/sun_beam.png` | 16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically) |
 
 ### Element symbols
 
@@ -294,8 +303,12 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png` | Spawn egg of the fire bender |
 | `src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png` | Spawn egg of the fire nation soldier |
 | `src/main/resources/assets/avatarbending/textures/item/firebending_scroll.png` | Firebending scroll icon |
+| `src/main/resources/assets/avatarbending/textures/item/hama_spawn_egg.png` | Spawn egg of Hama |
+| `src/main/resources/assets/avatarbending/textures/item/hamas_key.png` | Hama's key: old iron key with a blue and white charm (opens her locked chest) |
+| `src/main/resources/assets/avatarbending/textures/item/iroh_spawn_egg.png` | Spawn egg of Iroh |
 | `src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png` | Lightning scroll icon |
 | `src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png` | Spawn egg of the water bender |
+| `src/main/resources/assets/avatarbending/textures/item/water_tribe_bender_spawn_egg.png` | Spawn egg of Water Tribe bender |
 | `src/main/resources/assets/avatarbending/textures/item/waterskin.png` | Waterskin (empty) icon |
 | `src/main/resources/assets/avatarbending/textures/item/waterskin_full.png` | Waterskin (full) icon |
 | `src/main/resources/assets/avatarbending/textures/item/wind_staff.png` | Wind staff flat icon (inventory, hotbar, ground) |
@@ -336,7 +349,12 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/npc/hama_voice.ogg` | Hama speaks: a dry, creaky murmur of an old woman, falling at the end |
+| `src/main/resources/assets/avatarbending/sounds/npc/iroh_voice.ogg` | Iroh speaks: a warm, low, amused 'hm-hm' |
 | `src/main/resources/assets/avatarbending/sounds/npc/notice.ogg` | A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance |
+| `src/main/resources/assets/avatarbending/sounds/npc/scroll_gift.ogg` | Iroh hands over a scroll: paper rustle and a warm low chime |
+| `src/main/resources/assets/avatarbending/sounds/npc/tea_pour.ogg` | Tea poured into a cup: a thin stream with bubbles, then a soft clink of the cup |
+| `src/main/resources/assets/avatarbending/sounds/npc/tribe_voice.ogg` | A Water Tribe bender speaks: a short, friendly call |
 
 ### NPC skins
 
@@ -351,9 +369,14 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/npc/fire_0.png` | Hostile bender skin fire_0 (64x64 player layout) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/fire_1.png` | Hostile bender skin fire_1 (64x64 player layout) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/fire_2.png` | Hostile bender skin fire_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/hama_0.png` | Hama: old waterbender in a plum robe, silver bun with a hair stick (SLIM model, 3px arms); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/iroh_0.png` | Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model); 64x64 player layout, both layers |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png` | Hostile bender skin soldier_0 (64x64 player layout) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_1.png` | Hostile bender skin soldier_1 (64x64 player layout) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_2.png` | Hostile bender skin soldier_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/tribe_0.png` | Northern Water Tribe villager, young woman with a braid (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/tribe_1.png` | Northern Water Tribe villager, man with a wolf tail (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/tribe_2.png` | Northern Water Tribe villager, elder in a fur hood (wide model); 64x64 player layout, both layers |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/water_0.png` | Hostile bender skin water_0 (64x64 player layout) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/water_1.png` | Hostile bender skin water_1 (64x64 player layout) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/water_2.png` | Hostile bender skin water_2 (64x64 player layout) |
@@ -408,6 +431,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/hama.png` | 48x48 dialogue portrait of Hama (head and shoulders, transparent) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/iroh.png` | 48x48 dialogue portrait of Iroh (head and shoulders, transparent) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png` | 40x20 nine-slice button (disabled) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_hover.png` | 40x20 nine-slice button (hover) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_normal.png` | 40x20 nine-slice button (normal) |
