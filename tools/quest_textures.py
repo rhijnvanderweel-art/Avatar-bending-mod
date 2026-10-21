@@ -29,47 +29,61 @@ def _px(img, x, y, c):
 
 # ---------------------------------------------------------------- Hama's key
 
+def outline_outside(img: Image.Image, color) -> Image.Image:
+    """A 1px outline round the shape, but not inside its holes (the key's ring stays open)."""
+    w, h = img.size
+    src = img.load()
+    outside, todo = set(), [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in outside or not (0 <= x < w and 0 <= y < h) or src[x, y][3]:
+            continue
+        outside.add((x, y))
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    out = img.copy()
+    for (x, y) in outside:
+        if any(0 <= x + dx < w and 0 <= y + dy < h and src[x + dx, y + dy][3]
+               for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            out.putpixel((x, y), color)
+    return out
+
+
 def hamas_key() -> Image.Image:
-    """16x16: a heavy old key lying diagonally (ring at the top left, bit at the bottom right) with a cord, a blue
-    bead and a small white tassel hanging from the ring."""
+    """16x16: a heavy old iron key lying diagonally (ring at the top left, bit at the bottom right) with a cord, a
+    blue bead and a small white tassel hanging from the ring."""
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    cx, cy = 4.5, 4.5
-    for y in range(16):
-        for x in range(16):
-            px, py = x + 0.5, y + 0.5
-            d = math.hypot(px - cx, py - cy)
-            if 1.45 <= d <= 3.55:  # the ring (bow)
-                ang = math.atan2(py - cy, px - cx)
-                lit = -math.cos(ang + math.pi / 4)  # lit from the top left
-                c = IRON[5] if lit > 0.6 else IRON[4] if lit > 0.1 else IRON[3] if lit > -0.5 else IRON[2]
-                _px(img, x, y, c)
-    # the shaft from the ring down to the bit, two pixels wide: the upper-left edge lit
-    for i in range(7):
-        x, y = 7 + i, 7 + i
-        _px(img, x, y, IRON[4] if i % 3 else IRON[5])
-        _px(img, x - 1, y, IRON[4])
-        _px(img, x, y - 1, IRON[2])
-    # the collar where the shaft meets the ring
-    for (x, y) in ((6, 7), (7, 6), (7, 8), (8, 7)):
-        _px(img, x, y, IRON[3])
-    # the bit: two teeth sticking out to the lower left near the end
-    for (x, y, c) in ((10, 12, IRON[3]), (9, 13, IRON[2]), (10, 13, IRON[3]), (12, 14, IRON[3]), (11, 15, IRON[2]),
-                      (12, 15, IRON[2]), (11, 14, IRON[2])):
+    # the ring (bow): two pixels thick round a 3x3 hole, lit from the top left
+    for y in range(1, 8):
+        for x in range(1, 8):
+            d = math.hypot(x - 4, y - 4)
+            if d > 3.3 or (abs(x - 4) <= 1 and abs(y - 4) <= 1):
+                continue
+            lit = -((x - 4) + (y - 4)) / (d * math.sqrt(2))
+            inner = d < 2.3
+            k = 5 if lit > 0.55 else 4 if lit > 0 else 3 if lit > -0.6 else 2
+            _px(img, x, y, IRON[k - 1 if inner and k > 2 else k])
+    # the collar and the shank running down to the bit
+    for (x, y, k) in ((7, 8, 3), (8, 7, 4), (8, 8, 3), (6, 9, 2), (9, 6, 4)):
+        _px(img, x, y, IRON[k])
+    for i in range(9, 14):
+        _px(img, i, i, IRON[3])
+        _px(img, i, i - 1, IRON[4] if i % 2 else IRON[5])
+        _px(img, i - 1, i, IRON[2])
+    # the bit: a flag with two teeth on the lower-left side of the shank's end
+    for (x, y, k) in ((10, 12, 3), (9, 13, 2), (10, 13, 2), (11, 14, 2), (12, 14, 3), (11, 15, 1), (13, 14, 2)):
+        _px(img, x, y, IRON[k])
+    # age: rust
+    for (x, y, c) in ((6, 2, RUST[0]), (2, 6, RUST[1]), (11, 10, RUST[1]), (10, 13, RUST[0])):
         _px(img, x, y, c)
-    # age: a few rust spots
-    for (x, y) in ((2, 6), (9, 10), (12, 13)):
-        _px(img, x, y, RUST[1])
-    _px(img, 6, 2, RUST[0])
-    # the charm: a cord from the ring, a blue bead, a white tassel with a blue band
-    for (x, y) in ((2, 8), (2, 9)):
-        _px(img, x, y, "#7a5a3a")
-    for (x, y, c) in ((1, 10, "#3f7fd0"), (2, 10, "#8cc4f2"), (1, 11, "#24508f"), (2, 11, "#3f7fd0")):
+    # the charm: a cord from the ring, a blue bead, a white tassel bound with blue
+    for (x, y, c) in ((2, 7, "#8a6a44"), (2, 8, "#6e5034"),
+                      (1, 9, "#3f7fd0"), (2, 9, "#9fd0f6"), (1, 10, "#24508f"), (2, 10, "#3f7fd0"),
+                      (1, 11, "#2d64b0"), (2, 11, "#2d64b0"),
+                      (1, 12, "#f4f3ef"), (2, 12, "#dcdad4"), (0, 13, "#f4f3ef"), (1, 13, "#e8e6e0"),
+                      (2, 13, "#f4f3ef"), (3, 13, "#cfccc4"), (0, 14, "#dcdad4"), (2, 14, "#e8e6e0"),
+                      (3, 14, "#cfccc4")):
         _px(img, x, y, c)
-    for (x, y, c) in ((1, 12, "#2d64b0"), (2, 12, "#2d64b0"), (1, 13, "#f2f2ee"), (2, 13, "#dcdad4"),
-                      (0, 14, "#f2f2ee"), (1, 14, "#cfccc4"), (2, 14, "#f2f2ee"), (3, 14, "#dcdad4"),
-                      (1, 15, "#dcdad4"), (3, 15, "#cfccc4")):
-        _px(img, x, y, c)
-    return outline(img, hexc("#141217"))
+    return outline_outside(img, hexc("#141217"))
 
 
 # ---------------------------------------------------------------- Hama's chest
