@@ -1,5 +1,5 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 1: right slash. The rear hip loads with the right blade cocked high over the shoulder, then the torso whips round and the blade cuts down and across through the centre ('hit'), following through low on the left.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 1: right slash. The rear hip loads with the right blade cocked high over the shoulder, then the torso whips round and the blade cuts diagonally down through the centre ('hit'), following through low on the left.",
   "length": 9,
   "layer": "overlay",
   "attach_arms": true,
@@ -67,25 +67,25 @@
       {
         "t": 0,
         "rot": [
-          -110,
-          -28,
+          -102,
+          -27,
           8
         ]
       },
       {
         "t": 2.5,
         "rot": [
-          -126,
-          53,
-          20
+          -144,
+          40,
+          15
         ],
         "ease": "ease_out_quad"
       },
       {
         "t": 4,
         "rot": [
-          -82,
-          -9,
+          -87,
+          -5,
           0
         ],
         "ease": "ease_in_quad"
@@ -93,8 +93,8 @@
       {
         "t": 5.5,
         "rot": [
-          -55,
-          -19,
+          -50,
+          -25,
           -10
         ],
         "ease": "ease_out_quad"
@@ -102,8 +102,8 @@
       {
         "t": 9,
         "rot": [
-          -110,
-          -28,
+          -102,
+          -27,
           8
         ],
         "ease": "ease_in_out_quad"
@@ -113,25 +113,25 @@
       {
         "t": 0,
         "rot": [
-          -102,
-          -4,
+          -100,
+          -3,
           -6
         ]
       },
       {
         "t": 2.5,
         "rot": [
-          -109,
-          -33,
-          -6
+          -104,
+          -18,
+          -8
         ],
         "ease": "ease_out_quad"
       },
       {
         "t": 4,
         "rot": [
-          -103,
-          31,
+          -99,
+          29,
           -10
         ],
         "ease": "ease_in_quad"
@@ -139,8 +139,8 @@
       {
         "t": 5.5,
         "rot": [
-          -98,
-          47,
+          -97,
+          44,
           -10
         ],
         "ease": "ease_out_quad"
@@ -148,8 +148,8 @@
       {
         "t": 9,
         "rot": [
-          -102,
-          -4,
+          -100,
+          -3,
           -6
         ],
         "ease": "ease_in_out_quad"

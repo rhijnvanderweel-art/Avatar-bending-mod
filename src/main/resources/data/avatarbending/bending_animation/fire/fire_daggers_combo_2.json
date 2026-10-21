@@ -1,5 +1,5 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 2: left slash. The left blade is cocked high over the shoulder, then the torso turns back and the blade cuts down and across the other way ('hit'), following through low on the right.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers 2: left slash. The left blade is cocked high over the shoulder, then the torso turns back and the blade cuts diagonally down the other way ('hit'), following through low on the right.",
   "length": 9,
   "layer": "overlay",
   "attach_arms": true,
@@ -30,7 +30,7 @@
         "t": 2.5,
         "rot": [
           2,
-          -12,
+          -10,
           0
         ],
         "ease": "ease_out_quad"
@@ -39,7 +39,7 @@
         "t": 4,
         "rot": [
           8,
-          30,
+          36,
           0
         ],
         "ease": "ease_in_quad"
@@ -48,7 +48,7 @@
         "t": 5.5,
         "rot": [
           12,
-          46,
+          50,
           0
         ],
         "ease": "ease_out_quad"
@@ -67,16 +67,16 @@
       {
         "t": 0,
         "rot": [
-          -110,
-          -28,
+          -102,
+          -27,
           8
         ]
       },
       {
         "t": 2.5,
         "rot": [
-          -113,
-          -5,
+          -101,
+          -10,
           8
         ],
         "ease": "ease_out_quad"
@@ -84,8 +84,8 @@
       {
         "t": 4,
         "rot": [
-          -102,
-          -43,
+          -97,
+          -44,
           10
         ],
         "ease": "ease_in_quad"
@@ -93,8 +93,8 @@
       {
         "t": 5.5,
         "rot": [
-          -99,
-          -47,
+          -95,
+          -56,
           10
         ],
         "ease": "ease_out_quad"
@@ -102,8 +102,8 @@
       {
         "t": 9,
         "rot": [
-          -110,
-          -28,
+          -102,
+          -27,
           8
         ],
         "ease": "ease_in_out_quad"
@@ -113,25 +113,25 @@
       {
         "t": 0,
         "rot": [
-          -102,
-          -4,
+          -100,
+          -3,
           -6
         ]
       },
       {
         "t": 2.5,
         "rot": [
-          -129,
-          -91,
-          -20
+          -150,
+          -87,
+          -15
         ],
         "ease": "ease_out_quad"
       },
       {
         "t": 4,
         "rot": [
-          -81,
-          -10,
+          -87,
+          -18,
           0
         ],
         "ease": "ease_in_quad"
@@ -139,8 +139,8 @@
       {
         "t": 5.5,
         "rot": [
-          -54,
-          10,
+          -45,
+          11,
           10
         ],
         "ease": "ease_out_quad"
@@ -148,8 +148,8 @@
       {
         "t": 9,
         "rot": [
-          -102,
-          -4,
+          -100,
+          -3,
           -6
         ],
         "ease": "ease_in_out_quad"
@@ -177,7 +177,7 @@
           4
         ],
         "pos": [
-          -0.09,
+          -0.07,
           -0.01,
           0.41
         ],
@@ -191,9 +191,9 @@
           4
         ],
         "pos": [
-          0.84,
+          0.98,
           -0.12,
-          1.45
+          1.35
         ],
         "ease": "ease_in_quad"
       },
@@ -205,9 +205,9 @@
           4
         ],
         "pos": [
-          1.79,
+          1.91,
           -0.26,
-          1.73
+          1.6
         ],
         "ease": "ease_out_quad"
       },
@@ -248,7 +248,7 @@
           -3
         ],
         "pos": [
-          -0.09,
+          -0.07,
           -0.01,
           0.41
         ],
@@ -262,9 +262,9 @@
           -3
         ],
         "pos": [
-          0.84,
+          0.98,
           -0.12,
-          1.45
+          1.35
         ],
         "ease": "ease_in_quad"
       },
@@ -276,9 +276,9 @@
           -3
         ],
         "pos": [
-          1.79,
+          1.91,
           -0.26,
-          1.73
+          1.6
         ],
         "ease": "ease_out_quad"
       },

@@ -1,5 +1,5 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers guard (loop): a fighter's guard, left side forward, the fists up in front of the chin with the fire blades pointing forward at the opponent, bouncing lightly on the balls of the feet.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers guard (loop): a fighter's guard, left side forward, the lead fist out in front and the rear fist under the chin, both fire blades pointing forward at the opponent, bouncing lightly on the balls of the feet.",
   "length": 16,
   "layer": "upper",
   "attach_arms": true,
@@ -44,16 +44,16 @@
       {
         "t": 0,
         "rot": [
-          -110,
-          -28,
+          -102,
+          -27,
           8
         ]
       },
       {
         "t": 8,
         "rot": [
-          -107,
-          -26,
+          -99,
+          -25,
           10
         ],
         "ease": "ease_in_out_sine"
@@ -61,8 +61,8 @@
       {
         "t": 16,
         "rot": [
-          -110,
-          -28,
+          -102,
+          -27,
           8
         ],
         "ease": "ease_in_out_sine"
@@ -72,15 +72,15 @@
       {
         "t": 0,
         "rot": [
-          -102,
-          -4,
+          -100,
+          -3,
           -6
         ]
       },
       {
         "t": 8,
         "rot": [
-          -99,
+          -97,
           -2,
           -8
         ],
@@ -89,8 +89,8 @@
       {
         "t": 16,
         "rot": [
-          -102,
-          -4,
+          -100,
+          -3,
           -6
         ],
         "ease": "ease_in_out_sine"

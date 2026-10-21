@@ -123,12 +123,12 @@ def timeline(frames, bones=("body", "right_arm", "left_arm", "right_leg", "left_
 D_ADD = ["body", "right_leg", "left_leg"]
 D_RL = [9, 8, 4]       # rear (right) leg back, toes out
 D_LL = [-12, 4, -3]    # lead (left) leg forward
-GUARD = dpose([5, 16, 0], [-110, -28, 8], [-102, -4, -6], D_RL, D_LL)
-GUARD_B = dpose([7, 14, 0], [-107, -26, 10], [-99, -2, -8], D_RL, D_LL, root=(0, 0.5, 0))
+GUARD = dpose([5, 16, 0], [-102, -27, 8], [-100, -3, -6], D_RL, D_LL)
+GUARD_B = dpose([7, 14, 0], [-99, -25, 10], [-97, -2, -8], D_RL, D_LL, root=(0, 0.5, 0))
 REST = dpose([0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0])
 
 def fire_daggers():
-    write("fire/fire_daggers_loop", "Fire Daggers guard (loop): a fighter's guard, left side forward, the fists up in front of the chin with the fire blades pointing forward at the opponent, bouncing lightly on the balls of the feet.", 16, "upper",
+    write("fire/fire_daggers_loop", "Fire Daggers guard (loop): a fighter's guard, left side forward, the lead fist out in front and the rear fist under the chin, both fire blades pointing forward at the opponent, bouncing lightly on the balls of the feet.", 16, "upper",
         timeline([(0, GUARD, None), (8, GUARD_B, "ease_in_out_sine"), (16, GUARD, "ease_in_out_sine")]),
         loop=True, blend_in=3, blend_out=4, additive=D_ADD)
     flick = dpose([0, 0, 0], [14, 0, 26], [14, 0, -26], [0, 0, 0], [0, 0, 0])
@@ -139,28 +139,28 @@ def fire_daggers():
     write("fire/fire_daggers_end", "Fire Daggers off: the arms flick out and down, snuffing the blades.", 8, "upper",
         timeline([(0, GUARD, None), (3, snuff, "ease_out_quad"), (8, REST, "ease_in_out_quad")]),
         blend_in=1, blend_out=3, additive=D_ADD, cues={"start": "fire.daggers_off"})
-    # 1: right slash (rear hand): load the rear hip with the blade cocked high over the right shoulder, then the torso
-    # whips round to the left and the blade cuts down and across through the centre line ('hit'), following through low
-    # on the left
-    wind = dpose([2, 36, 0], [-126, 53, 20], [-109, -33, -6], [12, 8, 4], [-8, 4, -3], root=(0, 0, 0.6))
-    cut = dpose([8, -14, 0], [-82, -9, 0], [-103, 31, -10], [16, 6, 4], [-14, 4, -3], root=(0, 0.3, -1.2))
-    follow = dpose([12, -32, 0], [-55, -19, -10], [-98, 47, -10], [16, 6, 4], [-14, 4, -3], root=(0, 0.3, -1.2))
-    write("fire/fire_daggers_combo_1", "Fire Daggers 1: right slash. The rear hip loads with the right blade cocked high over the shoulder, then the torso whips round and the blade cuts down and across through the centre ('hit'), following through low on the left.", 9, "overlay",
+    # 1: right slash (rear hand): the rear hip loads with the right blade cocked high over the shoulder and the lead fist
+    # pulled in to the chin, then the torso whips round to the left and the blade cuts diagonally down through the centre
+    # line ('hit'), following through low on the left
+    wind = dpose([2, 36, 0], [-144, 40, 15], [-104, -18, -8], [12, 8, 4], [-8, 4, -3], root=(0, 0, 0.6))
+    cut = dpose([8, -14, 0], [-87, -5, 0], [-99, 29, -10], [16, 6, 4], [-14, 4, -3], root=(0, 0.3, -1.2))
+    follow = dpose([12, -32, 0], [-50, -25, -10], [-97, 44, -10], [16, 6, 4], [-14, 4, -3], root=(0, 0.3, -1.2))
+    write("fire/fire_daggers_combo_1", "Fire Daggers 1: right slash. The rear hip loads with the right blade cocked high over the shoulder, then the torso whips round and the blade cuts diagonally down through the centre ('hit'), following through low on the left.", 9, "overlay",
         timeline([(0, GUARD, None), (2.5, wind, "ease_out_quad"), (4, cut, "ease_in_quad"), (5.5, follow, "ease_out_quad"), (9, GUARD, "ease_in_out_quad")]),
         blend_in=1, blend_out=3, additive=D_ADD, events={"hit": 4}, cues={"hit": "fire.dagger_swing"})
     # 2: left slash (lead hand): the mirror image, the torso turning back to the right into the cut
-    wind = dpose([2, -12, 0], [-113, -5, 8], [-129, -91, -20], [8, 8, 4], [-6, 4, -3], root=(0, 0, 0.6))
-    cut = dpose([8, 30, 0], [-102, -43, 10], [-81, -10, 0], [12, 8, 4], [-16, 8, -3], root=(0, 0.3, -1.2))
-    follow = dpose([12, 46, 0], [-99, -47, 10], [-54, 10, 10], [12, 8, 4], [-16, 8, -3], root=(0, 0.3, -1.2))
-    write("fire/fire_daggers_combo_2", "Fire Daggers 2: left slash. The left blade is cocked high over the shoulder, then the torso turns back and the blade cuts down and across the other way ('hit'), following through low on the right.", 9, "overlay",
+    wind = dpose([2, -10, 0], [-101, -10, 8], [-150, -87, -15], [8, 8, 4], [-6, 4, -3], root=(0, 0, 0.6))
+    cut = dpose([8, 36, 0], [-97, -44, 10], [-87, -18, 0], [12, 8, 4], [-16, 8, -3], root=(0, 0.3, -1.2))
+    follow = dpose([12, 50, 0], [-95, -56, 10], [-45, 11, 10], [12, 8, 4], [-16, 8, -3], root=(0, 0.3, -1.2))
+    write("fire/fire_daggers_combo_2", "Fire Daggers 2: left slash. The left blade is cocked high over the shoulder, then the torso turns back and the blade cuts diagonally down the other way ('hit'), following through low on the right.", 9, "overlay",
         timeline([(0, GUARD, None), (2.5, wind, "ease_out_quad"), (4, cut, "ease_in_quad"), (5.5, follow, "ease_out_quad"), (9, GUARD, "ease_in_out_quad")]),
         blend_in=1, blend_out=3, additive=D_ADD, events={"hit": 4}, cues={"hit": "fire.dagger_swing"})
-    # 3: double thrust: square up and draw both blades back to the hips with the weight on the rear leg, then a lunge
+    # 3: double thrust: square up and draw both blades back past the hips with the weight on the rear leg, then a lunge
     # off the rear leg drives both blades straight forward ('hit'), held for a moment before the guard comes back
-    chamber = dpose([-2, 2, 0], [12, 1, 10], [14, -5, -10], [6, 8, 4], [-22, 4, -3], root=(0, 0.5, 1.2))
+    chamber = dpose([-2, 2, 0], [25, -3, 12], [27, -1, -12], [6, 8, 4], [-22, 4, -3], root=(0, 0.5, 1.2))
     thrust = dpose([14, 0, 0], [-85, -12, 0], [-85, 12, 0], [26, 8, 4], [-34, 4, -3], root=(0, 0.8, -3), rp=(0, 0, -1.5), lp=(0, 0, -1.5))
     hold = dpose([15, 0, 0], [-87, -12, 0], [-87, 12, 0], [26, 8, 4], [-34, 4, -3], root=(0, 0.8, -3), rp=(0, 0, -1.5), lp=(0, 0, -1.5))
-    write("fire/fire_daggers_combo_3", "Fire Daggers 3: double thrust (finisher). The bender squares up and draws both blades back to the hips, then lunges off the rear leg and drives both straight forward ('hit').", 13, "overlay",
+    write("fire/fire_daggers_combo_3", "Fire Daggers 3: double thrust (finisher). The bender squares up and draws both blades back past the hips, then lunges off the rear leg and drives both straight forward ('hit').", 13, "overlay",
         timeline([(0, GUARD, None), (3.5, chamber, "ease_out_quad"), (6, thrust, "ease_out_expo"), (8, hold, "linear"), (13, GUARD, "ease_in_out_quad")]),
         blend_in=1, blend_out=3, additive=D_ADD, events={"hit": 6}, cues={"hit": "fire.dagger_finisher"})
 
