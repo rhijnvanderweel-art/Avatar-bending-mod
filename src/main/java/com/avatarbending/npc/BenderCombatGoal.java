@@ -136,6 +136,12 @@ public class BenderCombatGoal extends Goal {
 		move(target, d, see);
 	}
 
+	/** What the NPC is doing, for the gameplay test's log. */
+	String state() {
+		return "move=" + (current == null ? "-" : current.def().id() + "@" + currentTicks) + " toggle="
+				+ (toggle == null ? "-" : toggle.def().id()) + " pause=" + pause + " lostSight=" + lostSight;
+	}
+
 	/** After the entity moved: face the aim again, so abilities that tick at the end of the server tick hit where it aims. */
 	void reaim() {
 		LivingEntity target = target();
@@ -200,7 +206,7 @@ public class BenderCombatGoal extends Goal {
 			AbilityRunner.npcInput(bender, m.def(), InputAction.LEFT_RELEASE);
 			leftHeld = false;
 		}
-		if (--strikeIn <= 0 && see && d <= m.maxRange() && current == null) {
+		if (--strikeIn <= 0 && see && d <= m.maxRange() + target.getBbWidth() * 0.5 && current == null) {
 			NpcAim.face(npc, chest(target));
 			AbilityRunner.npcInput(bender, m.def(), InputAction.LEFT_PRESS);
 			leftHeld = true;
@@ -317,13 +323,15 @@ public class BenderCombatGoal extends Goal {
 		// charging, defending and aiming the boulder at the target happen standing still
 		boolean rooted = current != null && (current.use() == NpcMoves.Use.CHARGE || current.use() == NpcMoves.Use.TAP_THEN_CLICK
 				|| current.role() == NpcMoves.Role.DEFENSE);
-		double want = toggle != null ? toggle.engage() : cfg().d("npc.preferredDistance");
+		// distances are centre to centre: in close combat a bigger target is reached from further away
+		double want = toggle != null ? toggle.engage() + target.getBbWidth() * 0.5 : cfg().d("npc.preferredDistance");
 		if (!see || d > want + 8) {
 			if (!rooted && (npc.tickCount % 10 == 0 || npc.getNavigation().isDone())) npc.getNavigation().moveTo(target, 1.0);
 			return;
 		}
 		npc.getNavigation().stop();
-		float forward = d > want + 1.2 ? 0.6f : d < want - 1.5 ? -0.5f : 0f;
+		// with a close-combat move out it closes in to within its strike reach (stopping short of it, it never swings)
+		float forward = d > want + (toggle != null ? 0.3 : 1.2) ? 0.6f : d < want - 1.5 ? -0.5f : 0f;
 		if (--strafeTicks <= 0) {
 			strafeDir = npc.getRandom().nextBoolean() ? 1f : -1f;
 			strafeTicks = 30 + npc.getRandom().nextInt(50);

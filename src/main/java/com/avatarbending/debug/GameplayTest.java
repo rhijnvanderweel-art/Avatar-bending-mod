@@ -181,11 +181,17 @@ final class GameplayTest {
 		float[] dealt = new float[variants.length];
 		// every second: note the damage, heal both (nobody dies), keep the target set
 		for (int t = 20; t <= 600; t += 20) {
+			boolean report = t % 100 == 0;
 			later(t, "fight bookkeeping", () -> {
 				for (int i = 0; i < npcs.size(); i++) {
 					Mob g = golems.get(i);
 					BenderNpc n = npcs.get(i);
 					dealt[i] += g.getMaxHealth() - g.getHealth();
+					if (report) {
+						AvatarBending.LOGGER.info("Gameplay test: {} at {} blocks, {} stamina, {} dealt so far, {}", variants[i].entityId(),
+								String.format(java.util.Locale.ROOT, "%.1f", n.distanceTo(g)), Math.round(n.bender().runtime().stamina()),
+								dealt[i], n.combatState());
+					}
 					g.setHealth(g.getMaxHealth());
 					n.setHealth(n.getMaxHealth());
 					if (n.getTarget() != g) n.setTarget(g);
@@ -214,6 +220,8 @@ final class GameplayTest {
 		final BlockPos home;
 		final List<Run> runs;
 		int next;
+		/** Damage the golem took during the current run. */
+		float dealt;
 
 		Lane(BenderNpc caster, Mob golem, BlockPos home, List<Run> runs) {
 			this.caster = caster;
@@ -274,6 +282,7 @@ final class GameplayTest {
 		lane.caster.setDeltaMovement(Vec3.ZERO);
 		lane.caster.setHealth(lane.caster.getMaxHealth());
 		lane.golem.setHealth(lane.golem.getMaxHealth());
+		lane.dealt = 0;
 		NpcAim.face(lane.caster, lane.golem.position().add(0, 1.2, 0));
 		String name = run.def.id() + (run.fullMoon ? " (full moon)" : run.noon ? " (noon)" : "");
 		ActiveAbility a = AbilityRunner.forceStart(lane.caster.bender(), run.def, false, run.fullMoon, run.noon);
@@ -325,6 +334,7 @@ final class GameplayTest {
 	private void watch(Lane lane, ActiveAbility a, String name, int waited) {
 		later(5, name + " watch", () -> {
 			lane.caster.setHealth(lane.caster.getMaxHealth());
+			lane.dealt += lane.golem.getMaxHealth() - lane.golem.getHealth();
 			lane.golem.setHealth(lane.golem.getMaxHealth());
 			if (!a.ended() && waited < ABILITY_TIMEOUT) {
 				watch(lane, a, name, waited + 5);
@@ -334,7 +344,12 @@ final class GameplayTest {
 				problems.add(name + " was still running after " + ABILITY_TIMEOUT / 20 + " s");
 				a.finish(EndReason.DEBUG);
 			}
-			later(30, "next ability", () -> nextRun(lane));
+			// projectiles and waves still on their way land in the gap before the next run
+			later(30, "next ability", () -> {
+				lane.dealt += lane.golem.getMaxHealth() - lane.golem.getHealth();
+				AvatarBending.LOGGER.info("Gameplay test: {} ran {} ticks, dealt {}", name, waited, lane.dealt);
+				nextRun(lane);
+			});
 		});
 	}
 

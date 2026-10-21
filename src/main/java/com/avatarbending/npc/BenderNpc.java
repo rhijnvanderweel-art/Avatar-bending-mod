@@ -117,6 +117,11 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		return super.finalizeSpawn(level, difficulty, reason, groupData);
 	}
 
+	/** What the combat AI is doing (the gameplay test logs it). */
+	public String combatState() {
+		return combat == null ? "no combat goal" : combat.state();
+	}
+
 	@Override
 	public void tick() {
 		super.tick();

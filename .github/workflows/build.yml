@@ -43,7 +43,7 @@ jobs:
           # never pause the empty server (the gameplay test runs for minutes with no player), no watchdog
           printf "pause-when-empty-seconds=0\nmax-tick-time=-1\nonline-mode=false\n" > run/server.properties
           AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
-          grep -E "SMOKE TEST|Smoke test|Gameplay test|Spirit World|ERROR|WARN|Exception|Caused by" server.log | head -150 || true
+          grep -E "SMOKE TEST|Smoke test|Gameplay test|Spirit World|ERROR|WARN|Exception|Caused by" server.log | head -300 || true
           # a server crash: show the report's stack trace
           for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
           grep -q "SMOKE TEST PASSED" server.log
