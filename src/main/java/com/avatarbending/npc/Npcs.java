@@ -82,7 +82,7 @@ public final class Npcs {
 			int weight = c.i("npc.spawnWeight." + v.id());
 			if (weight <= 0) continue;
 			if (v == NpcVariant.SOLDIER) {
-				// anywhere in the overworld at a low weight, more often in the fire lands (near the Fire Temple: phase 11)
+				// anywhere in the overworld at a low weight; the Fire Temple spawns its own (an extra fire-lands weight is off by default)
 				BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, TYPES.get(v), weight, 1, 2);
 				int extra = c.i("npc.spawnWeight.soldierFireLands");
 				if (extra > 0) BiomeModifications.addSpawn(BiomeSelectors.tag(biomes("fire")), MobCategory.MONSTER, TYPES.get(v), extra, 1, 2);

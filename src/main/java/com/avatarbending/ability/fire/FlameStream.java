@@ -60,7 +60,7 @@ final class FlameStream extends ActiveAbility {
 			TempLights.light(level(), origin.add(dir.scale(Math.min(1.5, reach))), FireCombat.lightLevel());
 			TempLights.light(level(), origin.add(dir.scale(reach * 0.8)), FireCombat.lightLevel());
 		}
-		if (age % 4 == 0 && wall.getType() != HitResult.Type.MISS) FireCombat.touchBlock(level(), wall.getBlockPos(), false);
+		if (age % 4 == 0 && wall.getType() != HitResult.Type.MISS && !harmless()) FireCombat.touchBlock(level(), wall.getBlockPos(), false);
 		if (age % Math.max(1, c.i("hitInterval")) != 0) return;
 		for (LivingEntity target : FireCombat.cone(level(), user, origin, dir, reach, c.d("coneRadius"))) {
 			float dealt = FireCombat.burn(bender, target, def, c.f("damage"), c.f("igniteSeconds"), dir, c.d("push"), 0, harmless());

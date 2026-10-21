@@ -6,6 +6,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -15,7 +16,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -124,6 +127,12 @@ public final class SpiritWorld {
 		MinecraftServer server = p.level().getServer();
 		AbilityRunner.endAll(p, EndReason.INTERRUPTED);
 		Meditation.stop(p);
+		// a pearl still flying over the island would pull its thrower back in, past the mini-game
+		EntityType<?> pearlType = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("ender_pearl"));
+		for (Projectile pearl : p.level().getEntitiesOfClass(Projectile.class, new AABB(p.blockPosition()).inflate(256),
+				e -> e.getType() == pearlType && e.getOwner() == p)) {
+			pearl.discard();
+		}
 		Fx.send(p.level(), "spirit.veil", p.position().add(0, 1, 0), 1.2f);
 		Return back = p.getAttached(ModAttachments.SPIRIT_RETURN);
 		p.removeAttached(ModAttachments.SPIRIT_RETURN);
@@ -191,11 +200,19 @@ public final class SpiritWorld {
 		return !in(player) || player.isCreative();
 	}
 
-	/** Use-block and use-item guard: blocks and buckets do nothing in the Spirit World. */
+	/** Use-item guard (right click in the air): blocks and buckets do nothing in the Spirit World. */
 	public static InteractionResult guardUse(Player player, ItemStack stack) {
 		if (mayEdit(player)) return InteractionResult.PASS;
 		if (stack.getItem() instanceof BlockItem || stack.getItem() instanceof BucketItem) return InteractionResult.FAIL;
 		return InteractionResult.PASS;
+	}
+
+	/**
+	 * Use-on-block guard: nothing is used on a block in the Spirit World (no placing, lighting, stripping, tilling,
+	 * flattening or spawn eggs); the island has nothing to open either.
+	 */
+	public static InteractionResult guardUseOnBlock(Player player) {
+		return mayEdit(player) ? InteractionResult.PASS : InteractionResult.FAIL;
 	}
 
 	private static Saved saved(MinecraftServer server) {

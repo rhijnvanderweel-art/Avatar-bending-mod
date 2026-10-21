@@ -3,9 +3,12 @@ package com.avatarbending.water;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 
@@ -18,8 +21,11 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -81,15 +87,52 @@ public final class WaterSources {
 		return fluid.is(Fluids.WATER) && fluid.isSource();
 	}
 
+	/** The last search per bender: an ability start asks twice in the same tick (the check, then the draw). */
+	private record Found(long tick, BlockPos pos) {
+	}
+
+	private static final Map<UUID, Found> LAST = new HashMap<>();
+
 	/** Nearest usable water source, or null. Candidates are tried nearest first, so the first usable one wins. */
 	public static BlockPos findSource(Bender b) {
+		long now = b.level().getGameTime();
+		UUID id = b.entity().getUUID();
+		Found last = LAST.get(id);
+		if (last != null && last.tick == now) return last.pos;
+		BlockPos pos = search(b);
+		if (LAST.size() > 256) LAST.clear();
+		LAST.put(id, new Found(now, pos));
+		return pos;
+	}
+
+	private static BlockPos search(Bender b) {
 		ServerLevel level = b.level();
 		int range = BendingConfig.get().i("water.sourceRange");
 		Vec3 eye = b.entity().getEyePosition();
 		BlockPos origin = b.entity().blockPosition();
 		List<BlockPos> candidates = new ArrayList<>();
-		for (BlockPos p : BlockPos.betweenClosed(origin.offset(-range, -range, -range), origin.offset(range, range, range))) {
-			if (Vec3.atCenterOf(p).distanceToSqr(eye) <= (double) range * range && isSourceBlock(level, p)) candidates.add(p.immutable());
+		// only the 16 x 16 x 16 sections that hold any water are read (the cube is up to 49 blocks wide)
+		BlockPos min = origin.offset(-range, -range, -range);
+		BlockPos max = origin.offset(range, range, range);
+		for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
+			for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
+				LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+				if (chunk == null) continue;
+				for (int sy = min.getY() >> 4; sy <= max.getY() >> 4; sy++) {
+					int index = level.getSectionIndexFromSectionY(sy);
+					if (index < 0 || index >= chunk.getSectionsCount()) continue;
+					LevelChunkSection section = chunk.getSection(index);
+					if (section.hasOnlyAir() || !section.maybeHas(st -> st.getFluidState().is(Fluids.WATER))) continue;
+					BlockPos from = new BlockPos(Math.max(min.getX(), cx << 4), Math.max(min.getY(), sy << 4), Math.max(min.getZ(), cz << 4));
+					BlockPos to = new BlockPos(Math.min(max.getX(), (cx << 4) + 15), Math.min(max.getY(), (sy << 4) + 15),
+							Math.min(max.getZ(), (cz << 4) + 15));
+					for (BlockPos p : BlockPos.betweenClosed(from, to)) {
+						if (Vec3.atCenterOf(p).distanceToSqr(eye) <= (double) range * range && isSourceBlock(level, p)) {
+							candidates.add(p.immutable());
+						}
+					}
+				}
+			}
 		}
 		candidates.sort(Comparator.comparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
 		Set<BlockPos> airConnected = null;
@@ -105,8 +148,10 @@ public final class WaterSources {
 		Vec3 eye = b.entity().getEyePosition();
 		BlockHitResult hit = level.clip(new ClipContext(eye, Vec3.atCenterOf(target), ClipContext.Block.COLLIDER,
 				ClipContext.Fluid.NONE, b.entity()));
+		// a hit counts only on the water block itself (or a hair from it): the top of the slab or block covering it
+		// is not the water
 		return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(target)
-				|| hit.getLocation().distanceToSqr(Vec3.atCenterOf(target)) < 1.0;
+				|| new AABB(target).inflate(0.1).contains(hit.getLocation());
 	}
 
 	/** Air blocks reachable from the bender without passing through solid blocks, limited to the source range. */

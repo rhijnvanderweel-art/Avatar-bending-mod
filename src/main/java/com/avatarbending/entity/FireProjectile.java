@@ -164,9 +164,12 @@ public class FireProjectile extends BendingEffectEntity {
 
 	private void ballTick(ServerLevel level, Vec3 from, Vec3 to, Vec3 v) {
 		double reach = size() * 0.5 + 0.3;
-		for (LivingEntity target : candidates(level, from, to, reach)) {
+		// only the open part of this tick's step reaches anyone: nobody is hit on the far side of a wall
+		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+		Vec3 end = block.getType() == HitResult.Type.MISS ? to : block.getLocation();
+		for (LivingEntity target : candidates(level, from, end, reach)) {
 			AABB box = target.getBoundingBox().inflate(reach);
-			if (!box.contains(from) && box.clip(from, to).isEmpty()) continue;
+			if (!box.contains(from) && box.clip(from, end).isEmpty()) continue;
 			if (kind() == SLAM) {
 				explode(target.position().add(0, target.getBbHeight() * 0.5, 0));
 				return;
@@ -175,13 +178,12 @@ public class FireProjectile extends BendingEffectEntity {
 			discard();
 			return;
 		}
-		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
 		if (block.getType() != HitResult.Type.MISS) {
 			if (kind() == SLAM) {
 				explode(block.getLocation());
 				return;
 			}
-			FireCombat.touchBlock(level, block.getBlockPos(), false);
+			if (!harmless) FireCombat.touchBlock(level, block.getBlockPos(), false);
 			Fx.send(level, "fire.burst", block.getLocation(), v.normalize().scale(-1), size(), color());
 			BendingSounds.play(level, block.getLocation(), "fire.impact", 0.7f);
 			discard();
@@ -201,14 +203,26 @@ public class FireProjectile extends BendingEffectEntity {
 		Vec3 dir = v.normalize();
 		Vec3 side = side(dir);
 		double half = size() * 0.5;
-		AABB swept = new AABB(from, to).inflate(half + 0.5, 0.6, half + 0.5);
-		for (LivingEntity target : candidates(level, from, to, half + 1)) {
+		// a wall the blade cannot cut stops it this tick: nobody behind it is reached
+		BlockHitResult wall = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+		boolean stopped = wall.getType() != HitResult.Type.MISS
+				&& !cuttable(level, wall.getBlockPos(), level.getBlockState(wall.getBlockPos()));
+		Vec3 end = stopped ? wall.getLocation() : to;
+		AABB swept = new AABB(from, end).inflate(half + 0.5, 0.6, half + 0.5);
+		for (LivingEntity target : candidates(level, from, end, half + 1)) {
 			if (!target.getBoundingBox().intersects(swept)) continue;
 			Vec3 c = target.position().add(0, target.getBbHeight() * 0.5, 0);
-			double lateral = Math.abs(c.subtract(to).dot(side));
+			double lateral = Math.abs(c.subtract(end).dot(side));
 			if (lateral > half + target.getBbWidth() * 0.5) continue;
-			if (to.y < target.getY() - 0.6 || to.y > target.getY() + target.getBbHeight() + 0.6) continue;
+			if (end.y < target.getY() - 0.6 || end.y > target.getY() + target.getBbHeight() + 0.6) continue;
+			if (!clearLine(level, from, c)) continue; // the blade's wide edge does not reach round corners
 			hitEntity(level, target, v);
+		}
+		if (stopped) {
+			Fx.send(level, "fire.burst", end, dir.scale(-1), size() * 0.6f, color());
+			BendingSounds.play(level, end, "fire.impact", 0.6f);
+			discard();
+			return;
 		}
 		// the blade: a crescent bulging forward, cutting a one-block slot through what it passes
 		BlockPos core = BlockPos.containing(to);
@@ -265,20 +279,21 @@ public class FireProjectile extends BendingEffectEntity {
 
 	// ------------------------------------------------------------------ shared
 
+	/** True if the blade cuts through this block (it stops at anything else): griefing on, budget left, breakable. */
 	private boolean cuttable(ServerLevel level, BlockPos pos, BlockState state) {
-		return maxCuts > 0 && BlockJobs.breakable(level, pos, state, hardness);
+		return !harmless && cutsDone < maxCuts && BlockJobs.griefing(level) && BlockJobs.breakable(level, pos, state, hardness);
 	}
 
 	/** Cuts one block if this projectile cuts and the budget allows; lights flammable blocks and melts snow and ice. */
 	private void cutAt(ServerLevel level, BlockPos pos, boolean igniteWood) {
 		BlockState state = level.getBlockState(pos);
-		if (state.isAir()) return;
+		if (state.isAir() || harmless) return; // the animtest loop leaves the world as it is
 		if (BlockJobs.meltable(state)) {
 			BlockJobs.melt(level, pos);
 			return;
 		}
 		if (igniteWood && state.ignitedByLava()) BlockJobs.igniteAround(level, pos);
-		if (harmless || cutsDone >= maxCuts || !cuttable(level, pos, state)) return;
+		if (!cuttable(level, pos, state)) return;
 		cutsDone++;
 		BlockJobs.cut(level, pos, hardness);
 		if (cutsDone % 3 == 1) Fx.send(level, "fire.cut", Vec3.atCenterOf(pos), getDeltaMovement().normalize(), 1f, color());

@@ -77,6 +77,8 @@ public abstract class BendingScreen extends Screen {
 		hoveredThisFrame = null;
 		tooltip = null;
 		extractContent(g, mx, my, delta);
+		// the content closed the screen (its data went away): its buttons are not drawn any more
+		if (net.minecraft.client.Minecraft.getInstance().gui.screen() != this) return;
 		for (PixelButton b : buttons) {
 			b.draw(g, this.font, mx, my);
 			if (b.active && b.hovered(mx, my)) hoveredThisFrame = b;

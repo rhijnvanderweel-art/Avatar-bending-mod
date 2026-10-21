@@ -9,6 +9,7 @@ import java.util.UUID;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,6 +36,11 @@ public class TailwindEntity extends BendingEffectEntity {
 	private ConfigTree.Section cfg;
 	private final Map<UUID, Vec3> lastPos = new HashMap<>();
 	private final Set<UUID> affected = new HashSet<>();
+	/**
+	 * The zone whose speed change each player carries. A player who changes dimension, or whose zone unloads with its
+	 * chunk, is out of the zone's reach to clear it; {@link #checkPlayer} clears it then.
+	 */
+	private static final Map<UUID, TailwindEntity> HOLDER = new HashMap<>();
 
 	public TailwindEntity(EntityType<? extends TailwindEntity> type, Level level) {
 		super(type, level);
@@ -83,6 +89,7 @@ public class TailwindEntity extends BendingEffectEntity {
 			} else {
 				Attr.set(e, Attributes.MOVEMENT_SPEED, MODIFIER, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 				affected.add(e.getUUID());
+				if (e instanceof ServerPlayer) HOLDER.put(e.getUUID(), this);
 			}
 		}
 		// whoever left the zone loses the modifier
@@ -95,7 +102,21 @@ public class TailwindEntity extends BendingEffectEntity {
 	private void release(ServerLevel level, UUID id) {
 		affected.remove(id);
 		Entity e = level.getEntity(id);
+		// another zone the entity stands in sets the change again on its next tick
 		if (e instanceof LivingEntity le) Attr.clear(le, Attributes.MOVEMENT_SPEED, MODIFIER);
+		HOLDER.remove(id, this);
+	}
+
+	/** Every player tick: a speed change from a zone that is gone or in another dimension is cleared. */
+	public static void checkPlayer(ServerPlayer p) {
+		TailwindEntity zone = HOLDER.get(p.getUUID());
+		if (zone == null || (!zone.isRemoved() && zone.level() == p.level())) return;
+		HOLDER.remove(p.getUUID());
+		Attr.clear(p, Attributes.MOVEMENT_SPEED, MODIFIER);
+	}
+
+	public static void forget(UUID player) {
+		HOLDER.remove(player);
 	}
 
 	@Override

@@ -69,7 +69,7 @@ public final class FireCombat {
 		List<LivingEntity> out = new ArrayList<>();
 		Vec3 end = origin.add(dir.scale(range));
 		AABB box = new AABB(origin, end).inflate(radius + 1);
-		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != user && e.isAlive() && !e.isSpectator())) {
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != user && e.isAlive() && !e.isSpectator() && !BendingDamage.sameRide(user, e))) {
 			Vec3 center = e.position().add(0, e.getBbHeight() * 0.5, 0);
 			Vec3 rel = center.subtract(origin);
 			double along = rel.dot(dir);

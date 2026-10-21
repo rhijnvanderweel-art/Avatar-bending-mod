@@ -9,6 +9,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -48,6 +49,8 @@ public final class BlockJobs {
 
 	/** True if bending may change terrain in this level right now. */
 	public static boolean griefing(ServerLevel level) {
+		// the Spirit World island is shared by everyone and only repairs its pond: bending changes nothing there
+		if (level.dimension() == com.avatarbending.spirit.SpiritWorld.LEVEL) return false;
 		return level.getGameRules().get(GameRules.MOB_GRIEFING) && BendingConfig.get().b("world.bendingGriefing");
 	}
 
@@ -132,8 +135,15 @@ public final class BlockJobs {
 				return level.setBlock(pos, BaseFireBlock.getState(level, pos), Block.UPDATE_ALL_IMMEDIATE);
 			}
 			case MELT -> {
+				// bending's own ice (Deep Freeze) melts back into exactly what was there, and stops being tracked
+				if (TempBlocks.isTemp(level, pos)) {
+					TempBlocks.remove(level, pos, false);
+					return true;
+				}
 				if (state.is(Blocks.ICE) || state.is(Blocks.FROSTED_ICE)) {
-					return level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
+					// like vanilla ice: in a dimension where water evaporates (the Nether) it melts into nothing
+					boolean evaporates = level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos);
+					return level.setBlock(pos, evaporates ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
 				}
 				if (state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.POWDER_SNOW)) {
 					return level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);

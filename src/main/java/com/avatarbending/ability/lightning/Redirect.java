@@ -20,6 +20,7 @@ import com.avatarbending.net.Fx;
  */
 final class Redirect extends ActiveAbility {
 	private boolean caught;
+	private boolean stunned;
 
 	Redirect(Bender bender) {
 		super(bender, Abilities.REDIRECT);
@@ -46,6 +47,13 @@ final class Redirect extends ActiveAbility {
 	@Override
 	protected void onTick() {
 		if (age <= cfg().i("windowTicks")) return;
+		stun();
+		finish(EndReason.FINISHED);
+	}
+
+	/** No bolt came: the bender is left open (also when they try to dodge that by leaving fighting mode). */
+	private void stun() {
+		stunned = true;
 		if (!harmless()) {
 			int ticks = cfg().i("stunTicks");
 			Restraints.restrain(entity(), Restraints.Kind.STUNNED, ticks);
@@ -55,12 +63,16 @@ final class Redirect extends ActiveAbility {
 				FireCombat.lightningColor(bender));
 		cue("lightning.stunned");
 		AnimationSync.play(entity(), "lightning/stunned");
-		finish(EndReason.FINISHED);
 	}
 
 	@Override
 	protected void onEnd(EndReason reason) {
 		Redirects.close(entity(), this);
+		// put away on purpose before the window ran out: still no free tries
+		if (!caught && !stunned && (reason == EndReason.LEFT_FIGHTING || reason == EndReason.RELEASED
+				|| reason == EndReason.TOGGLED_OFF || reason == EndReason.REPLACED)) {
+			stun();
+		}
 		if (!caught && reason != EndReason.FINISHED) stopAnim("upper");
 		startCooldown();
 	}

@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -26,8 +28,8 @@ import com.avatarbending.AvatarBending;
 /**
  * Blocks bending puts into the world for a while (Stone Wall, the pillar when it does not stay). They only ever go into
  * air, replaceable plants or water, so nothing real is destroyed; they are put back exactly when the ability ends,
- * all of them when the server stops, and their positions are saved so a crash cannot leave any behind. A player
- * breaking one gets no drop. Lightning passes through them (see LightningBolts).
+ * all of them when the server stops, and their positions are saved so a crash cannot leave any behind. Players cannot
+ * break them (an explosion can, like normal stone). Lightning passes through them (see LightningBolts).
  */
 public final class TempBlocks {
 	private record Key(ResourceKey<Level> dimension, BlockPos pos) {
@@ -56,7 +58,7 @@ public final class TempBlocks {
 		if (!level.setBlock(pos, state, Block.UPDATE_ALL)) return false;
 		Key key = new Key(level.dimension(), pos.immutable());
 		BLOCKS.put(key, new Placed(state, water));
-		saved(level.getServer()).add(key, water);
+		saved(level.getServer()).add(key, water, state.getBlock());
 		return true;
 	}
 
@@ -69,7 +71,7 @@ public final class TempBlocks {
 		Key key = new Key(level.dimension(), pos.immutable());
 		Placed p = BLOCKS.remove(key);
 		if (p == null) return;
-		restore(level, key, p.water, effects);
+		restore(level, key, p.water, p.placed.getBlock(), effects);
 		saved(level.getServer()).remove(key);
 	}
 
@@ -79,16 +81,14 @@ public final class TempBlocks {
 		if (BLOCKS.remove(key) != null) saved(level.getServer()).remove(key);
 	}
 
-	/** A player broke a temporary block: no drop, the original comes back. Returns true if it was temporary. */
-	public static boolean brokenByPlayer(ServerLevel level, BlockPos pos) {
-		if (!isTemp(level, pos)) return false;
-		remove(level, pos, true);
-		return true;
-	}
-
-	private static void restore(ServerLevel level, Key key, boolean water, boolean effects) {
+	/**
+	 * Puts the original back, but only where our block still stands: one that was blown up, melted or replaced since
+	 * (a player built on the spot) is left alone. {@code expected} null: an old save without the block, any solid one.
+	 */
+	private static void restore(ServerLevel level, Key key, boolean water, Block expected, boolean effects) {
 		BlockState now = level.getBlockState(key.pos);
 		if (now.isAir() || now.liquid()) return; // already gone
+		if (expected != null && !now.is(expected)) return;
 		if (effects) level.levelEvent(2001, key.pos, Block.getId(now));
 		level.setBlock(key.pos, water ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 	}
@@ -102,7 +102,7 @@ public final class TempBlocks {
 	public static void clearAll(MinecraftServer server) {
 		for (Map.Entry<Key, Placed> e : new ArrayList<>(BLOCKS.entrySet())) {
 			ServerLevel level = server.getLevel(e.getKey().dimension);
-			if (level != null) restore(level, e.getKey(), e.getValue().water, false);
+			if (level != null) restore(level, e.getKey(), e.getValue().water, e.getValue().placed.getBlock(), false);
 		}
 		BLOCKS.clear();
 		saved(server).clear();
@@ -113,7 +113,8 @@ public final class TempBlocks {
 		Saved data = saved(server);
 		for (Saved.Entry e : new ArrayList<>(data.entries)) {
 			ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, e.dimension()));
-			if (level != null) restore(level, new Key(level.dimension(), e.pos()), e.water(), false);
+			Block expected = e.block().map(BuiltInRegistries.BLOCK::getValue).orElse(null);
+			if (level != null) restore(level, new Key(level.dimension(), e.pos()), e.water(), expected, false);
 		}
 		data.clear();
 	}
@@ -124,11 +125,12 @@ public final class TempBlocks {
 
 	/** Positions of the temporary blocks that currently exist, saved with the world. */
 	static final class Saved extends SavedData {
-		record Entry(Identifier dimension, BlockPos pos, boolean water) {
+		record Entry(Identifier dimension, BlockPos pos, boolean water, Optional<Identifier> block) {
 			static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
 					Identifier.CODEC.fieldOf("dimension").forGetter(Entry::dimension),
 					BlockPos.CODEC.fieldOf("pos").forGetter(Entry::pos),
-					Codec.BOOL.optionalFieldOf("water", false).forGetter(Entry::water)
+					Codec.BOOL.optionalFieldOf("water", false).forGetter(Entry::water),
+					Identifier.CODEC.optionalFieldOf("block").forGetter(Entry::block)
 			).apply(i, Entry::new));
 		}
 
@@ -145,8 +147,8 @@ public final class TempBlocks {
 			this.entries = new ArrayList<>(entries);
 		}
 
-		void add(Key key, boolean water) {
-			entries.add(new Entry(key.dimension.identifier(), key.pos, water));
+		void add(Key key, boolean water, Block block) {
+			entries.add(new Entry(key.dimension.identifier(), key.pos, water, Optional.of(BuiltInRegistries.BLOCK.getKey(block))));
 			setDirty();
 		}
 

@@ -15,6 +15,7 @@ import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
+import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.util.Motion;
 
@@ -60,7 +61,8 @@ final class VortexBeam extends ActiveAbility {
 		if (caught.size() < c.i("maxTargets")) {
 			Vec3 end = eye.add(dir.scale(range));
 			for (Entity e : level().getEntities(user, new AABB(eye, end).inflate(radius),
-					e -> (e instanceof LivingEntity || e instanceof ItemEntity) && e.isAlive() && !e.isSpectator() && !caught.contains(e))) {
+					e -> (e instanceof LivingEntity || e instanceof ItemEntity) && e.isAlive() && !e.isSpectator() && !caught.contains(e)
+							&& !BendingDamage.sameRide(user, e))) {
 				Vec3 center = e.position().add(0, e.getBbHeight() * 0.5, 0);
 				double along = center.subtract(eye).dot(dir);
 				if (along < 0 || along > range) continue;
@@ -73,6 +75,7 @@ final class VortexBeam extends ActiveAbility {
 		double hold = c.d("holdDistance");
 		double speed = c.d("pullSpeed");
 		caught.removeIf(e -> blocked(eye, e.position().add(0, e.getBbHeight() * 0.5, 0)));
+		if (harmless()) return; // the animtest loop shows the beam, it moves nobody
 		for (Entity e : caught) {
 			Vec3 center = e.position().add(0, e.getBbHeight() * 0.5, 0);
 			double dist = Math.max(hold, center.distanceTo(eye) - speed);

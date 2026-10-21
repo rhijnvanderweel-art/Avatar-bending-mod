@@ -52,6 +52,9 @@ final class TreeTab implements SkillTreeScreen.Tab {
 	private final List<Node> nodes = new ArrayList<>();
 	private String selectedKey;
 	private Node selected;
+	/** The avatar slot whose choice was just sent, and when. */
+	private int pendingSlot = -1;
+	private long pendingSince;
 	private PixelButton learn;
 	private int ix, iy, iw, ih;
 
@@ -370,6 +373,12 @@ final class TreeTab implements SkillTreeScreen.Tab {
 	private void learn() {
 		Node n = selected;
 		if (n == null || n.state != State.AVAILABLE) return;
+		// one request per choice: a double click must not send a second one before the answer arrives (a refused one
+		// can be sent again after a moment)
+		long now = System.currentTimeMillis();
+		if (n.avatarSlot == pendingSlot && now - pendingSince < 2000) return;
+		pendingSlot = n.avatarSlot;
+		pendingSince = now;
 		String choice = n.def != null ? n.def.id() : n.element.id();
 		ClientPlayNetworking.send(new Payloads.AvatarChoose(n.avatarSlot, choice));
 		ClientSounds.ui("ui.unlock");

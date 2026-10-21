@@ -109,6 +109,9 @@ final class RisingPillar extends ActiveAbility {
 		for (BlockPos p : layer) {
 			// a solid block above is the ceiling; small things in one column (a flower, a torch) only leave a gap there
 			if (!TempBlocks.canPlace(level, p) && level.getBlockState(p).isSolid()) return false;
+			// the rider stands on the new layer: it needs two free blocks of head room, or it would be pushed into the
+			// ceiling (and through a thin one)
+			if (level.getBlockState(p.above()).isSolid() || level.getBlockState(p.above(2)).isSolid()) return false;
 		}
 		AABB space = new AABB(base.getX(), y, base.getZ(), base.getX() + 2, y + 1, base.getZ() + 2);
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, space.inflate(0, 0.2, 0))) {
@@ -145,9 +148,13 @@ final class RisingPillar extends ActiveAbility {
 		if (keep) {
 			for (BlockPos p : blocks) TempBlocks.keep(level, p);
 		} else {
-			// crumble from the top down
+			// crumble from the top down; whoever stands on it rides it down without fall damage
 			List<BlockPos> order = new ArrayList<>(blocks);
 			order.sort((a, b) -> Integer.compare(b.getY(), a.getY()));
+			int crumbleTicks = 40 + order.size() / 4;
+			AABB onTop = new AABB(base.getX() - 1, top, base.getZ() - 1, base.getX() + 3, top + 3, base.getZ() + 3);
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, onTop)) FallGuard.grant(e, crumbleTicks + 100);
+			FallGuard.grant(entity(), crumbleTicks + 100);
 			for (int i = 0; i < order.size(); i++) {
 				BlockPos p = order.get(i);
 				Scheduler.later(40 + i / 4, () -> TempBlocks.remove(level, p, true));

@@ -67,7 +67,8 @@ public final class WindSphere extends ActiveAbility {
 		}
 		formed = true;
 		radius = cfg().d("radius");
-		WindSpheres.put(holder, this);
+		// the animtest loop only shows the sphere: no protection, nobody pushed away
+		if (!harmless()) WindSpheres.put(holder, this);
 		updateVisual();
 		fired(false);
 	}
@@ -87,6 +88,7 @@ public final class WindSphere extends ActiveAbility {
 		}
 		wasSneaking = sneaking;
 		if (holder.isUnderWater()) holder.setAirSupply(holder.getMaxAirSupply());
+		if (harmless()) return;
 		Vec3 center = holder.position().add(0, holder.getBbHeight() * 0.5, 0);
 		double r = radius;
 		List<Entity> near = level().getEntities(holder, new AABB(center, center).inflate(r + 2.0), e -> e != holder && !e.isSpectator());

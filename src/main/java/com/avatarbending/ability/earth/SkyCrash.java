@@ -53,11 +53,29 @@ final class SkyCrash extends ActiveAbility {
 		Bender owner = bender;
 		boolean harmless = harmless();
 		AbilityDef ability = def;
-		EarthBoulder.drop(bender, def, harmless, target.add(0, c.d("dropHeight"), 0), c.f("size"), c.d("fallSpeed"),
+		EarthBoulder.drop(bender, def, harmless, target.add(0, dropHeight(level, target, c.d("dropHeight"), c.f("size")), 0), c.f("size"),
+				c.d("fallSpeed"),
 				(at, direct) -> crash(level, owner, ability, harmless, c, at, direct));
 		fired(false);
 		startCooldown();
 		finish(EndReason.FINISHED);
+	}
+
+	/**
+	 * How high above the target the boulder appears: {@code dropHeight} in the open, just under the ceiling in a cave,
+	 * the Nether or under an overhang (spawned inside rock, it would land at once up there).
+	 */
+	private static double dropHeight(ServerLevel level, Vec3 target, double dropHeight, float size) {
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		int reach = (int) Math.ceil(dropHeight + size);
+		for (int dy = 1; dy <= reach; dy++) {
+			p.set(target.x, target.y + dy, target.z);
+			if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) {
+				// the ceiling block's underside is at the target's height + dy (the target sits on a block top)
+				return Math.max(size * 0.5 + 0.1, Math.floor(target.y + dy) - target.y - size * 0.5 - 0.1);
+			}
+		}
+		return dropHeight;
 	}
 
 	/** Impact: direct hit, knockback ring, dust and crater. */

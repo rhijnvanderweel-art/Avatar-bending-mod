@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 
+import com.avatarbending.bender.KeyBindings;
 import com.avatarbending.client.ClientState;
 import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.input.FightingInput;
@@ -20,9 +21,17 @@ public abstract class MinecraftMixin {
 	@Inject(method = "handleKeybinds", at = @At("HEAD"))
 	private void avatarbending$drainHotbarKeys(CallbackInfo ci) {
 		Minecraft mc = (Minecraft) (Object) this;
-		if (!ClientState.fighting || mc.gui.screen() != null) return;
-		// number keys select ability slots while fighting; they must not also switch the held item
+		// spectators have no fighting HUD: their number keys stay the spectator menu's
+		if (!ClientState.fighting || mc.gui.screen() != null || mc.player == null || mc.player.isSpectator()) return;
+		// the keys that select ability slots while fighting must not also switch the held item; hotbar keys the slots
+		// do not use (after rebinding them) keep switching items
+		var data = ClientState.data();
+		java.util.Set<String> slotKeys = new java.util.HashSet<>();
+		if (data != null) {
+			for (String binding : KeyBindings.SLOT_BINDINGS) slotKeys.add(KeyBindings.keyOf(data, binding));
+		}
 		for (var key : mc.options.keyHotbarSlots) {
+			if (data != null && !slotKeys.contains(key.saveString())) continue;
 			while (key.consumeClick()) {
 			}
 		}

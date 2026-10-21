@@ -91,6 +91,14 @@ public final class BendingDamage {
 		return amount;
 	}
 
+	/**
+	 * True if {@code e} shares a ride with the bender (the horse or happy ghast they sit on, someone riding with them):
+	 * bending leaves its own mount alone, as it leaves the bender alone.
+	 */
+	public static boolean sameRide(net.minecraft.world.entity.Entity bender, net.minecraft.world.entity.Entity e) {
+		return bender != e && bender.getRootVehicle() == e.getRootVehicle();
+	}
+
 	/** Sets a target on fire, unless it has Ember Skin (fire benders and fire-main avatars only burn from damage). */
 	public static void ignite(LivingEntity target, float seconds) {
 		Bender b = Benders.of(target);

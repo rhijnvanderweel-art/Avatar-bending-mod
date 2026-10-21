@@ -105,13 +105,18 @@ public class AirProjectile extends BendingEffectEntity {
 		Vec3 from = position();
 		Vec3 to = from.add(v);
 		double reach = size() * 0.5 + 0.3;
+		// only the open part of this tick's step reaches anyone: nobody is hit on the far side of a wall
+		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+		Vec3 end = block.getType() == HitResult.Type.MISS ? to : block.getLocation();
 
 		List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class,
-				new AABB(from, to).inflate(reach + 1.0), e -> canAffect(e) && !hit.contains(e.getUUID()));
+				new AABB(from, end).inflate(reach + 1.0), e -> canAffect(e) && !hit.contains(e.getUUID()));
 		candidates.sort(Comparator.comparingDouble(e -> e.distanceToSqr(from)));
 		for (LivingEntity target : candidates) {
 			AABB box = target.getBoundingBox().inflate(reach);
-			if (!box.contains(from) && box.clip(from, to).isEmpty()) continue;
+			if (!box.contains(from) && box.clip(from, end).isEmpty()) continue;
+			// a wide blade's edge must not reach round a corner either
+			if (!box.contains(from) && !clearLine(level, from, target.getBoundingBox().getCenter())) continue;
 			hitEntity(level, target, v);
 			if (kind() == GUST) {
 				discard();
@@ -119,7 +124,6 @@ public class AirProjectile extends BendingEffectEntity {
 			}
 		}
 
-		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
 		if (block.getType() != HitResult.Type.MISS) {
 			Fx.send(level, "air.burst", block.getLocation(), v.normalize().scale(-1), size(), 0xFFFFFF);
 			BendingSounds.play(level, block.getLocation(), "air.impact", 0.6f);

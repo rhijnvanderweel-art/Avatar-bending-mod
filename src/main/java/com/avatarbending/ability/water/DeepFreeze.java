@@ -130,6 +130,9 @@ final class DeepFreeze extends ActiveAbility {
 	 * after {@code meltTicks} (also when the server stops). Water anyone is in stays water, so nobody is trapped under
 	 * the ice. Harmless (animtest): the effect only.
 	 */
+	/** How deep under a frozen surface block a swimmer keeps it from freezing. */
+	private static final int DIVE_DEPTH = 8;
+
 	static boolean freezeWater(ServerLevel level, BlockPos center, int radius, int meltTicks, boolean harmless) {
 		List<BlockPos> placed = new ArrayList<>();
 		BlockPos top = center;
@@ -141,7 +144,9 @@ final class DeepFreeze extends ActiveAbility {
 				for (int dy = -1; dy <= 1; dy++) {
 					BlockPos p = top.offset(dx, dy, dz);
 					if (!WaterSources.isSourceBlock(level, p) || !level.getBlockState(p.above()).isAir()) continue;
-					if (!level.getEntitiesOfClass(Entity.class, new AABB(p).expandTowards(0, 1, 0), e -> !e.isSpectator()).isEmpty()) break;
+					// someone on the surface or swimming below it: no lid of ice over them
+					AABB column = new AABB(p).expandTowards(0, 1, 0).expandTowards(0, -DIVE_DEPTH, 0);
+					if (!level.getEntitiesOfClass(Entity.class, column, e -> !e.isSpectator()).isEmpty()) break;
 					if (harmless || TempBlocks.place(level, p, Blocks.ICE.defaultBlockState())) {
 						frozen++;
 						if (!harmless) placed.add(p.immutable());

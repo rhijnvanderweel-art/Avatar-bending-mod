@@ -43,10 +43,13 @@ final class StompBurst extends ChargedAbility {
 		if (harmless()) return;
 		boolean hit = false;
 		for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(radius, 2.5, radius),
-				e -> e != user && e.isAlive() && !e.isSpectator() && e.distanceToSqr(center) <= radius * radius)) {
+				e -> e != user && e.isAlive() && !e.isSpectator() && e.distanceToSqr(center) <= radius * radius
+						&& !BendingDamage.sameRide(user, e))) {
 			Vec3 away = e.position().subtract(center);
 			double falloff = 1.0 - Math.min(1.0, away.length() / radius) * 0.5;
-			if (BendingDamage.hurt(bender, e, def, BendingDamage.Kind.AIR, (float) (damage * falloff)) > 0) hit = true;
+			// a hit that was refused (no pvp, a team mate, a shield, creative) pushes nobody either
+			if (BendingDamage.hurt(bender, e, def, BendingDamage.Kind.AIR, (float) (damage * falloff)) <= 0) continue;
+			hit = true;
 			BendingDamage.knockback(bender, e, away, c.d("knockback") * falloff, c.d("knockbackUp"));
 		}
 		if (hit && bender.player() != null) com.avatarbending.bender.Progression.awardHit(bender.player(), def);

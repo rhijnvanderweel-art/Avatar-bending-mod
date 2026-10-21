@@ -36,7 +36,10 @@ public final class WindSpheres {
 		BendingDamage.addKnockbackGuard(e -> BY_HOLDER.containsKey(e.getUUID()));
 	}
 
+	/** One sphere per holder: a new one (their own, or one given to them) replaces the sphere they had. */
 	static void put(LivingEntity holder, WindSphere sphere) {
+		WindSphere old = BY_HOLDER.get(holder.getUUID());
+		if (old != null && old != sphere) old.finish(EndReason.REPLACED);
 		BY_HOLDER.put(holder.getUUID(), sphere);
 	}
 

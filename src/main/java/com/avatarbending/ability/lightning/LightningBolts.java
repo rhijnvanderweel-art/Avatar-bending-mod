@@ -54,7 +54,7 @@ public final class LightningBolts {
 		Vec3 end = block.getType() == HitResult.Type.MISS ? far : block.getLocation();
 		double hitRadius = c.d("hitRadius");
 		List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(hitRadius + 1),
-				e -> e != user && e.isAlive() && !e.isSpectator());
+				e -> e != user && e.isAlive() && !e.isSpectator() && !BendingDamage.sameRide(user, e));
 		list.sort(Comparator.comparingDouble(e -> e.distanceToSqr(from)));
 		LivingEntity target = null;
 		for (LivingEntity e : list) {

@@ -72,9 +72,11 @@ public final class Freezes {
 
 	public static void init() {
 		DamageReducers.add(Freezes::onHurt);
-		// a held creature cannot strike (slimes and magma cubes hurt by touch, outside their AI)
+		// a held creature cannot strike (slimes and magma cubes hurt by touch, outside their AI). Bending damage is not
+		// a strike: a held bender cannot start anything, so it comes from what was already on its way (a falling Sky
+		// Crash, a thrown boulder), which lands as usual
 		DamageReducers.add((target, source, amount) -> source.getEntity() instanceof LivingEntity attacker
-				&& source.getDirectEntity() == attacker && heldStill(attacker) ? 0f : amount);
+				&& source.getDirectEntity() == attacker && !source.is(BendingDamage.BENDING_TAG) && heldStill(attacker) ? 0f : amount);
 	}
 
 	private static boolean heldStill(LivingEntity e) {

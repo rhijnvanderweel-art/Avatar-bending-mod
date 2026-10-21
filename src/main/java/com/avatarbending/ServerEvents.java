@@ -98,12 +98,12 @@ public final class ServerEvents {
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
-		// temporary earth (walls) never drops anything: breaking it just puts back what was there
+		// temporary earth (walls, pillars) cannot be mined (PLAN decision 40): it goes away by itself
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
-				!(level instanceof ServerLevel sl && TempBlocks.brokenByPlayer(sl, pos)));
+				!(level instanceof ServerLevel sl && TempBlocks.isTemp(sl, pos)));
 		// nothing is built or broken in the Spirit World (creative excepted)
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> SpiritWorld.mayEdit(player));
-		UseBlockCallback.EVENT.register((player, level, hand, hit) -> SpiritWorld.guardUse(player, player.getItemInHand(hand)));
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> SpiritWorld.guardUseOnBlock(player));
 		UseItemCallback.EVENT.register((player, level, hand) -> SpiritWorld.guardUse(player, player.getItemInHand(hand)));
 
 		ServerPlayerEvents.JOIN.register(player -> {
@@ -116,6 +116,7 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
+			leaveRide(player);
 			Freezes.thaw(player, false); // before the player is saved, so a mid-air freeze's flight is not kept
 			AnimationSync.forget(player);
 			Progression.forget(player.getUUID());
@@ -128,6 +129,7 @@ public final class ServerEvents {
 			SpiritTrade.forget(player.getUUID());
 			Restraints.forget(player.getUUID());
 			com.avatarbending.ability.fire.FireAbilities.forget(player.getUUID());
+			com.avatarbending.entity.TailwindEntity.forget(player.getUUID());
 		});
 		// creatures that despawn or unload never die or log out: drop what was kept about them (a long-running server
 		// would otherwise collect an entry for every hostile bender that ever fought)
@@ -185,6 +187,24 @@ public final class ServerEvents {
 		});
 	}
 
+	/**
+	 * Off a wave or spout before the player is saved: the ride is not saved with them (it has no owner when loaded
+	 * again and vanishes), so they would join again in mid-air. They are set down on the ground below instead.
+	 */
+	private static void leaveRide(ServerPlayer player) {
+		if (!(player.getVehicle() instanceof com.avatarbending.entity.StandingRide)) return;
+		player.stopRiding();
+		net.minecraft.core.BlockPos.MutableBlockPos p = player.blockPosition().mutable();
+		for (int dy = 0; dy < 12 && p.getY() > player.level().getMinY(); dy++) {
+			if (!player.level().getBlockState(p.below()).getCollisionShape(player.level(), p.below()).isEmpty()) {
+				player.teleportTo(player.getX(), p.getY(), player.getZ());
+				break;
+			}
+			p.move(0, -1, 0);
+		}
+		player.resetFallDistance();
+	}
+
 	private static InteractionResult restrained(Player player) {
 		if (!player.level().isClientSide()) {
 			Restraints.Kind kind = Restraints.kind(player);
@@ -213,6 +233,7 @@ public final class ServerEvents {
 			WindStaffItem.tick(p);
 			Meditation.tick(p);
 			SpiritWorld.tick(p);
+			com.avatarbending.entity.TailwindEntity.checkPlayer(p);
 			b.runtime().expireCooldowns(p.level().getGameTime());
 			ServerNetworking.syncRuntime(p, false);
 		}

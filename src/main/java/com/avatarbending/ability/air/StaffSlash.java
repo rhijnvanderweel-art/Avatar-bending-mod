@@ -13,6 +13,8 @@ import com.avatarbending.entity.AirProjectile;
  */
 final class StaffSlash extends ActiveAbility {
 	private static int swing;
+	/** This sweep's direction, fixed at the start (the counter is shared, so it must not be read again later). */
+	private boolean left;
 
 	StaffSlash(Bender bender) {
 		super(bender, Abilities.STAFF_SLASH);
@@ -21,15 +23,15 @@ final class StaffSlash extends ActiveAbility {
 	@Override
 	protected void onStart() {
 		// sweeps alternate between right-to-left and left-to-right
-		swing++;
-		playAnim((swing & 1) == 0 ? "air/staff_slash_l" : "air/staff_slash_r");
+		left = (++swing & 1) == 0;
+		playAnim(left ? "air/staff_slash_l" : "air/staff_slash_r");
 	}
 
 	@Override
 	protected void onEvent(String event) {
 		if (!event.equals("release")) return;
 		ConfigTree.Section c = cfg();
-		float roll = (swing & 1) == 0 ? -12f : 12f;
+		float roll = left ? -12f : 12f;
 		AirProjectile.spawn(bender, def, harmless(), AirProjectile.BLADE, handPos(1.1), look(), c.d("speed"), (float) c.d("width"),
 				(float) c.d("damage"), (float) c.d("knockback"), (float) c.d("knockbackUp"), c.d("range"), roll);
 		fired(false);

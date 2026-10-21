@@ -204,6 +204,7 @@ final class HotbarTab implements SkillTreeScreen.Tab {
 	@Override
 	public boolean click(double mx, double my, int button) {
 		BenderData d = s.data();
+		if (d == null) return false;
 		int slot = slotAt(mx, my);
 		if (button == 1) {
 			if (slot > 0 && !d.layout().get(slot).isEmpty()) {

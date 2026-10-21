@@ -17,6 +17,7 @@ import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
+import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.net.Fx;
@@ -75,7 +76,7 @@ final class FireSlam extends ActiveAbility {
 		TempLights.light(level, at.add(0, 1, 0), 15, 14);
 		boolean hitAny = false;
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r),
-				e -> e != b.entity() && e.isAlive() && !e.isSpectator())) {
+				e -> e != b.entity() && e.isAlive() && !e.isSpectator() && !BendingDamage.sameRide(b.entity(), e))) {
 			double d = e.position().add(0, e.getBbHeight() * 0.5, 0).distanceTo(at);
 			if (d > r) continue;
 			float falloff = (float) (1 - 0.5 * d / r);

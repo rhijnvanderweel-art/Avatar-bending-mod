@@ -10,8 +10,15 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.EnderEyeItem;
+import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.ProjectileItem;
+import net.minecraft.world.item.SpawnEggItem;
 
 import com.avatarbending.ability.InputAction;
 import com.avatarbending.bender.BenderData;
@@ -102,9 +109,26 @@ public final class FightingInput {
 		return (int) (mc.level.getGameTime() - useDownSince);
 	}
 
-	/** Items with their own right-click use (food, shield, bow ...) keep working in fighting mode. */
+	/**
+	 * Items with their own right-click use keep working in fighting mode: those with a use animation (food, shield,
+	 * bow ...) and those used at once (thrown pearls, snowballs and potions, rods, buckets, flint and steel, eyes of
+	 * ender, spawn eggs, the mod's scrolls).
+	 */
 	public static boolean hasOwnUse(ItemStack stack) {
-		return !stack.isEmpty() && stack.getUseAnimation() != ItemUseAnimation.NONE;
+		if (stack.isEmpty()) return false;
+		if (stack.getUseAnimation() != ItemUseAnimation.NONE) return true;
+		Item item = stack.getItem();
+		return item instanceof ProjectileItem || item instanceof FishingRodItem || item instanceof BucketItem
+				|| item instanceof FlintAndSteelItem || item instanceof EnderEyeItem || item instanceof SpawnEggItem
+				|| item instanceof com.avatarbending.item.ScrollItem;
+	}
+
+	/** Disconnected: forget held buttons and keys without telling a server that is gone. */
+	public static void reset() {
+		useDown = false;
+		attackDown = false;
+		useDownSince = -1;
+		KEY_STATE.clear();
 	}
 
 	/** True while vanilla right-click use should be suppressed. */

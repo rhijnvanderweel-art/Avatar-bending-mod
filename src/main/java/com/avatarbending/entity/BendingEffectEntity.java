@@ -13,10 +13,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
+import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.net.Fx;
 
 /**
@@ -109,9 +113,16 @@ public abstract class BendingEffectEntity extends Entity {
 		ClientBridge.get().effectTick(this);
 	}
 
-	/** Bending target filter: alive, not the owner, not a spectator. */
+	/** Bending target filter: alive, not the owner or the owner's mount, not a spectator. */
 	protected boolean canAffect(LivingEntity e) {
-		return e.isAlive() && !isOwner(e) && !e.isSpectator();
+		if (!e.isAlive() || isOwner(e) || e.isSpectator()) return false;
+		Entity owner = ownerEntity();
+		return owner == null || !BendingDamage.sameRide(owner, e);
+	}
+
+	/** True if nothing solid stands between two points (a hit through a wall is no hit). */
+	protected boolean clearLine(ServerLevel level, Vec3 from, Vec3 to) {
+		return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
 	}
 
 	/** Owner as a Bender again after the ability that made us ended (still valid while the owner is loaded). */

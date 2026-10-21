@@ -139,7 +139,7 @@
     }
   },
   "npc": {
-    "_comment": "Hostile benders. damageMultiplier: their bending hits deal this share of a player's damage (bending ignores armor, so at full damage they would out-hit every vanilla mob).",
+    "_comment": "Hostile benders. damageMultiplier: their bending hits deal this share of a player's damage (bending ignores armor, so at full damage they would out-hit every vanilla mob). spawnWeight.soldierFireLands: extra soldier weight in the fire lands (0: off, soldiers gather at the Fire Temple instead).",
     "health": 24.0,
     "damageMultiplier": 0.6,
     "speed": 0.3,
@@ -167,7 +167,7 @@
       "fire": 3,
       "earth": 3,
       "soldier": 2,
-      "soldierFireLands": 4
+      "soldierFireLands": 0
     },
     "outnumberedCount": 5,
     "outnumberedWindowTicks": 1200

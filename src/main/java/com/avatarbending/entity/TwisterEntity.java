@@ -102,6 +102,7 @@ public class TwisterEntity extends BendingEffectEntity {
 			}
 			Bender b = Benders.of(e);
 			if (b != null && b.hasPassive(Element.AIR)) continue; // airbenders (and air-main avatars) ride it out
+			if (harmless) continue; // the animtest loop pulls nobody in
 			int caught = caughtTicks.merge(e.getUUID(), 1, Integer::sum);
 			if (caught > immuneAfter) continue;
 			float grip = 1f - caught / (float) immuneAfter; // escaping gets easier the longer you are in it
