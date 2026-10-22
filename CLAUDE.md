@@ -61,7 +61,8 @@ and sounds are generated placeholders.
 - **Server-authoritative**: the client only sends intent and draws; all logic and checks run on the server.
 - Git:
   - Work on and push to branch **`claude/avatar-bending-mod`**.
-  - **No pull request unless the owner asks.**
+  - **No pull request unless the owner asks.** The owner opened PR #1 ("Phase 1: …", branch → `main`) themselves;
+    it follows the branch. Leave it alone: don't merge it, retitle it or comment on it unless asked.
   - Never put model names or identifiers in commits, code or docs.
   - The owner writes informally, sometimes in Dutch-influenced English. They usually want a **download link** to
     the jar when a round is done (see below).
