@@ -28,6 +28,10 @@ import com.avatarbending.item.WaterskinItem;
 import com.avatarbending.item.WindStaffItem;
 import com.avatarbending.sound.ModSounds;
 
+/**
+ * The mod's items (waterskin and its {@code avatarbending:water} component, wind staff, the three scrolls, Hama's key,
+ * the hidden achievement icon item) and their places in the creative tabs.
+ */
 public final class ModItems {
 	/** Marks a full waterskin (the item model switches on it). */
 	public static final DataComponentType<Unit> WATER = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, AvatarBending.id("water"),

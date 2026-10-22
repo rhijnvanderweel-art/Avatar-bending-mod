@@ -73,6 +73,11 @@ import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModParticles;
 import com.avatarbending.client.sound.ClientSounds;
 
+/**
+ * Client entrypoint: key mappings, client networking, entity and block entity renderers, particle providers, the HUD
+ * elements (fighting hotbar in place of the vanilla hotbar, stamina bar, Avatar State glow, meditation ring) and the
+ * per-tick client systems (input, pose layer, frozen poses, sounds, scooter ride, element effects).
+ */
 public class AvatarBendingClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {

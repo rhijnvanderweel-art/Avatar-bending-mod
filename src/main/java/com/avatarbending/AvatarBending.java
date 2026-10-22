@@ -33,6 +33,11 @@ import com.avatarbending.registry.ModItems;
 import com.avatarbending.registry.ModParticles;
 import com.avatarbending.sound.ModSounds;
 
+/**
+ * Common entrypoint (both sides): loads the config, then registers abilities, attachments, effects, game rules, sounds,
+ * blocks, items, entities, structures, NPCs, particles, achievements, networking, server events, the CI smoke test and
+ * the commands, in that order. {@link #id(String)} makes {@code avatarbending:} identifiers.
+ */
 public class AvatarBending implements ModInitializer {
 	public static final String MOD_ID = "avatarbending";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);

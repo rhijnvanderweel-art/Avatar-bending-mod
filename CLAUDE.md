@@ -1,0 +1,211 @@
+# CLAUDE.md: Avatar Bending (Minecraft 26.3 Fabric mod)
+
+This file is loaded automatically into every new session. It has the rules, the workflow and the traps. **The full
+map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
+structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
+animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
+one-line description of all 265 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the 106 numbered design decisions.
+
+## The project
+
+A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `rhijnvanderweel-art`, repository
+`rhijnvanderweel-art/avatar-mod-pictures`).
+
+- Elements: air, water, fire and earth, plus the Avatar.
+- Sub-bending: lightning and bloodbending. Full-moon and noon variants. The Avatar State.
+- NPCs:
+  - Hostile benders.
+  - Hama: she waterbends and bloodbends, and drops the key to her locked chest.
+  - Iroh: tea, one lightning scroll per Iroh, the evil meter.
+  - Peaceful Water Tribe benders.
+- Items: the waterskin, the wind staff and three scrolls.
+- Four terrain-fitting structures: the Fire Temple, the Northern Water Tribe, Hama's village and Iroh's tea camp.
+- Meditation and a small Spirit World with Tui and La.
+- 24 achievements.
+
+All 12 planned phases and two request rounds after them are finished.
+
+**Current state**: the last code commit is `f844c3b`, and CI run #168 passed on it (build, smoke test, world test,
+gameplay test). Later commits are docs only. The jar artifact is `avatarbending-jar` on the Actions run.
+
+**The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
+and sounds are generated placeholders.
+
+## Rules from the owner (keep following them)
+
+- **Every round**:
+  - a passing CI build;
+  - update `PROGRESS.md`: a new section with **Done**, **Animations**, **Sounds**, **Not done / known issues** and
+    **Deviations**;
+  - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
+    subsections;
+  - update `README.md` when players would notice the change;
+  - add a numbered decision to `PLAN.md` §18 (next number: **107**);
+  - then commit and push.
+- **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
+  owner only about things that are truly theirs to decide.
+- **No silent stubs.** Anything not done or done differently goes under *Not done* or *Deviations* in PROGRESS.md.
+- **One config file**: every tunable number goes in `src/main/resources/avatarbending_defaults.json`, with a
+  `_comment`, and is read through `BendingConfig.get()`. Nothing hard-coded.
+- **Art**, verbatim from the owner: *"Images are visual reference only. Do not copy artwork from the show or
+  textures and UI assets from other mods."* The official element symbols in `reference/symbols/` are the one
+  allowed exception. All art is original pixel art made by the scripts in `tools/`. The owner cares a lot about
+  good character skins (Hama, Iroh); ordinary benders can be low detail.
+- **Animations are top priority**:
+  - Every ability move gets a real animation.
+  - Damage, sound and particles land on the animation's event frame.
+  - Write "implemented, not visually verified" for animations and "implemented, not heard" for sounds until the
+    owner confirms them.
+- **Sounds for everything**, and **effects visible to every player** (multiplayer).
+- **Server-authoritative**: the client only sends intent and draws; all logic and checks run on the server.
+- Git:
+  - Work on and push to branch **`claude/avatar-bending-mod`**.
+  - **No pull request unless the owner asks.**
+  - Never put model names or identifiers in commits, code or docs.
+  - The owner writes informally, sometimes in Dutch-influenced English. They usually want a **download link** to
+    the jar when a round is done (see below).
+
+## Toolchain
+
+- Minecraft **26.3**: unobfuscated, **Mojang names**, no mappings line.
+- Fabric Loader 0.19.5, Loom `1.18-SNAPSHOT`, Fabric API `0.164.0+26.3`, Java 25, Gradle 9.7.1 wrapper.
+- Group `com.avatarbending`, mod id `avatarbending`. No third-party libraries (no GeckoLib, no animation library).
+- Common code is in `src/main/java`, client-only code in `src/client/java` (split source sets). Mixins are listed
+  in `src/main/resources/avatarbending.mixins.json` and `src/client/resources/avatarbending.client.mixins.json`.
+- Python 3 tools in `tools/` need Pillow, numpy and scipy (`tools/requirements.txt`). Sounds also need ffmpeg.
+
+## Building: there is no local build
+
+The container's network blocks the Mojang and Fabric maven hosts, so **`./gradlew` cannot run here**. Don't try. All
+builds run on **GitHub Actions**:
+
+- `.github/workflows/build.yml` runs on every push except to `ci-inspect`:
+  1. `./gradlew build`;
+  2. uploads the `avatarbending-jar` artifact;
+  3. runs the server smoke test (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`). The log must contain
+     `SMOKE TEST PASSED` and no `ERROR` lines from avatarbending.
+
+  The smoke test also runs `WorldTest` (all 4 structures generated, plus the quest checks) and `GameplayTest` (NPC
+  fights; every ability cast for real). If compilation fails, an extra `errors` job prints just the compiler errors.
+- **Wait for a run**: `tools/ci/waitci.sh <sha>` (or `waitci.sh <sha> inspect`) polls the public API and prints
+  `completed success <run id> #<n>`. It sleeps between polls, so start it with the Bash tool's `run_in_background`
+  and wait for it to finish. Never use a foreground `sleep`.
+- **Read the logs**:
+  1. Load the GitHub MCP tools with ToolSearch (`select:mcp__github__actions_list,mcp__github__get_job_logs`).
+  2. `actions_list` with method `list_workflow_jobs` (owner, repo, run id) gives the job ids.
+  3. `get_job_logs` with `job_id`, `return_content: true` and `tail_lines: 2500` returns the log. Large results are
+     saved to a file.
+  4. `python3 tools/ci/unfold_log.py <saved file> <out.txt>` turns it into plain text, then grep it.
+
+  Plain curl of the log URL is blocked by the proxy. Fix every failure at its root cause. Never disable or skip a
+  test.
+- **Download link** for the owner: `actions_list` with method `list_workflow_run_artifacts` (run id) gives the
+  artifact id. The link is `https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/<run id>/artifacts/<artifact id>`.
+
+## Checking the real 26.3 API (the inspect workflow)
+
+Write code against the real API, not from memory: 26.x changed many signatures.
+
+1. Make a separate worktree with a detached head so the main checkout stays clean:
+   `git worktree add --detach <scratchpad>/inspect-wt HEAD`.
+2. Write the questions into `tools/ci/inspect.txt`, one per line. Commands:
+   - `javap <class>`: member signatures.
+   - `javapg <class> <regex>`: only matching members.
+   - `src <class>`: decompiled source (Vineflower).
+   - `srcpkg`, `ls <pkg/path>`, `grep <regex>`.
+   - `fjavap` and `fgrep`: the same for Fabric API classes.
+   - `res` and `lsres`: jar resources.
+   - `assets <regex>`: vanilla sound and texture asset names.
+
+   The header of `tools/ci/inspect.sh` lists all of them.
+3. Commit, then `git push -f origin HEAD:ci-inspect`. `.github/workflows/inspect.yml` runs.
+4. Wait with `tools/ci/waitci.sh <sha> inspect`, then read the log as above. The output is folded 30 lines per log
+   line with separator U+2424; `unfold_log.py` splits them again.
+5. Never merge `ci-inspect` into the main branch.
+
+## 26.3 API facts already learned (traps)
+
+- `ResourceLocation` is now `net.minecraft.resources.Identifier`.
+- GUI: draw through `GuiGraphicsExtractor` / `extractRenderState`. HUD elements go through `HudElementRegistry`
+  relative to `VanillaHudElements`.
+- Keys use SDL3 scancodes. `KeyMapping.Category` is registered by `Identifier`.
+- Rendering:
+  - Players render through `AvatarRenderer` / `AvatarRenderState`.
+  - Entity renderers: `createRenderState`, `extractRenderState`, `submit(state, PoseStack, SubmitNodeCollector,
+    CameraRenderState)`.
+  - Block entity renderers: `extractRenderState(T, S, float, Vec3, CrumblingOverlay)`, and draw with
+    `submitCustomGeometry(pose, RenderTypes.beaconBeam(tex, true), (pose, buffer) -> ...)`.
+  - Register block entity renderers with Fabric `BlockEntityRendererRegistry.register(type, Renderer::new)`.
+- There is no `ItemBlockRenderTypes` and no Fabric `BlockRenderLayerMap`. Translucency comes from
+  `"force_translucent": true` on the texture in the block model.
+- Blocks:
+  - No `codec()` / `simpleCodec` override any more.
+  - `BlockBehaviour.Properties`: `isViewBlocking` takes 4 arguments (state, level, pos, AABB-type); `isValidSpawn`
+    takes 4; `isRedstoneConductor` and `isSuffocating` take 3.
+  - `InteractionResult.TRY_WITH_EMPTY_HAND` exists.
+- Game rules are built with `GameRuleBuilder` and lowercase ids (`avatarbending:do_burn_out`).
+- Attachments: `AttachmentRegistry` with persistence, `copyOnDeath` and sync predicates. Changing data in place
+  doesn't sync; set it again.
+- Items and players:
+  - `ServerPlayer.drop(ItemStack, boolean)` is gone: use `entity.spawnAtLocation(serverLevel, stack)`.
+  - Look up vanilla entity types by registry id (`BuiltInRegistries.ENTITY_TYPE.getKey(...)`); the field names
+    moved.
+  - In 26.3 a player can only ride an entity type that can be saved.
+- Targeting and mobs:
+  - `TargetingConditions.Selector` is `(LivingEntity target, ServerLevel level)`. Whether a mob may target an entity
+    goes through `canAttack` / `canBeSeenAsEnemy`.
+  - Mob home API: `setHomeTo(BlockPos, int)`, `hasHome()`, `isWithinHome()`, `getHomePosition()`.
+- Worldgen:
+  - `RandomState` has no `sampler()`: use `randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED)`.
+  - `StructureProcessor.processBlock(LevelReader, BlockPos target, BlockPos reference, BlockPos templateRelativePos,
+    StructureBlockInfo info, StructurePlaceSettings)`, and `codec()` returns a `MapCodec`.
+  - `TemplateStructurePiece.postProcess` recomputes the bounding box, so `PartPiece` overrides it completely.
+  - On a live `ServerLevel` the `*_WG` heightmaps don't exist; map them to `WORLD_SURFACE` / `OCEAN_FLOOR`.
+- Fabric `FakePlayer.get(level, new GameProfile(uuid, name))` gives players for server tests.
+
+## Conventions in the code
+
+- Tabs; one class per concept.
+- A javadoc on **every class**, explaining what it is for in plain words, with decision numbers where they apply
+  (`gen_notes_index.py` reads the first sentences). Comment density is moderate: say *why*, not *what*.
+- Abilities:
+  - Extend `ActiveAbility`, or `ChargedAbility` for charge moves.
+  - Read numbers through `cfg()`.
+  - Act in `onEvent("release")`, which fires on the animation's frame.
+  - Call `fired(hit)` once the ability really did something, so exp is awarded.
+  - Respect `harmless()`: animtest must not hurt or change anything.
+  - Clean up everything in `onEnd`.
+- Damage goes through `BendingDamage`. Block changes go through `BlockJobs` or `TempBlocks`, never `setBlock`
+  directly. Light comes from `TempLights`. Delayed work uses `Scheduler.later`. Velocity changes use `util/Motion`
+  so the moved player's own client gets them.
+- Visuals: persistent looks come from `setVisual(n)` → `PublicBenderState` → a client layer or renderer. One-shot
+  bursts go through `Fx.send(...)` → `FxPlayer`. Moving things are `BendingEffectEntity` subclasses.
+- Generated files: **never hand-edit** `en_us.json` (from `tools/lang_base.py` + `gen_lang.py`), `sounds.json` and
+  `sound_cue/` (from `tools/sound_defs.py`), the structure `.nbt` and worldgen JSON (from
+  `tools/gen_structures.py`), advancements (`gen_advancements.py`), textures (the `tools/*_textures.py` scripts and
+  `gen_textures.py`), `SOUNDS.md`, `ASSETS_TODO.md`, or the NOTES.md appendix (`gen_notes_index.py`). Change the
+  generator and rerun it.
+- Animations are hand-edited JSON in `data/avatarbending/bending_animation/<group>/`, except Stone Fists and Fire
+  Daggers (`tools/gen_combat_anims.py`) and Air Scooter (`tools/gen_scooter_anims.py`). Check poses offline with
+  `tools/pose_preview.py`.
+- NPC AI only presses keys the way a player would. A toggle that fires on a *right* press won't work for NPCs (they
+  strike with left clicks).
+
+## Committing
+
+- A Stop hook (`~/.claude/stop-hook-git-check.sh`) refuses to end a turn with uncommitted or unpushed changes. Commit
+  and push before finishing.
+- Push with `git push -u origin claude/avatar-bending-mod`. On network errors retry up to 4 times (2 s, 4 s, 8 s,
+  16 s).
+- End every commit message with the attribution lines the session's system prompt gives. Don't invent your own.
+- Before a code push, re-read your diff against the 26.3 facts above. Use the inspect workflow for any API you
+  haven't seen used in this codebase. One validated push beats three speculative ones.
+- Long rounds: push working checkpoints, and wait for the green CI run before telling the owner a round is done.
+  Then give the download link.
+
+## Delegating
+
+The owner's rounds are big; parallel sub-agents worked well for art (skins, textures) and structures. Give an agent
+precise specs and ask for preview PNGs. Review those PNGs yourself with the Read tool before integrating. Agents
+must follow the same art rule (original art only).

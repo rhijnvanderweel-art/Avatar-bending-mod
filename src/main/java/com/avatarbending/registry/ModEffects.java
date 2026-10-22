@@ -9,6 +9,7 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.effect.BurnOutEffect;
 import com.avatarbending.effect.WetEffect;
 
+/** The mod's mob effects: {@code burn_out} (cannot bend, after running out of stamina) and {@code wet} (soaked by water bending). */
 public final class ModEffects {
 	public static final Holder<MobEffect> BURN_OUT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
 			AvatarBending.id("burn_out"), new BurnOutEffect());
