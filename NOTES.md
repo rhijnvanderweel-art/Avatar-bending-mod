@@ -617,7 +617,8 @@ runs two tests:
   - At the end, it checks that no effect entities, temporary blocks, lights or running abilities are left behind.
   - The log prints each run's length, end reason and damage.
 
-When CI fails, read the job log (CLAUDE.md explains how). The smoke test log lines start with `[avatarbending]`.
+When CI fails, read the job log (CLAUDE.md explains how). The mod logs through the `avatarbending` logger: look for
+`SMOKE TEST PASSED`, `SMOKE TEST PROBLEM: ...` and the per-run lines of the gameplay test.
 
 ---
 
