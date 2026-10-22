@@ -26,8 +26,10 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 
 All 12 planned phases and two request rounds after them are finished.
 
-**Current state**: the last code commit is `f844c3b`, and CI run #168 passed on it (build, smoke test, world test,
-gameplay test). Later commits are docs only. The jar artifact is `avatarbending-jar` on the Actions run.
+**Current state**: the last code commit is `0564e65` (the handover: class javadocs only; the last real gameplay
+change is `f844c3b`). CI run #172 passed on it: build, smoke test, world test and gameplay test. Later commits are
+docs and tools only. The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/39736969119/artifacts/12407900633
 
 **The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
 and sounds are generated placeholders.

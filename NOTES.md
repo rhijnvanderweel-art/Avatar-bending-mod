@@ -58,7 +58,7 @@ A Minecraft **26.3** Fabric mod (mod id `avatarbending`, package `com.avatarbend
 Everything is **server-authoritative**: the client only sends intent (slot, click) and draws. Every effect is visible
 to every player, and every sound is positional for everyone.
 
-**State**: all 12 planned phases and 2 request rounds are done. The last CI run, #168 on commit `f844c3b`, passed:
+**State**: all 12 planned phases and 2 request rounds are done. The last code CI run, #172 on commit `0564e65`, passed:
 compile, a server smoke test, a world test placing all 4 structures, and a gameplay test running every ability. Later
 commits only changed docs. **The mod has never been played in a client.** Every animation is "implemented, not
 visually verified" and every sound "implemented, not heard". All art and sound are generated placeholders. The only
