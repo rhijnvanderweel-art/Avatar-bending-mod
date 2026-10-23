@@ -13,10 +13,11 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 `rhijnvanderweel-art/avatar-mod-pictures`).
 
 - Elements: air, water, fire and earth, plus the Avatar.
-- Sub-bending: lightning and bloodbending. Full-moon and noon variants. The Avatar State.
+- Sub-bending: lightning and bloodbending (a player's Puppet Master possesses the target, `ability/blood/Possession`). Full-moon and noon variants. The Avatar State.
 - NPCs:
   - Hostile benders.
-  - Hama: she waterbends and bloodbends, and drops the key to her locked chest.
+  - Hama: she waterbends and bloodbends (the old Puppet Master hold), and drops the key to her locked chest when
+    defeated by bending (NPCs killed without bending drop nothing).
   - Iroh: tea, one lightning scroll per Iroh, the evil meter.
   - Peaceful Water Tribe benders.
 - Items: the waterskin, the wind staff and three scrolls.
@@ -24,12 +25,13 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 - Meditation and a small Spirit World with Tui and La.
 - 24 achievements.
 
-All 12 planned phases and two request rounds after them are finished.
+All 12 planned phases and three request rounds after them are finished.
 
-**Current state**: the last code commit is `0564e65` (the handover: class javadocs only; the last real gameplay
-change is `f844c3b`). CI run #172 passed on it: build, smoke test, world test and gameplay test. Later commits are
-docs and tools only. The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/39736969119/artifacts/12407900633
+**Current state**: requests round 3 is done (Puppet Master possession for players, bending-only NPC loot,
+`/bending creative` testing switches; decisions 107–108). The last code commit is `a2d643f`; CI run #184 passed on
+it: build, smoke test, world test (now with possession checks) and gameplay test. The jar is the
+`avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/39926209593/artifacts/12489004028
 
 **The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
 and sounds are generated placeholders.
