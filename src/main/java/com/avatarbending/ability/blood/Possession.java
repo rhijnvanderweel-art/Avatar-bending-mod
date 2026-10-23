@@ -238,7 +238,8 @@ public final class Possession {
 			PossessionData.setXp(user, 0, 0f, 0);
 			user.getFoodData().setFoodLevel(20); // nor hunger
 			user.getFoodData().setSaturation(5f);
-			Attr.set(user, Attributes.SCALE, SCALE, target.getBbHeight() / 1.8 - 1.0, // a standing player is 1.8 high AttributeModifier.Operation.ADD_VALUE);
+			// relative to a standing player (1.8 high), whatever pose the bloodbender is in
+			Attr.set(user, Attributes.SCALE, SCALE, target.getBbHeight() / 1.8 - 1.0, AttributeModifier.Operation.ADD_VALUE);
 		}
 		Attr.set(user, Attributes.MAX_HEALTH, MAX_HEALTH, target.getMaxHealth() - user.getMaxHealth(), AttributeModifier.Operation.ADD_VALUE);
 		user.setHealth(target.getHealth());
