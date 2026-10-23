@@ -586,3 +586,37 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Hama bloodbends without the full moon (her mastery); players still need it.
 - The evil meter has no HUD; Iroh's greeting and the debug command show it.
 - The Water Tribe's gatehouse is its own building part instead of part of the wall ring: a ground-following arch would break apart on a slope.
+
+## Requests round 3 (Puppet Master possession, bending-only NPC loot, testing commands)
+
+**Done**
+
+- **Puppet Master is now possession** for players (decision 107). Look at a player or one of the allowed mobs (wandering trader, villager, zombie villager, zombie and baby zombie, husk, drowned, skeleton, stray, bogged, parched, wither skeleton, piglin, piglin brute, zombified piglin, pillager, vindicator, creeper, iron golem; the list is `possessTypes` in the config) and you become them for 30 s:
+  - Your player moves into the target's place and view and gets their inventory, ender chest, experience, health (and maximum health) and hunger, so you can do everything a normal player can: open their ender chest, take off their armour, eat their food, build, fight. What you change stays with them afterwards.
+  - A possessed **player** becomes a spectator whose camera is locked onto you: they watch from their own eyes and cannot do anything (sneaking out and the spectator teleport menu are blocked). Everyone sees you with their skin and name tag. They get their game mode back at the end, standing where you left their body.
+  - A possessed **mob** stays visible as the body: it follows you, shows what you hold and wear (a skeleton draws its bow when you draw it), cannot be hit, shot or pushed (hits land on you), and its AI is off. You are scaled to its height (a baby zombie is small, an iron golem tall), so you see from its eyes. Its inventory is realistic: its weapon in your selected hotbar slot, its armour worn, its off hand; a quiver of 16 arrows for a skeleton or pillager (slowness arrows for a stray, poison for bogged, weakness for parched); a villager's, trader's, piglin's or pillager's own pockets in your inventory. No ender chest, no experience, no hunger. At the end it keeps what is in its hands and armour slots and its pockets; anything else you picked up drops at its feet (the quiver it never had does not).
+  - Your own body stays where you stood as a mannequin with your skin, clothes and name, in the Puppet Master pose. You take 40 % less damage while it lasts, in either body. If your own body is killed, you wake up and die; if the possessed body dies, you wake up and the target dies by your bloodbending (kill credit, evil meter).
+  - It ends after 30 s, when you press Puppet Master again (in fighting mode), when you take the body more than 48 blocks from your own, on a dimension change, or when either player leaves. Then a 60 s cooldown and the burn-out. No other bending meanwhile. The actionbar counts down.
+  - Safe against crashes: your own things and where you stood are saved on you, the possessed player's game mode on them; if the server stops in between, everything comes back on the next login, and leftover mannequins disappear.
+  - Hama keeps the old Puppet Master (she drags her victim towards her).
+- **Only bending defeats NPC benders** (decision 108): killed by a bending hit, or by a fall, lava or the void within 5 s of one, they drop as before; killed with a sword, mace, arrows or anything else, nothing drops: no exp, no Hama's key, no Iroh's scroll.
+- **Testing commands** (decision 108): `/bending creative nostamina true|false [players]` (abilities cost no stamina, the bar stays full) and `/bending creative nocooldowns true|false [players]` (no cooldowns). They stay on (also after relogging) until switched off.
+- **CI**: the world test now also checks possession with two fake players (inventories and ender chest swap and come back, the target is a spectator meanwhile, things picked up in the body stay with it), a skeleton (bow, arrows and helmet; a helmet taken off stays off; nothing of it stays with the possessor), that a cow cannot be possessed, and that a sword kill is no bending kill while a bloodbending kill is.
+
+**Animations:** no new animations. The mannequin left behind plays `blood/puppet_master_start` then loops `blood/puppet_master_loop`; you play `blood/puppet_master_end` when you wake up — implemented, not visually verified.
+
+**Sounds:** one new cue, `blood.possess` (the seize sound with a muffled underwater rush and a double heartbeat, made of existing sounds); the release cue on waking up; the NPC hurt sound when your left-behind body is hit — implemented, not heard.
+
+**Not done / known issues**
+
+- Never run in a client: the possession camera, the skin and name swap, the hidden model inside a mob and the scaling are untested in a real game (the server side is covered by the CI test).
+- A possessed mob does not swing its arms when you attack (26.3 changed the swing API); its walking animation comes from being moved along.
+- The tab list still shows the possessed player under their own name.
+- If the server crashes (not a normal stop) during a possession, the possessed player keeps their inventory as it was before, while items dropped from their body during the possession may also have been saved in the world.
+- You do not see your own body in first person inside a mob other than your normal arm.
+
+**Deviations**
+
+- A possessed player's body is played by your own player (with their skin and name) while they spectate; their own player entity is hidden. This is what makes "everything a normal player can do" work without special cases.
+- Health and hunger belong to the body: your own health is kept aside and only your left-behind body's hits count against it.
+- Puppet Master's cooldown for players is 60 s (`possessCooldown`), longer than Hama's.

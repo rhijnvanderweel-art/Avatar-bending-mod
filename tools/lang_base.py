@@ -91,8 +91,10 @@ ABILITIES = [
      "down."),
     ("water.frost_barrage", "Frost Barrage", "Toggle to form ice spikes that float around you. Right click fires them "
      "one by one where you look. Leftover spikes drop when you stop."),
-    ("blood.puppet_master", "Puppet Master", "Full moon only. Seize a player or creature you are looking at and move "
-     "it with your own movement keys for a few seconds. You stand still while you do, and burn out afterwards."),
+    ("blood.puppet_master", "Puppet Master", "Full moon only. Take over the body of the player or creature you look "
+     "at and become them for 30 seconds: their view, their inventory and ender chest, everything they can do. A "
+     "possessed player can only watch. Your own body stays behind; you take 40%% less damage while it lasts. Press "
+     "again to let go. Burns you out afterwards."),
     ("blood.disarm", "Disarm", "Full moon only. Force the target you look at to drop what they are holding. Causes a "
      "short burn-out."),
     # fire
@@ -205,6 +207,8 @@ for reason, text in [
         ("not_wet", "The target must be soaked (Wet) to freeze it."),
         ("no_target", "Look at someone (or at water) to use %s."),
         ("needs_full_moon", "%s only works under a full moon."),
+        ("cant_possess", "%s cannot take over that creature."),
+        ("possessing", "You are in another body: press Puppet Master again to let go first."),
         ("not_on_water", "%s needs a lake, river or the sea under you."),
         ("small_water", "This water is too small for %s."),
         ("avatar.not_avatar", "Only the Avatar chooses slots."),
@@ -431,6 +435,10 @@ for key, text in [
         ("spiritworld_already", "You are already in the Spirit World"),
         ("spiritworld_not_in", "You are not in the Spirit World"),
         ("spiritworld_missing", "The Spirit World could not be opened (see the server log)"),
+        ("creative.nostamina.true", "%s now bends without stamina"),
+        ("creative.nostamina.false", "%s uses stamina again"),
+        ("creative.nocooldowns.true", "%s now bends without cooldowns"),
+        ("creative.nocooldowns.false", "%s has cooldowns again"),
 ]:
     L["command.avatarbending." + key] = text
 
@@ -444,6 +452,8 @@ L["item.avatarbending.hamas_key"] = "Hama's Key"
 L["message.avatarbending.hamas_chest.locked"] = "It's locked. Whoever owns this chest keeps the key close."
 L["message.avatarbending.hamas_chest.unlocked"] = "The old lock gives way."
 L["chat.avatarbending.npc_says"] = "<%s> %s"
+L["message.avatarbending.possessing"] = "You are %s: %s s left (press Puppet Master again to let go)"
+L["message.avatarbending.possessed"] = "%s has taken over your body. You can only watch."
 for key, text in [
         ("evil", "Evil meter: %s (Iroh: %s)"),
         ("evil.calm", "calm, will talk and may teach"),

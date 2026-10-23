@@ -527,3 +527,33 @@ Setup: creative world with cheats. `/locate structure avatarbending:<name>` find
 **Animation review**
 
 - Hama and Iroh use the existing water, bloodbending, fire and lightning animations on the player model (Hama with slim arms); check their skins front, side and back.
+
+## Requests round 3 (possession, bending-only loot, testing commands)
+
+Setup: creative world with cheats, a water bender with bloodbending (`/element @s water`, `/max @s`, then get the bloodbending scroll from Hama's chest or `/give` it), `/bending debug moon force`, fighting mode on, Puppet Master on the sub bar. Switch to survival for the damage checks.
+
+- [ ] **Testing commands**: `/bending creative nostamina true`: bend a lot, the stamina bar stays full. `/bending creative nocooldowns true`: abilities are ready again at once. Relog: both still on. `... false` switches them off.
+- [ ] **Possess a zombie with armour and a sword**: your view drops to its eye height, its sword is in your hand, its armour is worn, nothing else. Look at yourself in third person (F5): you are the zombie, holding what you hold. Take off its helmet and drop it. Press Puppet Master again: you wake up in your own body where you stood, with your own things; the zombie walks on without a helmet and with whatever is in its hands.
+- [ ] **Skeleton**: its bow and 16 arrows; shoot something; the skeleton's arms come up while you draw. A **stray**: slowness arrows; **bogged**: poison; **parched**: weakness.
+- [ ] **Villager / wandering trader / piglin / pillager**: their own pockets show in your inventory (give a villager bread first, a piglin gold).
+- [ ] **Baby zombie**: tiny view. **Iron golem**: tall view and 100 health.
+- [ ] **Cow, Hama, a hostile bender**: "cannot take over that creature".
+- [ ] **Your own body**: a mannequin with your skin and name stands where you were, in the bloodbending pose. Hit it from the possessed body: you lose (60 % of the) health when you wake up. Kill it: you wake up and die.
+- [ ] **The body dies** (walk a zombie into lava): you wake up in your own body, the zombie dies.
+- [ ] **Range and time**: walk the body more than 48 blocks from your own: it ends. Stand still: after 30 s it ends; the actionbar counts down. Then a 60 s cooldown and the burn-out.
+- [ ] While possessing, other abilities fail ("You are in another body").
+- [ ] **NPC loot**: kill a hostile bender with a sword: no exp, no drops. Kill one with bending: exp. Push one off a cliff with Gust: exp. Kill Hama with a sword: no key; with bending: the key. Iroh with a weapon: no scroll.
+
+**2 players**
+
+- [ ] A possesses B: A sees through B's eyes with B's hotbar, inventory, ender chest (open an ender chest), experience and health. B sees what A does from B's own eyes and cannot move, sneak out, open the spectator teleport menu or do anything. A third player C sees "B" (B's skin and name) walking around and A's mannequin standing still.
+- [ ] A drops B's diamond and puts dirt in B's inventory, then lets go: B has the dirt, not the diamond (it lies on the ground), and stands where A left the body, in their normal game mode; A has exactly their own things back.
+- [ ] B logs out while possessed: A wakes up at once with their own things; B logs back in normally. A logs out while possessing: B gets their body back.
+- [ ] C hits the possessed body: damage is 40 % lower. C hits A's mannequin: A's own health drops when A wakes up.
+- [ ] A walks B into lava until the body dies: A wakes up, B dies (death message by A's bloodbending), A's evil meter goes up.
+- [ ] Stop the server while A possesses B (normal stop), start again: both have their own things and game mode.
+
+**Animation review**
+
+- The mannequin: `blood/puppet_master_start` (arms rise with clawed hands), then `blood/puppet_master_loop` (puppeteer jerks) for the whole possession; when you wake up, your player plays `blood/puppet_master_end` (arms fall, body sags).
+- The skin and name tag swap on the possessor (both in first-person spectating by B and in third person by C); the possessor is not drawn inside a mob.

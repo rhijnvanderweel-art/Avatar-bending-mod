@@ -27,6 +27,7 @@ import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
 import com.avatarbending.ability.avatar.AvatarState;
+import com.avatarbending.ability.blood.Possession;
 import com.avatarbending.ability.air.WindSpheres;
 import com.avatarbending.ability.earth.EarthGuards;
 import com.avatarbending.ability.water.Freezes;
@@ -80,6 +81,7 @@ public final class ServerEvents {
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			Possession.endAll(); // first: everyone gets their own things back before they are saved
 			AbilityRunner.shutdown();
 			WindSpheres.clear();
 			Scheduler.clear();
@@ -115,8 +117,10 @@ public final class ServerEvents {
 				player.sendSystemMessage(Component.translatable("message.avatarbending.choose_hint"));
 			}
 			SpiritWorld.onJoin(player);
+			Possession.onJoin(player);
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
+			Possession.onLeave(player);
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			leaveRide(player);
 			Freezes.thaw(player, false); // before the player is saved, so a mid-air freeze's flight is not kept
@@ -225,6 +229,7 @@ public final class ServerEvents {
 	private static void tick(MinecraftServer server) {
 		Scheduler.tick(server);
 		AbilityRunner.tick(server);
+		Possession.tickAll();
 		Freezes.tick(server);
 		BlockJobs.tick(server);
 		TempLights.tick(server);

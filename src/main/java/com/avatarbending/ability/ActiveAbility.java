@@ -207,7 +207,7 @@ public abstract class ActiveAbility {
 	}
 
 	protected void startCooldown() {
-		if (debug) return;
+		if (debug || com.avatarbending.bender.TestModes.noCooldowns(bender)) return;
 		bender.runtime().startCooldown(def.id(), bender.now(), cfg().i("cooldown"));
 	}
 

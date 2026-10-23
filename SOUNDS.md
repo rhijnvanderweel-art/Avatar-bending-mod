@@ -453,3 +453,4 @@ and the subtitle strings). One line per sound event and per cue.
 | `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
 | `blood.release` | Puppet Master lets go | `blood.release` × 1, 1, +0; `blood.v_heartbeat` × 0.5, 0.7, +0 | implemented, not heard |
 | `blood.disarm` | Disarm | `blood.disarm` × 1, 1, +0; `blood.v_heartbeat` × 0.6, 1.1, +0 | implemented, not heard |
+| `blood.possess` | Puppet Master possession: the bloodbender slips into another body | `blood.seize` × 1, 1, +0; `blood.v_underwater` × 0.8, 0.5, +0; `blood.v_heartbeat` × 1, 0.7, +0; `blood.v_heartbeat` × 0.8, 0.7, +8 | implemented, not heard |

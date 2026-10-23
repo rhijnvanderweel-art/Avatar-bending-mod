@@ -39,6 +39,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Stamina;
+import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.registry.ModItems;
@@ -55,6 +56,7 @@ import com.avatarbending.sound.ModSounds;
  * to him (right click, {@link IrohDialogue}). Defeated, he drops his lightning scroll if he has not given it away.</li>
  * <li>The Water Tribe benders are peaceful: attack one and the tribe benders nearby fight back.</li>
  * </ul>
+ * Only a bending defeat drops anything (exp, Hama's key, Iroh's scroll): see {@link #bendingKill}.
  * Characters and the tribe stay near their home (where they were placed), never despawn, and stay on Peaceful.
  */
 public class BenderNpc extends Monster implements Benders.BenderProvider {
@@ -71,6 +73,8 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	/** Iroh: his lightning scroll is gone (given away or dropped). One scroll per Iroh, whoever gets it. */
 	private boolean scrollGiven;
 	private boolean lowHealthSaid;
+	/** Game time of the last bending hit it took (a push into lava or off a cliff still counts as bending). */
+	private long lastBendingHit = Long.MIN_VALUE / 2;
 	private long nextSpeech;
 
 	public BenderNpc(EntityType<? extends BenderNpc> type, Level level, NpcVariant variant) {
@@ -265,6 +269,27 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 			say("defeated");
 		}
 		super.die(source);
+	}
+
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		if (source.is(BendingDamage.BENDING_TAG)) lastBendingHit = level.getGameTime();
+		return super.hurtServer(level, source, amount);
+	}
+
+	/**
+	 * Only bending defeats a bender (decision 108): killed by a bending hit, or by the world (a fall, lava, the void)
+	 * soon after one. A sword, a mace, an arrow or anything else with an attacker behind it is no bending kill.
+	 */
+	public boolean bendingKill(DamageSource source) {
+		if (source.is(BendingDamage.BENDING_TAG)) return true;
+		return source.getEntity() == null && level().getGameTime() - lastBendingHit <= BendingConfig.get().i("npc.bendingKillWindowTicks");
+	}
+
+	/** Killed without bending: nothing drops, no exp, no key (Hama) and no scroll (Iroh). */
+	@Override
+	protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {
+		if (bendingKill(source)) super.dropAllDeathLoot(level, source);
 	}
 
 	@Override

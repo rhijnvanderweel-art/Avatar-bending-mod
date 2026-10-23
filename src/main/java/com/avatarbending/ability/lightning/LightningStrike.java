@@ -67,7 +67,7 @@ final class LightningStrike extends ChargedAbility {
 		if (!released || !event.equals("release")) return;
 		unleash();
 		if (fizzled) {
-			if (!harmless()) bender.runtime().startCooldown(def.id(), bender.now(), 20);
+			if (!harmless() && !com.avatarbending.bender.TestModes.noCooldowns(bender)) bender.runtime().startCooldown(def.id(), bender.now(), 20);
 		} else {
 			fired(hitSomething);
 			startCooldown();

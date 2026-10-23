@@ -12,6 +12,7 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
+import com.avatarbending.ability.Aim;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.Restraints;
 import com.avatarbending.ability.avatar.AvatarState;
@@ -27,7 +28,9 @@ import com.avatarbending.net.ServerNet;
 import com.avatarbending.util.Attr;
 
 /**
- * Bloodbending 1 (sub hotbar, tap, full moon only): the bender seizes the body of the player or mob they look at for
+ * Bloodbending 1 (sub hotbar, tap, full moon only). Used by a player it is a {@link Possession} (decision 107): this
+ * ability only aims, starts it and ends at once; the possession runs on its own. Used by an NPC (Hama) it is the old
+ * hold, described here: the bender seizes the body of the player or mob they look at for
  * {@code durationTicks}. The bender's own movement keys (and jump) now walk the target, in the direction the bender
  * looks, while the bender cannot move. The target cannot move by itself, attack or bend. Players are steered on their
  * own client (the keys are sent to them every tick), mobs through their move and jump controls. An NPC bender (Hama)
@@ -39,6 +42,8 @@ final class PuppetMaster extends ActiveAbility {
 	private static final Identifier STILL = AvatarBending.id("puppet_master_still");
 	private static final Identifier NO_JUMP = AvatarBending.id("puppet_master_no_jump");
 	private LivingEntity target;
+	/** A player's use: the possession took over (or failed); none of the old hold's ending applies. */
+	private boolean possession;
 
 	PuppetMaster(Bender bender) {
 		super(bender, Abilities.PUPPET_MASTER);
@@ -51,7 +56,10 @@ final class PuppetMaster extends ActiveAbility {
 
 	@Override
 	protected void onStart() {
-		ConfigTree.Section c = cfg();
+		if (bender.player() != null && !harmless()) {
+			startPossession(bender.player());
+			return;
+		}
 		target = harmless() ? null : Bloodbending.target(bender, def.configSection());
 		if (target != null && Bloodbending.shieldStops(bender, target)) target = null;
 		if (target == null) {
@@ -78,6 +86,19 @@ final class PuppetMaster extends ActiveAbility {
 				Math.max(target.getBbWidth(), target.getBbHeight()), target.getId());
 		if (target instanceof Mob && bender.player() != null && !harmless()) Achievements.fire(bender.player(), Achievements.PUPPET_MOB);
 		fired(true);
+	}
+
+	private void startPossession(ServerPlayer user) {
+		possession = true;
+		ConfigTree.Section c = cfg();
+		LivingEntity aimed = Aim.entity(user, c.d("range"), c.d("aimDegrees"), Possession::canPossess);
+		if (aimed == null || Bloodbending.shieldStops(bender, aimed) || !Possession.begin(user, aimed)) {
+			finish(EndReason.INTERRUPTED);
+			return;
+		}
+		if (aimed instanceof Mob) Achievements.fire(user, Achievements.PUPPET_MOB);
+		fired(true);
+		finish(EndReason.FINISHED);
 	}
 
 	@Override
@@ -148,6 +169,7 @@ final class PuppetMaster extends ActiveAbility {
 
 	@Override
 	protected void onEnd(EndReason reason) {
+		if (possession) return; // Possession gives the cooldown and the burn-out when it ends
 		LivingEntity user = entity();
 		Attr.clear(user, Attributes.MOVEMENT_SPEED, STILL);
 		Attr.clear(user, Attributes.JUMP_STRENGTH, NO_JUMP);

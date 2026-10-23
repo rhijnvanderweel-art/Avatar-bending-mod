@@ -10,8 +10,9 @@ public final class BloodAbilities {
 	}
 
 	public static void register() {
+		Possession.init();
 		AbilityRegistry.register(new AbilityImpl(Abilities.PUPPET_MASTER,
-				b -> Bloodbending.check(b, Abilities.PUPPET_MASTER.configSection()), PuppetMaster::new));
+				b -> Bloodbending.checkPossession(b, Abilities.PUPPET_MASTER.configSection()), PuppetMaster::new));
 		AbilityRegistry.register(new AbilityImpl(Abilities.DISARM,
 				b -> Bloodbending.check(b, Abilities.DISARM.configSection()), Disarm::new));
 	}

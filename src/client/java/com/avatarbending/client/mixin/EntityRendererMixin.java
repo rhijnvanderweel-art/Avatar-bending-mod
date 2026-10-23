@@ -5,14 +5,25 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.entity.Entity;
 
+import com.avatarbending.ability.blood.PossessionData;
 import com.avatarbending.client.fx.DustClouds;
+import com.avatarbending.registry.ModAttachments;
 
-/** Dust Veil: name tags of everyone inside a dust cloud are hidden. */
+/** Dust Veil: name tags of everyone inside a dust cloud are hidden. Puppet Master: a bloodbender inside a mob is hidden. */
 @Mixin(EntityRenderer.class)
 public abstract class EntityRendererMixin {
+	/** Puppet Master possession: a bloodbender inside a mob is not drawn; the mob is their body (decision 107). */
+	@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
+	private void avatarbending$hideInBody(Entity entity, Frustum frustum, double x, double y, double z, float partialTicks,
+			CallbackInfoReturnable<Boolean> cir) {
+		PossessionData.Disguise d = entity.getAttached(ModAttachments.DISGUISE);
+		if (d != null && d.bodyId() != 0) cir.setReturnValue(false);
+	}
+
 	@Inject(method = "shouldShowName", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$hideInDust(Entity entity, double distanceSq, CallbackInfoReturnable<Boolean> cir) {
 		if (DustClouds.hidesName(entity)) cir.setReturnValue(false);

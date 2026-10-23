@@ -22,7 +22,7 @@ public final class Stamina {
 	public static void tick(Bender b) {
 		RuntimeState r = b.runtime();
 		float max = max();
-		if (r.stamina() < 0) {
+		if (r.stamina() < 0 || (TestModes.noStamina(b) && r.stamina() < max)) {
 			r.setStamina(max);
 			return;
 		}
@@ -34,12 +34,12 @@ public final class Stamina {
 	}
 
 	public static boolean canAfford(Bender b, float cost) {
-		return b.runtime().stamina() + 1e-4f >= cost;
+		return TestModes.noStamina(b) || b.runtime().stamina() + 1e-4f >= cost;
 	}
 
 	/** Spends {@code cost} if the bender has it. Returns false (and spends nothing) otherwise. */
 	public static boolean spend(Bender b, float cost) {
-		if (cost <= 0) return true;
+		if (cost <= 0 || TestModes.noStamina(b)) return true;
 		RuntimeState r = b.runtime();
 		if (!canAfford(b, cost)) return false;
 		r.setStamina(Math.max(0, r.stamina() - cost));
@@ -49,7 +49,7 @@ public final class Stamina {
 
 	/** Drains up to {@code amount}; returns false when the bender ran dry (the caller ends the ability). */
 	public static boolean drain(Bender b, float amount) {
-		if (amount <= 0) return true;
+		if (amount <= 0 || TestModes.noStamina(b)) return true;
 		RuntimeState r = b.runtime();
 		boolean enough = r.stamina() >= amount;
 		r.setStamina(Math.max(0, r.stamina() - amount));

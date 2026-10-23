@@ -24,6 +24,18 @@ final class Bloodbending {
 		return Aim.entity(b.entity(), c.d("range"), c.d("aimDegrees"), e -> !(e instanceof ArmorStand) && !Restraints.isRestrained(e));
 	}
 
+	/**
+	 * Puppet Master's start check: as {@link #check}, and a player's target must be one they may possess (decision 107).
+	 */
+	static String checkPossession(Bender b, String section) {
+		if (b.player() == null) return check(b, section);
+		if (!b.bloodbendsAnytime() && !TimeConditions.isFullMoon(b.level())) return "needs_full_moon";
+		var c = BendingConfig.get().section(section);
+		LivingEntity aimed = Aim.entity(b.entity(), c.d("range"), c.d("aimDegrees"), e -> !(e instanceof ArmorStand));
+		if (aimed == null) return "no_target";
+		return Possession.canPossess(aimed) ? null : "cant_possess";
+	}
+
 	/** Start check: full moon (also with /bending debug moon force; Hama needs none) and someone to bend. */
 	static String check(Bender b, String section) {
 		if (!b.bloodbendsAnytime() && !TimeConditions.isFullMoon(b.level())) return "needs_full_moon";

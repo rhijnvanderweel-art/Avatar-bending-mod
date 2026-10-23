@@ -20,6 +20,7 @@ import com.avatarbending.bender.Element;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.bender.SubElement;
+import com.avatarbending.bender.TestModes;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.item.WindStaffItem;
 import com.avatarbending.net.Fx;
@@ -255,6 +256,12 @@ public final class AbilityRunner {
 		LivingEntity e = b.entity();
 		// the client never sends input for these, so this only stops modified clients (and stale queued input)
 		if (!e.isAlive() || e.isRemoved() || e.isSpectator()) return null;
+		// in a possessed body (decision 107): Puppet Master lets go, nothing else bends
+		if (com.avatarbending.ability.blood.Possession.isPossessing(e)) {
+			if (def == Abilities.PUPPET_MASTER) com.avatarbending.ability.blood.Possession.release(e);
+			else sendFail(b, s, "possessing", def);
+			return null;
+		}
 		if (b.element() == null) return failNull(b, s, FailReason.NO_ELEMENT, def);
 		if (!isUnlocked(b, def)) return failNull(b, s, FailReason.LOCKED, def);
 		if (!b.fighting() && b.player() != null) return failNull(b, s, FailReason.NOT_FIGHTING, def);
@@ -264,7 +271,7 @@ public final class AbilityRunner {
 			if (a.exclusive() && a.def() != def) return failNull(b, s, FailReason.EXCLUSIVE, def);
 		}
 		if (s.active.containsKey(def.id())) return null;
-		if (b.runtime().onCooldown(def.id(), b.now())) return failNull(b, s, FailReason.COOLDOWN, def);
+		if (b.runtime().onCooldown(def.id(), b.now()) && !TestModes.noCooldowns(b)) return failNull(b, s, FailReason.COOLDOWN, def);
 		Ability ability = AbilityRegistry.get(def.id());
 		if (ability == null) {
 			AvatarBending.LOGGER.warn("Ability {} is not implemented yet", def.id());

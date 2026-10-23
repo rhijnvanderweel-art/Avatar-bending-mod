@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -47,6 +48,7 @@ import com.avatarbending.bender.ElementService;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.Stamina;
+import com.avatarbending.bender.TestModes;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.ServerNetworking;
@@ -92,6 +94,10 @@ public final class BendingCommands {
 
 		d.register(Commands.literal("bending")
 				.requires(PermissionPredicates.require(AvatarBending.id("command.debug"), PermissionLevel.GAMEMASTERS))
+				// testing switches (decision 108): bend without stamina or cooldowns
+				.then(Commands.literal("creative")
+						.then(testModeCommand("nostamina", TestModes.NO_STAMINA))
+						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS)))
 				.then(Commands.literal("debug")
 						.then(Commands.literal("cooldowns").then(Commands.literal("reset").executes(c -> {
 							ServerPlayer p = c.getSource().getPlayerOrException();
@@ -195,6 +201,23 @@ public final class BendingCommands {
 							}
 							return ok(c, "config_reload");
 						})))));
+	}
+
+	/** {@code /bending creative <name> <true|false> [targets]}: switches a testing mode for yourself or the targets. */
+	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> testModeCommand(String name, String mode) {
+		return Commands.literal(name).then(Commands.argument("on", BoolArgumentType.bool())
+				.executes(c -> testMode(c, name, mode, List.of(c.getSource().getPlayerOrException())))
+				.then(Commands.argument("targets", EntityArgument.players())
+						.executes(c -> testMode(c, name, mode, EntityArgument.getPlayers(c, "targets")))));
+	}
+
+	private static int testMode(CommandContext<CommandSourceStack> c, String name, String mode, Collection<ServerPlayer> targets) {
+		boolean on = BoolArgumentType.getBool(c, "on");
+		for (ServerPlayer p : targets) {
+			TestModes.set(p, mode, on);
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative." + name + "." + on, p.getName()), true);
+		}
+		return targets.size();
 	}
 
 	private static int ok(CommandContext<CommandSourceStack> c, String key) {

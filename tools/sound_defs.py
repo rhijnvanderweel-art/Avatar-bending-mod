@@ -537,6 +537,9 @@ CUES: list[Cue] = [
                                                     Layer("blood.v_underwater", 0.4, 0.6, 0.05)]),
     Cue("blood.release", "Puppet Master lets go", [Layer("blood.release"), Layer("blood.v_heartbeat", 0.5, 0.7, 0.05)]),
     Cue("blood.disarm", "Disarm", [Layer("blood.disarm"), Layer("blood.v_heartbeat", 0.6, 1.1, 0.05)]),
+    Cue("blood.possess", "Puppet Master possession: the bloodbender slips into another body",
+        [Layer("blood.seize"), Layer("blood.v_underwater", 0.8, 0.5, 0.05), Layer("blood.v_heartbeat", 1.0, 0.7, 0.05),
+         Layer("blood.v_heartbeat", 0.8, 0.7, 0.05, 8)]),
 ]
 
 

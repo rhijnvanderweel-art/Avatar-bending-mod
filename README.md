@@ -121,7 +121,9 @@ Earth raised by bending is temporary: it goes back when you let go, and it canno
 ### Sub-bending
 
 - **Lightning** (fire benders who mastered fire): *Lightning Strike* (charge) and *Redirect* (catch a bolt aimed at you and send it back). Learned from the lightning scroll.
-- **Bloodbending** (water benders who mastered water, or the Avatar through Tui and La): *Puppet Master* (control a creature) and *Disarm*. Only works under the full moon. Learned from Hama's scroll.
+- **Bloodbending** (water benders who mastered water, or the Avatar through Tui and La): *Puppet Master* and *Disarm*. Only works under the full moon. Learned from Hama's scroll.
+  - **Puppet Master**: look at a player or a humanoid-ish mob (wandering trader, villager, zombie villager, zombie or baby zombie, husk, drowned, skeleton, stray, bogged, parched, wither skeleton, piglin, piglin brute, zombified piglin, pillager, vindicator, creeper, iron golem) and **become them** for 30 seconds. You see through their eyes, at their size, and have their inventory, ender chest, experience, health and hunger: you can do anything a player can (open their ender chest, take off their armour, shoot a skeleton's bow...). A mob carries only what it really has: its weapon and armour, a skeleton or pillager a quiver of arrows, a villager, trader, piglin or pillager its own pockets. A possessed player can only watch from their body; everyone else sees you with their skin and name. What you do with the body stays with it. Your own body stays behind, standing in the bloodbending pose, and you take **40 % less damage** while it lasts (in either body). If your own body is killed you wake up and die; if the possessed body dies, you wake up and the target dies. You cannot bend anything else meanwhile; leave fighting mode (R) to use the body's hotbar, and press Puppet Master again (in fighting mode) to let go early. It also ends if you take the body more than 48 blocks from your own. Afterwards: a 60-second cooldown and a short burn-out. (Hama still uses the old Puppet Master: she drags you towards her.)
+  - **Disarm**: the target drops what it holds.
 
 ### The Avatar
 
@@ -145,7 +147,7 @@ The Avatar builds a path through all four elements in the skill tree: slot 1 dec
 |---|---|---|
 | **Fire Temple** | Badlands, savanna plateaus, deserts | A pagoda at the foot of a volcano, both sitting naturally on the land. At noon a beam of sunlight falls through a hidden shaft in the roof onto the meditation mat. An Avatar who chose Fire 8 and meditates there at noon for 20 seconds receives the **firebending scroll** (the sun advantage). Fire Nation soldiers guard it. |
 | **Northern Water Tribe** | Snowy plains, ice spikes, snowy taiga | An ice town whose walls follow the hills, with ice houses, a canal and the great tiered ice palace around the **spirit oasis**, where Tui and La circle in the pond. Peaceful **Water Tribe benders** live there (they fight back if you attack one). An Avatar who looks at the oasis for 30 seconds without moving learns the **moon advantage**. |
-| **Hama's village** | Swamps, plains, taiga | Small houses and, set apart, Hama's house. **Hama** herself lives there: she waterbends and bloodbends (at any time of night or day) and attacks whoever comes. Defeat her for **Hama's Key**, which opens her **locked chest** with the **bloodbending scroll**. Break the chest instead and everything in it is lost. |
+| **Hama's village** | Swamps, plains, taiga | Small houses and, set apart, Hama's house. **Hama** herself lives there: she waterbends and bloodbends (at any time of night or day) and attacks whoever comes. Defeat her with bending for **Hama's Key** (kill her with a weapon and the key is lost), which opens her **locked chest** with the **bloodbending scroll**. Break the chest instead and everything in it is lost. |
 | **Iroh's tea camp** | Cherry groves | A tent and a tea table, and **Iroh**. Right click him to talk: he offers tea, and gives his **lightning scroll** to a calm fire bender who mastered fire — once; after that he has none to give, whoever asks. If your **evil meter** is high (you killed villagers, peaceful benders, pets, players...), he attacks you instead, with fire and lightning, and you only get the scroll by defeating him. |
 
 Visiting all four earns *Grand Tour*. Operators can use `/locate structure avatarbending:fire_temple` (also `northern_water_tribe`, `hamas_village`, `irohs_tea_camp`).
@@ -164,7 +166,7 @@ To leave, choose "Return to the oasis" in the dialogue or meditate for 10 second
 
 ## Hostile benders
 
-Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. Their bending hits deal 60 % of a player's (`npc.damageMultiplier`). They target players only and keep looking for one who hides for 20 seconds. Spawn eggs are in the creative menu.
+Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. Their bending hits deal 60 % of a player's (`npc.damageMultiplier`). Benders only count as defeated by **bending**: one killed with a sword, mace, arrows or the like drops nothing at all (no exp, and Hama no key, Iroh no scroll). Knocking one off a cliff or into lava with bending still counts. They target players only and keep looking for one who hides for 20 seconds. Spawn eggs are in the creative menu.
 
 ---
 
@@ -181,6 +183,7 @@ Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (
 | `/element <players> <air\|water\|fire\|earth\|avatar>` | Set a player's element (resets their progress) |
 | `/max <players>` | Unlock everything for a player |
 | `/gamerule avatarbending:do_burn_out true\|false` | Burn-out on or off |
+| `/bending creative nostamina true\|false [players]` · `nocooldowns true\|false [players]` | Testing: bend without using stamina, or without cooldowns (stays on until switched off) |
 | `/bending debug cooldowns reset` · `stamina refill` · `unlockall` | Testing helpers |
 | `/bending debug moon force\|auto` · `noon force\|auto` | Force the full moon / noon |
 | `/bending debug bluefire true\|false\|roll` · `xp add\|set <n>` · `respec` | Blue fire, bending exp, reset avatar choices |

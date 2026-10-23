@@ -206,7 +206,9 @@
       }
     },
     "_comment_speech": "speechRange: players within this distance read what Hama, Iroh and the tribe say. bloodBurnOutScale: NPC bloodbenders (Hama) are burned out for this share of the normal time. puppetTicks: how long an NPC bloodbender (Hama) holds her puppet.",
-    "puppetTicks": 70
+    "puppetTicks": 70,
+    "_comment_bendingKill": "An NPC bender only drops exp and items (Hama's key, Iroh's scroll) when bending defeats it: a bending hit, or a fall, lava or the void within bendingKillWindowTicks of one. Weapons and arrows drop nothing.",
+    "bendingKillWindowTicks": 100
   },
   "spirit": {
     "meditationStartTicks": 20,
@@ -564,7 +566,17 @@
         "durationTicks": 160,
         "burnOutTicks": 200,
         "maxDistance": 24.0,
-        "speedModifier": 1.0
+        "speedModifier": 1.0,
+        "_comment_possess": "Players (decision 107): look at a player or one of possessTypes and become them for possessTicks: their view, inventory, ender chest, experience, health and hunger; a possessed player can only watch. Your own body stays behind; you take possessDamageReduction less damage in either body. Ends early when you press Puppet Master again or walk the body more than possessMaxDistance from your own. Then possessCooldown and burnOutTicks. A possessed skeleton, stray, bogged, parched or pillager carries possessArrows arrows. NPC bloodbenders (Hama) use the old hold above (durationTicks, maxDistance, speedModifier, cooldown).",
+        "possessTicks": 600,
+        "possessCooldown": 1200,
+        "possessMaxDistance": 48.0,
+        "possessDamageReduction": 0.4,
+        "possessArrows": 16,
+        "possessTypes": ["minecraft:wandering_trader", "minecraft:zombie", "minecraft:skeleton", "minecraft:piglin",
+          "minecraft:villager", "minecraft:drowned", "minecraft:iron_golem", "minecraft:zombified_piglin", "minecraft:bogged",
+          "minecraft:creeper", "minecraft:husk", "minecraft:parched", "minecraft:piglin_brute", "minecraft:pillager",
+          "minecraft:stray", "minecraft:vindicator", "minecraft:wither_skeleton", "minecraft:zombie_villager"]
       },
       "disarm": {
         "_comment": "Bloodbending 2 (sub hotbar, only during a full moon): look at a player or mob within range: their hand twitches open and they drop what they hold. Afterwards you are burned out for burnOutTicks.",

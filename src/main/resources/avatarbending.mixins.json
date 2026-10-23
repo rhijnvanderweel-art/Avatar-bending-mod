@@ -5,10 +5,12 @@
 	"mixins": [
 		"EntityMixin",
 		"LivingEntityMixin",
+		"MannequinAccess",
 		"MobAccess",
 		"MobMixin",
 		"PistonBaseBlockMixin",
 		"PlayerMixin",
+		"ServerGamePacketListenerImplMixin",
 		"StructureTemplateAccess",
 		"WindStaffGlideMixin"
 	],

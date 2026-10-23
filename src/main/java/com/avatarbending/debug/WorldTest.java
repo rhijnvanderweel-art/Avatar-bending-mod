@@ -19,11 +19,15 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -38,16 +42,19 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.blood.Possession;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
 import com.avatarbending.bender.SubElement;
+import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.npc.BenderNpc;
 import com.avatarbending.npc.EvilMeter;
 import com.avatarbending.npc.IrohDialogue;
 import com.avatarbending.npc.NpcVariant;
 import com.avatarbending.npc.Npcs;
+import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModItems;
 import com.avatarbending.world.structure.PartsStructure;
@@ -236,6 +243,76 @@ final class WorldTest {
 		iroh.discard();
 		IrohDialogue.forget(first.getUUID());
 		IrohDialogue.forget(second.getUUID());
+
+		// only a bending defeat makes an NPC drop anything (decision 108)
+		BenderNpc hama = Npcs.TYPES.get(NpcVariant.HAMA).create(level, EntitySpawnReason.COMMAND);
+		if (hama != null) {
+			if (hama.bendingKill(level.damageSources().playerAttack(first))) problems.add("a sword kill counts as a bending kill");
+			DamageSource blood = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
+					.getOrThrow(BendingDamage.Kind.BLOOD.key()), first, first);
+			if (!hama.bendingKill(blood)) problems.add("a bloodbending kill does not count as a bending kill");
+			hama.discard();
+		}
+		possession(level, at, first, second, problems);
+	}
+
+	/** Puppet Master possession (decision 107): a player's things swap and come back, a skeleton carries its bow and arrows. */
+	private static void possession(ServerLevel level, BlockPos at, FakePlayer user, FakePlayer victim, List<String> problems) {
+		for (FakePlayer p : List.of(user, victim)) {
+			p.getInventory().clearContent();
+			p.getEnderChestInventory().clearContent();
+		}
+		user.getInventory().setItem(0, new ItemStack(Items.DIRT));
+		victim.getInventory().setItem(0, new ItemStack(Items.DIAMOND));
+		victim.getEnderChestInventory().setItem(0, new ItemStack(Items.EMERALD));
+		if (!Possession.begin(user, victim)) {
+			problems.add("possession: a player could not possess another player");
+			return;
+		}
+		if (!holds(user.getInventory(), Items.DIAMOND) || holds(user.getInventory(), Items.DIRT)) {
+			problems.add("possession: the possessor does not hold the possessed player's inventory");
+		}
+		if (!user.getEnderChestInventory().getItem(0).is(Items.EMERALD)) problems.add("possession: the possessor does not have the possessed player's ender chest");
+		if (!victim.isSpectator()) problems.add("possession: the possessed player is not watching as a spectator");
+		user.getInventory().setItem(1, new ItemStack(Items.GOLD_INGOT)); // picked up in the body: it stays with the body
+		Possession.release(user);
+		if (!holds(user.getInventory(), Items.DIRT) || holds(user.getInventory(), Items.DIAMOND) || holds(user.getInventory(), Items.GOLD_INGOT)) {
+			problems.add("possession: the possessor did not get their own inventory back");
+		}
+		if (!holds(victim.getInventory(), Items.DIAMOND) || !holds(victim.getInventory(), Items.GOLD_INGOT)) {
+			problems.add("possession: the possessed player did not get the body's inventory back");
+		}
+		if (victim.isSpectator()) problems.add("possession: the possessed player is still a spectator");
+		if (user.getAttached(ModAttachments.POSSESSION_BACKUP) != null) problems.add("possession: the possessor's backup was left behind");
+
+		var type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("skeleton"));
+		if (!(type.create(level, EntitySpawnReason.COMMAND) instanceof Mob skeleton)) {
+			problems.add("possession: could not create a skeleton");
+			return;
+		}
+		skeleton.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 4.5, 0f, 0f);
+		skeleton.setNoAi(true);
+		skeleton.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+		skeleton.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+		level.addFreshEntity(skeleton);
+		if (BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("cow")).create(level, EntitySpawnReason.COMMAND) instanceof LivingEntity cow
+				&& Possession.canPossess(cow)) {
+			problems.add("possession: a cow may be possessed");
+		}
+		if (!Possession.begin(user, skeleton)) {
+			problems.add("possession: a player could not possess a skeleton");
+		} else {
+			if (!user.getMainHandItem().is(Items.BOW) || !holds(user.getInventory(), Items.ARROW)) problems.add("possession: a skeleton's body has no bow and arrows");
+			if (!user.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET)) problems.add("possession: a skeleton's helmet is not worn");
+			user.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY); // taken off in the body
+			Possession.release(user);
+			if (!skeleton.getMainHandItem().is(Items.BOW) || !skeleton.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+				problems.add("possession: the skeleton did not get its body back as it was left");
+			}
+			if (holds(user.getInventory(), Items.BOW) || !holds(user.getInventory(), Items.DIRT)) problems.add("possession: the skeleton's things stayed with the possessor");
+		}
+		skeleton.discard();
+		AvatarBending.LOGGER.info("World test: Puppet Master possession checked");
 	}
 
 	private static FakePlayer player(ServerLevel level, String name) {
