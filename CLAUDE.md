@@ -28,10 +28,10 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 All 12 planned phases and three request rounds after them are finished.
 
 **Current state**: requests round 3 is done (Puppet Master possession for players, bending-only NPC loot,
-`/bending creative` testing switches; decisions 107–108). The last code commit is `a2d643f`; CI run #184 passed on
-it: build, smoke test, world test (now with possession checks) and gameplay test. The jar is the
+`/bending creative` testing switches; decisions 107–108). The last code commit is `faf1e95` (fix: possession ended on its first tick); CI run #188
+passed on it: build, smoke test, world test (now with possession checks) and gameplay test. The jar is the
 `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/39926209593/artifacts/12489004028
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40075978002/artifacts/12553281975
 
 **The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
 and sounds are generated placeholders.
