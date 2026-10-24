@@ -275,6 +275,9 @@ final class WorldTest {
 		if (!user.getEnderChestInventory().getItem(0).is(Items.EMERALD)) problems.add("possession: the possessor does not have the possessed player's ender chest");
 		if (!victim.isSpectator()) problems.add("possession: the possessed player is not watching as a spectator");
 		user.getInventory().setItem(1, new ItemStack(Items.GOLD_INGOT)); // picked up in the body: it stays with the body
+		Possession.tickAll(); // it must last: nothing may end it on its first ticks
+		Possession.tickAll();
+		if (!Possession.isPossessing(user)) problems.add("possession: it ended by itself right after it started (player)");
 		Possession.release(user);
 		if (!holds(user.getInventory(), Items.DIRT) || holds(user.getInventory(), Items.DIAMOND) || holds(user.getInventory(), Items.GOLD_INGOT)) {
 			problems.add("possession: the possessor did not get their own inventory back");
@@ -305,6 +308,9 @@ final class WorldTest {
 			if (!user.getMainHandItem().is(Items.BOW) || !holds(user.getInventory(), Items.ARROW)) problems.add("possession: a skeleton's body has no bow and arrows");
 			if (!user.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET)) problems.add("possession: a skeleton's helmet is not worn");
 			user.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY); // taken off in the body
+			Possession.tickAll(); // it must last: nothing may end it on its first ticks
+			Possession.tickAll();
+			if (!Possession.isPossessing(user)) problems.add("possession: it ended by itself right after it started (skeleton)");
 			Possession.release(user);
 			if (!skeleton.getMainHandItem().is(Items.BOW) || !skeleton.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
 				problems.add("possession: the skeleton did not get its body back as it was left");

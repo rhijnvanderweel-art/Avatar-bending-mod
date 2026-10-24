@@ -269,7 +269,6 @@ public final class Possession {
 
 		BY_USER.put(user.getUUID(), p);
 		BY_TARGET.put(target.getUUID(), p);
-		if (p.shell != null) BY_SHELL.put(p.shell.getUUID(), p);
 		Fx.send(level, "blood.seize", at.add(0, target.getBbHeight() * 0.5, 0), Vec3.ZERO,
 				Math.max(target.getBbWidth(), target.getBbHeight()), target.getId());
 		BendingSounds.play(level, at, "blood.possess", 1f);
@@ -300,7 +299,13 @@ public final class Possession {
 		m.snapTo(user.getX(), user.getY(), user.getZ(), user.getYRot(), 0f);
 		m.setYHeadRot(user.getYHeadRot());
 		m.yBodyRot = user.getYRot();
-		if (!level.addFreshEntity(m)) return;
+		// known before it is added: adding it fires ENTITY_LOAD, whose leftover cleanup would remove an unknown shell
+		BY_SHELL.put(m.getUUID(), this);
+		if (!level.addFreshEntity(m) || m.isRemoved()) {
+			BY_SHELL.remove(m.getUUID());
+			m.discard();
+			return;
+		}
 		shell = m;
 		AnimationSync.play(m, "blood/puppet_master_start");
 		Scheduler.later(10, () -> {
