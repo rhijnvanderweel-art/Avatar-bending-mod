@@ -186,6 +186,25 @@ final class GameplayTest {
 			npcs.add(npc);
 			golems.add(golem);
 		}
+		// the 30 s only start once every arena really ticks: a freshly force-loaded chunk can take a while to start
+		// ticking its entities, and an NPC that never ticked never fought (a flaky failure, not a bending one)
+		whenTicking(npcs, golems, 0, () -> fightFor30s(npcs, golems, variants));
+	}
+
+	private void whenTicking(List<BenderNpc> npcs, List<Mob> golems, int waited, Runnable then) {
+		boolean all = true;
+		for (int i = 0; i < npcs.size(); i++) {
+			all &= level.isPositionEntityTicking(npcs.get(i).blockPosition()) && level.isPositionEntityTicking(golems.get(i).blockPosition());
+		}
+		if (all || waited >= 200) {
+			if (!all) AvatarBending.LOGGER.warn("Gameplay test: some arenas were still not ticking after {} ticks", waited);
+			then.run();
+			return;
+		}
+		later(5, "waiting for the arenas to tick", () -> whenTicking(npcs, golems, waited + 5, then));
+	}
+
+	private void fightFor30s(List<BenderNpc> npcs, List<Mob> golems, NpcVariant[] variants) {
 		float[] dealt = new float[variants.length];
 		// every second: note the damage, heal both (nobody dies), keep the target set
 		for (int t = 20; t <= 600; t += 20) {
