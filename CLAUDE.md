@@ -25,15 +25,15 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 - Meditation and a small Spirit World with Tui and La.
 - 24 achievements.
 
-All 12 planned phases and four request rounds after them are finished.
+All 12 planned phases and six request rounds after them are finished.
 
-**Current state**: requests round 5 is done (`/bending creative avatarstate` endless state for testing; the Avatar
-State eyes redone as soft premultiplied blooms; no freeze, lift or float at the start; no orbs or light ring during
-the state; a clear first-person view in the opening; decisions 111–112). Round 3's mob-possession fixes (own hand and
-skin showing inside a possessed mob, leftover drops) are parked at the owner's request. The last code commit is
-`4bd2ebe`; CI run #202 passed on it: build, smoke test, world test and gameplay test (all ten state moves cast). The
-jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40528756419/artifacts/12745670404
+**Current state**: requests round 6 is done (decision 113: Blender as the tool for the giant models and the
+cutscenes; the tsunami remodelled, now 300 wide; the Earthen Moon remodelled as real blocks with the torn ground's
+textures; Sky Maelstrom, Gale Cannon and Comet Fall cutscenes reshot and a new Titan Wall cutscene, with cuts, roll,
+field of view and a glide back to the player's view). Round 3's mob-possession fixes (own hand and skin showing inside
+a possessed mob, leftover drops) are parked at the owner's request. The last code commit is `a962e18`; CI run #206
+passed on it: build, smoke test, world test and gameplay test. The jar is the `avatarbending-jar` artifact of that
+run: https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40546216756/artifacts/12753460931
 
 **The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
 and sounds are generated placeholders.
