@@ -15,7 +15,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Short-lived world-space pictures of the Avatar State moves (decision 109), started by server bursts: the Gale
  * Cannon's beam (a white-hot core of wind with spiralling rings, 100 blocks long), the pillar of fire that stabs down
- * from the sky where a phoenix strikes, Sky Splitter's colossal bolt, and the summoned full moon hanging in the sky.
+ * from the sky where a phoenix strikes, Sky Splitter's colossal bolt, and the summoned full moon hanging in the sky;
+ * also the props of a running cutscene (Comet Fall's star).
  */
 public final class AvatarMovesRenderer {
 	private enum Kind {
@@ -83,6 +84,8 @@ public final class AvatarMovesRenderer {
 	static void transients(PoseStack pose, SubmitNodeCollector c, double now, Vec3 cam) {
 		if (moonUp()) moon(pose, c, now, cam);
 		if (cometUntil > now()) comet(pose, c, now);
+		float[] star = com.avatarbending.client.fx.Cinema.prop("comet", Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+		if (star != null && star[3] > 0.05f) cometStar(pose, c, new Vec3(star[0], star[1], star[2]).subtract(cam), star[3], now);
 		Iterator<Transient> it = TRANSIENTS.iterator();
 		while (it.hasNext()) {
 			Transient t = it.next();
@@ -210,6 +213,29 @@ public final class AvatarMovesRenderer {
 		pose.translate(14f, 0, 0);
 		pose.scale(30f, 4f, 4f);
 		FireModels.glow(c, WindModels.ball(), st, pose, FireModels.FIRE, FireModels.glowColor(false), 0.7f);
+		pose.popPose();
+	}
+
+	/**
+	 * Comet Fall's cutscene (decision 113): the comet the avatar calls, a burning star high above them that swells
+	 * while they drag it down (only on the caster's screen; everyone sees the real comet once it falls).
+	 */
+	private static void cometStar(PoseStack pose, SubmitNodeCollector c, Vec3 at, float radius, double now) {
+		float age = (float) (now % 24000.0);
+		EntityRenderState st = state(age);
+		// far stars are drawn nearer and smaller, so they stay inside the view distance and look the same
+		double dist = at.length();
+		double k = dist > 150 ? 150 / dist : 1;
+		pose.pushPose();
+		pose.translate(at.x * k, at.y * k, at.z * k);
+		float r = (float) (radius * k);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 3f));
+		pose.pushPose();
+		pose.scale(r * 2f, r * 2f, r * 2f);
+		FireModels.fire(c, WindModels.ball(), st, pose, false, 0xF0FFFFFF);
+		pose.popPose();
+		pose.scale(r * 3.4f, r * 3.4f, r * 3.4f);
+		FireModels.glow(c, WindModels.ball(), st, pose, FireModels.FIRE, FireModels.glowColor(false), 0.75f);
 		pose.popPose();
 	}
 

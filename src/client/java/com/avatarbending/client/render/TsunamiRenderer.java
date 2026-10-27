@@ -11,15 +11,20 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
 
+import com.avatarbending.AvatarBending;
+import com.avatarbending.client.render.model.MeshAsset;
 import com.avatarbending.entity.TsunamiEntity;
 
 /**
- * Ocean's Wrath's tsunami (decision 109), a model of its own (not the Crashing Wave): one continuous curved sheet of
- * water. Its cross-section rises from a long back slope to a crest that curls forward into an overhanging lip, with a
- * hollow concave face underneath; along its width the sheet ripples and bulges with travelling swells, the crest is
- * white with foam and the water deepens to dark blue at the foot. The texture scrolls upward over the face, so the
- * water visibly climbs into the curl. Spray and drops come from the particles (water.tsunami_spray).
+ * Ocean's Wrath's tsunami (decisions 109, 113), modelled in Blender ({@code tools/blender/build_tsunami.py},
+ * {@code models/mesh/tsunami.abm}): a breaking wall of water, scaled to the wave's width and current height, that
+ * swells, steepens, pitches its crest forward, curls into an open barrel and plunges over its life (nine frames,
+ * blended). The middle runs ahead of the lower ends, the crest and lip carry foam, foam streaks run down the face and
+ * whitewater rolls along its foot; the water texture scrolls up the face so the water visibly climbs into the curl.
+ * Spray and drops come from the particles (water.tsunami_spray). If the model cannot be read, the older drawn sheet
+ * (a curling profile swept across the width) stands in.
  */
 public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRenderer.State> {
 	/** The cross-section, in units of the wave's height: (forward, up), from the back foot over the crest to the front foot. */
@@ -30,10 +35,13 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 	private static final int ACROSS = 36;
 	private static final int SUB = 2;
 
+	private static final Identifier MODEL = AvatarBending.id("models/mesh/tsunami.abm");
+
 	public static class State extends EntityRenderState {
 		float height;
 		float width;
 		float yaw;
+		float phase;
 	}
 
 	public TsunamiRenderer(EntityRendererProvider.Context context) {
@@ -51,6 +59,8 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 		state.height = entity.size();
 		state.width = entity.width();
 		state.yaw = entity.getYRot();
+		// the shape curls over through most of its life and plunges at the end
+		state.phase = Math.min(1f, (entity.tickCount + partialTick) / (Math.max(20, entity.lifeTicks()) * 0.85f));
 	}
 
 	@Override
@@ -67,6 +77,16 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 		int light = state.lightCoords;
 		pose.pushPose();
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(-state.yaw));
+		MeshAsset mesh = MeshAsset.get(MODEL);
+		if (mesh != null) {
+			pose.scale(w, h, h);
+			float frame = state.phase * (mesh.frames - 1);
+			collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(WaterModels.WATER),
+					(p, buffer) -> mesh.submit(p, buffer, frame, 0f, -t * 0.045f, 0xFFFFFF, 1f, light));
+			pose.popPose();
+			super.submit(state, pose, collector, camera);
+			return;
+		}
 		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(WaterModels.WATER), (p, buffer) -> {
 			int rows = (PROFILE.length - 1) * SUB;
 			for (int r = 0; r < rows; r++) {

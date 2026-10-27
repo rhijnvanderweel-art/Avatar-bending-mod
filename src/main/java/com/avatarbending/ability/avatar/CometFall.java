@@ -20,14 +20,19 @@ import com.avatarbending.world.Craters;
 /**
  * Comet Fall (Avatar State, fire 5-8; decision 109). The target is fixed the moment it is used: where the avatar
  * looks (up to {@code range}). A cutscene on their screen: they raise a burning hand to the sky, then drag it down as
- * if pulling something enormous, straining ({@code castTicks}). A meteor {@code size} blocks across then falls from
- * {@code spawnHeight} above, burning through the air ({@link CometEntity}, {@code fallTicks}), and strikes: everything
- * within {@code damageRadius} takes heavy damage even without a direct hit, the ground is blasted into a giant crater
+ * if pulling something enormous, straining ({@code castTicks}), while a burning star swells in the sky above them. A
+ * meteor {@code size} blocks across then falls from where that star was ({@code spawnHeight} above the avatar,
+ * {@code spawnAhead} ahead and {@code spawnSide} to the right; decision 113), burning through the air
+ * ({@link CometEntity}, {@code fallTicks}), and strikes: everything within {@code damageRadius} takes heavy damage
+ * even without a direct hit, the ground is blasted into a giant crater
  * ({@code craterRadius}) ringed with fire, everyone around feels the shake and sees the impact frames, and for
  * {@code boostTicks} the comet empowers every fire bender in the world (noon variants, {@code boostDamageMultiplier}).
  */
 final class CometFall extends AvatarMove {
 	private Vec3 target;
+	/** Where the avatar stood when they called it (the cutscene's star hangs above this). */
+	private Vec3 start;
+	private Vec3 startFacing;
 	private CometEntity comet;
 	private int landedAt = -1;
 
@@ -39,6 +44,8 @@ final class CometFall extends AvatarMove {
 	protected void begin() {
 		ConfigTree.Section c = cfg();
 		target = aimPoint(c.d("range"));
+		start = entity().position();
+		startFacing = lookFlat();
 		cutscene("comet_fall", c.i("castTicks"));
 		holdStill(true);
 		playAnim("avatar/comet_fall_call");
@@ -69,8 +76,10 @@ final class CometFall extends AvatarMove {
 			finish(EndReason.INTERRUPTED);
 			return;
 		}
-		Vec3 back = lookFlat().scale(-c.d("spawnBack"));
-		Vec3 from = target.add(back).add(0, c.d("spawnHeight"), 0);
+		// where the cutscene showed the star: high above the avatar, a little ahead and to the right (decision 113)
+		Vec3 fwd = startFacing;
+		Vec3 right = new Vec3(-fwd.z, 0, fwd.x);
+		Vec3 from = start.add(fwd.scale(c.d("spawnAhead"))).add(right.scale(c.d("spawnSide"))).add(0, c.d("spawnHeight"), 0);
 		comet.init(bender, def, harmless());
 		comet.setup(from, target, c.i("fallTicks"), c.f("size"));
 		level.addFreshEntity(comet);

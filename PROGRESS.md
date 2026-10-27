@@ -689,3 +689,32 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - The bubble of air of the opening is not drawn in the avatar's own first-person view (only others see it); that was the clearest way to keep the view free.
 - While the endless switch is on, `/bending debug avatarstate stop` ends the state for only a tick before it starts again; switch the endless mode off to end it.
+
+## Requests round 6 (Blender: models and cutscenes)
+
+**Done** (decision 113)
+
+- **Blender pipeline**: Blender 5.2.3 runs here as a Python module. The scripts in `tools/blender/` build each model or cutscene in a Blender scene, save it as a `.blend` file (`tools/blender/blend/`, open it in Blender), render preview pictures (`tools/blender/previews/`) and export what the mod reads. The mod gained small loaders for these files, no library.
+- **Ocean's Wrath tsunami, remodelled**: a breaking wall of water that swells, steepens, pitches its crest forward, curls into an open barrel and plunges over its life (nine Blender shape keys, blended smoothly). The middle runs ahead of the ends, which sink into the sea and curl later; the crest undulates; swells and ripples cover the surface; foam on the crest and lip, foam streaks down the face, a roll of whitewater along its foot; the water texture flows over it. It is now 300 blocks wide (it was 120, which looked like a tower of water).
+- **Earthen Moon, remodelled as real blocks**: shaped in Blender (a lumpy ball with boulders and slabs of torn ground sticking out and craters punched in) and turned into about 59 000 blocks. In the game it grows block by block from its heart outwards while loose blocks circle it, and every block wears the texture of the blocks really torn from the ground there (grass with its green top and the biome's colour, dirt, stone, sand, snow, whatever was there).
+- **Cutscenes reshot in Blender**: Sky Maelstrom (close on the glowing eyes, then from inside the funnel looking up as you launch, circling you as you spin up, and the whole tornado from afar), Gale Cannon (the cupped hands, the air streaming in from everywhere, the glowing eyes and round behind your head), Comet Fall (the burning hand rising, over your shoulder into the sky as a star appears and swells, the strain of pulling it down). Each was staged with stand-ins and checked in rendered storyboards. Cutscenes now have real cuts, camera roll, zoom (field of view), their own shake, and glide smoothly back into your own view at the end.
+- **New Titan Wall cutscene**: the rock bursting out of the ground in front of you, the whole wall from far to the side as it towers up, straight up its face from your feet, and from high behind you as it topples and slams down. You stay in place until it lands.
+- **Comet Fall**: the comet now comes from where the cutscene showed the star (high above you, a little ahead and to the right).
+
+**Animations**: none new or changed (the cutscenes use the existing ones). Implemented, not visually verified.
+
+**Sounds**: no changes.
+
+**Not done / known issues**
+
+- Never played in a client: the new tsunami, the block moon and all four cutscenes have only been seen in Blender's own renders with stand-ins (`tools/blender/previews/`), not in the game. Implemented, not visually verified.
+- The camera roll's direction (left or right) depends on a detail of the 26.3 camera that is assumed, not checked; if a rolling shot tilts the wrong way, flip the sign in `CameraMixin`.
+- The Earthen Moon draws up to about 7 000 block faces a frame while it is complete; on a weak computer that may cost frames for the 25 seconds it exists.
+- The comet star in Comet Fall's cutscene is only drawn on the caster's screen (as before, only the caster sees the cutscene).
+- Mob possession fixes (own hand and skin inside a possessed mob, leftover drops) are still parked at the owner's request.
+
+**Deviations**
+
+- The tsunami's default width is now 300 blocks instead of 120 (decision 113).
+- The Earthen Moon is drawn as blocks (one per block of its Blender shape) rather than as a smooth mesh, because the owner asked for a ball of real blocks; its shape and growth come from Blender, its textures from the blocks really torn up.
+- The models are built by scripts that drive Blender (so they can be rebuilt and changed exactly), not sculpted by hand; the saved `.blend` files can be opened and changed in Blender.

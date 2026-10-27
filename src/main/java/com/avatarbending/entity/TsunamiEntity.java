@@ -29,12 +29,14 @@ import com.avatarbending.world.BlockJobs;
  * Ocean's Wrath's tsunami (decision 109): a wall of water {@code height} high and {@code width} wide that rises behind
  * the avatar and rolls forward along the ground. Its front sweeps up everything in its way (damage every
  * {@code hitInterval}, a shove forward and up), tears out plants, leaves and other soft blocks near the ground, and
- * drenches whoever it carries (their fire goes out). Drawn by its own renderer (a curling wall with a breaking crest, foam and spray), not the old wave.
- * Synced: the current height (size), its facing (yaw) and its width.
+ * drenches whoever it carries (their fire goes out). Drawn by its own renderer from a model made in Blender (decision
+ * 113): a breaking wall of water that swells, curls into a barrel and plunges over its life. Synced: the current
+ * height (size), its facing (yaw), its width and its length of life.
  */
 public class TsunamiEntity extends BendingEffectEntity {
 	private static final EntityDataAccessor<Float> WIDTH = SynchedEntityData.defineId(TsunamiEntity.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Float> FULL_HEIGHT = SynchedEntityData.defineId(TsunamiEntity.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(TsunamiEntity.class, EntityDataSerializers.INT);
 	private final Map<UUID, Integer> lastHit = new HashMap<>();
 	private Vec3 dir = new Vec3(0, 0, 1);
 	private int riseTicks = 30;
@@ -48,6 +50,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 		super.defineSynchedData(builder);
 		builder.define(WIDTH, 60f);
 		builder.define(FULL_HEIGHT, 100f);
+		builder.define(LIFE, 220);
 	}
 
 	public float width() {
@@ -58,6 +61,11 @@ public class TsunamiEntity extends BendingEffectEntity {
 		return entityData.get(FULL_HEIGHT);
 	}
 
+	/** How many ticks the wave rolls in all (its shape curls over through them). */
+	public int lifeTicks() {
+		return entityData.get(LIFE);
+	}
+
 	/** Server: the wave's shape and course. */
 	public void setup(Vec3 direction, float width, float height, int life, int rise) {
 		dir = new Vec3(direction.x, 0, direction.z).normalize();
@@ -65,6 +73,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 		entityData.set(FULL_HEIGHT, height);
 		setYRot((float) Math.toDegrees(Math.atan2(-dir.x, dir.z)));
 		maxLife = life;
+		entityData.set(LIFE, life);
 		riseTicks = Math.max(1, rise);
 		setSize(0f);
 	}

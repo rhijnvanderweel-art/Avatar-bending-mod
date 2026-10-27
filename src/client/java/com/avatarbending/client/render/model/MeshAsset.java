@@ -1,0 +1,135 @@
+package com.avatarbending.client.render.model;
+
+import java.io.BufferedInputStream;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+
+import com.avatarbending.AvatarBending;
+
+/**
+ * An animated mesh modelled in Blender (decision 113): frames of one mesh with the same vertices and triangles, written
+ * by {@code tools/blender/abx.py} as a {@code .abm} file under {@code assets/avatarbending/models/mesh/}. Per vertex a
+ * UV and a colour (with alpha); per frame a position and a normal. Drawing blends two neighbouring frames, so the
+ * shape flows between Blender's keys. Loaded once on first use; a file that cannot be read is reported once and
+ * {@link #get} returns null, so the caller can fall back to its old look.
+ */
+public final class MeshAsset {
+	private static final Map<Identifier, MeshAsset> CACHE = new HashMap<>();
+
+	public final int frames;
+	public final int vertices;
+	private final float[] u;
+	private final float[] v;
+	private final int[] color;
+	/** frames x vertices x 3, in 1/8192 model units. */
+	private final short[] pos;
+	/** frames x vertices x 3, in 1/127. */
+	private final byte[] nrm;
+	private final int[] tris;
+	/** The blended frame, reused between draws (render thread only). */
+	private final float[] scratch;
+
+	private MeshAsset(int frames, int vertices, float[] u, float[] v, int[] color, short[] pos, byte[] nrm, int[] tris) {
+		this.frames = frames;
+		this.vertices = vertices;
+		this.u = u;
+		this.v = v;
+		this.color = color;
+		this.pos = pos;
+		this.nrm = nrm;
+		this.tris = tris;
+		this.scratch = new float[vertices * 6];
+	}
+
+	/** The mesh at {@code assets/<namespace>/<path>}, or null when it cannot be read. */
+	public static MeshAsset get(Identifier id) {
+		if (CACHE.containsKey(id)) return CACHE.get(id);
+		MeshAsset mesh = null;
+		try (InputStream in = Minecraft.getInstance().getResourceManager().open(id)) {
+			mesh = read(new DataInputStream(new BufferedInputStream(in)));
+		} catch (IOException | RuntimeException e) {
+			AvatarBending.LOGGER.warn("Could not read the mesh {}: {}", id, e.toString());
+		}
+		CACHE.put(id, mesh);
+		return mesh;
+	}
+
+	private static MeshAsset read(DataInputStream in) throws IOException {
+		byte[] magic = new byte[4];
+		in.readFully(magic);
+		if (magic[0] != 'A' || magic[1] != 'B' || magic[2] != 'M' || magic[3] != '1') throw new IOException("not an ABM1 mesh");
+		int frames = in.readInt(), vertices = in.readInt(), triangles = in.readInt();
+		if (frames < 1 || vertices < 3 || triangles < 1 || vertices > 65535) throw new IOException("bad mesh header");
+		float[] u = new float[vertices], v = new float[vertices];
+		int[] color = new int[vertices];
+		for (int i = 0; i < vertices; i++) {
+			u[i] = in.readFloat();
+			v[i] = in.readFloat();
+			color[i] = in.readInt();
+		}
+		short[] pos = new short[frames * vertices * 3];
+		byte[] nrm = new byte[frames * vertices * 3];
+		for (int f = 0; f < frames; f++) {
+			for (int i = 0; i < vertices; i++) {
+				int k = (f * vertices + i) * 3;
+				pos[k] = in.readShort();
+				pos[k + 1] = in.readShort();
+				pos[k + 2] = in.readShort();
+				nrm[k] = in.readByte();
+				nrm[k + 1] = in.readByte();
+				nrm[k + 2] = in.readByte();
+			}
+		}
+		int[] tris = new int[triangles * 3];
+		for (int i = 0; i < tris.length; i++) {
+			tris[i] = in.readUnsignedShort();
+			if (tris[i] >= vertices) throw new IOException("triangle index out of range");
+		}
+		return new MeshAsset(frames, vertices, u, v, color, pos, nrm, tris);
+	}
+
+	/**
+	 * Draws the mesh at {@code frame} (0 .. frames-1, fractions blend two frames) in the pose's space. The UVs move by
+	 * ({@code du}, {@code dv}); every colour is multiplied by {@code tint} (RGB) and its alpha by {@code alpha}.
+	 */
+	public void submit(PoseStack.Pose p, VertexConsumer buffer, float frame, float du, float dv, int tint, float alpha, int light) {
+		float f = Math.max(0f, Math.min(frames - 1, frame));
+		int a = Math.min(frames - 1, (int) f), b = Math.min(frames - 1, a + 1);
+		float t = f - a;
+		int baseA = a * vertices * 3, baseB = b * vertices * 3;
+		for (int i = 0; i < vertices; i++) {
+			int ka = baseA + i * 3, kb = baseB + i * 3, s = i * 6;
+			for (int c = 0; c < 3; c++) {
+				scratch[s + c] = (pos[ka + c] + (pos[kb + c] - pos[ka + c]) * t) / 8192f;
+				scratch[s + 3 + c] = (nrm[ka + c] + (nrm[kb + c] - nrm[ka + c]) * t) / 127f;
+			}
+		}
+		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb = (tint & 0xFF) / 255f;
+		for (int i = 0; i < tris.length; i += 3) {
+			// the buffer takes quads: each triangle is a quad with its last corner doubled
+			vertex(p, buffer, tris[i], du, dv, tr, tg, tb, alpha, light);
+			vertex(p, buffer, tris[i + 1], du, dv, tr, tg, tb, alpha, light);
+			vertex(p, buffer, tris[i + 2], du, dv, tr, tg, tb, alpha, light);
+			vertex(p, buffer, tris[i + 2], du, dv, tr, tg, tb, alpha, light);
+		}
+	}
+
+	private void vertex(PoseStack.Pose p, VertexConsumer buffer, int i, float du, float dv, float tr, float tg, float tb, float alpha, int light) {
+		int s = i * 6;
+		int c = color[i];
+		int ca = Math.min(255, (int) (((c >>> 24) & 0xFF) * alpha));
+		int cr = (int) (((c >> 16) & 0xFF) * tr), cg = (int) (((c >> 8) & 0xFF) * tg), cb = (int) ((c & 0xFF) * tb);
+		buffer.addVertex(p, scratch[s], scratch[s + 1], scratch[s + 2]).setColor(ca << 24 | cr << 16 | cg << 8 | cb).setUv(u[i] + du, v[i] + dv)
+				.setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(p, scratch[s + 3], scratch[s + 4], scratch[s + 5]);
+	}
+}

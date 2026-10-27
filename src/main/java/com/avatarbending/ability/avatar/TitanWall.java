@@ -34,6 +34,7 @@ import com.avatarbending.world.BlockJobs;
  * whole area in front: everything under it is crushed ({@code damage}), soft blocks are flattened, and the impact
  * shakes everyone around with impact frames. Whoever is in the impact area (the wall's footprint once it lies down) at
  * any moment before it lands is trapped in it: they cannot leave until the wall has come down, not even over the edge.
+ * The avatar watches it all as a cutscene shot in Blender (decision 113) and stays where they are until it lands.
  */
 final class TitanWall extends AvatarMove {
 	/** Benders raising a wall: they cannot be hurt. */
@@ -75,6 +76,8 @@ final class TitanWall extends AvatarMove {
 		level.addFreshEntity(wall);
 		holdStill(true);
 		if (!harmless()) RAISING.add(entity().getUUID());
+		// the whole rise, stand and fall as a cutscene (decision 113); the avatar stays put until the wall is down
+		cutscene("titan_wall", c.i("riseTicks") + c.i("holdTicks") + c.i("fallTicks") + c.i("cutsceneSettleTicks"));
 		playAnim("avatar/titan_wall_raise");
 		cue("earth.titan_wall_rise");
 		Cinematics.shake(level, base, c.d("shakeRadius"), 0.5f, c.i("riseTicks"));
@@ -94,7 +97,6 @@ final class TitanWall extends AvatarMove {
 			if (age % 4 == 0) farFx(level(), "earth.titan_wall_rise", base, dir, c.f("width"), 0, c.d("shakeRadius"));
 		} else if (age == rise + 1) {
 			RAISING.remove(entity().getUUID());
-			holdStill(false);
 			playAnim("avatar/titan_wall_push");
 		} else if (age > rise + hold && !landed) {
 			double f = Math.min(1.0, (age - rise - hold) / (double) fall);
@@ -150,6 +152,7 @@ final class TitanWall extends AvatarMove {
 	private void land(ConfigTree.Section c) {
 		landed = true;
 		landedAt = age;
+		holdStill(false);
 		ServerLevel level = level();
 		boolean hit = false;
 		Vec3 center = base.add(dir.scale(c.d("height") * 0.5));

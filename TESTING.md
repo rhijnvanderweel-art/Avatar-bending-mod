@@ -615,3 +615,26 @@ Setup: creative world with cheats, `/element @s avatar`, `/max @s`, fighting mod
 - `avatar/state_start` plays on entering the state (curl in, arch back with arms flung out) while you can still move; `avatar/state_float` no longer appears anywhere.
 - The eye glow breathes slowly (about every 2 seconds) and looks the same from the front and at an angle.
 
+## Requests round 6 (Blender models and cutscenes)
+
+Setup: creative world with cheats, `/element @s avatar`, `/max @s`, fighting mode on, `/bending creative avatarstate true` (endless state: no power limit or cooldowns), slots set so earth 1-3, earth 4-8, water, air 1-6, air 7-9 and fire 5-8 are in the hotbar. Open, flat ground with grass works best; also try a desert and a snowy biome.
+
+- [ ] **Titan Wall** (earth 1-3): a cutscene plays: the rock bursting up in front of you, the wall from far to the side as it rises, the view straight up its face from your feet (tilting a little), then from high behind you as it topples away and slams down; the bars, the shake at the landing; the camera glides back to your own view. You cannot walk away until it lands.
+- [ ] **Earthen Moon** (earth 4-8): the ball high above grows from a small core outwards, block by block, uneven, with loose blocks circling it; its blocks look like the ground you tore up (grass blocks with green tops on grass, sand in a desert, snow in the snow). When thrown it keeps its blocks; impact and crater as before. With `/gamerule mobGriefing false` the ground stays but the ball still wears the ground's blocks.
+- [ ] **Ocean's Wrath** (water): the wave rising behind you is a wide wall of water (about 300 blocks), the middle ahead of the lower ends; over its life it steepens, the crest pitches forward and curls into a barrel and the lip plunges; foam on the crest and lip, white streaks down the face, whitewater at its foot; the water texture flows. Look at it from the front, the side and behind.
+- [ ] **Sky Maelstrom** (air 1-6): close-up of the glowing eyes, then from the ground inside the funnel looking up as you shoot up (the view slowly rolls), then circling you as you spin, then the whole tornado from afar; then back to your own view.
+- [ ] **Gale Cannon** (air 7-9): the cupped hands, the air streaming in from everywhere (wide, low), the glowing eyes close, round behind your head; then you aim as before.
+- [ ] **Comet Fall** (fire 5-8): low shot of the burning hand going up; over your shoulder into the sky: a burning star appears and swells; from the side, straining to pull it down; then the comet falls from where the star was onto where you looked.
+- [ ] Every cutscene: black bars, no hand in view, no hard cut back at the end (it glides into your view), the field of view changes during shots (zooms) and is normal again afterwards.
+
+**2 players**
+
+- [ ] B watches A use each move: B never sees A's cutscenes or the comet star, but sees the wall, the block moon (with the same blocks A sees), the new wave and the comet, and feels the shakes.
+- [ ] B stands in the Titan Wall's path: B is held as before; A is held in place until it lands.
+- [ ] A's Earthen Moon in one biome looks the same for B (same blocks), B standing elsewhere.
+
+**Animation review**
+
+- The avatar's animations during the cutscenes (`avatar/titan_wall_raise` / `_push`, `avatar/sky_maelstrom_rise`, `avatar/gale_cannon_charge`, `avatar/comet_fall_call`) seen from the cutscene cameras: do the poses read well from those angles?
+- The tsunami's shape flowing smoothly between its stages (no jumps), and the Earthen Moon growing smoothly.
+

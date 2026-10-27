@@ -236,7 +236,7 @@ def registries():
 
 # ------------------------------------------------------------------ tools
 def tools():
-    out = ['## F. Tools (`tools/`)', '', 'Python 3 (Pillow, numpy, scipy; ffmpeg for sounds). First docstring line of each:', '']
+    out = ['## F. Tools (`tools/`)', '', 'Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender\'s bpy for tools/blender). First docstring line of each:', '']
     for f in sorted((ROOT / 'tools').rglob('*')):
         if f.suffix not in ('.py', '.sh') or '__pycache__' in f.parts:
             continue

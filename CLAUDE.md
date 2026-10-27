@@ -4,8 +4,8 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 265 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (112 so far).
+one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the numbered design decisions (113 so far).
 
 ## The project
 
@@ -47,7 +47,7 @@ and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **113**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **114**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -81,6 +81,11 @@ and sounds are generated placeholders.
 - Common code is in `src/main/java`, client-only code in `src/client/java` (split source sets). Mixins are listed
   in `src/main/resources/avatarbending.mixins.json` and `src/client/resources/avatarbending.client.mixins.json`.
 - Python 3 tools in `tools/` need Pillow, numpy and scipy (`tools/requirements.txt`). Sounds also need ffmpeg.
+- Blender (decision 113): `tools/blender/` scripts model the tsunami and the Earthen Moon and shoot the cutscenes. They
+  run with Blender as a Python module (`bpy` 5.2.3 from PyPI, needs Python 3.13, ~400 MB): make a venv in the
+  scratchpad, `pip install -r tools/requirements-blender.txt`, then `python tools/blender/build_all.py`. blender.org
+  is blocked; PyPI works (resume a stalled wheel download with `curl -C -`). Only Cycles renders headless. Look at
+  the storyboards in `tools/blender/previews/` with the Read tool before pushing.
 
 ## Building: there is no local build
 
@@ -191,8 +196,9 @@ Write code against the real API, not from memory: 26.x changed many signatures.
 - Generated files: **never hand-edit** `en_us.json` (from `tools/lang_base.py` + `gen_lang.py`), `sounds.json` and
   `sound_cue/` (from `tools/sound_defs.py`), the structure `.nbt` and worldgen JSON (from
   `tools/gen_structures.py`), advancements (`gen_advancements.py`), textures (the `tools/*_textures.py` scripts and
-  `gen_textures.py`), `SOUNDS.md`, `ASSETS_TODO.md`, or the NOTES.md appendix (`gen_notes_index.py`). Change the
-  generator and rerun it.
+  `gen_textures.py`), `SOUNDS.md`, `ASSETS_TODO.md`, or the NOTES.md appendix (`gen_notes_index.py`), or the
+  Blender outputs (`models/mesh/*.abm`, `models/voxel/*.abv`, `cutscene/*.json`, `tools/blender/blend/`,
+  `tools/blender/previews/`; from `tools/blender/*.py`). Change the generator and rerun it.
 - Animations are hand-edited JSON in `data/avatarbending/bending_animation/<group>/`, except Stone Fists and Fire
   Daggers (`tools/gen_combat_anims.py`) and Air Scooter (`tools/gen_scooter_anims.py`). Check poses offline with
   `tools/pose_preview.py`.

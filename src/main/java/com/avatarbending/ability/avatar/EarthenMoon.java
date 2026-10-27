@@ -31,11 +31,13 @@ import com.avatarbending.world.Craters;
  * Earthen Moon (Avatar State, earth 4-8; decision 109). Slowly, over {@code formTicks} (about 25 seconds), the avatar
  * tears the ground around them out block by block ({@code gatherBlocksPerTick} real blocks within
  * {@code gatherRadius}, up to {@code maxHardness}) and packs it into a ball high above ({@code height}), growing to
- * {@code radius}. Creatures near the ground within {@code gatherRadius} are swept up into it and held inside. When the
- * ball is complete it is hurled at the spot the avatar looks at that moment ({@code range}, {@code fallTicks}) and
- * smashes down: whoever it lands on directly takes {@code damageDirect}, anyone carried inside {@code damageInside},
- * everyone else within {@code nearRadius} still a lot ({@code damageNear}, less further out); worn gear with durability
- * loses {@code armorDamage}. It leaves a giant crater ({@code craterRadius}), with shaking and impact frames for all.
+ * {@code radius}. The ball is drawn from a block shape modelled in Blender, built from its heart outwards, its blocks
+ * wearing the textures of the {@code paletteSize} kinds of block torn up most (decision 113). Creatures near the
+ * ground within {@code gatherRadius} are swept up into it and held inside. When the ball is complete it is hurled at
+ * the spot the avatar looks at that moment ({@code range}, {@code fallTicks}) and smashes down: whoever it lands on
+ * directly takes {@code damageDirect}, anyone carried inside {@code damageInside}, everyone else within
+ * {@code nearRadius} still a lot ({@code damageNear}, less further out); worn gear with durability loses
+ * {@code armorDamage}. It leaves a giant crater ({@code craterRadius}), with shaking and impact frames for all.
  */
 final class EarthenMoon extends AvatarMove {
 	private EarthenMoonEntity ball;
@@ -43,6 +45,8 @@ final class EarthenMoon extends AvatarMove {
 	private final Map<UUID, Vec3> carried = new HashMap<>();
 	private final Map<UUID, LivingEntity> carriedEntities = new HashMap<>();
 	private long colorR, colorG, colorB, colorN;
+	/** How many of each kind of block went into the ball: its palette. */
+	private final Map<BlockState, Integer> torn = new HashMap<>();
 	private Vec3 target;
 	private boolean thrown;
 	private boolean landed;
@@ -64,7 +68,7 @@ final class EarthenMoon extends AvatarMove {
 		ball.init(bender, def, harmless());
 		ball.setPos(at.x, at.y, at.z);
 		ball.setColor(0x7A6A55);
-		ball.setup(c.i("formTicks") + c.i("fallTicks") + 60);
+		ball.setup(c.i("formTicks") + c.i("fallTicks") + 60, c.f("radius"));
 		level().addFreshEntity(ball);
 		holdStill(true);
 		playAnim("avatar/earthen_moon_raise");
@@ -82,10 +86,12 @@ final class EarthenMoon extends AvatarMove {
 		if (!thrown) {
 			double f = Math.min(1.0, age / (double) form);
 			ball.setSize((float) Math.max(0.5, c.d("radius") * Math.cbrt(f)));
+			ball.setBuild((float) f);
 			if (!harmless()) {
 				gather(c);
 				sweepUp(c);
 			}
+			if (age % 20 == 1) ball.setPalette(palette(c.i("paletteSize")));
 			if (age % 40 == 0) {
 				playAnim("avatar/earthen_moon_raise_loop");
 				cue("earth.earthen_moon_grind");
@@ -102,10 +108,10 @@ final class EarthenMoon extends AvatarMove {
 		}
 	}
 
-	/** Real blocks from the ground fly up into the ball. */
+	/** Real blocks from the ground fly up into the ball (with mobGriefing off they are only looked at, for its look). */
 	private void gather(ConfigTree.Section c) {
 		ServerLevel level = level();
-		if (!BlockJobs.griefing(level)) return;
+		boolean griefing = BlockJobs.griefing(level);
 		Vec3 me = entity().position();
 		double r = c.d("gatherRadius");
 		float hardness = (float) c.d("maxHardness");
@@ -116,6 +122,8 @@ final class EarthenMoon extends AvatarMove {
 			BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
 			BlockState st = level.getBlockState(top);
 			if (!BlockJobs.breakable(level, top, st, hardness)) continue;
+			torn.merge(st, 1, Integer::sum);
+			if (!griefing) continue;
 			MapColor mc = st.getMapColor(level, top);
 			if (mc != null && mc.col != 0) {
 				colorR += (mc.col >> 16) & 0xFF;
@@ -133,6 +141,16 @@ final class EarthenMoon extends AvatarMove {
 			int col = (int) (colorR / colorN) << 16 | (int) (colorG / colorN) << 8 | (int) (colorB / colorN);
 			ball.setColor(col);
 		}
+	}
+
+	/** The most common blocks in the ball, as "block state id:count,..." for the renderer. */
+	private String palette(int size) {
+		StringBuilder out = new StringBuilder();
+		torn.entrySet().stream().sorted(Map.Entry.<BlockState, Integer>comparingByValue().reversed()).limit(size).forEach(e -> {
+			if (!out.isEmpty()) out.append(',');
+			out.append(net.minecraft.world.level.block.Block.getId(e.getKey())).append(':').append(e.getValue());
+		});
+		return out.toString();
 	}
 
 	/** Creatures on the ground nearby are pulled up into the ball. */
@@ -222,6 +240,7 @@ final class EarthenMoon extends AvatarMove {
 
 	@Override
 	protected void end(EndReason reason) {
+		torn.clear();
 		carried.clear();
 		carriedEntities.clear();
 		if (ball != null && !ball.isRemoved() && reason != EndReason.FINISHED) ball.discard();

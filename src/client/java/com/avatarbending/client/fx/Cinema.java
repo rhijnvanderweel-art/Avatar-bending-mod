@@ -14,30 +14,42 @@ import com.avatarbending.client.gui.Ui;
 import com.avatarbending.net.Payloads;
 
 /**
- * The camera work of the Avatar State moves (decision 109), on this client only: cutscenes (the camera flies a
- * scripted path around the local player for a few seconds, with black bars, and the hand hidden), screen shakes (any
+ * The camera work of the Avatar State moves (decisions 109, 113), on this client only: cutscenes, screen shakes (any
  * number at once, each fading with time and with distance from its centre) and impact frames (a few frames of stark
- * black and white over the whole screen). {@code CameraMixin} applies the camera, {@link #hud} draws the bars and
- * frames, {@code GameRendererMixin} hides the hand while a cutscene plays.
+ * black and white over the whole screen).
+ * <p>
+ * A cutscene plays a camera track shot in Blender ({@link CutsceneTrack}): position, look, roll and field of view per
+ * tick, with cuts between shots, shots that follow the avatar or stay where they stood, an extra shake, and props (the
+ * comet star) drawn by {@code AvatarMovesRenderer}. The server sends how long it lasts; the track is stretched to fit.
+ * Over its last {@code blendOut} ticks the camera glides back to the player's own view. {@code CameraMixin} applies
+ * the camera, roll and field of view, {@link #hud} draws the black bars and impact frames, {@code GameRendererMixin}
+ * hides the hand while a cutscene plays.
  */
 public final class Cinema {
 	private record Shake(Vec3 pos, double radius, float strength, long start, int ticks) {
 	}
 
+	/** Every cutscene the server can start; each has a track in assets/avatarbending/cutscene/. */
+	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall"};
 	private static final List<Shake> SHAKES = new ArrayList<>();
-	private static String scene;
+	private static CutsceneTrack track;
 	private static long sceneStart;
 	private static int sceneTicks;
 	private static Vec3 anchor = Vec3.ZERO;
-	private static float anchorYaw;
+	private static Vec3 fwd = new Vec3(0, 0, 1);
+	private static Vec3 right = new Vec3(-1, 0, 0);
 	private static long impactStart = -1000;
 	private static int impactFrames;
+	/** The roll and field of view of this frame's cutscene camera, for the mixins. */
+	private static float frameRoll;
+	private static float frameFov = -1;
+	private static float frameWeight;
 
 	private Cinema() {
 	}
 
 	public static void register() {
-		for (String id : new String[] {"sky_maelstrom", "gale_cannon", "comet_fall"}) {
+		for (String id : SCENES) {
 			FxPlayer.register("cutscene." + id, (level, fx, q) -> start(id, fx));
 		}
 		FxPlayer.register("avatar.shake", (level, fx, q) -> {
@@ -57,73 +69,88 @@ public final class Cinema {
 	private static void start(String id, Payloads.Fx fx) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) return;
-		scene = id;
+		CutsceneTrack t = CutsceneTrack.get(id);
+		if (t == null) return;
+		track = t;
 		sceneStart = mc.level.getGameTime();
 		sceneTicks = Math.max(1, (int) fx.scale());
 		anchor = new Vec3(fx.x(), fx.y(), fx.z());
-		anchorYaw = (float) Math.toDegrees(Math.atan2(-fx.dx(), fx.dz()));
+		Vec3 look = new Vec3(fx.dx(), 0, fx.dz());
+		fwd = look.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : look.normalize();
+		right = new Vec3(-fwd.z, 0, fwd.x);
 	}
 
-	/** 0..1 through the running cutscene, or -1 when none plays. */
-	private static float progress(float pt) {
+	/** Ticks into the running cutscene, in the track's own time, or -1 when none plays. */
+	private static double trackTime(float pt) {
 		Minecraft mc = Minecraft.getInstance();
-		if (scene == null || mc.level == null || mc.player == null) return -1;
+		if (track == null || mc.level == null || mc.player == null) return -1;
 		float t = (mc.level.getGameTime() - sceneStart + pt) / sceneTicks;
 		if (t >= 1f || t < 0f) {
-			scene = null;
+			track = null;
 			return -1;
 		}
-		return t;
+		return t * track.ticks;
 	}
 
 	public static boolean inCutscene() {
-		return scene != null;
+		return track != null;
 	}
 
-	/** A camera pose: position, yaw and pitch. */
-	public record Pose(Vec3 pos, float yaw, float pitch) {
+	/** A camera pose: position, yaw, pitch and roll, and whether the player's own body is drawn. */
+	public record Pose(Vec3 pos, float yaw, float pitch, float roll, boolean detached) {
 	}
 
-	/** The cutscene camera for this frame, or null when no cutscene plays. */
-	public static Pose camera(float pt) {
-		float t = progress(pt);
-		if (t < 0) return null;
+	private static Vec3 toWorld(Vec3 local) {
+		return right.scale(local.x).add(0, local.y, 0).add(fwd.scale(local.z));
+	}
+
+	/**
+	 * The cutscene camera for this frame, or null when none plays. {@code own*} is where vanilla put the camera (the
+	 * player's view): the cutscene glides back to it over its last ticks.
+	 */
+	public static Pose camera(float pt, Vec3 ownPos, float ownYaw, float ownPitch) {
+		frameFov = -1;
+		frameRoll = 0;
+		double time = trackTime(pt);
+		if (time < 0) return null;
 		Minecraft mc = Minecraft.getInstance();
 		Entity p = mc.player;
+		CutsceneTrack.Sample s = track.sample(time);
 		Vec3 body = new Vec3(Mth.lerp(pt, p.xo, p.getX()), Mth.lerp(pt, p.yo, p.getY()), Mth.lerp(pt, p.zo, p.getZ()));
-		double yaw = Math.toRadians(anchorYaw);
-		Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
-		Vec3 right = new Vec3(-fwd.z, 0, fwd.x);
-		Vec3 cam;
-		Vec3 look;
-		switch (scene) {
-			case "sky_maelstrom" -> {
-				// circling the rising avatar, faster and faster, from below to above
-				double a = yaw + Math.PI + t * t * Math.PI * 7;
-				double r = 5.5 + 3.5 * t;
-				cam = body.add(Math.sin(a) * r, -1.2 + 4.5 * t, -Math.cos(a) * r);
-				look = body.add(0, 1.0, 0);
-			}
-			case "gale_cannon" -> {
-				// close on the hands, pulling back as the air streams in
-				double s = smooth(t);
-				cam = body.add(fwd.scale(1.6 + 2.5 * s)).add(right.scale(1.3 + 2.2 * s)).add(0, 1.5 + 0.8 * s, 0);
-				look = body.add(fwd.scale(0.5)).add(right.scale(0.3)).add(0, 1.15, 0);
-			}
-			default -> { // comet_fall: a low hero shot, then up towards the sky the comet comes from
-				double s = smooth(t);
-				cam = body.add(fwd.scale(3.2 - 0.8 * s)).add(right.scale(1.2)).add(0, 0.4 + 0.6 * s, 0);
-				look = body.add(0, 1.6 + s * s * 9.0, 0).add(fwd.scale(-s * 3.0));
-			}
-		}
-		Vec3 d = look.subtract(cam);
-		float camYaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
-		float camPitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
-		return new Pose(cam, camYaw, camPitch);
+		Vec3 pos = (s.follow() ? body : anchor).add(toWorld(s.pos()));
+		Vec3 d = toWorld(s.look());
+		float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+		float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
+		// the last ticks blend back into the player's own camera
+		float w = track.blendOut <= 0 ? 1f : (float) Math.min(1.0, (track.ticks - time) / track.blendOut);
+		w = w * w * (3 - 2 * w);
+		frameWeight = w;
+		frameRoll = s.roll() * w;
+		frameFov = s.fov();
+		Vec3 at = ownPos.add(pos.subtract(ownPos).scale(w));
+		return new Pose(at, Mth.rotLerp(w, ownYaw, yaw), Mth.lerp(w, ownPitch, pitch), frameRoll, w > 0.35f);
 	}
 
-	private static double smooth(double t) {
-		return t * t * (3 - 2 * t);
+	/** The field of view this frame (vanilla's {@code own} blended towards the cutscene's), or null when none plays. */
+	public static Float fov(float own) {
+		if (track == null || frameFov <= 0) return null;
+		return Mth.lerp(frameWeight, own, frameFov);
+	}
+
+	/** Where a cutscene prop is this frame (world position) and its radius, or null. */
+	public static float[] prop(String name, float pt) {
+		double time = trackTime(pt);
+		if (time < 0) return null;
+		float[] local = track.prop(name, time);
+		if (local == null) return null;
+		Vec3 at = anchor.add(toWorld(new Vec3(local[0], local[1], local[2])));
+		return new float[] {(float) at.x, (float) at.y, (float) at.z, local[3]};
+	}
+
+	/** The cutscene's own shake this frame (0 when none plays). */
+	private static float trackShake(float pt) {
+		double time = trackTime(pt);
+		return time < 0 ? 0f : track.sample(time).shake() * frameWeight;
 	}
 
 	/** [yaw, pitch, dx, dy, dz]: the shake to add to the camera this frame. */
@@ -148,6 +175,7 @@ public final class Cinema {
 				total += s.strength * fall * fall * Math.min(1f, time * 1.5f);
 			}
 		}
+		total += trackShake(pt);
 		if (total <= 0.001f) return null;
 		total = Math.min(total, 3f);
 		double k = now * 2.7;
@@ -165,8 +193,9 @@ public final class Cinema {
 		if (mc.level == null) return;
 		int w = g.guiWidth(), h = g.guiHeight();
 		float pt = delta.getGameTimeDeltaPartialTick(false);
-		float t = progress(pt);
-		if (t >= 0) {
+		double time = trackTime(pt);
+		if (time >= 0) {
+			float t = (float) (time / track.ticks);
 			float in = Math.min(1f, Math.min(t, 1f - t) * 8f);
 			int bar = Math.round(h * 0.11f * in);
 			g.fill(0, 0, w, bar, 0xFF000000);
@@ -204,7 +233,7 @@ public final class Cinema {
 	}
 
 	public static void clear() {
-		scene = null;
+		track = null;
 		synchronized (SHAKES) {
 			SHAKES.clear();
 		}
