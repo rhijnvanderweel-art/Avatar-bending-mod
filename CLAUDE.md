@@ -30,7 +30,9 @@ All 12 planned phases and seven request rounds after them are finished.
 **Current state**: requests round 7 is done (decision 114: Phoenix Dive could not be steered because the camera
 was switched to the bird; it now rides the bird without switching the camera entity). Round 6 (decision 113) moved
 the giant models and cutscenes to Blender. Round 3's mob-possession fixes (own hand and skin showing inside a
-possessed mob, leftover drops) are parked at the owner's request. The jar link is in the latest PROGRESS round.
+possessed mob, leftover drops) are parked at the owner's request. The last code commit is `67eff2b`; CI run #210
+passed on it (build, smoke test, world test, gameplay test). The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40552767273/artifacts/12756061973
 
 **The owner has started playing the mod** (round 7 was their first in-game report). Anything they have not reported
 on is still unseen and unheard; keep writing "implemented, not visually verified / not heard" until they confirm.
