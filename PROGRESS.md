@@ -663,3 +663,29 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The power rule: giant moves (whole budget) and smaller moves (half) instead of an exact "two per state".
 - Sky Maelstrom: the avatar rises 24 blocks (not to the tornado's full 100) and glides down; the tornado then roams on its own.
 - Moon Call lasts 5 minutes at most (also if the Avatar State ends first), so a moon can never hang in the sky forever.
+
+## Requests round 5 (endless Avatar State for testing, eyes, opening, no orbs)
+
+**Done**
+
+- **`/bending creative avatarstate true|false [players]`** (decision 111): an avatar enters the Avatar State at once and stays in it for good: the state never ends (also after a death or relog it starts again), its power never runs out, and there is no cooldown, no stamina cost and no burn-out of any kind. `false` ends the state. Only avatars can get it (others get a message).
+- **Eyes** (decision 112): the round 4 eyes drew hard-edged blue discs ("blue glasses"): the glow texture's faint pixels were added at full colour, as the eyes render type ignores alpha. The textures are now premultiplied and the glow is soft: white-hot eyes, a little blue light on the skin just above and below, and three soft blooms per eye that fade to nothing (white heart, blue glow, faint haze), like the shader picture. The light streak is gone. Checked with an offline preview of a face at night and by day.
+- **No freeze at the start** (decision 112): the opening no longer lifts you or holds you hovering; you can walk, jump and bend right away. The float animation is removed.
+- **No orbs or ring during the state** (decision 112): the four element orbs and the ring of light that circled the avatar for the whole state are gone. The eyes, the rising blue sparks and the hum stay.
+- **Clear view in the opening** (decision 112): in your own first-person view there is no bubble of air any more, the water ring is only slightly tilted, and the rings and rocks circle wider and lower, below your eyes. Other players still see the full bubble with the rings and rocks.
+
+**Animations**: none new. `avatar/state_float` is removed (the opening has no float any more). The start animation `avatar/state_start` (32 ticks) still plays but does not stop you moving. Implemented, not visually verified.
+
+**Sounds**: no changes.
+
+**Not done / known issues**
+
+- Never played in a client: the new eyes and the first-person opening are checked only in offline previews; implemented, not visually verified.
+- In bright daylight the eyes look whiter than at night: an additive glow can only brighten, so on lit skin the blue washes out.
+- The blooms are flat in front of the face; seen from straight beside the head they thin out.
+- Mob possession fixes (own hand and skin inside a possessed mob, leftover drops) are still parked at the owner's request.
+
+**Deviations**
+
+- The bubble of air of the opening is not drawn in the avatar's own first-person view (only others see it); that was the clearest way to keep the view free.
+- While the endless switch is on, `/bending debug avatarstate stop` ends the state for only a tick before it starts again; switch the endless mode off to end it.

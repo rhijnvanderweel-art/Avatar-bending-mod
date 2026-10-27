@@ -94,10 +94,11 @@ public final class BendingCommands {
 
 		d.register(Commands.literal("bending")
 				.requires(PermissionPredicates.require(AvatarBending.id("command.debug"), PermissionLevel.GAMEMASTERS))
-				// testing switches (decision 108): bend without stamina or cooldowns
+				// testing switches (decisions 108, 111): bend without stamina or cooldowns, or stay in the Avatar State
 				.then(Commands.literal("creative")
 						.then(testModeCommand("nostamina", TestModes.NO_STAMINA))
-						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS)))
+						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS))
+						.then(testModeCommand("avatarstate", TestModes.ENDLESS_AVATAR_STATE)))
 				.then(Commands.literal("debug")
 						.then(Commands.literal("cooldowns").then(Commands.literal("reset").executes(c -> {
 							ServerPlayer p = c.getSource().getPlayerOrException();
@@ -213,11 +214,21 @@ public final class BendingCommands {
 
 	private static int testMode(CommandContext<CommandSourceStack> c, String name, String mode, Collection<ServerPlayer> targets) {
 		boolean on = BoolArgumentType.getBool(c, "on");
+		int done = 0;
 		for (ServerPlayer p : targets) {
+			boolean endless = mode.equals(TestModes.ENDLESS_AVATAR_STATE);
+			if (endless && on && Benders.data(p).element() != Element.AVATAR) {
+				c.getSource().sendFailure(Component.translatable("command.avatarbending.creative.avatarstate.not_avatar", p.getName()));
+				continue;
+			}
 			TestModes.set(p, mode, on);
+			// the endless state starts at once and ends when switched off (decision 111)
+			if (endless && on && !AvatarState.active(p)) AvatarState.start(p, true);
+			if (endless && !on) AvatarState.end(p, false);
 			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative." + name + "." + on, p.getName()), true);
+			done++;
 		}
-		return targets.size();
+		return done;
 	}
 
 	private static int ok(CommandContext<CommandSourceStack> c, String key) {

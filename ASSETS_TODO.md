@@ -204,9 +204,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
-| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft blue-white halo drawn additively around each glowing eye |
-| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_streak.png` | 64x8 horizontal lens streak through each glowing eye |
-| `src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png` | 64x64 Avatar State eye glow on the player skin layout (emissive layer) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft white bloom (premultiplied gaussian), tinted blue in code around each glowing eye |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png` | 64x64 Avatar State eye glow on the player skin layout (emissive layer, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/rock.png` | 64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave |

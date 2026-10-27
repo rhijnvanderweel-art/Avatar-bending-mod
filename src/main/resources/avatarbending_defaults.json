@@ -94,9 +94,8 @@
       "firePhoenixUpTo": 4,
       "earthWallUpTo": 3
     },
-    "_comment_intro": "The first introTicks of the Avatar State (decision 110): the avatar is lifted (introLift) and floats in a bubble of air with rings of water and fire and circling rocks.",
-    "introTicks": 400,
-    "introLift": 0.45
+    "_comment_intro": "The first introTicks of the Avatar State (decisions 110, 112): a bubble of air, rings of water and fire and circling rocks around the avatar, who keeps moving and bending freely (no lift, no hover).",
+    "introTicks": 400
   },
   "passives": {
     "lightStepFallDamageMultiplier": 0.3

@@ -10,6 +10,7 @@ import com.avatarbending.ability.avatar.AvatarState;
 import com.avatarbending.ability.water.WaterAbilities;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.TestModes;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModEffects;
 import com.avatarbending.world.TimeConditions;
@@ -52,9 +53,11 @@ final class Bloodbending {
 
 	/**
 	 * Bloodbending takes everything out of the bender: no bending for a while (game rule do_burn_out). NPC benders
-	 * (Hama) recover faster: {@code npc.bloodBurnOutScale} of it.
+	 * (Hama) recover faster: {@code npc.bloodBurnOutScale} of it. The endless Avatar State test mode skips it
+	 * (decision 111).
 	 */
 	static void burnOut(LivingEntity e, int ticks) {
+		if (TestModes.endlessAvatarState(e)) return;
 		if (Benders.of(e) instanceof com.avatarbending.npc.NpcBender) ticks = Math.round(ticks * BendingConfig.get().f("npc.bloodBurnOutScale"));
 		if (ticks > 0) e.addEffect(new MobEffectInstance(ModEffects.BURN_OUT, ticks, 0, false, true, true));
 	}

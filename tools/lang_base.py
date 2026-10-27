@@ -472,6 +472,9 @@ for key, text in [
         ("creative.nostamina.false", "%s uses stamina again"),
         ("creative.nocooldowns.true", "%s now bends without cooldowns"),
         ("creative.nocooldowns.false", "%s has cooldowns again"),
+        ("creative.avatarstate.true", "%s is now in the Avatar State for good (no power limit, cooldowns, stamina or burn-out)"),
+        ("creative.avatarstate.false", "%s leaves the endless Avatar State"),
+        ("creative.avatarstate.not_avatar", "%s is not the avatar: only the avatar has an Avatar State"),
 ]:
     L["command.avatarbending." + key] = text
 

@@ -36,7 +36,7 @@ public abstract class AvatarMove extends ActiveAbility {
 	@Override
 	protected final void onStart() {
 		if (!harmless() && costsPower()) AvatarMoves.spend(bender, def);
-		if (bender.player() != null && !harmless()) AvatarState.endIntro(bender.player()); // down from the float to fight
+		if (bender.player() != null && !harmless()) AvatarState.endIntro(bender.player()); // the opening's elements make way for the move
 		begin();
 	}
 

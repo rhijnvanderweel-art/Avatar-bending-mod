@@ -24,11 +24,10 @@ import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.RuntimeState;
+import com.avatarbending.bender.TestModes;
+import com.avatarbending.registry.ModEffects;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.combat.FallGuard;
-import com.avatarbending.combat.Hover;
-import com.avatarbending.util.Motion;
-import com.avatarbending.world.Scheduler;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
@@ -43,7 +42,8 @@ import com.avatarbending.sound.BendingSounds;
  * own sound and effect), or silently on death, respawn and an element change.
  * <p>
  * While it lasts the avatar's fighting slots are the state's own giant moves ({@link AvatarMoves}, decision 109),
- * and it opens with 20 seconds of floating in the four elements (decision 110).
+ * and it opens with 20 seconds of the four elements around the avatar (decisions 110, 112). A testing switch keeps it
+ * running for good ({@link TestModes}, decision 111).
  * <p>
  * The end time is in the runtime state (game time, saved with the player), so it survives a relog; the public flag
  * that every client draws from is derived from it every tick.
@@ -132,32 +132,21 @@ public final class AvatarState {
 	}
 
 	/**
-	 * The first {@code avatar.introTicks} of the state (decision 110): the avatar rises a little and floats inside a
-	 * bubble of air, with a ring of water, a ring of fire and rocks circling them (drawn by every client from the
-	 * {@link #INTRO_VISUAL} flag), arms spread.
+	 * The first {@code avatar.introTicks} of the state (decisions 110, 112): the four elements around the avatar (a
+	 * bubble of air, a ring of water, a ring of fire and circling rocks, drawn by every client from the
+	 * {@link #INTRO_VISUAL} flag). The avatar keeps moving and bending freely meanwhile.
 	 */
 	private static void startIntro(ServerPlayer p, ConfigTree c) {
 		int ticks = c.i("avatar.introTicks");
 		if (ticks <= 0) return;
-		endIntro(p);
 		INTRO_UNTIL.put(p.getUUID(), p.level().getGameTime() + ticks);
 		Benders.setPublic(p, Benders.publicState(p).withVisual(INTRO_VISUAL, 1));
-		Motion.set(p, new Vec3(0, c.d("avatar.introLift"), 0));
-		Scheduler.later(8, () -> {
-			if (INTRO_UNTIL.containsKey(p.getUUID()) && p.isAlive()) Hover.start(p);
-		});
-		Scheduler.later(30, () -> {
-			if (INTRO_UNTIL.containsKey(p.getUUID()) && p.isAlive()) AnimationSync.play(p, "avatar/state_float");
-		});
 	}
 
-	/** The floating start ends (on time, or early when the avatar uses a state move). */
+	/** The elements of the opening fade (on time, or early when the avatar uses a state move). */
 	static void endIntro(ServerPlayer p) {
 		if (INTRO_UNTIL.remove(p.getUUID()) == null) return;
 		Benders.setPublic(p, Benders.publicState(p).withVisual(INTRO_VISUAL, 0));
-		if (Hover.hovering(p)) Hover.stop(p);
-		AnimationSync.stop(p, "full");
-		FallGuard.grant(p, 100);
 	}
 
 	/** Ends the state; {@code silent} skips the sound and effect (death, respawn, element change). */
@@ -178,6 +167,7 @@ public final class AvatarState {
 	/** Per player, every server tick: ends the state on time and keeps the public flag in line with the end time. */
 	public static void tick(ServerPlayer p) {
 		RuntimeState r = Benders.runtime(p);
+		if (TestModes.endlessAvatarState(p)) keepEndless(p, r);
 		long until = r.avatarStateUntil();
 		Long intro = INTRO_UNTIL.get(p.getUUID());
 		if (intro != null && (until == 0 || p.level().getGameTime() >= intro)) endIntro(p);
@@ -189,6 +179,22 @@ public final class AvatarState {
 		} else if (!active(p)) {
 			Benders.refreshPublic(p); // after a relog: the state is still running
 		}
+	}
+
+	/**
+	 * Testing (decision 111, {@code /bending creative avatarstate true}): an avatar's state is started if it is not
+	 * running and pushed back before it would end; no burn-out can hold them.
+	 */
+	private static void keepEndless(ServerPlayer p, RuntimeState r) {
+		if (Benders.data(p).element() != Element.AVATAR || !p.isAlive()) return;
+		long now = p.level().getGameTime();
+		if (r.avatarStateUntil() == 0) {
+			start(p, true);
+		} else if (r.avatarStateUntil() - now < 200) {
+			r.setAvatarStateUntil(now + BendingConfig.get().i("avatar.stateDurationTicks"));
+			ServerNetworking.syncRuntime(p, true);
+		}
+		if (p.hasEffect(ModEffects.BURN_OUT)) p.removeEffect(ModEffects.BURN_OUT);
 	}
 
 	/** Death or respawn: the state is over without a show (the runtime state is copied to the new player). */

@@ -11,6 +11,7 @@ import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.bender.SubElement;
+import com.avatarbending.bender.TestModes;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.registry.ModEffects;
@@ -88,6 +89,7 @@ public final class AvatarMoves {
 		ServerPlayer p = b.player();
 		if (p == null) return null; // NPCs (the CI test) have no budget
 		if (!b.inAvatarState()) return "avatar_state_only";
+		if (TestModes.endlessAvatarState(p)) return null; // testing: the power never runs out
 		if (move == Abilities.MOON_CALL && MoonCall.dismissing(b)) return null;
 		return spent(Benders.data(p)) + cost(move) > budget() ? "avatar_power_spent" : null;
 	}
@@ -95,7 +97,7 @@ public final class AvatarMoves {
 	/** A state move started: its power is used up. */
 	public static void spend(Bender b, AbilityDef move) {
 		ServerPlayer p = b.player();
-		if (p == null) return;
+		if (p == null || TestModes.endlessAvatarState(p)) return;
 		BenderData d = Benders.data(p);
 		d.setStat(POWER_STAT, spent(d) + cost(move));
 		Benders.syncData(p);
@@ -104,7 +106,7 @@ public final class AvatarMoves {
 	/** A state move ended: with the power all spent, the avatar is burned out (the state itself goes on). */
 	public static void afterMove(Bender b) {
 		ServerPlayer p = b.player();
-		if (p == null || spent(Benders.data(p)) < budget()) return;
+		if (p == null || spent(Benders.data(p)) < budget() || TestModes.endlessAvatarState(p)) return;
 		if (com.avatarbending.ability.AbilityRunner.isBurnedOut(p)) return;
 		int ticks = BendingConfig.get().i("avatar.statePowerBurnOutTicks");
 		if (ticks > 0) p.addEffect(new MobEffectInstance(ModEffects.BURN_OUT, ticks, 0, false, true, true));

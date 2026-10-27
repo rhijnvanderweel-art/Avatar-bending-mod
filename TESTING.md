@@ -590,3 +590,28 @@ Setup: creative world with cheats, `/element @s avatar`, `/max @s`, choose slots
 
 - `avatar/state_float` (arms spread, legs trailing), `avatar/comet_fall_call` (arm up, then the jerking pull-down with bending knees), `avatar/gale_cannon_charge` / `_aim` / `_fire` (cupped hands at the hip, push forward, recoil), `avatar/sky_maelstrom_rise` (arms flung wide, rising), `avatar/titan_wall_raise` / `_push`, `avatar/earthen_moon_raise` / `_raise_loop` / `_throw`, `avatar/oceans_wrath_call` / `_release`, `avatar/phoenix_cast` / `phoenix_end`, `avatar/sky_splitter`, `avatar/blood_frenzy`, `avatar/moon_call`.
 - Cutscene camera paths: Sky Maelstrom (circling below to above), Gale Cannon (close on the hands, pulling back), Comet Fall (low hero shot, then up to the sky).
+
+## Requests round 5 (endless Avatar State, eyes, opening)
+
+Setup: creative world with cheats, `/element @s avatar`, `/max @s`, fighting mode on.
+
+- [ ] `/bending creative avatarstate true`: the state starts at once (shockwave, eyes, opening). Wait 3+ minutes: it never ends. Use giant moves one after another: no power limit, no cooldowns, no stamina use, no burn-out.
+- [ ] Die (or `/kill`) and respawn, and relog: the state comes back by itself. `/bending creative avatarstate false`: it ends with its normal end effect, and moves have power, cooldowns and burn-out again.
+- [ ] `/bending creative avatarstate true` on a non-avatar: refused with a message.
+- [ ] **No freeze**: `/bending debug avatarstate start` (or the endless switch): you can walk, sprint, jump and bend at once; you are not lifted or held in the air.
+- [ ] **Opening, first person**: for 20 s a ring of water, a ring of fire and rocks circle you low and wide; there is no bubble in front of your eyes and you can see clearly ahead.
+- [ ] **Opening, third person (F5)**: the full picture: bubble of air, slanted water ring, fire ring at the waist, rocks.
+- [ ] **After the opening**: no orbs and no ring of light around you; only the glowing eyes, rising blue sparks and the hum.
+- [ ] **Eyes** (F5, at night and by day): two bright white-blue eyes with a soft blue glow fading out around them, no hard-edged blue circles and no streak (nothing that looks like glasses). Also with a skin that has a hat layer.
+
+**2 players**
+
+- [ ] B looks at A in the state at night from close and from 30+ blocks: glowing eyes with a soft bloom, no blue discs.
+- [ ] B sees A's whole opening (bubble included) while A, in first person, sees no bubble.
+- [ ] A with `/bending creative avatarstate true` and B without: B's moves still use power, cooldowns and burn-out.
+
+**Animation review**
+
+- `avatar/state_start` plays on entering the state (curl in, arch back with arms flung out) while you can still move; `avatar/state_float` no longer appears anywhere.
+- The eye glow breathes slowly (about every 2 seconds) and looks the same from the front and at an angle.
+

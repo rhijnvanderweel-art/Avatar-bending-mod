@@ -82,17 +82,12 @@
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png",
   "category": "Effects",
-  "description": "32x32 soft blue-white halo drawn additively around each glowing eye"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_streak.png",
-  "category": "Effects",
-  "description": "64x8 horizontal lens streak through each glowing eye"
+  "description": "32x32 soft white bloom (premultiplied gaussian), tinted blue in code around each glowing eye"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png",
   "category": "Effects",
-  "description": "64x64 Avatar State eye glow on the player skin layout (emissive layer)"
+  "description": "64x64 Avatar State eye glow on the player skin layout (emissive layer, premultiplied)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/blood/blood.png",

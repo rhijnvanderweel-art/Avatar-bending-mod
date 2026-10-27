@@ -775,46 +775,47 @@ def gen_effect_textures() -> None:
 
 
 def gen_avatar_textures() -> None:
-    """Avatar State eyes: a 64x64 player-skin-shaped texture that is empty except for the eyes, drawn with the
-    emissive eyes render type over the bender's own skin (on the face and on the hat layer in front of it, so the glow
-    also shows through a hat). Eyes sit where the default skins have them: face row 12, columns 9-10 and 13-14."""
+    """Avatar State eyes (decisions 110, 112): a 64x64 player-skin-shaped texture that is empty except for the eyes,
+    drawn with the emissive eyes render type over the bender's own skin (on the face and on the hat layer in front of
+    it, so the glow also shows through a hat). Eyes sit where the default skins have them: face row 12, columns 9-10
+    and 13-14.
+
+    The eyes render type adds its colour to the screen and ignores alpha, so every texture here is premultiplied
+    (colour times strength, black where nothing shows): a pixel that is meant to be faint must be dark, or it adds its
+    full colour and reads as a hard-edged blue patch (the "blue glasses" of round 4)."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    core, rim = (240, 252, 255, 255), (90, 185, 255, 255)
-    for ox in (0, 32):  # face, hat layer
-        for x in (9, 10, 13, 14):
-            img.putpixel((x + ox, 12), core if x in (10, 13) else rim)
-        for x in (9, 10, 13, 14):
-            img.putpixel((x + ox, 11), (127, 212, 255, 90))
-            img.putpixel((x + ox, 13), (127, 212, 255, 90))
+
+    def faint(rgb: tuple[int, int, int], k: float) -> tuple[int, int, int, int]:
+        return (int(rgb[0] * k), int(rgb[1] * k), int(rgb[2] * k), int(255 * k))
+
+    hot, edge, spill = (236, 250, 255), (186, 230, 255), (90, 175, 255)
+    for x in (9, 10, 13, 14):
+        # the eyes themselves: white-hot, a touch of blue at their outer ends
+        rgb = hot if x in (10, 13) else edge
+        img.putpixel((x, 12), rgb + (255,))
+        img.putpixel((x + 32, 12), rgb + (255,))
+    # a little light falling on the skin just above and below the eyes (face layer only, so it is not added twice);
+    # the soft bloom in front of the face does the rest
+    for x in (9, 10, 13, 14):
+        for y in (11, 13):
+            img.putpixel((x, y), faint(spill, 0.12))
     path = TEX / "entity/avatar/eyes.png"
     save(img, path)
-    register(path, "Effects", "64x64 Avatar State eye glow on the player skin layout (emissive layer)")
-    # the bloom around each eye (decision 110): a soft round halo, white at the heart, fading through blue
+    register(path, "Effects", "64x64 Avatar State eye glow on the player skin layout (emissive layer, premultiplied)")
+    # the bloom drawn in front of each eye: a white gaussian falling to exactly black at the edge (tinted in code and
+    # stretched into a wide ellipse), so the light has no rim anywhere
     glow = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    k = 4.5
+    floor = math.exp(-k)
     for y in range(32):
         for x in range(32):
-            d = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5 / 16.0
-            if d >= 1:
-                continue
-            a = (1 - d) ** 2.2
-            core = max(0.0, 1 - d * 3.2)
-            r = int(120 + 135 * core)
-            g = int(200 + 55 * core)
-            glow.putpixel((x, y), (r, g, 255, int(255 * a)))
+            d2 = ((x - 15.5) ** 2 + (y - 15.5) ** 2) / 16.0 ** 2
+            v = max(0.0, (math.exp(-k * d2) - floor) / (1 - floor))
+            c = int(round(255 * v))
+            glow.putpixel((x, y), (c, c, c, c))
     gpath = TEX / "entity/avatar/eye_glow.png"
     save(glow, gpath)
-    register(gpath, "Effects", "32x32 soft blue-white halo drawn additively around each glowing eye")
-    # a thin horizontal light streak through each eye, like light flaring in a lens
-    streak = Image.new("RGBA", (64, 8), (0, 0, 0, 0))
-    for y in range(8):
-        for x in range(64):
-            dx = abs(x - 31.5) / 32.0
-            dy = abs(y - 3.5) / 4.0
-            a = max(0.0, 1 - dx) ** 1.6 * max(0.0, 1 - dy) ** 2.5
-            streak.putpixel((x, y), (190, 230, 255, int(255 * a)))
-    spath = TEX / "entity/avatar/eye_streak.png"
-    save(streak, spath)
-    register(spath, "Effects", "64x8 horizontal lens streak through each glowing eye")
+    register(gpath, "Effects", "32x32 soft white bloom (premultiplied gaussian), tinted blue in code around each glowing eye")
 
 
 def gen_particles() -> None:

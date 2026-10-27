@@ -252,7 +252,8 @@ public final class AbilityRunner {
 	public static boolean isBurnedOut(LivingEntity e) {
 		return e.level() instanceof net.minecraft.server.level.ServerLevel sl
 				&& sl.getGameRules().get(ModGameRules.DO_BURN_OUT)
-				&& e.hasEffect(ModEffects.BURN_OUT);
+				&& e.hasEffect(ModEffects.BURN_OUT)
+				&& !TestModes.endlessAvatarState(e);
 	}
 
 	/** Runs every shared check, then starts the ability. Returns the running instance or null. */

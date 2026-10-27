@@ -606,7 +606,7 @@ Spirit World island is a single template that `SpiritWorld` places from code.
 - Power: bender stat `avatar_state_power`; `AvatarMoves.check` (in `tryStart`) refuses a move without enough
   power, `AvatarMove.onStart` spends it, `AvatarMove.onEnd` → `afterMove` burns out (`avatar.statePowerBurnOutTicks`)
   once it is all spent; `AvatarState.start` resets it.
-- `AvatarMove` (base): `cutscene(id, ticks)`, `holdStill`, `aimPoint`, `farFx`; ends the opening float.
+- `AvatarMove` (base): `cutscene(id, ticks)`, `holdStill`, `aimPoint`, `farFx`; ends the opening's elements.
   `Cinematics` (server) sends the camera bursts: `cutscene.<id>` (only to the caster), `avatar.shake`,
   `avatar.impact_frame`. Client: `client/fx/Cinema` (paths for sky_maelstrom, gale_cannon, comet_fall; shakes; the
   bars and impact frames as a HUD element), applied by `CameraMixin` (end of `Camera.alignWithEntity`);
@@ -618,8 +618,15 @@ Spirit World island is a single template that `SpiritWorld` places from code.
   `client/fx/AvatarMovesClientFx`.
 - World: `world/CelestialEvents` (summoned moon → `TimeConditions.isFullMoon`; comet → `isNoon` and
   `Modifiers.damage` for fire), `world/Craters` (bowls through `BlockJobs`), `BendingDamage.pierce` (no defenses).
-- The opening (decision 110): `AvatarState.startIntro` (visual flag `avatar.intro`, `Hover`, `avatar/state_float`),
-  drawn by `AvatarVisuals.intro`; the eyes by `AvatarEyesLayer` (eyes texture, `eye_glow.png`, `eye_streak.png`).
+- The opening (decisions 110, 112): `AvatarState.startIntro` sets the visual flag `avatar.intro` only (no lift, no
+  hover, no animation: the avatar keeps moving); drawn by `AvatarVisuals.intro` (in first person without the bubble,
+  rings and rocks wide and low). After the opening nothing circles the avatar (the old orbs and light ring are gone).
+- The eyes (decision 112): `AvatarEyesLayer` adds the eyes texture over the skin and three gaussian blooms per eye in
+  front of the face (`eye_glow.png`). The eyes render type is additive and ignores alpha, so both textures are
+  premultiplied (`gen_textures.gen_avatar_textures`); a non-premultiplied glow draws hard-edged discs.
+- Endless state (decision 111): `TestModes.ENDLESS_AVATAR_STATE`; `AvatarState.keepEndless` (in `tick`) starts and
+  extends the state and removes burn-out; `AvatarMoves.check/spend/afterMove`, `AbilityRunner.isBurnedOut` and
+  `Bloodbending.burnOut` skip their limits; `noStamina`/`noCooldowns` are on with it.
 
 ### 4.17 Achievements (`advancement/`)
 
@@ -635,7 +642,7 @@ Spirit World island is a single template that `SpiritWorld` places from code.
 |---|---|
 | `/element <players> <air\|water\|fire\|earth\|avatar>` | Set the element; resets progress |
 | `/max <players>` | Unlock everything. Fire benders also get lightning |
-| `/bending creative nostamina\|nocooldowns <true\|false> [players]` | Testing switches (decision 108, `bender/TestModes`): no stamina costs (bar kept full) or no cooldowns; kept in the bender stats (`test.no_stamina`, `test.no_cooldowns`) |
+| `/bending creative nostamina\|nocooldowns\|avatarstate <true\|false> [players]` | Testing switches (decisions 108, 111, `bender/TestModes`): no stamina costs (bar kept full), no cooldowns, or the endless Avatar State (avatars only: started at once, never ends, no power limit, no cooldowns, no stamina, no burn-out; off ends it); kept in the bender stats (`test.no_stamina`, `test.no_cooldowns`, `test.endless_avatar_state`) |
 | `/bending debug cooldowns reset`, `stamina refill`, `unlockall`, `respec` | Testing helpers; `respec` resets the avatar choices |
 | `/bending debug xp add\|set <n>` | Change bending exp |
 | `/bending debug moon force\|auto`, `noon force\|auto` | Force full moon or noon |
@@ -745,6 +752,7 @@ When CI fails, read the job log (CLAUDE.md explains how). The mod logs through t
 | Requests round 2 | Parts structures fitting the terrain, Hama (fight, key, locked chest), Iroh (dialogue, one scroll, evil meter), peaceful Water Tribe benders, NWT palace redo, the Fire Temple's hidden noon sun shaft with sun lenses, character skins (decisions 101–106) |
 | Requests round 3 | Puppet Master possession for players (Hama keeps the old hold), bending-only NPC loot, `/bending creative` testing switches (decisions 107–108) |
 | Requests round 4 | Avatar State moves (ten giant moves, power budget, cutscenes, screen shake, impact frames), brighter Avatar State eyes, the elemental opening float (decisions 109–110) |
+| Requests round 5 | `/bending creative avatarstate` (endless state for testing), the eyes redone as real glowing eyes, no freeze at the start, no orbs or ring during the state, a clear first-person view in the opening (decisions 111–112) |
 
 ---
 
@@ -918,7 +926,6 @@ Every file under `data/avatarbending/bending_animation/<group>/<name>.json` (id 
 | `avatar/sky_maelstrom_rise` | 100 | full |  |  |  | head, body, right_arm, left_arm, right_leg, left_leg | Sky Maelstrom rising (held): arms flung wide and slowly lifting higher, the head back, legs together and pointed down, as the avatar spins up through the forming tornado. |
 | `avatar/sky_splitter` | 22 | full |  | release@9 |  | head, body, right_arm, left_arm, right_leg, left_leg (+first_person) | Sky Splitter: the right arm shoots straight up with two fingers to the sky, the head thrown back, then the arm snaps forward and down at the target as the bolt falls ('release'); the left arm braces back. |
 | `avatar/state_end` | 26 | upper |  |  |  | head, body, right_arm, left_arm | The Avatar State fades: the glow leaves the body, the avatar sags forward with the arms hanging and the head bowed, draws breath and straightens up. |
-| `avatar/state_float` | 60 | full | yes |  |  | head, body, right_arm, left_arm, right_leg, left_leg | Avatar State opening float (loop): arms spread wide and a little forward, palms open, legs loose and trailing slightly back, the head level; a slow breathing sway. |
 | `avatar/state_start` | 32 | full |  | release@7 |  | head, body, right_arm, left_arm, right_leg, left_leg (+first_person) | The Avatar State awakens: the avatar curls in for a moment, then arches back with the arms flung out and up and the head thrown back ('release' = the light bursts out), holds the pose while the shockwave rolls out, and settles into a wide stance. |
 | `avatar/titan_wall_push` | 22 | full |  |  |  | head, body, right_arm, left_arm, right_leg, left_leg | Titan Wall pushed over: a lunge with both palms shoved forward at the standing wall, then the avatar settles. |
 | `avatar/titan_wall_raise` | 80 | full |  |  |  | head, body, right_arm, left_arm, right_leg, left_leg | Titan Wall rising (held): a deep squat with the palms turned up at the ground, then the avatar slowly stands and lifts both arms high overhead as the wall climbs out of the earth. |
@@ -1029,7 +1036,7 @@ Every file under `data/avatarbending/bending_animation/<group>/<name>.json` (id 
 | `water/waterskin_draw` | 14 | overlay |  |  |  | right_arm, body, head (+first_person) | Water drawn from the worn waterskin: the right hand reaches across to the bag at the left hip, pulls the water out and swings it up in front, then the ability's own animation goes on. Overlay channel, so it plays over the ability's pose. |
 | `water/waterskin_fill` | 22 | upper |  |  |  | body, head, right_arm, left_arm (+first_person) | Refilling the waterskin: bend down towards the water, hold the bag in, straighten up. |
 
-123 animation files.
+122 animation files.
 
 ## C. Sound cues
 
@@ -1291,9 +1298,8 @@ statePowerBurnOutTicks = 1200
 stateMoves.airMaelstromUpTo = 6
 stateMoves.firePhoenixUpTo = 4
 stateMoves.earthWallUpTo = 3
-_comment_intro = "The first introTicks of the Avatar State (decision 110): the avatar is lifted (introLift) and floats in a bubble of air with rings of water and fire and circling rocks."
+_comment_intro = "The first introTicks of the Avatar State (decisions 110, 112): a bubble of air, rings of water and fire and circling rocks around the avatar, who keeps moving and bending freely (no lift, no hover)."
 introTicks = 400
-introLift = 0.45
 ```
 
 ### `passives`
@@ -1590,7 +1596,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `function/` (1): `achievement_sound.mcfunction`
 - `recipe/` (2): `waterskin.json`, `wind_staff.json`
 - `advancement/` (24): bending/a_fair_trade, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/duel, bending/elemental_master, bending/fighting_stance, bending/first_bend, bending/four_in_one, bending/glowing_eyes, bending/grand_tour, bending/high_noon, bending/lightning_obeys, bending/moonlit, bending/outnumbered, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/strings_attached, bending/true_blue, bending/wind_at_your_back
-- `assets/avatarbending/textures/` (250 png): block/ (13), entity/air/ (2), entity/avatar/ (3), entity/blood/ (1), entity/earth/ (3), entity/equipment/humanoid/ (1), entity/fire/ (3), entity/npc/ (20), entity/spirit/ (2), entity/water/ (2), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (13), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (4), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (16), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (12), gui/sprites/screen/ (23), gui/sprites/spirit/ (8), gui/sprites/toast/ (1), item/ (16), item/achievement/ (24), misc/ (1), mob_effect/ (2), particle/ (41)
+- `assets/avatarbending/textures/` (249 png): block/ (13), entity/air/ (2), entity/avatar/ (2), entity/blood/ (1), entity/earth/ (3), entity/equipment/humanoid/ (1), entity/fire/ (3), entity/npc/ (20), entity/spirit/ (2), entity/water/ (2), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (13), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (4), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (16), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (12), gui/sprites/screen/ (23), gui/sprites/spirit/ (8), gui/sprites/toast/ (1), item/ (16), item/achievement/ (24), misc/ (1), mob_effect/ (2), particle/ (41)
 - `assets/avatarbending/sounds/` (182 ogg, own synthesized placeholders; others point at vanilla files)
 
 
@@ -1772,7 +1778,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **RuntimeState**: Fast-changing state of a bender (players and NPCs): stamina, cooldowns, fighting mode and selected slot. Saved with the entity; sent to the owning player with small dedicated packets instead of attachment sync, because stamina changes every tick.
 - **Stamina**: Stamina rules: abilities spend it, hold abilities drain it per tick, it regenerates after a short delay. Values: config section `stamina`.
 - **SubElement**: Sub-bending styles. They live in the 2-slot sub-element hotbar and are only learned from scrolls (or the trade).
-- **TestModes**: Testing switches per player, set with `/bending creative nostamina|nocooldowns` (decision 108): no stamina spent (the bar stays full, so no burn-out from running empty) and no cooldowns. Kept in the player's bender stats, so they survive relogs and deaths until switched off.
+- **TestModes**: Testing switches per player, set with `/bending creative nostamina|nocooldowns|avatarstate` (decisions 108, 111): no stamina spent (the bar stays full, so no burn-out from running empty), no cooldowns, and the endless Avatar State (the state never ends, its power never runs out, and there is no stamina, no cooldown and no burn-out). Kept in the player's bender stats, so they survive relogs and deaths until switche...
 
 ### `com.avatarbending.block` (main)
 
@@ -2001,9 +2007,9 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.client.render` (client)
 
 - **AirProjectileRenderer**: Gust: a swirling ball of wind stretched along its flight. Gale Slash blade and Sky Tempest slice: a crescent blade across the flight direction (slices tilted by their roll).
-- **AvatarEyesLayer**: The glowing eyes of the Avatar State (decision 110: brighter, as if through a shader). Three layers, all emissive and additive, so they shine in the dark for everyone: the eye pixels themselves over the skin, then in front of the face a soft blue bloom around each eye (white-hot at the heart) and a thin horizontal lens streak through it.
+- **AvatarEyesLayer**: The glowing eyes of the Avatar State (decisions 110, 112: bright like eyes in a shader, but blue). All emissive and additive, so they shine in the dark for everyone: the white-hot eye pixels themselves over the skin, then in front of the face three soft blooms per eye, each a gaussian that fades to nothing (a white heart, a blue glow, a faint wide haze).
 - **AvatarMovesRenderer**: Short-lived world-space pictures of the Avatar State moves (decision 109), started by server bursts: the Gale Cannon's beam (a white-hot core of wind with spiralling rings, 100 blocks long), the pillar of fire that stabs down from the sky where a phoenix strikes, Sky Splitter's colossal bolt, and the summoned full moon hanging in the sky.
-- **AvatarVisuals**: The Avatar State around its avatar, in world space (so it also shows in first person): the four elements as small orbs circling the body (a wind ball, a fireball, a water drop and a stone), a slowly turning ring of light-blue light at the waist, and, when the state begins, a sphere of light that bursts outwards with the shockwave. For the first 20 seconds the avatar floats in the four elements instead (`#intro`).
+- **AvatarVisuals**: The Avatar State around its avatar, in world space (so it also shows in first person): when the state begins, a sphere of light that bursts outwards with the shockwave, and for the first 20 seconds the four elements around the avatar (`#intro`). After that only the glowing eyes and the aura particles show (decision 112: the element orbs and the ring of light that used to circle the avatar for the whole state are g...
 - **BenderVisualsRenderer**: 3D effects drawn around benders from their public visual flags, in world space so they also show in first person: the Air Scooter ball the bender rides, the Wind Sphere shell, and the rings of the Vortex Beam (fire and lightning: `FireVisualsRenderer`). Also short-lived shockwave rings (Air Stomp, Wind Sphere pop) started by server bursts.
 - **BoulderRenderer**: A lumpy boulder: turns slowly while it floats, tumbles while it flies or falls. Lit by the world.
 - **CombatArms**: First-person arms for the close-combat toggles (Stone Fists, Fire Daggers). Vanilla only draws the main hand and swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has its own first-person motion (straight punch, hook, uppercut, slash, thrust, block) timed by the same strike animation the server plays, so the hit lands on the animation's "hit" frame.

@@ -129,7 +129,7 @@ Earth raised by bending is temporary: it goes back when you let go, and it canno
 
 The Avatar builds a path through all four elements in the skill tree: slot 1 decides the **main element** (its abilities deal more damage and only its passive applies), and slots 2–7 are permanent choices between abilities of the other elements. The Avatar owns the advantage of its main element (the moon for water, the sun for fire) and, once the main element is chosen, can learn **one** extra advantage.
 
-**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, blazing blue eyes, a shockwave, stronger and brighter bending for three minutes. For the first 20 seconds the Avatar floats inside a bubble of air with rings of water and fire and circling rocks. It then needs five Minecraft days to recover.
+**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, blazing blue eyes, a shockwave, stronger and brighter bending for three minutes. For the first 20 seconds a bubble of air, rings of water and fire and circling rocks surround the Avatar, who can move and bend freely meanwhile (in your own first-person view only the rings and rocks show, low around you, so you can see). It then needs five Minecraft days to recover.
 
 **Avatar State moves**: while the state lasts, every hotbar slot turns into a giant move, decided by the number of the ability in it:
 
@@ -200,7 +200,7 @@ Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (
 | `/element <players> <air\|water\|fire\|earth\|avatar>` | Set a player's element (resets their progress) |
 | `/max <players>` | Unlock everything for a player |
 | `/gamerule avatarbending:do_burn_out true\|false` | Burn-out on or off |
-| `/bending creative nostamina true\|false [players]` · `nocooldowns true\|false [players]` | Testing: bend without using stamina, or without cooldowns (stays on until switched off) |
+| `/bending creative nostamina true\|false [players]` · `nocooldowns true\|false [players]` · `avatarstate true\|false [players]` | Testing: bend without using stamina, or without cooldowns, or (Avatars only) stay in the Avatar State for good with unlimited power and no cooldowns, stamina or burn-out (each stays on until switched off) |
 | `/bending debug cooldowns reset` · `stamina refill` · `unlockall` | Testing helpers |
 | `/bending debug moon force\|auto` · `noon force\|auto` | Force the full moon / noon |
 | `/bending debug bluefire true\|false\|roll` · `xp add\|set <n>` · `respec` | Blue fire, bending exp, reset avatar choices |
