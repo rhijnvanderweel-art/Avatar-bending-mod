@@ -718,3 +718,23 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The tsunami's default width is now 300 blocks instead of 120 (decision 113).
 - The Earthen Moon is drawn as blocks (one per block of its Blender shape) rather than as a smooth mesh, because the owner asked for a ball of real blocks; its shape and growth come from Blender, its textures from the blocks really torn up.
 - The models are built by scripts that drive Blender (so they can be rebuilt and changed exactly), not sculpted by hand; the saved `.blend` files can be opened and changed in Blender.
+
+## Requests round 7 (Phoenix Dive steering)
+
+**Done** (decision 114)
+
+- **Phoenix Dive can be steered again**: the camera used to be handed to the phoenix itself, and while the camera belongs to another entity Minecraft stops telling the server where the player looks, so the bird just flew straight. Now the camera only sits on the bird (at its head, or behind it in third person) and keeps looking where you look; the bird turns towards your look, as it was meant to. No hand in view while flying; in first person the bird itself isn't drawn in your face.
+
+**Animations**: none changed.
+
+**Sounds**: no changes.
+
+**Not done / known issues**
+
+- Implemented, not visually verified: how quickly the bird follows your look (`turnRate` 0.22) may want tuning once flown.
+- In third person the camera can clip into hills behind the bird (it does not pull in like the normal third-person camera).
+- Mob possession fixes (own hand and skin inside a possessed mob, leftover drops) are still parked at the owner's request.
+
+**Deviations**
+
+- None.

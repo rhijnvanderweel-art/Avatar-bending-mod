@@ -3,6 +3,7 @@ package com.avatarbending.client.fx;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -22,8 +23,10 @@ import com.avatarbending.registry.ModParticles;
 
 /**
  * Particles, flashes and sky states of the Avatar State moves (decision 109) on the client, and the Phoenix Dive
- * camera: while the local player flies a phoenix (their public visual flag holds its entity id) the game's camera rides
- * the bird, and comes back to the player when the flag clears.
+ * camera: while the local player flies a phoenix (their public visual flag holds its entity id) the camera sits on the
+ * bird (at its head, or behind it in third person) but keeps looking where the player looks. The player stays the
+ * camera entity, so their look keeps reaching the server, which steers the bird by it (decision 114: switching the
+ * camera entity to the bird stopped the client sending the player's rotation, and the bird could not be steered).
  */
 public final class AvatarMovesClientFx {
 	private static final RandomSource RANDOM = RandomSource.create();
@@ -58,16 +61,41 @@ public final class AvatarMovesClientFx {
 
 	// ================================================================== the phoenix camera
 
+	/** The phoenix the local player flies right now, or null. */
+	private static PhoenixEntity riddenBird;
+
 	public static void tick(Minecraft mc) {
-		if (mc.player == null || mc.level == null) return;
+		if (mc.player == null || mc.level == null) {
+			riddenBird = null;
+			return;
+		}
 		PublicBenderState pub = mc.player.getAttached(ModAttachments.PUBLIC);
 		int id = pub == null ? 0 : pub.visual(Abilities.PHOENIX_DIVE.id());
-		Entity bird = id > 0 ? mc.level.getEntity(id) : null;
-		if (bird instanceof PhoenixEntity) {
-			if (mc.getCameraEntity() != bird) mc.setCameraEntity(bird);
-		} else if (mc.getCameraEntity() instanceof PhoenixEntity) {
-			mc.setCameraEntity(mc.player);
-		}
+		riddenBird = id > 0 && mc.level.getEntity(id) instanceof PhoenixEntity bird ? bird : null;
+		// the camera entity must stay the player (only then does the client send where they look)
+		if (mc.getCameraEntity() instanceof PhoenixEntity) mc.setCameraEntity(mc.player);
+	}
+
+	/** True while the local player flies this bird. */
+	public static boolean riding(Entity bird) {
+		return bird != null && bird == riddenBird;
+	}
+
+	/** True while the local player flies a phoenix. */
+	public static boolean ridingPhoenix() {
+		return riddenBird != null && !riddenBird.isRemoved();
+	}
+
+	/**
+	 * Where the camera sits this frame while the local player flies a phoenix ({@code look}: where they look), or
+	 * null: at the bird's head in first person, a little behind and above it otherwise.
+	 */
+	public static Vec3 phoenixCamera(float pt, Vec3 look) {
+		PhoenixEntity bird = riddenBird;
+		if (bird == null || bird.isRemoved()) return null;
+		Vec3 at = new Vec3(Mth.lerp(pt, bird.xo, bird.getX()), Mth.lerp(pt, bird.yo, bird.getY()) + 0.6, Mth.lerp(pt, bird.zo, bird.getZ()));
+		if (Minecraft.getInstance().options.getCameraType().isFirstPerson()) return at.add(look.scale(1.4));
+		return at.subtract(look.scale(7)).add(0, 1.5, 0);
 	}
 
 	// ================================================================== air

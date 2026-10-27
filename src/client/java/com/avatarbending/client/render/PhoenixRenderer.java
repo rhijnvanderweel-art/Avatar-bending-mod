@@ -39,7 +39,7 @@ public class PhoenixRenderer extends EntityRenderer<PhoenixEntity, PhoenixRender
 		state.yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
 		state.pitch = net.minecraft.util.Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
 		state.blue = FireModels.isBlue(entity.color());
-		state.riding = Minecraft.getInstance().getCameraEntity() == entity && Minecraft.getInstance().options.getCameraType().isFirstPerson();
+		state.riding = com.avatarbending.client.fx.AvatarMovesClientFx.riding(entity) && Minecraft.getInstance().options.getCameraType().isFirstPerson();
 	}
 
 	@Override

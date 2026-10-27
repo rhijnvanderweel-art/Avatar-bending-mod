@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (113 so far).
+`PLAN.md` §18 has the numbered design decisions (114 so far).
 
 ## The project
 
@@ -25,18 +25,16 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 - Meditation and a small Spirit World with Tui and La.
 - 24 achievements.
 
-All 12 planned phases and six request rounds after them are finished.
+All 12 planned phases and seven request rounds after them are finished.
 
-**Current state**: requests round 6 is done (decision 113: Blender as the tool for the giant models and the
-cutscenes; the tsunami remodelled, now 300 wide; the Earthen Moon remodelled as real blocks with the torn ground's
-textures; Sky Maelstrom, Gale Cannon and Comet Fall cutscenes reshot and a new Titan Wall cutscene, with cuts, roll,
-field of view and a glide back to the player's view). Round 3's mob-possession fixes (own hand and skin showing inside
-a possessed mob, leftover drops) are parked at the owner's request. The last code commit is `a962e18`; CI run #206
-passed on it: build, smoke test, world test and gameplay test. The jar is the `avatarbending-jar` artifact of that
-run: https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40546216756/artifacts/12753460931
+**Current state**: requests round 7 is done (decision 114: Phoenix Dive could not be steered because the camera
+was switched to the bird; it now rides the bird without switching the camera entity). Round 6 (decision 113) moved
+the giant models and cutscenes to Blender. Round 3's mob-possession fixes (own hand and skin showing inside a
+possessed mob, leftover drops) are parked at the owner's request. The jar link is in the latest PROGRESS round.
 
-**The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
-and sounds are generated placeholders.
+**The owner has started playing the mod** (round 7 was their first in-game report). Anything they have not reported
+on is still unseen and unheard; keep writing "implemented, not visually verified / not heard" until they confirm.
+All art and sounds are generated placeholders.
 
 ## Rules from the owner (keep following them)
 
@@ -47,7 +45,7 @@ and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **114**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **115**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -164,6 +162,8 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   - Look up vanilla entity types by registry id (`BuiltInRegistries.ENTITY_TYPE.getKey(...)`); the field names
     moved.
   - In 26.3 a player can only ride an entity type that can be saved.
+  - Never move the view with `mc.setCameraEntity(other)`: `LocalPlayer` only sends its position and rotation while
+    it is the camera entity. Place the camera in `CameraMixin` instead (decision 114).
 - Targeting and mobs:
   - `TargetingConditions.Selector` is `(LivingEntity target, ServerLevel level)`. Whether a mob may target an entity
     goes through `canAttack` / `canBeSeenAsEnemy`.

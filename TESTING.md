@@ -638,3 +638,20 @@ Setup: creative world with cheats, `/element @s avatar`, `/max @s`, fighting mod
 - The avatar's animations during the cutscenes (`avatar/titan_wall_raise` / `_push`, `avatar/sky_maelstrom_rise`, `avatar/gale_cannon_charge`, `avatar/comet_fall_call`) seen from the cutscene cameras: do the poses read well from those angles?
 - The tsunami's shape flowing smoothly between its stages (no jumps), and the Earthen Moon growing smoothly.
 
+## Requests round 7 (Phoenix Dive steering)
+
+Setup: `/element @s avatar`, `/max @s`, fighting mode on, `/bending creative avatarstate true`, fire 1-4 in a slot.
+
+- [ ] Use Phoenix Dive: the view moves to the bird's head; move the mouse left, right, up and down: the bird turns and follows where you look (with a slight delay), it does not just fly straight.
+- [ ] Fly it into a hill or a mob: it explodes there; press again mid-flight: it explodes where it is; the view comes back to your body.
+- [ ] Press F5 while flying: the camera is behind the bird and steering still works; F5 back to first person: no bird model in your face, no hand.
+- [ ] Your body stands still where you cast it and takes little damage while you fly.
+
+**2 players**
+
+- [ ] B watches A fly: B sees the phoenix turning as A steers it, and A's body standing still.
+
+**Animation review**
+
+- `avatar/phoenix_cast` and `avatar/phoenix_end` on A's body, seen by B.
+

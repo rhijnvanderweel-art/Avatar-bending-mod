@@ -14,12 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.client.Camera;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.client.fx.AvatarMovesClientFx;
 import com.avatarbending.client.fx.Cinema;
 
 /**
- * The Avatar State's camera work (decisions 109, 113): after vanilla placed the camera, a running cutscene moves it
- * along its Blender track (detaching it, so the player's body is drawn), rolls it and sets its field of view; screen
- * shakes jolt it.
+ * The Avatar State's camera work (decisions 109, 113, 114): after vanilla placed the camera, a running cutscene moves
+ * it along its Blender track (detaching it, so the player's body is drawn), rolls it and sets its field of view; while
+ * the player flies a phoenix it sits on the bird with the player's own look; screen shakes jolt it.
  */
 @Mixin(Camera.class)
 public abstract class CameraMixin {
@@ -81,12 +82,24 @@ public abstract class CameraMixin {
 			setPosition(scene.pos());
 			detached = scene.detached();
 		}
+		// Phoenix Dive: the camera rides the bird but keeps the player's own look, which steers it (decision 114)
+		Vec3 ride = scene == null ? AvatarMovesClientFx.phoenixCamera(partialTicks, avatarbending$look()) : null;
+		if (ride != null) {
+			setPosition(ride);
+			detached = true;
+		}
 		float[] shake = Cinema.shake(position(), partialTicks);
 		if (shake != null) {
 			setRotation(yRot() + shake[0], xRot() + shake[1]);
 			if (scene != null && Math.abs(scene.roll()) > 0.01f) avatarbending$roll(scene.roll());
 			setPosition(position().add(shake[2], shake[3], shake[4]));
 		}
+	}
+
+	/** Where the camera looks (from its yaw and pitch). */
+	private Vec3 avatarbending$look() {
+		double yaw = Math.toRadians(yRot()), pitch = Math.toRadians(xRot());
+		return new Vec3(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
 	}
 
 	/** Turns the camera about its own view axis, after vanilla's yaw and pitch. */
