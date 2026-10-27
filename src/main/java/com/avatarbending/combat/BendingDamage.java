@@ -92,6 +92,19 @@ public final class BendingDamage {
 	}
 
 	/**
+	 * Damage that goes through every shield, sphere and guard (the Avatar State's giant moves, decision 109): the same
+	 * multipliers as {@link #hurt}, but no defense is asked.
+	 */
+	public static float pierce(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
+		if (target == attacker.entity() || !target.isAlive()) return 0;
+		ServerLevel level = attacker.level();
+		float amount = base * Modifiers.damage(attacker, ability);
+		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
+				attacker.entity(), attacker.entity());
+		return target.hurtServer(level, source, amount) ? amount : 0;
+	}
+
+	/**
 	 * Flame Guard turning a blocked attack back on its attacker: exactly {@code amount}, as fire from the guard. It goes
 	 * past every defense, so it can never be blocked and bounced back again (two guards would trade it forever).
 	 */

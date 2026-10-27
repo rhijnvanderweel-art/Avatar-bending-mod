@@ -8,7 +8,8 @@ import com.avatarbending.config.BendingConfig;
 
 /**
  * Full moon and noon, from vanilla's own clock and moon phase. Debug commands can force either on.
- * Full moon = vanilla full-moon phase during the night. Noon = day time 6000 +- world.noonWindow.
+ * Full moon = vanilla full-moon phase during the night. Noon = day time 6000 +- world.noonWindow. The Avatar State's
+ * summoned moon and comet ({@link CelestialEvents}) count as full moon and noon while they last.
  */
 public final class TimeConditions {
 	public enum Override {
@@ -47,13 +48,13 @@ public final class TimeConditions {
 	}
 
 	public static boolean isFullMoon(Level level) {
-		if (moon == Override.FORCE) return true;
+		if (moon == Override.FORCE || CelestialEvents.moonSummoned(level)) return true;
 		MoonPhase phase = level.environmentAttributes().getDimensionValue(EnvironmentAttributes.MOON_PHASE);
 		return phase == MoonPhase.FULL_MOON && isNight(level);
 	}
 
 	public static boolean isNoon(Level level) {
-		if (noon == Override.FORCE) return true;
+		if (noon == Override.FORCE || CelestialEvents.cometActive(level)) return true;
 		long t = timeOfDay(level);
 		return Math.abs(t - BendingConfig.get().l("world.noonCenterTime")) <= BendingConfig.get().l("world.noonWindow");
 	}

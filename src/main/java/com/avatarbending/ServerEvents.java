@@ -83,6 +83,8 @@ public final class ServerEvents {
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			Possession.endAll(); // first: everyone gets their own things back before they are saved
 			AbilityRunner.shutdown();
+			com.avatarbending.ability.avatar.AvatarAbilities.clear();
+			com.avatarbending.world.CelestialEvents.clear();
 			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
@@ -121,6 +123,7 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
 			Possession.onLeave(player);
+			com.avatarbending.ability.avatar.AvatarAbilities.forget(player.getUUID());
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			leaveRide(player);
 			Freezes.thaw(player, false); // before the player is saved, so a mid-air freeze's flight is not kept
@@ -230,6 +233,8 @@ public final class ServerEvents {
 		Scheduler.tick(server);
 		AbilityRunner.tick(server);
 		Possession.tickAll();
+		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
+		com.avatarbending.world.CelestialEvents.tick(server);
 		Freezes.tick(server);
 		BlockJobs.tick(server);
 		TempLights.tick(server);

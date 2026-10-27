@@ -92,6 +92,14 @@ public final class FightingHud {
 			float left = ClientState.cooldownFraction(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER, pt);
 			g.fill(bx + 1, y0 - 4, bx + 21, y0 - 1, 0xA0000000);
 			g.fill(bx + 2, y0 - 3, bx + 2 + Math.round(18 * left), y0 - 2, 0xFF7FD4FF);
+			// the state's power still left for its giant moves: one pip each (decision 109)
+			int budget = com.avatarbending.ability.avatar.AvatarMoves.budget();
+			int left2 = Math.max(0, budget - com.avatarbending.ability.avatar.AvatarMoves.spent(data));
+			for (int k = 0; k < budget; k++) {
+				int px = bx + 2 + k * 5;
+				g.fill(px, y0 - 9, px + 4, y0 - 5, 0xA0000000);
+				if (k < left2) g.fill(px + 1, y0 - 8, px + 3, y0 - 6, Ui.alpha(0x9FE7FF, 0.7f + 0.3f * Ui.pulse(900)));
+			}
 		} else if (data.element() == Element.AVATAR && ClientState.serverTime() >= data.avatarStateReadyAt()) {
 			// the Avatar State is ready: a small light-blue gem in the medallion's corner
 			g.fill(bx + 17, y0 + 2, bx + 20, y0 + 5, Ui.alpha(0x7FD4FF, 0.6f + 0.4f * Ui.pulse(1400)));
@@ -104,7 +112,7 @@ public final class FightingHud {
 			int subAccent = subs.getFirst().sub() == com.avatarbending.bender.SubElement.LIGHTNING ? 0x9FD8FF : 0xD4344F;
 			Ui.sprite(g, Sprites.SUB_BAR, sx, y0, 42, BAR_H, ClientState.subActive ? Ui.WHITE : 0xFFA0A0A0);
 			for (int k = 0; k < 2; k++) {
-				AbilityDef def = k < subs.size() ? subs.get(k) : null;
+				AbilityDef def = com.avatarbending.ability.avatar.AvatarMoves.resolve(data, pub, k < subs.size() ? subs.get(k) : null);
 				drawSlot(g, font, data, pub, new AbilityDef[] {def, null}, sx + 1 + k * CELL, y0, subAccent,
 						ClientState.subActive && ClientState.subSlot == k, pt, cfg);
 				if (!ClientState.subActive) g.fill(sx + 2 + k * CELL, y0 + 2, sx + 20 + k * CELL, y0 + 20, 0x70000000);
@@ -121,6 +129,17 @@ public final class FightingHud {
 
 	/** [primary, secondary] icons of a fighting slot: slot 1 shows the tap ability with the hold ability small. */
 	public static AbilityDef[] slotDefs(BenderData data, int slot) {
+		PublicBenderState pub = ClientState.publicState();
+		if (data.element() == Element.AVATAR && pub.avatarState()) {
+			// the Avatar State: every slot shows the giant move it has become (decision 109)
+			AbilityDef[] own = ownSlotDefs(data, slot);
+			AbilityDef base = own[0] != null ? own[0] : own[1];
+			return new AbilityDef[] {com.avatarbending.ability.avatar.AvatarMoves.resolve(data, pub, base), null};
+		}
+		return ownSlotDefs(data, slot);
+	}
+
+	private static AbilityDef[] ownSlotDefs(BenderData data, int slot) {
 		if (slot == 0) {
 			AbilityDef[] base = Abilities.baseFor(data);
 			return base[0] != null ? new AbilityDef[] {base[0], base[1]} : new AbilityDef[] {base[1], null};

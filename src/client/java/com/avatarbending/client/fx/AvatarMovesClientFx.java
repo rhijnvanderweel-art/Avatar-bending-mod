@@ -1,0 +1,308 @@
+package com.avatarbending.client.fx;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+
+import com.avatarbending.ability.Abilities;
+import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.hud.AvatarHud;
+import com.avatarbending.client.render.AvatarMovesRenderer;
+import com.avatarbending.client.render.BenderVisualsRenderer;
+import com.avatarbending.client.render.EarthVisualsRenderer;
+import com.avatarbending.client.render.FireVisualsRenderer;
+import com.avatarbending.client.render.WaterVisualsRenderer;
+import com.avatarbending.entity.PhoenixEntity;
+import com.avatarbending.net.Payloads;
+import com.avatarbending.registry.ModAttachments;
+import com.avatarbending.registry.ModParticles;
+
+/**
+ * Particles, flashes and sky states of the Avatar State moves (decision 109) on the client, and the Phoenix Dive
+ * camera: while the local player flies a phoenix (their public visual flag holds its entity id) the game's camera rides
+ * the bird, and comes back to the player when the flag clears.
+ */
+public final class AvatarMovesClientFx {
+	private static final RandomSource RANDOM = RandomSource.create();
+
+	private AvatarMovesClientFx() {
+	}
+
+	public static void register() {
+		FxPlayer.register("air.gale_cannon_gather", AvatarMovesClientFx::gather);
+		FxPlayer.register("air.gale_cannon_beam", AvatarMovesClientFx::cannon);
+		FxPlayer.register("air.maelstrom_dust", AvatarMovesClientFx::maelstromDust);
+		FxPlayer.register("air.maelstrom_rise", AvatarMovesClientFx::maelstromRise);
+		FxPlayer.register("water.tsunami_spray", AvatarMovesClientFx::tsunamiSpray);
+		FxPlayer.register("water.tsunami_rise", AvatarMovesClientFx::tsunamiRise);
+		FxPlayer.register("blood.frenzy", AvatarMovesClientFx::frenzy);
+		FxPlayer.register("blood.moon_call", (level, fx, q) -> moonBurst(level, fx, q, true));
+		FxPlayer.register("blood.moon_dismiss", (level, fx, q) -> moonBurst(level, fx, q, false));
+		FxPlayer.register("sky.moon", (level, fx, q) -> AvatarMovesRenderer.moon(fx.scale() > 0 ? fx.dx() : 0));
+		FxPlayer.register("sky.comet", (level, fx, q) -> AvatarMovesRenderer.comet(fx.scale() > 0 ? fx.dx() : 0));
+		FxPlayer.register("lightning.sky_splitter_charge", AvatarMovesClientFx::splitterCharge);
+		FxPlayer.register("lightning.sky_splitter", AvatarMovesClientFx::splitter);
+		FxPlayer.register("fire.phoenix_impact", AvatarMovesClientFx::phoenixImpact);
+		FxPlayer.register("fire.comet_trail", AvatarMovesClientFx::cometTrail);
+		FxPlayer.register("fire.comet_spawn", AvatarMovesClientFx::cometSpawn);
+		FxPlayer.register("fire.comet_impact", AvatarMovesClientFx::cometImpact);
+		FxPlayer.register("earth.titan_wall_rise", AvatarMovesClientFx::wallRise);
+		FxPlayer.register("earth.titan_wall_impact", AvatarMovesClientFx::wallImpact);
+		FxPlayer.register("earth.earthen_moon_chunk", AvatarMovesClientFx::moonChunk);
+		FxPlayer.register("earth.earthen_moon_impact", AvatarMovesClientFx::earthImpact);
+		Cinema.register();
+	}
+
+	// ================================================================== the phoenix camera
+
+	public static void tick(Minecraft mc) {
+		if (mc.player == null || mc.level == null) return;
+		PublicBenderState pub = mc.player.getAttached(ModAttachments.PUBLIC);
+		int id = pub == null ? 0 : pub.visual(Abilities.PHOENIX_DIVE.id());
+		Entity bird = id > 0 ? mc.level.getEntity(id) : null;
+		if (bird instanceof PhoenixEntity) {
+			if (mc.getCameraEntity() != bird) mc.setCameraEntity(bird);
+		} else if (mc.getCameraEntity() instanceof PhoenixEntity) {
+			mc.setCameraEntity(mc.player);
+		}
+	}
+
+	// ================================================================== air
+
+	/** Streams of air rushing in from all around into the hands. */
+	private static void gather(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		int n = Math.max(4, (int) (14 * q * fx.scale()));
+		for (int k = 0; k < n; k++) {
+			Vec3 from = c.add(rnd(1).normalize().scale(4 + RANDOM.nextDouble() * 5));
+			Vec3 v = c.subtract(from).scale(0.09);
+			spawn(level, k % 3 == 0 ? ModParticles.AIR_PUFF : ModParticles.WIND_STREAK, from.x, from.y, from.z, v.x, v.y, v.z);
+		}
+		if (RANDOM.nextFloat() < 0.6f) spawn(level, ModParticles.AIR_RING, c.x, c.y, c.z, 0, 0, 0);
+	}
+
+	private static void cannon(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 from = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz()).normalize();
+		AvatarMovesRenderer.beam(from, dir, fx.scale());
+		BenderVisualsRenderer.shockwave(from.add(0, -1.4, 0), 9f, 16);
+		for (float t = 0; t < fx.scale(); t += 2.5f / Math.max(0.3f, q)) {
+			Vec3 p = from.add(dir.scale(t));
+			spawn(level, ModParticles.AIR_PUFF, p.x, p.y, p.z, rnd1(0.25), rnd1(0.25), rnd1(0.25));
+			if (RANDOM.nextFloat() < 0.3f) spawn(level, ModParticles.DUST, p.x, p.y, p.z, rnd1(0.4), rnd1(0.2), rnd1(0.4));
+		}
+		flashNear(from, 40, 0.6f);
+	}
+
+	private static void maelstromDust(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		float r = fx.scale();
+		for (int k = 0; k < Math.max(4, (int) (16 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			double d = r * (0.6 + RANDOM.nextDouble() * 1.4);
+			double x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d;
+			spawn(level, ModParticles.DUST, x, c.y + RANDOM.nextDouble() * 3, z, -Math.sin(a) * 0.6, 0.25 + RANDOM.nextDouble() * 0.3,
+					Math.cos(a) * 0.6);
+		}
+	}
+
+	private static void maelstromRise(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		for (int k = 0; k < Math.max(3, (int) (10 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			spawn(level, ModParticles.WIND_STREAK, c.x + Math.cos(a) * 2, c.y + RANDOM.nextDouble() * 2, c.z + Math.sin(a) * 2,
+					-Math.sin(a) * 0.8, 0.6, Math.cos(a) * 0.8);
+		}
+	}
+
+	// ================================================================== water and blood
+
+	private static void tsunamiSpray(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), 0, fx.dz());
+		Vec3 right = new Vec3(-dir.z, 0, dir.x);
+		float half = fx.scale();
+		for (int k = 0; k < Math.max(6, (int) (30 * q)); k++) {
+			double s = (RANDOM.nextDouble() * 2 - 1) * half;
+			Vec3 p = c.add(right.scale(s));
+			spawn(level, k % 3 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.x, p.y + RANDOM.nextDouble() * 4, p.z,
+					dir.x * 0.6 + rnd1(0.2), 0.4 + RANDOM.nextDouble() * 0.5, dir.z * 0.6 + rnd1(0.2));
+		}
+	}
+
+	private static void tsunamiRise(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		WaterVisualsRenderer.ring(c, fx.scale() * 0.5f, 40);
+		tsunamiSpray(level, fx, q * 2);
+	}
+
+	private static void frenzy(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		float r = fx.scale();
+		for (int k = 0; k < Math.max(10, (int) (60 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			double d = RANDOM.nextDouble() * r;
+			spawn(level, ModParticles.BLOOD_MOTE, c.x + Math.cos(a) * d, c.y + RANDOM.nextDouble() * 3, c.z + Math.sin(a) * d,
+					-Math.cos(a) * 0.3, 0.05, -Math.sin(a) * 0.3);
+		}
+	}
+
+	private static void moonBurst(ClientLevel level, Payloads.Fx fx, float q, boolean rising) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		for (int k = 0; k < Math.max(8, (int) (40 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			spawn(level, rising ? ModParticles.SPARK_BLUE : ModParticles.BLOOD_MOTE, c.x + Math.cos(a) * 0.6, c.y, c.z + Math.sin(a) * 0.6,
+					Math.cos(a) * 0.05, rising ? 0.6 + RANDOM.nextDouble() * 0.4 : -0.1, Math.sin(a) * 0.05);
+		}
+		if (rising) flashNear(c, 60, 0.35f);
+	}
+
+	// ================================================================== fire and lightning
+
+	private static void splitterCharge(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		for (int k = 0; k < Math.max(4, (int) (16 * q)); k++) {
+			spawn(level, ModParticles.SPARK_BLUE, c.x + rnd1(0.4), c.y + rnd1(0.4), c.z + rnd1(0.4), rnd1(0.1), 0.4, rnd1(0.1));
+		}
+	}
+
+	private static void splitter(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		AvatarMovesRenderer.splitter(c, fx.scale(), fx.seed());
+		BenderVisualsRenderer.shockwave(c.add(0, 0.1, 0), fx.scale() * 2.5f, 18);
+		for (int k = 0; k < Math.max(16, (int) (80 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			double sp = 0.3 + RANDOM.nextDouble() * 0.8;
+			spawn(level, k % 4 == 0 ? ModParticles.DUST : ModParticles.SPARK_BLUE, c.x, c.y + 0.3, c.z, Math.cos(a) * sp,
+					0.2 + RANDOM.nextDouble() * 0.6, Math.sin(a) * sp);
+		}
+		flashNear(c, 120, 1f);
+	}
+
+	private static void phoenixImpact(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		boolean blue = com.avatarbending.client.render.FireModels.isBlue(fx.color());
+		FireVisualsRenderer.fireball(c, fx.scale(), 26, blue);
+		FireVisualsRenderer.fireShockwave(c, fx.scale() * 1.8f, 22, blue);
+		AvatarMovesRenderer.pillar(c, fx.scale() * 0.6f, fx.color());
+		for (int k = 0; k < Math.max(20, (int) (100 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.3 + RANDOM.nextDouble() * 0.9);
+			spawn(level, blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME, c.x, c.y, c.z, v.x, Math.abs(v.y) * 0.8, v.z);
+			if (k % 3 == 0) spawn(level, ModParticles.SMOKE, c.x, c.y + 1, c.z, v.x * 0.4, 0.2 + Math.abs(v.y) * 0.3, v.z * 0.4);
+		}
+		flashNear(c, 80, 0.9f);
+	}
+
+	private static void cometTrail(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		float r = fx.scale() * 0.5f;
+		for (int k = 0; k < Math.max(6, (int) (24 * q)); k++) {
+			Vec3 p = c.add(rnd(1).normalize().scale(r * (0.7 + RANDOM.nextDouble() * 0.5)));
+			spawn(level, k % 3 == 0 ? ModParticles.SMOKE : ModParticles.FLAME, p.x, p.y, p.z, -fx.dx() * 0.6 + rnd1(0.2),
+					-fx.dy() * 0.6 + 0.1, -fx.dz() * 0.6 + rnd1(0.2));
+		}
+	}
+
+	private static void cometSpawn(ClientLevel level, Payloads.Fx fx, float q) {
+		AvatarMovesRenderer.craterGlow(new Vec3(fx.x(), fx.y(), fx.z()), fx.scale(), 0xFFB060, 30);
+	}
+
+	private static void cometImpact(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		float r = fx.scale();
+		FireVisualsRenderer.fireball(c, r * 1.3f, 50, false);
+		FireVisualsRenderer.fireShockwave(c, r * 3f, 40, false);
+		BenderVisualsRenderer.shockwave(c.add(0, 0.2, 0), r * 4f, 50);
+		EarthVisualsRenderer.dustRing(c, r * 2.5f, 80);
+		AvatarMovesRenderer.craterGlow(c, r, 0xFF6A20, 200);
+		for (int k = 0; k < Math.max(12, (int) (40 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.6 + RANDOM.nextDouble());
+			EarthVisualsRenderer.chunk(c.add(0, 2, 0), new Vec3(v.x, Math.abs(v.y) + 0.6, v.z), 0.6f + RANDOM.nextFloat() * 1.4f, 60,
+					RANDOM.nextInt());
+		}
+		for (int k = 0; k < Math.max(30, (int) (150 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.5 + RANDOM.nextDouble() * 1.5);
+			spawn(level, k % 2 == 0 ? ModParticles.FLAME : ModParticles.SMOKE, c.x, c.y + 2, c.z, v.x, Math.abs(v.y), v.z);
+		}
+		flashNear(c, 260, 1f);
+	}
+
+	// ================================================================== earth
+
+	private static void wallRise(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), 0, fx.dz());
+		Vec3 right = new Vec3(-dir.z, 0, dir.x);
+		float half = fx.scale() * 0.5f;
+		for (int k = 0; k < Math.max(8, (int) (30 * q)); k++) {
+			Vec3 p = c.add(right.scale((RANDOM.nextDouble() * 2 - 1) * half)).add(dir.scale(rnd1(1.5)));
+			spawn(level, ModParticles.DUST, p.x, p.y + 0.3, p.z, rnd1(0.2), 0.2 + RANDOM.nextDouble() * 0.3, rnd1(0.2));
+			if (k % 6 == 0) EarthVisualsRenderer.chunk(p, new Vec3(rnd1(0.2), 0.5, rnd1(0.2)), 0.5f + RANDOM.nextFloat(), 30, RANDOM.nextInt());
+		}
+	}
+
+	private static void wallImpact(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 base = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), 0, fx.dz());
+		Vec3 right = new Vec3(-dir.z, 0, dir.x);
+		float half = fx.scale() * 0.5f;
+		for (float z = 6; z < 200; z += 12) {
+			EarthVisualsRenderer.dustRing(base.add(dir.scale(z)), half * 1.2f, 70);
+		}
+		for (int k = 0; k < Math.max(40, (int) (200 * q)); k++) {
+			Vec3 p = base.add(dir.scale(RANDOM.nextDouble() * 200)).add(right.scale((RANDOM.nextDouble() * 2 - 1) * half));
+			spawn(level, ModParticles.DUST, p.x, p.y + 1, p.z, rnd1(0.5), 0.3 + RANDOM.nextDouble() * 0.6, rnd1(0.5));
+			if (k % 8 == 0) EarthVisualsRenderer.chunk(p.add(0, 1, 0), new Vec3(rnd1(0.4), 0.6, rnd1(0.4)), 0.6f + RANDOM.nextFloat(), 40, RANDOM.nextInt());
+		}
+		flashNear(base.add(dir.scale(100)), 200, 0.7f);
+	}
+
+	private static void moonChunk(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 to = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		EarthVisualsRenderer.chunk(c, to.scale(1 / 30.0), 0.7f + RANDOM.nextFloat() * 0.6f, 30, RANDOM.nextInt());
+		spawn(level, ModParticles.DUST, c.x, c.y, c.z, rnd1(0.1), 0.2, rnd1(0.1));
+	}
+
+	private static void earthImpact(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		float r = fx.scale();
+		EarthVisualsRenderer.dustRing(c, r * 3f, 90);
+		BenderVisualsRenderer.shockwave(c.add(0, 0.2, 0), r * 4f, 50);
+		for (int k = 0; k < Math.max(16, (int) (60 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.6 + RANDOM.nextDouble() * 1.2);
+			EarthVisualsRenderer.chunk(c.add(0, 2, 0), new Vec3(v.x, Math.abs(v.y) + 0.7, v.z), 0.8f + RANDOM.nextFloat() * 1.6f, 70,
+					RANDOM.nextInt());
+		}
+		for (int k = 0; k < Math.max(30, (int) (160 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.4 + RANDOM.nextDouble() * 1.4);
+			spawn(level, ModParticles.DUST, c.x, c.y + 1, c.z, v.x, Math.abs(v.y) * 0.8, v.z);
+		}
+		flashNear(c, 200, 0.6f);
+	}
+
+	// ================================================================== helpers
+
+	/** A flash on the local screen, stronger the closer the player stands. */
+	private static void flashNear(Vec3 at, double range, float strength) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null) return;
+		double d = mc.player.position().distanceTo(at);
+		if (d < range) AvatarHud.flash((float) (strength * (1 - d / range)));
+	}
+
+	private static Vec3 rnd(double r) {
+		return new Vec3(rnd1(r), rnd1(r), rnd1(r));
+	}
+
+	private static double rnd1(double r) {
+		return (RANDOM.nextDouble() * 2 - 1) * r;
+	}
+
+	private static void spawn(ClientLevel level, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz) {
+		AirClientFx.spawn(level, type, x, y, z, vx, vy, vz);
+	}
+}

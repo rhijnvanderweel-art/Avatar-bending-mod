@@ -779,7 +779,7 @@ def gen_avatar_textures() -> None:
     emissive eyes render type over the bender's own skin (on the face and on the hat layer in front of it, so the glow
     also shows through a hat). Eyes sit where the default skins have them: face row 12, columns 9-10 and 13-14."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    core, rim = (226, 252, 255, 255), (127, 212, 255, 255)
+    core, rim = (240, 252, 255, 255), (90, 185, 255, 255)
     for ox in (0, 32):  # face, hat layer
         for x in (9, 10, 13, 14):
             img.putpixel((x + ox, 12), core if x in (10, 13) else rim)
@@ -789,6 +789,32 @@ def gen_avatar_textures() -> None:
     path = TEX / "entity/avatar/eyes.png"
     save(img, path)
     register(path, "Effects", "64x64 Avatar State eye glow on the player skin layout (emissive layer)")
+    # the bloom around each eye (decision 110): a soft round halo, white at the heart, fading through blue
+    glow = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    for y in range(32):
+        for x in range(32):
+            d = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5 / 16.0
+            if d >= 1:
+                continue
+            a = (1 - d) ** 2.2
+            core = max(0.0, 1 - d * 3.2)
+            r = int(120 + 135 * core)
+            g = int(200 + 55 * core)
+            glow.putpixel((x, y), (r, g, 255, int(255 * a)))
+    gpath = TEX / "entity/avatar/eye_glow.png"
+    save(glow, gpath)
+    register(gpath, "Effects", "32x32 soft blue-white halo drawn additively around each glowing eye")
+    # a thin horizontal light streak through each eye, like light flaring in a lens
+    streak = Image.new("RGBA", (64, 8), (0, 0, 0, 0))
+    for y in range(8):
+        for x in range(64):
+            dx = abs(x - 31.5) / 32.0
+            dy = abs(y - 3.5) / 4.0
+            a = max(0.0, 1 - dx) ** 1.6 * max(0.0, 1 - dy) ** 2.5
+            streak.putpixel((x, y), (190, 230, 255, int(255 * a)))
+    spath = TEX / "entity/avatar/eye_streak.png"
+    save(streak, spath)
+    register(spath, "Effects", "64x8 horizontal lens streak through each glowing eye")
 
 
 def gen_particles() -> None:

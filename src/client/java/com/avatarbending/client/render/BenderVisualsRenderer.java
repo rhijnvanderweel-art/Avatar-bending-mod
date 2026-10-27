@@ -62,6 +62,7 @@ public final class BenderVisualsRenderer {
 			EarthVisualsRenderer.clear();
 			WaterVisualsRenderer.clear();
 			AvatarVisuals.clear();
+			AvatarMovesRenderer.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
@@ -94,6 +95,7 @@ public final class BenderVisualsRenderer {
 		EarthVisualsRenderer.transients(pose, collector, now, cam, level);
 		WaterVisualsRenderer.transients(pose, collector, now, cam, level);
 		AvatarVisuals.transients(pose, collector, now, cam);
+		AvatarMovesRenderer.transients(pose, collector, now, cam);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

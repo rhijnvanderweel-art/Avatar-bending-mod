@@ -2214,6 +2214,81 @@
     ],
     "subtitle": "subtitles.avatarbending.avatar.v_thunder"
   },
+  "avatar.v_roar": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_roar"
+  },
+  "avatar.v_sonic": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/sonic_boom1",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom2",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom3",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_sonic"
+  },
+  "avatar.v_trident_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/thunder1"
+      },
+      {
+        "name": "minecraft:item/trident/thunder2"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_trident_thunder"
+  },
+  "avatar.v_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/splash",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:liquid/splash2",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_splash"
+  },
+  "avatar.v_ghast_fire": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ghast/fireball4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_ghast_fire"
+  },
   "avatar.v_anchor": {
     "sounds": [
       {

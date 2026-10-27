@@ -80,6 +80,16 @@
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png",
+  "category": "Effects",
+  "description": "32x32 soft blue-white halo drawn additively around each glowing eye"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_streak.png",
+  "category": "Effects",
+  "description": "64x8 horizontal lens streak through each glowing eye"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png",
   "category": "Effects",
   "description": "64x64 Avatar State eye glow on the player skin layout (emissive layer)"
@@ -255,6 +265,11 @@
   "description": "16x16 symbol of air.air_scooter (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of air.gale_slash (hotbar, skill tree, info panel, toast)"
@@ -268,6 +283,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of air.light_step (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png",
@@ -310,9 +330,19 @@
   "description": "16x16 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of blood.disarm (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of blood.moon_call (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png",
@@ -333,6 +363,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png",
@@ -363,6 +398,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png",
@@ -405,6 +450,11 @@
   "description": "16x16 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast)"
@@ -418,6 +468,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png",
   "category": "Ability symbols",
   "description": "16x16 symbol of lightning.redirect (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png",
@@ -458,6 +513,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png",
   "category": "Ability symbols",
   "description": "16x16 dark blue full-moon symbol of water.icefall"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png",
+  "category": "Ability symbols",
+  "description": "16x16 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png",

@@ -1,0 +1,119 @@
+package com.avatarbending.ability.avatar;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.EndReason;
+import com.avatarbending.ability.InputAction;
+import com.avatarbending.bender.Bender;
+import com.avatarbending.combat.BendingDamage;
+import com.avatarbending.config.ConfigTree;
+import com.avatarbending.world.BlockJobs;
+
+/**
+ * Gale Cannon (Avatar State, air 7-9; decision 109). Pressed once, a cutscene on the avatar's screen pulls back while
+ * every stream of air around rushes into their hands ({@code chargeTicks}); then they aim freely and press again to
+ * fire (or it fires by itself after {@code aimTicks}). The beam is almost instant: {@code range} blocks in any
+ * direction, straight through shields, guards and blocks, tearing out everything but the hardest blocks along its
+ * {@code blockRadius} and slamming whatever stands in its {@code beamRadius}. The whole area shakes.
+ */
+final class GaleCannon extends AvatarMove {
+	private boolean aiming;
+
+	GaleCannon(Bender bender) {
+		super(bender, Abilities.GALE_CANNON);
+	}
+
+	@Override
+	protected void begin() {
+		cutscene("gale_cannon", cfg().i("chargeTicks"));
+		holdStill(true);
+		playAnim("avatar/gale_cannon_charge");
+		setVisual(1);
+	}
+
+	@Override
+	public boolean wantsRightPress(boolean sneaking) {
+		return true;
+	}
+
+	@Override
+	protected void onTick() {
+		ConfigTree.Section c = cfg();
+		if (!aiming) {
+			if (age % 3 == 0) {
+				farFx(level(), "air.gale_cannon_gather", handPos(0.6), Vec3.ZERO, 1f + age / (float) c.i("chargeTicks"), 0, 64);
+			}
+			if (age >= c.i("chargeTicks")) {
+				aiming = true;
+				holdStill(false);
+				playAnim("avatar/gale_cannon_aim");
+				setVisual(2);
+			}
+		} else if (age >= c.i("chargeTicks") + c.i("aimTicks")) {
+			fire();
+		}
+	}
+
+	@Override
+	protected void onInput(InputAction action) {
+		if (action == InputAction.RIGHT_PRESS && aiming) fire();
+	}
+
+	@Override
+	protected void onToggleOff() {
+		if (aiming) fire();
+		else finish(EndReason.TOGGLED_OFF);
+	}
+
+	private void fire() {
+		ConfigTree.Section c = cfg();
+		ServerLevel level = level();
+		LivingEntity user = entity();
+		Vec3 dir = look();
+		Vec3 from = user.getEyePosition().add(dir.scale(0.8));
+		double range = c.d("range");
+		Vec3 to = from.add(dir.scale(range));
+		boolean hit = false;
+		if (!harmless()) {
+			double beam = c.d("beamRadius");
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(beam),
+					e -> e != user && e.isAlive() && !e.isSpectator())) {
+				Vec3 mid = e.position().add(0, e.getBbHeight() * 0.5, 0);
+				double t = Math.max(0, Math.min(range, mid.subtract(from).dot(dir)));
+				if (mid.distanceTo(from.add(dir.scale(t))) > beam + e.getBbWidth() * 0.5) continue;
+				// the beam goes through every shield and guard: lightning-like damage, but air's own damage type
+				if (BendingDamage.pierce(bender, e, def, BendingDamage.Kind.AIR, c.f("damage")) > 0) hit = true;
+				BendingDamage.knockback(bender, e, dir, c.d("knockback"), Math.max(0.3, dir.y * c.d("knockback")));
+			}
+			double r = c.d("blockRadius");
+			float hard = (float) c.d("maxHardness");
+			int ri = (int) Math.ceil(r);
+			for (double t = 1; t <= range; t += 1.0) {
+				BlockPos center = BlockPos.containing(from.add(dir.scale(t)));
+				for (int dx = -ri; dx <= ri; dx++) {
+					for (int dy = -ri; dy <= ri; dy++) {
+						for (int dz = -ri; dz <= ri; dz++) {
+							if (dx * dx + dy * dy + dz * dz > r * r) continue;
+							BlockPos p = center.offset(dx, dy, dz);
+							if (!level.getBlockState(p).isAir()) BlockJobs.blast(level, p, hard);
+						}
+					}
+				}
+			}
+		}
+		playAnim("avatar/gale_cannon_fire");
+		farFx(level, "air.gale_cannon_beam", from, dir, (float) range, 0, c.d("shakeRadius"));
+		cue("air.gale_cannon_fire");
+		Cinematics.shake(level, user.position(), c.d("shakeRadius"), 1.4f, 40);
+		Cinematics.shake(level, to, c.d("shakeRadius") * 0.6, 1.0f, 30);
+		Cinematics.impactFrame(level, user.position(), c.d("shakeRadius") * 0.5, 3);
+		fired(hit);
+		startCooldown();
+		finish(EndReason.FINISHED);
+	}
+}

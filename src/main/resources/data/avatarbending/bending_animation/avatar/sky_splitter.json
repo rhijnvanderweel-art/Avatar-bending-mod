@@ -1,0 +1,165 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Sky Splitter: the right arm shoots straight up with two fingers to the sky, the head thrown back, then the arm snaps forward and down at the target as the bolt falls ('release'); the left arm braces back.",
+  "length": 22,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "events": {
+    "release": 9
+  },
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [-32, 0, 0],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [6, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [-12, 0, 0],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [10, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [-175, 0, 18],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [-170, 0, 16]
+      },
+      {
+        "t": 9,
+        "rot": [-95, -5, 5],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 15,
+        "rot": [-90, -5, 5]
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [-20, 0, -40],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [12, 0, -28],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 9,
+        "rot": [-16, 0, 6],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 9,
+        "rot": [12, 0, -6],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [-60, 0, 10]
+      },
+      {
+        "t": 9,
+        "rot": [-20, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

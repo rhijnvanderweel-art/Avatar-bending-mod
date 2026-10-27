@@ -1,0 +1,75 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Phoenix Dive over: the reaching arms drop and the avatar straightens up.",
+  "length": 14,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [-6, 0, 0]
+      },
+      {
+        "t": 14,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [-2, 0, 0]
+      },
+      {
+        "t": 14,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-98, 0, 10]
+      },
+      {
+        "t": 14,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [-98, 0, -10]
+      },
+      {
+        "t": 14,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [-8, 0, 8]
+      },
+      {
+        "t": 14,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [6, 0, -8]
+      },
+      {
+        "t": 14,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

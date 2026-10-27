@@ -1,0 +1,111 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Ocean's Wrath unleashed: both arms slam forward and down as the tsunami rises, the body pitching forward after them.",
+  "length": 22,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 5,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [-32, 0, 0]
+      },
+      {
+        "t": 5,
+        "rot": [10, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [-12, 0, 0]
+      },
+      {
+        "t": 5,
+        "rot": [16, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-165, 0, 34]
+      },
+      {
+        "t": 5,
+        "rot": [-70, 0, 16],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [-64, 0, 14]
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [-165, 0, -34]
+      },
+      {
+        "t": 5,
+        "rot": [-70, 0, -16],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [-64, 0, -14]
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [-10, 0, 14]
+      },
+      {
+        "t": 5,
+        "rot": [-22, 0, 10]
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [10, 0, -14]
+      },
+      {
+        "t": 5,
+        "rot": [20, 0, -10]
+      },
+      {
+        "t": 22,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

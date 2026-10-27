@@ -20,6 +20,7 @@ public final class Abilities {
 	private static final Map<Element, List<AbilityDef>> BY_ELEMENT = new EnumMap<>(Element.class);
 	private static final Map<SubElement, List<AbilityDef>> BY_SUB = new EnumMap<>(SubElement.class);
 	private static final Map<Element, AbilityDef> PASSIVES = new EnumMap<>(Element.class);
+	private static final List<AbilityDef> AVATAR_MOVES = new ArrayList<>();
 
 	// ---------------------------------------------------------------- air
 	public static final AbilityDef LIGHT_STEP = passive("air.light_step", Element.AIR);
@@ -75,6 +76,20 @@ public final class Abilities {
 	// ---------------------------------------------------------------- avatar
 	public static final AbilityDef AVATAR_STATE = passive("avatar.avatar_state", Element.AVATAR);
 
+	// ---------------------------------------------------------------- Avatar State moves (decision 109)
+	// What a fighting slot becomes while the avatar is in the Avatar State (see avatar/AvatarMoves): never in a skill
+	// tree, never unlocked one by one; the slot's own ability decides which one.
+	public static final AbilityDef SKY_MAELSTROM = avatarMove("air.sky_maelstrom", Element.AIR, ActivationType.TAP);
+	public static final AbilityDef GALE_CANNON = avatarMove("air.gale_cannon", Element.AIR, ActivationType.TOGGLE);
+	public static final AbilityDef OCEANS_WRATH = avatarMove("water.oceans_wrath", Element.WATER, ActivationType.TAP);
+	public static final AbilityDef BLOOD_FRENZY = avatarMove("blood.blood_frenzy", Element.WATER, ActivationType.TAP);
+	public static final AbilityDef MOON_CALL = avatarMove("blood.moon_call", Element.WATER, ActivationType.TAP);
+	public static final AbilityDef PHOENIX_DIVE = avatarMove("fire.phoenix_dive", Element.FIRE, ActivationType.TOGGLE);
+	public static final AbilityDef COMET_FALL = avatarMove("fire.comet_fall", Element.FIRE, ActivationType.TAP);
+	public static final AbilityDef SKY_SPLITTER = avatarMove("lightning.sky_splitter", Element.FIRE, ActivationType.TAP);
+	public static final AbilityDef TITAN_WALL = avatarMove("earth.titan_wall", Element.EARTH, ActivationType.TAP);
+	public static final AbilityDef EARTHEN_MOON = avatarMove("earth.earthen_moon", Element.EARTH, ActivationType.TAP);
+
 	private Abilities() {
 	}
 
@@ -105,6 +120,23 @@ public final class Abilities {
 		AbilityDef def = new AbilityDef(id, element, null, 0, ActivationType.TAP, BaseInput.NONE, false, false, WaterskinUse.NONE);
 		BY_ID.put(def.id(), def);
 		return def;
+	}
+
+	/** An Avatar State move: number 0 like an item ability (always "unlocked"), in no element's list. */
+	private static AbilityDef avatarMove(String id, Element element, ActivationType activation) {
+		AbilityDef def = new AbilityDef(id, element, null, 0, activation, BaseInput.NONE, false, false, WaterskinUse.NONE);
+		BY_ID.put(def.id(), def);
+		AVATAR_MOVES.add(def);
+		return def;
+	}
+
+	/** Every Avatar State move. */
+	public static List<AbilityDef> avatarMoves() {
+		return Collections.unmodifiableList(AVATAR_MOVES);
+	}
+
+	public static boolean isAvatarMove(AbilityDef def) {
+		return def != null && AVATAR_MOVES.contains(def);
 	}
 
 	private static AbilityDef register(AbilityDef def) {

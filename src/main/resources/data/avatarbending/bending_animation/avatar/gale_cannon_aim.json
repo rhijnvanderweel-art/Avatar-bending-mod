@@ -1,0 +1,110 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Gale Cannon aimed (loop): both arms thrust forward with the cupped hands together, holding the ball of wind, shaking with the strain.",
+  "length": 20,
+  "loop": true,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [4, 0, 0]
+      },
+      {
+        "t": 10,
+        "rot": [6, 2, 0]
+      },
+      {
+        "t": 20,
+        "rot": [4, 0, 0]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-90, 12, 4]
+      },
+      {
+        "t": 5,
+        "rot": [-92, 14, 5]
+      },
+      {
+        "t": 10,
+        "rot": [-88, 12, 3]
+      },
+      {
+        "t": 15,
+        "rot": [-91, 13, 5]
+      },
+      {
+        "t": 20,
+        "rot": [-90, 12, 4]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [-90, -12, -4]
+      },
+      {
+        "t": 5,
+        "rot": [-88, -14, -5]
+      },
+      {
+        "t": 10,
+        "rot": [-92, -12, -3]
+      },
+      {
+        "t": 15,
+        "rot": [-89, -13, -5]
+      },
+      {
+        "t": 20,
+        "rot": [-90, -12, -4]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [-12, 0, 12]
+      },
+      {
+        "t": 20,
+        "rot": [-12, 0, 12]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [14, 0, -12]
+      },
+      {
+        "t": 20,
+        "rot": [14, 0, -12]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-70, 10, 0]
+      },
+      {
+        "t": 20,
+        "rot": [-70, 10, 0]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [-70, -10, 0]
+      },
+      {
+        "t": 20,
+        "rot": [-70, -10, 0]
+      }
+    ]
+  }
+}

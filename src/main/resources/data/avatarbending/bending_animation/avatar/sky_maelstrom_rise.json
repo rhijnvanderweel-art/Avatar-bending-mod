@@ -1,0 +1,142 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Sky Maelstrom rising (held): arms flung wide and slowly lifting higher, the head back, legs together and pointed down, as the avatar spins up through the forming tornado.",
+  "length": 100,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [-20, 0, 0]
+      },
+      {
+        "t": 100,
+        "rot": [-34, 0, 0]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [-6, 0, 0]
+      },
+      {
+        "t": 100,
+        "rot": [-10, 0, 0]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [-20, 0, 95],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 25,
+        "rot": [-20.0, 0, 95.0]
+      },
+      {
+        "t": 40,
+        "rot": [-28.0, 0, 100.0]
+      },
+      {
+        "t": 55,
+        "rot": [-36.0, 0, 105.0]
+      },
+      {
+        "t": 70,
+        "rot": [-44.0, 0, 110.0]
+      },
+      {
+        "t": 85,
+        "rot": [-52.0, 0, 115.0]
+      },
+      {
+        "t": 100,
+        "rot": [-60.0, 0, 120.0]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [-20, 0, -95],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 25,
+        "rot": [-20.0, 0, -95.0]
+      },
+      {
+        "t": 40,
+        "rot": [-28.0, 0, -100.0]
+      },
+      {
+        "t": 55,
+        "rot": [-36.0, 0, -105.0]
+      },
+      {
+        "t": 70,
+        "rot": [-44.0, 0, -110.0]
+      },
+      {
+        "t": 85,
+        "rot": [-52.0, 0, -115.0]
+      },
+      {
+        "t": 100,
+        "rot": [-60.0, 0, -120.0]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [12, 0, 3]
+      },
+      {
+        "t": 100,
+        "rot": [16, 0, 2]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [12, 0, -3]
+      },
+      {
+        "t": 100,
+        "rot": [16, 0, -2]
+      }
+    ]
+  }
+}

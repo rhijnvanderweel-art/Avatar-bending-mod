@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.avatar.AvatarMoves;
 import com.avatarbending.bender.Advantage;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.BenderData;
@@ -145,8 +146,12 @@ public final class AbilityRunner {
 					tryStart(b, Abilities.STAFF_SLASH);
 					return;
 				}
-				if (!sub && slot == 0) pressBase(b, s);
-				else pressSlot(b, s, slotAbility(b, sub, slot), sneaking);
+				if (!sub && slot == 0 && AvatarMoves.active(b)) {
+					// in the Avatar State the base slot is one state move, tap or hold (decision 109)
+					AbilityDef[] base = baseAbilities(b);
+					pressSlot(b, s, AvatarMoves.replacement(base[0] != null ? base[0] : base[1]), sneaking);
+				} else if (!sub && slot == 0) pressBase(b, s);
+				else pressSlot(b, s, AvatarMoves.resolve(b, slotAbility(b, sub, slot)), sneaking);
 			}
 			case RIGHT_RELEASE -> releaseRight(b, s);
 			case LEFT_PRESS, LEFT_RELEASE -> {
@@ -287,6 +292,13 @@ public final class AbilityRunner {
 		}
 		if (!Stamina.canAfford(b, cost)) return failNull(b, s, FailReason.STAMINA, def);
 		if (def.needsWater() && !WaterSources.canBend(b, def)) return failNull(b, s, FailReason.NO_WATER, def);
+		if (Abilities.isAvatarMove(def)) {
+			String why = AvatarMoves.check(b, def);
+			if (why != null) {
+				sendFail(b, s, why, def);
+				return null;
+			}
+		}
 		String custom = ability.check(b);
 		if (custom != null) {
 			sendFail(b, s, custom, def);

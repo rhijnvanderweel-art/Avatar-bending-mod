@@ -5,6 +5,7 @@
 	"client": [
 		"AbstractSoundInstanceMixin",
 		"AvatarRendererMixin",
+		"CameraMixin",
 		"ClientInputAccess",
 		"EntityRendererMixin",
 		"FirstPersonHandsMixin",

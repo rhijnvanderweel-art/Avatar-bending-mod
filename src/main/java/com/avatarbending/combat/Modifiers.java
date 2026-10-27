@@ -19,6 +19,10 @@ public final class Modifiers {
 		if (b.inAvatarState()) m *= c.f("avatar.stateDamageMultiplier");
 		if (b.isAvatar() && def.element() == b.mainElement()) m *= c.f("avatar.mainElementDamageBonus");
 		if (b.blueFire() && def.element() == Element.FIRE) m *= c.f("fire.blueFireDamageMultiplier");
+		// a comet in the sky (Comet Fall) empowers every fire bender in that world
+		if (def.element() == Element.FIRE && com.avatarbending.world.CelestialEvents.cometActive(b.level())) {
+			m *= c.f("abilities.fire.comet_fall.boostDamageMultiplier");
+		}
 		if (def.element() == Element.AIR && WindStaffItem.empowers(b.entity())) m *= c.f("items.windStaff.airDamageMultiplier");
 		if (b instanceof NpcBender npc) m *= npc.damageMultiplier();
 		return m;

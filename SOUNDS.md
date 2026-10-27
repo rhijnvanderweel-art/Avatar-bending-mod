@@ -257,6 +257,11 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:avatar.v_beacon` | Vanilla layer: beacon activates | 0.8 | 1 ± 0.05 | vanilla `block/beacon/activate` | implemented, not heard |
 | `avatarbending:avatar.v_conduit` | Vanilla layer: conduit activates | 0.7 | 1 ± 0.05 | vanilla `block/conduit/activate` | implemented, not heard |
 | `avatarbending:avatar.v_thunder` | Vanilla layer: distant thunder | 0.5 | 1 ± 0.05 | vanilla `ambient/weather/thunder1`, vanilla `ambient/weather/thunder2`, vanilla `ambient/weather/thunder3` | implemented, not heard |
+| `avatarbending:avatar.v_roar` | Vanilla layer: ravager roar (pitched down: the roar of a giant move) | 0.8 | 1 ± 0.05 | vanilla `mob/ravager/roar1`, vanilla `mob/ravager/roar2`, vanilla `mob/ravager/roar3`, vanilla `mob/ravager/roar4` | implemented, not heard |
+| `avatarbending:avatar.v_sonic` | Vanilla layer: warden sonic boom (the crack of a giant impact) | 0.9 | 1 ± 0.05 | vanilla `mob/warden/sonic_boom1`, vanilla `mob/warden/sonic_boom2`, vanilla `mob/warden/sonic_boom3`, vanilla `mob/warden/sonic_boom4` | implemented, not heard |
+| `avatarbending:avatar.v_trident_thunder` | Vanilla layer: channeling thunder | 1 | 1 ± 0.05 | vanilla `item/trident/thunder1`, vanilla `item/trident/thunder2` | implemented, not heard |
+| `avatarbending:avatar.v_splash` | Vanilla layer: big splash | 0.9 | 1 ± 0.05 | vanilla `liquid/splash`, vanilla `liquid/splash2` | implemented, not heard |
+| `avatarbending:avatar.v_ghast_fire` | Vanilla layer: ghast fireball | 0.8 | 1 ± 0.05 | vanilla `mob/ghast/fireball4` | implemented, not heard |
 | `avatarbending:avatar.v_anchor` | Vanilla layer: respawn anchor depletes | 0.6 | 1 ± 0.05 | vanilla `block/respawn_anchor/deplete1`, vanilla `block/respawn_anchor/deplete2` | implemented, not heard |
 | `avatarbending:avatar.v_beacon_off` | Vanilla layer: beacon deactivates | 0.7 | 1 ± 0.05 | vanilla `block/beacon/deactivate` | implemented, not heard |
 
@@ -453,4 +458,24 @@ and the subtitle strings). One line per sound event and per cue.
 | `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
 | `blood.release` | Puppet Master lets go | `blood.release` × 1, 1, +0; `blood.v_heartbeat` × 0.5, 0.7, +0 | implemented, not heard |
 | `blood.disarm` | Disarm | `blood.disarm` × 1, 1, +0; `blood.v_heartbeat` × 0.6, 1.1, +0 | implemented, not heard |
+| `air.sky_maelstrom_rise` | Sky Maelstrom: the avatar spins up through the forming tornado | `air.v_whirl` × 1, 0.6, +0; `air.v_elytra` × 1, 0.7, +0; `air.v_charge` × 0.8, 0.6, +0; `air.v_whirl` × 0.9, 0.8, +30; `air.v_whirl` × 1, 1, +60; `avatar.v_roar` × 0.6, 0.7, +80 | implemented, not heard |
+| `air.sky_maelstrom_roar` | Sky Maelstrom: the tornado complete, roaring | `avatar.v_roar` × 1, 0.55, +0; `air.v_breeze_burst` × 1, 0.5, +0; `lightning.v_thunder` × 0.6, 0.6, +0 | implemented, not heard |
+| `air.gale_cannon_fire` | Gale Cannon fires | `avatar.v_sonic` × 1, 0.8, +0; `air.v_wind_charge` × 1, 0.6, +0; `air.v_breeze_burst` × 1, 0.7, +0; `fire.v_explode` × 0.7, 1.2, +0 | implemented, not heard |
+| `water.oceans_wrath_call` | Ocean's Wrath: the storm breaks and the sea is called | `avatar.v_trident_thunder` × 1, 0.8, +0; `lightning.v_thunder` × 1, 0.7, +10; `water.v_whirl` × 1, 0.6, +20 | implemented, not heard |
+| `water.oceans_wrath_rise` | Ocean's Wrath: the tsunami rises and rolls | `avatar.v_splash` × 1, 0.5, +0; `water.v_heavy_splash` × 1, 0.4, +0; `avatar.v_roar` × 0.9, 0.5, +0; `water.v_heavy_splash` × 1, 0.45, +40; `avatar.v_splash` × 0.9, 0.5, +90 | implemented, not heard |
+| `blood.frenzy` | Blood Frenzy seizes every creature around the victim | `blood.seize` × 1, 0.7, +0; `blood.v_heartbeat` × 1, 0.6, +0; `avatar.v_roar` × 0.5, 1.2, +0 | implemented, not heard |
+| `blood.moon_call` | Moon Call: the full moon rises | `avatar.v_beacon` × 1, 0.6, +0; `avatar.v_conduit` × 0.8, 0.7, +0; `blood.v_heartbeat` × 0.6, 0.8, +10 | implemented, not heard |
+| `blood.moon_dismiss` | Moon Call: the moon sent away | `avatar.v_beacon_off` × 1, 0.7, +0 | implemented, not heard |
+| `fire.phoenix_cry` | Phoenix Dive: the firebird bursts out with a cry | `fire.v_blaze` × 1, 0.6, +0; `fire.v_fireball` × 1, 0.7, +0; `avatar.v_ghast_fire` × 0.7, 1.4, +0 | implemented, not heard |
+| `fire.phoenix_impact` | Phoenix Dive explodes | `fire.v_explode` × 1, 0.6, +0; `avatar.v_sonic` × 0.8, 1.1, +0; `fire.v_fire` × 1, 0.7, +0; `fire.v_explode` × 0.8, 0.5, +6 | implemented, not heard |
+| `fire.comet_fall_call` | Comet Fall: the avatar drags the comet down from the sky | `fire.v_fire` × 1, 0.5, +0; `fire.v_crackle` × 0.8, 0.6, +0; `avatar.v_roar` × 0.5, 0.5, +40; `lightning.v_thunder` × 0.6, 0.5, +60 | implemented, not heard |
+| `fire.comet_fall_roar` | Comet Fall: the meteor tears through the sky | `avatar.v_roar` × 1, 0.45, +0; `fire.v_fire` × 1, 0.4, +0; `air.v_elytra` × 1, 0.5, +0; `avatar.v_roar` × 1, 0.4, +50 | implemented, not heard |
+| `fire.comet_fall_impact` | Comet Fall strikes the ground | `fire.v_explode` × 1, 0.4, +0; `avatar.v_sonic` × 1, 0.6, +0; `earth.v_smash_heavy` × 1, 0.5, +0; `lightning.v_thunder` × 1, 0.5, +0; `fire.v_explode` × 1, 0.35, +8; `earth.v_deepslate` × 1, 0.5, +14 | implemented, not heard |
+| `lightning.sky_splitter` | Sky Splitter: a colossal bolt splits the sky | `avatar.v_trident_thunder` × 1, 0.8, +0; `lightning.v_thunder` × 1, 0.7, +0; `avatar.v_sonic` × 0.9, 1, +0; `fire.v_explode` × 0.8, 0.8, +0 | implemented, not heard |
+| `earth.titan_wall_rise` | Titan Wall tears out of the ground | `earth.v_deepslate` × 1, 0.4, +0; `earth.v_basalt` × 1, 0.45, +0; `avatar.v_roar` × 0.7, 0.4, +0; `earth.v_deepslate` × 1, 0.45, +30; `earth.v_deepslate` × 1, 0.5, +60 | implemented, not heard |
+| `earth.titan_wall_impact` | Titan Wall slams down | `earth.v_smash_heavy` × 1, 0.4, +0; `avatar.v_sonic` × 1, 0.6, +0; `fire.v_explode` × 1, 0.45, +0; `earth.v_deepslate` × 1, 0.4, +6 | implemented, not heard |
+| `earth.earthen_moon_start` | Earthen Moon: the ground begins to rise | `earth.v_deepslate` × 1, 0.45, +0; `earth.v_tuff` × 0.9, 0.5, +0 | implemented, not heard |
+| `earth.earthen_moon_grind` | Earthen Moon: rock grinding onto the growing ball | `earth.v_basalt` × 0.7, 0.5, +0; `earth.v_sand` × 0.6, 0.6, +0 | implemented, not heard |
+| `earth.earthen_moon_throw` | Earthen Moon is hurled | `avatar.v_roar` × 1, 0.45, +0; `earth.v_smash_air` × 1, 0.5, +0 | implemented, not heard |
+| `earth.earthen_moon_impact` | Earthen Moon smashes down | `earth.v_smash_heavy` × 1, 0.35, +0; `avatar.v_sonic` × 1, 0.55, +0; `fire.v_explode` × 1, 0.4, +0; `earth.v_deepslate` × 1, 0.4, +6; `lightning.v_thunder` × 0.8, 0.5, +10 | implemented, not heard |
 | `blood.possess` | Puppet Master possession: the bloodbender slips into another body | `blood.seize` × 1, 1, +0; `blood.v_underwater` × 0.8, 0.5, +0; `blood.v_heartbeat` × 1, 0.7, +0; `blood.v_heartbeat` × 0.8, 0.7, +8 | implemented, not heard |

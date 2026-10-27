@@ -30,6 +30,9 @@ L["element.avatarbending.water.desc"] = (
 # effect entity names (shown by commands and the debug screen)
 L["entity.avatarbending.air_projectile"] = "Wind Blast"
 L["entity.avatarbending.twister"] = "Twister"
+for ent, name in [("maelstrom", "Sky Maelstrom"), ("tsunami", "Tsunami"), ("phoenix", "Phoenix"), ("comet", "Comet"),
+                  ("titan_wall", "Titan Wall"), ("earthen_moon", "Earthen Moon")]:
+    L["entity.avatarbending." + ent] = name
 L["entity.avatarbending.tailwind"] = "Tailwind"
 L["entity.avatarbending.fire_projectile"] = "Fire Blast"
 L["entity.avatarbending.earth_boulder"] = "Boulder"
@@ -145,6 +148,34 @@ ABILITIES = [
     ("avatar.avatar_state", "Avatar State", "Passive. If you would die while in fighting mode, your eyes blaze blue: "
      "you are fully healed, everyone near you is thrown back, and for three minutes you hit much harder, regain "
      "stamina faster and cannot be bloodbent. Once every five Minecraft days."),
+    # Avatar State moves (decision 109): what the fighting slots become while the Avatar State lasts
+    ("air.sky_maelstrom", "Sky Maelstrom", "Avatar State (air 1-6). You spin up into the sky while a tornado a hundred "
+     "blocks high forms around you. It roams, pulls creatures and loose blocks in, whirls and hurts them, carries them "
+     "to the top and flings them away to fall. It never touches you. Uses all the state's power."),
+    ("air.gale_cannon", "Gale Cannon", "Avatar State (air 7-9). Every stream of air around rushes into your hands; then "
+     "aim and press again: a near-instant beam of wind a hundred blocks long, in any direction, through every shield and "
+     "block. Uses half the state's power."),
+    ("water.oceans_wrath", "Ocean's Wrath", "Avatar State (water). A thunderstorm breaks, and fifty blocks behind you a "
+     "tsunami two hundred blocks high rises and rolls forward over everything in front of you. Uses all the state's power."),
+    ("blood.blood_frenzy", "Blood Frenzy", "Avatar State (bloodbending 1). Look at a player: every creature around "
+     "them, hostile or not, turns on them for thirty seconds. Uses half the state's power."),
+    ("blood.moon_call", "Moon Call", "Avatar State (bloodbending 2). Call the full moon into the sky, day or night: "
+     "every waterbender in this world bends with its strength, and bloodbending works. Use again to send it away. "
+     "Uses half the state's power."),
+    ("fire.phoenix_dive", "Phoenix Dive", "Avatar State (fire 1-4). Fly a phoenix of fire through its own eyes while "
+     "your body stands still and takes 80%% less damage. It explodes where it strikes (or when you press again), with a "
+     "pillar of fire from the sky. Uses half the state's power."),
+    ("fire.comet_fall", "Comet Fall", "Avatar State (fire 5-8). Drag a comet fifty blocks across down from the sky "
+     "onto the spot you look at: a giant crater, and for a while every firebender in the world burns as at noon. "
+     "Uses all the state's power."),
+    ("lightning.sky_splitter", "Sky Splitter", "Avatar State (lightning). A colossal bolt splits the sky and strikes "
+     "where you look, instantly, through every shield, leaving a crater. Uses half the state's power."),
+    ("earth.titan_wall", "Titan Wall", "Avatar State (earth 1-3). A wall forty blocks wide and two hundred high tears "
+     "out of the ground in front of you and topples over onto everything there. Nobody in its path can escape until it "
+     "lands. You cannot be hurt while it rises. Uses all the state's power."),
+    ("earth.earthen_moon", "Earthen Moon", "Avatar State (earth 4-8). For about 25 seconds you tear the ground up "
+     "into a ball fifty blocks across high above you, sweeping up creatures with it, then hurl it where you look. "
+     "Crushes, breaks armour and leaves a giant crater. Uses all the state's power."),
 ]
 for aid, name, desc in ABILITIES:
     L["ability.avatarbending." + aid] = name
@@ -208,6 +239,8 @@ for reason, text in [
         ("no_target", "Look at someone (or at water) to use %s."),
         ("needs_full_moon", "%s only works under a full moon."),
         ("cant_possess", "%s cannot take over that creature."),
+        ("avatar_state_only", "%s only exists in the Avatar State."),
+        ("avatar_power_spent", "The Avatar State has no power left for %s."),
         ("possessing", "You are in another body: press Puppet Master again to let go first."),
         ("not_on_water", "%s needs a lake, river or the sea under you."),
         ("small_water", "This water is too small for %s."),

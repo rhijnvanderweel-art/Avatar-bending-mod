@@ -1,0 +1,122 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Ocean's Wrath calling the sea (held): a deep wide stance, both arms sweep low and back, then rise slowly all the way overhead, as if lifting the whole ocean; the head follows them up.",
+  "length": 60,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [18, 0, 0]
+      },
+      {
+        "t": 48,
+        "rot": [-32, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [18, 0, 0]
+      },
+      {
+        "t": 48,
+        "rot": [-12, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [40, 0, 30],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 48,
+        "rot": [-165, 0, 34],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 56,
+        "rot": [-160, 0, 30]
+      },
+      {
+        "t": 60,
+        "rot": [-165, 0, 34]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [40, 0, -30],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 48,
+        "rot": [-165, 0, -34],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 56,
+        "rot": [-160, 0, -30]
+      },
+      {
+        "t": 60,
+        "rot": [-165, 0, -34]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [-24, 0, 16]
+      },
+      {
+        "t": 60,
+        "rot": [-10, 0, 14]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [18, 0, -16]
+      },
+      {
+        "t": 60,
+        "rot": [10, 0, -14]
+      }
+    ]
+  }
+}

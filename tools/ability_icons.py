@@ -1341,6 +1341,118 @@ def _(g):
 
 # ------------------------------------------------------------------------------------------------ avatar
 
+# ---------------------------------------------------------------- Avatar State moves (decision 109)
+
+@glyph("air.sky_maelstrom")
+def _(g):
+    # a towering tornado filling the tile, the tiny avatar flung high at its top
+    for i, y in enumerate(range(1, 13)):
+        half = 1 + (12 - y) * 0.45
+        g.rect(int(7 - half), y, int(6 + half), y, "W" if i % 2 == 0 else "L")
+    g.rect(4, 13, 9, 13, "D")
+    g.art(["PP", "PP"], 6, 0)
+
+
+@glyph("air.gale_cannon")
+def _(g):
+    # cupped hands firing a thick straight beam of wind across the tile
+    g.rect(4, 5, 13, 8, "W")
+    g.rect(4, 6, 13, 7, "M")
+    g.ring(3, 6.5, 1.5, 3.2, "L")
+    g.art(["PP",
+           "PP",
+           "P.",
+           "PP",
+           "PP"], 0, 4)
+
+
+@glyph("water.oceans_wrath")
+def _(g):
+    # a towering wave curling over a tiny figure, a bolt in the stormy sky
+    g.poly([(0, 14), (0, 6), (3, 2), (8, 0), (12, 1), (13, 4), (11, 5), (9, 3), (7, 4), (7, 9), (10, 14)], "L")
+    g.poly([(1, 14), (1, 8), (3, 5), (5, 4), (5, 14)], "D")
+    g.art(["WWWW", ".WWW"], 8, 1)
+    g.figure(8, 8)
+    g.art(["M", "M.", ".M"], 12, 6)
+
+
+@glyph("blood.blood_frenzy")
+def _(g):
+    # a ring of red eyes closing in on one figure in the middle
+    g.figure(4, 4)
+    for x, y in [(0, 1), (12, 1), (0, 6), (12, 6), (1, 12), (11, 12), (6, 12)]:
+        g.art(["LL"], x, y)
+
+
+@glyph("blood.moon_call")
+def _(g):
+    # a great full moon rising, a figure with raised arms below it
+    g.disc(7, 5, 4.6, "M")
+    g.disc(8.5, 4, 1.2, "L")
+    g.disc(5.5, 6.5, 0.9, "L")
+    g.art(["P..P",
+           "PPPP",
+           ".PP.",
+           ".PP.",
+           "P..P"], 5, 9)
+
+
+@glyph("fire.phoenix_dive")
+def _(g):
+    # a firebird diving with wings spread
+    g.art(["M............M",
+           "LM..........ML",
+           ".LM........ML.",
+           "..LMM....MML..",
+           "...DLMMMMLD...",
+           ".....LWWL.....",
+           "......WW......",
+           "......LL......",
+           ".....LDDL.....",
+           "....L.DD.L....",
+           "......D.......",
+           ".....D........"], 0, 1)
+
+
+@glyph("fire.comet_fall")
+def _(g):
+    # a huge flaming meteor plunging at the ground, a fiery tail behind it
+    g.line([(1, 1), (8, 8)], 2.4, "L")
+    g.line([(2, 0), (8, 6)], 1.2, "M")
+    g.disc(9, 9, 3.6, "D")
+    g.disc(9, 9, 2.4, "M")
+    g.disc(9.5, 9.5, 1.2, "W")
+    g.rect(0, 13, 13, 13, "D")
+
+
+@glyph("lightning.sky_splitter")
+def _(g):
+    # a colossal bolt from the top edge to the ground, splitting it
+    g.line([(7, 0), (5, 4), (8, 6), (5, 10), (7, 13)], 2.6, "L")
+    g.line([(7, 0), (5, 4), (8, 6), (5, 10), (7, 13)], 1.0, "W")
+    g.art(["W....W", ".W..W."], 4, 12)
+
+
+@glyph("earth.titan_wall")
+def _(g):
+    # an enormous wall tipping over onto the ground, a small figure under it
+    g.poly([(1, 13), (4, 13), (13, 2), (10, 0)], "L")
+    g.line([(2, 12), (11, 1)], 1.0, "D")
+    g.rect(0, 13, 13, 13, "D")
+    g.figure(8, 7)
+
+
+@glyph("earth.earthen_moon")
+def _(g):
+    # a huge ball of rock above, chunks rising to it from the ground
+    g.disc(7, 5, 4.8, "L")
+    g.disc(6, 4, 2.0, "M")
+    g.disc(9, 7, 1.2, "D")
+    g.art(["D", ".", "D"], 2, 10)
+    g.art(["D", "."], 11, 11)
+    g.rect(0, 13, 13, 13, "D")
+
+
 @glyph("avatar.avatar_state")
 def _(g):
     # the bender blazing with light, the four elements pouring out

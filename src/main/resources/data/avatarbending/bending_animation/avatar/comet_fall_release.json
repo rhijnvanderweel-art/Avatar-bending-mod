@@ -1,0 +1,89 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Comet Fall released: the right arm finishes its pull down to the side with a last heave, then the avatar straightens.",
+  "length": 18,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 5,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [12, 0, 0]
+      },
+      {
+        "t": 4,
+        "rot": [16, 0, 0]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [18, 0, 0]
+      },
+      {
+        "t": 4,
+        "rot": [22, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-70, 0, 16]
+      },
+      {
+        "t": 4,
+        "rot": [12, 0, 12],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [20, 0, -20]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [-30, 0, 14]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [22, 0, -14]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

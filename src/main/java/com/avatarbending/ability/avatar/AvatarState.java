@@ -1,6 +1,9 @@
 package com.avatarbending.ability.avatar;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 
@@ -23,6 +26,9 @@ import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.RuntimeState;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.combat.FallGuard;
+import com.avatarbending.combat.Hover;
+import com.avatarbending.util.Motion;
+import com.avatarbending.world.Scheduler;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
@@ -36,11 +42,17 @@ import com.avatarbending.sound.BendingSounds;
  * and knockback, faster stamina, bigger effects, and no bloodbending can take hold of them. Ends by itself (with its
  * own sound and effect), or silently on death, respawn and an element change.
  * <p>
+ * While it lasts the avatar's fighting slots are the state's own giant moves ({@link AvatarMoves}, decision 109),
+ * and it opens with 20 seconds of floating in the four elements (decision 110).
+ * <p>
  * The end time is in the runtime state (game time, saved with the player), so it survives a relog; the public flag
  * that every client draws from is derived from it every tick.
  */
 public final class AvatarState {
 	public static final int COLOR = 0x7FD4FF;
+	/** Public visual flag while the avatar floats in the elements at the start of the state (decision 110). */
+	public static final String INTRO_VISUAL = "avatar.intro";
+	private static final Map<UUID, Long> INTRO_UNTIL = new HashMap<>();
 
 	private AvatarState() {
 	}
@@ -102,6 +114,8 @@ public final class AvatarState {
 		Fx.send(level, "avatar.state_start", center, Vec3.ZERO, (float) c.d("avatar.shockwaveRadius"), COLOR);
 		shockwave(p, c);
 		p.sendOverlayMessage(Component.translatable("message.avatarbending.avatar_state_start"));
+		AvatarMoves.reset(p); // all the state's power is there again (decision 109)
+		startIntro(p, c);
 		if (!debug) Achievements.fire(p, Achievements.AVATAR_STATE); // Glowing Eyes: survived certain death
 	}
 
@@ -117,9 +131,39 @@ public final class AvatarState {
 		}
 	}
 
+	/**
+	 * The first {@code avatar.introTicks} of the state (decision 110): the avatar rises a little and floats inside a
+	 * bubble of air, with a ring of water, a ring of fire and rocks circling them (drawn by every client from the
+	 * {@link #INTRO_VISUAL} flag), arms spread.
+	 */
+	private static void startIntro(ServerPlayer p, ConfigTree c) {
+		int ticks = c.i("avatar.introTicks");
+		if (ticks <= 0) return;
+		endIntro(p);
+		INTRO_UNTIL.put(p.getUUID(), p.level().getGameTime() + ticks);
+		Benders.setPublic(p, Benders.publicState(p).withVisual(INTRO_VISUAL, 1));
+		Motion.set(p, new Vec3(0, c.d("avatar.introLift"), 0));
+		Scheduler.later(8, () -> {
+			if (INTRO_UNTIL.containsKey(p.getUUID()) && p.isAlive()) Hover.start(p);
+		});
+		Scheduler.later(30, () -> {
+			if (INTRO_UNTIL.containsKey(p.getUUID()) && p.isAlive()) AnimationSync.play(p, "avatar/state_float");
+		});
+	}
+
+	/** The floating start ends (on time, or early when the avatar uses a state move). */
+	static void endIntro(ServerPlayer p) {
+		if (INTRO_UNTIL.remove(p.getUUID()) == null) return;
+		Benders.setPublic(p, Benders.publicState(p).withVisual(INTRO_VISUAL, 0));
+		if (Hover.hovering(p)) Hover.stop(p);
+		AnimationSync.stop(p, "full");
+		FallGuard.grant(p, 100);
+	}
+
 	/** Ends the state; {@code silent} skips the sound and effect (death, respawn, element change). */
 	public static void end(ServerPlayer p, boolean silent) {
 		RuntimeState r = Benders.runtime(p);
+		endIntro(p);
 		if (r.avatarStateUntil() == 0) return;
 		r.setAvatarStateUntil(0);
 		Benders.refreshPublic(p);
@@ -135,6 +179,8 @@ public final class AvatarState {
 	public static void tick(ServerPlayer p) {
 		RuntimeState r = Benders.runtime(p);
 		long until = r.avatarStateUntil();
+		Long intro = INTRO_UNTIL.get(p.getUUID());
+		if (intro != null && (until == 0 || p.level().getGameTime() >= intro)) endIntro(p);
 		if (until == 0) return;
 		if (Benders.data(p).element() != Element.AVATAR) {
 			end(p, true);
@@ -147,6 +193,7 @@ public final class AvatarState {
 
 	/** Death or respawn: the state is over without a show (the runtime state is copied to the new player). */
 	public static void reset(ServerPlayer p) {
+		INTRO_UNTIL.remove(p.getUUID());
 		Benders.runtime(p).setAvatarStateUntil(0);
 		Benders.refreshPublic(p);
 	}

@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "avatar.v_trident_thunder",
+      "volume": 1.0,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "lightning.v_thunder",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 10
+    },
+    {
+      "sound": "water.v_whirl",
+      "volume": 1.0,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 20
+    }
+  ]
+}

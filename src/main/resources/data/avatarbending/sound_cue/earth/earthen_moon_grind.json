@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.v_basalt",
+      "volume": 0.7,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_sand",
+      "volume": 0.6,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

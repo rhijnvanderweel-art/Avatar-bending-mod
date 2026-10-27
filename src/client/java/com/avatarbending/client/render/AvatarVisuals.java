@@ -20,7 +20,8 @@ import com.avatarbending.bender.PublicBenderState;
 /**
  * The Avatar State around its avatar, in world space (so it also shows in first person): the four elements as small
  * orbs circling the body (a wind ball, a fireball, a water drop and a stone), a slowly turning ring of light-blue
- * light at the waist, and, when the state begins, a sphere of light that bursts outwards with the shockwave.
+ * light at the waist, and, when the state begins, a sphere of light that bursts outwards with the shockwave. For the
+ * first 20 seconds the avatar floats in the four elements instead ({@link #intro}).
  */
 public final class AvatarVisuals {
 	private static final int GLOW = 0x7FD4FF;
@@ -49,6 +50,10 @@ public final class AvatarVisuals {
 		if (!pub.avatarState()) return;
 		float age = e.tickCount + pt;
 		Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ())).subtract(cam);
+		if (pub.visual(com.avatarbending.ability.avatar.AvatarState.INTRO_VISUAL) != 0) {
+			intro(pose, collector, e, at, age, self);
+			return;
+		}
 		// in first person the orbs circle lower and wider, below the view
 		float orbitY = e.getBbHeight() * (self ? 0.32f : 0.55f);
 		float orbitR = self ? 1.15f : 0.85f;
@@ -69,6 +74,61 @@ public final class AvatarVisuals {
 		pose.scale(s, 0.35f, s);
 		FireModels.glow(collector, WindModels.ring(), state(age), pose, WindModels.WIND_TEXTURE, GLOW, 0.45f + 0.1f * (float) Math.sin(age * 0.2f));
 		pose.popPose();
+	}
+
+	/**
+	 * The opening of the Avatar State (decision 110), as in the classic picture: the avatar floats inside a great
+	 * bubble of air, a ring of water circles them on a steep slant, a ring of fire blazes round their waist, and rocks
+	 * tumble around them. In first person everything is a little bigger and lower, so it frames the view.
+	 */
+	private static void intro(PoseStack pose, SubmitNodeCollector collector, LivingEntity e, Vec3 at, float age, boolean self) {
+		float cy = e.getBbHeight() * (self ? 0.45f : 0.55f);
+		EntityRenderState st = state(age);
+		// the bubble of air: a swirling translucent sphere
+		pose.pushPose();
+		pose.translate(at.x, at.y + cy, at.z);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 3f % 360f));
+		float bubble = (self ? 3.0f : 2.5f) / 0.5f;
+		pose.scale(bubble, bubble, bubble);
+		WindModels.submit(collector, WindModels.ball(), st, pose, 0x50FFFFFF);
+		pose.scale(1.03f, 1.03f, 1.03f);
+		FireModels.glow(collector, WindModels.ball(), st, pose, WindModels.WIND_TEXTURE, 0xE8F4FF, 0.18f);
+		pose.popPose();
+		// the ring of water on a steep slant, turning along itself
+		pose.pushPose();
+		pose.translate(at.x, at.y + cy, at.z);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(25f + age * 0.6f % 360f));
+		WindModels.rotate(pose, Axis.ZP.rotationDegrees(62f));
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 9f % 360f));
+		float ring = (self ? 2.6f : 2.2f) / 0.5f;
+		pose.scale(ring, 0.55f, ring);
+		WaterModels.water(collector, WindModels.ring(), st, pose, WindModels.FULL_BRIGHT, 0xF0FFFFFF);
+		pose.popPose();
+		// the ring of fire round the waist
+		pose.pushPose();
+		pose.translate(at.x, at.y + cy - 0.15f, at.z);
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(-8f));
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-age * 11f % 360f));
+		float fire = (self ? 3.1f : 2.7f) / 0.5f;
+		pose.scale(fire, 0.9f, fire);
+		FireModels.fire(collector, WindModels.ring(), st, pose, false, 0xF5FFFFFF);
+		pose.scale(1.08f, 1.6f, 1.08f);
+		FireModels.glow(collector, WindModels.ring(), st, pose, FireModels.FIRE, FireModels.glowColor(false), 0.6f);
+		pose.popPose();
+		// rocks tumbling around on a tilted orbit
+		for (int k = 0; k < 9; k++) {
+			double a = age * 0.05 + k * Math.PI * 2 / 9;
+			float r = (self ? 2.9f : 2.5f) + (k % 3) * 0.35f;
+			float y = (float) Math.sin(a + 1.1) * 1.1f;
+			pose.pushPose();
+			pose.translate(at.x + Math.cos(a) * r, at.y + cy + y, at.z + Math.sin(a) * r);
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(age * (5f + k) % 360f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 3f + k * 40f));
+			float size = 0.35f + (k % 4) * 0.12f;
+			pose.scale(size, size, size);
+			EarthModels.rock(collector, EarthModels.chunk(), st, pose, WindModels.FULL_BRIGHT);
+			pose.popPose();
+		}
 	}
 
 	/** One element orb: 0 air, 1 fire, 2 water, 3 earth. */

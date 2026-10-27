@@ -13,9 +13,15 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 
 import com.avatarbending.client.air.ScooterRide;
 
-/** Air Scooter: the view banks into turns and bobs with the ball (after vanilla's own hurt tilt). */
+/** Air Scooter: the view banks into turns and bobs with the ball (after vanilla's own hurt tilt). Cutscenes hide the hand. */
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
+	/** Avatar State cutscenes (decision 109): no hand in front of the camera while the camera flies around the player. */
+	@Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true)
+	private void avatarbending$noHandInCutscene(CallbackInfo ci) {
+		if (com.avatarbending.client.fx.Cinema.inCutscene()) ci.cancel();
+	}
+
 	@Inject(method = "bobHurt", at = @At("TAIL"))
 	private void avatarbending$scooterView(CameraRenderState cameraState, PoseStack poseStack, CallbackInfo ci) {
 		ScooterRide.applyView(poseStack, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));

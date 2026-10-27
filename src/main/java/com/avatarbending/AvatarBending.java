@@ -62,6 +62,7 @@ public class AvatarBending implements ModInitializer {
 		EarthAbilities.register();
 		WaterAbilities.register();
 		BloodAbilities.register();
+		com.avatarbending.ability.avatar.AvatarAbilities.register();
 		AvatarState.init();
 		Achievements.init();
 		ServerNetworking.register();

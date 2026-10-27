@@ -101,6 +101,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// Avatar State flash and edge glow, under the rest of the HUD
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("spirit"), SpiritHud::extract);
+		// cutscene bars and impact frames go over everything (decision 109)
+		HudElementRegistry.addLast(AvatarBending.id("cinema"), com.avatarbending.client.fx.Cinema::hud);
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
@@ -115,6 +117,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(AvatarClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(GliderClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(LocalRestraint::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.AvatarMovesClientFx::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
@@ -150,6 +153,13 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, IceSpikeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_BLOB, WaterBlobRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SPIRIT_FISH, SpiritFishRenderer::new);
+		// the Avatar State's giant moves (decision 109)
+		EntityRendererRegistry.register(ModEntities.MAELSTROM, com.avatarbending.client.render.MaelstromRenderer::new);
+		EntityRendererRegistry.register(ModEntities.TSUNAMI, com.avatarbending.client.render.TsunamiRenderer::new);
+		EntityRendererRegistry.register(ModEntities.PHOENIX, com.avatarbending.client.render.PhoenixRenderer::new);
+		EntityRendererRegistry.register(ModEntities.COMET, com.avatarbending.client.render.CometRenderer::new);
+		EntityRendererRegistry.register(ModEntities.TITAN_WALL, com.avatarbending.client.render.TitanWallRenderer::new);
+		EntityRendererRegistry.register(ModEntities.EARTHEN_MOON, com.avatarbending.client.render.EarthenMoonRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -190,6 +200,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EarthClientFx.register();
 		WaterClientFx.register();
 		AvatarClientFx.register();
+		com.avatarbending.client.fx.AvatarMovesClientFx.register();
 		SpiritClientFx.register();
 	}
 }

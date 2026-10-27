@@ -15,9 +15,11 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png` | 16x16 symbol of air.air_scooter (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png` | 16x16 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png` | 16x16 symbol of air.gale_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 16x16 symbol of air.gust (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png` | 16x16 symbol of air.light_step (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png` | 16x16 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 16x16 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png` | 16x16 symbol of air.staff_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 16x16 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast) |
@@ -26,17 +28,22 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png` | 16x16 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png` | 16x16 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png` | 16x16 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png` | 16x16 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png` | 16x16 symbol of blood.disarm (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png` | 16x16 symbol of blood.moon_call (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png` | 16x16 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png` | 16x16 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 16x16 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 16x16 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png` | 16x16 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 16x16 symbol of earth.grounded (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 16x16 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png` | 16x16 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png` | 16x16 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png` | 16x16 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 16x16 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png` | 16x16 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 16x16 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png` | 16x16 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 16x16 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 16x16 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
@@ -45,9 +52,11 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png` | 16x16 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 16x16 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 16x16 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png` | 16x16 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png` | 16x16 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 16x16 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 16x16 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 16x16 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png` | 16x16 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png` | 16x16 dark blue full-moon symbol of water.crashing_wave |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 16x16 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast) |
@@ -56,6 +65,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png` | 16x16 dark blue full-moon symbol of water.frost_barrage |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 16x16 symbol of water.icefall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png` | 16x16 dark blue full-moon symbol of water.icefall |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png` | 16x16 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png` | 16x16 symbol of water.tide_shield (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png` | 16x16 dark blue full-moon symbol of water.tide_shield |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png` | 16x16 symbol of water.water_bond (hotbar, skill tree, info panel, toast) |
@@ -194,6 +204,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft blue-white halo drawn additively around each glowing eye |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_streak.png` | 64x8 horizontal lens streak through each glowing eye |
 | `src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png` | 64x64 Avatar State eye glow on the player skin layout (emissive layer) |
 | `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
