@@ -557,3 +557,36 @@ Setup: creative world with cheats, a water bender with bloodbending (`/element @
 
 - The mannequin: `blood/puppet_master_start` (arms rise with clawed hands), then `blood/puppet_master_loop` (puppeteer jerks) for the whole possession; when you wake up, your player plays `blood/puppet_master_end` (arms fall, body sags).
 - The skin and name tag swap on the possessor (both in first-person spectating by B and in third person by C); the possessor is not drawn inside a mob.
+
+## Requests round 4 (Avatar State moves, eyes, opening)
+
+Setup: creative world with cheats, `/element @s avatar`, `/max @s`, choose slots in the skill tree so every element is in your hotbar (and get bloodbending or lightning for the sub slots), fighting mode on, `/bending debug avatarstate start`. Switch to survival for the damage checks. `/bending creative nocooldowns true` helps; `/bending debug avatarstate start` again refills the power.
+
+- [ ] **Opening**: on entering the state you rise a little and float for 20 s, arms spread, inside a bubble of air with a slanted spinning ring of water, a ring of fire at your waist and rocks circling. Using a move ends it early.
+- [ ] **Eyes**: look at yourself (F5) at night: bright white eyes with a soft blue glow around them and a thin streak of light, visible from far away in the dark.
+- [ ] **Hotbar**: every slot shows its state move; two pips above the medallion; a giant move empties both, a smaller one one; afterwards a minute of burn-out.
+- [ ] **Sky Maelstrom** (air 1-6): cutscene of you spinning up while the tornado forms; then you glide down safely. The tornado is huge, wanders, sucks in mobs (and nearby loose blocks with mobGriefing on), throws them out of the top. It never touches you.
+- [ ] **Gale Cannon** (air 7-9): cutscene of air streaming into your hands; then aim anywhere (up, down, diagonal) and press again: a beam 100 blocks long through blocks and shields, the screen shakes, impact frames.
+- [ ] **Ocean's Wrath** (water): a thunderstorm starts, lightning nearby, then the giant curling wave rises behind you and rolls forward past you, sweeping mobs along.
+- [ ] **Phoenix Dive** (fire 1-4): your view rides a firebird that follows your look; it explodes on a block or mob (or when you press again) with a pillar of fire from the sky; your body takes very little damage meanwhile.
+- [ ] **Comet Fall** (fire 5-8): cutscene of the struggling pull-down; a burning 50-block meteor falls where you looked; a crater 22 wide, fire on the rim, huge shake; afterwards a comet in the sky and stronger fire bending (noon variants).
+- [ ] **Sky Splitter** (lightning): an instant giant bolt where you look, crater, thunder.
+- [ ] **Titan Wall** (earth 1-3): a huge wall rises in front of you, you cannot be hurt meanwhile; it topples forward and slams down. A mob or player in front cannot get out of the area until it lands.
+- [ ] **Earthen Moon** (earth 4-8): the ground around you tears up into a growing ball above you for 25 s, mobs nearby get sucked into it; then it smashes where you look; armour loses lots of durability; crater.
+- [ ] **Blood Frenzy** (bloodbending 1): look at another player: all mobs around them, cows and pigs too, attack them for 30 s.
+- [ ] **Moon Call** (bloodbending 2): a big full moon appears in the sky; a water bender gets full-moon abilities and bloodbending by day; use again: it disappears.
+- [ ] With `/gamerule mobGriefing false`: no blocks change, everything else works.
+
+**2 players**
+
+- [ ] B watches A's moves: B never sees A's cutscenes, but feels the shakes and impact frames close to the big impacts, and sees the tornado, wave, phoenix, meteor, wall and ball.
+- [ ] A uses Blood Frenzy on B: the mobs around B attack B, not A.
+- [ ] A uses Moon Call: B (a water bender) gets full-moon variants; A uses it again: gone for B too.
+- [ ] A uses Comet Fall: B (a fire bender) bends with the noon variants until the comet fades.
+- [ ] B stands in front of A's Titan Wall: B cannot leave the area until it lands.
+- [ ] B sees A's eyes glowing and A's floating opening with the four elements.
+
+**Animation review**
+
+- `avatar/state_float` (arms spread, legs trailing), `avatar/comet_fall_call` (arm up, then the jerking pull-down with bending knees), `avatar/gale_cannon_charge` / `_aim` / `_fire` (cupped hands at the hip, push forward, recoil), `avatar/sky_maelstrom_rise` (arms flung wide, rising), `avatar/titan_wall_raise` / `_push`, `avatar/earthen_moon_raise` / `_raise_loop` / `_throw`, `avatar/oceans_wrath_call` / `_release`, `avatar/phoenix_cast` / `phoenix_end`, `avatar/sky_splitter`, `avatar/blood_frenzy`, `avatar/moon_call`.
+- Cutscene camera paths: Sky Maelstrom (circling below to above), Gale Cannon (close on the hands, pulling back), Comet Fall (low hero shot, then up to the sky).

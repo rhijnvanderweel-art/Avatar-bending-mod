@@ -621,3 +621,45 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - A possessed player's body is played by your own player (with their skin and name) while they spectate; their own player entity is hidden. This is what makes "everything a normal player can do" work without special cases.
 - Health and hunger belong to the body: your own health is kept aside and only your left-behind body's hits count against it.
 - Puppet Master's cooldown for players is 60 s (`possessCooldown`), longer than Hama's.
+
+## Requests round 4 (Avatar State moves, eyes, elemental opening)
+
+**Done**
+
+- **Avatar State moves** (decision 109): while the Avatar State lasts every fighting slot turns into a giant move picked by the number of the ability in it: air 1-6 **Sky Maelstrom**, air 7-9 **Gale Cannon**, water **Ocean's Wrath**, fire 1-4 **Phoenix Dive**, fire 5-8 **Comet Fall**, earth 1-3 **Titan Wall**, earth 4-8 **Earthen Moon**, bloodbending 1 **Blood Frenzy**, bloodbending 2 **Moon Call**, lightning **Sky Splitter** (names chosen by us). The hotbar shows the moves while the state lasts, with pips for the power left.
+- **Power and burn-out**: each Avatar State has 2 power. Sky Maelstrom, Ocean's Wrath, Comet Fall, Titan Wall and Earthen Moon take both (one per state); the rest take one (two per state). When it is spent you burn out for a minute after the last move.
+- **Sky Maelstrom**: cutscene (only for you) of you spinning up into the sky while the tornado forms around you; then you glide down. The tornado is 100 blocks high and up to 38 wide, roams for 20 s, pulls in creatures from 42 blocks away, spins and hurts them every tick, carries them up and flings them out to fall. It tears loose blocks out near its foot (they circle and fall again as blocks). It never touches you.
+- **Gale Cannon**: cutscene (zooming out while every stream of air rushes into your hands), then aim and press again: an almost instant beam 100 blocks long in any direction, through every shield and block, tearing out the blocks along it. The screen shakes for everyone around, with impact frames.
+- **Ocean's Wrath**: it starts to thunder (a real storm for 2 minutes, lightning flashes around you), then 50 blocks behind you a tsunami 200 high and 120 wide rises and rolls forward for 11 s, sweeping creatures along and tearing out plants and leaves. **New model**: one curved sheet of water with a crest curling over into a hanging lip, a hollow face below it, foam on the crest, travelling swells and water climbing up its face.
+- **Blood Frenzy**: look at a player: every mob within 48 blocks of them hunts them for 30 s, hostile or not (cows, pigs and villagers are driven at them and ram them; zombies, skeletons, golems, withers and dragons use their own attacks).
+- **Moon Call**: summons the full moon into this world's sky for 5 minutes (drawn in the sky for everyone): every water bender bends as under the full moon, bloodbending works. Use it again to send it away (free).
+- **Phoenix Dive**: you fly a phoenix of fire through its own eyes (it follows where you look) while your body stands still with 80 % less damage; it explodes on impact (or when you press again): fire ball, a pillar of fire from the sky, a crater, shake and impact frames.
+- **Comet Fall**: the target is where you look when you use it. Cutscene of you raising a burning hand and dragging it down, straining. A meteor 50 blocks across falls from 180 blocks up, burning through the air with a fire tail, and strikes: heavy damage within 40 blocks even without a direct hit, a crater 22 blocks wide ringed with fire, huge shake and impact frames, and for 5 minutes the comet burns in the sky and empowers every fire bender (noon variants, +15 % fire damage).
+- **Sky Splitter**: a colossal bolt instantly where you look (150 blocks), through every shield, with a crater, thunder, flashes, shake and impact frames.
+- **Titan Wall**: a wall 40 wide and 200 high tears out of the ground in front of you (you cannot be hurt while it rises), then topples forward and slams flat on everything in its path; whoever is in that area while it rises and falls cannot leave it, not even over the edge.
+- **Earthen Moon**: for 25 s you rip real ground blocks up into a ball 50 blocks across high above you, sweeping nearby creatures up into it; then it flies to where you look and smashes down: crushing damage (most to those directly under it and those carried in it), 200 durability off all worn gear, a giant crater.
+- **Cutscenes, screen shake, impact frames** (new client systems): cutscenes move only the caster's camera (black bars, no hand); shakes and impact frames reach everyone within the move's range.
+- **Avatar State eyes** (decision 110): much brighter, as if through a shader: white-hot eyes with a blue rim, a soft blue bloom around each eye and a thin light streak through it, glowing in the dark.
+- **Avatar State opening** (decision 110): for the first 20 s you float with your arms spread inside a bubble of air, with a slanted ring of water, a ring of fire around your waist and rocks circling you. Using a state move ends the float.
+- **CI**: the gameplay test casts all ten moves through NPC casters at a target golem (in the Spirit World arena, where no blocks change) and checks that they end and leave nothing behind.
+
+**Animations** (19 new, all hand-written keyframes in `bending_animation/avatar/`): `sky_splitter`, `gale_cannon_charge` / `_aim` / `_fire`, `blood_frenzy`, `moon_call`, `oceans_wrath_call` / `_release`, `sky_maelstrom_rise` / `_release`, `phoenix_cast` / `phoenix_end`, `comet_fall_call` / `_release`, `titan_wall_raise` / `_push`, `earthen_moon_raise` / `_raise_loop` / `_throw`, `state_float`. Checked offline with `pose_preview.py` (the float and the comet pull); implemented, not visually verified.
+
+**Sounds**: 20 new cues for the moves, layered from existing mod sounds and new vanilla layers (ravager roar pitched down, warden sonic boom, channeling thunder, big splash, ghast fireball); implemented, not heard.
+
+**Not done / known issues**
+
+- Never played in a client: the cutscene camera paths, the phoenix camera, the shake strength, the impact frames, the eye bloom and the opening look are all untested in a real game. Their numbers are in the config.
+- The tsunami does not leave water behind and does not flood; it breaks soft blocks only.
+- Earthen Moon's ball is drawn from rock chunks tinted with the colour of the ground it was torn from, not from the real block textures.
+- A crater from Comet Fall or Earthen Moon is carved over several seconds (the block change budget per tick); with `mobGriefing` off nothing is carved.
+- The comet's empowerment and the summoned moon are not saved: a server restart ends them.
+- Mob possession fixes (hand and skin inside a possessed mob, leftover drops) are parked at the owner's request.
+
+**Deviations**
+
+- "Air 1-6 / 6+" and "earth 1-3 / 3+" overlap at 6 and 3: we read them as 1-6 / 7-9 and 1-3 / 4-8.
+- Titan Wall is 40 wide and 200 tall (we read "40 x 200" that way); it falls forward over a 200-block-long strip.
+- The power rule: giant moves (whole budget) and smaller moves (half) instead of an exact "two per state".
+- Sky Maelstrom: the avatar rises 24 blocks (not to the tornado's full 100) and glides down; the tornado then roams on its own.
+- Moon Call lasts 5 minutes at most (also if the Avatar State ends first), so a moon can never hang in the sky forever.

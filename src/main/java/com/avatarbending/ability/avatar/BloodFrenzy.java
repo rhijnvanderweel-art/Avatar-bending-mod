@@ -82,7 +82,7 @@ final class BloodFrenzy extends AvatarMove {
 			}
 			double radius = c.d("radius");
 			List<Mob> mobs = f.level.getEntitiesOfClass(Mob.class, new AABB(victim.blockPosition()).inflate(radius),
-					m -> m.isAlive() && m != victim && m.distanceTo(victim) <= radius);
+					m -> m.isAlive() && m.distanceTo(victim) <= radius);
 			for (Mob mob : mobs) drive(mob, victim, c, now);
 			if (now % 20 == 0) {
 				for (Mob mob : mobs) {
@@ -116,7 +116,7 @@ final class BloodFrenzy extends AvatarMove {
 				? (float) Math.max(c.d("attackDamage"), mob.getAttributeValue(Attributes.ATTACK_DAMAGE)) : c.f("attackDamage");
 		if (victim.hurtServer((ServerLevel) victim.level(), victim.level().damageSources().mobAttack(mob), damage)) {
 			Vec3 push = victim.position().subtract(mob.position());
-			if (push.lengthSqr() > 1e-4) victim.knockback(0.4, -push.x, -push.z);
+			if (push.lengthSqr() > 1e-4) com.avatarbending.util.Motion.add(victim, push.normalize().scale(0.4).add(0, 0.2, 0));
 		}
 	}
 

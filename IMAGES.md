@@ -21,6 +21,8 @@ The images live in `reference/img-N.jpeg` (moved from the uploaded `Img. #N.jpeg
 | 15 | `reference/img-15.jpeg` | Northern Water Tribe architecture: a stepped, tiered ice-white temple with a moon/wave emblem at the top, wide central stairs, carved ice pillars along a waterfall ledge, an arched ice bridge with stairs, all in front of huge ice walls. | Buildings, Northern Water Tribe (main building, walls) |
 | 16 | `reference/img-16.jpeg` | A small hillside village of wooden houses with red/brown tiled roofs on dirt terraces, one larger house set apart up the hill. | Buildings, Hama's village (Hama's house is the one set apart) |
 | 17 | `reference/img-17.jpeg` | The two koi spirits seen from above swirling around each other: a dark purple-brown fish with a white eye-spot (La, the ocean) and a glowing white fish with a dark eye-spot (Tui, the moon), both with long flowing translucent fins. | Buildings, spirit oasis fish (Tui and La) and their glowing see-through spirit versions in the Spirit World |
+| 18 | `reference/img-18.png` | A blocky character in a dark forest with two brilliant white glowing eyes that bloom into the surroundings, as if rendered with a shader. The owner wants the Avatar State eyes this bright, but blue. | Avatar State eyes (decision 110) |
+| 19 | `reference/img-19.jpg` | Aang in the Avatar State floating with arms spread inside a translucent bubble of air, a ring of water circling him on a slant, a ring of fire across his waist and rocks orbiting him. | Avatar State opening (decision 110) |
 
 ## Notes for implementation
 
