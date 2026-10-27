@@ -63,7 +63,11 @@ final class OceansWrath extends AvatarMove {
 			raise(c);
 			return;
 		}
-		if (wave.isRemoved()) finish(EndReason.FINISHED);
+		// on its own clock too: a wave that rolled into ground nobody keeps loaded stops ticking and would never end
+		if (wave.isRemoved() || age > call + c.i("durationTicks") + 5) {
+			if (!wave.isRemoved()) wave.discard();
+			finish(EndReason.FINISHED);
+		}
 	}
 
 	private void raise(ConfigTree.Section c) {

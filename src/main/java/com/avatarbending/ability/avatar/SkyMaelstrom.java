@@ -77,7 +77,11 @@ final class SkyMaelstrom extends AvatarMove {
 			fired(true);
 			startCooldown();
 		}
-		if (tornado.isRemoved()) finish(EndReason.FINISHED);
+		// on its own clock too: a tornado that wandered into ground nobody keeps loaded stops ticking and would never end
+		if (tornado.isRemoved() || age > rise + c.i("durationTicks") + 5) {
+			if (!tornado.isRemoved()) tornado.discard();
+			finish(EndReason.FINISHED);
+		}
 	}
 
 	@Override
