@@ -27,12 +27,13 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 
 All 12 planned phases and four request rounds after them are finished.
 
-**Current state**: requests round 4 is done (the Avatar State moves with power budget, cutscenes, screen shake and
-impact frames; brighter eyes; the elemental opening float; decisions 109–110). Round 3's mob-possession fixes (own
-hand and skin showing inside a possessed mob, leftover drops) are parked at the owner's request. The last code commit
-is `1362886`; CI run #198 passed on it: build, smoke test, world test and gameplay test (all ten state moves cast).
-The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40475320278/artifacts/12720965245
+**Current state**: requests round 5 is done (`/bending creative avatarstate` endless state for testing; the Avatar
+State eyes redone as soft premultiplied blooms; no freeze, lift or float at the start; no orbs or light ring during
+the state; a clear first-person view in the opening; decisions 111–112). Round 3's mob-possession fixes (own hand and
+skin showing inside a possessed mob, leftover drops) are parked at the owner's request. The last code commit is
+`4bd2ebe`; CI run #202 passed on it: build, smoke test, world test and gameplay test (all ten state moves cast). The
+jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40528756419/artifacts/12745670404
 
 **The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
 and sounds are generated placeholders.
