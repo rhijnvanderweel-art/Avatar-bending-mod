@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 265 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the 106 numbered design decisions.
+`PLAN.md` §18 has the numbered design decisions (110 so far).
 
 ## The project
 
@@ -13,7 +13,7 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 `rhijnvanderweel-art/avatar-mod-pictures`).
 
 - Elements: air, water, fire and earth, plus the Avatar.
-- Sub-bending: lightning and bloodbending (a player's Puppet Master possesses the target, `ability/blood/Possession`). Full-moon and noon variants. The Avatar State.
+- Sub-bending: lightning and bloodbending (a player's Puppet Master possesses the target, `ability/blood/Possession`). Full-moon and noon variants. The Avatar State, with its own ten giant moves (`ability/avatar/AvatarMoves`).
 - NPCs:
   - Hostile benders.
   - Hama: she waterbends and bloodbends (the old Puppet Master hold), and drops the key to her locked chest when
@@ -25,13 +25,14 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 - Meditation and a small Spirit World with Tui and La.
 - 24 achievements.
 
-All 12 planned phases and three request rounds after them are finished.
+All 12 planned phases and four request rounds after them are finished.
 
-**Current state**: requests round 3 is done (Puppet Master possession for players, bending-only NPC loot,
-`/bending creative` testing switches; decisions 107–108). The last code commit is `faf1e95` (fix: possession ended on its first tick); CI run #188
-passed on it: build, smoke test, world test (now with possession checks) and gameplay test. The jar is the
-`avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40075978002/artifacts/12553281975
+**Current state**: requests round 4 is done (the Avatar State moves with power budget, cutscenes, screen shake and
+impact frames; brighter eyes; the elemental opening float; decisions 109–110). Round 3's mob-possession fixes (own
+hand and skin showing inside a possessed mob, leftover drops) are parked at the owner's request. The last code commit
+is `1362886`; CI run #198 passed on it: build, smoke test, world test and gameplay test (all ten state moves cast).
+The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40475320278/artifacts/12720965245
 
 **The mod has never been run in a game client.** Nobody has seen an animation or effect, or heard a sound. All art
 and sounds are generated placeholders.

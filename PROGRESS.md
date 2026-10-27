@@ -641,7 +641,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Cutscenes, screen shake, impact frames** (new client systems): cutscenes move only the caster's camera (black bars, no hand); shakes and impact frames reach everyone within the move's range.
 - **Avatar State eyes** (decision 110): much brighter, as if through a shader: white-hot eyes with a blue rim, a soft blue bloom around each eye and a thin light streak through it, glowing in the dark.
 - **Avatar State opening** (decision 110): for the first 20 s you float with your arms spread inside a bubble of air, with a slanted ring of water, a ring of fire around your waist and rocks circling you. Using a state move ends the float.
-- **CI**: the gameplay test casts all ten moves through NPC casters at a target golem (in the Spirit World arena, where no blocks change) and checks that they end and leave nothing behind.
+- **CI**: the gameplay test casts all ten moves through NPC casters at a target golem (in the Spirit World arena, where no blocks change) and checks that they end and leave nothing behind. The NPC fight part of the test now waits until every arena's chunk really ticks before its 30 s start (an NPC in a late chunk stood idle once and failed the run).
 
 **Animations** (19 new, all hand-written keyframes in `bending_animation/avatar/`): `sky_splitter`, `gale_cannon_charge` / `_aim` / `_fire`, `blood_frenzy`, `moon_call`, `oceans_wrath_call` / `_release`, `sky_maelstrom_rise` / `_release`, `phoenix_cast` / `phoenix_end`, `comet_fall_call` / `_release`, `titan_wall_raise` / `_push`, `earthen_moon_raise` / `_raise_loop` / `_throw`, `state_float`. Checked offline with `pose_preview.py` (the float and the comet pull); implemented, not visually verified.
 

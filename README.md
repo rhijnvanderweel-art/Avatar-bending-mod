@@ -129,7 +129,24 @@ Earth raised by bending is temporary: it goes back when you let go, and it canno
 
 The Avatar builds a path through all four elements in the skill tree: slot 1 decides the **main element** (its abilities deal more damage and only its passive applies), and slots 2–7 are permanent choices between abilities of the other elements. The Avatar owns the advantage of its main element (the moon for water, the sun for fire) and, once the main element is chosen, can learn **one** extra advantage.
 
-**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, glowing eyes, a shockwave, stronger and brighter bending for three minutes. It then needs five Minecraft days to recover.
+**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, blazing blue eyes, a shockwave, stronger and brighter bending for three minutes. For the first 20 seconds the Avatar floats inside a bubble of air with rings of water and fire and circling rocks. It then needs five Minecraft days to recover.
+
+**Avatar State moves**: while the state lasts, every hotbar slot turns into a giant move, decided by the number of the ability in it:
+
+| Slot's ability | Becomes | What it does |
+|---|---|---|
+| Air 1-6 | **Sky Maelstrom** | You spin up into the sky (a cutscene) while a tornado 100 blocks high forms; it roams, sucks in creatures and loose blocks, hurts them every moment and flings them from the top. It never touches you. |
+| Air 7-9 | **Gale Cannon** | The air streams into your hands (a cutscene); aim anywhere and press again: an instant 100-block beam through every shield and block. |
+| Water | **Ocean's Wrath** | A thunderstorm breaks, then a tsunami 200 blocks high rises behind you and rolls forward over everything. |
+| Fire 1-4 | **Phoenix Dive** | Fly a phoenix of fire through its own eyes; it explodes where it strikes, with a pillar of fire from the sky. Your body takes 80 % less damage meanwhile. |
+| Fire 5-8 | **Comet Fall** | Drag a burning meteor 50 blocks across down from the sky (a cutscene) onto where you looked: a giant crater, and for five minutes every firebender burns as at noon. |
+| Earth 1-3 | **Titan Wall** | A wall 40 wide and 200 high rises (you cannot be hurt meanwhile) and topples onto everything in front; nobody in its path can get out. |
+| Earth 4-8 | **Earthen Moon** | For 25 seconds you tear the ground up into a ball 50 blocks across above you (creatures get swept up into it), then hurl it where you look: crushing damage, ruined armour, a giant crater. |
+| Bloodbending 1 | **Blood Frenzy** | Every creature around the player you look at turns on them for 30 seconds. |
+| Bloodbending 2 | **Moon Call** | Calls the full moon into the sky for every waterbender, day or night; use again to send it away. |
+| Lightning | **Sky Splitter** | A colossal bolt strikes where you look, instantly, leaving a crater. |
+
+Each Avatar State has power for one giant move (Sky Maelstrom, Ocean's Wrath, Comet Fall, Titan Wall, Earthen Moon) or two smaller ones (pips above the medallion); once it is used up you are burned out for a minute. Big impacts shake the screen of everyone nearby and flash impact frames.
 
 ---
 
