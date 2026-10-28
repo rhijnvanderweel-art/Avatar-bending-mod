@@ -161,6 +161,13 @@ public final class FightingHud {
 			g.fill(ix + 8, iy + 8, ix + 17, iy + 17, 0xFF0F0E13);
 			Ui.sprite(g, Sprites.ability(defs[1]), ix + 9, iy + 9, 8, 8);
 		}
+		// full power (decision 115): water slots glow moon-white at full moon, Inferno Blast glows gold at high noon
+		boolean moon = pub.visual(com.avatarbending.bender.Passives.MOONLIT) != 0 && main.element() == Element.WATER && !main.isSub()
+				&& !Abilities.isAvatarMove(main);
+		boolean sun = pub.visual(com.avatarbending.bender.Passives.SUNLIT) != 0 && main == Abilities.INFERNO_BLAST;
+		if (moon || sun) {
+			Ui.sprite(g, Sprites.ACTIVE_GLOW, cx + 1, y0 + 2, 18, 18, Ui.alpha(moon ? 0xCFE4FF : 0xFFC23A, 0.35f + 0.4f * Ui.pulse(1600)));
+		}
 		// active toggle / running hold
 		boolean running = pub.visual(main.id()) != 0 || (defs[1] != null && pub.visual(defs[1].id()) != 0);
 		if (running) {

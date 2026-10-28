@@ -258,6 +258,14 @@ for reason, text in [
 L["toast.avatarbending.unlock.title"] = "Ability unlocked!"
 L["toast.avatarbending.avatar_slot.title"] = "Avatar slot available!"
 L["toast.avatarbending.avatar_slot.body"] = "Choose slot %s in the skill tree"
+L["toast.avatarbending.full_moon.title"] = "Full moon!"
+L["toast.avatarbending.full_moon.body"] = "Your waterbending is at full power"
+L["toast.avatarbending.high_noon.title"] = "High noon!"
+L["toast.avatarbending.high_noon.body"] = "Inferno Blast is at full power"
+L["toast.avatarbending.blue_fire.title"] = "Blue fire!"
+L["toast.avatarbending.blue_fire.body"] = "Your flames burn blue: a rare gift"
+L["message.avatarbending.blue_fire"] = "Your fire burns blue! Only a few firebenders are born with it. (You can give it up in the skill tree's Settings tab, but it never comes back.)"
+L["message.avatarbending.blue_fire_refused"] = "Your flames turn orange again. Blue fire is gone, and it will never return."
 L["screen.avatarbending.element_select.title"] = "Choose your element"
 L["screen.avatarbending.element_select.prompt"] = "Pick an element to read about it. Your choice is for good."
 L["screen.avatarbending.element_select.confirm"] = "Become %s"
@@ -345,6 +353,12 @@ L["screen.avatarbending.settings.cooldown_seconds"] = "Cooldown seconds in the h
 L["screen.avatarbending.settings.on"] = "On"
 L["screen.avatarbending.settings.off"] = "Off"
 L["screen.avatarbending.settings.saved"] = "Saved to config/avatarbending.json"
+L["screen.avatarbending.settings.hotbar_scheme"] = "Fighting hotbar: %s"
+L["screen.avatarbending.settings.hotbar_scheme.keys"] = "number keys"
+L["screen.avatarbending.settings.hotbar_scheme.scroll"] = "scroll + right click"
+L["screen.avatarbending.settings.blue_fire"] = "Give up blue fire"
+L["screen.avatarbending.settings.blue_fire_confirm"] = "Click again: gone for good!"
+L["screen.avatarbending.settings.blue_fire_hint"] = "Blue fire never comes back once given up."
 L["options.avatarbending.volume"] = "Avatar Bending"
 
 # ------------------------------------------------------------------ hostile benders (phase 9)
@@ -578,7 +592,7 @@ for key, text in [
 ]:
     L["npc.avatarbending." + key] = text
 
-# ------------------------------------------------------------------ achievements (24)
+# ------------------------------------------------------------------ achievements (27)
 ACHIEVEMENTS = [
     ("choose_your_path", "Choose Your Path", "Pick the element you were born to bend."),
     ("fighting_stance", "Fighting Stance", "Feet apart, hands up. Enter fighting mode."),
@@ -604,6 +618,9 @@ ACHIEVEMENTS = [
     ("true_blue", "True Blue", "Be born with blue fire, like a certain princess."),
     ("lightning_obeys", "Lightning Obeys", "Learn to bend lightning."),
     ("strings_attached", "Strings Attached", "Use Puppet Master on a mob."),
+    ("ungrateful_with_a_blessing", "Ungrateful with a Blessing", "Give up your blue fire. It is never coming back."),
+    ("full_potential", "Full Potential", "Learn the full potential of an element for the Avatar State."),
+    ("the_avatar_whole", "The Avatar, Whole", "Learn the full potential of all four elements."),
 ]
 for aid, title, desc in ACHIEVEMENTS:
     L[f"advancements.avatarbending.{aid}.title"] = title

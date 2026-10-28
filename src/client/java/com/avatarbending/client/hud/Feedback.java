@@ -31,6 +31,10 @@ public final class Feedback {
 	}
 
 	public static void onUnlock(String kind, String id) {
+		if (kind.equals("power") || kind.equals("notice")) {
+			notice(id);
+			return;
+		}
 		ClientSounds.ui("ui.unlock");
 		ClientSounds.ui("ui.unlock_level");
 		UnlockToast toast;
@@ -45,6 +49,26 @@ public final class Feedback {
 					def == null ? Element.AVATAR.color() : def.element().color());
 		}
 		Minecraft.getInstance().gui.toastManager().addToast(toast);
+	}
+
+	/**
+	 * A one-off notice with its own toast and sound (decision 115): {@code full_moon} and {@code high_noon} when a
+	 * bender's abilities reach full power, {@code blue_fire} when a new fire bender's flames turn out blue.
+	 */
+	private static void notice(String id) {
+		Element icon = switch (id) {
+			case "full_moon" -> Element.WATER;
+			default -> Element.FIRE;
+		};
+		int accent = switch (id) {
+			case "full_moon" -> 0xBFD8FF;
+			case "high_noon" -> 0xFFC23A;
+			default -> 0x3F8CF0;
+		};
+		ClientSounds.ui("status." + id);
+		ClientSounds.ui("ui.unlock_level", 0.8f);
+		Minecraft.getInstance().gui.toastManager().addToast(new UnlockToast(Component.translatable("toast.avatarbending." + id + ".title"),
+				Component.translatable("toast.avatarbending." + id + ".body"), Sprites.elementSmall(icon), accent));
 	}
 
 	public static void onStaminaChanged(float before, float now, float max) {

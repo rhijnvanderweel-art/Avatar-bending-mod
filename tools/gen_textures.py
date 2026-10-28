@@ -292,6 +292,38 @@ def _a24(c):
     c.rect(6.5, 12, 9.5, 15, hexc("#3f7d32"))
 
 
+@ach("ungrateful_with_a_blessing")
+def _a25(c):
+    # a blue flame snuffed out: smoke curling from a dark wick, a crossed-out blue ember beside it
+    _flame(c, 6, 15, 1.5, 4.5, hexc("#1f5fd6"), hexc("#4fb3ff"), hexc("#d6f3ff"))
+    c.line(c.spiral_points(11.5, 5, 0.4, 3.2, 1.0), hexc("#8a8a96"), 1.0)
+    c.line([(2, 14), (13.5, 2.5)], hexc("#e8e2d0"), 1.4)
+    c.line([(2.6, 14.6), (14, 3)], hexc("#5a5a66"), 0.6)
+
+
+@ach("full_potential")
+def _a26(c):
+    # glowing eyes inside a ring of the four elements
+    for el, a0 in [("air", -90), ("fire", 0), ("earth", 90), ("water", 180)]:
+        c.line(c.arc_points(8, 8, 6.6, a0 + 6, a0 + 84, 12), P(el, "main"), 1.6)
+    c.rect(3.5, 6.2, 12.5, 9.8, hexc("#d9a46c"))
+    c.rect(4.5, 7, 7, 9, hexc("#9fe7ff"))
+    c.rect(9, 7, 11.5, 9, hexc("#9fe7ff"))
+    c.rect(5.2, 7.5, 6.3, 8.5, hexc("#ffffff"))
+    c.rect(9.7, 7.5, 10.8, 8.5, hexc("#ffffff"))
+
+
+@ach("the_avatar_whole")
+def _a27(c):
+    # four element orbs around a bright figure with an arrow on the forehead
+    for el, (x, y) in {"air": (8, 2.4), "fire": (13.6, 8), "earth": (8, 13.6), "water": (2.4, 8)}.items():
+        c.ellipse(x - 2, y - 2, x + 2, y + 2, fill=P(el, "main"))
+        c.ellipse(x - 0.9, y - 0.9, x + 0.9, y + 0.9, fill=P(el, "light"))
+    c.ellipse(5.2, 5.2, 10.8, 10.8, fill=hexc("#22304f"))
+    c.ellipse(6.4, 6.4, 9.6, 9.6, fill=hexc("#9fe7ff"))
+    c.poly([(8, 5.6), (9.1, 7.4), (6.9, 7.4)], fill=hexc("#ffffff"))
+
+
 def gen_achievement_icons() -> None:
     for name, fn in ACH.items():
         path = TEX / f"item/achievement/{name}.png"

@@ -62,6 +62,10 @@ ACHIEVEMENTS: "OrderedDict[str, tuple]" = OrderedDict([
     ("lightning_obeys", ("ancient_knowledge", CHALLENGE, False, 5, {"learn": bending("lightning_learned")})),
     ("strings_attached", ("ancient_knowledge", GOAL, False, 7, {"puppet": bending("puppet_mob")})),
     ("a_fair_trade", ("beyond_the_veil", CHALLENGE, True, 11, {"trade": bending("fair_trade")})),
+    # round 8 (decision 115)
+    ("ungrateful_with_a_blessing", ("true_blue", CHALLENGE, True, 11, {"refuse": bending("blue_fire_refused")})),
+    ("full_potential", ("glowing_eyes", GOAL, False, 11, {"one": bending("full_potential", 1)})),
+    ("the_avatar_whole", ("full_potential", CHALLENGE, False, 11, {"four": bending("full_potential", 4)})),
 ])
 
 

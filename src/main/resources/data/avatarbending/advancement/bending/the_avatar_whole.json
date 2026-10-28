@@ -1,0 +1,37 @@
+{
+  "parent": "avatarbending:bending/full_potential",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_avatar_whole"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_avatar_whole.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_avatar_whole.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "four": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "full_potential",
+        "min": 4
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

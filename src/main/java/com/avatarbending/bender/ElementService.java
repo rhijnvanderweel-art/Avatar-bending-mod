@@ -8,6 +8,8 @@ import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.net.Payloads;
+import com.avatarbending.net.ServerNet;
 
 /** Choosing and assigning elements (selection screen, /element, /max). */
 public final class ElementService {
@@ -41,7 +43,8 @@ public final class ElementService {
 		for (int slot = 1; slot <= BenderData.SLOTS; slot++) d.setStat("avatar_slot_notified_" + slot, 0);
 		boolean blue = false;
 		if (element == Element.FIRE) {
-			blue = player.getRandom().nextDouble() < BendingConfig.get().d("fire.blueFireChance");
+			// given up once, blue fire never comes back (decision 115)
+			blue = d.stat(PlayerSettings.BLUE_FIRE_REFUSED) == 0 && player.getRandom().nextDouble() < BendingConfig.get().d("fire.blueFireChance");
 			d.setBlueFire(blue);
 		}
 		Progression.checkUnlocks(player, false);
@@ -50,7 +53,14 @@ public final class ElementService {
 
 		Achievements.fire(player, Achievements.CHOOSE_ELEMENT);
 		if (element == Element.AVATAR) Achievements.fire(player, Achievements.CHOOSE_AVATAR);
-		if (blue) Achievements.fire(player, Achievements.BLUE_FIRE);
+		if (blue) announceBlueFire(player);
+	}
+
+	/** The rare blue flame: a toast, a sound and a chat line that says how to give it up (decision 115). */
+	private static void announceBlueFire(ServerPlayer player) {
+		Achievements.fire(player, Achievements.BLUE_FIRE);
+		ServerNet.send(player, new Payloads.Unlock("notice", "blue_fire"));
+		player.sendSystemMessage(Component.translatable("message.avatarbending.blue_fire"));
 	}
 
 	/** Forces blue fire on or off for a fire bender (debug). */
@@ -59,7 +69,7 @@ public final class ElementService {
 		d.setBlueFire(blue);
 		Benders.syncData(player);
 		Benders.refreshPublic(player);
-		if (blue) Achievements.fire(player, Achievements.BLUE_FIRE);
+		if (blue) announceBlueFire(player);
 	}
 
 	/**

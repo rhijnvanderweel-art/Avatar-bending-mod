@@ -4,17 +4,27 @@ import java.util.List;
 
 import com.google.gson.JsonPrimitive;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
+import com.avatarbending.bender.BenderData;
+import com.avatarbending.bender.PlayerSettings;
+import com.avatarbending.client.ClientState;
 import com.avatarbending.client.gui.Sprites;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.sound.BendingVolume;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.net.Payloads;
 
-/** Client settings from the {@code client} section of the config: mod volume, effect quality and HUD labels. */
+/**
+ * Settings: mod volume, effect quality and HUD labels from the {@code client} section of the config, plus two that
+ * the server keeps per player (decision 115): the fighting hotbar's control scheme, and giving up blue fire for good
+ * (a second click confirms; it never comes back).
+ */
 final class SettingsTab implements SkillTreeScreen.Tab {
 	private static final List<String> QUALITIES = List.of("low", "normal", "high");
 	private SkillTreeScreen s;
@@ -22,6 +32,8 @@ final class SettingsTab implements SkillTreeScreen.Tab {
 	private int sliderX, sliderY, sliderW;
 	private boolean draggingSlider;
 	private long savedHintUntil;
+	private PixelButton blueFire;
+	private long confirmUntil;
 
 	@Override
 	public void layout(SkillTreeScreen screen, int x, int y, int w, int h) {
@@ -40,6 +52,34 @@ final class SettingsTab implements SkillTreeScreen.Tab {
 				onOff("client.hud.showSlotNumbers")), () -> toggle("client.hud.showSlotNumbers")));
 		screen.addButton(new PixelButton(bx, y + 84, bw, 20, () -> Component.translatable("screen.avatarbending.settings.cooldown_seconds",
 				onOff("client.hud.showCooldownSeconds")), () -> toggle("client.hud.showCooldownSeconds")));
+		screen.addButton(new PixelButton(bx, y + 108, bw, 20, () -> Component.translatable("screen.avatarbending.settings.hotbar_scheme",
+				Component.translatable(numberKeys() ? "screen.avatarbending.settings.hotbar_scheme.keys" : "screen.avatarbending.settings.hotbar_scheme.scroll")),
+				this::toggleScheme));
+		blueFire = new PixelButton(bx, y + 132, bw, 20, () -> Component.translatable(System.currentTimeMillis() < confirmUntil
+				? "screen.avatarbending.settings.blue_fire_confirm" : "screen.avatarbending.settings.blue_fire"), this::refuseBlueFire);
+		blueFire.visible = false;
+		screen.addButton(blueFire);
+	}
+
+	private static boolean numberKeys() {
+		BenderData d = ClientState.data();
+		return d != null && PlayerSettings.numberKeys(d);
+	}
+
+	private void toggleScheme() {
+		ClientPlayNetworking.send(new Payloads.PlayerSetting("hotbar_scheme", numberKeys() ? "scroll" : "keys"));
+		changed();
+	}
+
+	/** First click arms, a second click within four seconds gives blue fire up for good. */
+	private void refuseBlueFire() {
+		long now = System.currentTimeMillis();
+		if (now >= confirmUntil) {
+			confirmUntil = now + 4000;
+			return;
+		}
+		confirmUntil = 0;
+		ClientPlayNetworking.send(new Payloads.PlayerSetting("refuse_blue_fire", ""));
 	}
 
 	private static String quality() {
@@ -77,8 +117,13 @@ final class SettingsTab implements SkillTreeScreen.Tab {
 		Ui.sprite(g, hover || draggingSlider ? Sprites.SLIDER_HANDLE_HOVER : Sprites.SLIDER_HANDLE, hx, sliderY, 8, 20);
 		g.centeredText(font, Component.translatable("screen.avatarbending.settings.volume", Math.round(v * 100)),
 				sliderX + sliderW / 2, sliderY + 6, hover ? Ui.TEXT_GOLD : Ui.TEXT);
+		BenderData d = ClientState.data();
+		blueFire.visible = d != null && d.blueFire();
+		if (blueFire.visible) {
+			g.centeredText(font, Component.translatable("screen.avatarbending.settings.blue_fire_hint"), x + w / 2, y + 155, Ui.TEXT_DIM);
+		}
 		if (System.currentTimeMillis() < savedHintUntil) {
-			g.centeredText(font, Component.translatable("screen.avatarbending.settings.saved"), x + w / 2, y + 112, Ui.TEXT_GOOD);
+			g.centeredText(font, Component.translatable("screen.avatarbending.settings.saved"), x + w / 2, y + 168, Ui.TEXT_GOOD);
 		}
 	}
 

@@ -87,6 +87,11 @@ SOUNDS: list[S] = [
     # ---------------------------------------------------------------- status (client only)
     S("status.stamina_low", "Status", "Stamina falls below the low threshold (once per drop)", [synth("status/stamina_low")], 0.6),
     S("status.stamina_empty", "Status", "Stamina reaches zero", [synth("status/stamina_empty")], 0.7),
+    S("status.full_moon", "Status", "Full power: the full moon empowers your waterbending (toast, only you hear it)",
+      [van("block/beacon/power2", 1.0, 0.7), van("block/conduit/activate", 0.8, 1.2)], 0.8),
+    S("status.high_noon", "Status", "Full power: high noon empowers Inferno Blast (toast, only you hear it)",
+      [van("block/respawn_anchor/set_spawn1", 1.0, 0.8), van("block/respawn_anchor/set_spawn2", 1.0, 0.8)], 0.8),
+    S("status.blue_fire", "Status", "Your new fire turns out blue (toast, only you hear it)", [van("block/beacon/power3", 1.0, 1.3)], 0.8),
     S("status.cooldown_ready", "Status", "An ability in the fighting hotbar comes off cooldown", [synth("status/cooldown_ready")], 0.35),
     S("status.burnout_start", "Status", "Burn-out effect starts (heard by nearby players)", [synth("status/burnout_start")], 0.9,
       subtitle="Bender burns out"),

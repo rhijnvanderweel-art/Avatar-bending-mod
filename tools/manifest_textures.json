@@ -890,6 +890,11 @@
   "description": "16x16 icon of the 'four_in_one' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/full_potential.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'full_potential' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/glowing_eyes.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'glowing_eyes' achievement (tab and toast)"
@@ -940,9 +945,19 @@
   "description": "16x16 icon of the 'strings_attached' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_avatar_whole' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'true_blue' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/ungrateful_with_a_blessing.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'ungrateful_with_a_blessing' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png",

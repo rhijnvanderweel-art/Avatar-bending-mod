@@ -171,6 +171,27 @@
           "type": "minecraft:model",
           "model": "avatarbending:item/achievement/a_fair_trade"
         }
+      },
+      {
+        "when": "ungrateful_with_a_blessing",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/ungrateful_with_a_blessing"
+        }
+      },
+      {
+        "when": "full_potential",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/full_potential"
+        }
+      },
+      {
+        "when": "the_avatar_whole",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_avatar_whole"
+        }
       }
     ],
     "fallback": {

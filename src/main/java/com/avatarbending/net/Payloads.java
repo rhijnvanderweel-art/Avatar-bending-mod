@@ -61,6 +61,24 @@ public final class Payloads {
 		}
 	}
 
+	/**
+	 * A per-player setting from the settings tab or the element screen (decision 115): {@code refuse_blue_fire}
+	 * (value ignored; permanent) or {@code hotbar_scheme} ({@code keys} or {@code scroll}).
+	 */
+	public record PlayerSetting(String key, String value) implements CustomPacketPayload {
+		public static final Type<PlayerSetting> TYPE = newType("player_setting");
+		public static final StreamCodec<RegistryFriendlyByteBuf, PlayerSetting> CODEC = StreamCodec.of(
+				(buf, p) -> {
+					buf.writeUtf(p.key, 32);
+					buf.writeUtf(p.value, 64);
+				}, buf -> new PlayerSetting(buf.readUtf(32), buf.readUtf(64)));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Element chosen in the element selection screen. */
 	public record ChooseElement(String element) implements CustomPacketPayload {
 		public static final Type<ChooseElement> TYPE = newType("choose_element");

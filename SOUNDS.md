@@ -35,6 +35,9 @@ and the subtitle strings). One line per sound event and per cue.
 |---|---|---|---|---|---|
 | `avatarbending:status.stamina_low` | Stamina falls below the low threshold (once per drop) | 0.6 | 1 ± 0.05 | synth `status/stamina_low` | implemented, not heard |
 | `avatarbending:status.stamina_empty` | Stamina reaches zero | 0.7 | 1 ± 0.05 | synth `status/stamina_empty` | implemented, not heard |
+| `avatarbending:status.full_moon` | Full power: the full moon empowers your waterbending (toast, only you hear it) | 0.8 | 1 ± 0.05 | vanilla `block/beacon/power2`, vanilla `block/conduit/activate` | implemented, not heard |
+| `avatarbending:status.high_noon` | Full power: high noon empowers Inferno Blast (toast, only you hear it) | 0.8 | 1 ± 0.05 | vanilla `block/respawn_anchor/set_spawn1`, vanilla `block/respawn_anchor/set_spawn2` | implemented, not heard |
+| `avatarbending:status.blue_fire` | Your new fire turns out blue (toast, only you hear it) | 0.8 | 1 ± 0.05 | vanilla `block/beacon/power3` | implemented, not heard |
 | `avatarbending:status.cooldown_ready` | An ability in the fighting hotbar comes off cooldown | 0.35 | 1 ± 0.05 | synth `status/cooldown_ready` | implemented, not heard |
 | `avatarbending:status.burnout_start` | Burn-out effect starts (heard by nearby players) | 0.9 | 1 ± 0.05 | synth `status/burnout_start` | implemented, not heard |
 | `avatarbending:status.burnout_fizz` | Fizz layer of the burn-out start | 0.6 | 1 ± 0.05 | vanilla `random/fizz` | implemented, not heard |

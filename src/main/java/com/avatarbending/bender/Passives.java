@@ -13,7 +13,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.Abilities;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.net.Payloads;
+import com.avatarbending.net.ServerNet;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Attr;
 import com.avatarbending.world.TimeConditions;
@@ -28,12 +31,16 @@ import com.avatarbending.world.TimeConditions;
  * A soft sizzle plays when fire or lava touches the bender.</li>
  * <li>Moon (water benders, water-main avatars, avatars who learned it): flagged in the public state while it is full
  * moon, so the client shows the full-moon (dark blue) ability icons.</li>
+ * <li>Sun (fire benders and avatars who know Inferno Blast and have the sun's advantage): flagged while it is high noon.</li>
  * </ul>
+ * When either power comes on, the player gets a toast and a sound (decision 115: "make the user know"), and the HUD
+ * makes the empowered slots glow while it lasts.
  */
 public final class Passives {
 	public static final Identifier LIGHT_STEP = AvatarBending.id("light_step");
 	public static final String EMBER_SKIN = "fire.ember_skin";
 	public static final String MOONLIT = "water.moonlit";
+	public static final String SUNLIT = "fire.sunlit";
 	private static final Map<UUID, Long> LAST_SIZZLE = new HashMap<>();
 
 	private Passives() {
@@ -58,7 +65,29 @@ public final class Passives {
 		// full-moon versions active for this bender: their water icons turn dark blue (read by the client)
 		boolean moonlit = bender != null && bender.hasAdvantage(Advantage.MOON) && TimeConditions.isFullMoon(entity.level());
 		pub = Benders.publicState(entity);
-		if ((pub.visual(MOONLIT) != 0) != moonlit) Benders.setPublic(entity, pub.withVisual(MOONLIT, moonlit ? 1 : 0));
+		if ((pub.visual(MOONLIT) != 0) != moonlit) {
+			Benders.setPublic(entity, pub.withVisual(MOONLIT, moonlit ? 1 : 0));
+			if (moonlit && entity instanceof ServerPlayer p) ServerNet.send(p, new Payloads.Unlock("power", "full_moon"));
+		}
+		// high noon: Inferno Blast in its noon version (only someone who knows it gets the alert)
+		boolean sunlit = bender != null && entity instanceof ServerPlayer sp && knowsInfernoBlast(Benders.data(sp))
+				&& bender.hasAdvantage(Advantage.SUN) && TimeConditions.isNoon(entity.level());
+		pub = Benders.publicState(entity);
+		if ((pub.visual(SUNLIT) != 0) != sunlit) {
+			Benders.setPublic(entity, pub.withVisual(SUNLIT, sunlit ? 1 : 0));
+			if (sunlit && entity instanceof ServerPlayer p) ServerNet.send(p, new Payloads.Unlock("power", "high_noon"));
+		}
+	}
+
+	private static boolean knowsInfernoBlast(BenderData d) {
+		String id = Abilities.INFERNO_BLAST.id();
+		if (d.element() == Element.FIRE) return d.isUnlocked(id);
+		return d.element() == Element.AVATAR && id.equals(d.avatarChoice(Abilities.INFERNO_BLAST.number() - 1));
+	}
+
+	/** True while the bender's Inferno Blast is in its noon version (synced, readable on the client). */
+	public static boolean sunlit(LivingEntity entity) {
+		return Benders.publicState(entity).visual(SUNLIT) != 0;
 	}
 
 	/** True while the bender's water abilities are in their full-moon versions (synced, readable on the client). */
