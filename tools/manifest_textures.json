@@ -257,297 +257,322 @@
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.air_scooter (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.air_scooter (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.gale_slash (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.gale_slash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.gust (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.gust (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.light_step (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.light_step (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.staff_slash (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.staff_slash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/tailwind.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.tailwind (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.tailwind (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.twister (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.twister (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of blood.blood_frenzy"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of blood.disarm (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of blood.disarm (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of blood.moon_call (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of blood.moon_call (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of blood.moon_call"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.grounded (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.fireball (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.fireball (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of lightning.redirect (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.crashing_wave"
+  "description": "32x32 night-blue full-moon symbol of water.crashing_wave"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.deep_freeze"
+  "description": "32x32 night-blue full-moon symbol of water.deep_freeze"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.frost_barrage"
+  "description": "32x32 night-blue full-moon symbol of water.frost_barrage"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.icefall (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.icefall (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.icefall"
+  "description": "32x32 night-blue full-moon symbol of water.icefall"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.oceans_wrath"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.tide_shield (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.tide_shield (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.tide_shield"
+  "description": "32x32 night-blue full-moon symbol of water.tide_shield"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.water_bond (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.water_bond (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.water_cannon (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.water_cannon"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.water_spout (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.water_spout (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.water_spout"
+  "description": "32x32 night-blue full-moon symbol of water.water_spout"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png",
   "category": "Ability symbols",
-  "description": "16x16 symbol of water.water_whip (hotbar, skill tree, info panel, toast)"
+  "description": "32x32 symbol of water.water_whip (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png",
   "category": "Ability symbols",
-  "description": "16x16 dark blue full-moon symbol of water.water_whip"
+  "description": "32x32 night-blue full-moon symbol of water.water_whip"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/hama.png",
