@@ -145,7 +145,17 @@ public final class AirClientFx {
 			double x = Math.cos(a) * Math.cos(tilt) * r, y = Math.sin(tilt) * r, z = Math.sin(a) * Math.cos(tilt) * r;
 			spawn(level, ModParticles.AIR_PUFF, c.x + x * 1.1, c.y + y * 1.1, c.z + z * 1.1, -z * 0.3, 0.01, x * 0.3);
 		}
-		if (e.onGround() && e.getDeltaMovement().horizontalDistanceSqr() > 0.01 && RANDOM.nextFloat() < 0.5f * q) {
+		// at speed (decision 115): wind streaks stream off behind the ball, more the faster it rolls
+		double vx = e.getX() - e.xo, vz = e.getZ() - e.zo;
+		double sp = Math.sqrt(vx * vx + vz * vz);
+		if (sp > 0.22) {
+			int streaks = Math.max(1, (int) (sp * 5 * q));
+			for (int k = 0; k < streaks; k++) {
+				spawn(level, ModParticles.WIND_STREAK, c.x - vx * 1.5 + (RANDOM.nextDouble() - 0.5) * r * 1.6, c.y + (RANDOM.nextDouble() - 0.5) * r * 1.4,
+						c.z - vz * 1.5 + (RANDOM.nextDouble() - 0.5) * r * 1.6, -vx * 0.35, 0.01, -vz * 0.35);
+			}
+		}
+		if (e.onGround() && sp > 0.1 && RANDOM.nextFloat() < 0.5f * q) {
 			BlockState below = level.getBlockState(BlockPos.containing(e.getX(), e.getY() - 0.2, e.getZ()));
 			if (!below.isAir()) {
 				spawn(level, new BlockParticleOption(ParticleTypes.BLOCK, below), e.getX(), e.getY() + 0.1, e.getZ(),

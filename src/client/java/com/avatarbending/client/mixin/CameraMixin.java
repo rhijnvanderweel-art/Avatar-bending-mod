@@ -115,5 +115,6 @@ public abstract class CameraMixin {
 	private void avatarbending$cinemaFov(float partialTicks, CallbackInfoReturnable<Float> cir) {
 		Float fov = Cinema.fov(cir.getReturnValue());
 		if (fov != null) cir.setReturnValue(fov);
+		else cir.setReturnValue(com.avatarbending.client.air.ScooterRide.fov(cir.getReturnValue(), partialTicks));
 	}
 }

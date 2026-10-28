@@ -284,7 +284,7 @@
         "needsEmptyHand": true
       },
       "air_scooter": {
-        "_comment": "Air 3: toggle. Ride a ball of air, standing on top of it (ballRadius): faster, higher jumps, no fall damage. Sneak + jump to get off.",
+        "_comment": "Air 3: toggle. Ride a ball of air, standing on top of it (ballRadius): higher jumps, no fall damage. Sneak + jump to get off. Driving (decision 115, blocks per tick): forward accelerates by acceleration up to maxSpeed (sprint: boostMultiplier, boostAcceleration), back brakes (braking) down to -reverseSpeed, letting go coasts (speed x coastFriction per tick). The ball turns towards the view at turnRateSlow degrees per tick when slow down to turnRateFast at top speed (airControl of that in the air); strafe keys carve at carveRate. Above wallRideMinSpeed it climbs walls (wallRideClimb up, for wallRideTicks); otherwise a wall keeps bumpKeep of the speed. In water it rises at waterSkim. The view widens by fovKick at top speed. speedBonus only matters for non-player riders.",
         "cooldown": 100,
         "staminaCost": 12.0,
         "staminaPerSecond": 3.0,
@@ -292,7 +292,24 @@
         "speedBonus": 1.1,
         "jumpBonus": 0.35,
         "stepHeight": 0.6,
-        "ballRadius": 0.42
+        "ballRadius": 0.42,
+        "maxSpeed": 0.62,
+        "acceleration": 0.022,
+        "boostMultiplier": 1.45,
+        "boostAcceleration": 1.6,
+        "braking": 0.05,
+        "reverseSpeed": 0.18,
+        "coastFriction": 0.982,
+        "turnRateSlow": 14.0,
+        "turnRateFast": 3.2,
+        "airControl": 0.35,
+        "carveRate": 4.5,
+        "wallRideMinSpeed": 0.35,
+        "wallRideClimb": 0.38,
+        "wallRideTicks": 14,
+        "bumpKeep": 0.35,
+        "waterSkim": 0.14,
+        "fovKick": 0.12
       },
       "gale_slash": {
         "_comment": "Air 4: charge. A horizontal blade of air; charge scales size, speed and damage.",

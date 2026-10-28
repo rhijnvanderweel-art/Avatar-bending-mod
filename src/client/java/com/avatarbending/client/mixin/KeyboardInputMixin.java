@@ -10,11 +10,15 @@ import net.minecraft.client.player.KeyboardInput;
 
 import com.avatarbending.client.water.LocalRestraint;
 
-/** Frozen: the keys do nothing. Bloodbent: the bloodbender's keys walk the body instead of the player's own. */
+/**
+ * Frozen: the keys do nothing. Bloodbent: the bloodbender's keys walk the body instead of the player's own. On the Air
+ * Scooter the keys drive the ball (ScooterRide).
+ */
 @Mixin(KeyboardInput.class)
 public abstract class KeyboardInputMixin {
 	@Inject(method = "tick", at = @At("TAIL"))
 	private void avatarbending$restrained(CallbackInfo ci) {
 		LocalRestraint.adjust((ClientInput) (Object) this);
+		com.avatarbending.client.air.ScooterRide.drive((ClientInput) (Object) this);
 	}
 }
