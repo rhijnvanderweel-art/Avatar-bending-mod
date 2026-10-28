@@ -1,9 +1,14 @@
 """
-Placeholder skins for the hostile benders (player skin layout, 64x64) and their spawn eggs (16x16). All original pixel
-art, drawn from simple rules per body part: an Air Nomad in yellow and orange robes with the blue arrow, a Water Tribe
-warrior in a blue parka with white fur, a Fire Nation bender in dark red and black with gold trim, an Earth Kingdom
-bender in green and tan, and a Fire Nation soldier in red armour with a dark helmet and face mask. Three of each, with
-different skin tones and hair.
+NPC skins (player skin layout, 64x64, both layers) and their spawn eggs (16x16). All original pixel art.
+
+- The hostile benders, three of each: the air, water and earth benders are drawn from simple rules per body part (an
+  Air Nomad in yellow and orange robes with the blue arrow, a Water Tribe warrior in a blue parka with white fur, an
+  Earth Kingdom bender in green and tan); the firebenders and Fire Nation soldiers are drawn pixel by pixel with ramp
+  palettes (see "detailed characters" below): tunics with gold trim, topknots with a gold flame piece and arm wraps;
+  lacquered plate armour, a red helmet and a pale mask.
+- The story characters drawn pixel by pixel: Hama (slim model), Iroh, the Northern Water Tribe villagers, the Air
+  Nomad villagers, the Kyoshi Warriors (slim model) and the spirits of Avatars Roku and Kyoshi; dialogue portraits of
+  Hama and Iroh.
 
 Called from tools/gen_textures.py (generate(TEX, register)).
 """
@@ -219,49 +224,6 @@ def water(seed, tone, hair):
     return s.img
 
 
-def fire(seed, tone, hair):
-    s = Skin(seed)
-    gold = hexc("#d9a838")
-
-    def knot(face, x, y):
-        if face == "top" and x in (3, 4) and y in (3, 4):
-            return gold
-        return None
-
-    head(s, tone, hair, "knot", "#c88a1a", knot)
-    red, black, dark = hexc("#8e1c1c"), hexc("#241414"), hexc("#5a1010")
-
-    def tunic(face, x, y, w, h):
-        if face in ("top", "bottom"):
-            return black
-        if y <= 1:
-            return gold if y == 1 and face == "front" and 2 <= x <= 5 else black  # shoulder piece and collar
-        if y == 8:
-            return gold  # belt
-        if y >= 10:
-            return gold if y == 11 else red
-        if face == "front" and x in (3, 4):
-            return dark
-        return red
-
-    body(s, tunic)
-
-    def arm(face, x, y, w, h):
-        if face == "bottom" or y >= 10:
-            return tone
-        if y <= 3:
-            return black
-        return gold if y == 9 else red
-
-    def leg(face, x, y, w, h):
-        if face == "bottom" or y >= 9:
-            return black
-        return "#3a1414" if y > 1 else dark
-
-    limbs(s, arm, leg)
-    return s.img
-
-
 def earth(seed, tone, hair):
     s = Skin(seed)
     head(s, tone, hair, "short", "#4a6a2a")
@@ -298,58 +260,6 @@ def earth(seed, tone, hair):
     return s.img
 
 
-def soldier(seed, tone, trim):
-    s = Skin(seed)
-    helm, ridge, mask = hexc("#3a1212"), hexc("#8a1a1a"), hexc("#2a2626")
-
-    def helmet(face, x, y):
-        if face == "top":
-            return ridge if x in (3, 4) else helm
-        if face in ("back", "right", "left"):
-            return helm if y <= 6 else None
-        if face == "front":
-            if y <= 1:
-                return helm
-            if y == 4 and x in (1, 2, 5, 6):
-                return None  # eye holes (the eyes show)
-            if y >= 2:
-                return mask if not (y == 6 and x in (2, 3, 4, 5)) else hexc("#d9d4c8")  # teeth of the mask
-        return None
-
-    head(s, tone, None, "bald", "#2a1a0a", helmet)
-    red, black, gold = hexc("#7a1414"), hexc("#1c1010"), hexc(trim)
-
-    def armour(face, x, y, w, h):
-        if face in ("top", "bottom"):
-            return red
-        if y <= 2:
-            return red if face != "front" or x not in (3, 4) else gold
-        if y == 8:
-            return black
-        if face == "front" and y in (3, 5) and 1 <= x <= 6:
-            return shade(red, -0.25)  # plates
-        if y >= 9:
-            return red if (x % 2 == 0) else shade(red, -0.2)  # tassets
-        return red
-
-    body(s, armour)
-
-    def arm(face, x, y, w, h):
-        if face == "bottom" or y >= 10:
-            return black  # gloves
-        if y <= 3:
-            return red if y else gold  # pauldron
-        return black
-
-    def leg(face, x, y, w, h):
-        if face == "bottom" or y >= 9:
-            return black
-        return red if y <= 4 else black
-
-    limbs(s, arm, leg)
-    return s.img
-
-
 HAIRS = ["#2a1a12", "#5a3a22", "#141010"]
 
 
@@ -360,16 +270,17 @@ def skins():
         tone = TONES[n]
         out[f"air_{n}"] = air(100 + n, tone)
         out[f"water_{n}"] = water(200 + n, tone, HAIRS[n % 2])
-        out[f"fire_{n}"] = fire(300 + n, tone, "#141010" if n != 1 else "#3a2216")
+        out[f"fire_{n}"] = fire_bender(n)
         out[f"earth_{n}"] = earth(400 + n, tone, HAIRS[(n + 1) % 3])
-        out[f"soldier_{n}"] = soldier(500 + n, tone, ["#c89a2a", "#9a9a9a", "#d9a838"][n])
+        out[f"soldier_{n}"] = fire_soldier(n)
     return out
 
 
 EGG_COLORS = {"air": ("#f2aa22", "#3c7fd8"), "water": ("#2d5ea8", "#ecf0f3"), "fire": ("#8e1c1c", "#d9a838"),
-              "earth": ("#3f7a35", "#c8a65a"), "soldier": ("#3a1212", "#c8281c")}
+              "earth": ("#3f7a35", "#c8a65a"), "soldier": ("#3a1212", "#c8281c"),
+              "air_nomad": ("#d8681c", "#f8da72"), "kyoshi_warrior": ("#2d6c37", "#ddb046")}
 EGG_IDS = {"air": "air_bender", "water": "water_bender", "fire": "fire_bender", "earth": "earth_bender",
-           "soldier": "fire_nation_soldier"}
+           "soldier": "fire_nation_soldier", "air_nomad": "air_nomad", "kyoshi_warrior": "kyoshi_warrior"}
 
 
 def egg(base: str, spot: str) -> Image.Image:
@@ -1321,6 +1232,1621 @@ def tribe(n: int) -> Image.Image:
     return s.img
 
 
+# ------------------------------------------------------------------ detailed characters (ramp palettes)
+# The firebenders, the Fire Nation soldiers, the Air Nomad villagers, the Kyoshi Warriors and the spirits of Avatars
+# Roku and Kyoshi. Like the story characters above they are drawn pixel by pixel, but every palette is a set of ramps
+# (a string of letters from dark to light with one colour each), so a pixel can be shaded along its ramp. Fills get the
+# light of their side on top of what they draw: lit from the upper left, the top brightest, the left side, the back and
+# the underside darker. The outer layer carries the volume: hair, helmets, collars, belts, armour plates and skirts.
+
+LIGHT = {"top": 1, "right": 0, "front": 0, "left": -1, "back": -1, "bottom": -2}
+
+
+class Art(Drawn):
+    def __init__(self, ramps: dict, slim: bool = False):
+        pal, self.ramp_of = {}, {}
+        for keys, cols in ramps.items():
+            cols = [cols] if isinstance(cols, str) else cols
+            assert len(keys) == len(cols), keys
+            for i, k in enumerate(keys):
+                assert k not in pal, k
+                pal[k] = cols[i]
+                if len(keys) > 1:
+                    self.ramp_of[k] = (keys, i)
+        super().__init__(pal, slim)
+
+    def sh(self, k: str, d: int) -> str:
+        """k moved d steps along its ramp (lighter for d > 0)."""
+        if not d or k not in self.ramp_of:
+            return k
+        keys, i = self.ramp_of[k]
+        return keys[max(0, min(len(keys) - 1, i + d))]
+
+    def paint(self, part: str, fn, faces=None, light: bool = True) -> None:
+        """Like fill, with the light of each face added."""
+        for face, (x0, y0, w, h) in self.parts[part].items():
+            if faces and face not in faces:
+                continue
+            for y in range(h):
+                for x in range(w):
+                    k = fn(face, x, y, w, h)
+                    if k and k != ".":
+                        self.img.putpixel((x0 + x, y0 + y), self.pal[self.sh(k, LIGHT[face]) if light else k])
+
+    def lgrid(self, part: str, face: str, rows: str, d: int | None = None) -> None:
+        """A grid with the light of its face (or d steps) added."""
+        d = LIGHT[face] if d is None else d
+        self.grid(part, face, " ".join("".join(c if c == "." else self.sh(c, d) for c in r) for r in rows.split()))
+
+    def put(self, part: str, face: str, pts: str, k: str) -> None:
+        """'x,y x,y ...' on one face."""
+        x0, y0, _, _ = self.parts[part][face]
+        for pt in pts.split():
+            x, y = pt.split(",")
+            self.img.putpixel((x0 + int(x), y0 + int(y)), self.pal[k])
+
+    def copy_face(self, src: str, dst: str, face: str, keep) -> None:
+        """Copy the pixels of one face whose palette letter passes keep(letter) onto another part (the outer layer)."""
+        inv = {v: k for k, v in self.pal.items()}
+        x0, y0, w, h = self.parts[src][face]
+        dx0, dy0, _, _ = self.parts[dst][face]
+        for y in range(h):
+            for x in range(w):
+                c = self.img.getpixel((x0 + x, y0 + y))
+                if c[3] and keep(inv.get(c, "?"), x, y):
+                    self.img.putpixel((dx0 + x, dy0 + y), c)
+
+
+def around(face: str, x: int, w: int, d: int) -> int:
+    """Position round a limb or body (right side -> front -> left side -> back), for patterns that wrap round it."""
+    return {"right": 0, "front": d, "left": d + w, "back": d + w + d}.get(face, 0) + x
+
+
+# ---- firebenders: tunics with gold trim, topknots with a small gold flame piece, arm wraps
+
+FIRE_SKIN = [  # deep, shade, base, light, highlight; lips, mouth, cheek
+    (["#94593f", "#b87b5a", "#d69d77", "#eab991", "#f6d0ab"], "#b8695a", "#94503f", "#dd9a7e"),
+    (["#6f4128", "#8f5a39", "#ac744d", "#c58f65", "#d8a87c"], "#94523e", "#6e3826", "#b97a57"),
+    (["#3f2416", "#57331f", "#70442a", "#8a5a3a", "#a1704d"], "#6a3626", "#4a2416", "#7f4a32"),
+]
+CRIMSON = ["#360b13", "#5a111b", "#821b22", "#a3272a", "#c23a30", "#de5a3c"]
+MAROON = ["#26091a", "#3f0f22", "#5c172e", "#79203a", "#963047", "#b24658"]
+FN_BLACK = ["#0c090a", "#171113", "#231a1d", "#312528", "#45363a", "#5e4b4c"]
+GOLD = ["#583812", "#87591b", "#b6852b", "#ddb046", "#f6dc80"]
+HAIR_BLACK = ["#09070a", "#151014", "#231b21", "#372d35", "#544853"]
+HAIR_BROWN = ["#170d08", "#29170e", "#3e2516", "#573521", "#734b2f"]
+EYE = {"e": "#efe9de", "E": "#c4bab0", "k": "#140d0c"}
+
+
+def fire_palette(n: int) -> dict:
+    skin, lip, mouth, cheek = FIRE_SKIN[n]
+    main, second = [(CRIMSON, FN_BLACK), (FN_BLACK, CRIMSON), (MAROON, FN_BLACK)][n]
+    return dict(EYE, **{
+        "dsSLh": skin, "l": lip, "m": mouth, "c": cheek, "i": ["#a0661a", "#7a4a12", "#b07a22"][n],
+        "b": [HAIR_BLACK, HAIR_BROWN, HAIR_BLACK][n][1],
+        "54321": [HAIR_BLACK, HAIR_BROWN, HAIR_BLACK][n],
+        "qrRBAF": main, "uvwxyz": second, "oOgGY": GOLD,
+        "6789": [["#140e10", "#21181b", "#302427", "#43353a"], ["#26090f", "#3a0e17", "#521520", "#6c1e2a"],
+                 ["#140e10", "#21181b", "#302427", "#43353a"]][n],
+        "VWXZ": ["#1c0809", "#330e12", "#50171c", "#722326"],
+        "fjJK": [["#120e10", "#2b2327", "#463b40", "#62565a"], ["#7d6c58", "#a8977d", "#cfc0a5", "#ece2cc"],
+                 ["#120e10", "#2b2327", "#463b40", "#62565a"]][n],
+    })
+
+
+FIRE_FACES = [
+    """
+    54322345
+    4hhLLLs4
+    sLhLLLSs
+    SbbLSbbs
+    SeiLSieS
+    scLLsScs
+    dsSmmSsd
+    dsSLSSsd""",
+    """
+    54322345
+    4hLLLLs4
+    3LhLLLS3
+    4bbLSbb4
+    4eiLSie4
+    4cLLsSc4
+    43SmmS34
+    54433445""",
+    """
+    54322345
+    4LhhLLs4
+    sbLLLLbs
+    SbbLSbbS
+    SeiLSieS
+    scLLsScs
+    dS4mm4Sd
+    ds3443sd""",
+]
+FIRE_SIDES = [
+    """
+    33222334
+    43322244
+    4433344s
+    544LSSSS
+    544sdSSS
+    554ssSSS
+    55sSSSSs
+    5ssSSSsd""",
+    """
+    33222334
+    43322234
+    44333344
+    544LS434
+    544sd434
+    554ss434
+    55sSS444
+    5ssSS445""",
+    """
+    33222334
+    43322244
+    4433344s
+    544LSSSS
+    544sdSSS
+    554ssSSS
+    55sSSS4s
+    5ssSS44d""",
+]
+
+
+def turns(face, x, y, w, d, keys: str, y0: int = 0) -> str:
+    """Cloth wound round a limb: turns of three rows (the lit edge, the cloth, the shadow under the next turn) that
+    step down a row every two pixels round the limb, so they spiral."""
+    return keys[(y - y0 - around(face, x, w, d) // 2) % 3]
+
+
+def fire_bender(n: int) -> Image.Image:
+    """A firebender (three variants): 0 a young adept in a sleeveless crimson tunic with black wraps, 1 a brown-haired
+    bender with sideburns and a short beard in a black short-sleeved tunic with crimson trim and bandaged forearms,
+    2 a senior bender with a goatee in a maroon tunic under a black yoke piped in gold."""
+    s = Art(fire_palette(n))
+    # ---- head: the face, hair pulled back tight into a topknot, ears
+    s.grid("head", "front", FIRE_FACES[n])
+    s.grid("head", "right", FIRE_SIDES[n])
+    s.lgrid("head", "left", mirror(FIRE_SIDES[n]), -1)
+    s.grid("head", "back", """
+        32233223
+        23232232
+        43323234
+        34333343
+        44343444
+        54444445
+        s544445s
+        dssssssd""")
+    s.grid("head", "top", """
+        43333334
+        34322343
+        33432433
+        33322333
+        32322323
+        23212332
+        32323223
+        23232323""")
+    s.fill("head", lambda f, x, y, w, h: "s" if y < 3 else "d", faces=["bottom"])
+    # hat: the topknot with its gold flame piece (the tip of the flame shows over the hairline), the tight hair
+    # standing out a little at the sides and the back where it is gathered up
+    big = n == 2
+    s.grid("hat", "top", """
+        ........
+        ..4334..
+        .43GY34.
+        .3gYGg3.
+        .4OgGO4.
+        ..4oo4..
+        ........
+        ........""" if big else """
+        ........
+        ...44...
+        ..4GY4..
+        ..3gG3..
+        ..4Og4..
+        ...43...
+        ........
+        ........""")
+    s.grid("hat", "front", ("..oGYo.." if big else "...GY...") + " ........" * 7)
+    hat_side = """
+        3221233.
+        43322...
+        44......
+        ........
+        ........
+        ........
+        ........
+        ........""" if n != 1 else """
+        3221233.
+        4332234.
+        443.....
+        54......
+        ........
+        ........
+        ........
+        ........"""
+    s.grid("hat", "right", hat_side)
+    s.lgrid("hat", "left", mirror(hat_side), -1)
+    s.grid("hat", "back", """
+        33212333
+        43233234
+        .432234.
+        ..4334..
+        ........
+        ........
+        ........
+        ........""")
+
+    # ---- body: wrap-over tunic, collar band with gold piping, sash with a gold buckle, the skirt split in front, a
+    # small gold flame stitched on the back
+    front = """
+        AxgSsgxB
+        BAxgsgxR
+        BBAxgxRr
+        BBBqxgRr
+        ABRRqxgr
+        ABRrRqxg
+        BRrRRRqx
+        yyyGYyyx
+        xxxgGxxw
+        vvvOgvvu
+        BRRRRxgr
+        RRrRRxgq"""
+    if n == 2:  # a black yoke piped in gold with a small medallion, a gold plate on the sash
+        front = """
+        yxgSsgxy
+        yxxggxxw
+        gyxGYxxg
+        BgxOgxgr
+        BBgxxgRr
+        ABRggRrr
+        BRrRRRRr
+        yyoGYoyx
+        xxOgGOxw
+        vvvOOvvu
+        BRRRRxgr
+        RRrRRxgq"""
+    s.grid("body", "front", front)
+    back = """
+        RxxxxxxR
+        rRggggRB
+        rRRRRRRB
+        rRRRYRRB
+        rRRGYRAB
+        rRgGGgRB
+        qrROORRR
+        yyyyyyyy
+        xxxyyxxx
+        vvvvvvvv
+        rRRqRRRR
+        qrRqRRRR"""
+    if n == 2:  # the yoke over the shoulders behind
+        back = """
+        yxxxxxxy
+        xxxxxxxx
+        gxxxxxxg
+        rggggggB
+        rRRRYRRB
+        rRRGYRAB
+        qrgGGgRR
+        yyyyyyyy
+        xxxyyxxx
+        vvvvvvvv
+        rRRqRRRR
+        qrRqRRRR"""
+    s.lgrid("body", "back", back, 0)
+    side = """
+        RRAB
+        RRRB
+        rRRB
+        rRRR
+        rRRR
+        rRRR
+        rrRR
+        yyyy
+        xxxx
+        vvvv
+        rRRR
+        qrRR""" if n != 2 else """
+        xxyy
+        xxxy
+        gggg
+        rRRR
+        rRRR
+        rRRR
+        rrRR
+        yyyy
+        xxxx
+        vvvv
+        rRRR
+        qrRR"""
+    s.lgrid("body", "right", side, 0)
+    s.lgrid("body", "left", mirror(side), -1)
+    s.paint("body", lambda f, x, y, w, h: ("S" if y >= 1 else "s") if 3 <= x <= 4 else "x" if x in (2, 5) or n == 2
+            else "B", faces=["top"], light=False)
+    s.paint("body", lambda f, x, y, w, h: "q", faces=["bottom"], light=False)
+    # (the jacket's edge columns lie in the same plane as the sleeves' inner columns: left empty beside the sleeves)
+    edge = lambda x, y: x in (0, 7) and y <= 4 and n
+    s.copy_face("body", "jacket", "front", lambda k, x, y: k in "uvwxyzgGYoO" and y != 11 and not edge(x, y))
+    s.copy_face("body", "jacket", "back", lambda k, x, y: (7 <= y <= 9 or y == 0 or (n == 2 and y < 4))
+                and not edge(x, y))
+    for f in ("right", "left"):
+        s.copy_face("body", "jacket", f, lambda k, x, y: 7 <= y <= 9)
+
+    # ---- arms: bare upper arms with a gold band (0) or short sleeves with a gold cuff (1; 2 under the yoke), wraps
+    # wound from the elbow over the back of the hand
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "x" if n == 2 else "B" if n else "L"
+        if face == "bottom":
+            return "s"
+        if 6 <= y <= 10:
+            return turns(face, x, y, w, 4, "Jjf")
+        if y == 11:
+            return {"front": "LSSs", "right": "sSSL", "left": "ssss", "back": "ssss"}[face][x]
+        if n and y <= 4:
+            if y == 4:
+                return "G" if face in ("front", "right") and x != 3 else "g"
+            if n == 2 and y < 2:
+                return {"front": "yxxw", "right": "wxxy", "left": "wwww", "back": "wxxw"}[face][x]
+            return {"front": "ABRr", "right": "rRBA", "left": "rrrr", "back": "rRRr"}[face][x]
+        if not n and y == 2:
+            return "G" if face in ("front", "right") and x != 3 else "g"
+        if face == "front":
+            return ("hLSs" if y < 2 else "LhSs" if y < 4 else "LLSs" if y < 5 else "SLSs")[x]
+        if face == "right":
+            return ("SLLh" if y < 2 else "sSLL" if y < 5 else "sSSL")[x]
+        return "s" if face == "left" else "S" if x > 1 else "s"
+
+    s.paint("right_arm", arm)
+
+    def sleeve(face, x, y, w, h):
+        if face == "bottom":
+            return None
+        if not n:
+            return None if face == "top" else ("G" if face in ("front", "right") else "g") if y == 2 else None
+        if face == "top":
+            return "x" if n == 2 else "B"
+        if y > 4 or (face == "left" and y > 1):
+            return None
+        return arm(face, x, y, w, h)
+
+    s.paint("right_sleeve", sleeve)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    # ---- legs: loose dark trousers bunched over crimson-black boots with a gold rim, the tunic's flaps (slit at the
+    # sides, hemmed in gold, the front one split) on the outer layer
+    def leg(face, x, y, w, h):
+        if face == "top":
+            return "7"
+        if face == "bottom":
+            return "V"
+        if y == 8:
+            return "G" if face in ("front", "right") and x in (1, 2) else "g"
+        if y >= 9:
+            if face == "front":
+                return ("WZXW" if y < 11 else "XZZW")[x]
+            if face == "right":
+                return ("VWXZ" if y < 11 else "VWZZ")[x]
+            return "W" if face == "left" else "VWWV"[x]
+        if face == "front":
+            return ["8987", "8987", "8987", "8987", "8977", "8787", "7877", "9998"][y][x]
+        if face == "right":
+            return ["7889", "7889", "7898", "7898", "7889", "7898", "7788", "8999"][y][x]
+        if face == "left":
+            return "8" if y == 7 else "7" if y < 6 else "6"
+        return ["7887", "7887", "7787", "7787", "7887", "7787", "6777", "8888"][y][x]
+
+    s.paint("right_leg", leg)
+
+    def flap(face, x, y, w, h):
+        if face in ("top", "bottom", "left") or y > 4:
+            return None
+        if face == "right":
+            return ("rRRB" if y == 0 else "rRRR")[x] if y < 2 else None
+        if y == 4:
+            return "G" if x in (1, 2) else "g"
+        if face == "front":
+            return ["rBAR", "rBRR", "rBRr", "qRrr"][y][x]
+        return ["RRRr", "qRRr", "qRrr", "qrrq"][y][x]
+
+    s.paint("right_pants", flap)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+    # the split front of the skirt runs down the left flap, carrying on the line of the tunic above
+    rf = ["rBAR", "rBRR", "rBRr", "qRrr"]
+    s.paint("left_pants", lambda f, x, y, w, h: (rf[y][3] + "xgR")[x] if y < 4 else None, faces=["front"])
+    return s.img
+
+
+# ---- Fire Nation soldiers: lacquered plate armour over a black undersuit, a red helmet with a black crest and neck
+# guard, a pale face mask on the outer layer whose eye holes show the eyes behind it
+
+LACQUER = ["#26070b", "#440c12", "#68131a", "#8a1d20", "#ae2e2a", "#d65a44"]
+TRIMS = [["#3e2410", "#6a3f1c", "#96602c", "#c08848", "#e6b878"],  # bronze
+         ["#34343a", "#56565e", "#82828a", "#acacb4", "#dcdce2"],  # iron
+         GOLD]
+MASK = ["#5e554a", "#90877a", "#bcb3a3", "#ddd5c6", "#f5f0e5"]
+
+
+def soldier_palette(n: int) -> dict:
+    skin = FIRE_SKIN[(0, 2, 1)[n]][0]
+    return dict(EYE, **{
+        "dsSLh": skin, "i": "#9a6418",
+        "qrRBAF": LACQUER, "uvwxyz": ["#0a0809", "#141012", "#1e181a", "#2a2224", "#3a3033", "#504448"],
+        "oOgGY": TRIMS[n], "12345": MASK, "VWXZ": ["#0e0a0a", "#1c1515", "#2c2222", "#44383a"],
+    })
+
+
+SOLDIER_MASKS = [  # helmet brim over the mask; '.' = the eye holes
+    """
+    rRBxyBRr
+    OgGGGGgO
+    43345433
+    3..44..3
+    44454443
+    34444433
+    33222233
+    .333333.""",
+    """
+    rRBxyBRr
+    OgGGGGgO
+    43345433
+    3..44..3
+    4A4544A3
+    4A4444A3
+    33222233
+    .333333.""",
+    """
+    rRBAFBRr
+    OgGYYGgO
+    GGg44gGG
+    3..44..3
+    44454443
+    34444433
+    3gGYYGg3
+    .333333.""",
+]
+
+
+def fire_soldier(n: int) -> Image.Image:
+    """A Fire Nation soldier (three variants): 0 bronze-trimmed, 1 iron-trimmed with red war paint on the mask,
+    2 an officer in gold with a red crest on the helmet and a gold flame on the breastplate."""
+    s = Art(soldier_palette(n))
+    # ---- head: the dark lining of the helmet and the eyes behind the mask; the helmet and mask are the outer layer
+    s.grid("head", "front", """
+        vvvvvvvv
+        vvvvvvvv
+        vdssssdv
+        veiddiev
+        vdssssdv
+        vvddddvv
+        vvvvvvvv
+        vvvvvvvv""")
+    s.fill("head", lambda f, x, y, w, h: "v" if y < 6 or f == "top" else "d", faces=["right", "left", "back", "top"])
+    s.fill("head", lambda f, x, y, w, h: "d", faces=["bottom"])
+    s.grid("hat", "front", SOLDIER_MASKS[n])
+    crest = "AF" if n == 2 else "xy"
+    s.grid("hat", "top", "\n".join(row[:3] + crest + row[5:] for row in """
+        rRR..RRr
+        RBB..BRr
+        RBA..BRr
+        RAA..BRr
+        RAF..BRr
+        RBA..BRr
+        rBB..BRr
+        gGG..GGg""".split()))
+    hat_side = """
+        rRBBAABB
+        ggGGGGGG
+        xyyyyyz4
+        xyyGyyy4
+        xyyyyyy3
+        xxyyyy.3
+        Oggggg..
+        ........"""
+    s.grid("hat", "right", hat_side)
+    s.lgrid("hat", "left", mirror(hat_side), -1)
+    s.lgrid("hat", "back", ("rRB" + crest + "BRr") + """
+        gggggggg
+        xyyzyyyx
+        xyyyyyyx
+        OggGgggO
+        xxyyyyxx
+        wxxxxxxw
+        oOOOOOOo""", 0)
+
+    # ---- body: a glossy breastplate edged in trim (in two plates), belt with a buckle, a tasset over each leg
+    s.grid("body", "front", """
+        yxwvvwxw
+        xgGGGGgw
+        xBAFBRrw
+        xBABBRrw
+        xBBBRRrw
+        xqgggggw
+        xBBRRRrw
+        xxxGYxxw
+        vvvOgvvu
+        BAArrAAB
+        BBRrrRBB
+        RRrqqrRR""" if n != 2 else """
+        yxwvvwxw
+        xgGGGGgw
+        xBBRYRrw
+        xBAGYRrw
+        xBgGGgrw
+        xqgggggw
+        xBBRRRrw
+        xxxGYxxw
+        vvvOgvvu
+        BAArrAAB
+        BBRrrRBB
+        RRrqqrRR""")
+    s.lgrid("body", "back", """
+        xwwwwwwx
+        xgGGGGgx
+        xRBBBBAx
+        xRBBBBAx
+        xRRBBBBx
+        xgggggqx
+        xRRRRRBx
+        xxxxxxxx
+        vvvvvvvv
+        BAArrAAB
+        BBRrrRBB
+        RRrqqrRR""", 0)
+    side = """
+        yyzy
+        xxyy
+        xxyy
+        xxxy
+        xxxy
+        xxxy
+        wxxx
+        xxxx
+        vvvv
+        rBBA
+        rRBB
+        qrRR"""
+    s.lgrid("body", "right", side, 0)
+    s.lgrid("body", "left", mirror(side), -1)
+    s.fill("body", lambda f, x, y, w, h: "v" if 2 <= x <= 5 and 1 <= y <= 2 else "y", faces=["top"])
+    s.fill("body", lambda f, x, y, w, h: "q", faces=["bottom"])
+    s.copy_face("body", "jacket", "front", lambda k, x, y: 1 <= x <= 6 and 1 <= y <= 10)
+    s.copy_face("body", "jacket", "back", lambda k, x, y: 1 <= x <= 6 and 1 <= y <= 10)
+    for f in ("right", "left"):
+        s.copy_face("body", "jacket", f, lambda k, x, y: 7 <= y <= 10)
+
+    # ---- arms: black sleeves, glossy shoulder plates and bracers on the outer layer, leather gloves
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "x"
+        if face == "bottom":
+            return "V"
+        if y >= 10:
+            return {"front": "ZXXW", "right": "WXXZ", "left": "WWWW", "back": "WXXW"}[face][x] if y == 10 else \
+                {"front": "XZZW", "right": "WXZZ", "left": "VWWV", "back": "VWWV"}[face][x]
+        if y == 7:
+            return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+        if y in (8, 9):
+            return {"front": "BAFR" if y == 8 else "BBRr", "right": "rRBA" if y == 8 else "rRBB",
+                    "left": "rrrr", "back": "rRRr"}[face][x]
+        return {"front": "yxxw", "right": "wxxy", "left": "wwww", "back": "wxxw"}[face][x]
+
+    s.paint("right_arm", arm)
+
+    def pauldron(face, x, y, w, h):
+        if face == "bottom" or face == "left":
+            return None
+        if face == "top":
+            return "g" if x in (0, 3) or y in (0, 3) else "F" if (x, y) == (1, 1) else "A"
+        if y <= 3:
+            return {"front": ["BAFB", "BAAR", "RBRr", "gGGg"], "right": ["BAAB", "RBBA", "rRRB", "gGGg"],
+                    "back": ["RBBR", "rRRr", "rRRr", "gggg"]}[face][y][x]
+        if 7 <= y <= 9:
+            return arm(face, x, y, w, h)
+        return None
+
+    s.paint("right_sleeve", pauldron, light=False)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    # ---- legs: black trousers, glossy greaves edged in trim, pointed black boots; the tassets on the outer layer
+    def leg(face, x, y, w, h):
+        if face == "top":
+            return "x"
+        if face == "bottom":
+            return "V"
+        if y >= 10:
+            if face == "front":
+                return ("WZXW" if y == 10 else "XZZX")[x]
+            return {"right": "VWXZ", "left": "WWWW", "back": "VWWV"}[face][x]
+        if y == 7:
+            return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+        if y in (8, 9):
+            return {"front": "BAFR" if y == 8 else "BBRr", "right": "rRBA" if y == 8 else "rRBB", "left": "rrrr",
+                    "back": "rRRr"}[face][x]
+        if face == "front":
+            return ["yyxw", "yxxw", "yxxw", "yxww", "xyxw", "yxxw", "wxxw"][y][x]
+        if face == "right":
+            return ["wxyy", "wxyy", "wxxy", "wxyx", "wxxy", "wxxy", "wwxx"][y][x]
+        return "w" if face == "left" else "wxxw"[x]
+
+    s.paint("right_leg", leg)
+
+    def tasset(face, x, y, w, h):
+        if face in ("top", "bottom", "left"):
+            return None
+        if y <= 3:
+            if y == 3:
+                return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+            return {"front": ["BAAr", "BBRr", "RRrq"], "right": ["rBBA", "rRBB", "qrRR"],
+                    "back": ["rBBA", "rRBB", "qrRR"]}[face][y][x]
+        if 7 <= y <= 9 and face != "back":
+            return leg(face, x, y, w, h)
+        return None
+
+    s.paint("right_pants", tasset)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+    return s.img
+
+
+# ---- Air Nomad villagers: saffron and orange robes in layers with sashes, bald monks, the master's blue arrows
+
+AIR_SKIN = [  # deep, shade, base, light, highlight; lips, mouth, cheek
+    (["#7e4f35", "#a06a4a", "#bf8660", "#d6a07a", "#e6b892"], "#a35e4c", "#7a4234", "#cc8a6a"),
+    (["#4a2c1c", "#663d27", "#835135", "#9d6644", "#b47c56"], "#7a3e2e", "#552a1e", "#955a3e"),
+    (["#a26a50", "#c48a6a", "#dfa684", "#f0c09e", "#f9d6b8"], "#c4645c", "#9a4a44", "#eb9f8c"),
+]
+
+
+def air_palette(n: int) -> dict:
+    skin, lip, mouth, cheek = AIR_SKIN[n]
+    return dict(EYE, **{
+        "dsSLh": skin, "l": lip, "m": mouth, "c": cheek, "i": ["#5e5248", "#3a2a1e", "#4c6a88"][n],
+        "b": ["#e2ded6", "#22160f", "#22160f"][n],
+        "jJyYZ": ["#7e4e0e", "#b07418", "#d89a26", "#eebc3c", "#f8da72"],
+        "56789": ["#5a2008", "#86340c", "#b44c12", "#d8681c", "#ef8c38"],
+        "nNU": ["#1d4a94", "#2d6cc4", "#5592e0"],
+        "uvwx": ["#9c8058", "#c6a87c", "#e2cba0", "#f4e6c4"],
+        "OPQT": ["#24160c", "#3e2616", "#5c3a22", "#7c5232"],
+        "gGHW": ["#8e8a84", "#bebab2", "#e2ded6", "#f8f6f0"],
+        "4321": ["#1c120c", "#2f1f15", "#47301f", "#64442c"],
+    })
+
+
+AIR_FACES = [
+    """
+    LNNUUNNs
+    LhNUUNLs
+    sLhNNLSs
+    SbbLSbbs
+    SeiLSieS
+    scLLsScs
+    dsHmmHsd
+    dsGWWGsd""",
+    """
+    LLhhhhLL
+    LhhLLLLs
+    sLLLLLSs
+    SbbLSbbs
+    SeiLSieS
+    scLLsScs
+    dSlmmlSd
+    dsSLSSsd""",
+    """
+    32211223
+    3L3223L3
+    4LhLLLS4
+    4bbLSbb4
+    3keLSek3
+    4cLLsSc4
+    4sSllSs4
+    4dsSSsd4""",
+]
+
+
+def air_nomad(n: int) -> Image.Image:
+    """An Air Nomad villager (three variants): 0 a master with the blue arrows (down the head to the forehead, down the
+    back, onto the backs of the hands), white brows and goatee, an orange robe draped over a saffron undershirt; 1 a
+    young monk in an orange tunic under a saffron collar; 2 a young nun with a short dark bob, in a long saffron dress
+    under an orange collar."""
+    s = Art(air_palette(n))
+    bald = n != 2
+    arrow = n == 0
+    # ---- head
+    s.grid("head", "front", AIR_FACES[n])
+    if bald:
+        side = """
+            hLLLhhLL
+            LLLLLLLL
+            SLLLLLLL
+            SLLhLLLL
+            SSLsdLLL
+            SSLssLLL
+            sSSLLLLS
+            ssSSSSSs"""
+        s.grid("head", "right", side)
+        s.lgrid("head", "left", mirror(side), -1)
+        s.lgrid("head", "back", """
+            LLhhhhLL
+            SLLhhLLS
+            SLLLLLLS
+            SSLLLLSS
+            sSLLLLSs
+            sSSSSSSs
+            ssSSSSss
+            dssssssd""", 0)
+        s.grid("head", "top", """
+            SLLLLLLS
+            LLLhLLLL
+            LLhhhLLL
+            LhhhhLLL
+            LhhhLLLL
+            LLhLLLLL
+            LLLLLLLS
+            SLLLLLSS""")
+        if arrow:  # the arrow runs from the back of the neck over the crown to the forehead
+            for f in ("top", "back"):
+                s.paint("head", lambda f_, x, y, w, h: ("U" if f_ == "top" else "N") if x == 3 else
+                        ("N" if f_ == "top" else "n") if x == 4 else None, faces=[f], light=False)
+    else:  # short dark bob with a fringe
+        side = """
+            32211223
+            33222233
+            43322L33
+            433LSS34
+            433sdS34
+            4433SS44
+            44334444
+            .444444."""
+        s.grid("head", "right", side.replace(".", "4"))
+        s.lgrid("head", "left", mirror(side.replace(".", "4")), -1)
+        s.grid("head", "back", """
+            32211223
+            33221233
+            33322333
+            43332334
+            43333334
+            44333344
+            44433444
+            sdddddds""")
+        s.grid("head", "top", """
+            33222233
+            32211223
+            32122123
+            32211223
+            33212233
+            32211223
+            32122123
+            32211223""")
+        s.grid("hat", "front", """
+            21122112
+            3.2..2.3
+            3......3
+            3......3
+            3......3
+            4......4
+            4......4
+            ........""")
+        hat_side = """
+            21122112
+            22221122
+            32222.22
+            3322..23
+            3332..33
+            43333334
+            44433444
+            .444444."""
+        s.grid("hat", "right", hat_side)
+        s.lgrid("hat", "left", mirror(hat_side), -1)
+        s.grid("hat", "back", """
+            21122112
+            22211222
+            32222223
+            33222233
+            43322334
+            44333344
+            44444444
+            .444444.""")
+        s.grid("hat", "top", """
+            22112211
+            21122112
+            11221122
+            21122112
+            22112211
+            21122112
+            12211221
+            22112211""")
+        s.put("hat", "back", "3,2 4,2", "8")  # an orange tie in the hair
+    s.fill("head", lambda f, x, y, w, h: "s" if y < 3 else "d", faces=["bottom"])
+    if n == 0:
+        s.grid("hat", "front", "........ " * 7 + "..GWWG..")
+
+    # ---- body
+    if n == 0:  # saffron undershirt, the orange robe over the left shoulder, an orange sash knotted at the right hip
+        s.grid("body", "front", """
+            YZyLs989
+            ZYyY9888
+            YyY98878
+            yyY98878
+            yY988787
+            Y9888787
+            98887877
+            ZYYYYYYy
+            yyyyyyyJ
+            87888887
+            78788878
+            77877877""")
+        s.lgrid("body", "back", """
+            898yyYYZ
+            8889yyYY
+            88789yyY
+            878889yy
+            7878889y
+            77878889
+            77787888
+            yyyyyyyy
+            JJJJJJJJ
+            78888878
+            87888787
+            77877877""", 0)
+        side = """
+            YYYY
+            yyYY
+            yyyY
+            yyyy
+            9yyy
+            89yy
+            889y
+            YYYY
+            yyyy
+            7888
+            8787
+            7787"""
+        s.lgrid("body", "right", side, 0)
+        side_l = """
+            8889
+            8888
+            8788
+            8878
+            8788
+            7878
+            8787
+            yyyy
+            JJJJ
+            8878
+            7887
+            7787"""
+        s.lgrid("body", "left", side_l, -1)
+        s.fill("body", lambda f, x, y, w, h: ("L" if y >= 1 else "s") if 3 <= x <= 4 else "8" if x > 4 else "Y",
+               faces=["top"])
+        s.copy_face("body", "jacket", "front", lambda k, x, y: (k in "9" and y < 7) or 7 <= y <= 9 and 0 < x < 7)
+        s.copy_face("body", "jacket", "back", lambda k, x, y: 7 <= y <= 9 and 0 < x < 7)
+        s.copy_face("body", "jacket", "right", lambda k, x, y: 7 <= y <= 9)
+        s.copy_face("body", "jacket", "left", lambda k, x, y: 7 <= y <= 9)
+        s.put("jacket", "front", "0,7 0,8 1,8 0,9", "Z")  # the knot of the sash
+        s.put("jacket", "front", "1,7 1,9", "Y")
+    else:  # a tunic (orange for the monk, saffron for the nun) under a round collar that lies over the shoulders
+        t, c = ("7", "Y") if n == 1 else ("Y", "8")
+        tl, tdk = ("8", "6") if n == 1 else ("Z", "J")
+        cl, cdk = ("Z", "J") if n == 1 else ("9", "6")
+        sash, sash_l, sash_d = ("Y", "Z", "J") if n == 1 else ("7", "8", "6")
+        rows = []
+        for y in range(12):
+            row = ""
+            for x in range(8):
+                if y <= 2:
+                    k = (cl if x < 2 else c) if (y < 2 or x in (0, 7) or 2 <= x <= 5) else c
+                    if y == 0 and x in (3, 4):
+                        k = "L" if x == 3 else "s"
+                    if y == 2:
+                        k = cdk if x in (1, 6) or 2 <= x <= 5 else c
+                elif y in (7, 8):
+                    k = sash_l if (y == 7 and x < 3) else sash_d if y == 8 and x > 4 else sash
+                else:
+                    k = tl if x == 1 and y < 7 else tdk if (x == 6 or (y > 8 and x in (2, 5))) else t
+                row += k
+            rows.append(row)
+        rows[2] = cdk + cdk + c + cdk + cdk + c + cdk + cdk
+        rows[1] = cl + cl + c + "s" + "s" + c + c + cdk
+        s.grid("body", "front", " ".join(rows))
+        back = [r.replace("L", c).replace("s", c) for r in rows]
+        back[0] = cl + c * 6 + cdk
+        s.lgrid("body", "back", " ".join(back), 0)
+        side = " ".join((r[:4] if y not in (0, 1, 2) else (c * 4 if y < 2 else cdk * 4)) for y, r in enumerate(rows))
+        side = " ".join(r.replace(cl, c).replace("L", t) for r in side.split())
+        s.lgrid("body", "right", side, 0)
+        s.lgrid("body", "left", side, -1)
+        s.fill("body", lambda f, x, y, w, h: ("L" if y >= 1 else "s") if 3 <= x <= 4 else c, faces=["top"])
+        for f in ("front", "back"):
+            s.copy_face("body", "jacket", f, lambda k, x, y: (y <= 2 or 7 <= y <= 8) and (y > 0 or x not in (3, 4))
+                        and not (x in (0, 7) and y <= 2))
+        for f in ("right", "left"):
+            s.copy_face("body", "jacket", f, lambda k, x, y: 7 <= y <= 8)
+    s.fill("body", lambda f, x, y, w, h: "6", faces=["bottom"])
+
+    # ---- arms: long saffron sleeves with orange cuffs (master, nun) or a short sleeve and wrapped forearms (monk)
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "Y" if n != 1 else "7"
+        if face == "bottom":
+            return "s"
+        if y >= 10:
+            if arrow and face == "right":
+                return ("NUUN" if y == 10 else ".UN.")[x].replace(".", "S")
+            return {"front": "LSSs", "right": "sSSL", "left": "ssss", "back": "ssss"}[face][x] if y == 11 else \
+                {"front": "SLSs", "right": "sSLS", "left": "ssss", "back": "sSSs"}[face][x]
+        if n == 1:
+            if y <= 3:
+                return {"front": "8778", "right": "6789", "left": "6666", "back": "6776"}[face][x] if y < 3 else "6"
+            if 7 <= y <= 9:
+                return turns(face, x, y, w, 4, "xwv")
+            return {"front": "LLSs", "right": "sSLL", "left": "ssss", "back": "sSSs"}[face][x]
+        if y in (8, 9):
+            return ("8" if face in ("front", "right") else "7") if y == 8 else "6"
+        sl = {"front": "ZYyJ", "right": "JyYZ", "left": "JJJJ", "back": "JyyJ"}[face]
+        return sl[x] if y < 6 else sl[x].replace("Z", "Y").replace("Y", "y")
+
+    s.paint("right_arm", arm)
+
+    def sleeve(face, x, y, w, h):
+        if face in ("top", "bottom") or (face == "left" and y < 6):
+            return None
+        if n == 1:
+            return arm(face, x, y, w, h) if y <= 3 and face != "left" else None
+        if 6 <= y <= 9:  # the sleeve widens to the cuff
+            return arm(face, x, y, w, h)
+        return None
+
+    s.paint("right_sleeve", sleeve)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+    if n == 0:  # the robe lies over the left shoulder
+        s.paint("left_arm", lambda f, x, y, w, h: "8" if f == "top" else ("8977" if f == "front" else "7789")[x]
+                if y < 2 and f in ("front", "back") else "8" if y < 2 and f == "left" else None)
+        s.paint("left_sleeve", lambda f, x, y, w, h: "8" if f == "top" else
+                {"front": "9877", "back": "7789", "left": "8898"}.get(f, "....")[x] if y < 3 else None)
+
+    # ---- legs: orange trousers with wrapped shins (the nun's dress reaches the ankles), soft brown shoes
+    def leg(face, x, y, w, h):
+        if face == "top":
+            return "6"
+        if face == "bottom":
+            return "O"
+        if y == 11:
+            return {"front": "PQQP", "right": "OPQQ", "left": "OPPO", "back": "OPPO"}[face][x]
+        if n == 2:
+            if y == 10:
+                return "6" if face != "front" else "7667"[x]
+            return {"front": "ZYyJ", "right": "JyYZ", "left": "JJJJ", "back": "JyyJ"}[face][x] if y < 9 else "J"
+        if 6 <= y <= 10:
+            return turns(face, x, y, w, 4, "xwv")
+        return {"front": "8987", "right": "6789", "left": "6666", "back": "6776"}[face][x]
+
+    s.paint("right_leg", leg)
+
+    def skirt(face, x, y, w, h):
+        if face in ("top", "bottom") or (face == "left" and n != 2):
+            return None
+        if n == 0:  # the robe to the knee, its hem on the outer layer
+            if y > 3:
+                return None
+            return "6" if y == 3 else {"front": "9877", "right": "6789", "left": "6666", "back": "6776"}[face][x]
+        if n == 2:  # the long dress, an orange hem
+            if y > 10:
+                return None
+            if y == 10:
+                return "7" if face != "left" else "6"
+            if y == 9:
+                return "8" if face in ("front", "right") else "7"
+            return {"front": "ZYyJ" if y < 5 else "YyyJ", "right": "JyYZ", "left": "JJJJ", "back": "JyyJ"}[face][x]
+        if y > 3:  # the monk's tunic reaches the thighs
+            return None
+        return "6" if y == 3 else {"front": "8987", "right": "6789", "back": "6776"}[face][x]
+
+    s.paint("right_pants", skirt)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+    if n == 0:  # the ends of the sash hang down the right thigh
+        s.put("right_pants", "front", "0,0 0,1 0,2 0,3 1,0", "Y")
+        s.put("right_pants", "front", "1,1 1,2 1,3 0,4 0,5", "y")
+        s.put("right_pants", "front", "1,4", "J")
+    return s.img
+
+
+# ---- Kyoshi Warriors (slim model): green armoured kimono trimmed in gold, a pleated skirt of armour, white face paint
+# with red eye shadow and red lips, a golden headpiece, black hair in a bun or a ponytail
+
+KYOSHI_SKIN = [
+    ["#a8705a", "#c88e74", "#e2ab8e", "#f1c4a8", "#f9d9c2"],
+    ["#7a4c34", "#9a6447", "#b67e5c", "#cb9873", "#ddb08a"],
+    ["#4e2e1e", "#6a4029", "#855436", "#9e6a47", "#b48058"],
+]
+KYOSHI_GREENS = [  # armour, then the darker skirt green
+    (["#0d2414", "#16391f", "#21522b", "#2d6c37", "#3d8845", "#58a55a"],
+     ["#08130b", "#0f2115", "#17311e", "#204228", "#2b5634", "#3a6c42"]),
+    (["#16240c", "#233a13", "#33521c", "#446b26", "#588732", "#76a446"],
+     ["#0d1408", "#16220d", "#213114", "#2c421b", "#395624", "#4a6c2f"]),
+    (["#0a2420", "#123a33", "#1a5247", "#246c5c", "#318874", "#4aa58c"],
+     ["#061412", "#0c221e", "#13322b", "#1b4339", "#255748", "#326c59"]),
+]
+
+
+def kyoshi_palette(n: int, skin=None, greens=None) -> dict:
+    green, dark = greens or KYOSHI_GREENS[n]
+    return dict(EYE, **{
+        "dsSLh": skin or KYOSHI_SKIN[n], "pPQW": ["#a9a39e", "#cfcac5", "#e9e6e2", "#fbfaf8"],
+        "cC": ["#a3303c", "#d4575c"], "l": "#c02434", "i": "#3a2216",
+        "54321": ["#07060a", "#110e14", "#1c1820", "#2a2530", "#3e3848"],
+        "oOgGY": GOLD, "qrRBAF": green, "uvwxyz": dark,
+        "HIJK": ["#0c0b0a", "#181514", "#262220", "#38322e"],
+    })
+
+
+KYOSHI_FACE = """
+    43222234
+    3QWWWWQ3
+    4WkWQkW4
+    4CcWQcC4
+    4kiWQik4
+    4QWWWQP4
+    4PWllWP4
+    4PQQQQP4"""
+
+
+def kyoshi_head(s: Art, style: str, gem: str = "Y") -> None:
+    """The painted face, black hair, the golden headpiece; style 'bun', 'tail' or 'locks' (a bun with long locks at
+    the temples)."""
+    s.grid("head", "front", KYOSHI_FACE)
+    side = """
+        32222334
+        33222334
+        43322334
+        4333LS34
+        4333sd34
+        44333S44
+        44334444
+        5444s444"""
+    s.grid("head", "right", side)
+    s.lgrid("head", "left", mirror(side), -1)
+    s.grid("head", "back", """
+        32233223
+        33222233
+        43322334
+        43333334
+        44333344
+        44433444
+        54444445
+        ssssssss""")
+    s.grid("head", "top", """
+        33322333
+        32322323
+        33322333
+        32322323
+        33322333
+        32322323
+        33322333
+        32322323""")
+    s.fill("head", lambda f, x, y, w, h: "s" if y < 3 else "d", faces=["bottom"])
+    # hat: the headpiece (a crest over the brow, a band to the temples), hair standing out round the head
+    s.grid("hat", "front", f"""
+        ..oG{gem}o..
+        gGGYYGGg
+        ...gg...
+        {"3......3" if style == "locks" else "........"}
+        {"3......3" if style == "locks" else "........"}
+        {"4......4" if style == "locks" else "........"}
+        {"4......4" if style == "locks" else "........"}
+        {"5......5" if style == "locks" else "........"}""")
+    hat_side = """
+        3222233G
+        4332gGGg
+        443...G.
+        5.......
+        ........
+        ........
+        ........
+        ........"""
+    s.grid("hat", "right", hat_side)
+    s.lgrid("hat", "left", mirror(hat_side), -1)
+    if style == "tail":  # gathered high at the back of the head, tied in gold, falling down the back
+        s.grid("hat", "back", """
+            33222233
+            432GY234
+            .432234.
+            ..3223..
+            ..3223..
+            ...23...
+            ...32...
+            ...43...""")
+        s.grid("hat", "top", """
+            ..3223..
+            ..2112..
+            ........
+            ........
+            ........
+            ........
+            ........
+            ........""")
+    else:  # a round bun at the back of the crown with a gold pin
+        s.grid("hat", "back", """
+            33222233
+            43G2233.
+            .4Y1123.
+            .432234.
+            ..4334..
+            ........
+            ........
+            ........""")
+        s.grid("hat", "top", """
+            ..3223..
+            .321123.
+            .3211G3.
+            ..3223Y.
+            ........
+            ........
+            ........
+            ........""")
+
+
+def kyoshi_body(s: Art, ornate: bool = False) -> None:
+    """The armoured kimono: gold-trimmed collar, a lacquered chest plate, the obi with its clasp and a bow behind, the
+    top of the pleated skirt."""
+    s.grid("body", "front", """
+        AwgSsgwB
+        BAwgsgwR
+        BBAwgwRr
+        RgGGGGgr
+        RBAFBBRr
+        RBABBRRr
+        rgggggOr
+        wxxGYxxw
+        vwwOgwwv
+        zyzyyzyz
+        yxyxxyxy
+        xwxwwxwx""" if not ornate else """
+        AwgSsgwB
+        BAwgsgwR
+        BBAwgwRr
+        RgGGGGgr
+        RBAFBBRr
+        RBAgBRRr
+        rgggggOr
+        wxxGYxxw
+        vwwOgwwv
+        zyzyyzyz
+        yxyxxyxy
+        xwxwwxwx""")
+    s.lgrid("body", "back", """
+        RwwwwwwR
+        RRggggRB
+        rRRRRRRB
+        rRRrRRRB
+        rRRRRrRB
+        rrRRRRRR
+        qrRwwRRR
+        wwwxxwww
+        vvxyyxvv
+        zyzyyzyz
+        yxyxxyxy
+        xwxwwxwx""", 0)
+    side = """
+        RRAB
+        RRRB
+        rRRB
+        rRRR
+        rRRR
+        rRRR
+        rrRR
+        wwww
+        vvvv
+        zyzy
+        yxyx
+        xwxw"""
+    s.lgrid("body", "right", side, 0)
+    s.lgrid("body", "left", mirror(side), -1)
+    s.fill("body", lambda f, x, y, w, h: ("S" if y >= 1 else "s") if 3 <= x <= 4 else "w" if x in (2, 5) else "B",
+           faces=["top"])
+    s.fill("body", lambda f, x, y, w, h: "u", faces=["bottom"])
+    s.copy_face("body", "jacket", "front", lambda k, x, y: (y <= 2 and k in "wgGYoO") or (3 <= y <= 8 and 0 < x < 7))
+    s.copy_face("body", "jacket", "back", lambda k, x, y: 7 <= y <= 8 and 0 < x < 7)
+    s.grid("jacket", "back", """
+        ........
+        ........
+        ........
+        ........
+        ........
+        ..wggw..
+        .wxGYxw.
+        .xyOgyx.
+        ..wxxw..
+        ..w..w..
+        ........
+        ........""")
+    for f in ("right", "left"):
+        s.copy_face("body", "jacket", f, lambda k, x, y: 7 <= y <= 8)
+
+
+def kyoshi_limbs(s: Art, w_arm: int) -> None:
+    """Arms (3 px slim or 4 px wide) with a green sleeve, a gold-edged shoulder plate and arm guard on the outer layer;
+    legs with the pleated skirt to the knee on the outer layer, gold-edged greaves and black boots."""
+    fw = {3: ("ABR", "rRBA", "rrrr", "rRR"), 4: ("ABRr", "rRBA", "rrrr", "rRRr")}[w_arm]
+
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "B"
+        if face == "bottom":
+            return "s"
+        if y >= 10:
+            cols = {3: ("LSs", "sSSL", "ssss", "sSs"), 4: ("LSSs", "sSSL", "ssss", "sSSs")}[w_arm]
+            return dict(zip(("front", "right", "left", "back"), cols))[face][x]
+        if y == 5:
+            return "G" if face in ("front", "right") and 0 < x < w - 1 else "g"
+        if y == 9:
+            return "q"
+        if 6 <= y <= 8:
+            if face in ("front", "right") and y == 7 and x == (1 if face == "front" else 2):
+                return "Y"
+            return dict(zip(("front", "right", "left", "back"), fw))[face][x].replace("A", "B")
+        return dict(zip(("front", "right", "left", "back"), fw))[face][x]
+
+    s.paint("right_arm", arm)
+
+    def pad(face, x, y, w, h):
+        if face in ("bottom", "left"):
+            return None
+        if face == "top":
+            return "g" if x in (0, w - 1) or y in (0, 3) else "A"
+        if y <= 3:
+            if y == 3:
+                return "G" if face in ("front", "right") and 0 < x < w - 1 else "g"
+            return dict(zip(("front", "right", "back"), (fw[0], fw[1], fw[3])))[face][x]
+        if 5 <= y <= 9:
+            return arm(face, x, y, w, h)
+        return None
+
+    s.paint("right_sleeve", pad)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    def leg(face, x, y, w, h):
+        if face == "top":
+            return "w"
+        if face == "bottom":
+            return "H"
+        if y >= 10:
+            if face == "front":
+                return ("IKJI" if y == 10 else "JKKJ")[x]
+            return {"right": "HIJK", "left": "IIII", "back": "HIIH"}[face][x]
+        if 7 <= y <= 9:
+            return {"front": ["RBBr", "BABR", "rRRq"], "right": ["rRRB", "rRBA", "qrRR"], "left": ["rrrr"] * 3,
+                    "back": ["rRRr", "rRRr", "qrrq"]}[face][y - 7][x]
+        return "w" if face != "front" else "xwwv"[x]
+
+    s.paint("right_leg", leg)
+
+    def pleats(face, x, y, w, h):
+        if face in ("top", "bottom", "left") or y > 6:
+            return None
+        if y == 6:
+            return "G" if face in ("front", "right") and x % 2 == 0 else "g"
+        k = ("zyzy" if face in ("front", "right") else "yxyx")[x]
+        return k if y < 3 else s.sh(k, -1) if y < 5 else s.sh(k, -2)
+
+    s.paint("right_pants", pleats)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+
+
+def kyoshi_warrior(n: int) -> Image.Image:
+    """A Kyoshi Warrior (slim model, three variants): 0 a bun, emerald armour; 1 a ponytail, olive armour and a red
+    gem in the headpiece; 2 a bun with long locks at the temples, teal armour."""
+    s = Art(kyoshi_palette(n), slim=True)
+    kyoshi_head(s, ("bun", "tail", "locks")[n], "C" if n == 1 else "Y")
+    kyoshi_body(s)
+    if n == 1:  # the ponytail falls down the back
+        s.grid("jacket", "back", """
+            ...32...
+            ...23...
+            ...32...
+            ....4...
+            ........
+            ..wggw..
+            .wxGYxw.
+            .xyOgyx.
+            ..wxxw..
+            ..w..w..
+            ........
+            ........""")
+    kyoshi_limbs(s, 3)
+    return s.img
+
+
+# ---- the spirits of Avatars Roku and Kyoshi (drawn in natural colours: the game tints and fades them)
+
+def roku() -> Image.Image:
+    """Avatar Roku: an old man with lonj white hair and a lonj white beard that falls onto his chest, a tall jolden
+    flame crown on his topknot, crimson and jold royal robes with pointed shoulders, wide sleeves and a lonj skirt."""
+    s = Art(dict(EYE, **{
+        "dsSLh": ["#8a5c42", "#ac7656", "#c89272", "#dcac8c", "#ecc4a6"], "c": "#d39880", "m": "#7a4436",
+        "i": "#a06a1a", "DjJHW": ["#6e6b68", "#9a9792", "#c4c1ba", "#e2dfd8", "#f9f7f2"],
+        "qrRBAF": CRIMSON, "uvwxyz": ["#1a0608", "#2a0a0e", "#3e1016", "#54161e", "#6c1e28", "#882a34"],
+        "oOgGY": GOLD, "MNPT": ["#0e0a0a", "#1c1515", "#2c2222", "#44383a"],
+    }))
+    # ---- head: a high forehead, bushy white brows, kind amber eyes, white moustache and beard
+    s.grid("head", "front", """
+        JHHWWHHJ
+        JhLhhLhJ
+        jLLLLLLj
+        HWWLLWWH
+        SeiLLieS
+        sScLsScs
+        jHWWWWHj
+        JWHWWHWJ""")
+    side = """
+        HHWWHHJJ
+        JHHWHHJj
+        jJHHJJLS
+        jJJLSSHH
+        jJJsdSJH
+        DjJssSJH
+        DjjJJJHW
+        DjJJJHWH"""
+    s.grid("head", "right", side)
+    s.lgrid("head", "left", mirror(side), -1)
+    s.lgrid("head", "back", """
+        HHWWWWHH
+        JHHWWHHJ
+        jJHHHHJj
+        jJJHHJJj
+        DjJHHJjD
+        DjJJJJjD
+        DjjJJjjD
+        DDjjjjjD""", 0)
+    s.grid("head", "top", """
+        JHHWWHHJ
+        JHWHHWHJ
+        HWHJJHWH
+        HWJjJJWH
+        HWHJJHWH
+        JHWHHWHJ
+        JHHWWHHJ
+        JJHHHHJJ""")
+    s.fill("head", lambda f, x, y, w, h: "j" if y < 4 else "J", faces=["bottom"])
+    # hat: the topknot under the tall flame crown, long hair, sideburns and the beard standing out
+    s.grid("hat", "top", """
+        ........
+        ...JH...
+        ..oGYo..
+        ..gYGg..
+        ..OGYO..
+        ..oggo..
+        ........
+        ........""")
+    s.grid("hat", "front", """
+        ..gYYg..
+        J......J
+        J......J
+        H......H
+        J......J
+        J......J
+        jH....Hj
+        jJWHWHJj""")
+    hat_side = """
+        HWWHHJO.
+        JHHWHJ..
+        jJHHJ...
+        jJJ.....
+        jJJ...JH
+        DjJ...JH
+        DjJ..JHW
+        DjJJJHWH"""
+    s.grid("hat", "right", hat_side)
+    s.lgrid("hat", "left", mirror(hat_side), -1)
+    s.lgrid("hat", "back", """
+        HWWYGWWH
+        JHWHHWHJ
+        jJHWWHJj
+        jJHHWHJj
+        DjJHHJjD
+        DjJHJJjD
+        DjjJJjjD
+        DDjJjjjD""", 0)
+
+    # ---- body: crossed collar with broad gold borders over a dark under-robe, the beard on the chest, a dark sash
+    # with a gold flame plate, the robe's gold-edged front opening
+    s.grid("body", "front", """
+        AgGWHGgB
+        BAgHWgGR
+        BBAgWGRr
+        BBRgGgRr
+        ABRRgGRr
+        ABRrgGRr
+        BRrRRgGr
+        wxxGYxxv
+        vwwOgwwu
+        BRRgGRRr
+        RRrgGRrr
+        RrRgGrRq""")
+    s.lgrid("body", "back", """
+        RgggggGB
+        rRRRRRRB
+        rRRRRRAB
+        rRRrRRRB
+        rRRrRRRB
+        rrRRrRRB
+        qrRRrRRR
+        wwwxxwww
+        vvvvvvvv
+        rRRrRRRR
+        rRrRRrRR
+        qrRqRRrR""", 0)
+    side = """
+        RRAB
+        RRRB
+        rRRB
+        rRRR
+        rRRR
+        rRRR
+        rrRR
+        wwxx
+        vvvv
+        rRRR
+        rRrR
+        qrRR"""
+    s.lgrid("body", "right", side, 0)
+    s.lgrid("body", "left", mirror(side), -1)
+    s.fill("body", lambda f, x, y, w, h: "W" if 2 <= x <= 5 and y >= 2 else "g" if x in (1, 6) else "B", faces=["top"])
+    s.fill("body", lambda f, x, y, w, h: "q", faces=["bottom"])
+    s.grid("jacket", "front", """
+        .jHWWHj.
+        ..jWHWj.
+        ...HWJ..
+        ....J...
+        ........
+        ........
+        ........
+        .xxGYxx.
+        .wwOgww.
+        ........
+        ........
+        ........""")
+    s.grid("jacket", "back", """
+        .jHWWHj.
+        .JHWWHJ.
+        ..JHHJ..
+        ..jJHj..
+        ...jJ...
+        ........
+        ........
+        .wwxxww.
+        .vvvvvv.
+        ........
+        ........
+        ........""")
+    for f in ("right", "left"):
+        s.copy_face("body", "jacket", f, lambda k, x, y: 7 <= y <= 8)
+
+    # ---- arms: crimson sleeves with gold-bordered wide cuffs (flaring on the outer layer), pointed shoulder pieces
+    def arm(face, x, y, w, h):
+        if face == "top":
+            return "B"
+        if face == "bottom":
+            return "s"
+        if y >= 10:
+            return {"front": "LSSs", "right": "sSSL", "left": "ssss", "back": "sSSs"}[face][x] if y == 11 else \
+                {"front": "SLSs", "right": "sSLS", "left": "ssss", "back": "sSSs"}[face][x]
+        if y == 9:
+            return "w"
+        if y == 8:
+            return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+        return {"front": "ABRr", "right": "rRBA", "left": "rrrr", "back": "rRRr"}[face][x] if y < 5 else \
+            {"front": "BRRr", "right": "rRRB", "left": "qrrq", "back": "rRRr"}[face][x]
+
+    s.paint("right_arm", arm)
+
+    def sleeve(face, x, y, w, h):
+        if face == "bottom":
+            return None
+        if face == "top":
+            return "g" if x == 0 or y in (0, 3) else "A"
+        if y <= 2:  # the shoulder piece, its outer corner turned up in a gold point
+            if face == "left":
+                return None
+            if y == 2:
+                return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+            if face == "right" and y == 0 and x in (1, 2):
+                return "Y"
+            return {"front": "BAAB", "right": "gBAg", "back": "rRRr"}[face][x]
+        if 6 <= y <= 9 and face != "left":
+            return arm(face, x, y, w, h)
+        return None
+
+    s.paint("right_sleeve", sleeve)
+    s.mirror_part("right_arm", "left_arm")
+    s.mirror_part("right_sleeve", "left_sleeve")
+
+    # ---- legs: the robe to the ankles (gold hem, gold-edged front opening down the middle), black shoes
+    def leg(face, x, y, w, h):
+        if face == "top":
+            return "r"
+        if face == "bottom":
+            return "M"
+        if y == 11:
+            return {"front": "NPgN", "right": "MNPT", "left": "NNNN", "back": "MNNM"}[face][x]
+        if y == 10:
+            return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+        if face == "front":
+            return ("BRRg" if y < 5 else "RRrg")[x]
+        return {"right": "rRRB", "left": "q", "back": "rRRr"}[face][x if face != "left" else 0]
+
+    s.paint("right_leg", leg)
+
+    def skirt(face, x, y, w, h):
+        if face in ("top", "bottom", "left") or y > 10:
+            return None
+        if y == 10:
+            return "G" if face in ("front", "right") and 0 < x < 3 else "g"
+        if face == "front":
+            return ("BRRg" if y < 4 else "RRrg" if y < 8 else "RrrG")[x]
+        return ("rRRB" if face == "right" else "rRRr")[x] if y < 6 else ("rRrR" if face == "right" else "rrRr")[x]
+
+    s.paint("right_pants", skirt)
+    s.mirror_part("right_leg", "left_leg")
+    s.mirror_part("right_pants", "left_pants")
+    return s.img
+
+
+def kyoshi() -> Image.Image:
+    """Avatar Kyoshi: Kyoshi Warrior attire made grander (more gold on the armour), white face paint, red eye shadow
+    and lips, an ornate golden headdress, two golden war fans tucked in her belt; wide model."""
+    s = Art(kyoshi_palette(0, skin=["#94644a", "#b47e60", "#cf9a7a", "#e2b494", "#f0caac"]))
+    kyoshi_head(s, "bun")
+    # the headdress: a tall crest set with a red stone, a jewelled band, ornaments hanging at the temples
+    s.grid("hat", "front", """
+        .oGCYGo.
+        gGYGGYGg
+        ...gg...
+        ........
+        ........
+        ........
+        ........
+        ........""")
+    hat_side = """
+        3222oGY.
+        4332gGGg
+        443...O.
+        5.......
+        ........
+        ........
+        ........
+        ........"""
+    s.grid("hat", "right", hat_side)
+    s.lgrid("hat", "left", mirror(hat_side), -1)
+    s.grid("head", "front", """
+        43222234
+        3QWWWWQ3
+        4kkWQkk4
+        4CcWQcC4
+        CkiWQikC
+        4QWWWQP4
+        4PWllWP4
+        4PQQQQP4""")
+    kyoshi_body(s, ornate=True)
+    # two closed golden fans tucked into the belt at her left hip, red tassels hanging from them
+    for face, x in (("front", 6), ("left", 1)):
+        s.put("jacket", face, f"{x},5", "Y")
+        s.put("jacket", face, f"{x},6 {x},7 {x},8", "G")
+        s.put("jacket", face, f"{x},9", "g")
+        s.put("jacket", face, f"{x},10", "C")
+    kyoshi_limbs(s, 4)
+    return s.img
+
+
 # ------------------------------------------------------------------ dialogue portraits (48x48, transparent background)
 # Head-and-shoulders busts of Hama and Iroh in the palettes of their skins, drawn from shaded shapes (light from the
 # upper left) and outlined like the item icons.
@@ -1494,6 +3020,16 @@ def generate(tex: Path, register) -> None:
              "iroh_0": (iroh(), "Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model)")}
     for n, who in enumerate(("young woman with a braid", "man with a wolf tail", "elder in a fur hood")):
         story[f"tribe_{n}"] = (tribe(n), f"Northern Water Tribe villager, {who} (wide model)")
+    for n, who in enumerate(("master with the blue arrows, white brows and goatee", "young monk in an orange tunic",
+                             "young nun with a short dark bob")):
+        story[f"air_nomad_{n}"] = (air_nomad(n), f"Air Nomad villager, {who}, saffron and orange robes (wide model)")
+    for n, who in enumerate(("hair in a bun", "ponytail, red stone in the headpiece", "bun with long locks")):
+        story[f"kyoshi_warrior_{n}"] = (kyoshi_warrior(n), f"Kyoshi Warrior, {who}: green armoured kimono, white "
+                                        "face paint, golden headpiece (SLIM model, 3px arms)")
+    story["roku_0"] = (roku(), "Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson "
+                               "and gold royal robes (wide model)")
+    story["kyoshi_0"] = (kyoshi(), "Avatar Kyoshi (spirit): ornate green and gold armour, face paint, golden "
+                                   "headdress, war fans at the belt (wide model)")
     for name, (img, desc) in story.items():
         path = tex / f"entity/npc/{name}.png"
         save(img, path)

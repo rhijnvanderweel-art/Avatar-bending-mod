@@ -145,6 +145,21 @@
   "description": "Hostile bender skin air_2 (64x64 player layout)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_0.png",
+  "category": "NPC skins",
+  "description": "Air Nomad villager, master with the blue arrows, white brows and goatee, saffron and orange robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_1.png",
+  "category": "NPC skins",
+  "description": "Air Nomad villager, young monk in an orange tunic, saffron and orange robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_2.png",
+  "category": "NPC skins",
+  "description": "Air Nomad villager, young nun with a short dark bob, saffron and orange robes (wide model); 64x64 player layout, both layers"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_0.png",
   "category": "NPC skins",
   "description": "Hostile bender skin earth_0 (64x64 player layout)"
@@ -183,6 +198,31 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/iroh_0.png",
   "category": "NPC skins",
   "description": "Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_0.png",
+  "category": "NPC skins",
+  "description": "Avatar Kyoshi (spirit): ornate green and gold armour, face paint, golden headdress, war fans at the belt (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_0.png",
+  "category": "NPC skins",
+  "description": "Kyoshi Warrior, hair in a bun: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_1.png",
+  "category": "NPC skins",
+  "description": "Kyoshi Warrior, ponytail, red stone in the headpiece: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_2.png",
+  "category": "NPC skins",
+  "description": "Kyoshi Warrior, bun with long locks: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/roku_0.png",
+  "category": "NPC skins",
+  "description": "Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson and gold royal robes (wide model); 64x64 player layout, both layers"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png",
@@ -985,6 +1025,11 @@
   "description": "Spawn egg of the air bender"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/air_nomad_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the air nomad"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/bloodbending_scroll.png",
   "category": "Items",
   "description": "Bloodbending scroll icon"
@@ -1023,6 +1068,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/iroh_spawn_egg.png",
   "category": "Items",
   "description": "Spawn egg of Iroh"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/kyoshi_warrior_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the kyoshi warrior"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png",
