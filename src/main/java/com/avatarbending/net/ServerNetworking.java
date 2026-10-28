@@ -13,7 +13,6 @@ import com.avatarbending.ability.InputAction;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.anim.AnimationRegistry;
 import com.avatarbending.anim.AnimationSync;
-import com.avatarbending.bender.KeyBindings;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
@@ -40,7 +39,6 @@ public final class ServerNetworking {
 		c2s.register(Payloads.SelectSlot.TYPE, Payloads.SelectSlot.CODEC);
 		c2s.register(Payloads.AbilityInput.TYPE, Payloads.AbilityInput.CODEC);
 		c2s.register(Payloads.SetLayout.TYPE, Payloads.SetLayout.CODEC);
-		c2s.register(Payloads.SetKey.TYPE, Payloads.SetKey.CODEC);
 		c2s.register(Payloads.AvatarChoose.TYPE, Payloads.AvatarChoose.CODEC);
 		c2s.register(Payloads.MinigameResult.TYPE, Payloads.MinigameResult.CODEC);
 		c2s.register(Payloads.SpiritChoice.TYPE, Payloads.SpiritChoice.CODEC);
@@ -129,15 +127,6 @@ public final class ServerNetworking {
 			Benders.syncData(player);
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(Payloads.SetKey.TYPE, (p, ctx) -> {
-			if (!KeyBindings.KEY_BINDINGS.contains(p.binding())) return;
-			// only key names the client can parse back (an unknown name would throw there every tick)
-			if (!p.keyName().isEmpty() && !KeyBindings.validKeyName(p.keyName())) return;
-			BenderData d = Benders.data(ctx.player());
-			if (p.keyName().isEmpty()) d.keys().remove(p.binding());
-			else d.keys().put(p.binding(), p.keyName());
-			Benders.syncData(ctx.player());
-		});
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.AvatarChoose.TYPE, (p, ctx) -> {
 			String error = Progression.chooseAvatarSlot(ctx.player(), p.slot(), p.choice());

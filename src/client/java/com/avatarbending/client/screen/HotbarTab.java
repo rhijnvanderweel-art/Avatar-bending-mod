@@ -107,7 +107,7 @@ final class HotbarTab implements SkillTreeScreen.Tab {
 			}
 			if (i == 0) Ui.sprite(g, Sprites.LOCK, sx - 3, slotsY - 3, 7, 8);
 			if (dropTarget) Ui.sprite(g, Sprites.NODE_RING, sx - 2, slotsY - 2, 26, 26, Ui.opaque(accent));
-			String key = FightingHud.keyLabel(KeyBindings.keyOf(d, KeyBindings.SLOT_BINDINGS.get(i)));
+			String key = FightingHud.keyLabel(com.avatarbending.client.input.Keys.keyName(KeyBindings.SLOT_BINDINGS.get(i)));
 			g.centeredText(font, key, sx + NODE / 2, slotsY + NODE + 3, Ui.TEXT_DIM);
 			if (!dragging && Ui.inside(mx, my, sx, slotsY, NODE, NODE)) {
 				s.hover("slot" + i);

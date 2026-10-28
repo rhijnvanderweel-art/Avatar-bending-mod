@@ -149,21 +149,6 @@ public final class Payloads {
 		}
 	}
 
-	/** Change a per-player key binding (binding id such as {@code slot3}, key name such as {@code key.keyboard.3}). */
-	public record SetKey(String binding, String keyName) implements CustomPacketPayload {
-		public static final Type<SetKey> TYPE = newType("set_key");
-		public static final StreamCodec<RegistryFriendlyByteBuf, SetKey> CODEC = StreamCodec.of(
-				(buf, p) -> {
-					buf.writeUtf(p.binding);
-					buf.writeUtf(p.keyName);
-				}, buf -> new SetKey(buf.readUtf(), buf.readUtf()));
-
-		@Override
-		public Type<? extends CustomPacketPayload> type() {
-			return TYPE;
-		}
-	}
-
 	/** Avatar skill tree choice: slot 1 = element id, slots 2-7 = ability id. */
 	public record AvatarChoose(int slot, String choice) implements CustomPacketPayload {
 		public static final Type<AvatarChoose> TYPE = newType("avatar_choose");

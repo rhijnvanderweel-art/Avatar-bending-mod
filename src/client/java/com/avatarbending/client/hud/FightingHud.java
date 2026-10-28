@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
@@ -24,6 +25,7 @@ import com.avatarbending.client.ClientState;
 import com.avatarbending.client.gui.Sprites;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.input.FightingInput;
+import com.avatarbending.client.input.Keys;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 
@@ -37,6 +39,10 @@ public final class FightingHud {
 	public static final int BAR_H = 22;
 	public static final int CELL = 20;
 	private static final Map<String, String> KEY_LABELS = new HashMap<>();
+
+	private static final Identifier VANILLA_HOTBAR = Identifier.withDefaultNamespace("hud/hotbar");
+	private static final Identifier VANILLA_SELECTION = Identifier.withDefaultNamespace("hud/hotbar_selection");
+	private static final Identifier VANILLA_OFFHAND = Identifier.withDefaultNamespace("hud/hotbar_offhand_left");
 
 	private FightingHud() {
 	}
@@ -58,6 +64,7 @@ public final class FightingHud {
 		int accent = Ui.accent(data);
 		ConfigTree cfg = BendingConfig.local();
 		PublicBenderState pub = ClientState.publicState();
+		boolean keys = FightingInput.keysScheme();
 
 		int x0 = w / 2 - BAR_W / 2;
 		int y0 = h - BAR_H;
@@ -72,7 +79,7 @@ public final class FightingHud {
 				Ui.sprite(g, Sprites.elementSmall(Element.AVATAR), cx + 2, y0 + 3, 16, 16, 0x80FFFFFF);
 			}
 			if (cfg.b("client.hud.showSlotNumbers")) {
-				String label = keyLabel(KeyBindings.keyOf(data, KeyBindings.SLOT_BINDINGS.get(i)));
+				String label = keyLabel(Keys.keyName(KeyBindings.SLOT_BINDINGS.get(i)));
 				g.text(font, label, cx + 2, y0 + 12, 0xFFD8D2C4, true);
 			}
 		}
@@ -115,12 +122,16 @@ public final class FightingHud {
 				AbilityDef def = com.avatarbending.ability.avatar.AvatarMoves.resolve(data, pub, k < subs.size() ? subs.get(k) : null);
 				drawSlot(g, font, data, pub, new AbilityDef[] {def, null}, sx + 1 + k * CELL, y0, subAccent,
 						ClientState.subActive && ClientState.subSlot == k, pt, cfg);
-				if (!ClientState.subActive) g.fill(sx + 2 + k * CELL, y0 + 2, sx + 20 + k * CELL, y0 + 20, 0x70000000);
+				// keys scheme (decision 115): the sub slots have their own keys and are never dimmed
+				if (!ClientState.subActive && !keys) g.fill(sx + 2 + k * CELL, y0 + 2, sx + 20 + k * CELL, y0 + 20, 0x70000000);
+				if (keys && cfg.b("client.hud.showSlotNumbers")) {
+					g.text(font, keyLabel(Keys.keyName(KeyBindings.SUB_BINDINGS.get(k))), sx + 3 + k * CELL, y0 + 12, 0xFFD8D2C4, true);
+				}
 			}
 			if (ClientState.subActive) {
 				Ui.sprite(g, Sprites.SELECTION, sx - 1 + ClientState.subSlot * CELL, y0 - 1, 24, 24, Ui.opaque(subAccent));
-			} else if (cfg.b("client.hud.showSlotNumbers")) {
-				g.text(font, keyLabel(KeyBindings.keyOf(data, KeyBindings.SUB_UP)), sx + 44, y0 + 12, 0xFFD8D2C4, true);
+			} else if (!keys && cfg.b("client.hud.showSlotNumbers")) {
+				g.text(font, keyLabel(Keys.keyName(KeyBindings.SUB_UP)), sx + 44, y0 + 12, 0xFFD8D2C4, true);
 			}
 		}
 
@@ -206,11 +217,24 @@ public final class FightingHud {
 		}
 	}
 
+	/**
+	 * The item hotbar while fighting: down the left edge, drawn with vanilla's own hotbar, selection and off-hand sprites
+	 * turned a quarter turn (decision 115), so it looks like the normal hotbar standing on its end.
+	 */
 	private static void drawVerticalHotbar(GuiGraphicsExtractor g, Font font, LocalPlayer player, int h) {
 		int x = 2;
 		int y = h / 2 - 91;
-		Ui.sprite(g, Sprites.VERTICAL_HOTBAR, x, y, 22, 182);
 		Inventory inv = player.getInventory();
+		// a quarter turn clockwise about (x + 22, y): local (lx, ly) lands on screen (x + 22 - ly, y + lx)
+		g.pose().pushMatrix();
+		g.pose().translate(x + 22, y);
+		g.pose().rotate((float) (Math.PI / 2));
+		Ui.sprite(g, VANILLA_HOTBAR, 0, 0, 182, 22);
+		Ui.sprite(g, VANILLA_SELECTION, -1 + inv.getSelectedSlot() * CELL, -1, 24, 23);
+		ItemStack off = player.getOffhandItem();
+		int oy = 182 + 4;
+		if (!off.isEmpty()) Ui.sprite(g, VANILLA_OFFHAND, oy, -1, 29, 24);
+		g.pose().popMatrix();
 		for (int i = 0; i < 9; i++) {
 			ItemStack stack = inv.getItem(i);
 			if (!stack.isEmpty()) {
@@ -218,13 +242,10 @@ public final class FightingHud {
 				g.itemDecorations(font, stack, x + 3, y + 3 + i * CELL);
 			}
 		}
-		Ui.sprite(g, Sprites.SELECTION, x - 1, y - 1 + inv.getSelectedSlot() * CELL, 24, 24, 0xFFFFFFFF);
-		ItemStack off = player.getOffhandItem();
 		if (!off.isEmpty()) {
-			int oy = y + 182 + 4;
-			Ui.sprite(g, Sprites.SINGLE_SLOT, x, oy, 22, 22);
-			g.item(player, off, x + 3, oy + 3, 10);
-			g.itemDecorations(font, off, x + 3, oy + 3);
+			// the off-hand sprite's slot is its left-hand part (the gap faces the hotbar), which the turn puts on top
+			g.item(player, off, x + 2, y + oy + 3, 10);
+			g.itemDecorations(font, off, x + 2, y + oy + 3);
 		}
 	}
 

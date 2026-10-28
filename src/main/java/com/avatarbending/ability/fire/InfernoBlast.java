@@ -19,6 +19,7 @@ import com.avatarbending.ability.EndReason;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
+import com.avatarbending.bender.Stamina;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
@@ -28,9 +29,11 @@ import com.avatarbending.world.TempLights;
 
 /**
  * Fire 8 (hold): the bender plants their feet (cannot walk or jump) and blasts fire from both fists, far bigger and
- * stronger than Flame Stream, setting blocks on fire. With the sun's advantage at noon it becomes Inferno Blast (Noon):
- * an enormous cone (about 40 blocks long, 20 wide at the end) whose front eats through the terrain slice by slice,
- * through the {@link BlockJobs} queue so the server never stalls.
+ * stronger than Flame Stream, setting blocks on fire. With the sun's advantage at noon it becomes Inferno Blast (Noon,
+ * decision 115): it starts as a narrow jet at the fists and flares out ({@code flare}) into an enormous blast (about 64
+ * blocks long and 48 wide at the end) whose front eats through the terrain slice by slice, through the
+ * {@link BlockJobs} queue so the server never stalls. It takes the whole stamina bar at once, and then burns for up to
+ * ten seconds without needing any more (let go to stop early).
  */
 final class InfernoBlast extends ActiveAbility {
 	private static final Identifier ROOT_SPEED = AvatarBending.id("inferno_root_speed");
@@ -50,6 +53,8 @@ final class InfernoBlast extends ActiveAbility {
 		Attr.set(e, Attributes.MOVEMENT_SPEED, ROOT_SPEED, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		Attr.set(e, Attributes.JUMP_STRENGTH, ROOT_JUMP, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		playAnim(noon ? "fire/inferno_blast_noon_start" : "fire/inferno_blast_start");
+		// noon: the sun's full power costs everything the bender has left, and then nothing more while it lasts
+		if (noon && cfg().b("drainAllStamina") && !harmless()) Stamina.drain(bender, bender.runtime().stamina());
 	}
 
 	@Override
@@ -84,7 +89,7 @@ final class InfernoBlast extends ActiveAbility {
 			for (double f : new double[] {0.1, 0.45, 0.85}) TempLights.light(level, origin.add(dir.scale(range * f)), 15);
 		}
 		if (age % Math.max(1, c.i("hitInterval")) == 0) {
-			for (LivingEntity target : FireCombat.cone(level, user, origin, dir, range, radius)) {
+			for (LivingEntity target : FireCombat.cone(level, user, origin, dir, range, radius, c.d("flare"))) {
 				float dealt = FireCombat.burn(bender, target, def, c.f("damage"), c.f("igniteSeconds"), dir, c.d("push"), 0.05, harmless());
 				if (dealt > 0 && !hitAny) {
 					hitAny = true;
@@ -96,7 +101,7 @@ final class InfernoBlast extends ActiveAbility {
 		RandomSource rnd = level.getRandom();
 		for (int k = 0; k < c.i("fireBlocksPerTick"); k++) {
 			if (rnd.nextDouble() >= c.d("fireBlockChance")) continue;
-			Vec3 d = FireCombat.randomConeDir(dir, range, radius, rnd);
+			Vec3 d = FireCombat.randomConeDir(dir, range, radius * (c.d("flare") > 1 ? 0.8 : 1), rnd);
 			BlockHitResult hit = level.clip(new ClipContext(origin, origin.add(d.scale(range)), ClipContext.Block.COLLIDER,
 					ClipContext.Fluid.NONE, user));
 			if (hit.getType() == HitResult.Type.MISS) continue;
@@ -113,7 +118,8 @@ final class InfernoBlast extends ActiveAbility {
 		front = Math.min(range, front + Math.max(1, c.i("destroySlicesPerTick")));
 		float hardness = FireCombat.hardnessLimit(c);
 		RandomSource rnd = level.getRandom();
-		double rMax = 0.8 + radius * front / range;
+		double flare = c.d("flare");
+		double rMax = 0.8 + radius * Math.pow(front / range, flare);
 		Vec3 a = origin.add(dir.scale(from));
 		Vec3 b = origin.add(dir.scale(front));
 		BlockPos min = BlockPos.containing(Math.min(a.x, b.x) - rMax, Math.min(a.y, b.y) - rMax, Math.min(a.z, b.z) - rMax);
@@ -122,7 +128,7 @@ final class InfernoBlast extends ActiveAbility {
 			Vec3 rel = Vec3.atCenterOf(p).subtract(origin);
 			double along = rel.dot(dir);
 			if (along < from || along >= front || along < 1.5) continue;
-			double allowed = (0.8 + radius * along / range) * (0.75 + rnd.nextDouble() * 0.3);
+			double allowed = (0.8 + radius * Math.pow(along / range, flare)) * (0.75 + rnd.nextDouble() * 0.3);
 			if (rel.subtract(dir.scale(along)).length() > allowed) continue;
 			BlockJobs.blast(level, p, hardness);
 		}

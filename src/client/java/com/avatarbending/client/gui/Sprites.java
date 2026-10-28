@@ -14,8 +14,6 @@ public final class Sprites {
 	// HUD
 	public static final Identifier ABILITY_BAR = id("hud/ability_bar");
 	public static final Identifier SUB_BAR = id("hud/sub_bar");
-	public static final Identifier VERTICAL_HOTBAR = id("hud/vertical_hotbar");
-	public static final Identifier SINGLE_SLOT = id("hud/single_slot");
 	public static final Identifier SELECTION = id("hud/selection");
 	public static final Identifier ACTIVE_GLOW = id("hud/active_glow");
 	public static final Identifier STAMINA_BACKGROUND = id("hud/stamina_background");

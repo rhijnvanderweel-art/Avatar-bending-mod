@@ -162,10 +162,6 @@ def stamina_tab() -> Image.Image:
     return img
 
 
-def single_cell() -> Image.Image:
-    return bar(1, True)
-
-
 def badge() -> Image.Image:
     """Round medallion behind the element symbol, left of the ability bar."""
     c = Canvas(22, 22)
@@ -423,8 +419,6 @@ def generate(tex: Path, register: Callable[[Path, str, str], None]) -> None:
     hud = "HUD"
     put("hud/ability_bar", bar(7, True), hud, "142x22 fighting hotbar frame with 7 slot wells")
     put("hud/sub_bar", bar(2, True, (SILVER_L, SILVER, SILVER_D)), hud, "42x22 sub-element hotbar frame (2 wells, violet trim)")
-    put("hud/vertical_hotbar", bar(9, False), hud, "22x182 vertical frame for the normal hotbar while fighting")
-    put("hud/single_slot", single_cell(), hud, "22x22 single slot frame (offhand slot next to the vertical hotbar)")
     put("hud/selection", selection(), hud, "24x24 corner-bracket selection frame (tinted with the element color)")
     put("hud/active_glow", glow_ring(), hud, "18x18 ring over an active toggle (tinted, pulsing)")
     put("hud/stamina_background", stamina_background(), hud, "142x7 stamina bar track")

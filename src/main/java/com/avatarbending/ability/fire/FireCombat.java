@@ -66,6 +66,14 @@ public final class FireCombat {
 	 * {@code radius} wide at the far end, which the fire can reach (no wall in between).
 	 */
 	public static List<LivingEntity> cone(ServerLevel level, LivingEntity user, Vec3 origin, Vec3 dir, double range, double radius) {
+		return cone(level, user, origin, dir, range, radius, 1.0);
+	}
+
+	/**
+	 * A cone whose width grows as {@code (along / range)^flare}: 1 is a straight cone, above 1 it stays narrow near the
+	 * bender and flares out wide at the far end (Inferno Blast at noon, decision 115).
+	 */
+	public static List<LivingEntity> cone(ServerLevel level, LivingEntity user, Vec3 origin, Vec3 dir, double range, double radius, double flare) {
 		List<LivingEntity> out = new ArrayList<>();
 		Vec3 end = origin.add(dir.scale(range));
 		AABB box = new AABB(origin, end).inflate(radius + 1);
@@ -74,7 +82,7 @@ public final class FireCombat {
 			Vec3 rel = center.subtract(origin);
 			double along = rel.dot(dir);
 			if (along < 0 || along > range) continue;
-			double allowed = 0.35 + radius * (along / range) + e.getBbWidth() * 0.5;
+			double allowed = 0.35 + radius * Math.pow(along / range, flare) + e.getBbWidth() * 0.5;
 			if (rel.subtract(dir.scale(along)).length() > allowed) continue;
 			HitResult wall = level.clip(new ClipContext(origin, center, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user));
 			if (wall.getType() != HitResult.Type.MISS && wall.getLocation().distanceToSqr(origin) < center.distanceToSqr(origin) - 0.5) continue;

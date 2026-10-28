@@ -660,11 +660,6 @@
   "description": "24x24 corner-bracket selection frame (tinted with the element color)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/single_slot.png",
-  "category": "HUD",
-  "description": "22x22 single slot frame (offhand slot next to the vertical hotbar)"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png",
   "category": "HUD",
   "description": "142x7 stamina bar track"
@@ -688,11 +683,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png",
   "category": "HUD",
   "description": "42x22 sub-element hotbar frame (2 wells, violet trim)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/vertical_hotbar.png",
-  "category": "HUD",
-  "description": "22x182 vertical frame for the normal hotbar while fighting"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png",

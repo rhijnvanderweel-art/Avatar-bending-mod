@@ -13,6 +13,7 @@ import com.avatarbending.bender.KeyBindings;
 import com.avatarbending.client.ClientState;
 import com.avatarbending.client.fx.DustClouds;
 import com.avatarbending.client.input.FightingInput;
+import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.water.LocalRestraint;
 
 /** In fighting mode, clicks bend instead of using items or attacking (see FightingInput for the exceptions). */
@@ -25,13 +26,11 @@ public abstract class MinecraftMixin {
 		if (!ClientState.fighting || mc.gui.screen() != null || mc.player == null || mc.player.isSpectator()) return;
 		// the keys that select ability slots while fighting must not also switch the held item; hotbar keys the slots
 		// do not use (after rebinding them) keep switching items
-		var data = ClientState.data();
 		java.util.Set<String> slotKeys = new java.util.HashSet<>();
-		if (data != null) {
-			for (String binding : KeyBindings.SLOT_BINDINGS) slotKeys.add(KeyBindings.keyOf(data, binding));
-		}
+		for (String binding : KeyBindings.SLOT_BINDINGS) slotKeys.add(Keys.keyName(binding));
+		for (String binding : KeyBindings.SUB_BINDINGS) slotKeys.add(Keys.keyName(binding));
 		for (var key : mc.options.keyHotbarSlots) {
-			if (data != null && !slotKeys.contains(key.saveString())) continue;
+			if (!slotKeys.contains(key.saveString())) continue;
 			while (key.consumeClick()) {
 			}
 		}

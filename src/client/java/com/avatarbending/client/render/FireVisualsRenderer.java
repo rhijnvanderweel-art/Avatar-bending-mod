@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.config.BendingConfig;
 import com.avatarbending.client.render.WindModels.WindModel;
 
 /**
@@ -70,18 +71,25 @@ public final class FireVisualsRenderer {
 	static void bender(PoseStack pose, SubmitNodeCollector c, LivingEntity e, PublicBenderState pub, Vec3 cam, float pt, boolean self) {
 		boolean blue = pub.blueFire();
 		float age = e.tickCount + pt;
-		if (pub.visual("fire.flame_stream") != 0) cone(pose, c, e, cam, pt, age, blue, self, 7.5, 1.5, 0.75, 0.42f);
+		if (pub.visual("fire.flame_stream") != 0) cone(pose, c, e, cam, pt, age, blue, self, 7.5, 1.5, 0.75, 0.42f, 1.0);
 		int inferno = pub.visual("fire.inferno_blast");
-		if (inferno == 1) cone(pose, c, e, cam, pt, age, blue, self, 14, 3, 1.15, 0.6f);
-		if (inferno == 2) cone(pose, c, e, cam, pt, age, blue, self, 40, 10, 2.6, 0.7f);
+		if (inferno == 1) cone(pose, c, e, cam, pt, age, blue, self, 14, 3, 1.15, 0.6f, 1.0);
+		if (inferno == 2) {
+			// noon (decision 115): a narrow jet that flares out into the enormous blast, sized like the server's
+			var noon = BendingConfig.get().section("abilities.fire.inferno_blast").variant("noon");
+			cone(pose, c, e, cam, pt, age, blue, self, noon.d("range"), noon.d("coneRadius"), 2.0, 0.9f, noon.d("flare"));
+		}
 		if (pub.visual("fire.flame_guard") != 0) guard(pose, c, e, cam, pt, age, blue, self);
 		if (pub.visual("fire.fire_slam") != 0) gathered(pose, c, e, cam, pt, age, blue);
 		if (pub.visual("lightning.lightning_strike") != 0) chargeArcs(pose, c, e, cam, pt, age, blue);
 	}
 
-	/** Ball-shaped flames pouring out of the fists, growing along the aim into a cone and fading at its end. */
+	/**
+	 * Ball-shaped flames pouring out of the fists, growing along the aim into a cone and fading at its end. The width
+	 * grows as {@code f^flare}; where it is wide, a ring of extra balls around the axis fills the flared blast.
+	 */
 	private static void cone(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue, boolean self,
-			double range, double radius, double spacing, float speed) {
+			double range, double radius, double spacing, float speed, double flare) {
 		Vec3 eye = e.getEyePosition(pt);
 		Vec3 dir = e.getViewVector(pt);
 		double yaw = Math.toRadians(e.getViewYRot(pt));
@@ -96,7 +104,9 @@ public final class FireVisualsRenderer {
 			double merge = Math.min(1.0, d / 2.5); // the two fists' flames merge after a couple of blocks
 			Vec3 fist = right.scale(0.3 * (k % 2 == 0 ? 1 : -1) * (1 - merge));
 			Vec3 p = eye.add(dir.scale(d)).add(fist).add(0, -0.3 * (1 - f), 0).subtract(cam);
-			float size = (float) ((0.22 + radius * f) * 2.0 * 0.85);
+			double r = 0.22 + radius * Math.pow(f, flare);
+			float size = (float) (r * 2.0 * 0.85);
+			if (flare > 1 && r > 3) ring(pose, c, p, dir, r, age, k, blue, f, self);
 			int alpha = (int) (235 * (1 - f * f * 0.75) * (self ? 0.75 : 1));
 			EntityRenderState st = state(age + k * 7);
 			pose.pushPose();
@@ -109,6 +119,26 @@ public final class FireVisualsRenderer {
 				pose.scale(1.3f, 1.3f, 1.3f);
 				FireModels.glow(c, WindModels.ball(), st, pose, blue ? FireModels.FIRE_BLUE : FireModels.FIRE, glow, 0.45f * (float) (1 - f));
 			}
+			pose.popPose();
+		}
+	}
+
+	/** Six flame balls around the blast's axis at one slice of a flared cone, spinning along it. */
+	private static void ring(PoseStack pose, SubmitNodeCollector c, Vec3 center, Vec3 dir, double r, float age, int k, boolean blue,
+			double f, boolean self) {
+		Vec3 side = Math.abs(dir.y) > 0.95 ? new Vec3(1, 0, 0) : dir.cross(new Vec3(0, 1, 0)).normalize();
+		Vec3 up = side.cross(dir).normalize();
+		float size = (float) (r * 0.9);
+		int alpha = (int) (200 * (1 - f * f * 0.7) * (self ? 0.7 : 1));
+		for (int n = 0; n < 6; n++) {
+			double a = n * Math.PI / 3 + k * 0.6 + age * 0.05;
+			Vec3 p = center.add(side.scale(Math.cos(a) * r * 0.55)).add(up.scale(Math.sin(a) * r * 0.55));
+			EntityRenderState st = state(age + k * 7 + n * 13);
+			pose.pushPose();
+			pose.translate(p.x, p.y, p.z);
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(k * 31f + n * 60f + age * 7f));
+			pose.scale(size, size, size);
+			FireModels.fire(c, WindModels.ball(), st, pose, blue, alpha << 24 | 0xFFFFFF);
 			pose.popPose();
 		}
 	}

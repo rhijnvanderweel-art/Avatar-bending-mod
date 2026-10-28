@@ -5,8 +5,6 @@ import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -14,21 +12,19 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
-import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.KeyBindings;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.sound.ClientSounds;
-import com.avatarbending.net.Payloads;
 
 /**
- * Per-player keys of fighting mode (slots 1-7 and the sub-element bar). They are saved with the player on the server,
- * so they follow the player to every world and server. Fighting mode, skill tree and element keys are vanilla key
- * mappings (Controls screen).
+ * The fighting keys (decision 115: vanilla key mappings, also listed under Options > Controls > Avatar Bending): ability
+ * slots 1-7 and the two sub-bending slots on the left, the sub-element bar's arrow keys (old scheme) on the right.
+ * Changes go straight into the mappings and options.txt.
  */
 final class KeysTab implements SkillTreeScreen.Tab {
-	private static final int ROW = 22;
-	private static final List<String> LEFT = KeyBindings.SLOT_BINDINGS;
+	private static final int ROW = 20;
+	private static final List<String> LEFT = List.of("slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "sub1", "sub2");
 	private static final List<String> RIGHT = List.of(KeyBindings.SUB_UP, KeyBindings.SUB_DOWN, KeyBindings.SUB_LEFT,
 			KeyBindings.SUB_RIGHT);
 
@@ -54,7 +50,7 @@ final class KeysTab implements SkillTreeScreen.Tab {
 			int cx = x + col * (colW + 10);
 			for (int r = 0; r < bindings.size(); r++) {
 				String binding = bindings.get(r);
-				PixelButton b = new PixelButton(cx + colW - 74, y + 22 + r * ROW, 74, 18, () -> keyText(binding),
+				PixelButton b = new PixelButton(cx + colW - 74, y + 20 + r * ROW, 74, 18, () -> keyText(binding),
 						() -> listen(binding));
 				order.add(binding);
 				keyButtons.add(b);
@@ -70,9 +66,7 @@ final class KeysTab implements SkillTreeScreen.Tab {
 		if (binding.equals(listening)) {
 			return Component.translatable("screen.avatarbending.keys.listening");
 		}
-		BenderData d = s.data();
-		if (d == null) return Component.empty();
-		return com.avatarbending.client.input.FightingInput.key(KeyBindings.keyOf(d, binding)).getDisplayName();
+		return com.avatarbending.client.input.FightingInput.key(Keys.keyName(binding)).getDisplayName();
 	}
 
 	private void listen(String binding) {
@@ -81,7 +75,6 @@ final class KeysTab implements SkillTreeScreen.Tab {
 
 	@Override
 	public void draw(GuiGraphicsExtractor g, int mx, int my, float delta) {
-		BenderData d = s.data();
 		Font font = s.getFont();
 		g.textWithWordWrap(font, Component.translatable("screen.avatarbending.keys.help"), x, y, w, Ui.TEXT_DIM);
 		for (int i = 0; i < order.size(); i++) {
@@ -89,10 +82,11 @@ final class KeysTab implements SkillTreeScreen.Tab {
 			PixelButton b = keyButtons.get(i);
 			int colX = b.x - ((w - 10) / 2 - 74);
 			g.text(font, label(binding), colX, b.y + 5, Ui.TEXT, false);
-			String key = KeyBindings.keyOf(d, binding);
+			String key = Keys.keyName(binding);
 			boolean modConflict = false;
 			for (String other : order) {
-				if (!other.equals(binding) && KeyBindings.keyOf(d, other).equals(key)) modConflict = true;
+				// the arrow keys only work in the old scheme, where 8 and 9 never collide with them anyway
+				if (!other.equals(binding) && Keys.keyName(other).equals(key) && !key.equals(InputConstants.UNKNOWN.getName())) modConflict = true;
 			}
 			String vanilla = vanillaUser(key);
 			if (binding.equals(listening)) {
@@ -111,7 +105,7 @@ final class KeysTab implements SkillTreeScreen.Tab {
 		}
 		int colW = (w - 10) / 2;
 		int nx = x + colW + 10;
-		int ny = y + 22 + RIGHT.size() * ROW + 6;
+		int ny = y + 20 + RIGHT.size() * ROW + 6;
 		Component vanillaKeys = Component.translatable("screen.avatarbending.keys.vanilla")
 				.append(" (")
 				.append(Keys.FIGHTING_MODE.getTranslatedKeyMessage()).append(", ")
@@ -123,14 +117,19 @@ final class KeysTab implements SkillTreeScreen.Tab {
 	private static Component label(String binding) {
 		int slot = KeyBindings.SLOT_BINDINGS.indexOf(binding);
 		if (slot >= 0) return Component.translatable("screen.avatarbending.keys.slot", slot + 1);
+		int sub = KeyBindings.SUB_BINDINGS.indexOf(binding);
+		if (sub >= 0) return Component.translatable("screen.avatarbending.keys.sub", sub + 1);
 		return Component.translatable("screen.avatarbending.keys." + binding);
 	}
 
-	/** Translation key of a vanilla mapping (other than the hotbar keys, which fighting mode takes over) using this key. */
+	/**
+	 * Translation key of a vanilla mapping using this key, other than the hotbar keys (fighting mode takes them over)
+	 * and the mod's own.
+	 */
 	private static String vanillaUser(String keyName) {
 		Minecraft mc = Minecraft.getInstance();
 		for (KeyMapping m : mc.options.keyMappings) {
-			if (m.getName().startsWith("key.hotbar.")) continue;
+			if (m.getName().startsWith("key.hotbar.") || m.getName().startsWith("key.avatarbending.")) continue;
 			if (!m.isUnbound() && m.saveString().equals(keyName)) return m.getName();
 		}
 		return null;
@@ -147,13 +146,10 @@ final class KeysTab implements SkillTreeScreen.Tab {
 		}
 		InputConstants.Key key = InputConstants.getKey(event);
 		String name = key.getName();
-		BenderData d = s.data();
 		if (name.equals("key.keyboard.backspace") || name.equals("key.keyboard.delete")) {
-			d.keys().remove(binding);
-			ClientPlayNetworking.send(new Payloads.SetKey(binding, ""));
+			Keys.bind(binding, Keys.fighting(binding).getDefaultKey());
 		} else {
-			d.keys().put(binding, name);
-			ClientPlayNetworking.send(new Payloads.SetKey(binding, name));
+			Keys.bind(binding, key);
 		}
 		ClientSounds.ui("ui.keybind_set");
 		return true;
@@ -169,10 +165,7 @@ final class KeysTab implements SkillTreeScreen.Tab {
 	}
 
 	private void resetAll() {
-		BenderData d = s.data();
-		for (String binding : order) {
-			if (d.keys().remove(binding) != null) ClientPlayNetworking.send(new Payloads.SetKey(binding, ""));
-		}
+		for (String binding : order) Keys.bind(binding, Keys.fighting(binding).getDefaultKey());
 		listening = null;
 		ClientSounds.ui("ui.keybind_set");
 	}
