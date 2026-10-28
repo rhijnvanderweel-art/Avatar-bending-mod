@@ -19,9 +19,9 @@ import com.avatarbending.registry.ModEntities;
 /**
  * Ocean's Wrath (Avatar State, water; decision 109). First the sky turns: a thunderstorm breaks over the world
  * ({@code stormTicks} of rain and thunder) and lightning flashes around the avatar while they raise the sea
- * ({@code callTicks}). Then {@code spawnBehind} blocks behind them a tsunami {@code height} high and {@code width} wide
- * rises out of the ground and rolls forward past them for {@code durationTicks} ({@link TsunamiEntity}). The
- * avatar is never hit by their own wave.
+ * ({@code callTicks}). Then {@code spawnAhead} blocks in front of them a tsunami {@code height} high and {@code width}
+ * wide rises out of the ground and rolls away from them for {@code durationTicks} ({@link TsunamiEntity}; decision
+ * 115). The avatar is never hit by their own wave.
  */
 final class OceansWrath extends AvatarMove {
 	private TsunamiEntity wave;
@@ -73,7 +73,8 @@ final class OceansWrath extends AvatarMove {
 	private void raise(ConfigTree.Section c) {
 		ServerLevel level = level();
 		Vec3 dir = lookFlat();
-		Vec3 at = entity().position().subtract(dir.scale(c.d("spawnBehind")));
+		// its back edge lands spawnAhead in front of the avatar: the whole wave rises in front of them
+		Vec3 at = entity().position().add(dir.scale(c.d("spawnAhead") + c.d("backReach") * c.d("height")));
 		int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(at.x), (int) Math.floor(at.z));
 		wave = ModEntities.TSUNAMI.create(level, EntitySpawnReason.TRIGGERED);
 		if (wave == null) {

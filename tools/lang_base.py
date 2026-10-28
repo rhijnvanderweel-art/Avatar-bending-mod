@@ -78,8 +78,9 @@ ABILITIES = [
     ("air.tailwind", "Tailwind", "Call up a strong wind in the direction you face. Others moving with it run much "
      "faster, those moving against it are slowed. You are not affected."),
     # water
-    ("water.water_bond", "Water Bond", "Passive. Most waterbending needs a water source nearby that you can see or "
-     "reach through open air. Rain and cold biomes always give you enough water."),
+    ("water.water_bond", "Water Bond", "Passive. You pull water out of the air almost anywhere. Only in deserts and "
+     "the Nether do you need a water source within 24 blocks (walls do not matter), rain, a cold biome or a full "
+     "waterskin."),
     ("water.water_spout", "Water Spout", "Double jump in a large body of water to rise on a spinning column of water "
      "and travel fast across it. Keep moving or it collapses. You can bend other abilities while riding it."),
     ("water.tide_shield", "Tide Shield", "Hold right click to raise a wall of water in front of you that stops bending, "
@@ -228,7 +229,7 @@ for reason, text in [
         ("exclusive", "Put your Water Whip away first."),
         ("cooldown", "%s is not ready yet."),
         ("stamina", "Not enough stamina for %s."),
-        ("no_water", "No water in reach."),
+        ("no_water", "Too dry here: no water within 24 blocks (deserts and the Nether need a source or a full waterskin)."),
         ("condition", "You cannot use %s right now."),
         ("not_implemented", "%s is not implemented yet."),
         ("empty_hand", "%s needs an empty hand."),
@@ -475,6 +476,11 @@ for key, text in [
         ("creative.avatarstate.true", "%s is now in the Avatar State for good (no power limit, cooldowns, stamina or burn-out)"),
         ("creative.avatarstate.false", "%s leaves the endless Avatar State"),
         ("creative.avatarstate.not_avatar", "%s is not the avatar: only the avatar has an Avatar State"),
+        ("creative.sub.true", "%s can now use %s"),
+        ("creative.sub.false", "%s can no longer use %s"),
+        ("creative.sub.unknown", "Unknown sub-bending: use lightning or blood"),
+        ("creative.sub.wrong_element", "%s cannot use %s: it belongs to another element"),
+        ("creative.xp", "Gave %s %s exp (now %s)"),
 ]:
     L["command.avatarbending." + key] = text
 

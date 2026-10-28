@@ -10,8 +10,9 @@ import com.avatarbending.world.CelestialEvents;
 /**
  * Moon Call (Avatar State, bloodbending 2; decision 109): the avatar calls the full moon into the sky of their world,
  * day or night. While it hangs there every water bender in that world bends with the full moon's strength
- * (full-moon abilities, bloodbending), for {@code durationTicks} or until the avatar uses it again to send it away
- * (sending it away costs no power).
+ * (full-moon abilities, bloodbending), for {@code durationTicks} or until the avatar uses it again to send it away.
+ * Like the other sub-bending moves it costs no Avatar State power but has a long cooldown, which starts when the moon
+ * is sent away (decision 115).
  */
 final class MoonCall extends AvatarMove {
 	MoonCall(Bender bender) {
@@ -36,13 +37,14 @@ final class MoonCall extends AvatarMove {
 			if (!harmless()) CelestialEvents.dismissMoon(level());
 			farFx(level(), "blood.moon_dismiss", at, Vec3.ZERO, 1f, 0, 128);
 			cue("blood.moon_dismiss");
+			// the long cooldown starts when the moon is sent away, so it can always be dismissed (decision 115)
+			startCooldown();
 		} else {
 			if (!harmless()) CelestialEvents.summonMoon(level(), entity().getUUID(), cfg().i("durationTicks"));
 			farFx(level(), "blood.moon_call", at, Vec3.ZERO, 1f, 0, 256);
 			cue("blood.moon_call");
 			fired(true);
 		}
-		startCooldown();
 		finish(EndReason.FINISHED);
 	}
 }

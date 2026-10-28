@@ -44,6 +44,7 @@ import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
+import com.avatarbending.bender.SubElement;
 import com.avatarbending.bender.ElementService;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Progression;
@@ -98,7 +99,18 @@ public final class BendingCommands {
 				.then(Commands.literal("creative")
 						.then(testModeCommand("nostamina", TestModes.NO_STAMINA))
 						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS))
-						.then(testModeCommand("avatarstate", TestModes.ENDLESS_AVATAR_STATE)))
+						.then(testModeCommand("avatarstate", TestModes.ENDLESS_AVATAR_STATE))
+						// decision 115: sub-bending without the quests, and bending exp to spend on your own picks
+						.then(Commands.literal("sub").then(Commands.argument("sub", StringArgumentType.word())
+								.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("lightning", "blood"), b))
+								.then(Commands.argument("on", BoolArgumentType.bool())
+										.executes(c -> sub(c, List.of(c.getSource().getPlayerOrException())))
+										.then(Commands.argument("targets", EntityArgument.players())
+												.executes(c -> sub(c, EntityArgument.getPlayers(c, "targets")))))))
+						.then(Commands.literal("xp").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
+								.executes(c -> creativeXp(c, List.of(c.getSource().getPlayerOrException())))
+								.then(Commands.argument("targets", EntityArgument.players())
+										.executes(c -> creativeXp(c, EntityArgument.getPlayers(c, "targets")))))))
 				.then(Commands.literal("debug")
 						.then(Commands.literal("cooldowns").then(Commands.literal("reset").executes(c -> {
 							ServerPlayer p = c.getSource().getPlayerOrException();
@@ -229,6 +241,46 @@ public final class BendingCommands {
 			done++;
 		}
 		return done;
+	}
+
+	/** Gives or takes a sub-element without its quest (lightning: fire or avatar; bloodbending: water or avatar). */
+	private static int sub(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> targets) {
+		SubElement sub;
+		try {
+			sub = SubElement.byName(StringArgumentType.getString(c, "sub"));
+		} catch (IllegalArgumentException ex) {
+			return fail(c, "creative.sub.unknown");
+		}
+		boolean on = BoolArgumentType.getBool(c, "on");
+		int done = 0;
+		for (ServerPlayer p : targets) {
+			BenderData d = Benders.data(p);
+			if (on && d.element() != sub.parent() && d.element() != Element.AVATAR) {
+				c.getSource().sendFailure(Component.translatable("command.avatarbending.creative.sub.wrong_element", p.getName(),
+						Component.translatable("subelement.avatarbending." + sub.id())));
+				continue;
+			}
+			if (on) d.subElements().add(sub);
+			else d.subElements().remove(sub);
+			if (!on) AbilityRunner.endAll(new PlayerBender(p), EndReason.DEBUG);
+			Benders.syncData(p);
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.sub." + on, p.getName(),
+					Component.translatable("subelement.avatarbending." + sub.id())), true);
+			done++;
+		}
+		return done;
+	}
+
+	/** Adds bending exp (avatars then choose their own abilities with it, unlike /max). */
+	private static int creativeXp(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> targets) {
+		double amount = DoubleArgumentType.getDouble(c, "amount");
+		for (ServerPlayer p : targets) {
+			Progression.addExp(p, amount, true);
+			double now = Benders.data(p).exp();
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.xp", p.getName(),
+					String.format(Locale.ROOT, "%.1f", amount), String.format(Locale.ROOT, "%.1f", now)), true);
+		}
+		return targets.size();
 	}
 
 	private static int ok(CommandContext<CommandSourceStack> c, String key) {

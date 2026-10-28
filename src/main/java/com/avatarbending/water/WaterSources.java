@@ -1,11 +1,8 @@
 package com.avatarbending.water;
 
 import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -17,7 +14,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,9 +21,6 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
@@ -37,9 +30,11 @@ import com.avatarbending.bender.Element;
 import com.avatarbending.config.BendingConfig;
 
 /**
- * The water-source rule (PLAN.md §9): a still water block within {@code water.sourceRange} (24) that the bender can see,
- * or that is connected to the bender through air. Rain and cold biomes remove the need, but only for water benders
- * and water-main avatars (Water Bond passive). A worn, filled waterskin counts for the abilities that allow it.
+ * The water-source rule (decision 115, replacing PLAN.md §9's line-of-sight rule): waterbenders pull water out of the
+ * air almost anywhere, so most of the world needs no source at all. Only in dry places (desert biomes and the Nether)
+ * a still water block within {@code water.sourceRange} is needed, and there walls do not matter: any source block in
+ * range counts. Rain and cold biomes still supply water benders and water-main avatars there (Water Bond), and a worn,
+ * filled waterskin counts for the abilities that allow it.
  */
 public final class WaterSources {
 	/** Blocks that look like water but never count as a source (the spirit oasis). */
@@ -63,9 +58,17 @@ public final class WaterSources {
 	/** True if the bender may use a (W) ability right now. */
 	public static boolean canBend(Bender b, AbilityDef def) {
 		if (b.ignoresWaterSource()) return true;
+		if (!dryPlace(b)) return true;
 		if (hasWaterBondExemption(b)) return true;
 		if (def.waterskin() != AbilityDef.WaterskinUse.NONE && waterskin.provides(b, def)) return true;
 		return findSource(b) != null;
+	}
+
+	/** Deserts and the Nether: the only places where waterbending needs a source. */
+	public static boolean dryPlace(Bender b) {
+		ServerLevel level = b.level();
+		if (level.dimension() == net.minecraft.world.level.Level.NETHER) return true;
+		return level.getBiome(b.entity().blockPosition()).is(ConventionalBiomeTags.IS_DESERT);
 	}
 
 	/** Rain at the bender or a cold biome, for water benders and water-main avatars only. */
@@ -93,7 +96,7 @@ public final class WaterSources {
 
 	private static final Map<UUID, Found> LAST = new HashMap<>();
 
-	/** Nearest usable water source, or null. Candidates are tried nearest first, so the first usable one wins. */
+	/** Nearest water source within range (walls or not), or null. */
 	public static BlockPos findSource(Bender b) {
 		long now = b.level().getGameTime();
 		UUID id = b.entity().getUUID();
@@ -110,7 +113,8 @@ public final class WaterSources {
 		int range = BendingConfig.get().i("water.sourceRange");
 		Vec3 eye = b.entity().getEyePosition();
 		BlockPos origin = b.entity().blockPosition();
-		List<BlockPos> candidates = new ArrayList<>();
+		BlockPos best = null;
+		double bestDist = Double.MAX_VALUE;
 		// only the 16 x 16 x 16 sections that hold any water are read (the cube is up to 49 blocks wide)
 		BlockPos min = origin.offset(-range, -range, -range);
 		BlockPos max = origin.offset(range, range, range);
@@ -127,66 +131,16 @@ public final class WaterSources {
 					BlockPos to = new BlockPos(Math.min(max.getX(), (cx << 4) + 15), Math.min(max.getY(), (sy << 4) + 15),
 							Math.min(max.getZ(), (cz << 4) + 15));
 					for (BlockPos p : BlockPos.betweenClosed(from, to)) {
-						if (Vec3.atCenterOf(p).distanceToSqr(eye) <= (double) range * range && isSourceBlock(level, p)) {
-							candidates.add(p.immutable());
+						double d = Vec3.atCenterOf(p).distanceToSqr(eye);
+						if (d <= (double) range * range && d < bestDist && isSourceBlock(level, p)) {
+							best = p.immutable();
+							bestDist = d;
 						}
 					}
 				}
 			}
 		}
-		candidates.sort(Comparator.comparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
-		// water right beside the bender always counts, seen or not (a bank, a slab or the bender's own body in the way)
-		double near = BendingConfig.get().d("water.nearSourceRange");
-		Set<BlockPos> airConnected = null;
-		for (BlockPos pos : candidates) {
-			if (Vec3.atCenterOf(pos).distanceToSqr(eye) <= near * near) return pos;
-			if (canSee(level, b, pos)) return pos;
-			if (airConnected == null) airConnected = airRegion(level, origin, range);
-			if (touchesRegion(pos, airConnected)) return pos;
-		}
-		return null;
-	}
-
-	/** Visible: a clear line from the eyes to the water's surface or to its middle. */
-	private static boolean canSee(ServerLevel level, Bender b, BlockPos target) {
-		Vec3 eye = b.entity().getEyePosition();
-		Vec3 middle = Vec3.atCenterOf(target);
-		return clearTo(level, b, eye, middle.add(0, 0.4, 0), target) || clearTo(level, b, eye, middle, target);
-	}
-
-	private static boolean clearTo(ServerLevel level, Bender b, Vec3 eye, Vec3 point, BlockPos target) {
-		BlockHitResult hit = level.clip(new ClipContext(eye, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, b.entity()));
-		// a hit counts only on the water block itself (or a hair from it): the top of the slab or block covering it
-		// is not the water
-		return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(target)
-				|| new AABB(target).inflate(0.1).contains(hit.getLocation());
-	}
-
-	/** Air blocks reachable from the bender without passing through solid blocks, limited to the source range. */
-	private static Set<BlockPos> airRegion(ServerLevel level, BlockPos start, int range) {
-		Set<BlockPos> seen = new HashSet<>();
-		ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-		queue.add(start);
-		queue.add(start.above());
-		int limit = BendingConfig.get().i("water.airSearchLimit");
-		while (!queue.isEmpty() && seen.size() < limit) {
-			BlockPos p = queue.poll();
-			if (!seen.add(p)) continue;
-			for (Direction dir : Direction.values()) {
-				BlockPos n = p.relative(dir);
-				if (seen.contains(n) || n.distManhattan(start) > range * 2) continue;
-				BlockState s = level.getBlockState(n);
-				if (s.isAir() || (!s.isSolid() && s.getFluidState().isEmpty())) queue.add(n);
-			}
-		}
-		return seen;
-	}
-
-	private static boolean touchesRegion(BlockPos water, Set<BlockPos> region) {
-		for (Direction dir : Direction.values()) {
-			if (region.contains(water.relative(dir))) return true;
-		}
-		return false;
+		return best;
 	}
 
 	/**

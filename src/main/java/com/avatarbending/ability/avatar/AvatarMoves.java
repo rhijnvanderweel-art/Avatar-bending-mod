@@ -22,9 +22,10 @@ import com.avatarbending.registry.ModEffects;
  * air 7-9 Gale Cannon; water Ocean's Wrath; fire 1-4 Phoenix Dive, fire 5-8 Comet Fall; earth 1-3 Titan Wall, earth
  * 4-8 Earthen Moon; bloodbending 1 Blood Frenzy, 2 Moon Call; lightning Sky Splitter. Two slots can become the same move.
  * <p>
- * Each state costs power ({@code power} in the move's config section) out of {@code avatar.statePowerBudget} per
- * Avatar State: a giant move takes it all, a smaller one half. Once it is spent, the avatar is burned out for
- * {@code avatar.statePowerBurnOutTicks} when the last move ends.
+ * Each move costs power ({@code power} in the move's config section) out of {@code avatar.statePowerBudget} per
+ * Avatar State: every element move costs 1 of 3, the sub-bending moves cost none but have long cooldowns (decision
+ * 115). Once it is spent, the avatar is burned out for {@code avatar.statePowerBurnOutTicks} when the last move ends;
+ * leaving the Avatar State ends that burn-out.
  */
 public final class AvatarMoves {
 	/** Bender stat: power spent in the current Avatar State. */

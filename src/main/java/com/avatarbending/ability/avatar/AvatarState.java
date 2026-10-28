@@ -155,6 +155,8 @@ public final class AvatarState {
 		endIntro(p);
 		if (r.avatarStateUntil() == 0) return;
 		r.setAvatarStateUntil(0);
+		// leaving the state lifts any burn-out it left (decision 115)
+		if (p.hasEffect(ModEffects.BURN_OUT)) p.removeEffect(ModEffects.BURN_OUT);
 		Benders.refreshPublic(p);
 		ServerNetworking.syncRuntime(p, true);
 		if (silent) return;

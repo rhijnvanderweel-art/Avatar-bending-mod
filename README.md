@@ -84,7 +84,7 @@ Slot 1 is your element's permanent base slot: a tap and a hold of right click ar
 | Icefall | Tap: water rises, freezes into spikes and smashes down in front of you |
 | Frost Barrage | Toggle: fire ice spikes with right click |
 
-Water abilities need a water source within reach (a lake, a river, rain, a cold biome, or a full waterskin worn on your chest). Under the **full moon** they become their stronger full-moon variants.
+Waterbenders pull water out of the air almost anywhere. Only in deserts and the Nether do water abilities need a source: still water within 24 blocks (walls don't matter), rain, a cold biome, or a full waterskin worn on your chest. Under the **full moon** they become their stronger full-moon variants.
 
 ### Fire
 
@@ -137,7 +137,7 @@ The Avatar builds a path through all four elements in the skill tree: slot 1 dec
 |---|---|---|
 | Air 1-6 | **Sky Maelstrom** | You spin up into the sky (a cutscene) while a tornado 100 blocks high forms; it roams, sucks in creatures and loose blocks, hurts them every moment and flings them from the top. It never touches you. |
 | Air 7-9 | **Gale Cannon** | The air streams into your hands (a cutscene); aim anywhere and press again: an instant 100-block beam through every shield and block. |
-| Water | **Ocean's Wrath** | A thunderstorm breaks, then a tsunami 200 blocks high and 300 wide rises behind you and rolls forward over everything, curling over into a barrel as it comes. |
+| Water | **Ocean's Wrath** | A thunderstorm breaks, then a tsunami 200 blocks high and 130 wide rises about ten blocks in front of you and rolls forward over everything, curling over into a barrel as it comes. |
 | Fire 1-4 | **Phoenix Dive** | Fly a phoenix of fire through its own eyes; it explodes where it strikes, with a pillar of fire from the sky. Your body takes 80 % less damage meanwhile. |
 | Fire 5-8 | **Comet Fall** | Drag a burning meteor 50 blocks across down from the sky (a cutscene) onto where you looked: a giant crater, and for five minutes every firebender burns as at noon. |
 | Earth 1-3 | **Titan Wall** | A wall 40 wide and 200 high rises (a cutscene; you cannot be hurt meanwhile) and topples onto everything in front; nobody in its path can get out. |
@@ -146,13 +146,13 @@ The Avatar builds a path through all four elements in the skill tree: slot 1 dec
 | Bloodbending 2 | **Moon Call** | Calls the full moon into the sky for every waterbender, day or night; use again to send it away. |
 | Lightning | **Sky Splitter** | A colossal bolt strikes where you look, instantly, leaving a crater. |
 
-Each Avatar State has power for one giant move (Sky Maelstrom, Ocean's Wrath, Comet Fall, Titan Wall, Earthen Moon) or two smaller ones (pips above the medallion); once it is used up you are burned out for a minute. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall) are shot in Blender and only you see your own.
+Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall) are shot in Blender and only you see your own.
 
 ---
 
 ## Items
 
-- **Waterskin** (bundle + lead + string): wear it on your chest, fill it at any water. It is a water source when nothing else is in reach.
+- **Waterskin** (bundle + lead + string): wear it on your chest, fill it at any water. It is a water source in deserts and the Nether when nothing else is in reach.
 - **Wind staff** (sticks, orange wool, a feather): for air benders and the Avatar. Jump twice to glide on it like elytra, right click while gliding to boost. On the ground in fighting mode, right click on slot 1 swings a long blade of air. Held in the main hand it makes air bending stronger.
 - **Scrolls** (bloodbending, firebending, lightning): right click to read; if you are fit for the technique you learn it and the scroll is used up.
 

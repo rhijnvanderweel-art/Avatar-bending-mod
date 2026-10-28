@@ -23,6 +23,9 @@ The images live in `reference/img-N.jpeg` (moved from the uploaded `Img. #N.jpeg
 | 17 | `reference/img-17.jpeg` | The two koi spirits seen from above swirling around each other: a dark purple-brown fish with a white eye-spot (La, the ocean) and a glowing white fish with a dark eye-spot (Tui, the moon), both with long flowing translucent fins. | Buildings, spirit oasis fish (Tui and La) and their glowing see-through spirit versions in the Spirit World |
 | 18 | `reference/img-18.png` | A blocky character in a dark forest with two brilliant white glowing eyes that bloom into the surroundings, as if rendered with a shader. The owner wants the Avatar State eyes this bright, but blue. | Avatar State eyes (decision 110) |
 | 19 | `reference/img-19.jpg` | Aang in the Avatar State floating with arms spread inside a translucent bubble of air, a ring of water circling him on a slant, a ring of fire across his waist and rocks orbiting him. | Avatar State opening (decision 110) |
+| 20 | `reference/img-20.jpg` | A walled East-Asian compound seen from above: courtyards, tiled roofs with upturned eaves, a large hall at the back, pine trees on green hills. | Kyoshi Island village layout and roof style (round 8) |
+| 21 | `reference/img-21.jpg` | A huge round-topped wooden door set between tree roots, carved with a ring of horn-like tubes around three blue air swirls; a young airbender sends air into the tubes to open it. | The air temple sanctuary doors, opened by wind (round 8) |
+| 22 | `reference/img-22.jpg` | An air temple: slender white towers with blue roofs crowning a rocky spire among tall, mossy stone pillars in the mist. | Air temple towers on mountain peaks (round 8) |
 
 ## Notes for implementation
 

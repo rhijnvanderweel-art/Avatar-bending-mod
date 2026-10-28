@@ -86,9 +86,9 @@
     "shockwaveRadius": 7.0,
     "shockwaveStrength": 1.6,
     "shockwaveLift": 0.55,
-    "_comment_moves": "Avatar State moves (decision 109): while in the state every fighting slot becomes a giant move chosen by its ability's number (air up to airMaelstromUpTo: Sky Maelstrom, above: Gale Cannon; water: Ocean's Wrath; fire up to firePhoenixUpTo: Phoenix Dive, above: Comet Fall; earth up to earthWallUpTo: Titan Wall, above: Earthen Moon; bloodbending 1 Blood Frenzy, 2 Moon Call; lightning Sky Splitter). Each move costs its 'power' out of statePowerBudget per Avatar State; once it is spent the avatar is burned out for statePowerBurnOutTicks.",
-    "statePowerBudget": 2,
-    "statePowerBurnOutTicks": 1200,
+    "_comment_moves": "Avatar State moves (decisions 109, 115): every fighting slot becomes a giant move (stateMoves: the last ability number that still maps to the first move of air, fire and earth). Each Avatar State has statePowerBudget power: every element move costs its power (1), so three moves fit; the sub-bending moves cost none but have long cooldowns. Once the power is spent the avatar is burned out for statePowerBurnOutTicks after the last move; leaving the Avatar State ends any burn-out.",
+    "statePowerBudget": 3,
+    "statePowerBurnOutTicks": 800,
     "stateMoves": {
       "airMaelstromUpTo": 6,
       "firePhoenixUpTo": 4,
@@ -118,12 +118,10 @@
     "_comment_sunBeam": "sunBeamFadeTicks: the Fire Temple's noon sunbeam fades in and out over this many ticks before and after the noon window (noonCenterTime +- noonWindow)."
   },
   "water": {
-    "_comment": "Water bending in general. Sources: still water blocks within sourceRange that you can see or reach through air, and any within nearSourceRange (rain and cold biomes count as a source for water benders). Wet: the soaked status from water hits (Deep Freeze needs it).",
+    "_comment": "Water bending in general. Sources (decision 115): waterbenders draw water from the air everywhere except in dry places (desert biomes and the Nether); there a still water block within sourceRange is needed, walls or not (rain and cold biomes still count as a source for water benders, and a filled waterskin works). Wet: the soaked status from water hits (Deep Freeze needs it).",
     "sourceRange": 24,
-    "nearSourceRange": 3.0,
     "spoutMinBodySize": 64,
     "coldBiomeMaxTemperature": 0.3,
-    "airSearchLimit": 15000,
     "extinguishBurning": true,
     "extinguishFireBlocks": true,
     "fireProjectilesQuenched": true
@@ -382,7 +380,7 @@
       },
       "sky_maelstrom": {
         "_comment": "Avatar State, air 1-6: a cutscene of the avatar rising (riseTicks, riseHeight) while a tornado height high (baseRadius at the foot, topRadius at the top) forms around them; then they glide down (glideTicks of slow falling) and it roams for durationTicks at speed. It pulls creatures within pullRadius (pullStrength), whirls them inside (spinSpeed, liftSpeed), hurts them every tick (damagePerTick) and flings them out at launchAt of its height (launchSpeed, launchUp). It tears loose blocks within blockRadius of its foot (blocksPerTick, up to blockMaxHardness, at most maxDebris at once) that fall again when it ends. Its own avatar is never touched.",
-        "power": 2,
+        "power": 1,
         "cooldown": 1800,
         "staminaCost": 20.0,
         "riseTicks": 100,
@@ -609,21 +607,22 @@
         }
       },
       "oceans_wrath": {
-        "_comment": "Avatar State, water: a thunderstorm breaks (stormTicks of rain and thunder, lightning flashes every flashInterval within flashRadius while the avatar calls the sea for callTicks), then spawnBehind blocks behind them a tsunami width wide and height high rises (riseTicks) and rolls forward at speed for durationTicks. Its front (frontDepth) hits every hitInterval for damage (through shields) and sweeps creatures along (push, lift); it tears out soft blocks (plants, leaves, anything up to breakHardness) up to breakHeight above the ground.",
-        "power": 2,
+        "_comment": "Avatar State, water: a thunderstorm breaks (stormTicks of rain and thunder, lightning flashes every flashInterval within flashRadius while the avatar calls the sea for callTicks), then a tsunami width wide and height high rises (riseTicks) in front of the avatar, its back edge spawnAhead blocks away (decision 115), and rolls away at speed for durationTicks. Its body reaches backReach behind and frontReach ahead of its centre (in wave heights, as the model is shaped): whoever is under it is hit every hitInterval for damage (through shields) and swept along (push, lift); its front tears out soft blocks (plants, leaves, anything up to breakHardness) up to breakHeight above the ground.",
+        "power": 1,
         "cooldown": 1800,
         "staminaCost": 25.0,
         "stormTicks": 2400,
         "callTicks": 60,
         "flashInterval": 15,
         "flashRadius": 40.0,
-        "spawnBehind": 50.0,
-        "width": 300.0,
+        "spawnAhead": 10.0,
+        "width": 130.0,
         "height": 200.0,
         "riseTicks": 30,
         "speed": 1.3,
         "durationTicks": 220,
-        "frontDepth": 8.0,
+        "backReach": 0.72,
+        "frontReach": 0.62,
         "hitInterval": 10,
         "damage": 10.0,
         "push": 1.6,
@@ -661,13 +660,15 @@
         "burnOutTicks": 100
       },
       "blood_frenzy": {
-        "_comment": "Avatar State, bloodbending 1: look at a player within range (aimDegrees) and every mob within radius of them hunts them for durationTicks, hostile or not. Mobs that cannot attack are driven at them (speed) and ram them every attackInterval for attackDamage (or their own attack damage if higher) when within reach.",
-        "power": 1,
-        "cooldown": 1200,
+        "_comment": "Avatar State, bloodbending 1: look at a player within range (aimDegrees) and every mob within radius of them hunts them for durationTicks, hostile or not. Mobs that cannot attack are driven at them (speed) and ram them every attackInterval for attackDamage (or their own attack damage if higher) when within reach. Bosses join (decision 115): the ender dragon is sent strafing at the victim every dragonRetargetTicks, the wither's three heads lock on, a warden gains wardenAnger at the victim every second.",
+        "power": 0,
+        "cooldown": 3600,
         "staminaCost": 15.0,
-        "range": 64.0,
+        "range": 128.0,
         "aimDegrees": 8.0,
-        "radius": 48.0,
+        "radius": 128.0,
+        "dragonRetargetTicks": 60,
+        "wardenAnger": 150,
         "durationTicks": 600,
         "speed": 1.3,
         "reach": 1.2,
@@ -675,9 +676,9 @@
         "attackDamage": 3.0
       },
       "moon_call": {
-        "_comment": "Avatar State, bloodbending 2: calls the full moon into the sky of this world for durationTicks (full-moon water abilities and bloodbending for everyone, day or night). Using it again sends it away (free).",
-        "power": 1,
-        "cooldown": 100,
+        "_comment": "Avatar State, bloodbending 2: calls the full moon into the sky of this world for durationTicks (full-moon water abilities and bloodbending for everyone, day or night). Using it again sends it away; the cooldown starts then (decision 115). Costs no Avatar State power.",
+        "power": 0,
+        "cooldown": 3600,
         "staminaCost": 10.0,
         "durationTicks": 6000
       }
@@ -829,7 +830,7 @@
       },
       "comet_fall": {
         "_comment": "Avatar State, fire 5-8: the target is where you look when you use it (range). A cutscene while you drag the comet down (castTicks), then a meteor size blocks across falls over fallTicks from where the cutscene's star hung: spawnHeight above where you stood, spawnAhead ahead and spawnSide to the right (decision 113; tools/blender/build_cutscenes.py COMET_AT holds the same numbers). Everything within damageRadius takes damage (full within the rock's size), a crater craterRadius wide (craterDepth, up to maxHardness) ringed with fire, and for boostTicks every fire bender in that world bends as at noon with boostDamageMultiplier.",
-        "power": 2,
+        "power": 1,
         "cooldown": 2400,
         "staminaCost": 25.0,
         "range": 200.0,
@@ -874,8 +875,8 @@
       },
       "sky_splitter": {
         "_comment": "Avatar State, lightning: a colossal bolt lands at once where you look (range): damage within radius (through shields), a crater (craterRadius, craterDepth, up to maxHardness) and flashBolts harmless vanilla bolts for the flash and thunder.",
-        "power": 1,
-        "cooldown": 900,
+        "power": 0,
+        "cooldown": 3000,
         "staminaCost": 15.0,
         "range": 150.0,
         "radius": 6.0,
@@ -1014,7 +1015,7 @@
       },
       "titan_wall": {
         "_comment": "Avatar State, earth 1-3: a wall width wide and height tall rises distance blocks in front (riseTicks; the avatar cannot be hurt meanwhile), stands holdTicks, topples over fallTicks and lands flat (the avatar watches it as a cutscene that lasts until cutsceneSettleTicks after the landing, decision 113): damage to everything in its footprint (up to areaHeight above the ground), plants, leaves and logs flattened up to flattenHeight; it crumbles away over crumbleTicks. Anyone in the footprint before it lands cannot leave it (held trapMargin inside the edge).",
-        "power": 2,
+        "power": 1,
         "cooldown": 1800,
         "staminaCost": 20.0,
         "distance": 3.0,
@@ -1033,7 +1034,7 @@
       },
       "earthen_moon": {
         "_comment": "Avatar State, earth 4-8: over formTicks a ball grows height blocks above you to radius, made of real blocks torn from the ground (drawn from a block shape modelled in Blender, wearing the textures of the paletteSize kinds torn up most; decision 113) between gatherInner and gatherRadius (gatherBlocksPerTick, up to maxHardness); creatures there are lifted into it (liftSpeed) and carried. Then it is hurled at where you look (range, fallTicks): damageDirect within its radius, damageInside to those carried, damageNear out to nearRadius; worn gear loses armorDamage durability; a crater craterRadius wide (craterDepth, up to craterHardness).",
-        "power": 2,
+        "power": 1,
         "cooldown": 2400,
         "staminaCost": 25.0,
         "formTicks": 500,

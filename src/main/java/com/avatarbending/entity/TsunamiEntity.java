@@ -26,10 +26,11 @@ import com.avatarbending.util.Motion;
 import com.avatarbending.world.BlockJobs;
 
 /**
- * Ocean's Wrath's tsunami (decision 109): a wall of water {@code height} high and {@code width} wide that rises behind
- * the avatar and rolls forward along the ground. Its front sweeps up everything in its way (damage every
- * {@code hitInterval}, a shove forward and up), tears out plants, leaves and other soft blocks near the ground, and
- * drenches whoever it carries (their fire goes out). Drawn by its own renderer from a model made in Blender (decision
+ * Ocean's Wrath's tsunami (decisions 109, 115): a wall of water {@code height} high and {@code width} wide that rises in
+ * front of the avatar and rolls away along the ground. Its whole body sweeps up everything under it (from
+ * {@code backReach} behind to {@code frontReach} ahead of its centre, in wave heights: damage every {@code hitInterval},
+ * a shove forward and up), its front tears out plants, leaves and other soft blocks near the ground, and it drenches
+ * whoever it carries (their fire goes out). Drawn by its own renderer from a model made in Blender (decision
  * 113): a breaking wall of water that swells, curls into a barrel and plunges over its life. Synced: the current
  * height (size), its facing (yaw), its width and its length of life.
  */
@@ -93,13 +94,15 @@ public class TsunamiEntity extends BendingEffectEntity {
 		if (harmless || size() < 2f) return;
 		Vec3 right = new Vec3(-dir.z, 0, dir.x);
 		double half = width() * 0.5;
-		double front = c.d("frontDepth");
-		AABB box = new AABB(position(), position()).inflate(half + 2, 0, half + 2).expandTowards(0, size(), 0);
+		// the wave's whole body sweeps: from its back edge to its curling front (decision 115)
+		double back = c.d("backReach") * size(), front = c.d("frontReach") * size();
+		double reach = Math.max(half, Math.max(back, front)) + 2;
+		AABB box = new AABB(position(), position()).inflate(reach, 0, reach).expandTowards(0, size(), 0);
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, e -> canAffect(e))) {
 			Vec3 rel = e.position().subtract(position());
 			double along = rel.dot(dir);
 			double across = rel.dot(right);
-			if (along < -front || along > 2.5 || Math.abs(across) > half || rel.y > size()) continue;
+			if (along < -back || along > front || Math.abs(across) > half || rel.y > size()) continue;
 			Integer last = lastHit.get(e.getUUID());
 			if (last == null || life - last >= c.i("hitInterval")) {
 				lastHit.put(e.getUUID(), life);
@@ -111,14 +114,14 @@ public class TsunamiEntity extends BendingEffectEntity {
 			e.resetFallDistance();
 			e.clearFire();
 		}
-		if (life % 2 == 0 && BlockJobs.griefing(level)) tearGround(level, right, half, c);
-		if (life % 4 == 0) Fx.send(level, "water.tsunami_spray", position().add(dir.scale(1.5)).add(0, Math.min(size(), 6), 0), dir, (float) half, 0);
+		if (life % 2 == 0 && BlockJobs.griefing(level)) tearGround(level, right, half, front, c);
+		if (life % 4 == 0) Fx.send(level, "water.tsunami_spray", position().add(dir.scale(front)).add(0, Math.min(size(), 6), 0), dir, (float) half, 0);
 	}
 
 	/** Soft things in a strip along the front at ground level go: plants, leaves, snow. */
-	private void tearGround(ServerLevel level, Vec3 right, double half, ConfigTree.Section c) {
+	private void tearGround(ServerLevel level, Vec3 right, double half, double front, ConfigTree.Section c) {
 		float hardness = (float) c.d("breakHardness");
-		Vec3 strip = position().add(dir.scale(1.5));
+		Vec3 strip = position().add(dir.scale(front));
 		for (double s = -half; s <= half; s += 1.0) {
 			Vec3 p = strip.add(right.scale(s));
 			int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(p.x), (int) Math.floor(p.z));

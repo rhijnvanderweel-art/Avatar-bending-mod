@@ -86,6 +86,7 @@ public final class BendingDamage {
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
 		boolean hadArmor = target.getArmorValue() > 0;
+		cookIfFire(target, kind);
 		if (!target.hurtServer(level, source, amount)) return 0;
 		if (hadArmor) Achievements.fire(attacker.player(), Achievements.ARMOR_HIT);
 		return amount;
@@ -101,7 +102,18 @@ public final class BendingDamage {
 		float amount = base * Modifiers.damage(attacker, ability);
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
+		cookIfFire(target, kind);
 		return target.hurtServer(level, source, amount) ? amount : 0;
+	}
+
+	/**
+	 * Animals hit by fire bending are set alight for a moment first, so one that dies drops its meat cooked (vanilla
+	 * cooks the drops of an animal that burns when it dies; decision 115).
+	 */
+	private static void cookIfFire(LivingEntity target, Kind kind) {
+		if (kind == Kind.FIRE && target instanceof net.minecraft.world.entity.animal.Animal && !target.fireImmune()) {
+			target.igniteForSeconds(Math.max(1f, target.getRemainingFireTicks() / 20f));
+		}
 	}
 
 	/**
@@ -113,6 +125,7 @@ public final class BendingDamage {
 		ServerLevel level = guard.level();
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(Kind.FIRE.key()),
 				guard.entity(), guard.entity());
+		cookIfFire(target, Kind.FIRE);
 		return target.hurtServer(level, source, amount) ? amount : 0;
 	}
 
