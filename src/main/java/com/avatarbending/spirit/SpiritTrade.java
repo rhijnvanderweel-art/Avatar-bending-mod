@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.ability.avatar.AvatarMoves;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Advantage;
 import com.avatarbending.bender.BenderData;
@@ -34,11 +35,15 @@ import com.avatarbending.sound.BendingSounds;
  * <li>{@code offer}: bloodbending in exchange for every learned extra advantage (moon and/or sun). The main
  * element's own advantage and the passives are never taken: they are not stored as learned advantages at all.</li>
  * </ul>
+ * On an avatar's first talk the state carries the {@link #POTENTIAL} prefix: Tui and La teach them water's full potential
+ * (decision 115) before the usual conversation.
  * Choices come back as {@link Payloads.SpiritChoice}; the server checks the player is still in the Spirit World and
  * near the fish before doing anything.
  */
 public final class SpiritTrade {
 	public static final String NOT_AVATAR = "not_avatar", KNOWN = "known", NOTHING = "nothing", OFFER = "offer", DONE = "done";
+	/** Prefix on the state: the spirits first teach the avatar water's full potential, then talk as usual. */
+	public static final String POTENTIAL = "potential_";
 
 	/** Which fish each player is talking to (entity id), so a choice can be checked against it. */
 	private static final Map<UUID, Integer> TALKING = new HashMap<>();
@@ -59,7 +64,8 @@ public final class SpiritTrade {
 		TALKING.put(p.getUUID(), fish.getId());
 		List<String> args = new ArrayList<>();
 		args.add(String.valueOf(fish.variant()));
-		args.add(state(p));
+		// an avatar's first visit: the moon and the ocean give them water's full potential first (decision 115)
+		args.add(AvatarMoves.teach(p, Element.WATER) ? POTENTIAL + state(p) : state(p));
 		for (Advantage a : Benders.data(p).learnedAdvantages()) args.add(a.id());
 		ServerNet.send(p, new Payloads.OpenScreen("spirit_dialogue", args));
 	}

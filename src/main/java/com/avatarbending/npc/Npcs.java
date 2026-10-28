@@ -33,6 +33,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.advancement.Achievements;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.Progression;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 
@@ -77,7 +79,13 @@ public final class Npcs {
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (!(source.getEntity() instanceof ServerPlayer p)) return;
-			if (entity instanceof BenderNpc) defeated(p);
+			if (entity instanceof BenderNpc npc) {
+				defeated(p);
+				if (npc.variant() == NpcVariant.SOLDIER) {
+					Benders.data(p).addStat(Progression.SOLDIERS_DEFEATED, 1);
+					Benders.syncData(p);
+				}
+			}
 			EvilMeter.onKill(p, entity);
 		});
 	}

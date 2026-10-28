@@ -107,6 +107,12 @@ public final class BendingCommands {
 										.executes(c -> sub(c, List.of(c.getSource().getPlayerOrException())))
 										.then(Commands.argument("targets", EntityArgument.players())
 												.executes(c -> sub(c, EntityArgument.getPlayers(c, "targets")))))))
+						.then(Commands.literal("fullpotential").then(Commands.argument("element", StringArgumentType.word())
+								.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("air", "water", "fire", "earth", "all"), b))
+								.then(Commands.argument("on", BoolArgumentType.bool())
+										.executes(c -> fullPotential(c, List.of(c.getSource().getPlayerOrException())))
+										.then(Commands.argument("targets", EntityArgument.players())
+												.executes(c -> fullPotential(c, EntityArgument.getPlayers(c, "targets")))))))
 						.then(Commands.literal("xp").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 								.executes(c -> creativeXp(c, List.of(c.getSource().getPlayerOrException())))
 								.then(Commands.argument("targets", EntityArgument.players())
@@ -266,6 +272,39 @@ public final class BendingCommands {
 			Benders.syncData(p);
 			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.sub." + on, p.getName(),
 					Component.translatable("subelement.avatarbending." + sub.id())), true);
+			done++;
+		}
+		return done;
+	}
+
+	/** Teaches or takes an element's Avatar State full potential (or all four) without its shrine (decision 115). */
+	private static int fullPotential(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> targets) {
+		String name = StringArgumentType.getString(c, "element");
+		List<Element> elements;
+		if (name.equals("all")) elements = List.of(Element.CLASSIC);
+		else {
+			Element e;
+			try {
+				e = Element.byName(name);
+			} catch (IllegalArgumentException ex) {
+				return fail(c, "creative.fullpotential.unknown");
+			}
+			if (e == Element.AVATAR) return fail(c, "creative.fullpotential.unknown");
+			elements = List.of(e);
+		}
+		boolean on = BoolArgumentType.getBool(c, "on");
+		int done = 0;
+		for (ServerPlayer p : targets) {
+			BenderData d = Benders.data(p);
+			if (d.element() != Element.AVATAR) {
+				c.getSource().sendFailure(Component.translatable("command.avatarbending.creative.fullpotential.not_avatar", p.getName()));
+				continue;
+			}
+			for (Element e : elements) d.setFullPotential(e, on);
+			Benders.syncData(p);
+			Component what = elements.size() > 1 ? Component.translatable("command.avatarbending.creative.fullpotential.all")
+					: Component.translatable(elements.getFirst().translationKey());
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.fullpotential." + on, p.getName(), what), true);
 			done++;
 		}
 		return done;

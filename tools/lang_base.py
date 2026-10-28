@@ -216,6 +216,8 @@ L["message.avatarbending.choose_first"] = "Choose your element first (press G)."
 L["message.avatarbending.already_chosen"] = "You are already a bender of %s."
 L["message.avatarbending.avatar_state_start"] = "The Avatar State awakens!"
 L["message.avatarbending.avatar_state_end"] = "The Avatar State fades."
+L["message.avatarbending.full_potential"] = "You learned the full potential of %s!"
+L["message.avatarbending.full_potential.detail"] = "In the Avatar State, your %s abilities now become its giant moves (see the skill tree's Full potential page)."
 L["gui.avatarbending.avatar_state.ready"] = "Avatar State: ready"
 L["gui.avatarbending.avatar_state.active"] = "Avatar State: active, %s left"
 L["gui.avatarbending.avatar_state.cooldown"] = "Avatar State: ready again in %s"
@@ -285,6 +287,20 @@ for el, short in [("air", "Freedom, speed and evasion"), ("water", "Flow, contro
     L[f"element.avatarbending.{el}.short"] = short
 L["screen.avatarbending.slot"] = "Slot %s"
 L["screen.avatarbending.root_hint"] = "Click a symbol to read about it."
+L["screen.avatarbending.page.potential"] = "Full potential >"
+L["screen.avatarbending.page.slots"] = "< Slots"
+L["screen.avatarbending.potential.title"] = "Learned in the world, never with exp"
+L["screen.avatarbending.potential.learned"] = "Full potential"
+L["screen.avatarbending.potential.locked"] = "Locked"
+L["screen.avatarbending.status.potential_learned"] = "Learned: the Avatar State turns slots into this"
+L["screen.avatarbending.status.potential_where.air"] = "Locked: the air statues of an air temple sanctuary"
+L["screen.avatarbending.status.potential_where.water"] = "Locked: Tui and La, in the Spirit World"
+L["screen.avatarbending.status.potential_where.fire"] = "Locked: Roku's spirit, a fire temple at sunset"
+L["screen.avatarbending.status.potential_where.earth"] = "Locked: Kyoshi's spirit, Kyoshi Island at midnight"
+L["screen.avatarbending.status.sub_where.lightning"] = "Locked: Iroh's lightning scroll (master fire)"
+L["screen.avatarbending.status.sub_where.lightning_avatar"] = "Locked: Iroh. Fire abilities %s/%s, soldiers %s/%s"
+L["screen.avatarbending.status.sub_where.blood"] = "Locked: Hama's bloodbending scroll (master water)"
+L["screen.avatarbending.status.sub_where.blood_avatar"] = "Locked: trade an extra advantage to Tui and La"
 L["screen.avatarbending.status.unlocked"] = "Unlocked"
 L["screen.avatarbending.status.in_hotbar"] = "Unlocked, in your fighting hotbar"
 L["screen.avatarbending.status.needs"] = "Needs %s more bending exp (unlocks at %s)"
@@ -430,6 +446,10 @@ for key, text in [
         ("gift.moon", "the moon's blessing"),
         ("gift.sun", "the sun's fire"),
         ("gift.and", "%s and %s"),
+        ("potential_1", "Avatar. Before anything else: we have watched every one of your lives cross the sea."),
+        ("potential_2", "Your water has only known the strength of your arms. Feel the pull of the moon behind it, and the weight of the whole ocean."),
+        ("potential_3", "Take them with you. When the Avatar State wakes in you, the sea itself will rise when you call."),
+        ("potential_4", "That is the full potential of water. Now, speak: why else did you come?"),
 ]:
     L["dialogue.avatarbending." + key] = text
 
@@ -481,6 +501,11 @@ for key, text in [
         ("creative.sub.unknown", "Unknown sub-bending: use lightning or blood"),
         ("creative.sub.wrong_element", "%s cannot use %s: it belongs to another element"),
         ("creative.xp", "Gave %s %s exp (now %s)"),
+        ("creative.fullpotential.true", "%s learned the full potential of %s"),
+        ("creative.fullpotential.false", "%s no longer knows the full potential of %s"),
+        ("creative.fullpotential.all", "all four elements"),
+        ("creative.fullpotential.unknown", "Unknown element: use air, water, fire, earth or all"),
+        ("creative.fullpotential.not_avatar", "%s is not the avatar: only the avatar has a full potential"),
 ]:
     L["command.avatarbending." + key] = text
 
@@ -529,6 +554,11 @@ for key, text in [
         ("not_master", "Your flames are still young. Master every form of fire first, then come back, and we will talk about lightning."),
         ("known", "You already carry the lightning inside you. Remember: in through the stomach, out through the fingers, never through the heart."),
         ("troubled", "Lightning in the hands of a troubled heart only brings ruin. Find your peace first, and then come back to me."),
+        ("avatar_fire", "The Avatar, at my humble fire! But lightning grows out of firebending, and yours has barely sprouted. Learn more of the flame first."),
+        ("avatar_soldiers", "You know the flame, but not yet what it costs. Face the Fire Nation's soldiers, and come back when ten of them have learned to fear you."),
+        ("avatar_taught_1", "So, you have walked through fire and through soldiers, and your heart is still calm. Then sit, and I will show you myself."),
+        ("avatar_taught_2", "Feel the energy split, positive and negative, and let it come back together at your fingertips. Breathe... and release."),
+        ("avatar_taught_3", "There! The world has many teachers, Avatar. Today, one of them was an old man with a teapot."),
 ]:
     L["dialogue.avatarbending.iroh." + key] = text
 # what the characters and the tribe say in chat

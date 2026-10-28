@@ -16,6 +16,7 @@ import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.Progression;
+import com.avatarbending.bender.SubElement;
 import com.avatarbending.client.gui.Sprites;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.sound.ClientSounds;
@@ -23,9 +24,11 @@ import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Payloads;
 
 /**
- * Skill tree tab. Single elements get a simple linear path (passive first, then the abilities in order); the avatar
- * gets a branching tree: a root (Avatar State) and seven columns, one per avatar slot, each branching into the
- * element choices for that slot. Clicking a node opens the info panel over the bottom of the window.
+ * Skill tree tab. Single elements get a simple linear path (passive first, then the abilities in order), with their
+ * sub-element below (fire: lightning, water: bloodbending), shown locked until learned; the avatar gets a branching
+ * tree: a root (Avatar State) and seven columns, one per avatar slot, each branching into the element choices for that
+ * slot, and a second page with what exp cannot buy (decision 115): each element's Avatar State full potential and the
+ * sub-bending, learned in the world. Clicking a node opens the info panel over the bottom of the window.
  */
 final class TreeTab implements SkillTreeScreen.Tab {
 	private static final int NODE = 22;
@@ -56,6 +59,9 @@ final class TreeTab implements SkillTreeScreen.Tab {
 	private int pendingSlot = -1;
 	private long pendingSince;
 	private PixelButton learn;
+	/** Avatar: switches between the slot tree and the full-potential page. */
+	private PixelButton page;
+	private static boolean potentialPage;
 	private int ix, iy, iw, ih;
 
 	@Override
@@ -73,6 +79,15 @@ final class TreeTab implements SkillTreeScreen.Tab {
 		learn.clickSound = null;
 		learn.visible = false;
 		screen.addButton(learn);
+		page = new PixelButton(x + w - 112, y + h - 14, 112, 14, () -> Component.translatable(potentialPage
+				? "screen.avatarbending.page.slots" : "screen.avatarbending.page.potential"), this::togglePage);
+		page.visible = false;
+		screen.addButton(page);
+	}
+
+	private void togglePage() {
+		potentialPage = !potentialPage;
+		selectedKey = null;
 	}
 
 	private boolean infoOpen() {
@@ -84,8 +99,11 @@ final class TreeTab implements SkillTreeScreen.Tab {
 		BenderData d = s.data();
 		nodes.clear();
 		boolean overInfo = infoOpen() && Ui.inside(mx, my, ix, iy, iw, ih);
-		if (d.element() == Element.AVATAR) buildAvatar(g, d);
+		boolean avatar = d.element() == Element.AVATAR;
+		if (avatar && potentialPage) buildPotential(g, d);
+		else if (avatar) buildAvatar(g, d);
 		else buildLinear(g, d);
+		page.visible = avatar && !infoOpen();
 
 		Node hover = null;
 		for (Node n : nodes) {
@@ -102,7 +120,9 @@ final class TreeTab implements SkillTreeScreen.Tab {
 			if (!infoOpen() || selected != hover) s.showTooltip(name(hover));
 		}
 		if (!infoOpen()) {
-			g.centeredText(s.getFont(), Component.translatable("screen.avatarbending.root_hint"), x + w / 2, y + h - 10, Ui.TEXT_DIM);
+			Component hint = Component.translatable("screen.avatarbending.root_hint");
+			if (avatar) g.text(s.getFont(), hint, x + 4, y + h - 10, Ui.TEXT_DIM, false);
+			else g.centeredText(s.getFont(), hint, x + w / 2, y + h - 10, Ui.TEXT_DIM);
 		}
 		learn.visible = false;
 		if (selected != null) drawInfo(g, d, mx, my);
@@ -186,17 +206,78 @@ final class TreeTab implements SkillTreeScreen.Tab {
 			drawSmall(g, font, label, nx[k] + NODE / 2, ny[k] + NODE + 3, color);
 		}
 
-		// sub-element section (only once learned)
-		List<AbilityDef> subs = Abilities.subAbilitiesFor(d);
+		// sub-element section: always shown (decision 115), locked until its scroll is read
+		SubElement sub = subOf(e);
+		List<AbilityDef> subs = sub == null ? List.of() : Abilities.ofSub(sub);
 		if (!subs.isEmpty()) {
 			int sy = top + rows * rowH + 4;
+			boolean has = d.hasSub(sub);
 			Component title = Component.translatable("screen.avatarbending.sub_section",
-					Component.translatable("subelement.avatarbending." + subs.getFirst().sub().id()));
-			g.text(font, title, x + 4, sy, Ui.TEXT_GOLD, true);
+					Component.translatable("subelement.avatarbending." + sub.id()));
+			g.text(font, title, x + 4, sy, has ? Ui.TEXT_GOLD : Ui.TEXT_DIM, true);
 			for (int k = 0; k < subs.size(); k++) {
-				nodes.add(new Node(x + 4 + k * (NODE + 10), sy + 11, subs.get(k), null, 0, State.UNLOCKED));
+				nodes.add(new Node(x + 4 + k * (NODE + 10), sy + 11, subs.get(k), null, 0, has ? State.UNLOCKED : State.LOCKED));
 			}
 		}
+	}
+
+	/** The sub-element a single element can learn (fire: lightning, water: bloodbending). */
+	private static SubElement subOf(Element e) {
+		for (SubElement sub : SubElement.values()) {
+			if (sub.parent() == e) return sub;
+		}
+		return null;
+	}
+
+	// ================================================================== avatar: full potential page
+
+	/**
+	 * One row per element: its Avatar State moves (locked until that element's full potential is learned), then for
+	 * water and fire the sub-bending abilities and their state moves (locked until the sub-element is learned).
+	 */
+	private void buildPotential(GuiGraphicsExtractor g, BenderData d) {
+		Font font = s.getFont();
+		g.text(font, Component.translatable("screen.avatarbending.potential.title"), x + 4, y + 2, Ui.TEXT_GOLD, true);
+		int top = y + 16;
+		int rowGap = Math.clamp((h - 34 - 4 * NODE) / 3, 4, 14);
+		int labelW = 78;
+		for (int r = 0; r < Element.CLASSIC.length; r++) {
+			Element e = Element.CLASSIC[r];
+			int ry = top + r * (NODE + rowGap);
+			boolean learned = d.hasFullPotential(e);
+			Ui.sprite(g, Sprites.elementSmall(e), x + 4, ry + 3, 16, 16);
+			g.text(font, Component.translatable(e.translationKey()), x + 24, ry + 2, Ui.opaque(Ui.shade(e.color(), 0.45f)), true);
+			g.text(font, Component.translatable(learned ? "screen.avatarbending.potential.learned" : "screen.avatarbending.potential.locked"),
+					x + 24, ry + 12, learned ? Ui.TEXT_GOOD : Ui.TEXT_DIM, false);
+			int nx = x + 4 + labelW;
+			for (AbilityDef move : Abilities.avatarMoves()) {
+				if (move.element() != e || moveSub(move) != null) continue;
+				nodes.add(new Node(nx, ry, move, null, 0, learned ? State.UNLOCKED : State.LOCKED));
+				nx += NODE + 6;
+			}
+			SubElement sub = subOf(e);
+			if (sub == null) continue;
+			nx += 10;
+			g.fill(nx - 9, ry + 3, nx - 8, ry + NODE - 3, 0xFF3A3840);
+			boolean has = d.hasSub(sub);
+			for (AbilityDef def : Abilities.ofSub(sub)) {
+				nodes.add(new Node(nx, ry, def, null, 0, has ? State.UNLOCKED : State.LOCKED));
+				nx += NODE + 6;
+			}
+			for (AbilityDef move : Abilities.avatarMoves()) {
+				if (moveSub(move) != sub) continue;
+				nodes.add(new Node(nx, ry, move, null, 0, has && learned ? State.UNLOCKED : State.LOCKED));
+				nx += NODE + 6;
+			}
+		}
+	}
+
+	/** The sub-element an Avatar State move belongs to (Blood Frenzy, Moon Call, Sky Splitter), or null. */
+	static SubElement moveSub(AbilityDef move) {
+		for (SubElement sub : SubElement.values()) {
+			if (move.id().startsWith(sub.id() + ".")) return sub;
+		}
+		return null;
 	}
 
 	private static boolean unlocked(BenderData d, AbilityDef def) {

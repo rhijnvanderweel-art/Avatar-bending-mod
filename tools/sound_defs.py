@@ -537,6 +537,8 @@ CUES: list[Cue] = [
     Cue("item.staff_glide_start", "Wind staff glide starts", [Layer("item.staff_glide_start"), Layer("air.v_wind_charge", 0.5, 1.4, 0.05)]),
     Cue("item.staff_boost", "Wind staff boost", [Layer("item.staff_boost"), Layer("item.v_firework", 0.4, 1.3, 0.05)]),
     Cue("air.staff_slash", "Wind staff slash", [Layer("air.staff_slash"), Layer("air.v_wind_charge", 0.6, 1.6, 0.08)]),
+    Cue("avatar.full_potential", "An element's full potential is learned", [Layer("item.scroll_learn", 0.9, 0.8),
+        Layer("avatar.v_beacon", 0.9, 1.3, 0.03), Layer("avatar.v_conduit", 0.7, 0.9, 0.03, 6), Layer("item.v_enchant", 0.7, 0.8, 0.05, 10)]),
     Cue("item.scroll_learn", "Learned from a scroll", [Layer("item.scroll_learn"), Layer("item.v_enchant", 0.7, 1.0, 0.05, 2),
         Layer("ui.unlock_level", 0.4, 1.2, 0.02, 6)]),
     Cue("npc.notice", "A hostile bender notices a player and takes its stance", [Layer("npc.notice_cry"),

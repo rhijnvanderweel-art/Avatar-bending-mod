@@ -1,10 +1,13 @@
 package com.avatarbending.ability.avatar;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
@@ -14,7 +17,9 @@ import com.avatarbending.bender.SubElement;
 import com.avatarbending.bender.TestModes;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
+import com.avatarbending.net.Fx;
 import com.avatarbending.registry.ModEffects;
+import com.avatarbending.sound.BendingSounds;
 
 /**
  * The Avatar State's own moves (decision 109). While an avatar is in the state, every fighting slot (the base slot,
@@ -26,6 +31,11 @@ import com.avatarbending.registry.ModEffects;
  * Avatar State: every element move costs 1 of 3, the sub-bending moves cost none but have long cooldowns (decision
  * 115). Once it is spent, the avatar is burned out for {@code avatar.statePowerBurnOutTicks} when the last move ends;
  * leaving the Avatar State ends that burn-out.
+ * <p>
+ * A slot only becomes its state move once the avatar has learned that element's full potential (decision 115): air
+ * from the air statues in an air temple's sanctuary, fire from Roku's spirit in a fire temple, earth from Kyoshi's spirit
+ * on Kyoshi Island, water from Tui and La in the Spirit World. Lightning moves follow fire, bloodbending moves water.
+ * Until then the slot keeps its ordinary ability, with the Avatar State's usual boost.
  */
 public final class AvatarMoves {
 	/** Bender stat: power spent in the current Avatar State. */
@@ -59,18 +69,50 @@ public final class AvatarMoves {
 		return b.player() != null && b.isAvatar() && b.inAvatarState();
 	}
 
+	/** The element whose full potential a slot's ability needs (sub-bending follows its parent), or null. */
+	public static Element potentialElement(AbilityDef def) {
+		if (def == null) return null;
+		if (def.isSub()) return def.sub().parent();
+		return def.element() == Element.AVATAR ? null : def.element();
+	}
+
+	/** True if {@code data} has learned the full potential that {@code def}'s state move needs. */
+	public static boolean learned(BenderData data, AbilityDef def) {
+		if (Abilities.isAvatarMove(def)) return true;
+		Element e = potentialElement(def);
+		return e != null && data.hasFullPotential(e);
+	}
+
 	/** Server: what a pressed slot means for this bender. */
 	public static AbilityDef resolve(Bender b, AbilityDef def) {
-		if (def == null || !active(b)) return def;
+		if (def == null || !active(b) || !learned(Benders.data(b.player()), def)) return def;
 		AbilityDef r = replacement(def);
 		return r == null ? def : r;
 	}
 
 	/** Client (HUD): the same, from the synced data and public state. */
 	public static AbilityDef resolve(BenderData data, PublicBenderState pub, AbilityDef def) {
-		if (def == null || data.element() != Element.AVATAR || !pub.avatarState()) return def;
+		if (def == null || data.element() != Element.AVATAR || !pub.avatarState() || !learned(data, def)) return def;
 		AbilityDef r = replacement(def);
 		return r == null ? def : r;
+	}
+
+	/** Teaches an avatar an element's full potential (shrines, Tui and La), with its light, sound and message. */
+	public static boolean teach(ServerPlayer p, Element element) {
+		BenderData d = Benders.data(p);
+		if (d.element() != Element.AVATAR || d.hasFullPotential(element)) return false;
+		d.setFullPotential(element, true);
+		Benders.syncData(p);
+		p.sendOverlayMessage(Component.translatable("message.avatarbending.full_potential", Component.translatable(element.translationKey())));
+		p.sendSystemMessage(Component.translatable("message.avatarbending.full_potential.detail", Component.translatable(element.translationKey())));
+		BendingSounds.play(p, "avatar.full_potential");
+		Fx.send(p.level(), "spirit.full_potential", p.position(), Vec3.ZERO, element.ordinal(), element.color());
+		int learned = 0;
+		for (Element e : Element.CLASSIC) {
+			if (d.hasFullPotential(e)) learned++;
+		}
+		Achievements.fire(p, Achievements.FULL_POTENTIAL, learned);
+		return true;
 	}
 
 	public static int cost(AbilityDef move) {

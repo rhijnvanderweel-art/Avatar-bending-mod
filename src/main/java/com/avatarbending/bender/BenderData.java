@@ -198,6 +198,19 @@ public final class BenderData {
 		return null;
 	}
 
+	/** Stat prefix: the Avatar State's full potential, learned per element at its shrine (decision 115). */
+	public static final String FULL_POTENTIAL = "full_potential.";
+
+	/** True if this avatar's Avatar State turns {@code element}'s abilities into its giant moves. */
+	public boolean hasFullPotential(Element element) {
+		return stat(FULL_POTENTIAL + element.id()) > 0;
+	}
+
+	public void setFullPotential(Element element, boolean learned) {
+		if (learned) stats.put(FULL_POTENTIAL + element.id(), 1.0);
+		else stats.remove(FULL_POTENTIAL + element.id());
+	}
+
 	// ------------------------------------------------------------ stats (achievement counters)
 
 	public double stat(String key) {

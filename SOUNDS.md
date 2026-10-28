@@ -453,6 +453,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `item.staff_glide_start` | Wind staff glide starts | `item.staff_glide_start` × 1, 1, +0; `air.v_wind_charge` × 0.5, 1.4, +0 | implemented, not heard |
 | `item.staff_boost` | Wind staff boost | `item.staff_boost` × 1, 1, +0; `item.v_firework` × 0.4, 1.3, +0 | implemented, not heard |
 | `air.staff_slash` | Wind staff slash | `air.staff_slash` × 1, 1, +0; `air.v_wind_charge` × 0.6, 1.6, +0 | implemented, not heard |
+| `avatar.full_potential` | An element's full potential is learned | `item.scroll_learn` × 0.9, 0.8, +0; `avatar.v_beacon` × 0.9, 1.3, +0; `avatar.v_conduit` × 0.7, 0.9, +6; `item.v_enchant` × 0.7, 0.8, +10 | implemented, not heard |
 | `item.scroll_learn` | Learned from a scroll | `item.scroll_learn` × 1, 1, +0; `item.v_enchant` × 0.7, 1, +2; `ui.unlock_level` × 0.4, 1.2, +6 | implemented, not heard |
 | `npc.notice` | A hostile bender notices a player and takes its stance | `npc.notice_cry` × 1, 1, +0; `ui.fighting_on` × 0.8, 0.9, +2 | implemented, not heard |
 | `blood.seize` | Puppet Master takes hold | `blood.seize` × 1, 1, +0; `blood.v_heartbeat` × 0.8, 0.9, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |

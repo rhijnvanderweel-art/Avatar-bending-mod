@@ -34,6 +34,8 @@ public final class Achievements {
 	public static final String BLUE_FIRE = "blue_fire";
 	public static final String LIGHTNING_LEARNED = "lightning_learned";
 	public static final String PUPPET_MOB = "puppet_mob";
+	/** Value: how many elements' full potential the avatar knows (decision 115). */
+	public static final String FULL_POTENTIAL = "full_potential";
 
 	private Achievements() {
 	}

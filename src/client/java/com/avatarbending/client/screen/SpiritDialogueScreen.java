@@ -67,8 +67,15 @@ public class SpiritDialogueScreen extends BendingScreen {
 	}
 
 	private void start(String state) {
+		// "potential_<state>": Tui and La first teach the avatar water's full potential (decision 115)
+		boolean potential = state.startsWith("potential_");
+		if (potential) state = state.substring("potential_".length());
 		this.state = state;
 		this.lines = script(state);
+		if (potential) {
+			lines.addAll(0, List.of(new Line(first, "potential_1", line("potential_1")), new Line(other(), "potential_2", line("potential_2")),
+					new Line(first, "potential_3", line("potential_3")), new Line(other(), "potential_4", line("potential_4"))));
+		}
 		this.index = 0;
 		this.shown = 0;
 		this.lastBlip = 0;

@@ -11,12 +11,14 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
+import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.SubElement;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.registry.ModItems;
@@ -29,13 +31,17 @@ import com.avatarbending.sound.BendingSounds;
  * <ul>
  * <li>{@code tea}: a cup of tea (a few seconds of Regeneration) and a word of advice;</li>
  * <li>{@code lightning}: he gives his lightning scroll to a calm fire bender who mastered fire and does not know
- * lightning yet, once: one scroll per Iroh, for whoever asks first (decision 103). Otherwise he says why not.</li>
+ * lightning yet, once: one scroll per Iroh, for whoever asks first (decision 103). Otherwise he says why not.
+ * The avatar he teaches in person instead, without the scroll (decision 115): once they bend at least
+ * {@code avatarLightningFireAbilities} fire abilities and defeated {@code avatarLightningSoldiers} Fire Nation
+ * soldiers, with a calm heart.</li>
  * </ul>
  */
 public final class IrohDialogue {
 	/** The parts of the conversation. */
 	public static final String GREET = "greet", TEA = "tea", GIFT = "gift", GIVEN_AWAY = "given_away", NOT_FIRE = "not_fire",
-			NOT_MASTER = "not_master", KNOWN = "known", TROUBLED = "troubled";
+			NOT_MASTER = "not_master", KNOWN = "known", TROUBLED = "troubled", AVATAR_FIRE = "avatar_fire",
+			AVATAR_SOLDIERS = "avatar_soldiers", AVATAR_TAUGHT = "avatar_taught";
 
 	private static final Map<UUID, Integer> TALKING = new HashMap<>();
 
@@ -82,8 +88,9 @@ public final class IrohDialogue {
 
 	/** The scroll, if this player may have it: decides and, for {@link #GIFT}, hands it over. */
 	private static String lightning(ServerPlayer p, BenderNpc iroh) {
-		if (iroh.scrollGiven()) return GIVEN_AWAY;
 		BenderData d = Benders.data(p);
+		if (d.element() == Element.AVATAR) return avatarLightning(p, d);
+		if (iroh.scrollGiven()) return GIVEN_AWAY;
 		if (d.element() != Element.FIRE) return NOT_FIRE;
 		if (d.hasSub(SubElement.LIGHTNING)) return KNOWN;
 		if (!Progression.isMaster(d)) return NOT_MASTER;
@@ -93,6 +100,22 @@ public final class IrohDialogue {
 		if (!p.getInventory().add(scroll)) p.spawnAtLocation(p.level(), scroll);
 		BendingSounds.play(p, "npc.iroh.gift");
 		return GIFT;
+	}
+
+	/** The avatar learns lightning from Iroh himself, if they are ready. */
+	private static String avatarLightning(ServerPlayer p, BenderData d) {
+		if (d.hasSub(SubElement.LIGHTNING)) return KNOWN;
+		ConfigTree.Section c = BendingConfig.get().section("npc.characters.iroh");
+		if (Progression.avatarFireAbilities(d) < c.i("avatarLightningFireAbilities")) return AVATAR_FIRE;
+		if (d.stat(Progression.SOLDIERS_DEFEATED) < c.i("avatarLightningSoldiers")) return AVATAR_SOLDIERS;
+		if (EvilMeter.band(p) != EvilMeter.Band.CALM) return TROUBLED;
+		d.subElements().add(SubElement.LIGHTNING);
+		Benders.syncData(p);
+		Benders.refreshPublic(p);
+		BendingSounds.play(p, "npc.iroh.gift");
+		BendingSounds.play(p, "item.scroll_learn");
+		Achievements.fire(p, Achievements.LIGHTNING_LEARNED);
+		return AVATAR_TAUGHT;
 	}
 
 	public static void forget(UUID player) {

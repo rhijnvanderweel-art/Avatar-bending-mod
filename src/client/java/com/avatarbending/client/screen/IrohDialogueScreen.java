@@ -24,7 +24,8 @@ import com.avatarbending.net.Payloads;
  * by letter with a low blip. Space, Enter or a click shows the whole line, then goes on; after the last line the
  * choices appear: a cup of tea, ask about lightning, or say goodbye. The server (IrohDialogue) decides what Iroh
  * answers and sends the part to show: {@code greet} (calm or wary, by the player's evil meter), {@code tea},
- * {@code gift}, {@code given_away}, {@code not_fire}, {@code not_master}, {@code known} or {@code troubled}.
+ * {@code gift}, {@code given_away}, {@code not_fire}, {@code not_master}, {@code known} or {@code troubled}; for the
+ * avatar {@code avatar_fire}, {@code avatar_soldiers} or {@code avatar_taught} (decision 115).
  */
 public class IrohDialogueScreen extends BendingScreen {
 	private static final String KEY = "dialogue.avatarbending.iroh.";
@@ -88,9 +89,15 @@ public class IrohDialogueScreen extends BendingScreen {
 				out.add(line("gift_1"));
 				out.add(line("gift_2"));
 			}
-			case "given_away", "not_master", "troubled" -> {
+			case "given_away", "not_master", "troubled", "avatar_fire", "avatar_soldiers" -> {
 				out.add(line("lightning_ask"));
 				out.add(line(part));
+			}
+			case "avatar_taught" -> {
+				out.add(line("lightning_ask"));
+				out.add(line("avatar_taught_1"));
+				out.add(line("avatar_taught_2"));
+				out.add(line("avatar_taught_3"));
 			}
 			case "not_fire", "known" -> out.add(line(part));
 			default -> out.add(line("greet_calm_2"));

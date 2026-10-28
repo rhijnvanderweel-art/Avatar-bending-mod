@@ -131,10 +131,12 @@ public final class FightingHud {
 	public static AbilityDef[] slotDefs(BenderData data, int slot) {
 		PublicBenderState pub = ClientState.publicState();
 		if (data.element() == Element.AVATAR && pub.avatarState()) {
-			// the Avatar State: every slot shows the giant move it has become (decision 109)
+			// the Avatar State: every slot shows the giant move it has become (decision 109), where learned (decision 115)
 			AbilityDef[] own = ownSlotDefs(data, slot);
 			AbilityDef base = own[0] != null ? own[0] : own[1];
-			return new AbilityDef[] {com.avatarbending.ability.avatar.AvatarMoves.resolve(data, pub, base), null};
+			AbilityDef move = com.avatarbending.ability.avatar.AvatarMoves.resolve(data, pub, base);
+			if (Abilities.isAvatarMove(move)) return new AbilityDef[] {move, null};
+			return own;
 		}
 		return ownSlotDefs(data, slot);
 	}

@@ -203,4 +203,18 @@ public final class Progression {
 		}
 		return true;
 	}
+
+	/** Stat: Fire Nation soldiers this player defeated (Iroh's lightning for the avatar, decision 115). */
+	public static final String SOLDIERS_DEFEATED = "soldiers_defeated";
+
+	/** The avatar's fire abilities: the two of a fire base slot plus every fire ability chosen for slots 2-7. */
+	public static int avatarFireAbilities(BenderData d) {
+		int n = d.mainElement() == Element.FIRE ? 2 : 0;
+		for (int s = 2; s <= BenderData.SLOTS; s++) {
+			String choice = d.avatarChoice(s);
+			AbilityDef def = choice == null ? null : Abilities.byId(choice);
+			if (def != null && def.element() == Element.FIRE) n++;
+		}
+		return n;
+	}
 }

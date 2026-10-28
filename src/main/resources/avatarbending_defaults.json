@@ -203,7 +203,10 @@
         "homeRadius": 6,
         "xp": 60,
         "talkRange": 6.0,
-        "teaRegenTicks": 100
+        "teaRegenTicks": 100,
+        "_comment_avatar": "Decision 115: Iroh teaches lightning to an avatar in person (no scroll) once they bend at least avatarLightningFireAbilities fire abilities (a fire base slot counts as two) and defeated avatarLightningSoldiers Fire Nation soldiers.",
+        "avatarLightningFireAbilities": 2,
+        "avatarLightningSoldiers": 10
       },
       "tribe": {
         "health": 30.0,

@@ -12,7 +12,8 @@ import com.avatarbending.registry.ModParticles;
 /**
  * Spirit World and meditation effects: soft motes drifting up around a meditating bender (orange embers in the Fire
  * Temple, moon-blue sparks at the oasis), the shimmer of the veil when someone crosses it, the light the firebending
- * scroll appears in, the moon blessing and the red threads of the bloodbending trade.
+ * scroll appears in, the moon blessing, the red threads of the bloodbending trade and the column of the element's own
+ * motes that rises around an avatar who learns an element's full potential (decision 115).
  */
 public final class SpiritClientFx {
 	private static final RandomSource RANDOM = RandomSource.create();
@@ -26,6 +27,7 @@ public final class SpiritClientFx {
 		FxPlayer.register("spirit.scroll", SpiritClientFx::scroll);
 		FxPlayer.register("spirit.moon", SpiritClientFx::moon);
 		FxPlayer.register("spirit.trade", SpiritClientFx::trade);
+		FxPlayer.register("spirit.full_potential", SpiritClientFx::fullPotential);
 	}
 
 	private static double rnd(double r) {
@@ -102,6 +104,27 @@ public final class SpiritClientFx {
 		}
 		for (int k = 0; k < Math.max(6, (int) (18 * q)); k++) {
 			spawn(level, ModParticles.SPARK_BLUE, fx.x() + rnd(1), fx.y() + rnd(0.6), fx.z() + rnd(1), 0, 0.05, 0);
+		}
+	}
+
+	/** Full potential learned: a spiral of the element's motes climbing around the avatar and a ring at their feet (scale: element 0-3). */
+	private static void fullPotential(ClientLevel level, Payloads.Fx fx, float q) {
+		ParticleOptions[] motes = {ModParticles.AIR_PUFF, ModParticles.SPRAY, ModParticles.FLAME, ModParticles.DUST};
+		ParticleOptions mote = motes[Math.clamp((int) fx.scale(), 0, 3)];
+		int n = Math.max(24, (int) (90 * q));
+		for (int k = 0; k < n; k++) {
+			double t = k / (double) n;
+			double a = t * Math.PI * 8;
+			double r = 1.3 - t * 0.7;
+			spawn(level, mote, fx.x() + Math.cos(a) * r, fx.y() + t * 3.2, fx.z() + Math.sin(a) * r, -Math.sin(a) * 0.05, 0.06, Math.cos(a) * 0.05);
+		}
+		for (int k = 0; k < Math.max(16, (int) (40 * q)); k++) {
+			double a = k / 40.0 * Math.PI * 2;
+			spawn(level, ModParticles.SPARK_BLUE, fx.x() + Math.cos(a) * 1.6, fx.y() + 0.1, fx.z() + Math.sin(a) * 1.6, Math.cos(a) * 0.08, 0.01,
+					Math.sin(a) * 0.08);
+		}
+		for (int k = 0; k < Math.max(6, (int) (16 * q)); k++) {
+			spawn(level, ParticleTypes.END_ROD, fx.x() + rnd(0.4), fx.y() + 0.5 + RANDOM.nextDouble() * 2.5, fx.z() + rnd(0.4), 0, 0.05, 0);
 		}
 	}
 }

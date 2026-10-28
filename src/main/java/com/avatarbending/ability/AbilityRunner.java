@@ -146,12 +146,14 @@ public final class AbilityRunner {
 					tryStart(b, Abilities.STAFF_SLASH);
 					return;
 				}
-				if (!sub && slot == 0 && AvatarMoves.active(b)) {
-					// in the Avatar State the base slot is one state move, tap or hold (decision 109)
+				if (!sub && slot == 0) {
+					// in the Avatar State the base slot is one state move, tap or hold (decision 109), once its element's
+					// full potential is learned (decision 115)
 					AbilityDef[] base = baseAbilities(b);
-					pressSlot(b, s, AvatarMoves.replacement(base[0] != null ? base[0] : base[1]), sneaking);
-				} else if (!sub && slot == 0) pressBase(b, s);
-				else pressSlot(b, s, AvatarMoves.resolve(b, slotAbility(b, sub, slot)), sneaking);
+					AbilityDef move = AvatarMoves.active(b) ? AvatarMoves.resolve(b, base[0] != null ? base[0] : base[1]) : null;
+					if (move != null && Abilities.isAvatarMove(move)) pressSlot(b, s, move, sneaking);
+					else pressBase(b, s);
+				} else pressSlot(b, s, AvatarMoves.resolve(b, slotAbility(b, sub, slot)), sneaking);
 			}
 			case RIGHT_RELEASE -> releaseRight(b, s);
 			case LEFT_PRESS, LEFT_RELEASE -> {

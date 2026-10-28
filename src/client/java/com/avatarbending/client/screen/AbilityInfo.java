@@ -82,7 +82,11 @@ final class AbilityInfo {
 	static Status status(BenderData d, AbilityDef def) {
 		if (def == Abilities.AVATAR_STATE) return avatarState(d);
 		if (def.isPassive()) return new Status(Component.translatable("screen.avatarbending.status.always"), Ui.TEXT_GOOD);
-		if (def.isSub()) return new Status(Component.translatable("screen.avatarbending.status.scroll"), Ui.TEXT_GOOD);
+		if (Abilities.isAvatarMove(def)) return fullPotential(d, def);
+		if (def.isSub()) {
+			if (d.hasSub(def.sub())) return new Status(Component.translatable("screen.avatarbending.status.scroll"), Ui.TEXT_GOOD);
+			return subHowTo(d, def.sub());
+		}
 		if (d.isUnlocked(def.id())) {
 			boolean inBar = d.layout().contains(def.id());
 			return new Status(Component.translatable(inBar ? "screen.avatarbending.status.in_hotbar"
@@ -90,6 +94,29 @@ final class AbilityInfo {
 		}
 		double t = Progression.threshold(def.element(), def.number());
 		return new Status(Component.translatable("screen.avatarbending.status.needs", fmt(t - d.exp()), fmt(t)), Ui.TEXT_BAD);
+	}
+
+	/** An Avatar State move (decision 115): learned with its element's full potential (and its sub-element), never with exp. */
+	private static Status fullPotential(BenderData d, AbilityDef move) {
+		com.avatarbending.bender.SubElement sub = TreeTab.moveSub(move);
+		if (sub != null && !d.hasSub(sub)) return subHowTo(d, sub);
+		if (d.hasFullPotential(move.element())) {
+			return new Status(Component.translatable("screen.avatarbending.status.potential_learned"), Ui.TEXT_GOOD);
+		}
+		return new Status(Component.translatable("screen.avatarbending.status.potential_where." + move.element().id()), Ui.TEXT_BAD);
+	}
+
+	/** Where a sub-element is learned; for the avatar's lightning, how far along Iroh's requirements they are. */
+	private static Status subHowTo(BenderData d, com.avatarbending.bender.SubElement sub) {
+		if (sub == com.avatarbending.bender.SubElement.LIGHTNING && d.element() == Element.AVATAR) {
+			var c = com.avatarbending.config.BendingConfig.get().section("npc.characters.iroh");
+			return new Status(Component.translatable("screen.avatarbending.status.sub_where.lightning_avatar",
+					Math.min(Progression.avatarFireAbilities(d), c.i("avatarLightningFireAbilities")), c.i("avatarLightningFireAbilities"),
+					Math.min((int) d.stat(Progression.SOLDIERS_DEFEATED), c.i("avatarLightningSoldiers")), c.i("avatarLightningSoldiers")),
+					Ui.TEXT_BAD);
+		}
+		String who = d.element() == Element.AVATAR ? "_avatar" : "";
+		return new Status(Component.translatable("screen.avatarbending.status.sub_where." + sub.id() + who), Ui.TEXT_BAD);
 	}
 
 	/** The last exp milestone at or below the current total (start of the exp bar). */
