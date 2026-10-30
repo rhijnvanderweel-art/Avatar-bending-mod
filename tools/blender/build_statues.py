@@ -932,13 +932,12 @@ def lhamo() -> K.Statue:
     s = K.Statue("lhamo", "air")
     plinth(s, "air")
     cloud = dict(kind="cloud")
-    above = lambda x, y, z: y >= 0  # noqa: E731
-    ellipsoid(s, (0, 12, 0), (32, 14, 28), cloud, cut=above, step=4)
-    ellipsoid(s, (-20, 22, 10), (14, 12, 14), cloud, step=4)
-    ellipsoid(s, (20, 21, -8), (15, 12, 15), cloud, step=4)
-    ellipsoid(s, (8, 28, 16), (15, 11, 13), cloud, step=4)
-    ellipsoid(s, (-12, 30, -12), (16, 11, 14), cloud, step=4)
-    ellipsoid(s, (0, 36, 2), (22, 10, 20), cloud, step=4)
+    # the cloud in rounded tiers, puffs overlapping round a core, narrowing to the seat
+    rounded(s, (-30, 0, -28), (30, 12, 28), 12, cloud, step=2)
+    for lo, hi in (((-34, 6, -8), (-8, 22, 24)), ((6, 4, -26), (34, 20, 4)), ((-16, 14, -28), (12, 30, -4)),
+                   ((-2, 12, 6), (28, 28, 30)), ((-28, 20, -18), (-2, 34, 8)), ((4, 22, -12), (28, 36, 14))):
+        rounded(s, lo, hi, 8, cloud, step=2)
+    rounded(s, (-24, 32, -18), (24, 44, 20), 10, cloud, step=2)
     robe = cloth(5.6, sp=6, amp=1.0)
     shawl = cloth(4.2, sp=7, amp=1.1)
     hair = dict(kind="hair", tone=3.2)
@@ -1739,7 +1738,7 @@ def write_index(built) -> None:
         name, real, desc = META[sid]
         glow = STATUES[sid][2]
         out.append(dict(id=sid, element=STATUES[sid][1], name=name, real=real, description=desc,
-                        height=round(built[sid][2]["height"], 3), glow=glow))
+                        height=built[sid][2]["height"], glow=glow))
     INDEX.parent.mkdir(parents=True, exist_ok=True)
     INDEX.write_text(json.dumps(out, indent=1) + "\n")
 
