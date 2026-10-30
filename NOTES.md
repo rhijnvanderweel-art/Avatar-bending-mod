@@ -739,6 +739,41 @@ When CI fails, read the job log (CLAUDE.md explains how). The mod logs through t
 
 ---
 
+### 4.20 Round 8 systems (decision 115)
+
+- **Full potential** (`BenderData.hasFullPotential`, `AvatarMoves.learned/teach`): a giant move needs its element's
+  potential (sub-element moves: the parent element). Taught by `Sanctuary` (air), `AvatarSpirits` (Roku: fire, Kyoshi:
+  earth) and `SpiritTrade` (water, prefix `potential_` on the dialogue state).
+- **Avatar State power** (`AvatarMoves.cost/budget/spent`): `avatar.statePowerBudget` per state, then a burn-out; sub
+  moves have `power` 0 and long cooldowns.
+- **Hotbar schemes** (`PlayerSettings.HOTBAR_KEYS`, `client/input/Keys`, `FightingInput`, `MinecraftMixin`): every
+  key is a vanilla `KeyMapping`; in the keys scheme the number keys cast and their vanilla hotbar presses are drained.
+- **Beams and clashes** (`combat/Beams`, `BeamClash`, `ClashSimulator`; client `ClashRenderer`, `ClashFx`): each
+  beam ability calls `Beams.update` every tick with its segment; two opposing beams that meet start a clash (both
+  rooted, `progress` -1..1 pushed by `Payloads.ClashPush`, broadcast as `Payloads.Clash`); `Beams.clip` shortens a beam
+  to the meeting point; the end pierces the loser.
+- **Craters** (`world/Craters`): carved in a few ticks at `world.craters.blocksPerTick`, natural shape, debris as
+  falling blocks.
+- **Summoned moon** (client `SummonedMoonRenderer`, `SkyRendererMixin`, `LightmapExtractorMixin`, `FogRendererMixin`):
+  driven by the `sky.moon` burst from `CelestialEvents`.
+- **Sanctuary** (`block/Statue*`, `SanctuaryDoor*`, `DoorBarrierBlock`, `InvisibleBarrierBlock`, `world/sanctuary/
+  Statues`, `Sanctuary`; client `StatueRenderer`, `SanctuaryDoorRenderer`, `SanctuaryClientFx`): statues are Blender
+  box meshes (`models/mesh/statue_<mesh>.abm`, drawn at 4x) chosen by the block entity's `Statue` id; `Statues.near`
+  scans loaded chunks' block entities. Doors open for any airbending `BendingEffectEntity` in front of the doorway or a
+  click from inside, set `open` on both hinges and every barrier, and shut after `world.sanctuary.doorOpenTicks`.
+- **Spirits** (`spirit/AvatarSpirit`, `AvatarSpirits`; client `AvatarSpiritRenderer`): a mob sent only to avatars
+  (`broadcastToPlayer`), never saved; the dialogue reuses `SpiritDialogueScreen` (speakers 2 and 3).
+- **Structure modes** (`Part.Mode.SEA`, `SEABED`): islands at sea level with the sea filled under them; wrecks on the
+  median sea floor. The Roku temple is a separate structure in the Fire Temple's structure set (weighted).
+- **NPCs**: `NpcVariant.AIR_NOMAD`, `KYOSHI_WARRIOR` (`bends()` false: a vanilla `MeleeAttackGoal`, an iron sword);
+  every peaceful kind alerts its own kind. `BendersBlessing` (a `DamageReducer`), `BlessingLayer`, boss bars and the
+  second wind in `BenderNpc.boss`. Raids: `world/raid/FireNationRaid`, `item/RevengePotionItem`.
+- **Seismic sense** (`ability/earth/SeismicSense`; client `earth/SeismicClient`, `SeismicScreen`): gesture and choices
+  travel as `Payloads.PlayerSetting` (`seismic`, `seismic_off`), the felt entity ids come back as
+  `Payloads.SeismicTargets`; hidden kinds and players are stats `seismic_off.<type:id|player:uuid>`.
+- **Possession on mobs** (client `PossessedBodies`, `ItemEntityMixin`): the body's render state is pinned to its
+  bloodbender every frame; first person draws the body's humanoid arm.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:

@@ -738,3 +738,56 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - None.
+
+## Requests round 8 (the big update)
+
+**Done** (decision 115)
+
+- **Water**: outside deserts, badlands and the Nether, water can be pulled out of the air anywhere within reach, even through walls. Animals killed by fire bending drop cooked meat.
+- **Avatar State**: each state has three powers (pips) for the giant moves, then a 40-second burn-out that ends when you leave the state; Blood Frenzy, Moon Call and Sky Splitter cost no power but have long cooldowns. Ocean's Wrath now rises about ten blocks in front of you, 200 high and 130 wide. Blood Frenzy reaches 128 blocks and turns everything on the victim, the Ender Dragon, the Wither and the Warden too.
+- **Full potential**: every giant move needs its element's full potential, learned once: air in the sanctuary under an air temple, fire from Roku's spirit at sunset, earth from Kyoshi's spirit at midnight, water from Tui and La. The skill tree has pages for the sub-bending and full-potential moves (information only).
+- **Avatar lightning**: an Avatar learns lightning from Iroh like anyone, once they have at least two fire abilities and have defeated ten Fire Nation soldiers.
+- **Full power alert**: a toast, a sound and glowing slots when the full moon or high noon empowers your bending. **Blue fire**: a notice when your fire turns blue, a permanent way to refuse it in the settings, and the achievement *Ungrateful with a Blessing*. Three new achievements (27 in all).
+- **Hotbar**: after choosing your element you choose a scheme: number keys 1-7 cast abilities (click abilities need an empty hand) and the mouse wheel moves through the item hotbar, now drawn on the left with the vanilla look; or the old scroll scheme. All keys are vanilla key mappings in Options → Controls.
+- **Icons**: 32x32, livelier colours; water symbols turn dark blue at full moon.
+- **Inferno Blast at noon**: starts small at your hands and spreads into a huge blast; it drains your whole stamina bar at once but can be held the full 10 seconds.
+- **Air Scooter**: really driven now: it gathers speed, boosts while sprinting, brakes and reverses, carves tighter turns when slow, rides up walls, skims water, and the view widens with speed.
+- **Water Cannon** (water 8): a held beam of water. **Beam clashes**: when two opposing beams (Gale Cannon, Inferno Blast, Water Cannon) meet, both benders are held in a side view and mash the jump key; the beams' lengths follow the struggle, and the winner's beam blasts through the loser. `/bending creative clash <air|fire|water> [normal|full] [normal|full]` practises against a dummy.
+- **Water Whip** comes from your casting hand; under the full moon it becomes two water tentacles with a four-hit combo (slap, slap, slam, spin), animated in Blender.
+- **Craters** from the giant moves are blasted out at once and look natural (an uneven rim, a rough floor, rubble and scorched lining, a ring of thrown-out earth, flying chunks). Phoenix Dive is flown from behind and further out, explodes much bigger, and its sky beam stays longer. Comet Fall hits far harder and wider, and its meteor is a Blender rock with molten cracks and a flame mantle (no rings).
+- **Earthen Moon**: forms in 10 seconds (was 25), tears up far more blocks, and is shot as a Blender cutscene.
+- **Moon Call**: no rings: the moon you call swells far too big, slowly turns, throbs like a heart (everyone in the world hears the heartbeat), cracks red and bleeds a red halo; the normal moon is gone meanwhile, the night is lit up, the night fog turns red and water leaps up towards it; the ground trembles when you call it.
+- **Air temples** on the mountains: a temple on a peak with an Air Nomad village, the holy cave, and behind 12-block wooden doors that only the wind opens (they shut after 10 seconds, and open from inside with a click) the sanctuary: a huge room with sixteen Avatar statues in four sections (air, water, fire, earth). Read every air statue's plaque as the Avatar: the statues' eyes light, wind bursts out of them, everyone in the room blacks out for 5 seconds, and you learn air's full potential. The room cannot be mined into.
+- **Fire Temples**: 3 in 10 have an upper floor with a statue of Roku with a red gem on his brow; at sunset the sun through the window lights the gem and Roku's spirit steps out (only avatars see him) to teach fire's full potential.
+- **Kyoshi Island**: an island in the ocean with a village, a dojo, a harbour, Kyoshi Warriors and a ten-block statue of Kyoshi on a pedestal; at midnight her spirit appears there for an avatar and teaches earth's full potential.
+- **Wrecked Fire Nation ships** (rare): black metal hulls on the sea floor or a beach, cabins with chests, and a treasure room with two chests holding treasure maps to the mod's places.
+- **Statues and doors** modelled in Blender in Minecraft style (box models with pixel-art stone and wood).
+- **NPCs**: peaceful Air Nomads (airbenders) and neutral Kyoshi Warriors (they fight with blades, not bending), who stand together if one is attacked; much more detailed fire NPC skins.
+- **Bosses**: Hama and Iroh have a boss bar while they fight and a second wind below half health.
+- **The benders' blessing**: NPC benders block 80 % of non-bending damage from players (bosses 85 %), so they cannot just be crit to death. The necklace is hidden on them unless shown with `/bending blessing <targets> true`; players can only get it by command (`/give @s avatarbending:benders_blessing`), and carried it protects them the same way.
+- **Fire Nation raids**: a soldier defeated by bending sometimes (5 %) drops the Fire Nation revenge potion. Drink it among the Air Nomads or on Kyoshi Island: three waves of soldiers attack, the villagers fight back, and when the raid is beaten everyone who fought gets a lot of bending exp and maps to Hama's village, Iroh's tea camp and the other sanctuary (Kyoshi Island after an air temple raid, an air temple after a Kyoshi Island raid).
+- **Seismic sense** (earthbenders and the Avatar): tap sneak, then hold it: a green ring sweeps out over the ground and every creature standing on the ground within 32 blocks is outlined in green with its name, for you only. Crouch and press the up arrow to choose which players and kinds of creature it shows; hidden players stay hidden when they come back.
+- **Puppet Master on mobs**: the mob moves exactly with you now (no delay, no sliding while you stand still), your hand in first person is the mob's arm, the body picks nothing up and nothing drops when you let go. Possessing someone never gives you their commands.
+- **Wind staff**: while gliding you hold the glider over your head with both hands (a new Minecraft-style glider).
+- **Impact sounds**: heavy impact layers under every strong hit (air, fire, water, earth, lightning).
+- **Creative commands**: `/bending creative sub <lightning|blood> <on>`, `xp <amount>`, `fullpotential <element|all> <on>`, `clash …`.
+
+**Animations**: new: `water/water_cannon_*` (charge, release, fire, end), `water/tentacle_combo_1`-`4` and `water/tentacle_loop` (made in Blender), the arms holding the glider while gliding (a pose set in code). Changed: the Water Cannon charge pose (arms no longer cross). All implemented, not visually verified.
+
+**Sounds**: new: the full-power and blue fire toasts, the full-potential lesson, the water cannon (charge, fire, hit), beam clashes (start, loop, end), tentacles (swing, slap, sweep), the moon's heartbeat, the sanctuary doors (open, close), reading a plaque, the statues waking, the blackout, a spirit appearing and fading, Roku's gem, the boss second wind, the Air Nomads' and Kyoshi Warriors' voices, the war horn and the raid victory, seismic sense, five heavy impact layers. All implemented, not heard.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen or heard in the game yet: implemented, not visually verified / not heard.
+- Statues, doors, the glider and the comet were checked only in Blender's renders; their size and position in the game (the doors' swing, the glider in the hands, `items.windStaff.gliderForward`/`gliderUp`) may need tuning.
+- The sanctuary trial's progress is kept until you leave the server, not saved.
+- Fire Nation raids are not saved: a server restart ends a running raid (the soldiers stay).
+- Seismic sense shows creatures standing on the ground only (by design: it is felt through the earth); flying and swimming creatures are not felt.
+- Puppet Master: creatures without humanoid arms (cows, creepers...) show no hand at all in first person.
+- Roku's sunbeam is a line of light motes from the statue's window side, not a rendered beam.
+
+**Deviations**
+
+- The statues are Blender box models drawn by an indestructible statue block on a pedestal, with invisible indestructible blocks for their bodies, rather than statues built from blocks: built from blocks at that size they could not look good (decision 115).
+- Kyoshi Warriors are not benders (as in the show): they fight with an iron blade as their war fan.
+- The Kyoshi Island statue is the size the owner asked for (about ten blocks), so it is smaller than the sanctuary's room-sized figures would suggest.

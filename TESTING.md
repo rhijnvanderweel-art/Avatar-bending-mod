@@ -655,3 +655,51 @@ Setup: `/element @s avatar`, `/max @s`, fighting mode on, `/bending creative ava
 
 - `avatar/phoenix_cast` and `avatar/phoenix_end` on A's body, seen by B.
 
+
+## Requests round 8 (the big update)
+
+Setup: creative world with cheats. Most checks: `/element @s avatar`, `/max @s`, fighting mode on, `/bending creative avatarstate true`. Find places with `/locate structure avatarbending:air_temple` (also `fire_temple_roku`, `kyoshi_island`, `fn_wreck`) and `/tp`.
+
+- [ ] **Hotbar scheme**: with a new player, choose an element: the scheme screen asks *keys* or *scroll*. Keys: 1-7 cast (a click ability only with an empty hand), the mouse wheel moves the item hotbar on the left (vanilla look). Options → Controls lists every bending key; rebind one and use it.
+- [ ] **Water from the air**: in a plains biome, far from water, water abilities work (through a wall too); in a desert and the Nether they don't without a waterskin.
+- [ ] **Full potential**: as a fresh avatar, every giant move is refused with "needs the full potential"; `/bending creative fullpotential all true` unlocks them; the skill tree shows the sub-bending and full-potential pages.
+- [ ] **Avatar State power**: three giant moves, then burn-out for 40 s; leave the state: the burn-out ends; Moon Call / Blood Frenzy / Sky Splitter don't use power.
+- [ ] **Inferno Blast at noon** (`/time set 6000`): a narrow start spreading into a huge cone; stamina drops to zero at once, the blast still lasts 10 s while held.
+- [ ] **Air Scooter**: speeds up, sprint boosts, back brakes and reverses, turns tighter when slow, rides up a wall, skims water.
+- [ ] **Water Cannon** (water 8): hold to charge and fire a beam. **Beam clash**: `/bending creative clash fire`: both held, side view, mash Space, beams follow, the winner blasts through; try `clash water full normal` at full moon.
+- [ ] **Full-moon Water Whip** (`/time set 18000` on a full moon or Moon Call): two tentacles, four clicks: slap, slap, slam, spin.
+- [ ] **Craters**: Phoenix Dive and Comet Fall leave instant craters with uneven rims, rubble, a raised ring and flying chunks; the phoenix is flown from behind; its sky beam stays a few seconds.
+- [ ] **Comet Fall**: a dark rock with glowing cracks and flames, no rings.
+- [ ] **Earthen Moon**: a cutscene of about 10 s (stomp, rock rising into the moon, circling far out, looking up past your arms at the moon), then throw.
+- [ ] **Moon Call** at night: the moon appears small and swells huge, turns slowly, throbs (heartbeat sound), cracks red with a red glow; the normal moon is gone; the night is much brighter; the fog reddish; water drops leap up from ponds; calling again shrinks it away.
+- [ ] **Air temple**: the village with Air Nomads (right click one: a line), the cave entrance, the long passage, the great doors: a right click from outside says only wind opens them; an air blast at them opens them (they swing in), they shut after 10 s (not on someone in the doorway); from inside a right click opens them. Try to mine the sanctuary walls, floor and ceiling: impossible.
+- [ ] **Sanctuary**: sixteen statues in four coloured sections; right click each pedestal: name and story in chat. As an avatar without air's potential (`/bending creative fullpotential air false`), read the four air plaques: "x of 4" each time; at the fourth the air statues' eyes glow, wind bursts out, the screen goes black for 5 s, then "full potential of air".
+- [ ] **Roku**: in a `fire_temple_roku` (upper floor), as an avatar without fire's potential, stand near the statue at sunset (`/time set 12000`): the gem glows with a sunbeam, Roku's spirit steps out; right click: his dialogue, fire's potential learned, he fades.
+- [ ] **Kyoshi Island**: the village, warriors (they fight with blades if attacked, and stand together), the statue on its pedestal (read the plaque). At midnight (`/time set 18000`) as an avatar without earth's potential: Kyoshi appears, talk to her, earth's potential.
+- [ ] **Fire Nation wreck**: black hull on the sea floor or a beach, cabin chests, the treasure room's two chests with a treasure map to one of the mod's places.
+- [ ] **Bosses**: fight Hama and Iroh: a boss bar; below half health a burst, a line and they get faster and tougher.
+- [ ] **Blessing**: hit an NPC bender with a sword: very little damage; bending: full damage. `/bending blessing @e[type=avatarbending:fire_bender,limit=1,sort=nearest] true`: the necklace shows on its chest. `/give @s avatarbending:benders_blessing`: a second player's sword hits you for 80 % less.
+- [ ] **Raid**: `/give @s avatarbending:fire_nation_revenge_potion`, drink it outside: nothing happens, the bottle stays. Drink it among the Air Nomads: war horn, boss bar, three waves of soldiers, the nomads fight them; beat all three: exp and three maps (Hama's village, Iroh's camp, Kyoshi Island). On Kyoshi Island the third map leads to an air temple.
+- [ ] **Seismic sense** (as an earthbender): tap sneak, then hold: a green ring sweeps out, creatures on the ground are outlined green with names (through walls), birds and swimmers are not; let go: gone. Crouch + up arrow: the list of players and creatures; hide zombies: they are no longer outlined.
+- [ ] **Puppet Master on a zombie** (bloodbending, full moon): it moves exactly with you, no sliding when you stand still; in first person you see the zombie's arm; walk over items: not picked up; let go: nothing drops.
+- [ ] **Wind staff gliding**: both arms up holding the glider above your head; F5 to see it.
+- [ ] **Impact sounds**: Gust, Boulder Throw, Fireball, Lightning, Water Whip hits all have a heavy thump under them.
+
+**2 players**
+
+- [ ] B sees A's Moon Call moon the same (and hears the heartbeat), B's night is brighter too.
+- [ ] B (not an avatar) never sees Roku's or Kyoshi's spirit while A (an avatar) talks to it.
+- [ ] B stands in the sanctuary while A wakes the air statues: B blacks out too.
+- [ ] B sees A's sanctuary doors swing open and shut.
+- [ ] A's seismic sense outlines B for A only; B sees nothing; A hides B in the list, B leaves and rejoins: still hidden.
+- [ ] B watches A possess a zombie: the zombie moves smoothly with A, no lag.
+- [ ] A and B in a beam clash with each other (A Gale Cannon, B Inferno Blast facing each other): both get the side view and meter.
+- [ ] Both fight a Fire Nation raid: both get the rewards; B sees the boss bar.
+- [ ] B sees A gliding with the glider held over the head.
+
+**Animation review**
+
+- `water/water_cannon_charge`, `_release`, `_fire`, `_end`: the cupped hands and the push (arms must not cross).
+- `water/tentacle_combo_1`-`4` and `water/tentacle_loop`: the slaps, the slam and the spin read well, the tentacles leave from the hands.
+- The arms holding the glider while gliding.
+- The spirits of Roku and Kyoshi: floating, see-through, facing you.
