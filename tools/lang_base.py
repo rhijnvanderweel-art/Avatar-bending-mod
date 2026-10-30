@@ -549,18 +549,40 @@ for key, text in [
         ("creative.fullpotential.true", "%s learned the full potential of %s"),
         ("creative.fullpotential.false", "%s no longer knows the full potential of %s"),
         ("creative.fullpotential.all", "all four elements"),
+        ("blessing.true", "The benders' blessing now shows on %s NPC benders"),
+        ("blessing.false", "The benders' blessing is now hidden on %s NPC benders"),
+        ("blessing.none", "None of those are NPC benders"),
         ("creative.fullpotential.unknown", "Unknown element: use air, water, fire, earth or all"),
         ("creative.fullpotential.not_avatar", "%s is not the avatar: only the avatar has a full potential"),
 ]:
     L["command.avatarbending." + key] = text
 
 # ------------------------------------------------------------------ Hama, Iroh and the Water Tribe (requests round 2)
-for ent, name in [("hama", "Hama"), ("iroh", "Iroh"), ("water_tribe_bender", "Water Tribe Bender")]:
+for ent, name in [("hama", "Hama"), ("iroh", "Iroh"), ("water_tribe_bender", "Water Tribe Bender"), ("air_nomad", "Air Nomad"),
+                  ("kyoshi_warrior", "Kyoshi Warrior")]:
     L["entity.avatarbending." + ent] = name
     L["item.avatarbending." + ent + "_spawn_egg"] = name + " Spawn Egg"
 L["block.avatarbending.hamas_chest"] = "Hama's Locked Chest"
 L["block.avatarbending.sun_lens"] = "Sun Lens"
 L["item.avatarbending.hamas_key"] = "Hama's Key"
+L["item.avatarbending.benders_blessing"] = "Benders' Blessing"
+L["item.avatarbending.fire_nation_revenge_potion"] = "Fire Nation Revenge Potion"
+for sid, name in [("hamas_village", "Hama's Village"), ("irohs_tea_camp", "Iroh's Tea Camp"), ("air_temple", "an Air Temple"),
+                  ("kyoshi_island", "Kyoshi Island")]:
+    L["item.avatarbending.map_to." + sid] = "Map to " + name
+L["raid.avatarbending.title"] = "Fire Nation Raid"
+L["raid.avatarbending.wave"] = "Fire Nation Raid: wave %s of %s"
+for key, text in [
+        ("raid.wrong_place", "Nothing happens. This potion only works among the Air Nomads or on Kyoshi Island."),
+        ("raid.already", "The Fire Nation is already raiding this place."),
+        ("raid.start", "War drums on the horizon. The Fire Nation has come for revenge!"),
+        ("raid.wave", "Wave %s of %s: the soldiers are coming!"),
+        ("raid.cleared", "Wave %s is beaten. Get ready for the next one."),
+        ("raid.won", "The raid is over. The Fire Nation is beaten back!"),
+        ("raid.reward", "You fought for them: %s bending exp, and maps to places the soldiers spoke of."),
+        ("raid.withdrawn", "The Fire Nation withdraws from the raid."),
+]:
+    L["message.avatarbending." + key] = text
 L["message.avatarbending.hamas_chest.locked"] = "It's locked. Whoever owns this chest keeps the key close."
 L["message.avatarbending.hamas_chest.unlocked"] = "The old lock gives way."
 L["chat.avatarbending.npc_says"] = "<%s> %s"
@@ -611,11 +633,23 @@ for key, text in [
         ("hama.notice", "Another one, sniffing around an old woman's house... You should have stayed in the village."),
         ("hama.low", "No! I will never be locked away again!"),
         ("hama.defeated", "Take the key, then... You will never understand what they took from me."),
+        ("hama.enraged", "You think you have beaten me? I have waited my whole life for a fight like this!"),
+        ("iroh.enraged", "Enough. I had hoped it would not come to this."),
         ("iroh.notice_evil", "I have heard what you have done. I am sorry, but I cannot let you walk away from here."),
         ("iroh.defend", "There is no need for this! ...But if you insist, I will answer."),
         ("iroh.low", "I am getting far too old for this."),
         ("iroh.defeated", "Perhaps... the tea... will have to wait."),
         ("tribe.defend", "You dare attack us in our own city? Benders, to me!"),
+        ("air_nomad.defend", "We do not seek a fight, but we will not let you harm the temple. Brothers, sisters!"),
+        ("air_nomad.greet_0", "Welcome, friend. The wind brought you here for a reason."),
+        ("air_nomad.greet_1", "Have you eaten? There are fruit pies in the kitchen, and nobody counts them."),
+        ("air_nomad.greet_2", "The elders say the old cave under the mountain only opens to the wind."),
+        ("air_nomad.greet_3", "Detach yourself from your worries. They are heavy, and you cannot fly with heavy things."),
+        ("kyoshi_warrior.defend", "You picked the wrong island. Warriors, fans up!"),
+        ("kyoshi_warrior.greet_0", "Welcome to Kyoshi Island. Behave, and you will leave in one piece."),
+        ("kyoshi_warrior.greet_1", "We train every morning. Strength without discipline is just noise."),
+        ("kyoshi_warrior.greet_2", "They say Avatar Kyoshi walks by her statue at midnight. I have never stayed up to see."),
+        ("kyoshi_warrior.greet_3", "Our fans are not for cooling off, if that is what you were thinking."),
         ("tribe.greet_0", "The moon watches over our city. Welcome, traveller."),
         ("tribe.greet_1", "Mind the ice by the canal, it gets slippery at night."),
         ("tribe.greet_2", "Have you seen the oasis in the palace? Tui and La swim there, always circling."),

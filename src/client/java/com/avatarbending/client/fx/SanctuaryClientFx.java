@@ -20,6 +20,7 @@ import com.avatarbending.registry.ModParticles;
  * The client side of the sanctuary and of the spirits of past Avatars (decision 115): the wind bursting from the air
  * statues when they wake, the blackout that follows (the screen goes black, holds, and slowly comes back), the beam
  * of the setting sun on Roku's gem, the mist Kyoshi rises from, and the glow in which the spirits appear and fade.
+ * Also the burst when a boss (Hama, Iroh) gets its second wind.
  */
 public final class SanctuaryClientFx {
 	private static final Random RANDOM = new Random();
@@ -42,6 +43,16 @@ public final class SanctuaryClientFx {
 		FxPlayer.register("spirit.kyoshi_mist", SanctuaryClientFx::mist);
 		FxPlayer.register("spirit.avatar_appear", (level, fx, q) -> glow(level, fx, q, true));
 		FxPlayer.register("spirit.avatar_fade", (level, fx, q) -> glow(level, fx, q, false));
+		FxPlayer.register("npc.boss_enrage", SanctuaryClientFx::enrage);
+	}
+
+	/** Hama or Iroh gets a second wind: a ring of sparks and smoke bursting out round them. */
+	private static void enrage(ClientLevel level, Payloads.Fx fx, float q) {
+		for (int k = 0; k < 48; k++) {
+			double a = k / 48.0 * Math.PI * 2;
+			AirClientFx.spawn(level, k % 2 == 0 ? ModParticles.SPARK : ModParticles.SMOKE, fx.x(), fx.y(), fx.z(), Math.cos(a) * 0.35, 0.05,
+					Math.sin(a) * 0.35);
+		}
 	}
 
 	private static double r1(double s) {

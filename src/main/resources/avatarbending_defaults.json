@@ -141,6 +141,22 @@
       "burstTicks": 40,
       "blackoutRadius": 48.0,
       "blackoutTicks": 100
+    },
+    "raid": {
+      "_comment": "Fire Nation raids (decision 115). A soldier defeated by bending drops the revenge potion with potionDropChance. Drunk within checkRadius of Air Nomads or Kyoshi Warriors it starts a raid: waves waves of baseSoldiers + soldiersPerWave per wave after the first, coming from spawnDistance away, waveDelayTicks apart; the raid area is radius around the defenders, who attack soldiers within fightRange. Every player who stood in the area gets rewardExp bending exp and maps (searching mapSearchChunks) to Hama's village, Iroh's tea camp and the other of air temple / Kyoshi Island. It ends without reward after abandonTicks with no player around or maxTicks in all.",
+      "potionDropChance": 0.05,
+      "checkRadius": 48.0,
+      "radius": 64.0,
+      "waves": 3,
+      "baseSoldiers": 4,
+      "soldiersPerWave": 2,
+      "spawnDistance": 40.0,
+      "waveDelayTicks": 200,
+      "fightRange": 32.0,
+      "rewardExp": 600.0,
+      "mapSearchChunks": 100,
+      "abandonTicks": 1200,
+      "maxTicks": 24000
     }
   },
   "water": {
@@ -214,7 +230,9 @@
       "soldier": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers"],
       "hama": ["water.water_whip", "water.crashing_wave", "water.tide_shield", "blood.puppet_master", "blood.disarm"],
       "iroh": ["fire.fireball", "fire.flame_stream", "fire.fire_daggers", "fire.flame_guard", "lightning.lightning_strike"],
-      "tribe": ["water.tide_shield", "water.water_whip", "water.crashing_wave"]
+      "tribe": ["water.tide_shield", "water.water_whip", "water.crashing_wave"],
+      "air_nomad": ["air.gust", "air.vortex_beam", "air.gale_slash"],
+      "kyoshi_warrior": []
     },
     "spawnWeight": {
       "air": 3,
@@ -255,12 +273,39 @@
         "noticeRange": 20.0,
         "homeRadius": 24,
         "xp": 8
+      },
+      "air_nomad": {
+        "health": 26.0,
+        "damageMultiplier": 0.5,
+        "noticeRange": 20.0,
+        "homeRadius": 28,
+        "xp": 8
+      },
+      "kyoshi_warrior": {
+        "health": 34.0,
+        "damageMultiplier": 0.8,
+        "noticeRange": 20.0,
+        "homeRadius": 28,
+        "xp": 10
       }
     },
     "_comment_speech": "speechRange: players within this distance read what Hama, Iroh and the tribe say. bloodBurnOutScale: NPC bloodbenders (Hama) are burned out for this share of the normal time. puppetTicks: how long an NPC bloodbender (Hama) holds her puppet.",
     "puppetTicks": 70,
     "_comment_bendingKill": "An NPC bender only drops exp and items (Hama's key, Iroh's scroll) when bending defeats it: a bending hit, or a fall, lava or the void within bendingKillWindowTicks of one. Weapons and arrows drop nothing.",
-    "bendingKillWindowTicks": 100
+    "bendingKillWindowTicks": 100,
+    "blessing": {
+      "_comment": "The benders' blessing (decision 115): the share of a player's non-bending damage (weapons, arrows, fists) it turns aside: npcBlock for NPC benders and for players carrying the necklace, bossBlock for the bosses Hama and Iroh. Bending damage always gets through.",
+      "npcBlock": 0.8,
+      "bossBlock": 0.85
+    },
+    "boss": {
+      "_comment": "Hama and Iroh as bosses (decision 115): a boss bar for players within barRange while they fight; below enrageHealth of their health they get a second wind for enrageTicks (Speed and Resistance at the given amplifiers, 0 = level I).",
+      "barRange": 48.0,
+      "enrageHealth": 0.5,
+      "enrageTicks": 6000,
+      "enrageSpeed": 0,
+      "enrageResistance": 0
+    }
   },
   "spirit": {
     "meditationStartTicks": 20,

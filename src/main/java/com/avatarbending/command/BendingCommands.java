@@ -95,6 +95,9 @@ public final class BendingCommands {
 
 		d.register(Commands.literal("bending")
 				.requires(PermissionPredicates.require(AvatarBending.id("command.debug"), PermissionLevel.GAMEMASTERS))
+				// decision 115: show or hide the benders' blessing necklace on NPC benders
+				.then(Commands.literal("blessing").then(Commands.argument("targets", EntityArgument.entities())
+						.then(Commands.argument("visible", BoolArgumentType.bool()).executes(BendingCommands::blessing))))
 				// testing switches (decisions 108, 111): bend without stamina or cooldowns, or stay in the Avatar State
 				.then(Commands.literal("creative")
 						.then(testModeCommand("nostamina", TestModes.NO_STAMINA))
@@ -319,6 +322,22 @@ public final class BendingCommands {
 			done++;
 		}
 		return done;
+	}
+
+	/** Shows or hides the blessing necklace on the NPC benders among the targets. */
+	private static int blessing(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+		boolean visible = BoolArgumentType.getBool(c, "visible");
+		int n = 0;
+		for (net.minecraft.world.entity.Entity e : EntityArgument.getEntities(c, "targets")) {
+			if (e instanceof com.avatarbending.npc.BenderNpc npc) {
+				npc.setShowBlessing(visible);
+				n++;
+			}
+		}
+		int count = n;
+		if (count == 0) return fail(c, "blessing.none");
+		c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.blessing." + visible, count), true);
+		return count;
 	}
 
 	/** Starts a practice beam clash against a dummy bender of the given element ("full": noon or full-moon power). */

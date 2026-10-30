@@ -30,6 +30,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 	public static class State extends HumanoidRenderState {
 		NpcVariant variant = NpcVariant.FIRE;
 		int skin;
+		boolean blessing;
 	}
 
 	public NpcRenderer(EntityRendererProvider.Context context) {
@@ -42,6 +43,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 		addLayer(new DaggerLayer<>(this));
 		addLayer(new EarthLayers<>(this));
 		addLayer(new WaterLayers<>(this));
+		addLayer(new BlessingLayer(this));
 	}
 
 	@Override
@@ -54,6 +56,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 		super.extractRenderState(entity, state, partialTick);
 		state.variant = entity.variant();
 		state.skin = Math.floorMod(entity.skin(), entity.variant().skins());
+		state.blessing = entity.showBlessing();
 	}
 
 	@Override

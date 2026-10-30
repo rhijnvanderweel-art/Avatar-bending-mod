@@ -87,6 +87,7 @@ public final class ServerEvents {
 			com.avatarbending.world.CelestialEvents.clear();
 			com.avatarbending.world.sanctuary.Sanctuary.clear();
 			com.avatarbending.spirit.AvatarSpirits.clear();
+			com.avatarbending.world.raid.FireNationRaid.clear();
 			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
@@ -243,6 +244,7 @@ public final class ServerEvents {
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);
+		com.avatarbending.world.raid.FireNationRaid.tick(server);
 		Freezes.tick(server);
 		com.avatarbending.combat.Beams.tick(server);
 		BlockJobs.tick(server);

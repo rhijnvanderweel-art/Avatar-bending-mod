@@ -20,7 +20,14 @@ public enum NpcVariant {
 	/** Iroh, at his tea camp: fire and lightning; talks, or fights a player whose evil meter is high. */
 	IROH(Element.FIRE, SubElement.LIGHTNING, Kind.CHARACTER, 1),
 	/** The benders of the Northern Water Tribe: peaceful until someone attacks one of them. */
-	TRIBE(Element.WATER, null, Kind.PEACEFUL, 3);
+	TRIBE(Element.WATER, null, Kind.PEACEFUL, 3),
+	/** The Air Nomads of the air temples (decision 115): peaceful airbenders who stand together when attacked. */
+	AIR_NOMAD(Element.AIR, null, Kind.PEACEFUL, 3),
+	/**
+	 * The Kyoshi Warriors of Kyoshi Island (decision 115): neutral, and no benders: they fight with their war fans (an
+	 * iron blade in hand), close in, and stand together when one of them is attacked.
+	 */
+	KYOSHI_WARRIOR(Element.EARTH, null, Kind.PEACEFUL, 3);
 
 	public enum Kind {
 		/** Hunts players it notices; despawns like any monster. */
@@ -72,15 +79,25 @@ public enum NpcVariant {
 		return skins;
 	}
 
+	/** False for the Kyoshi Warriors, who fight hand to hand instead of bending. */
+	public boolean bends() {
+		return this != KYOSHI_WARRIOR;
+	}
+
+	/** Uses the slim player model (3-pixel arms). */
+	public boolean slim() {
+		return this == HAMA || this == KYOSHI_WARRIOR;
+	}
+
 	public String id() {
 		return name().toLowerCase(Locale.ROOT);
 	}
 
-	/** Entity type id: air_bender, ..., fire_nation_soldier, hama, iroh, water_tribe_bender. */
+	/** Entity type id: air_bender, ..., fire_nation_soldier, hama, iroh, water_tribe_bender, air_nomad, kyoshi_warrior. */
 	public String entityId() {
 		return switch (this) {
 			case SOLDIER -> "fire_nation_soldier";
-			case HAMA, IROH -> id();
+			case HAMA, IROH, AIR_NOMAD, KYOSHI_WARRIOR -> id();
 			case TRIBE -> "water_tribe_bender";
 			default -> id() + "_bender";
 		};

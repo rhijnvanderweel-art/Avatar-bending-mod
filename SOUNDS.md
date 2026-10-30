@@ -60,6 +60,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:block.statue_pedestal.read` | Reading a statue's plaque | 0.7 | 1 ± 0.05 | vanilla `block/tuff/step1`, vanilla `block/tuff/step2` | implemented, not heard |
 | `avatarbending:sanctuary.awaken` | The air Avatars wake in the sanctuary: eyes alight, wind bursting from the statues | 1 | 1 ± 0.05 | synth `sanctuary/awaken` | implemented, not heard |
 | `avatarbending:sanctuary.blackout` | Everyone in the sanctuary blacks out | 1 | 1 ± 0.05 | synth `sanctuary/blackout` | implemented, not heard |
+| `avatarbending:raid.horn` | A Fire Nation war horn: a raid or a new wave begins (heard far away) | 1 | 1 ± 0.05 | synth `raid/horn` | implemented, not heard |
+| `avatarbending:raid.victory` | A Fire Nation raid is beaten | 0.9 | 1 ± 0.05 | vanilla `ui/toast/challenge_complete`, vanilla `random/levelup` | implemented, not heard |
 
 ## Spirit
 
@@ -312,6 +314,9 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:npc.v_hit` | Vanilla layer: body hit | 0.6 | 1 ± 0.05 | vanilla `damage/hit1`, vanilla `damage/hit2`, vanilla `damage/hit3` | implemented, not heard |
 | `avatarbending:npc.hama.voice` | Hama says something (a chat line): a dry, low old woman's murmur | 0.9 | 1 ± 0.05 | synth `npc/hama_voice` | implemented, not heard |
 | `avatarbending:npc.iroh.voice` | Iroh says something (a chat line or dialogue): a warm low 'hm-hm' | 0.9 | 1 ± 0.05 | synth `npc/iroh_voice` | implemented, not heard |
+| `avatarbending:npc.boss_enrage` | Hama or Iroh gets a second wind halfway through the fight | 0.9 | 1 ± 0.05 | vanilla `mob/warden/sonic_charge1`, vanilla `mob/warden/sonic_charge2` | implemented, not heard |
+| `avatarbending:npc.air_nomad.voice` | An Air Nomad says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |
+| `avatarbending:npc.kyoshi_warrior.voice` | A Kyoshi Warrior says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |
 | `avatarbending:npc.tribe.voice` | A Water Tribe bender says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |
 | `avatarbending:npc.iroh.tea` | Iroh pours you a cup of tea | 0.8 | 1 ± 0.05 | synth `npc/tea_pour` | implemented, not heard |
 | `avatarbending:npc.iroh.gift` | Iroh hands over his lightning scroll | 0.9 | 1 ± 0.05 | synth `npc/scroll_gift` | implemented, not heard |

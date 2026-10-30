@@ -24,6 +24,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -62,6 +63,8 @@ import com.avatarbending.sound.ModSounds;
 public class BenderNpc extends Monster implements Benders.BenderProvider {
 	private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> BLUE_FIRE = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.BOOLEAN);
+	/** The benders' blessing necklace is drawn on it (off by default; decision 115). */
+	private static final EntityDataAccessor<Boolean> SHOW_BLESSING = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.BOOLEAN);
 
 	private final NpcVariant variant;
 	/**
@@ -83,6 +86,9 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		this.xpReward = variant.resident() ? character().i("xp") : BendingConfig.get().i("npc.xp");
 		addVariantGoals();
 		if (variant.resident()) setPersistenceRequired();
+		// a Kyoshi Warrior's war fan (decision 115)
+		if (!variant.bends()) setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+				new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
 	}
 
 	/** The variant's own settings ({@code npc.characters.<id>}); only for the characters and the tribe. */
@@ -105,6 +111,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		super.defineSynchedData(builder);
 		builder.define(SKIN, 0);
 		builder.define(BLUE_FIRE, false);
+		builder.define(SHOW_BLESSING, false);
 	}
 
 	/** The goals every NPC bender has (the variant is not known yet here, see the constructor). */
@@ -130,11 +137,13 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 
 			@Override
 			protected void alertOther(Mob mob, LivingEntity target) {
-				// the tribe stands together, nobody else joins in
-				if (mob instanceof BenderNpc other && other.variant == NpcVariant.TRIBE) super.alertOther(mob, target);
+				// a peaceful people stands together (the tribe, the nomads, the warriors), nobody else joins in
+				if (mob instanceof BenderNpc other && other.variant == variant) super.alertOther(mob, target);
 			}
 		};
-		if (variant == NpcVariant.TRIBE) retaliate.setAlertOthers();
+		if (variant.kind() == NpcVariant.Kind.PEACEFUL) retaliate.setAlertOthers();
+		// the Kyoshi Warriors fight with their fans instead of bending (decision 115)
+		if (!variant.bends()) this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true));
 		retaliate.setUnseenMemoryTicks(memory);
 		this.targetSelector.addGoal(1, retaliate);
 		switch (variant.kind()) {
@@ -214,6 +223,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		bender().runtime().expireCooldowns(level().getGameTime());
 		boolean fighting = getTarget() != null;
 		Benders.setPublic(this, Benders.publicState(this).withElement(variant.element(), blueFire()).withFighting(fighting));
+		if (variant.kind() == NpcVariant.Kind.CHARACTER) boss((ServerLevel) level());
 		if (fighting && !lowHealthSaid && variant.kind() == NpcVariant.Kind.CHARACTER && getHealth() < getMaxHealth() * 0.3f) {
 			lowHealthSaid = true;
 			say("low");
@@ -228,7 +238,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 			switch (variant) {
 				case HAMA -> say("notice");
 				case IROH -> say(target instanceof ServerPlayer p && EvilMeter.band(p) == EvilMeter.Band.EVIL ? "notice_evil" : "defend");
-				case TRIBE -> say("defend");
+				case TRIBE, AIR_NOMAD, KYOSHI_WARRIOR -> say("defend");
 				default -> {
 				}
 			}
@@ -246,7 +256,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 
 	@Override
 	protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-		if (hand != InteractionHand.MAIN_HAND || (variant != NpcVariant.IROH && variant != NpcVariant.TRIBE)) {
+		if (hand != InteractionHand.MAIN_HAND || (variant != NpcVariant.IROH && variant.kind() != NpcVariant.Kind.PEACEFUL)) {
 			return super.mobInteract(player, hand);
 		}
 		if (getTarget() != null) return InteractionResult.PASS;
@@ -256,14 +266,68 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 				else IrohDialogue.open(p, this);
 			} else {
 				getLookControl().setLookAt(p);
-				NpcSpeech.sayTo(p, this, "tribe.greet_" + getRandom().nextInt(4));
+				NpcSpeech.sayTo(p, this, variant.id() + ".greet_" + getRandom().nextInt(4));
 			}
 		}
 		return InteractionResult.SUCCESS;
 	}
 
+	// ------------------------------------------------------------------ the bosses (decision 115)
+
+	private net.minecraft.server.level.ServerBossEvent bossBar;
+	private boolean enraged;
+
+	/**
+	 * Hama and Iroh fight like bosses: a boss bar for the players near them while they fight, and below
+	 * {@code npc.boss.enrageHealth} of their health a second wind (faster, tougher, a line and a burst).
+	 */
+	private void boss(ServerLevel level) {
+		ConfigTree.Section c = BendingConfig.get().section("npc.boss");
+		if (bossBar == null) {
+			bossBar = new net.minecraft.server.level.ServerBossEvent(getUUID(), getDisplayName(), variant == NpcVariant.HAMA
+					? net.minecraft.world.BossEvent.BossBarColor.PURPLE : net.minecraft.world.BossEvent.BossBarColor.RED,
+					net.minecraft.world.BossEvent.BossBarOverlay.NOTCHED_10);
+		}
+		bossBar.setProgress(Math.max(0f, Math.min(1f, getHealth() / getMaxHealth())));
+		boolean fighting = getTarget() instanceof Player;
+		double r = c.d("barRange");
+		for (ServerPlayer p : level.players()) {
+			boolean show = fighting && p.distanceToSqr(this) < r * r;
+			boolean shown = bossBar.getPlayers().contains(p);
+			if (show && !shown) bossBar.addPlayer(p);
+			else if (!show && shown) bossBar.removePlayer(p);
+		}
+		if (!enraged && fighting && getHealth() < getMaxHealth() * c.f("enrageHealth")) {
+			enraged = true;
+			int ticks = c.i("enrageTicks");
+			addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, ticks, c.i("enrageSpeed")));
+			addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, ticks, c.i("enrageResistance")));
+			nextSpeech = 0;
+			say("enraged");
+			com.avatarbending.net.Fx.send(level, "npc.boss_enrage", position().add(0, 1, 0), net.minecraft.world.phys.Vec3.ZERO, 1f,
+					variant == NpcVariant.HAMA ? 0x8A1A3A : 0xFF7A1F);
+			com.avatarbending.sound.BendingSounds.play(this, "npc.boss_enrage");
+		}
+		if (!fighting && getHealth() >= getMaxHealth()) enraged = false;
+	}
+
+	@Override
+	public void remove(RemovalReason reason) {
+		if (bossBar != null) bossBar.removeAllPlayers();
+		super.remove(reason);
+	}
+
+	public boolean showBlessing() {
+		return this.entityData.get(SHOW_BLESSING);
+	}
+
+	public void setShowBlessing(boolean show) {
+		this.entityData.set(SHOW_BLESSING, show);
+	}
+
 	@Override
 	public void die(DamageSource source) {
+		if (bossBar != null) bossBar.removeAllPlayers();
 		if (level() instanceof ServerLevel && variant.kind() == NpcVariant.Kind.CHARACTER) {
 			nextSpeech = 0;
 			say("defeated");
@@ -300,6 +364,9 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		} else if (variant == NpcVariant.IROH && !scrollGiven) {
 			scrollGiven = true;
 			spawnAtLocation(level, new ItemStack(ModItems.LIGHTNING_SCROLL));
+		} else if (variant == NpcVariant.SOLDIER && getRandom().nextDouble() < BendingConfig.get().d("world.raid.potionDropChance")) {
+			// decision 115: the potion that calls a Fire Nation raid
+			spawnAtLocation(level, new ItemStack(ModItems.FIRE_NATION_REVENGE_POTION));
 		}
 	}
 
@@ -318,20 +385,20 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	/** The peaceful ones keep you up only while they are fighting you. */
 	@Override
 	public boolean isPreventingPlayerRest(ServerLevel level, Player player) {
-		if (variant == NpcVariant.IROH || variant == NpcVariant.TRIBE) return getTarget() == player;
+		if (variant == NpcVariant.IROH || variant.kind() == NpcVariant.Kind.PEACEFUL) return getTarget() == player;
 		return super.isPreventingPlayerRest(level, player);
 	}
 
 	/** Golems and other mobs leave Iroh and the tribe alone unless they are fighting. */
 	@Override
 	public boolean canBeSeenAsEnemy() {
-		if (variant == NpcVariant.IROH || variant == NpcVariant.TRIBE) return getTarget() != null && super.canBeSeenAsEnemy();
+		if (variant == NpcVariant.IROH || variant.kind() == NpcVariant.Kind.PEACEFUL) return getTarget() != null && super.canBeSeenAsEnemy();
 		return super.canBeSeenAsEnemy();
 	}
 
 	@Override
 	public SoundSource getSoundSource() {
-		return variant == NpcVariant.IROH || variant == NpcVariant.TRIBE ? SoundSource.NEUTRAL : super.getSoundSource();
+		return variant == NpcVariant.IROH || variant.kind() == NpcVariant.Kind.PEACEFUL ? SoundSource.NEUTRAL : super.getSoundSource();
 	}
 
 	/** Walks back home when there is nothing to fight and it is too far away. */
@@ -363,6 +430,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		output.putInt("Skin", skin());
 		output.putBoolean("BlueFire", blueFire());
 		output.putBoolean("ScrollGiven", scrollGiven);
+		output.putBoolean("ShowBlessing", showBlessing());
 		if (hasHome()) {
 			BlockPos home = getHomePosition();
 			output.putBoolean("HasAvatarHome", true);
@@ -378,6 +446,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		this.entityData.set(SKIN, Math.floorMod(input.getIntOr("Skin", 0), variant.skins()));
 		this.entityData.set(BLUE_FIRE, input.getBooleanOr("BlueFire", false));
 		this.scrollGiven = input.getBooleanOr("ScrollGiven", false);
+		this.entityData.set(SHOW_BLESSING, input.getBooleanOr("ShowBlessing", false));
 		if (variant.resident() && input.getBooleanOr("HasAvatarHome", false)) {
 			setHomeTo(new BlockPos(input.getIntOr("AvatarHomeX", 0), input.getIntOr("AvatarHomeY", 0), input.getIntOr("AvatarHomeZ", 0)),
 					character().i("homeRadius"));

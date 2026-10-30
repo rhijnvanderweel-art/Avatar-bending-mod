@@ -56,7 +56,7 @@ public final class Npcs {
 		for (NpcVariant v : NpcVariant.values()) {
 			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AvatarBending.id(v.entityId()));
 			// the characters and the tribe live in their structures: not monsters for the mob caps, and kept on Peaceful
-			MobCategory category = v == NpcVariant.IROH || v == NpcVariant.TRIBE ? MobCategory.CREATURE : MobCategory.MONSTER;
+			MobCategory category = v == NpcVariant.IROH || v.kind() == NpcVariant.Kind.PEACEFUL ? MobCategory.CREATURE : MobCategory.MONSTER;
 			EntityType.Builder<BenderNpc> builder = FabricEntityType.Builder.<BenderNpc>createMob((t, level) -> new BenderNpc(t, level, v),
 							category, b -> b
 									.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

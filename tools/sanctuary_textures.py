@@ -6,7 +6,8 @@ Round 8 art for the air temple sanctuary and the spirits of past Avatars (decisi
 - the blockstate, block model and item model files of the sanctuary blocks (the statue, its invisible body, the door
   hinge and the doorway barrier draw nothing as blocks: their models only name a particle texture);
 - the see-through, glowing skins of the spirits of Roku and Kyoshi (made from their skins in entity/npc/), and their
-  32x32 portraits for the spirit dialogue.
+  32x32 portraits for the spirit dialogue;
+- the benders' blessing necklace (item, and as worn on an NPC) and the Fire Nation revenge potion.
 
 Called from tools/gen_textures.py (generate(TEX, register)); needs the NPC skins to exist (npc_skins runs first).
 """
@@ -226,6 +227,73 @@ def portrait(skin: Image.Image, glow: tuple[int, int, int]) -> Image.Image:
     return img
 
 
+ELEMENTS = ["#cfe8ff", "#3f7fd6", "#e0532b", "#5d9a3a"]  # air, water, fire, earth
+
+
+def blessing_item() -> Image.Image:
+    """The benders' blessing: a golden chain looped round, with a round pendant of the four elements."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    gold, dark = "#e8b84a", "#9a6a1e"
+    for k in range(13):  # the loop of chain, an open U
+        x = 2 + k
+        y = 2 + int(round(5.5 * (1 - ((k - 6) / 6.0) ** 2)))
+        px(img, x, y, gold if k % 2 == 0 else dark)
+    cx, cy = 8, 11
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if 2.6 < d <= 3.6:
+                px(img, x, y, gold if (x + y) % 3 else dark)
+            elif d <= 2.6:
+                # the four elements in the pendant's quarters
+                px(img, x, y, ELEMENTS[(0 if x < cx else 1) + (0 if y < cy else 2)])
+    px(img, cx, cy, "#fff6d8")
+    return img
+
+
+def blessing_worn() -> Image.Image:
+    """The necklace as worn on an NPC's chest (drawn over 8x8 model pixels): a chain from the shoulders to a pendant."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    gold, dark = "#e8b84a", "#9a6a1e"
+    for k in range(9):
+        y = k
+        px(img, 1 + k * 6 // 9, y, gold if k % 2 == 0 else dark)
+        px(img, 14 - k * 6 // 9, y, gold if k % 2 == 0 else dark)
+    for y in range(9, 15):
+        for x in range(5, 11):
+            d = ((x - 7.5) ** 2 + (y - 11.5) ** 2) ** 0.5
+            if 2.0 < d <= 3.0:
+                px(img, x, y, gold)
+            elif d <= 2.0:
+                px(img, x, y, ELEMENTS[(0 if x < 8 else 1) + (0 if y < 12 else 2)])
+    return img
+
+
+def revenge_potion() -> Image.Image:
+    """The Fire Nation revenge potion: a squat dark bottle of smouldering red with a flame emblem and a black stopper."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    glass, rim = "#8c8f9c", "#d7dae4"
+    for y in range(6, 15):
+        half = 3 if y < 8 else 5 if y < 13 else 4
+        for x in range(8 - half, 8 + half):
+            edge = x in (8 - half, 8 + half - 1) or y == 14
+            if edge:
+                px(img, x, y, glass)
+            else:
+                px(img, x, y, "#7a1010" if y > 9 else "#b3201a")
+    for y in (3, 4, 5):  # neck
+        px(img, 7, y, glass)
+        px(img, 8, y, glass)
+    for x in (6, 7, 8, 9):  # black stopper
+        px(img, x, 2, "#1d1a1f")
+    px(img, 6, 10, rim)  # glint
+    px(img, 6, 11, rim)
+    # the flame emblem
+    for x, y in ((8, 9), (7, 10), (8, 10), (9, 10), (7, 11), (8, 11), (9, 11), (8, 12)):
+        px(img, x, y, "#ffb02e" if y < 11 else "#ff6a1f")
+    return img
+
+
 def generate(tex: Path, register) -> None:
     for name, (fn, desc) in BLOCK_TEXTURES.items():
         path = tex / f"block/{name}.png"
@@ -240,3 +308,20 @@ def generate(tex: Path, register) -> None:
         path = tex / f"gui/sprites/spirit/portrait_{who}.png"
         save(portrait(skin, glow), path)
         register(path, "Screens", f"32x32 spirit dialogue portrait of Avatar {who.capitalize()}")
+    path = tex / "item/benders_blessing.png"
+    save(blessing_item(), path)
+    register(path, "Items", "16x16 benders' blessing necklace: a golden chain with a pendant of the four elements")
+    path = tex / "entity/npc/blessing.png"
+    save(blessing_worn(), path)
+    register(path, "NPC skins", "16x16 the benders' blessing as worn on an NPC's chest (transparent; drawn by BlessingLayer)")
+    assets = tex.parent
+    write_json(assets / "models/item/benders_blessing.json", {"parent": "minecraft:item/generated",
+                                                              "textures": {"layer0": "avatarbending:item/benders_blessing"}})
+    write_json(assets / "items/benders_blessing.json", {"model": {"type": "minecraft:model", "model": "avatarbending:item/benders_blessing"}})
+    path = tex / "item/fire_nation_revenge_potion.png"
+    save(revenge_potion(), path)
+    register(path, "Items", "16x16 Fire Nation revenge potion: a dark bottle of smouldering red with a flame emblem")
+    write_json(assets / "models/item/fire_nation_revenge_potion.json", {"parent": "minecraft:item/generated",
+                                                                        "textures": {"layer0": "avatarbending:item/fire_nation_revenge_potion"}})
+    write_json(assets / "items/fire_nation_revenge_potion.json", {"model": {"type": "minecraft:model",
+                                                                            "model": "avatarbending:item/fire_nation_revenge_potion"}})

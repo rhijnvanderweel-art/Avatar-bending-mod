@@ -77,7 +77,8 @@ public class BenderCombatGoal extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return target() != null;
+		// the Kyoshi Warriors do not bend: they fight with a vanilla melee goal instead
+		return target() != null && npc.variant().bends();
 	}
 
 	@Override

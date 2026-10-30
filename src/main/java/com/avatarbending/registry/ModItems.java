@@ -61,6 +61,12 @@ public final class ModItems {
 	public static final Item LIGHTNING_SCROLL = scroll("lightning_scroll", ScrollItem.Kind.LIGHTNING);
 	/** Hama drops it when she is defeated; it opens her locked chest (used up). */
 	public static final Item HAMAS_KEY = register("hamas_key", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+	/** The benders' blessing necklace (decision 115): only by command; carried, it turns aside players' non-bending damage. */
+	/** Dropped now and then by a defeated Fire Nation soldier; drunk among the nomads or the warriors it calls a raid. */
+	public static final Item FIRE_NATION_REVENGE_POTION = register("fire_nation_revenge_potion", com.avatarbending.item.RevengePotionItem::new,
+			new Item.Properties().stacksTo(16).rarity(Rarity.RARE)
+					.component(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumables.DEFAULT_DRINK));
+	public static final Item BENDERS_BLESSING = register("benders_blessing", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
 	private ModItems() {
 	}
@@ -77,7 +83,7 @@ public final class ModItems {
 	public static void init() {
 		WaterskinItem.install();
 		addToTab("tools_and_utilities", List.of(WATERSKIN, WIND_STAFF));
-		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY));
+		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION));
 	}
 
 	private static void addToTab(String vanillaTab, List<Item> items) {

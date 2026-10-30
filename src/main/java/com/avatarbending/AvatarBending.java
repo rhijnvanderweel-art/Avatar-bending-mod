@@ -55,6 +55,7 @@ public class AvatarBending implements ModInitializer {
 		ModEntities.init();
 		ModStructures.init();
 		Npcs.init();
+		com.avatarbending.npc.BendersBlessing.init();
 		ModParticles.init();
 		AirAbilities.register();
 		FireAbilities.register();

@@ -195,6 +195,11 @@
   "description": "Air Nomad villager, young nun with a short dark bob, saffron and orange robes (wide model); 64x64 player layout, both layers"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/blessing.png",
+  "category": "NPC skins",
+  "description": "16x16 the benders' blessing as worn on an NPC's chest (transparent; drawn by BlessingLayer)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_0.png",
   "category": "NPC skins",
   "description": "Hostile bender skin earth_0 (64x64 player layout)"
@@ -1100,6 +1105,11 @@
   "description": "Spawn egg of the air nomad"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/benders_blessing.png",
+  "category": "Items",
+  "description": "16x16 benders' blessing necklace: a golden chain with a pendant of the four elements"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/bloodbending_scroll.png",
   "category": "Items",
   "description": "Bloodbending scroll icon"
@@ -1113,6 +1123,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png",
   "category": "Items",
   "description": "Spawn egg of the fire bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/fire_nation_revenge_potion.png",
+  "category": "Items",
+  "description": "16x16 Fire Nation revenge potion: a dark bottle of smouldering red with a flame emblem"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png",

@@ -2614,6 +2614,63 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.iroh.voice"
   },
+  "raid.horn": {
+    "sounds": [
+      {
+        "name": "avatarbending:raid/horn"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.raid.horn"
+  },
+  "raid.victory": {
+    "sounds": [
+      {
+        "name": "minecraft:ui/toast/challenge_complete",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:random/levelup",
+        "volume": 0.72,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.raid.victory"
+  },
+  "npc.boss_enrage": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/sonic_charge1",
+        "volume": 0.9,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_charge2",
+        "volume": 0.9,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_enrage"
+  },
+  "npc.air_nomad.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tribe_voice",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.air_nomad.voice"
+  },
+  "npc.kyoshi_warrior.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tribe_voice",
+        "volume": 0.8,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.kyoshi_warrior.voice"
+  },
   "npc.tribe.voice": {
     "sounds": [
       {

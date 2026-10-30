@@ -79,7 +79,7 @@ public final class EvilMeter {
 			points = switch (npc.variant()) {
 				case HAMA -> 0;
 				case IROH -> c.d("evil.iroh");
-				case TRIBE -> c.d("evil.peacefulBender");
+				case TRIBE, AIR_NOMAD, KYOSHI_WARRIOR -> c.d("evil.peacefulBender");
 				default -> c.d("evil.hostileBender");
 			};
 		} else if (victim instanceof ServerPlayer) {

@@ -183,7 +183,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		BlockEntityRendererRegistry.register(ModBlocks.SANCTUARY_DOOR_ENTITY, com.avatarbending.client.render.SanctuaryDoorRenderer::new);
 		Npcs.TYPES.forEach((variant, type) -> {
 			// Hama has slim arms
-			if (variant == com.avatarbending.npc.NpcVariant.HAMA) EntityRendererRegistry.register(type, ctx -> new NpcRenderer(ctx, true));
+			if (variant.slim()) EntityRendererRegistry.register(type, ctx -> new NpcRenderer(ctx, true));
 			else EntityRendererRegistry.register(type, NpcRenderer::new);
 		});
 		// scooter ball, wind sphere, vortex rings and shockwaves around benders, in world space (shows in first person too)

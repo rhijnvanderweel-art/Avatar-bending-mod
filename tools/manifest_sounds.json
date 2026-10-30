@@ -690,6 +690,12 @@
   "seconds": 0.76
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/raid/horn.ogg",
+  "category": "World",
+  "description": "A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath",
+  "seconds": 5.0
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/awaken.ogg",
   "category": "World",
   "description": "The air Avatars wake: a rising chord of wind and a deep hum through the stone",

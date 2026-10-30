@@ -1507,6 +1507,16 @@ def clash_end():
     return s.fade(s.reverb(s.mix((blast, 0.9, 0), (boom, 1.0, 0), (sub, 1.0, 0), (debris, 0.5, 0.1)), wet=0.3, tail=0.9))
 
 
+@sound("raid/horn", "World", "A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath")
+def raid_horn():
+    dur = 3.4
+    vib = 1 + 0.01 * np.sin(np.linspace(0, dur * 2 * np.pi * 5, int(dur * s.SR)))
+    horn = s.lowpass(s.osc(dur, 98, 98, "saw") * vib[: len(s.osc(dur, 98, 98, "saw"))], 900) * s.env_adsr(dur, 0.35, 0.4, 0.8, 1.2)
+    fifth = s.lowpass(s.osc(dur, 147, 146, "saw"), 1000) * s.env_adsr(dur, 0.5, 0.4, 0.5, 1.2) * 0.4
+    drum = s.mix(*[(s.lowpass(s.brown(0.5), 120) * s.env_exp(0.5, 0.002, 0.12), 0.9, t) for t in (0.0, 0.8, 1.6, 2.2)])
+    return s.fade(s.reverb(s.mix((horn, 0.9, 0), (fifth, 0.6, 0.1), (drum, 0.8, 0)), wet=0.35, tail=1.5))
+
+
 @sound("sanctuary/door_open", "World", "The sanctuary's great wooden doors grind open: a deep creak over a stone rumble")
 def sanctuary_door_open():
     dur = 2.6
