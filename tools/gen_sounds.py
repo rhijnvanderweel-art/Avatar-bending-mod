@@ -1507,6 +1507,51 @@ def clash_end():
     return s.fade(s.reverb(s.mix((blast, 0.9, 0), (boom, 1.0, 0), (sub, 1.0, 0), (debris, 0.5, 0.1)), wet=0.3, tail=0.9))
 
 
+@sound("impact/air_heavy", "Impacts", "A heavy air hit: a concussive whump with a burst of wind")
+def impact_air_heavy():
+    dur = 0.9
+    whump = s.lowpass(s.brown(dur), 220, order=4) * s.env_exp(dur, 0.001, 0.12)
+    burst = s.highpass(s.white(dur), 900) * s.env_exp(dur, 0.001, 0.05) * 0.5
+    tail = wind_bed(dur, 400, 3000, 5.0, 0.4) * s.env_exp(dur, 0.02, 0.3) * 0.5
+    return s.fade(s.reverb(s.mix((whump, 1.0, 0), (burst, 0.8, 0), (tail, 0.6, 0.03)), wet=0.2, tail=0.4))
+
+
+@sound("impact/fire_heavy", "Impacts", "A heavy fire hit: a deep whoomp, a flash of crackle and a short roar")
+def impact_fire_heavy():
+    dur = 1.0
+    whoomp = s.lowpass(s.brown(dur), 180, order=4) * s.env_exp(dur, 0.002, 0.18)
+    crackle = s.highpass(s.crackle(dur, 120, 0.003), 1200) * s.env_exp(dur, 0.002, 0.25) * 0.6
+    roar = s.bandpass(s.white(dur), 300, 2500) * s.env_exp(dur, 0.01, 0.2) * 0.4
+    return s.fade(s.reverb(s.mix((whoomp, 1.0, 0), (crackle, 0.7, 0.01), (roar, 0.6, 0)), wet=0.2, tail=0.5))
+
+
+@sound("impact/water_heavy", "Impacts", "A heavy water hit: a deep slap and a crashing splash")
+def impact_water_heavy():
+    dur = 1.0
+    slap = s.lowpass(s.brown(dur), 260, order=3) * s.env_exp(dur, 0.001, 0.1)
+    splash = s.bandpass(s.white(dur), 500, 5000) * s.env_exp(dur, 0.003, 0.22) * 0.7
+    drops = s.highpass(s.crackle(dur, 60, 0.004), 2500) * s.env_exp(dur, 0.05, 0.3) * 0.35
+    return s.fade(s.reverb(s.mix((slap, 1.0, 0), (splash, 0.8, 0.005), (drops, 0.5, 0.05)), wet=0.25, tail=0.5))
+
+
+@sound("impact/earth_heavy", "Impacts", "A heavy earth hit: a deep crunching thud and falling grit")
+def impact_earth_heavy():
+    dur = 1.1
+    thud = s.osc(0.7, 75, 35, "sine") * s.env_exp(0.7, 0.001, 0.18)
+    crunch = s.lowpass(s.brown(dur), 400, order=3) * s.env_exp(dur, 0.001, 0.12)
+    grit = s.highpass(s.crackle(dur, 90, 0.004), 1500) * s.env_exp(dur, 0.03, 0.35) * 0.5
+    return s.fade(s.reverb(s.mix((thud, 1.0, 0), (crunch, 0.9, 0), (grit, 0.6, 0.04)), wet=0.2, tail=0.5))
+
+
+@sound("impact/lightning_heavy", "Impacts", "A heavy lightning hit: a sharp crack over a rolling boom")
+def impact_lightning_heavy():
+    dur = 1.4
+    crack = s.highpass(s.white(dur), 2000) * s.env_exp(dur, 0.0005, 0.03)
+    boom = s.lowpass(s.brown(dur), 150, order=4) * s.env_exp(dur, 0.005, 0.45)
+    sizzle = s.highpass(s.crackle(dur, 200, 0.002), 3000) * s.env_exp(dur, 0.01, 0.25) * 0.4
+    return s.fade(s.reverb(s.mix((crack, 1.0, 0), (boom, 1.0, 0.02), (sizzle, 0.5, 0)), wet=0.3, tail=0.8))
+
+
 @sound("raid/horn", "World", "A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath")
 def raid_horn():
     dur = 3.4

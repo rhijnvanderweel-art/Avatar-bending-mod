@@ -2614,6 +2614,51 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.iroh.voice"
   },
+  "impact.air": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/air_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.air"
+  },
+  "impact.fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/fire_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.fire"
+  },
+  "impact.water": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/water_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.water"
+  },
+  "impact.earth": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/earth_heavy",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.earth"
+  },
+  "impact.lightning": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/lightning_heavy",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.lightning"
+  },
   "earth.seismic_sense": {
     "sounds": [
       {

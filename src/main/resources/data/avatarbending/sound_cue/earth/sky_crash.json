@@ -34,6 +34,13 @@
       "pitch": 0.6,
       "pitch_jitter": 0.1,
       "delay": 6
+    },
+    {
+      "sound": "impact.earth",
+      "volume": 1.0,
+      "pitch": 0.75,
+      "pitch_jitter": 0.05,
+      "delay": 0
     }
   ]
 }

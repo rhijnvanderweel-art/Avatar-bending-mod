@@ -20,6 +20,13 @@
       "pitch": 0.8,
       "pitch_jitter": 0.1,
       "delay": 3
+    },
+    {
+      "sound": "impact.water",
+      "volume": 1.0,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
     }
   ]
 }

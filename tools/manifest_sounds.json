@@ -552,6 +552,36 @@
   "seconds": 0.7
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/air_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy air hit: a concussive whump with a burst of wind",
+  "seconds": 1.33
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/earth_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy earth hit: a deep crunching thud and falling grit",
+  "seconds": 1.64
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/fire_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy fire hit: a deep whoomp, a flash of crackle and a short roar",
+  "seconds": 1.51
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/lightning_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy lightning hit: a sharp crack over a rolling boom",
+  "seconds": 2.22
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/water_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy water hit: a deep slap and a crashing splash",
+  "seconds": 1.55
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg",
   "category": "Items",
   "description": "The scroll refuses: a dull low tone and paper rustle",

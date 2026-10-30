@@ -322,6 +322,16 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:npc.iroh.tea` | Iroh pours you a cup of tea | 0.8 | 1 ± 0.05 | synth `npc/tea_pour` | implemented, not heard |
 | `avatarbending:npc.iroh.gift` | Iroh hands over his lightning scroll | 0.9 | 1 ± 0.05 | synth `npc/scroll_gift` | implemented, not heard |
 
+## Impacts
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:impact.air` | Heavy layer under strong air hits (decision 115) | 0.8 | 1 ± 0.05 | synth `impact/air_heavy` | implemented, not heard |
+| `avatarbending:impact.fire` | Heavy layer under strong fire hits | 0.8 | 1 ± 0.05 | synth `impact/fire_heavy` | implemented, not heard |
+| `avatarbending:impact.water` | Heavy layer under strong water hits | 0.8 | 1 ± 0.05 | synth `impact/water_heavy` | implemented, not heard |
+| `avatarbending:impact.earth` | Heavy layer under strong earth hits | 0.85 | 1 ± 0.05 | synth `impact/earth_heavy` | implemented, not heard |
+| `avatarbending:impact.lightning` | Heavy layer under lightning hits | 0.85 | 1 ± 0.05 | synth `impact/lightning_heavy` | implemented, not heard |
+
 ## Blocks
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -389,14 +399,14 @@ and the subtitle strings). One line per sound event and per cue.
 | `status.burnout_start` | Burn-out starts | `status.burnout_start` × 1, 1, +0; `status.burnout_fizz` × 1, 0.7, +2 | implemented, not heard |
 | `status.burnout_end` | Burn-out ends | `status.burnout_end` × 1, 1, +0 | implemented, not heard |
 | `air.gust` | Gust release frame | `air.gust` × 1, 1, +0; `air.v_wind_charge` × 0.6, 1.5, +0 | implemented, not heard |
-| `air.impact` | Gust / Gale Slash / air slice hits an entity | `air.gust_impact` × 1, 1, +0; `air.v_breeze_burst` × 0.5, 1.6, +0 | implemented, not heard |
+| `air.impact` | Gust / Gale Slash / air slice hits an entity | `air.gust_impact` × 1, 1, +0; `air.v_breeze_burst` × 0.5, 1.6, +0; `impact.air` × 0.8, 1, +0 | implemented, not heard |
 | `air.vortex_start` | Vortex Beam starts | `air.v_inhale` × 0.8, 1.2, +0; `air.charge` × 0.5, 1.4, +0 | implemented, not heard |
 | `air.vortex_end` | Vortex Beam ends | `air.puff_end` × 1, 1, +0 | implemented, not heard |
 | `air.scooter_start` | Air Scooter forms | `air.scooter_start` × 1, 1, +0; `air.v_jump` × 0.5, 1.3, +1 | implemented, not heard |
 | `air.scooter_end` | Air Scooter ends (toggle off, hit, out of stamina, sneak + jump) | `air.puff_end` × 1, 1, +0; `air.v_slide` × 0.5, 1.2, +0 | implemented, not heard |
 | `air.charge` | Gale Slash / Stomp Burst charge starts | `air.charge` × 1, 1, +0; `air.v_charge` × 0.5, 1.1, +0 | implemented, not heard |
 | `air.gale_slash` | Gale Slash release frame | `air.slash` × 1, 1, +0; `air.v_wind_charge` × 0.5, 1.8, +0 | implemented, not heard |
-| `air.stomp` | Stomp Burst release frame (foot lands) | `air.stomp` × 1, 1, +0; `air.v_smash` × 0.7, 1.2, +0; `air.v_breeze_burst` × 0.6, 0.8, +1 | implemented, not heard |
+| `air.stomp` | Stomp Burst release frame (foot lands) | `air.stomp` × 1, 1, +0; `air.v_smash` × 0.7, 1.2, +0; `air.v_breeze_burst` × 0.6, 0.8, +1; `impact.air` × 0.9, 0.85, +0 | implemented, not heard |
 | `air.twister_start` | Twister release frame | `air.twister_start` × 1, 1, +0; `air.v_whirl` × 0.8, 0.9, +0 | implemented, not heard |
 | `air.twister_launch` | The bender walks into their own Twister and is launched | `air.v_jump` × 1, 1, +0; `air.gust` × 0.7, 0.8, +1 | implemented, not heard |
 | `air.twister_end` | Twister fades | `air.puff_end` × 0.8, 0.7, +0 | implemented, not heard |
@@ -409,7 +419,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `air.tailwind` | Tailwind release frame | `air.tailwind` × 1, 1, +0; `air.v_whirl` × 0.5, 0.75, +2 | implemented, not heard |
 | `air.light_step` | Light Step reduces fall damage | `air.light_step` × 1, 1, +0 | implemented, not heard |
 | `fire.fireball` | Fireball release frame | `fire.fireball` × 1, 1, +0; `fire.v_fireball` × 0.5, 1.3, +0 | implemented, not heard |
-| `fire.impact` | A fire projectile hits | `fire.impact` × 1, 1, +0; `fire.v_ignite` × 0.6, 1.2, +0 | implemented, not heard |
+| `fire.impact` | A fire projectile hits | `fire.impact` × 1, 1, +0; `fire.v_ignite` × 0.6, 1.2, +0; `impact.fire` × 0.8, 1, +0 | implemented, not heard |
 | `fire.stream_start` | Flame Stream start | `fire.stream_start` × 1, 1, +0; `fire.v_blaze` × 0.5, 1.4, +0 | implemented, not heard |
 | `fire.stream_end` | Flame Stream / Inferno Blast end | `fire.stream_end` × 1, 1, +0; `fire.v_fizz` × 0.4, 1.3, +2 | implemented, not heard |
 | `fire.kick_windup` | Crescent Kick wind-up (the foot ignites) | `fire.v_ignite` × 0.7, 0.9, +0 | implemented, not heard |
@@ -419,18 +429,18 @@ and the subtitle strings). One line per sound event and per cue.
 | `fire.rising_slash` | Rising Slash release frame | `fire.rising_slash` × 1, 1, +0; `fire.v_sweep` × 0.6, 0.9, +0 | implemented, not heard |
 | `fire.slam_gather` | Fire Slam gather frame | `fire.slam_gather` × 1, 1, +0; `fire.v_blaze` × 0.5, 0.7, +0 | implemented, not heard |
 | `fire.slam_throw` | Fire Slam release frame (slammed down) | `fire.slam_throw` × 1, 1, +0 | implemented, not heard |
-| `fire.slam` | Fire Slam explosion | `fire.explosion` × 1, 1, +0; `fire.v_explode` × 0.8, 1.1, +0; `fire.v_fire` × 0.6, 1, +4 | implemented, not heard |
+| `fire.slam` | Fire Slam explosion | `fire.explosion` × 1, 1, +0; `fire.v_explode` × 0.8, 1.1, +0; `fire.v_fire` × 0.6, 1, +4; `impact.fire` × 1, 0.85, +0 | implemented, not heard |
 | `fire.daggers_on` | Fire Daggers toggled on | `fire.daggers_on` × 1, 1, +0; `fire.v_ignite` × 0.6, 1.3, +0 | implemented, not heard |
 | `fire.daggers_off` | Fire Daggers toggled off | `fire.daggers_off` × 1, 1, +0; `fire.v_fizz` × 0.4, 1.6, +0 | implemented, not heard |
 | `fire.dagger_swing` | Dagger combo strikes 1 and 2 | `fire.dagger_swing` × 1, 1, +0; `fire.v_sweep` × 0.45, 1.2, +0 | implemented, not heard |
 | `fire.dagger_finisher` | Dagger combo finisher (double thrust) | `fire.dagger_swing` × 1, 0.8, +0; `fire.v_strong` × 0.6, 1, +0 | implemented, not heard |
-| `fire.dagger_hit` | A dagger strike hits | `fire.impact` × 0.7, 1.3, +0; `fire.v_blaze_hit` × 0.3, 1.5, +0 | implemented, not heard |
+| `fire.dagger_hit` | A dagger strike hits | `fire.impact` × 0.7, 1.3, +0; `fire.v_blaze_hit` × 0.3, 1.5, +0; `impact.fire` × 0.45, 1.25, +0 | implemented, not heard |
 | `fire.inferno_start` | Inferno Blast start | `fire.inferno_start` × 1, 1, +0; `fire.v_fireball` × 0.6, 0.7, +8 | implemented, not heard |
 | `fire.inferno_noon_start` | Inferno Blast (Noon) start | `fire.inferno_start` × 1.2, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +16; `fire.v_fireball` × 0.8, 0.5, +16 | implemented, not heard |
 | `fire.ember_skin` | Ember Skin protects from fire or lava | `fire.ember_skin` × 1, 1, +0; `fire.v_fizz` × 0.25, 1.5, +0 | implemented, not heard |
 | `lightning.charge` | Lightning Strike charge starts | `lightning.charge` × 1, 1, +0; `lightning.v_charge` × 0.5, 1.5, +0 | implemented, not heard |
 | `lightning.strike` | Lightning leaves the fingertips | `lightning.strike` × 1, 1, +0; `lightning.v_trident` × 0.8, 1.2, +0; `lightning.v_thunder` × 0.6, 1.3, +2 | implemented, not heard |
-| `lightning.impact` | Lightning hits | `lightning.strike` × 0.6, 0.8, +0; `fire.v_explode` × 0.3, 1.7, +0 | implemented, not heard |
+| `lightning.impact` | Lightning hits | `lightning.strike` × 0.6, 0.8, +0; `fire.v_explode` × 0.3, 1.7, +0; `impact.lightning` × 1, 1, +0 | implemented, not heard |
 | `lightning.redirect_ready` | Redirect window opens | `lightning.redirect_ready` × 1, 1, +0 | implemented, not heard |
 | `lightning.redirect` | Redirect catches and sends a bolt | `lightning.redirect` × 1, 1, +0; `lightning.v_charge` × 0.5, 1.8, +0 | implemented, not heard |
 | `lightning.fizzle` | Lightning Strike fizzles | `lightning.fizzle` × 1, 1, +0; `fire.v_fizz` × 0.3, 1.8, +0 | implemented, not heard |
@@ -439,7 +449,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `earth.wall_rise` | Stone Wall rises | `earth.wall_rise` × 1, 1, +0; `earth.v_deepslate_place` × 0.6, 0.7, +0; `earth.v_deepslate_place` × 0.5, 0.8, +4; `earth.v_stone` × 0.4, 0.7, +8 | implemented, not heard |
 | `earth.wall_crumble` | Stone Wall crumbles | `earth.wall_crumble` × 1, 1, +0; `earth.v_stone` × 0.6, 0.9, +0; `earth.v_tuff` × 0.5, 0.8, +5 | implemented, not heard |
 | `earth.boulder_throw` | Boulder thrown (release frame) | `earth.boulder_throw` × 1, 1, +0; `earth.v_golem_hit` × 0.5, 0.9, +0 | implemented, not heard |
-| `earth.boulder_impact` | Boulder hits | `earth.boulder_impact` × 1, 1, +0; `earth.v_smash` × 0.6, 0.9, +0; `earth.v_basalt` × 0.6, 0.8, +2 | implemented, not heard |
+| `earth.boulder_impact` | Boulder hits | `earth.boulder_impact` × 1, 1, +0; `earth.v_smash` × 0.6, 0.9, +0; `earth.v_basalt` × 0.6, 0.8, +2; `impact.earth` × 1, 0.95, +0 | implemented, not heard |
 | `earth.pillar_start` | Rising Pillar starts | `earth.pillar_start` × 1, 1, +0; `earth.v_deepslate_place` × 0.6, 0.7, +0 | implemented, not heard |
 | `earth.pillar_stop` | Rising Pillar stops | `earth.pillar_stop` × 1, 1, +0; `earth.v_stone_step` × 0.6, 0.6, +0 | implemented, not heard |
 | `earth.armor_on` | Stone Armor on | `earth.armor_on` × 1, 1, +0; `earth.v_golem_repair` × 0.5, 0.8, +6; `earth.v_stone` × 0.4, 1.1, +3 | implemented, not heard |
@@ -450,14 +460,14 @@ and the subtitle strings). One line per sound event and per cue.
 | `earth.fists_block` | Stone Fists block raised | `earth.fists_block` × 1, 1, +0; `earth.v_stone_step` × 0.5, 1.1, +0 | implemented, not heard |
 | `earth.fists_blocked` | A hit lands on the raised stone fists | `earth.fists_blocked` × 1, 1, +0; `earth.v_golem_damage` × 0.4, 1.2, +0 | implemented, not heard |
 | `earth.fist_swing` | Stone fist punch swings | `earth.fist_swing` × 1, 1, +0; `earth.v_smash_air` × 0.3, 1.2, +0 | implemented, not heard |
-| `earth.fist_hit` | Stone fist punch hits | `earth.fist_hit` × 1, 1, +0; `earth.v_golem_hit` × 0.4, 1.2, +0 | implemented, not heard |
-| `earth.fist_finisher` | Stone Fists combo finisher hits | `earth.fist_finisher` × 1, 1, +0; `earth.v_smash` × 0.7, 1, +0; `earth.v_basalt` × 0.5, 0.9, +2 | implemented, not heard |
+| `earth.fist_hit` | Stone fist punch hits | `earth.fist_hit` × 1, 1, +0; `earth.v_golem_hit` × 0.4, 1.2, +0; `impact.earth` × 0.6, 1.2, +0 | implemented, not heard |
+| `earth.fist_finisher` | Stone Fists combo finisher hits | `earth.fist_finisher` × 1, 1, +0; `earth.v_smash` × 0.7, 1, +0; `earth.v_basalt` × 0.5, 0.9, +2; `impact.earth` × 0.9, 0.9, +0 | implemented, not heard |
 | `earth.dust_on` | Dust Veil cloud kicked up | `earth.dust_on` × 1, 1, +0; `earth.v_sand` × 0.6, 0.9, +0; `earth.v_heavy_step` × 0.4, 0.7, +0 | implemented, not heard |
 | `earth.dust_off` | Dust Veil disperses | `earth.dust_off` × 1, 1, +0; `earth.v_sand` × 0.5, 1.1, +0 | implemented, not heard |
 | `earth.sky_call` | Sky Crash: boulder called | `earth.sky_call` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0 | implemented, not heard |
-| `earth.sky_crash` | Sky Crash boulder lands | `earth.sky_crash` × 1, 1, +0; `earth.v_smash_heavy` × 0.9, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +0; `earth.v_basalt` × 0.7, 0.7, +3; `earth.v_deepslate` × 0.6, 0.6, +6 | implemented, not heard |
+| `earth.sky_crash` | Sky Crash boulder lands | `earth.sky_crash` × 1, 1, +0; `earth.v_smash_heavy` × 0.9, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +0; `earth.v_basalt` × 0.7, 0.7, +3; `earth.v_deepslate` × 0.6, 0.6, +6; `impact.earth` × 1, 0.75, +0 | implemented, not heard |
 | `earth.wave_start` | Earth Wave starts | `earth.wave_start` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0; `earth.v_deepslate_place` × 0.5, 0.6, +3 | implemented, not heard |
-| `earth.wave_hit` | Earth Wave knocks someone over | `earth.wave_hit` × 1, 1, +0; `earth.v_stone` × 0.5, 0.8, +0 | implemented, not heard |
+| `earth.wave_hit` | Earth Wave knocks someone over | `earth.wave_hit` × 1, 1, +0; `earth.v_stone` × 0.5, 0.8, +0; `impact.earth` × 0.7, 1.05, +0 | implemented, not heard |
 | `earth.wave_end` | Earth Wave settles | `earth.wave_end` × 1, 1, +0; `earth.v_stone_step` × 0.5, 0.7, +2 | implemented, not heard |
 | `water.draw` | Water pulled from a source | `water.draw` × 1, 1, +0; `water.v_fill` × 0.5, 1.2, +0 | implemented, not heard |
 | `water.steam` | Water meets fire | `water.steam` × 1, 1, +0; `fire.v_fizz` × 0.6, 1, +0 | implemented, not heard |
@@ -468,29 +478,29 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.shield_end` | Tide Shield let go | `water.shield_end` × 1, 1, +0; `water.v_empty` × 0.5, 1, +0 | implemented, not heard |
 | `water.whip_on` | Water Whip drawn | `water.whip_on` × 1, 1, +0; `water.v_fill` × 0.4, 1.3, +0 | implemented, not heard |
 | `water.whip_crack` | Water Whip lash lands | `water.whip_crack` × 1, 1, +0; `water.v_swim` × 0.4, 1.4, +0 | implemented, not heard |
-| `water.whip_hit` | Water Whip hits | `water.whip_hit` × 1, 1, +0; `water.v_splash` × 0.5, 1.2, +0 | implemented, not heard |
+| `water.whip_hit` | Water Whip hits | `water.whip_hit` × 1, 1, +0; `water.v_splash` × 0.5, 1.2, +0; `impact.water` × 0.7, 1.1, +0 | implemented, not heard |
 | `water.whip_off` | Water Whip put away | `water.whip_off` × 1, 1, +0; `water.v_empty` × 0.5, 1.1, +0 | implemented, not heard |
 | `water.freeze_cast` | Deep Freeze cast | `water.freeze_cast` × 1, 1, +0; `water.v_crystal` × 0.4, 1.4, +0 | implemented, not heard |
 | `water.freeze` | Something freezes | `water.freeze` × 1, 1, +0; `water.v_snow` × 0.6, 0.9, +0; `water.v_crystal` × 0.4, 0.8, +4 | implemented, not heard |
 | `water.ice_shatter` | Ice shatters | `water.ice_shatter` × 1, 1, +0; `water.v_glass` × 0.7, 0.9, +0 | implemented, not heard |
 | `water.ice_melt` | Ice melts | `water.ice_melt` × 1, 1, +0; `water.v_swim` × 0.3, 1.5, +0 | implemented, not heard |
 | `water.wave_charge` | Crashing Wave charging | `water.wave_charge` × 1, 1, +0; `water.v_whirl` × 0.5, 1, +0 | implemented, not heard |
-| `water.tentacle_slap` | A tentacle slaps | `water.tentacle_slap` × 1, 1, +0; `earth.v_stone` × 0.4, 0.5, +0 | implemented, not heard |
+| `water.tentacle_slap` | A tentacle slaps | `water.tentacle_slap` × 1, 1, +0; `earth.v_stone` × 0.4, 0.5, +0; `impact.water` × 0.85, 0.85, +0 | implemented, not heard |
 | `water.tentacle_sweep` | Tentacles sweep | `water.tentacle_sweep` × 1, 1, +0; `water.tentacle_slap` × 0.6, 0.8, +6 | implemented, not heard |
 | `water.cannon_fire` | Water Cannon fires | `water.cannon_fire` × 1, 1, +0; `water.v_glass` × 0.2, 0.6, +0 | implemented, not heard |
-| `water.cannon_hit` | The jet hits | `water.cannon_hit` × 1, 1, +0; `earth.v_stone` × 0.35, 0.6, +0 | implemented, not heard |
+| `water.cannon_hit` | The jet hits | `water.cannon_hit` × 1, 1, +0; `earth.v_stone` × 0.35, 0.6, +0; `impact.water` × 0.9, 0.9, +0 | implemented, not heard |
 | `water.wave_push` | Crashing Wave released | `water.wave_push` × 1, 1, +0; `fire.v_sweep` × 0.4, 0.7, +0 | implemented, not heard |
 | `water.wave_release` | The wave sets off | `water.wave_release` × 1, 1, +0; `water.v_heavy_splash` × 0.6, 0.8, +0 | implemented, not heard |
-| `water.wave_crash` | The wave smashes against a wall | `water.wave_crash` × 1, 1, +0; `water.v_heavy_splash` × 0.9, 0.7, +0; `water.v_splash` × 0.6, 0.8, +3 | implemented, not heard |
+| `water.wave_crash` | The wave smashes against a wall | `water.wave_crash` × 1, 1, +0; `water.v_heavy_splash` × 0.9, 0.7, +0; `water.v_splash` × 0.6, 0.8, +3; `impact.water` × 1, 0.8, +0 | implemented, not heard |
 | `water.wave_full` | Crashing Wave fully charged | `water.wave_full` × 1, 1, +0; `water.v_bubbles` × 0.5, 1.2, +0 | implemented, not heard |
 | `water.spout_start` | Water Spout rises | `water.spout_start` × 1, 1, +0; `water.v_bubbles` × 0.6, 1, +0; `water.v_dolphin` × 0.5, 0.8, +0 | implemented, not heard |
 | `water.spout_end` | Water Spout collapses | `water.spout_end` × 1, 1, +0; `water.v_heavy_splash` × 0.7, 0.9, +0 | implemented, not heard |
 | `water.icefall_rise` | Icefall: water rises | `water.icefall_rise` × 1, 1, +0; `water.v_fill` × 0.6, 0.8, +0 | implemented, not heard |
 | `water.icefall_freeze` | Icefall: the water freezes | `water.icefall_freeze` × 1, 1, +0; `water.v_crystal` × 0.6, 0.9, +0 | implemented, not heard |
-| `water.icefall_smash` | An Icefall spike lands | `water.icefall_smash` × 1, 1, +0; `water.v_glass` × 0.7, 0.8, +0; `earth.v_stone` × 0.5, 0.8, +0 | implemented, not heard |
+| `water.icefall_smash` | An Icefall spike lands | `water.icefall_smash` × 1, 1, +0; `water.v_glass` × 0.7, 0.8, +0; `earth.v_stone` × 0.5, 0.8, +0; `impact.water` × 0.6, 1.2, +0 | implemented, not heard |
 | `water.barrage_form` | Frost Barrage forms | `water.barrage_form` × 1, 1, +0; `water.v_crystal` × 0.5, 1.2, +0 | implemented, not heard |
 | `water.spike_fire` | Frost Barrage fires | `water.spike_fire` × 1, 1, +0; `water.v_frost_step` × 0.4, 1.4, +0 | implemented, not heard |
-| `water.spike_hit` | An ice spike hits | `water.spike_hit` × 1, 1, +0; `water.v_glass` × 0.4, 1.3, +0 | implemented, not heard |
+| `water.spike_hit` | An ice spike hits | `water.spike_hit` × 1, 1, +0; `water.v_glass` × 0.4, 1.3, +0; `impact.water` × 0.5, 1.3, +0 | implemented, not heard |
 | `water.spike_drop` | Leftover spikes fall | `water.spike_drop` × 1, 1, +0; `water.v_crystal` × 0.3, 1.5, +3 | implemented, not heard |
 | `avatar.state_start` | The Avatar State begins | `avatar.state_start` × 1, 1, +0; `avatar.v_beacon` × 0.8, 0.8, +0; `avatar.v_conduit` × 0.6, 1.2, +4; `avatar.v_thunder` × 0.5, 1.3, +16 | implemented, not heard |
 | `avatar.state_end` | The Avatar State fades | `avatar.state_end` × 1, 1, +0; `avatar.v_beacon_off` × 0.7, 0.9, +0; `avatar.v_anchor` × 0.4, 1.4, +6 | implemented, not heard |

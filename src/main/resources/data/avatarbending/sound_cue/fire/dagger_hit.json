@@ -13,6 +13,13 @@
       "pitch": 1.5,
       "pitch_jitter": 0.1,
       "delay": 0
+    },
+    {
+      "sound": "impact.fire",
+      "volume": 0.45,
+      "pitch": 1.25,
+      "pitch_jitter": 0.1,
+      "delay": 0
     }
   ]
 }
