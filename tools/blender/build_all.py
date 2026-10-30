@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_cutscenes  # noqa: E402
 import build_earthen_moon  # noqa: E402
 import build_props  # noqa: E402
+import build_tentacle_combo  # noqa: E402
 import build_tsunami  # noqa: E402
 
 if __name__ == "__main__":
@@ -22,3 +23,4 @@ if __name__ == "__main__":
     build_earthen_moon.build()
     build_cutscenes.build()
     build_props.build()
+    build_tentacle_combo.build()

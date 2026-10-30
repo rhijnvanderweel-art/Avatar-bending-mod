@@ -1,0 +1,732 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), t in ticks. Made in Blender (tools/blender/build_tentacle_combo.py; do not edit by hand). attach_arms: the shoulders follow the torso's twist. Tentacle combo 1 (full moon Water Whip): right diagonal slap. The right arm winds up high behind the shoulder with the torso turned away, then whips down across the body to the lower left ('hit'), the tentacles on it slapping where the bender looks, and settles back.",
+  "length": 12,
+  "layer": "upper",
+  "attach_arms": true,
+  "blend_in": 1,
+  "blend_out": 3,
+  "events": {
+    "hit": 5
+  },
+  "cues": {
+    "hit": "water.tentacle_swing"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "rot": [
+          -1.6,
+          8.3,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -4.4,
+          23.7,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "rot": [
+          -6.0,
+          32.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -5.6,
+          30.1,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "rot": [
+          8.0,
+          -30.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "rot": [
+          4.2,
+          -22.4,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "rot": [
+          3.6,
+          -21.3,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "rot": [
+          4.0,
+          -22.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "rot": [
+          2.4,
+          -15.3,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "rot": [
+          1.1,
+          -8.1,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "rot": [
+          0.3,
+          -2.3,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ease": "linear"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -25.0,
+          0.0,
+          20.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "rot": [
+          -62.1,
+          4.7,
+          11.7
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -130.9,
+          13.3,
+          -3.7
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "rot": [
+          -168.0,
+          18.0,
+          -12.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -164.6,
+          16.0,
+          -10.8
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -55.0,
+          -48.0,
+          28.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -31.1,
+          -40.4,
+          29.9
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -27.8,
+          -39.3,
+          30.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -30.0,
+          -40.0,
+          30.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -28.8,
+          -29.2,
+          28.4
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -27.1,
+          -16.0,
+          25.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "rot": [
+          -25.6,
+          -4.7,
+          21.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -25.0,
+          0.0,
+          20.0
+        ],
+        "ease": "linear"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -25.0,
+          0.0,
+          -20.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "rot": [
+          -21.1,
+          0.0,
+          -23.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -13.9,
+          0.0,
+          -30.4
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "rot": [
+          -10.0,
+          0.0,
+          -34.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -25.0,
+          5.0,
+          -26.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -40.0,
+          10.0,
+          -18.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -39.2,
+          9.4,
+          -18.1
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -37.0,
+          8.0,
+          -18.4
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -34.1,
+          6.1,
+          -18.8
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -30.9,
+          3.9,
+          -19.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -28.0,
+          2.0,
+          -19.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "rot": [
+          -25.8,
+          0.6,
+          -19.9
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -25.0,
+          0.0,
+          -20.0
+        ],
+        "ease": "linear"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "rot": [
+          -1.0,
+          -3.1,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -3.0,
+          -8.9,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "rot": [
+          -4.0,
+          -12.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "rot": [
+          1.0,
+          -1.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "rot": [
+          6.0,
+          10.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "rot": [
+          5.7,
+          9.4,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "rot": [
+          4.8,
+          8.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "rot": [
+          3.6,
+          6.1,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "rot": [
+          2.4,
+          3.9,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "rot": [
+          1.2,
+          2.0,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "rot": [
+          0.3,
+          0.6,
+          0.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ease": "linear"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -8.2,
+          0.0,
+          6.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "rot": [
+          -20.5,
+          1.6,
+          3.9
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -43.2,
+          4.4,
+          -1.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "rot": [
+          -55.4,
+          5.9,
+          -4.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -54.3,
+          5.3,
+          -3.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -18.2,
+          -15.8,
+          9.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -10.3,
+          -13.3,
+          9.9
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -9.2,
+          -13.0,
+          10.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -9.9,
+          -13.2,
+          9.9
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -9.5,
+          -9.6,
+          9.4
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -8.9,
+          -5.3,
+          8.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "rot": [
+          -8.4,
+          -1.6,
+          7.1
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -8.2,
+          0.0,
+          6.6
+        ],
+        "ease": "linear"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -8.2,
+          0.0,
+          -6.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "rot": [
+          -7.0,
+          0.0,
+          -7.8
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "rot": [
+          -4.6,
+          0.0,
+          -10.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "rot": [
+          -3.3,
+          0.0,
+          -11.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -8.2,
+          1.7,
+          -8.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -13.2,
+          3.3,
+          -5.9
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -12.9,
+          3.1,
+          -6.0
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -12.2,
+          2.6,
+          -6.1
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -11.3,
+          2.0,
+          -6.2
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -10.2,
+          1.3,
+          -6.3
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -9.2,
+          0.7,
+          -6.5
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "rot": [
+          -8.5,
+          0.2,
+          -6.6
+        ],
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -8.2,
+          0.0,
+          -6.6
+        ],
+        "ease": "linear"
+      }
+    ]
+  }
+}

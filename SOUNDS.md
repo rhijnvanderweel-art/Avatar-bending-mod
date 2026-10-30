@@ -213,6 +213,9 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:water.freeze` | Something (or water) freezes | 1 | 1 ± 0.05 | synth `water/freeze` | implemented, not heard |
 | `avatarbending:water.ice_shatter` | A frozen block of ice shatters | 1 | 1 ± 0.05 | synth `water/ice_shatter` | implemented, not heard |
 | `avatarbending:water.ice_melt` | Ice around a frozen creature melts | 0.6 | 1 ± 0.05 | synth `water/ice_melt` | implemented, not heard |
+| `avatarbending:water.tentacle_swing` | Full-moon tentacle combo: a strike swings (animation cue) | 0.8 | 1 ± 0.05 | synth `water/tentacle_swing` | implemented, not heard |
+| `avatarbending:water.tentacle_slap` | A full-moon tentacle slaps down | 1 | 1 ± 0.05 | synth `water/tentacle_slap` | implemented, not heard |
+| `avatarbending:water.tentacle_sweep` | The full-moon tentacles sweep a circle (combo finisher) | 1 | 1 ± 0.05 | synth `water/tentacle_sweep` | implemented, not heard |
 | `avatarbending:water.cannon_charge` | Water Cannon starts charging (water pressed into a ball) | 0.85 | 1 ± 0.05 | synth `water/cannon_charge` | implemented, not heard |
 | `avatarbending:water.cannon_fire` | Water Cannon fires its jet | 1 | 1 ± 0.05 | synth `water/cannon_fire` | implemented, not heard |
 | `avatarbending:water.cannon_hit` | The Water Cannon's jet hits someone | 0.9 | 1 ± 0.05 | synth `water/cannon_hit` | implemented, not heard |
@@ -447,6 +450,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.ice_shatter` | Ice shatters | `water.ice_shatter` × 1, 1, +0; `water.v_glass` × 0.7, 0.9, +0 | implemented, not heard |
 | `water.ice_melt` | Ice melts | `water.ice_melt` × 1, 1, +0; `water.v_swim` × 0.3, 1.5, +0 | implemented, not heard |
 | `water.wave_charge` | Crashing Wave charging | `water.wave_charge` × 1, 1, +0; `water.v_whirl` × 0.5, 1, +0 | implemented, not heard |
+| `water.tentacle_slap` | A tentacle slaps | `water.tentacle_slap` × 1, 1, +0; `earth.v_stone` × 0.4, 0.5, +0 | implemented, not heard |
+| `water.tentacle_sweep` | Tentacles sweep | `water.tentacle_sweep` × 1, 1, +0; `water.tentacle_slap` × 0.6, 0.8, +6 | implemented, not heard |
 | `water.cannon_fire` | Water Cannon fires | `water.cannon_fire` × 1, 1, +0; `water.v_glass` × 0.2, 0.6, +0 | implemented, not heard |
 | `water.cannon_hit` | The jet hits | `water.cannon_hit` × 1, 1, +0; `earth.v_stone` × 0.35, 0.6, +0 | implemented, not heard |
 | `water.wave_push` | Crashing Wave released | `water.wave_push` × 1, 1, +0; `fire.v_sweep` × 0.4, 0.7, +0 | implemented, not heard |

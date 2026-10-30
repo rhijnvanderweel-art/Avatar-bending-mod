@@ -519,14 +519,20 @@
         "knockbackUp": 0.15,
         "wetSeconds": 10.0,
         "maxTicks": 1200,
-        "bothArms": false,
+        "tentacles": false,
         "fullMoon": {
-          "_comment": "Water Whip (Full Moon): both arms are covered in water, the reach is twice as long, strikes alternate arms (faster) and hit harder; shorter cooldown.",
+          "_comment": "Water Whip (Full Moon, decision 115): water tentacles on both arms instead of a whip. Left click runs a four-strike combo (a strike every comboTicks; a pause longer than comboResetTicks starts it again): three slaps at the spot you look at within reach (everyone within slapRadius takes slapDamage, the double slam slamMultiplier more over 1.5x the radius, thrown by slapKnockback and slapLift), then a spin that hits everyone within spinRadius.",
           "cooldown": 60,
-          "damage": 6.5,
-          "reach": 14.0,
-          "strikeTicks": 7,
-          "bothArms": true
+          "tentacles": true,
+          "reach": 16.0,
+          "slapRadius": 2.2,
+          "slapDamage": 6.0,
+          "slamMultiplier": 1.4,
+          "slapKnockback": 1.1,
+          "slapLift": 0.4,
+          "spinRadius": 7.0,
+          "comboTicks": 11,
+          "comboResetTicks": 40
         }
       },
       "deep_freeze": {

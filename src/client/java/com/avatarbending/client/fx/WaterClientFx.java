@@ -63,6 +63,15 @@ public final class WaterClientFx {
 			WaterVisualsRenderer.ring(p.add(0, -0.8, 0), fx.scale() * 1.5f, 12);
 		});
 		FxPlayer.register("water.shield_fall", (level, fx, q) -> drops(level, pos(fx), fx.scale(), (int) (18 * q)));
+		FxPlayer.register("water.tentacle_slap", (level, fx, q) -> {
+			WaterVisualsRenderer.tentacles(pos(fx), new Vec3(fx.dx(), fx.dy(), fx.dz()), fx.scale(), fx.color());
+			if ((fx.color() & 8) == 0) {
+				splash(level, pos(fx), fx.scale(), q, new Vec3(0, 1, 0));
+				WaterVisualsRenderer.ring(pos(fx).add(0, -0.4, 0), fx.scale() * 1.2f, 10);
+			} else {
+				WaterVisualsRenderer.ring(pos(fx).add(0, -0.6, 0), fx.scale(), 12);
+			}
+		});
 		FxPlayer.register("water.whip_lash", (level, fx, q) -> {
 			WaterVisualsRenderer.lash(pos(fx), dir(fx), fx.scale(), fx.color());
 			splash(level, pos(fx), 0.3f, q, dir(fx));

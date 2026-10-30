@@ -906,6 +906,27 @@ def water_cannon_hit():
     return s.fade(s.mix((slam, 1.0, 0), (body, 0.9, 0), (splash(0.45, 300, 4500, 80), 0.7, 0.01)))
 
 
+@sound("water/tentacle_swing", "Water", "Full-moon tentacles swing: a heavy, wet whoosh")
+def water_tentacle_swing():
+    sw = whoosh(0.45, 1800, 300, q=1.3, peak=0.55)
+    drip = s.highpass(s.crackle(0.45, 50, 0.004), 1500) * s.env_exp(0.45, 0.05, 0.2)
+    return s.fade(s.mix((sw, 0.9, 0), (rush(0.45, 300, 2000, 2.0, 0.3) * s.env_swell(0.45, 0.5, 2.0), 0.5, 0), (drip, 0.3, 0.1)))
+
+
+@sound("water/tentacle_slap", "Water", "A tentacle slaps down: a huge wet smack with a thud")
+def water_tentacle_slap():
+    smack = s.bandpass(s.white(0.2), 300, 6000) * s.env_exp(0.2, 0.0003, 0.025)
+    thud = s.osc(0.35, 110, 45, "sine") * s.env_exp(0.35, 0.001, 0.09)
+    return s.fade(s.mix((smack, 1.0, 0), (thud, 0.9, 0), (splash(0.6, 250, 5000, 90), 0.8, 0.01)))
+
+
+@sound("water/tentacle_sweep", "Water", "The tentacles sweep a full circle: a long swirling rush ending in splashes")
+def water_tentacle_sweep():
+    dur = 0.9
+    swirl = s.sweep_bandpass(s.pink(dur), 400, 2400, q=1.6) * s.env_swell(dur, 0.55, 1.6)
+    return s.fade(s.mix((swirl, 0.9, 0), (splash(0.5, 300, 4500, 70), 0.7, 0.45), (splash(0.4, 400, 5000, 60), 0.5, 0.6)))
+
+
 @sound("water/whip_off", "Water", "Water Whip let go: the water splashes to the ground")
 def water_whip_off():
     return s.fade(splash(0.5, 200, 3500, 50))

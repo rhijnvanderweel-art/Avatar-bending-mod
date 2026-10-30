@@ -93,8 +93,11 @@ ABILITIES = [
      "and travel fast across it. Keep moving or it collapses. You can bend other abilities while riding it."),
     ("water.tide_shield", "Tide Shield", "Hold right click to raise a wall of water in front of you that stops bending, "
      "projectiles and people. Fire wears it down faster."),
-    ("water.water_whip", "Water Whip", "Toggle to draw a whip of water; left click to lash out after a short wind-up. "
-     "Hits soak the target (Wet). While the whip is out you cannot use other abilities."),
+    ("water.water_whip", "Water Whip", "Toggle to draw a whip of water around your arm; left click to lash out from that "
+     "hand after a short wind-up. Hits soak the target (Wet). While the whip is out you cannot use other abilities."),
+    ("water.water_whip.full_moon", "Water Whip (Full Moon)", "Under the full moon, water tentacles coil around both arms "
+     "and reach far out. Left click runs a four-strike combo: a right slap, a left backhand, a double slam and a spinning "
+     "sweep. The tentacles slap down where you look, throwing everyone around that spot; the spin hits everyone around you."),
     ("water.deep_freeze", "Deep Freeze", "Freeze a Wet target solid where they stand, or freeze a large patch of water "
      "into ice. Firebenders thaw sooner. Long cooldown."),
     ("water.crashing_wave", "Crashing Wave", "Charge, then send out a wave that sweeps enemies along. Jump just before "

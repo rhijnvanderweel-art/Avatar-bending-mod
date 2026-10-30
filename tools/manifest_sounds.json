@@ -1062,6 +1062,24 @@
   "seconds": 0.8
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tentacle_slap.ogg",
+  "category": "Water",
+  "description": "A tentacle slaps down: a huge wet smack with a thud",
+  "seconds": 0.63
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tentacle_sweep.ogg",
+  "category": "Water",
+  "description": "The tentacles sweep a full circle: a long swirling rush ending in splashes",
+  "seconds": 1.02
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tentacle_swing.ogg",
+  "category": "Water",
+  "description": "Full-moon tentacles swing: a heavy, wet whoosh",
+  "seconds": 0.55
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg",
   "category": "Water",
   "description": "Crashing Wave charging: water gathering and swirling around the bender",

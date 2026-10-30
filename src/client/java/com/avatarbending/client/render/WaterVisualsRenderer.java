@@ -37,6 +37,7 @@ public final class WaterVisualsRenderer {
 	private static final int FROST = 2;
 	private static final int TARGET = 3;
 	private static final int RING = 4;
+	private static final int TENTACLE = 5;
 
 	private record Transient(int kind, Vec3 pos, Vec3 dir, float size, float life, long start, int flags) {
 	}
@@ -74,6 +75,15 @@ public final class WaterVisualsRenderer {
 	/** An expanding ring of water (a fully charged wave, a shield bursting). */
 	public static void ring(Vec3 pos, float radius, float life) {
 		add(new Transient(RING, pos, Vec3.ZERO, radius, life, now(), 0));
+	}
+
+	/**
+	 * Full-moon tentacles strike (decision 115): from the bender's arms (flags: 1 right, 2 left, 3 both) they arc out to
+	 * {@code impact} and slap down; flags 8 is the spin, four tentacles sweeping a circle {@code radius} wide around them.
+	 * {@code fromBender} points from the bender's feet to the impact.
+	 */
+	public static void tentacles(Vec3 impact, Vec3 fromBender, float radius, int flags) {
+		add(new Transient(TENTACLE, impact, fromBender, radius, 10, now(), flags));
 	}
 
 	private static void add(Transient t) {
@@ -369,6 +379,7 @@ public final class WaterVisualsRenderer {
 					WaterModels.water(c, WaterModels.tube(), st, pose, EarthVisualsRenderer.lightAt(level, t.pos), (int) (210 * (1f - f)) << 24 | 0xFFFFFF);
 					pose.popPose();
 				}
+				case TENTACLE -> tentacleStrike(pose, c, st, t, f, cam);
 				default -> {
 				}
 			}
@@ -420,6 +431,65 @@ public final class WaterVisualsRenderer {
 			link(pose, c, st, prev.subtract(cam), p.subtract(cam), false);
 			prev = p;
 		}
+	}
+
+	/** One strike of the full-moon tentacles (see {@link #tentacles}). */
+	private static void tentacleStrike(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Transient t, float f, Vec3 cam) {
+		// out in three ticks, a moment on the target, back in four
+		float out = f < 0.3f ? f / 0.3f : f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f;
+		out = Mth.clamp(out, 0f, 1f);
+		Vec3 feet = t.pos.subtract(t.dir);
+		Vec3 flat = new Vec3(t.dir.x, 0, t.dir.z);
+		Vec3 fwd = flat.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : flat.normalize();
+		Vec3 right = new Vec3(-fwd.z, 0, fwd.x);
+		Vec3 chest = feet.add(0, 1.3, 0);
+		if ((t.flags & 8) != 0) {
+			// the spin: four tentacles sweeping round at their full length
+			double turn = f * Math.PI * 2;
+			for (int k = 0; k < 4; k++) {
+				double a = turn + k * Math.PI / 2;
+				Vec3 dir = new Vec3(Math.cos(a), 0, Math.sin(a));
+				Vec3 tip = chest.add(dir.scale(t.size * out)).add(0, -0.4, 0);
+				arc(pose, c, st, chest.add(dir.scale(0.4)), tip, 0.6 * out, cam, 0.34f);
+			}
+			return;
+		}
+		for (int side = 0; side < 2; side++) {
+			boolean rightArm = side == 0;
+			if ((t.flags & (rightArm ? 1 : 2)) == 0) continue;
+			Vec3 hand = chest.add(right.scale(rightArm ? 0.4 : -0.4)).add(fwd.scale(0.3)).add(0, -0.15, 0);
+			for (int k = 0; k < 2; k++) {
+				Vec3 spread = right.scale((k == 0 ? 0.6 : -0.6) * t.size * 0.4);
+				Vec3 target = t.pos.add(spread);
+				Vec3 tip = hand.add(target.subtract(hand).scale(out));
+				arc(pose, c, st, hand, tip, hand.distanceTo(tip) * 0.25, cam, 0.42f);
+			}
+		}
+	}
+
+	/** A tentacle as a chain of water from {@code a} to {@code b}, bowed up by {@code lift}, tapering towards its tip. */
+	private static void arc(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Vec3 a, Vec3 b, double lift, Vec3 cam, float base) {
+		int n = 10;
+		Vec3 prev = a;
+		for (int i = 1; i <= n; i++) {
+			double u = i / (double) n;
+			Vec3 p = a.add(b.subtract(a).scale(u)).add(0, Math.sin(u * Math.PI) * lift, 0);
+			thickLink(pose, c, st, prev.subtract(cam), p.subtract(cam), base * (float) (1.0 - u * 0.65));
+			prev = p;
+		}
+	}
+
+	private static void thickLink(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Vec3 a, Vec3 b, float thickness) {
+		Vec3 d = b.subtract(a);
+		double len = d.length();
+		if (len < 1e-3) return;
+		pose.pushPose();
+		pose.translate(a.x, a.y, a.z);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees((float) Math.toDegrees(Math.atan2(d.x, d.z))));
+		WindModels.rotate(pose, Axis.XP.rotationDegrees((float) Math.toDegrees(-Math.asin(d.y / len))));
+		pose.scale(thickness / 0.2f, thickness / 0.2f, (float) (len / 0.5));
+		WaterModels.water(c, WaterModels.segment(), st, pose, WindModels.FULL_BRIGHT, 0xE6FFFFFF);
+		pose.popPose();
 	}
 
 	/** Deep Freeze: frost racing from the hand to the target as a line of small ice shards. */

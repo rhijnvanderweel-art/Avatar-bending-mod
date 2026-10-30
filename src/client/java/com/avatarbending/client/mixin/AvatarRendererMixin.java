@@ -62,6 +62,7 @@ public abstract class AvatarRendererMixin {
 		int whip = pub.visual("water.water_whip");
 		if (whip != 0 && (arm == model.rightArm || whip >= 2)) {
 			WaterLayers.firstPersonSleeve(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, light);
+			if (whip == 3) WaterLayers.firstPersonTentacles(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, light);
 		}
 	}
 }

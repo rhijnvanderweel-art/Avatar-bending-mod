@@ -35,8 +35,46 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 			getParentModel().translateToHand(state, arm, pose);
 			pose.translate((arm == HumanoidArm.LEFT ? 1f : -1f) / 16f, 5f / 16f, 0f);
 			sleeve(pose, collector, state.ageInTicks, light);
+			if (whip == 3) tentacles(pose, collector, state.ageInTicks, light, arm == HumanoidArm.RIGHT, 9);
 			pose.popPose();
 		}
+	}
+
+	/**
+	 * Full moon (decision 115): two water tentacles growing out of the hand, curling and swaying like an octopus's,
+	 * {@code links} pieces long. Drawn in the arm's own frame, so they follow every move of the combo.
+	 */
+	private static void tentacles(PoseStack pose, SubmitNodeCollector collector, float age, int light, boolean right, int links) {
+		EntityRenderState st = new EntityRenderState();
+		st.ageInTicks = age;
+		for (int k = 0; k < 2; k++) {
+			pose.pushPose();
+			// out of the hand, down the arm, the two splayed a little apart
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(-90f + (k == 0 ? -14f : 14f)));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees((right ? -1 : 1) * (k == 0 ? 10f : 22f)));
+			for (int i = 0; i < links; i++) {
+				float thick = 0.24f - 0.016f * i;
+				float len = 0.36f;
+				pose.pushPose();
+				pose.scale(thick / 0.2f, thick / 0.2f, len / 0.5f);
+				WaterModels.water(collector, WaterModels.segment(), st, pose, light, 0xE0FFFFFF);
+				pose.popPose();
+				pose.translate(0f, 0f, len * 0.92f);
+				float wave = (float) Math.sin(age * 0.18f + i * 0.7f + k * 2.1f);
+				WindModels.rotate(pose, Axis.XP.rotationDegrees(7f + wave * 9f));
+				WindModels.rotate(pose, Axis.YP.rotationDegrees(wave * 7f * (k == 0 ? 1 : -1)));
+			}
+			pose.popPose();
+		}
+	}
+
+	/** First person (full moon): shorter tentacles on the visible arm. */
+	public static void firstPersonTentacles(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, float age, int light) {
+		pose.pushPose();
+		arm.translateAndRotate(pose);
+		pose.translate((right ? -1f : 1f) / 16f, 10f / 16f, 0f);
+		tentacles(pose, collector, age, light, right, 5);
+		pose.popPose();
 	}
 
 	/** First person: the water on the visible arm. */

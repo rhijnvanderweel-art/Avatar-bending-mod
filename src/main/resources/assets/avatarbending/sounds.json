@@ -1739,6 +1739,31 @@
     ],
     "subtitle": "subtitles.avatarbending.water.ice_melt"
   },
+  "water.tentacle_swing": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tentacle_swing",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tentacle_swing"
+  },
+  "water.tentacle_slap": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tentacle_slap"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tentacle_slap"
+  },
+  "water.tentacle_sweep": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tentacle_sweep"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tentacle_sweep"
+  },
   "water.cannon_charge": {
     "sounds": [
       {
