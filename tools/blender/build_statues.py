@@ -178,11 +178,11 @@ FACES = {
         "..,-===-,....,-===-,..",
         "..-=====-....-=====-..",
         "...,-##=,....,=##-,...",
-        "...-whpw,....,whpw-...",
+        "..,-whpw,....,whpw-,..",
         "...,,--,......,--,,...",
-        "....,.....',.....,....",
-        "....,.....+-.....,....",
-        ".....,...,+=-...,.....",
+        "..........',..........",
+        "..........+-..........",
+        ".......,.,+=,.,.......",
         "......,..-==-..,......",
         ".......,......,.......",
         "........-====-........",
@@ -222,13 +222,13 @@ FACES = {
         "......................",
         "......................",
         "......................",
-        ".k..................k.",
-        ".kk,-==-......-==-,kk.",
-        "..kk..............kk..",
-        "..k-###=,....,=###-k..",
-        ".kklwhpw,....,whpwlkk.",
-        ".kk.wopw-....-wopw.kk.",
-        "..k..,,...',...,,..k..",
+        "....-==-......-==-....",
+        ".kkk..............kkk.",
+        "..kkkkk........kkkkk..",
+        "...k###=,....,=###k...",
+        "...lwhpw,....,whpwl...",
+        "....wopw-....-wopw....",
+        ".....,,...',...,,.....",
         "..........'-..........",
         ".........,+=,.........",
         "..........,,..........",
@@ -248,14 +248,14 @@ FACES = {
         "............................",
         "............................",
         "............................",
-        ".kk......................kk.",
+        "............................",
+        ".....-===-........-===-.....",
         ".kkk....................kkk.",
-        "..kkk,-===-......-===-,kkk..",
-        "...kk..................kk...",
-        "..kk-####=,......,=####-kk..",
-        ".kkklwwhpw,......,whpwwlkkk.",
-        ".kk.-wwopw-......-wopww-.kk.",
-        "..k..,---,........,---,..k..",
+        "..kkkkkk............kkkkkk..",
+        "...kk####=,......,=####kk...",
+        "....lwwhpw,......,whpwwl....",
+        ".....wwopw-......-wopww.....",
+        "......,---,......,---,......",
         ".............',.............",
         ".............+,.............",
         ".............+-.............",
@@ -870,8 +870,8 @@ def yangchen() -> K.Statue:
                                                     fx_lines(("-x", "+x"), "z", [12.5, 14.5], lo=78))))
     h = Head(s, 0, 94, 11, "woman", glow=True, fx=(fx_arrow_head,))
     h.neck(depth=7)
-    hair_shell(s, h, hair, rows=5, side_to=15, back_to=21)
-    parting(s, h, 5)
+    hair_shell(s, h, hair, rows=5, side_to=15, back_to=21, fringe=0)
+    parting(s, h, 5, fringe=0)
     s.box((-6, 64, h.zb - 3), (6, h.y1 - 6, h.zb - 1), hair)
     s.box((-5, 58, h.zb - 3), (5, 64, h.zb - 1), hair)
     s.box((-7, 98, h.zb - 4), (7, 101, h.zb - 1), dict(kind="metal", tone=5.0))
@@ -932,17 +932,19 @@ def lhamo() -> K.Statue:
     plinth(s, "air")
     cloud = dict(kind="cloud")
     above = lambda x, y, z: y >= 0  # noqa: E731
-    ellipsoid(s, (0, 12, 0), (31, 14, 28), cloud, cut=above, step=2)
-    ellipsoid(s, (-20, 22, 10), (14, 12, 14), cloud, step=2)
-    ellipsoid(s, (19, 21, -8), (15, 12, 15), cloud, step=2)
-    ellipsoid(s, (9, 28, 15), (15, 11, 13), cloud, step=2)
-    ellipsoid(s, (-10, 30, -12), (16, 11, 14), cloud, step=2)
-    ellipsoid(s, (0, 36, 2), (22, 10, 20), cloud, step=2)
+    ellipsoid(s, (0, 12, 0), (32, 14, 28), cloud, cut=above, step=4)
+    ellipsoid(s, (-20, 22, 10), (14, 12, 14), cloud, step=4)
+    ellipsoid(s, (20, 21, -8), (15, 12, 15), cloud, step=4)
+    ellipsoid(s, (8, 28, 16), (15, 11, 13), cloud, step=4)
+    ellipsoid(s, (-12, 30, -12), (16, 11, 14), cloud, step=4)
+    ellipsoid(s, (0, 36, 2), (22, 10, 20), cloud, step=4)
     robe = cloth(5.6, sp=6, amp=1.0)
     shawl = cloth(4.2, sp=7, amp=1.1)
     hair = dict(kind="hair", tone=3.2)
-    rounded(s, (-23, 44, -8), (23, 54, 17), 3, dict(robe, amp=0.7))
-    limb(s, (-19, 49, 15.5), (15, 50, 15.5), (5, 6, 3), dict(robe, amp=0.5))
+    rounded(s, (-20, 44, -8), (20, 53, 14), 5, dict(robe, amp=0.7))
+    for sx in (-1, 1):
+        ellipsoid(s, (sx * 17, 48.5, 7), (7, 4.5, 8), dict(robe, amp=0.5), step=1)
+    limb(s, (-17, 49, 14.5), (13, 50, 14.5), (5, 6, 3), dict(robe, amp=0.5))
     s.box((9, 52, 6), (16, 56, 13), SKIN)
     s.box((-16, 52, 3), (-9, 55, 10), SKIN)
     rounded(s, (-12, 52, -7), (12, 70, 7), 2, robe)
@@ -982,10 +984,10 @@ def korra() -> K.Statue:
     boots = cloth(3.2, amp=0.3)
     wrap = cloth(5.8, amp=0.2, lines=())
     for sx in (-1, 1):
-        x0, x1 = (5, 14) if sx > 0 else (-14, -5)
+        x0, x1 = (9, 18) if sx > 0 else (-18, -9)
         boot(s, x0, x1, boots, z0=-5, z1=8, h=12)
         s.box((x0 - 1, 11, -6), (x1 + 1, 16, 7), FUR)
-        s.box((x0, 16, -4), (x1, 38, 5), pants)
+        limb(s, (sx * 13, 18, 0), (sx * 8.5, 38, 0), (9, 4, 9), pants)
     taper(s, 34, 56, 18, 16, 10, 9, -10, -9, dict(parka, fx=(fx_lines(("+z",), "x", [-0.5], lo=34, hi=56),)), step=4)
     s.box((-19, 31, -11), (19, 36, 11), FUR)
     rounded(s, (-15, 54, -8), (15, 88, 9), 2, dict(parka, fx=(fx_vdots(0, 62, 84),)))
@@ -1144,14 +1146,18 @@ def taqqiq() -> K.Statue:
     s.box((17, 82, 24), (24, 89, 29), skin)
     s.box((19, 85, 29), (21, 87, 35), skin)
     s.box((24, 84, 25), (26, 87, 28), skin)
-    # head inside the hood, a ring of fur round the face
-    s.box((-15, 86, -13), (15, 117, 12), parka)
-    s.box((-14, 117, -12), (14, 120, 10), parka)
-    s.box((-11, 89, -2), (11, 116, 13), VOID)
+    # head inside the hood, an oval ring of fur round the face
+    rounded(s, (-14, 86, -13), (14, 117, 11), 5, dict(parka, amp=0.6))
+    rounded(s, (-12, 117, -11), (12, 119, 9), 4, dict(parka, amp=0.4))
+    rounded(s, (-8, 119, -7), (8, 120, 5), 3, dict(parka, amp=0.3))
+    s.box((-11, 89, 0), (11, 116, 13), VOID)
     h = Head(s, 0, 92, 11, "man", tone=6.6)
-    for lo, hi in (((-15, 112, 10), (15, 120, 15)), ((-15, 86, 10), (15, 91, 15)), ((-15, 86, 10), (-10, 120, 15)),
-                   ((10, 86, 10), (15, 120, 15))):
-        s.box(lo, hi, FUR)
+
+    def ring(x, y, z):
+        outer = (x / 14.5) ** 2 + ((y - 102.5) / 17.0) ** 2 <= 1
+        inner = (x / 10.0) ** 2 + ((y - 102.5) / 12.5) ** 2 <= 1
+        return outer & ~inner
+    solid(s, (-16, 84, 9), (16, 122, 14), ring, FUR, step=(2, 2, 1))
     s.box((h.x0 + 2, h.y0 - 2, h.zf - 6), (h.x1 - 2, h.y0 + 3, h.zf + 1), dict(kind="hair", tone=3.4))
     return s
 
@@ -1181,7 +1187,7 @@ def roku() -> K.Statue:
     for sx in (-1, 1):
         a, b = (12, 24) if sx > 0 else (-24, -12)
         s.box((a, 82, -9), (b, 90, 9), dict(robe, hems=((82, 84),)))
-        steps = ((22, 26, 86, 92, 7), (24, 28, 90, 96, 5), (25, 28, 95, 100, 3))
+        steps = ((22, 27, 84, 91, 9), (26, 30, 87, 92, 8), (29, 32, 90, 94, 6))
         for o0, o1, y0, y1, dz in steps:
             x0, x1 = (o0, o1) if sx > 0 else (-o1, -o0)
             s.box((x0, y0, -dz), (x1, y1, dz), dict(robe, amp=0.4, sp=3))
@@ -1346,6 +1352,7 @@ def ryuka() -> K.Statue:
 # ---------------------------------------------------------------------------------------------------------------------
 # EARTH (green-grey jade)
 
+FAN_EMBLEM = ["..#####..", ".#..#..#.", "#..###..#", "#.#.#.#.#", ".#..#..#.", "....#....", "...###..."]
 CREST = ["......##......", "....######....", "...##.##.##...", "..##..##..##..", "..#.######.#..", ".##.#.##.#.##.",
          ".#..######..#.", "##....##....##", "#.##########.#", "##############"]
 WING = ["#.....", "##....", "###...", "####..", "#####.", "######", "######", ".#####", "..####"]
@@ -1377,16 +1384,17 @@ def kyoshi() -> K.Statue:
     skin = dict(SKIN, tone=7.2)
     robe = cloth(5.0, sp=7, amp=1.2, ftop=58, fbot=0, hems=((0, 3),))
     armour = dict(kind="scales", tone=4.4, rh=4, cw=5)
+    skirt = dict(kind="scales", tone=4.6, rh=6, cw=7, fx=(fx_trim(("+z", "-z", "+x", "-x"), 28, 31, "dots"),))
     hair = dict(kind="hair", tone=2.6)
     obi = cloth(4.0, amp=0.3, fx=(fx_trim(("+z", "-z", "+x", "-x"), 57, 62, "key"),))
     taper(s, 0, 58, 20, 14, 11, 8, -12, -8, robe, step=4)
     s.sym((3, 0, 9), (9, 2, 14), cloth(3.4, amp=0.2))
-    s.box((-13, 28, 9), (13, 58, 11), dict(armour, y0=28))
-    s.sym((13, 30, -9), (17, 58, 9), dict(armour, y0=30))
-    s.box((-13, 30, -11), (13, 58, -9), dict(armour, y0=30))
+    s.box((-13, 28, 9), (13, 58, 11), dict(skirt, y0=28))
+    s.sym((13, 30, -9), (17, 58, 9), dict(skirt, y0=28))
+    s.box((-13, 30, -11), (13, 58, -9), dict(skirt, y0=28))
     rounded(s, (-13, 56, -7), (13, 72, 7), 2, robe)
     rounded(s, (-14, 70, -8), (14, 88, 8), 2, robe)
-    s.box((-11, 68, 8), (11, 86, 10), dict(armour, y0=68, tone=4.8))
+    s.box((-11, 68, 8), (11, 86, 10), dict(METAL, tone=5.2, fx=(fx_emblem(FAN_EMBLEM, -4, 83), fx_trim(("+z",), 68, 70, "dots"))))
     s.box((-14, 56, -8), (14, 64, 11), obi)
     limb(s, (-8, 90, 8.5), (0, 84, 9.5), (4, 2, 1), cloth(5.8, amp=0.2))
     limb(s, (8, 90, 8.5), (0, 84, 9.5), (4, 2, 1), cloth(5.8, amp=0.2))
@@ -1612,15 +1620,16 @@ def build_one(sid: str):
     make, element, glow = STATUES[sid]
     s = make()
     glow_png = TEX / f"{sid}_glow.png" if glow else None
-    obj, rects, size = K.realize(s, TEX / f"{sid}.png", glow_png, PAINTERS)
+    obj, rects, size, (lo, hi) = K.realize(s, TEX / f"{sid}.png", glow_png, PAINTERS)
     tris, verts = bp.export_abm(obj, MESH / f"statue_{sid}.abm", EXPORT_SCALE)
     bp.use_material(obj, bp.textured_material(sid, TEX / f"{sid}.png"))
     if glow_png is not None:
         add_glow(obj.data.materials[0], glow_png)
-    xs = [p.lo[0] for p in s.parts] + [p.hi[0] for p in s.parts]
-    zs = [p.lo[2] for p in s.parts] + [p.hi[2] for p in s.parts]
-    info = dict(id=sid, height=s.height(), verts=verts, tris=tris, parts=len(s.parts), atlas=size,
-                x=(min(xs) / 16, max(xs) / 16), z=(min(zs) / 16, max(zs) / 16))
+    info = dict(id=sid, height=hi[1] / 16, verts=verts, tris=tris, parts=len(s.parts), atlas=size,
+                x=(lo[0] / 16, hi[0] / 16), z=(lo[2] / 16, hi[2] / 16), y0=lo[1] / 16)
+    limit_x, limit_z = (4.5, 2.5) if sid == "kyoshi_island" else (2.5, 2.5)
+    assert max(-lo[0], hi[0]) <= limit_x * 16 and max(-lo[2], hi[2]) <= limit_z * 16, f"{sid}: outside its footprint {info}"
+    assert lo[1] == -8, f"{sid}: the plinth must start half a block under the feet"
     print(sid, info, flush=True)
     return s, obj, info
 

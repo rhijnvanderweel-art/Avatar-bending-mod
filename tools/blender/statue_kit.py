@@ -32,7 +32,7 @@ RIM_LIGHT = np.array((-0.5, 0.85, 0.45)) / np.linalg.norm((-0.5, 0.85, 0.45))
 RELIEF = 2.8      # tones per unit of relief slope
 AO_GAIN = 3.3     # tones taken off a fully occluded texel
 AO_REACH = 14     # texels an occlusion ray looks
-RIM_GAIN = 0.95   # tones a convex edge gains facing the light (loses facing away)
+RIM_GAIN = 0.75   # tones a convex edge gains facing the light (loses facing away)
 
 # Base tones on the ten-step palette (0 darkest .. 9 lightest).
 SKIN, CLOTH, CLOTH_DARK, HAIR, TRIM, FUR, WOOD, METAL, PLINTH = 6.3, 5.0, 4.2, 3.5, 5.6, 6.4, 4.3, 4.6, 4.3
@@ -136,7 +136,7 @@ def ellipsoid(s: Statue, centre, radii, tag, cut=None, step: int = 1, **kw) -> P
     """A stepped ellipsoid (radii in texels), in steps of {step} texels; {cut}(x, y, z) -> bool keeps only part."""
     c = np.asarray(centre, float)
     r = np.asarray(radii, float)
-    lo = np.floor(c - r).astype(int)
+    lo = (np.floor((c - r) / step) * step).astype(int)  # on a grid of {step}, so shapes of one statue line up
     hi = np.ceil(c + r).astype(int)
     n = -(-(hi - lo) // step)
     hi = lo + n * step
@@ -321,19 +321,26 @@ def k_skin(F: Face) -> None:
 
 
 def k_cloth(F: Face) -> None:
-    """Cloth: folds running down (deeper towards {fbot}), raised hems."""
+    """Cloth: carved creases running down, irregularly spaced, each starting at its own height and deepening towards
+    the hem (the garment's lower edge, or {fbot}); raised hems, incised lines."""
     t = F.tag
     F.tone += t.get("tone", CLOTH)
-    if not F.top:
-        sp = t.get("sp", 7.0)
-        amp = t.get("amp", 1.1)
-        if "ftop" in t:
-            depth = np.clip((t["ftop"] - F.y) / max(1.0, t["ftop"] - t.get("fbot", 0)), 0.15, 1.0)
-        else:
-            depth = 1.0
-        u = F.u + t.get("phase", 0.0)
-        wig = 2.0 * bp.fbm(np.stack([u * 0.03, F.y * 0.028, np.full(u.shape, t.get("seed", 0) * 3.7)], -1), 3)
-        F.h += amp * depth * (np.sin(2 * math.pi * (u + wig * sp * 0.4) / sp) + 0.45 * np.sin(2 * math.pi * u / (sp * 1.73) + 1.3))
+    if not F.top and t.get("amp", 1.1) > 0.3:
+        sp = t.get("sp", 7.0) * 1.3
+        amp = t.get("amp", 1.1) * 1.5
+        top = t.get("ftop", F.part.hi[1])
+        bot = t.get("fbot", F.part.lo[1])
+        seed = t.get("seed", 0) + (1 if F.side else 0) + (2 if F.d in ("-z", "-x") else 0)
+        u = F.u + t.get("phase", 0.0) + 2.5 * bp.fbm(np.stack([F.u * 0.04, F.y * 0.02, np.full(F.u.shape, seed * 3.7)], -1), 2)
+        k = np.floor(u / sp)
+        kk = np.stack([k, k * 0 + seed, k * 0], -1)
+        off = (hash3(kk, 21) - 0.5) * 0.5 * sp
+        d = (u / sp - k - 0.5) * sp - off
+        start = bot + (top - bot) * (0.35 + 0.65 * hash3(kk, 22))
+        env = np.clip((start - F.y) / 8.0, 0, 1) * np.clip(0.5 + (top - F.y) / max(1.0, top - bot), 0.5, 1.0)
+        crease = np.clip(1 - np.abs(d) / 1.7, 0, 1)
+        F.h -= amp * env * crease
+        F.tone -= 0.5 * env * (np.abs(d) < 0.5)
     for y0, y1 in t.get("hems", ()):
         band = (F.y >= y0) & (F.y < y1)
         F.raise_(band, 0.9, 0.35)
@@ -433,7 +440,7 @@ PAINTERS = {"plain": k_plain, "skin": k_skin, "cloth": k_cloth, "hair": k_hair, 
 FACE_TOKENS = {
     ".": (0.0, 0.0), " ": (0.0, 0.0), "'": (0.7, 0.0), "+": (1.4, 0.0), "*": (2.3, 0.0),
     ",": (-0.8, 0.0), "-": (-1.6, 0.0), "=": (-2.6, 0.0), "#": (-3.6, 0.0), "@": (-4.6, 0.0),
-    "w": (1.5, 0.8), "o": (-2.4, 1.0), "p": (-3.6, 1.0), "h": (2.6, 1.0), "l": (-2.6, 0.55),
+    "w": (1.8, 0.8), "o": (-3.0, 1.0), "p": (-4.4, 1.0), "h": (2.6, 1.0), "l": (-2.8, 0.55),
 }
 
 
@@ -474,7 +481,7 @@ STONES = {
     "water": dict(pal=hexes("1a2028", "27313c", "36434f", "475664", "5a6a79", "6e7f8f", "8394a4", "99aab8", "b2c1cd", "ccd9e2"),
                   grain="slate"),
     # dark red granite, speckled black and pale
-    "fire": dict(pal=hexes("1e0d0b", "2f1411", "441b16", "58231c", "6d2d24", "82392e", "974838", "ab5945", "bf6f58", "d48b72"),
+    "fire": dict(pal=hexes("1a0a09", "2c100e", "421612", "581d17", "6e251d", "853024", "9a3d2e", "ae4d3b", "c2614d", "d67c66"),
                  grain="granite"),
     # green-grey jade, clouded, with pale veins
     "earth": dict(pal=hexes("17231c", "223429", "2d4637", "395845", "466a53", "557c62", "678f74", "7ba288", "94b69f", "b1ceba"),
@@ -633,4 +640,6 @@ def realize(statue: Statue, png: Path, glow_png: Path | None, extra_painters=Non
         for li in poly.loop_indices:
             layer.data[li].uv = uvs[mesh.loops[li].vertex_index]
     obj = abx.link(bpy.data.objects.new("statue_" + statue.id, mesh))
-    return obj, len(faces), (w, h)
+    idx = np.nonzero(occ)
+    extent = (tuple(int(i.min()) + int(o) for i, o in zip(idx, lo)), tuple(int(i.max()) + 1 + int(o) for i, o in zip(idx, lo)))
+    return obj, len(faces), (w, h), extent
