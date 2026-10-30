@@ -51,6 +51,24 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:clash.loop` | A beam clash goes on (repeated while it lasts) | 0.8 | 1 ± 0.05 | synth `clash/loop` | implemented, not heard |
 | `avatarbending:clash.end` | A beam clash is decided: the winner's beam blasts through | 1 | 1 ± 0.05 | synth `clash/end` | implemented, not heard |
 
+## World
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:block.sanctuary_door.open` | The sanctuary's great doors grind open (heard round the doorway) | 1 | 1 ± 0.05 | synth `sanctuary/door_open` | implemented, not heard |
+| `avatarbending:block.sanctuary_door.close` | The sanctuary's great doors boom shut | 1 | 1 ± 0.05 | synth `sanctuary/door_close` | implemented, not heard |
+| `avatarbending:block.statue_pedestal.read` | Reading a statue's plaque | 0.7 | 1 ± 0.05 | vanilla `block/tuff/step1`, vanilla `block/tuff/step2` | implemented, not heard |
+| `avatarbending:sanctuary.awaken` | The air Avatars wake in the sanctuary: eyes alight, wind bursting from the statues | 1 | 1 ± 0.05 | synth `sanctuary/awaken` | implemented, not heard |
+| `avatarbending:sanctuary.blackout` | Everyone in the sanctuary blacks out | 1 | 1 ± 0.05 | synth `sanctuary/blackout` | implemented, not heard |
+
+## Spirit
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:spirit.avatar_appear` | A past Avatar's spirit appears (only avatars see it) | 0.9 | 1 ± 0.05 | synth `spirit/avatar_appear` | implemented, not heard |
+| `avatarbending:spirit.avatar_fade` | A past Avatar's spirit fades | 0.8 | 1 ± 0.05 | synth `spirit/avatar_fade` | implemented, not heard |
+| `avatarbending:spirit.gem_shine` | The setting sun lights the gem on Roku's statue | 0.9 | 1 ± 0.05 | synth `spirit/gem_shine` | implemented, not heard |
+
 ## Failure
 
 | Id | Trigger | Volume | Pitch | Source | Status |

@@ -46,6 +46,8 @@ import com.avatarbending.mixin.StructureTemplateAccess;
  * </ul>
  */
 public class PartPiece extends TemplateStructurePiece {
+	/** How deep under an island the sea is filled at most (deep ocean floors lie about 30 below sea level). */
+	private static final int SEA_FILL = 48;
 	private final Part.Mode mode;
 	private final int ground;
 	private final int blend;
@@ -99,6 +101,8 @@ public class PartPiece extends TemplateStructurePiece {
 			case BUILDING -> box.inflatedBy(blend, blend, blend);
 			case GROUND -> box.inflatedBy(0, 24, 0);
 			case NATURAL -> new BoundingBox(box.minX(), box.minY() - 24, box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+			case SEA -> new BoundingBox(box.minX(), box.minY() - SEA_FILL, box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+			case SEABED -> box;
 		};
 	}
 
@@ -125,10 +129,11 @@ public class PartPiece extends TemplateStructurePiece {
 				shapeGround(level, chunkBB);
 				this.template.placeInWorld(level, this.templatePosition, referencePos, this.placeSettings, random, 2);
 			}
-			case NATURAL -> {
+			case NATURAL, SEA -> {
 				this.template.placeInWorld(level, this.templatePosition, referencePos, this.placeSettings, random, 2);
 				fillUnder(level, chunkBB);
 			}
+			case SEABED -> this.template.placeInWorld(level, this.templatePosition, referencePos, this.placeSettings, random, 2);
 			case GROUND -> {
 				StructurePlaceSettings settings = this.placeSettings.copy().addProcessor(new GroundProcessor(ground));
 				this.template.placeInWorld(level, this.templatePosition, referencePos, settings, random, 2);
@@ -297,7 +302,8 @@ public class PartPiece extends TemplateStructurePiece {
 				int[] l = local(x, z);
 				int lowest = f.lowest(l[0], l[1]);
 				if (lowest < 0) continue;
-				for (int y = templatePosition.getY() + lowest - 1, n = 0; n < 32 && y > level.getMinY(); y--, n++) {
+				int depth = mode == Part.Mode.SEA ? SEA_FILL : 32;
+				for (int y = templatePosition.getY() + lowest - 1, n = 0; n < depth && y > level.getMinY(); y--, n++) {
 					pos.set(x, y, z);
 					BlockState here = level.getBlockState(pos);
 					if (!here.isAir() && !here.canBeReplaced() && here.getFluidState().isEmpty()) break;

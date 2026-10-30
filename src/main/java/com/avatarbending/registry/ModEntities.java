@@ -8,6 +8,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
+
 import com.avatarbending.AvatarBending;
 import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.entity.CometEntity;
@@ -27,6 +29,7 @@ import com.avatarbending.entity.TwisterEntity;
 import com.avatarbending.entity.WaterBlob;
 import com.avatarbending.entity.WaterSpout;
 import com.avatarbending.entity.WaterWave;
+import com.avatarbending.spirit.AvatarSpirit;
 
 /**
  * Effect entities (none of them are saved; all update every tick so other players see them move smoothly) and the
@@ -99,6 +102,11 @@ public final class ModEntities {
 
 	private ModEntities() {
 	}
+
+	/** Roku's and Kyoshi's spirits (decision 115): seen only by avatars, never saved. */
+	public static final EntityType<AvatarSpirit> AVATAR_SPIRIT = register("avatar_spirit",
+			FabricEntityType.Builder.<AvatarSpirit>createMob(AvatarSpirit::new, MobCategory.MISC, b -> b.defaultAttributes(AvatarSpirit::createAttributes))
+					.sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).noSave().fireImmune());
 
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AvatarBending.id(name));

@@ -9,6 +9,8 @@ final class SpiritSprites {
 	static final Identifier DIALOGUE_BOX = AvatarBending.id("spirit/dialogue_box");
 	static final Identifier PORTRAIT_TUI = AvatarBending.id("spirit/portrait_tui");
 	static final Identifier PORTRAIT_LA = AvatarBending.id("spirit/portrait_la");
+	static final Identifier PORTRAIT_ROKU = AvatarBending.id("spirit/portrait_roku");
+	static final Identifier PORTRAIT_KYOSHI = AvatarBending.id("spirit/portrait_kyoshi");
 	static final Identifier MINIGAME_TRACK = AvatarBending.id("spirit/minigame_track");
 	static final Identifier MINIGAME_ZONE = AvatarBending.id("spirit/minigame_zone");
 	static final Identifier MINIGAME_MARKER = AvatarBending.id("spirit/minigame_marker");

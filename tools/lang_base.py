@@ -624,6 +624,85 @@ for key, text in [
     L["npc.avatarbending." + key] = text
 
 # ------------------------------------------------------------------ achievements (27)
+
+# ------------------------------------------------------------------ the sanctuary and the spirits of past Avatars (round 8, decision 115)
+# the statues' plaques (read from the pedestal under each statue)
+STATUES = [
+    ("aang", "Avatar Aang",
+     "Aang was the last of the Air Nomads, frozen in ice for a century before he woke to end the Hundred Year War. Gentle and playful, he found ways to win without taking a life."),
+    ("yangchen", "Avatar Yangchen",
+     "Yangchen of the Western Air Temple was a towering spiritual figure who placed the balance of the world above all else. Long after her time, the nations still kept her festivals."),
+    ("dawa", "Avatar Dawa",
+     "Dawa was an Air Nomad of the Eastern Air Temple who walked the world for ninety years with nothing but his robe. He ended a famine by teaching rival valleys to share one harvest."),
+    ("lhamo", "Avatar Lhamo",
+     "Lhamo of the Northern Air Temple meditated for forty days on a single cloud to calm a storm that had raged for a year. Monks still sit in silence on the day it broke."),
+    ("korra", "Avatar Korra",
+     "Korra of the Southern Water Tribe was a fearless fighter who mastered three elements as a child. She opened the spirit portals and brought spirits and people together again."),
+    ("kuruk", "Avatar Kuruk",
+     "Kuruk of the Northern Water Tribe was a big-hearted wanderer who spent his life hunting dark spirits that preyed on people. He fought those battles alone, so few knew what they cost him."),
+    ("siku", "Avatar Siku",
+     "Siku was a healer of the Southern Water Tribe who mended the wounded of both sides through a long war at sea. Her bowl of water is said to have never run dry."),
+    ("taqqiq", "Avatar Taqqiq",
+     "Taqqiq of the Northern Water Tribe was a hunter who led his people across the ice through the longest winter ever told. He bent the sea itself into a road home."),
+    ("roku", "Avatar Roku",
+     "Roku was born in the Fire Nation and kept the peace for decades beside his friend, Fire Lord Sozin. He died defending his island home when its volcano erupted."),
+    ("szeto", "Avatar Szeto",
+     "Szeto served the Fire Lord as a royal advisor and spent his life in the work of government. He used that office to bring order and prosperity to the Fire Nation and to aid the poor."),
+    ("hoshen", "Avatar Hoshen",
+     "Hoshen was a Fire Nation general who laid down his command the day he learned he was the Avatar. He spent the rest of his life guarding the border villages he had once raided."),
+    ("ryuka", "Avatar Ryuka",
+     "Ryuka was a dancer from the Fire Nation's southern islands who learned firebending from the dragons. Her flames were said to be warm enough to heal and bright enough to guide ships home."),
+    ("kyoshi", "Avatar Kyoshi",
+     "Kyoshi was an Earth Kingdom Avatar who lived for over two centuries and stood taller than most men. She split her home peninsula from the mainland to protect it, creating Kyoshi Island."),
+    ("salai", "Avatar Salai",
+     "Salai was an Earth Kingdom Avatar who travelled the kingdom's roads in a farmer's hat. They are remembered for settling a hundred quarrels with patience rather than force."),
+    ("bao_shan", "Avatar Bao Shan",
+     "Bao Shan was a quarryman from the mountain villages who could lift a house on his shoulder. As Avatar he raised the stone walls that first sheltered the farmlands of the east."),
+    ("lan_yue", "Avatar Lan Yue",
+     "Lan Yue grew up in a border fortress and was the most feared earthbender of her age. As Avatar she turned that strength to calming the earthquakes that shook the great desert cities."),
+    ("roku_temple", "Avatar Roku",
+     "Roku, the Avatar before Aang, watches over the Fire Temple. The gem on his brow marks the temple's guardian."),
+    ("kyoshi_island", "Avatar Kyoshi",
+     "Kyoshi raised this island from the mainland to protect its people. Her warriors still train in her name with the fans she made famous."),
+]
+for sid, name, text in STATUES:
+    L["statue.avatarbending." + sid] = name
+    L["statue.avatarbending." + sid + ".description"] = text
+for bid, name in [("sanctuary_stone", "Sanctuary Stone"), ("sanctuary_bricks", "Sanctuary Bricks"), ("sanctuary_tiles", "Sanctuary Tiles"),
+                  ("sanctuary_pillar", "Sanctuary Pillar"), ("statue", "Avatar Statue"), ("statue_barrier", "Statue Body"),
+                  ("statue_pedestal", "Statue Pedestal"), ("sanctuary_door", "Sanctuary Door"), ("door_barrier", "Sanctuary Doorway")]:
+    L["block.avatarbending." + bid] = name
+L["entity.avatarbending.avatar_spirit"] = "Spirit of a Past Avatar"
+L["entity.avatarbending.avatar_spirit.roku"] = "Avatar Roku"
+L["entity.avatarbending.avatar_spirit.kyoshi"] = "Avatar Kyoshi"
+for key, text in [
+        ("statue.worn", "The plaque is worn smooth; nothing can be read."),
+        ("sanctuary.progress", "The air Avatars watch you: %s of %s plaques read."),
+        ("sanctuary_door.locked", "The great doors do not move. Only the wind opens them."),
+        ("avatar_spirit.roku", "The sun lights the gem on Roku's brow. Someone steps out of the stone."),
+        ("avatar_spirit.kyoshi", "A mist rises at the foot of the statue. Kyoshi is here."),
+]:
+    L["message.avatarbending." + key] = text
+L["screen.avatarbending.dialogue.farewell"] = "Thank you"
+for key, text in [
+        ("roku.teach_1", "So, the Avatar has come to my temple at last. I have waited a long time for the sun to set on you here."),
+        ("roku.teach_2", "Fire is not only anger, and not only the sun. It is the breath of life, the warmth that every living thing carries."),
+        ("roku.teach_3", "I lit volcanoes with it, and I failed to stop one. Remember both. Let your fire be as large as it must be, and no larger."),
+        ("roku.teach_4", "Take it. When the Avatar State wakes in you, fire will answer you fully. That is its full potential."),
+        ("roku.known_1", "You already carry fire's full potential, Avatar."),
+        ("roku.known_2", "Walk carefully with it. A spark becomes a wildfire faster than you think."),
+        ("roku.stranger_1", "I did not come for you. My words are for another Avatar."),
+        ("kyoshi.teach_1", "Midnight on my island, and the Avatar stands at my feet. Good. Stand straight."),
+        ("kyoshi.teach_2", "Earth does not bend because you ask it nicely. It bends because you mean it, all the way down to the roots of the world."),
+        ("kyoshi.teach_3", "I tore this island from the mainland to keep my people safe. Never apologise for doing what must be done."),
+        ("kyoshi.teach_4", "Now you have it: the full potential of earth. When the Avatar State wakes, the ground itself will rise for you."),
+        ("kyoshi.known_1", "You already know what the earth can do, Avatar."),
+        ("kyoshi.known_2", "Then go and do it. Justice will not wait for you."),
+        ("kyoshi.stranger_1", "Not you. I came for the other one. Step aside."),
+]:
+    L["dialogue.avatarbending." + key] = text
+
+
 ACHIEVEMENTS = [
     ("choose_your_path", "Choose Your Path", "Pick the element you were born to bend."),
     ("fighting_stance", "Fighting Stance", "Feet apart, hands up. Enter fighting mode."),

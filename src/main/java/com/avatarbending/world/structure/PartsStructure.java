@@ -81,10 +81,19 @@ public final class PartsStructure extends Structure {
 			BoundingBox box = template.getBoundingBox(new BlockPos(ox, 0, oz), rotation, BlockPos.ZERO, Mirror.NONE);
 			Ground g = ground(context, box);
 			if (check && part.mode() == Part.Mode.BUILDING && (g.spread > part.maxSlope() || g.wet > 2)) return Optional.empty();
-			lowest = Math.min(lowest, g.median);
-			highest = Math.max(highest, g.median);
-			if (centreY == Integer.MIN_VALUE) centreY = g.median;
-			rigid.add(new Placed(part, rotation, new BlockPos(ox, g.median - part.ground(), oz)));
+			int base = g.median;
+			if (part.mode() == Part.Mode.SEA) {
+				// an island needs open sea: nearly all samples under water, the middle at least a little deep
+				int sea = context.chunkGenerator().getSeaLevel();
+				if (check && (g.wet < 7 || g.centreFloor > sea - 4)) return Optional.empty();
+				base = sea;
+			} else if (part.mode() == Part.Mode.SEABED) {
+				base = g.floorMedian;
+			}
+			lowest = Math.min(lowest, base);
+			highest = Math.max(highest, base);
+			if (centreY == Integer.MIN_VALUE) centreY = base;
+			rigid.add(new Placed(part, rotation, new BlockPos(ox, base - part.ground(), oz)));
 		}
 		if (check && !rigid.isEmpty() && highest - lowest > maxSlope) return Optional.empty();
 		if (centreY == Integer.MIN_VALUE) {
@@ -102,8 +111,11 @@ public final class PartsStructure extends Structure {
 		}));
 	}
 
-	/** Median, spread and wet samples of the natural ground over a footprint (corners, edge middles, centre). */
-	private record Ground(int median, int spread, int wet) {
+	/**
+	 * Median, spread and wet samples of the natural ground over a footprint (corners, edge middles, centre), and the
+	 * median and centre of the sea floor under it (the same as the ground on land).
+	 */
+	private record Ground(int median, int spread, int wet, int floorMedian, int centreFloor) {
 	}
 
 	private static Ground ground(GenerationContext context, BoundingBox box) {
@@ -111,18 +123,23 @@ public final class PartsStructure extends Structure {
 		int[] xs = {box.minX(), (box.minX() + box.maxX()) / 2, box.maxX()};
 		int[] zs = {box.minZ(), (box.minZ() + box.maxZ()) / 2, box.maxZ()};
 		int[] tops = new int[9];
+		int[] floors = new int[9];
 		int wet = 0;
 		int n = 0;
+		int centreFloor = 0;
 		for (int x : xs) {
 			for (int z : zs) {
 				int surface = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
 				int floor = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
 				if (surface > floor) wet++;
+				if (n == 4) centreFloor = floor;
+				floors[n] = floor;
 				tops[n++] = surface;
 			}
 		}
 		Arrays.sort(tops);
-		return new Ground(tops[4], tops[8] - tops[0], wet);
+		Arrays.sort(floors);
+		return new Ground(tops[4], tops[8] - tops[0], wet, floors[4], centreFloor);
 	}
 
 	@Override

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "avatarbending:block/sanctuary_pillar"
+    },
+    "axis=z": {
+      "model": "avatarbending:block/sanctuary_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "avatarbending:block/sanctuary_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

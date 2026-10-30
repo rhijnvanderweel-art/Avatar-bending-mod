@@ -10,21 +10,31 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.block.DoorBarrierBlock;
 import com.avatarbending.block.HamasChestBlock;
+import com.avatarbending.block.InvisibleBarrierBlock;
 import com.avatarbending.block.MeditationMatBlock;
+import com.avatarbending.block.SanctuaryDoorBlock;
+import com.avatarbending.block.SanctuaryDoorBlockEntity;
 import com.avatarbending.block.SpiritWaterBlock;
+import com.avatarbending.block.StatueBlock;
+import com.avatarbending.block.StatueBlockEntity;
+import com.avatarbending.block.StatuePedestalBlock;
+import com.avatarbending.block.StatuePedestalBlockEntity;
 import com.avatarbending.block.SunLensBlock;
 import com.avatarbending.block.SunLensBlockEntity;
 
 /**
- * Hama's locked chest, and the sacred blocks of the structures: the spirit oasis (stone, grass, water), the Spirit World island (grass, stone)
- * and the Fire Temple's meditation mat. All of them are indestructible like bedrock (no mining, blast-proof, pistons
+ * Hama's locked chest, and the sacred blocks of the structures: the spirit oasis (stone, grass, water), the Spirit World island (grass, stone),
+ * the Fire Temple's meditation mat, and the air temple sanctuary (decision 115: its stone, the Avatar statues, their
+ * pedestals and invisible bodies, the great doors and the doorway's invisible barrier). All of them are indestructible like bedrock (no mining, blast-proof, pistons
  * cannot move them, bending cannot break them) and drop nothing. They have items for creative builders and
  * {@code /give}, but are not in the creative tabs.
  */
@@ -54,6 +64,37 @@ public final class ModBlocks {
 	public static final Block HAMAS_CHEST = register("hamas_chest", HamasChestBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).strength(4f, 1200f).noLootTable()
 					.noOcclusion());
+
+	// ------------------------------------------------------------------ the sanctuary (decision 115)
+	public static final Block SANCTUARY_STONE = register("sanctuary_stone", Block::new, sacred().mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block SANCTUARY_BRICKS = register("sanctuary_bricks", Block::new, sacred().mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block SANCTUARY_TILES = register("sanctuary_tiles", Block::new, sacred().mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block SANCTUARY_PILLAR = register("sanctuary_pillar", RotatedPillarBlock::new,
+			sacred().mapColor(MapColor.SAND).sound(SoundType.STONE));
+	/** An Avatar statue: its plinth; the statue is drawn from its block entity. */
+	public static final Block STATUE = register("statue", StatueBlock::new, sacred().mapColor(MapColor.STONE).sound(SoundType.STONE).noOcclusion()
+			.isViewBlocking((s, l, p, a) -> false).isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+	public static final BlockEntityType<StatueBlockEntity> STATUE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			AvatarBending.id("statue"), new BlockEntityType<>(StatueBlockEntity::new, Set.of(STATUE)));
+	/** The invisible, solid body of a statue. */
+	public static final Block STATUE_BARRIER = register("statue_barrier", InvisibleBarrierBlock::new, sacred().mapColor(MapColor.NONE)
+			.sound(SoundType.STONE).noOcclusion().isViewBlocking((s, l, p, a) -> false).isSuffocating((s, l, p) -> false)
+			.isRedstoneConductor((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false));
+	/** The pedestal with the statue's plaque. */
+	public static final Block STATUE_PEDESTAL = register("statue_pedestal", StatuePedestalBlock::new,
+			sacred().mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final BlockEntityType<StatuePedestalBlockEntity> STATUE_PEDESTAL_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			AvatarBending.id("statue_pedestal"), new BlockEntityType<>(StatuePedestalBlockEntity::new, Set.of(STATUE_PEDESTAL)));
+	/** The hinge of one leaf of the great doors; the leaf is drawn from its block entity. */
+	public static final Block SANCTUARY_DOOR = register("sanctuary_door", SanctuaryDoorBlock::new, sacred().mapColor(MapColor.WOOD)
+			.sound(SoundType.WOOD).noOcclusion().isViewBlocking((s, l, p, a) -> false).isSuffocating((s, l, p) -> false)
+			.isRedstoneConductor((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false));
+	public static final BlockEntityType<SanctuaryDoorBlockEntity> SANCTUARY_DOOR_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			AvatarBending.id("sanctuary_door"), new BlockEntityType<>(SanctuaryDoorBlockEntity::new, Set.of(SANCTUARY_DOOR)));
+	/** The invisible rest of the doorway, solid while the doors are shut. */
+	public static final Block DOOR_BARRIER = register("door_barrier", DoorBarrierBlock::new, sacred().mapColor(MapColor.NONE)
+			.sound(SoundType.WOOD).noOcclusion().isViewBlocking((s, l, p, a) -> false).isSuffocating((s, l, p) -> false)
+			.isRedstoneConductor((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false));
 
 	private ModBlocks() {
 	}

@@ -128,6 +128,19 @@
       "debrisPerArea": 0.6,
       "debrisSpeed": 0.9,
       "debrisLift": 0.85
+    },
+    "sanctuary": {
+      "_comment": "The air temple sanctuary (decision 115). Doors: open for wind (an airbending effect within doorWindReach in front of the doorway) or a right click from inside, swing over doorSwingTicks, shut after doorOpenTicks unless someone stands in the doorway. Statues: drawn up to statueViewDistance blocks away. The air trial: an avatar who reads every air statue's plaque within trialRadius of a pedestal wakes them: their eyes glow for statueGlowTicks and wind bursts from statueHeadHeight above each statue block; after burstTicks everyone within blackoutRadius blacks out for blackoutTicks, then the avatar learns air's full potential.",
+      "doorOpenTicks": 200,
+      "doorSwingTicks": 30,
+      "doorWindReach": 4.0,
+      "statueViewDistance": 128,
+      "trialRadius": 48,
+      "statueGlowTicks": 220,
+      "statueHeadHeight": 6.8,
+      "burstTicks": 40,
+      "blackoutRadius": 48.0,
+      "blackoutTicks": 100
     }
   },
   "water": {
@@ -269,6 +282,22 @@
       "minTicks": 30,
       "retryTicks": 200,
       "timeoutTicks": 1200
+    },
+    "avatars": {
+      "_comment": "The spirits of past Avatars (decision 115), seen only by avatars. Roku: at sunset (time of day rokuFrom to rokuTo), within searchRadius of his Fire Temple statue, the gem on his brow shines for gemTicks (gemHeight above the statue block, a sunbeam sunbeamLength long from his window) and after gemLeadTicks he steps out rokuFront blocks in front of it. Kyoshi: at midnight (kyoshiFrom to kyoshiTo), kyoshiFront blocks in front of her island statue. Each comes once a day for an avatar who lacks the element's full potential, stays lifeTicks, and fades lingerTicks after teaching.",
+      "rokuFrom": 11800,
+      "rokuTo": 13000,
+      "kyoshiFrom": 17500,
+      "kyoshiTo": 18500,
+      "searchRadius": 16,
+      "gemTicks": 120,
+      "gemLeadTicks": 60,
+      "gemHeight": 4.4,
+      "sunbeamLength": 10.0,
+      "rokuFront": 2.0,
+      "kyoshiFront": 4.0,
+      "lifeTicks": 2400,
+      "lingerTicks": 200
     }
   },
   "evil": {

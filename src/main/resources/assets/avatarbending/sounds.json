@@ -169,6 +169,80 @@
     ],
     "subtitle": "subtitles.avatarbending.clash.end"
   },
+  "block.sanctuary_door.open": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_open"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.sanctuary_door.open"
+  },
+  "block.sanctuary_door.close": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_close"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.sanctuary_door.close"
+  },
+  "block.statue_pedestal.read": {
+    "sounds": [
+      {
+        "name": "minecraft:block/tuff/step1",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/tuff/step2",
+        "volume": 0.7,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.statue_pedestal.read"
+  },
+  "sanctuary.awaken": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/awaken"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.awaken"
+  },
+  "sanctuary.blackout": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/blackout"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.blackout"
+  },
+  "spirit.avatar_appear": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/avatar_appear",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.avatar_appear"
+  },
+  "spirit.avatar_fade": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/avatar_fade",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.avatar_fade"
+  },
+  "spirit.gem_shine": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/gem_shine",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.gem_shine"
+  },
   "status.full_moon": {
     "sounds": [
       {

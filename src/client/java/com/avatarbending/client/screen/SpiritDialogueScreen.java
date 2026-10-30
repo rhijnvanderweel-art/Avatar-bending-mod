@@ -53,7 +53,8 @@ public class SpiritDialogueScreen extends BendingScreen {
 			v = args.isEmpty() ? 0 : Integer.parseInt(args.get(0));
 		} catch (NumberFormatException ignored) {
 		}
-		this.first = v == 1 ? 1 : 0;
+		// 0 Tui, 1 La; 2 Roku and 3 Kyoshi, the spirits of past Avatars (decision 115)
+		this.first = v >= 0 && v <= 3 ? v : 0;
 		this.extras = args.size() > 2 ? List.copyOf(args.subList(2, args.size())) : List.of();
 		start(args.size() > 1 ? args.get(1) : "nothing");
 		hoverSound.sound = "dialogue.hover";
@@ -84,7 +85,21 @@ public class SpiritDialogueScreen extends BendingScreen {
 	}
 
 	private int other() {
-		return 1 - first;
+		return avatar() ? first : 1 - first;
+	}
+
+	/** Roku or Kyoshi rather than the moon and ocean spirits. */
+	private boolean avatar() {
+		return first >= 2;
+	}
+
+	private String spiritName(int speaker) {
+		return switch (speaker) {
+			case 1 -> "la";
+			case 2 -> "roku";
+			case 3 -> "kyoshi";
+			default -> "tui";
+		};
 	}
 
 	private Component line(String key, Object... args) {
@@ -93,6 +108,21 @@ public class SpiritDialogueScreen extends BendingScreen {
 
 	private List<Line> script(String state) {
 		List<Line> out = new ArrayList<>();
+		if (avatar()) {
+			// "teach": they give the avatar their element's full potential; "known": they already have it; "stranger":
+			// the spirit came for another avatar
+			int n = switch (state) {
+				case "teach" -> 4;
+				case "known" -> 2;
+				default -> 1;
+			};
+			String who = spiritName(first);
+			for (int k = 1; k <= n; k++) {
+				String key = who + "." + state + "_" + k;
+				out.add(new Line(first, key, line(key)));
+			}
+			return out;
+		}
 		switch (state) {
 			case "offer" -> {
 				out.add(new Line(first, "greet", line("greet")));
@@ -140,7 +170,9 @@ public class SpiritDialogueScreen extends BendingScreen {
 		by = this.height - bh - 12;
 		if (!choosing) return;
 		List<String[]> options = new ArrayList<>();
-		if (confirm) {
+		if (avatar()) {
+			options.add(new String[] {"farewell", "close"});
+		} else if (confirm) {
 			options.add(new String[] {"confirm_yes", "trade"});
 			options.add(new String[] {"confirm_no", "back"});
 		} else {
@@ -213,9 +245,15 @@ public class SpiritDialogueScreen extends BendingScreen {
 		if (line == null) return;
 		// portrait and name
 		int portraitX = bx + 10, portraitY = by + 12;
-		Ui.sprite(g, line.speaker() == 1 ? SpiritSprites.PORTRAIT_LA : SpiritSprites.PORTRAIT_TUI, portraitX, portraitY, 32, 32);
-		g.centeredText(this.font, Component.translatable("entity.avatarbending.spirit_fish." + (line.speaker() == 1 ? "la" : "tui")),
-				portraitX + 16, portraitY + 38, Ui.TEXT_GOLD);
+		Ui.sprite(g, switch (line.speaker()) {
+			case 1 -> SpiritSprites.PORTRAIT_LA;
+			case 2 -> SpiritSprites.PORTRAIT_ROKU;
+			case 3 -> SpiritSprites.PORTRAIT_KYOSHI;
+			default -> SpiritSprites.PORTRAIT_TUI;
+		}, portraitX, portraitY, 32, 32);
+		String nameKey = line.speaker() >= 2 ? "entity.avatarbending.avatar_spirit." + spiritName(line.speaker())
+				: "entity.avatarbending.spirit_fish." + spiritName(line.speaker());
+		g.centeredText(this.font, Component.translatable(nameKey), portraitX + 16, portraitY + 38, Ui.TEXT_GOLD);
 		// the text so far, wrapped
 		int tx = bx + 54, ty = by + 12, tw = bw - 64;
 		String part = full.substring(0, Math.min(full.length(), (int) shown));
@@ -229,7 +267,12 @@ public class SpiritDialogueScreen extends BendingScreen {
 	}
 
 	private void blip(int speaker) {
-		float base = speaker == 1 ? 1.35f : 0.75f;
+		float base = switch (speaker) {
+			case 1 -> 1.35f;
+			case 2 -> 0.6f;
+			case 3 -> 1.0f;
+			default -> 0.75f;
+		};
 		ClientSounds.ui("dialogue.blip", base + (random.nextFloat() * 2f - 1f) * 0.06f);
 	}
 

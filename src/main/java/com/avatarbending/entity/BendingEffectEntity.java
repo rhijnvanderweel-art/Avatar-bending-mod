@@ -62,6 +62,11 @@ public abstract class BendingEffectEntity extends Entity {
 		this.entityData.set(OWNER_ID, owner.entity().getId());
 	}
 
+	/** The ability that made it (server side; null on clients and before init). */
+	public AbilityDef ability() {
+		return ability;
+	}
+
 	public float size() {
 		return this.entityData.get(SIZE);
 	}

@@ -85,6 +85,8 @@ public final class ServerEvents {
 			AbilityRunner.shutdown();
 			com.avatarbending.ability.avatar.AvatarAbilities.clear();
 			com.avatarbending.world.CelestialEvents.clear();
+			com.avatarbending.world.sanctuary.Sanctuary.clear();
+			com.avatarbending.spirit.AvatarSpirits.clear();
 			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
@@ -139,6 +141,8 @@ public final class ServerEvents {
 			Minigame.forget(player.getUUID());
 			SpiritTrade.forget(player.getUUID());
 			IrohDialogue.forget(player.getUUID());
+			com.avatarbending.world.sanctuary.Sanctuary.forget(player.getUUID());
+			com.avatarbending.spirit.AvatarSpirits.forget(player.getUUID());
 			Restraints.forget(player.getUUID());
 			com.avatarbending.ability.fire.FireAbilities.forget(player.getUUID());
 			com.avatarbending.entity.TailwindEntity.forget(player.getUUID());
@@ -238,6 +242,7 @@ public final class ServerEvents {
 		Possession.tickAll();
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
+		com.avatarbending.spirit.AvatarSpirits.tick(server);
 		Freezes.tick(server);
 		com.avatarbending.combat.Beams.tick(server);
 		BlockJobs.tick(server);

@@ -30,6 +30,31 @@
   "description": "16x16 Meditation mat in the Fire Temple"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary bricks"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_side.png",
+  "category": "Blocks",
+  "description": "16x16 fluted sanctuary pillar, side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary pillar, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_stone.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary stone (indestructible pale stone)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary floor tiles with carved wind swirls"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png",
   "category": "Blocks",
   "description": "16x16 Spirit World grass, side"
@@ -63,6 +88,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_water.png",
   "category": "Blocks",
   "description": "16x256 spirit oasis water, 16 animated frames (translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png",
+  "category": "Blocks",
+  "description": "16x16 statue pedestal front with its bronze plaque"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/statue_pedestal_side.png",
+  "category": "Blocks",
+  "description": "16x16 statue pedestal, carved side"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
@@ -205,6 +240,11 @@
   "description": "Avatar Kyoshi (spirit): ornate green and gold armour, face paint, golden headdress, war fans at the belt (wide model); 64x64 player layout, both layers"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_spirit.png",
+  "category": "NPC skins",
+  "description": "Avatar Kyoshi's spirit: the skin washed pale and see-through (64x64, translucent)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_0.png",
   "category": "NPC skins",
   "description": "Kyoshi Warrior, hair in a bun: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
@@ -223,6 +263,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/roku_0.png",
   "category": "NPC skins",
   "description": "Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson and gold royal robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/roku_spirit.png",
+  "category": "NPC skins",
+  "description": "Avatar Roku's spirit: the skin washed pale and see-through (64x64, translucent)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png",
@@ -885,9 +930,19 @@
   "description": "9x9 full moon (a hit in the mini-game)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_kyoshi.png",
+  "category": "Screens",
+  "description": "32x32 spirit dialogue portrait of Avatar Kyoshi"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_la.png",
   "category": "Screens",
   "description": "32x32 La portrait (black koi in a round pond)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_roku.png",
+  "category": "Screens",
+  "description": "32x32 spirit dialogue portrait of Avatar Roku"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_tui.png",

@@ -1507,6 +1507,66 @@ def clash_end():
     return s.fade(s.reverb(s.mix((blast, 0.9, 0), (boom, 1.0, 0), (sub, 1.0, 0), (debris, 0.5, 0.1)), wet=0.3, tail=0.9))
 
 
+@sound("sanctuary/door_open", "World", "The sanctuary's great wooden doors grind open: a deep creak over a stone rumble")
+def sanctuary_door_open():
+    dur = 2.6
+    rumble = s.lowpass(s.brown(dur), 120, order=4) * s.env_swell(dur, 0.4, 1.4)
+    creak = s.bandpass(s.osc(dur, 70, 52, "saw"), 120, 900) * s.env_swell(dur, 0.3, 1.0) * 0.6
+    groan = s.bandpass(s.osc(dur, 140, 115, "saw"), 200, 1400) * s.env_swell(dur, 0.6, 2.0) * 0.35
+    thud = s.osc(0.6, 60, 35, "sine") * s.env_exp(0.6, 0.002, 0.18)
+    return s.fade(s.reverb(s.mix((rumble, 1.0, 0), (creak, 0.8, 0.05), (groan, 0.6, 0.3), (thud, 0.9, 2.0)), wet=0.35, tail=1.0))
+
+
+@sound("sanctuary/door_close", "World", "The sanctuary doors swing shut and boom closed")
+def sanctuary_door_close():
+    dur = 2.4
+    creak = s.bandpass(s.osc(1.6, 60, 48, "saw"), 110, 800) * s.env_swell(1.6, 0.5, 1.2) * 0.5
+    boom = s.lowpass(s.brown(1.4), 140, order=4) * s.env_exp(1.4, 0.002, 0.4)
+    hit = s.osc(0.9, 55, 30, "sine") * s.env_exp(0.9, 0.001, 0.25)
+    return s.fade(s.reverb(s.mix((creak, 0.8, 0), (boom, 1.0, 1.0), (hit, 1.0, 1.0)), wet=0.4, tail=1.2))
+
+
+@sound("sanctuary/awaken", "World", "The air Avatars wake: a rising chord of wind and a deep hum through the stone")
+def sanctuary_awaken():
+    dur = 3.2
+    hum = s.mix((s.osc(dur, 110, 110, "sine"), 0.5, 0), (s.osc(dur, 165, 165, "sine"), 0.35, 0), (s.osc(dur, 220, 222, "sine"), 0.25, 0))
+    hum = hum * s.env_swell(dur, 0.7, 1.5)
+    wind = wind_bed(dur, 300, 4000, 3.0, 0.5) * s.env_swell(dur, 0.6, 1.2)
+    return s.fade(s.reverb(s.mix((hum, 0.8, 0), (wind, 0.9, 0.2)), wet=0.45, tail=1.4))
+
+
+@sound("sanctuary/blackout", "World", "Everything goes dark: a soft rushing fall into silence")
+def sanctuary_blackout():
+    dur = 2.8
+    fall = s.lowpass(s.white(dur), 1800) * s.env_exp(dur, 0.01, 0.5) * 0.6
+    sub = s.osc(dur, 80, 30, "sine") * s.env_exp(dur, 0.02, 0.9)
+    return s.fade(s.reverb(s.mix((fall, 0.8, 0), (sub, 0.9, 0)), wet=0.5, tail=1.5))
+
+
+@sound("spirit/avatar_appear", "Spirit", "A past Avatar's spirit appears: a shimmering bell swell")
+def spirit_avatar_appear():
+    dur = 2.4
+    chime = s.mix((bell(dur, 523.25, 0.9), 0.5, 0), (bell(dur, 659.25, 0.9), 0.4, 0.15), (bell(dur, 783.99, 1.0), 0.35, 0.3))
+    air = wind_bed(dur, 800, 6000, 2.0, 0.4) * s.env_swell(dur, 0.4, 1.0) * 0.4
+    return s.fade(s.reverb(s.mix((chime, 0.9, 0), (air, 0.6, 0)), wet=0.5, tail=1.4))
+
+
+@sound("spirit/avatar_fade", "Spirit", "The spirit fades: a falling chime and a breath of wind")
+def spirit_avatar_fade():
+    dur = 2.2
+    chime = s.mix((bell(dur, 783.99, 0.7), 0.4, 0), (bell(dur, 587.33, 0.8), 0.35, 0.2), (bell(dur, 392.0, 1.0), 0.3, 0.4))
+    air = wind_bed(dur, 600, 5000, 2.0, 0.4) * s.env_exp(dur, 0.05, 0.7) * 0.4
+    return s.fade(s.reverb(s.mix((chime, 0.9, 0), (air, 0.6, 0)), wet=0.5, tail=1.2))
+
+
+@sound("spirit/gem_shine", "Spirit", "The setting sun strikes Roku's gem: a warm ringing glint")
+def spirit_gem_shine():
+    dur = 2.0
+    glint = s.mix((bell(dur, 1046.5, 0.6), 0.5, 0), (bell(dur, 1567.98, 0.5), 0.3, 0.05))
+    warm = s.osc(dur, 220, 220, "sine") * s.env_swell(dur, 0.5, 1.5) * 0.3
+    return s.fade(s.reverb(s.mix((glint, 0.9, 0), (warm, 0.6, 0)), wet=0.4, tail=1.0))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

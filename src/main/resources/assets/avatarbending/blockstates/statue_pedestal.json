@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "avatarbending:block/statue_pedestal"
+    },
+    "facing=east": {
+      "model": "avatarbending:block/statue_pedestal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "avatarbending:block/statue_pedestal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avatarbending:block/statue_pedestal",
+      "y": 270
+    }
+  }
+}

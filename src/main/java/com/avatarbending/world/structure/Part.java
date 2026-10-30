@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Rotation;
  * @param ground   the template layer that sits at ground level (it replaces the top surface block)
  * @param blend    building: how far around its pad the ground is sloped back to the natural terrain
  * @param maxSlope building: the most the natural ground under it may vary, or the site is skipped
- * @param fill     natural: the block that fills the gap under it down to the ground
+ * @param fill     natural and sea: the block that fills the gap under it down to the ground
  */
 public record Part(Identifier template, int x, int z, Rotation rotation, Mode mode, int ground, int blend, int maxSlope, Block fill) {
 	public enum Mode {
@@ -27,7 +27,14 @@ public record Part(Identifier template, int x, int z, Rotation rotation, Mode mo
 		/** Column by column on the ground (paths, walls, gardens). */
 		GROUND,
 		/** Rigid like a building, nothing cut; the gap under it is filled with {@code fill} (the volcano). */
-		NATURAL
+		NATURAL,
+		/**
+		 * An island (decision 115): its layer {@code ground} at sea level, the water under it filled with {@code fill} down
+		 * to the sea floor; only on open sea.
+		 */
+		SEA,
+		/** Rigid, sunk {@code ground} layers into the median sea floor, water allowed, nothing cut or filled (a wreck). */
+		SEABED
 	}
 
 	private static final Codec<Mode> MODE_CODEC = Codec.STRING.xmap(s -> Mode.valueOf(s.toUpperCase(Locale.ROOT)),

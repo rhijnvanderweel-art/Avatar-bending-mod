@@ -106,6 +106,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.addLast(AvatarBending.id("cinema"), com.avatarbending.client.fx.Cinema::hud);
 		// the beam clash meter (decision 115)
 		HudElementRegistry.addLast(AvatarBending.id("clash"), com.avatarbending.client.render.ClashRenderer::hud);
+		HudElementRegistry.addLast(AvatarBending.id("blackout"), com.avatarbending.client.fx.SanctuaryClientFx::hud);
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
@@ -122,6 +123,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(LocalRestraint::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.AvatarMovesClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.SummonedMoonRenderer::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryClientFx::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
@@ -157,6 +159,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, IceSpikeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_BLOB, WaterBlobRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SPIRIT_FISH, SpiritFishRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AVATAR_SPIRIT, com.avatarbending.client.render.AvatarSpiritRenderer::new);
 		// the Avatar State's giant moves (decision 109)
 		EntityRendererRegistry.register(ModEntities.MAELSTROM, com.avatarbending.client.render.MaelstromRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TSUNAMI, com.avatarbending.client.render.TsunamiRenderer::new);
@@ -176,6 +179,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.TAILWIND, NoopRenderer::new);
 		// hostile benders: player-shaped, same pose layer and bending layers as players
 		BlockEntityRendererRegistry.register(ModBlocks.SUN_LENS_ENTITY, SunLensRenderer::new);
+		BlockEntityRendererRegistry.register(ModBlocks.STATUE_ENTITY, com.avatarbending.client.render.StatueRenderer::new);
+		BlockEntityRendererRegistry.register(ModBlocks.SANCTUARY_DOOR_ENTITY, com.avatarbending.client.render.SanctuaryDoorRenderer::new);
 		Npcs.TYPES.forEach((variant, type) -> {
 			// Hama has slim arms
 			if (variant == com.avatarbending.npc.NpcVariant.HAMA) EntityRendererRegistry.register(type, ctx -> new NpcRenderer(ctx, true));
@@ -207,5 +212,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
 		SpiritClientFx.register();
 		com.avatarbending.client.fx.ClashFx.register();
+		com.avatarbending.client.fx.SanctuaryClientFx.register();
 	}
 }

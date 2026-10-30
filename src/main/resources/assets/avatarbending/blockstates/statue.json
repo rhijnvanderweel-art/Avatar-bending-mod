@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "avatarbending:block/statue"
+    },
+    "facing=east": {
+      "model": "avatarbending:block/statue"
+    },
+    "facing=south": {
+      "model": "avatarbending:block/statue"
+    },
+    "facing=west": {
+      "model": "avatarbending:block/statue"
+    }
+  }
+}
