@@ -29,7 +29,8 @@ import com.avatarbending.spirit.SpiritWorld;
  * unless the log says "SMOKE TEST PASSED" and shows no mod errors.
  */
 public final class SmokeTest {
-	private static final List<String> STRUCTURES = List.of("fire_temple", "northern_water_tribe", "hamas_village", "irohs_tea_camp");
+	private static final List<String> STRUCTURES = List.of("fire_temple", "northern_water_tribe", "hamas_village", "irohs_tea_camp",
+			"fire_temple_roku", "air_temple", "kyoshi_island", "fn_wreck");
 
 	private SmokeTest() {
 	}
@@ -94,7 +95,8 @@ public final class SmokeTest {
 				problems.add("structure not registered: " + name);
 			}
 		}
-		for (String name : List.of("chests/fire_temple", "chests/hama_house", "chests/irohs_tea_camp")) {
+		for (String name : List.of("chests/fire_temple", "chests/hama_house", "chests/irohs_tea_camp", "chests/air_temple", "chests/kyoshi_island",
+				"chests/fn_wreck", "chests/fn_wreck_treasure")) {
 			LootTable table = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, AvatarBending.id(name)));
 			if (table == LootTable.EMPTY) problems.add("loot table missing: " + name);
 		}

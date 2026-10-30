@@ -124,6 +124,8 @@ public class PartPiece extends TemplateStructurePiece {
 	public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random,
 			BoundingBox chunkBB, ChunkPos chunkPos, BlockPos referencePos) {
 		this.placeSettings.setBoundingBox(chunkBB);
+		// in the sea (an island's quay, a wreck) bars, chests and stairs fill with the water around them
+		if (mode == Part.Mode.SEA || mode == Part.Mode.SEABED) this.placeSettings.setLiquidSettings(LiquidSettings.APPLY_WATERLOGGING);
 		switch (mode) {
 			case BUILDING -> {
 				shapeGround(level, chunkBB);

@@ -85,7 +85,8 @@ final class WorldTest {
 		PartsStructure.ignoreSiteChecks = true;
 		try {
 			int i = 0;
-			for (String name : List.of("fire_temple", "northern_water_tribe", "hamas_village", "irohs_tea_camp")) {
+			for (String name : List.of("fire_temple", "northern_water_tribe", "hamas_village", "irohs_tea_camp", "fire_temple_roku", "air_temple",
+					"kyoshi_island", "fn_wreck")) {
 				Optional<Holder.Reference<Structure>> holder = registry.get(ResourceKey.create(Registries.STRUCTURE, AvatarBending.id(name)));
 				if (holder.isEmpty()) continue; // reported by SmokeTest.check
 				ChunkPos chunk = new ChunkPos((FAR + i * 512) >> 4, FAR >> 4);
@@ -117,7 +118,8 @@ final class WorldTest {
 	}
 
 	private static void check(String name, ServerLevel level, BoundingBox box, int pieces, List<String> problems) {
-		int mats = 0, lenses = 0, spiritWater = 0, hamaChests = 0, chests = 0, solid = 0;
+		int mats = 0, lenses = 0, spiritWater = 0, hamaChests = 0, chests = 0, solid = 0, pedestals = 0, doors = 0, barriers = 0;
+		java.util.Map<String, Integer> statues = new java.util.TreeMap<>();
 		List<BlockPos> lensAt = new java.util.ArrayList<>();
 		for (BlockPos q : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
 			BlockState s = level.getBlockState(q);
@@ -130,6 +132,12 @@ final class WorldTest {
 			} else if (s.is(ModBlocks.SPIRIT_WATER)) spiritWater++;
 			else if (s.is(ModBlocks.HAMAS_CHEST)) hamaChests++;
 			else if (s.is(Blocks.CHEST)) chests++;
+			else if (s.is(ModBlocks.STATUE_PEDESTAL)) pedestals++;
+			else if (s.is(ModBlocks.SANCTUARY_DOOR)) doors++;
+			else if (s.is(ModBlocks.DOOR_BARRIER)) barriers++;
+			else if (s.is(ModBlocks.STATUE) && level.getBlockEntity(q) instanceof com.avatarbending.block.StatueBlockEntity st) {
+				statues.merge(st.statue(), 1, Integer::sum);
+			}
 		}
 		AABB area = AABB.of(box).inflate(4);
 		List<BenderNpc> npcs = level.getEntitiesOfClass(BenderNpc.class, area);
@@ -137,6 +145,12 @@ final class WorldTest {
 		long iroh = npcs.stream().filter(n -> n.variant() == NpcVariant.IROH).count();
 		long tribe = npcs.stream().filter(n -> n.variant() == NpcVariant.TRIBE).count();
 		int fish = level.getEntitiesOfClass(SpiritFish.class, area).size();
+		long nomads = npcs.stream().filter(n -> n.variant() == NpcVariant.AIR_NOMAD).count();
+		long warriors = npcs.stream().filter(n -> n.variant() == NpcVariant.KYOSHI_WARRIOR).count();
+		if (!statues.isEmpty() || nomads > 0 || warriors > 0 || doors > 0) {
+			AvatarBending.LOGGER.info("World test: {} statues {}, pedestals {}, doors {}, door barriers {}, nomads {}, warriors {}", name, statues, pedestals,
+					doors, barriers, nomads, warriors);
+		}
 		AvatarBending.LOGGER.info("World test: {} placed in {} pieces over {}: {} blocks, mats {}, sun lenses {}, spirit water {}, Hama's chests {}, "
 				+ "chests {}, Hama {}, Iroh {}, tribe {}, fish {}", name, pieces, box, solid, mats, lenses, spiritWater, hamaChests, chests, hama,
 				iroh, tribe, fish);
@@ -159,9 +173,66 @@ final class WorldTest {
 				if (chests < 1) problems.add("irohs_tea_camp: no chest");
 				if (iroh != 1) problems.add("irohs_tea_camp: " + iroh + " Irohs (expected 1)");
 			}
+			// decision 115: the new structures
+			case "fire_temple_roku" -> {
+				if (mats < 9) problems.add("fire_temple_roku: " + mats + " meditation mat blocks (expected 9)");
+				if (lenses != 9) problems.add("fire_temple_roku: " + lenses + " sun lenses (expected 9)");
+				for (BlockPos lens : lensAt) shaft(level, lens, box, problems);
+				if (statues.getOrDefault("roku_temple", 0) != 1) problems.add("fire_temple_roku: Roku's statue missing (" + statues + ")");
+			}
+			case "air_temple" -> {
+				for (String id : com.avatarbending.world.sanctuary.Statues.ids()) {
+					if (id.equals("roku_temple") || id.equals("kyoshi_island")) continue;
+					if (statues.getOrDefault(id, 0) != 1) problems.add("air_temple: statue " + id + " found " + statues.getOrDefault(id, 0) + " times");
+				}
+				if (pedestals < 16) problems.add("air_temple: " + pedestals + " statue pedestals (expected 16)");
+				if (doors != 2) problems.add("air_temple: " + doors + " sanctuary door hinges (expected 2)");
+				if (barriers != 94) problems.add("air_temple: " + barriers + " doorway barrier blocks (expected 94)");
+				if (nomads < 6) problems.add("air_temple: " + nomads + " Air Nomads (expected 6)");
+				if (chests < 3) problems.add("air_temple: " + chests + " chests (expected 3)");
+				airTrial(level, box, problems);
+			}
+			case "kyoshi_island" -> {
+				if (statues.getOrDefault("kyoshi_island", 0) != 1) problems.add("kyoshi_island: Kyoshi's statue missing (" + statues + ")");
+				if (pedestals < 1) problems.add("kyoshi_island: no statue pedestal");
+				if (warriors < 7) problems.add("kyoshi_island: " + warriors + " Kyoshi Warriors (expected 7)");
+				if (chests < 3) problems.add("kyoshi_island: " + chests + " chests (expected 3)");
+			}
+			case "fn_wreck" -> {
+				if (chests < 5) problems.add("fn_wreck: " + chests + " chests (expected 5: three in the cabins, two in the treasure room)");
+			}
 			default -> {
 			}
 		}
+	}
+
+	/** The sanctuary's air trial: an avatar reads every air Avatar's plaque, and the air statues wake (their eyes light). */
+	private static void airTrial(ServerLevel level, BoundingBox box, List<String> problems) {
+		List<BlockPos> plaques = new java.util.ArrayList<>();
+		for (BlockPos q : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+			if (level.getBlockEntity(q) instanceof com.avatarbending.block.StatuePedestalBlockEntity pedestal) {
+				com.avatarbending.world.sanctuary.Statues.Info info = com.avatarbending.world.sanctuary.Statues.get(pedestal.statue());
+				if (info != null && info.glow() == com.avatarbending.world.sanctuary.Statues.Glow.EYES) plaques.add(q.immutable());
+			}
+		}
+		if (plaques.size() != 4) {
+			problems.add("air_temple: " + plaques.size() + " air statue plaques (expected 4)");
+			return;
+		}
+		FakePlayer avatar = player(level, "BendingTestAvatar");
+		ElementService.assign(avatar, Element.AVATAR);
+		BlockPos first = plaques.getFirst();
+		avatar.snapTo(first.getX() + 0.5, first.getY() + 1, first.getZ() + 0.5, 0f, 0f);
+		for (BlockPos q : plaques) {
+			com.avatarbending.world.sanctuary.Sanctuary.read(avatar, q, ((com.avatarbending.block.StatuePedestalBlockEntity) level.getBlockEntity(q)).statue());
+		}
+		int lit = 0;
+		for (com.avatarbending.block.StatueBlockEntity s : com.avatarbending.world.sanctuary.Statues.near(level, first, 64)) {
+			if (s.lit()) lit++;
+		}
+		AvatarBending.LOGGER.info("World test: air trial woke {} statues", lit);
+		if (lit < 4) problems.add("air_temple: reading every air plaque woke " + lit + " statues (expected the 4 air Avatars)");
+		com.avatarbending.world.sanctuary.Sanctuary.forget(avatar.getUUID());
 	}
 
 	/** The sun shaft: only air and glass above a lens up to the sky, only air below it down to the mat. */
