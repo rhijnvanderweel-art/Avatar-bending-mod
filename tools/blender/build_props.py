@@ -1,24 +1,30 @@
 """Three textured props modelled in Blender: the sanctuary doors, Comet Fall's comet and the open wind-staff glider.
 
-Each prop is built from code in a Blender scene. Its texture is baked with Cycles, then painted. Data passes are baked
-into the prop's UV layout: surface position, normal, part id, ambient occlusion, and a worn-edge mask from the Bevel
-node. numpy paints the colours from those passes (wood grain, rust, bronze, basalt, molten cracks, fabric weave),
-multiplies the occlusion in, and reduces the result to a small palette, so the textures read as flat, slightly
-painterly colour next to Minecraft's pixel art. All shapes and patterns are original.
+The doors and the glider are in Minecraft's own style, as the owner asked: only axis-aligned boxes, like vanilla
+entity and item models, measured in texels (1/16 block), with pixel-art textures at 16 texels per block. Curves (the
+arch, the horns, the swirls, the fan's edge) are pixel steps. Each box face gets its own spot in the atlas and is
+painted texel by texel from where it sits in the model, from small palettes, with sides and undersides a little
+darker. The relief on the door is cut from pixel-art height maps into boxes.
 
-- **Sanctuary doors**: two leaves of an 8 x 12 round-arched doorway, made of heavy aged planks with iron hinge
-  straps, bands and studs. The outside carries a bronze emblem across both leaves, split at x = 0: two great horns
-  rise from flared mouths low on the sides, curve up around the emblem and meet under a clasp at the top. Inside them
-  are a thinner ring with three short horn spokes and three blue air swirls. The inside face has iron bands, ring
-  pulls and a smaller swirl. Exported closed, in door-local coordinates (hinges at x = -4 and x = +4, z = 0; the
-  outside faces +z). The .abm format stores positions as shorts that only reach 4 units, so the door is written at
-  DOOR_EXPORT_SCALE (1/4). The renderer scales it back up by 4.
+The comet keeps its smooth sculpted look. It is modelled in detail and decimated, then its texture is baked with
+Cycles: data passes (surface position, normal, part id, ambient occlusion, a ridge mask) go into its UV layout, numpy
+paints basalt and molten cracks from them and reduces the result to a small palette. All shapes and patterns are
+original.
+
+- **Sanctuary doors**: two leaves of an 8 x 12 round-arched doorway, 12 texels thick, the arch in pixel steps. Vertical
+  boards with iron hinge straps, bands and studs. The outside carries an emblem across both leaves, split at x = 0:
+  two great bronze horns (raised boxes) rise from dark mouths low on the sides, curve up round the emblem and meet
+  under an iron clasp at the top, round a bronze ring with three horn spokes and three raised blue air swirls. The
+  inside face has iron bands, a ring pull on each leaf and a smaller swirl. Exported closed, in door-local
+  coordinates (hinges at x = -4 and x = +4, z = 0; the outside faces +z). The .abm format stores positions as shorts
+  that only reach 4 units, so the door is written at DOOR_EXPORT_SCALE (1/4); the renderer scales it back up by 4.
 - **Comet**: a craggy rock about 1 across. It is built from overlapping faceted chunks, with ridges and two sizes of
   fissure, modelled at 80k triangles and decimated to the export budget. Its texture comes from the detailed version.
   `comet_glow` is the additive shell drawn over it: the faces over the lava cracks, lifted slightly, plus a ragged
   flame mantle about 1.15 across. Its texture glows on black, so black adds nothing.
-- **Glider**: the wind staff opened. A wooden staff along +z with metal caps and two leather grips, a two-sided
-  red-orange fan wing stretched over wooden ribs above it (span 3.2), and a small tail fan at the back.
+- **Glider**: the wind staff opened. A 2 x 2 texel staff 36 texels long with metal caps and leather grips at
+  z = +-0.25, red-orange fan wings of 1-texel cloth on 1-texel ribs (stepped outline, a texel of dihedral, span about
+  3.3), a dark hem, a pale stripe following the edge, and a small tail fan.
 
 Writes models/mesh/sanctuary_door_left.abm, sanctuary_door_right.abm, comet.abm, comet_glow.abm and glider.abm, the
 textures textures/entity/sanctuary/door.png, comet/rock.png, comet/glow.png and glider/glider.png,
@@ -41,10 +47,8 @@ from mathutils import Matrix, Vector  # noqa: E402
 TEX = abx.ASSETS / "textures/entity"
 MESH = abx.ASSETS / "models/mesh"
 DOOR_EXPORT_SCALE = 0.25
-DOOR_TEX = 512
 ROCK_TEX = 512
 GLOW_TEX = 256
-GLIDER_TEX = 256
 
 # Minecraft model space (x east, y up, z south) to Blender (the inverse of abx.to_mc). It is a proper rotation, so
 # faces keep their winding both ways.
@@ -188,55 +192,6 @@ class Builder:
         return abx.link(bpy.data.objects.new(name, mesh))
 
 
-def frames_along(pts, up=Vector((0, 0, 1))):
-    """Rotation-minimising (tangent, normal, binormal) frames along a polyline."""
-    n = len(pts)
-    tans = [(pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized() for i in range(n)]
-    ref = up if abs(tans[0].dot(up)) < 0.9 else Vector((0, 1, 0))
-    nrm = (ref - tans[0] * tans[0].dot(ref)).normalized()
-    out = []
-    for i in range(n):
-        if i > 0:
-            axis = tans[i - 1].cross(tans[i])
-            if axis.length > 1e-9:
-                nrm = Matrix.Rotation(tans[i - 1].angle(tans[i]), 3, axis.normalized()) @ nrm
-        nrm = (nrm - tans[i] * tans[i].dot(nrm)).normalized()
-        out.append((tans[i], nrm, tans[i].cross(nrm)))
-    return out
-
-
-def sweep(b: Builder, pts, radii, sides: int, part: int, leaf: int = 0, cap0: bool = True, cap1: bool = True,
-          up=Vector((0, 0, 1)), phase: float = 0.0):
-    """A tube along pts (Vectors) with a radius per point; returns its rings of vertices."""
-    rings = []
-    for p, r, (t, nm, bn) in zip(pts, radii, frames_along(pts, up)):
-        rings.append([b.vert(p + (nm * math.cos(a) + bn * math.sin(a)) * r)
-                      for a in (phase + 2 * math.pi * k / sides for k in range(sides))])
-    for i in range(len(rings) - 1):
-        for k in range(sides):
-            k2 = (k + 1) % sides
-            b.face((rings[i][k], rings[i][k2], rings[i + 1][k2], rings[i + 1][k]), part, leaf)
-    if cap0:
-        b.face(list(reversed(rings[0])), part, leaf)
-    if cap1:
-        b.face(rings[-1], part, leaf)
-    return rings
-
-
-def prism(b: Builder, outline, z0: float, z1: float, part: int, leaf: int = 0, sides: bool = True):
-    """An outline (counter-clockwise (x, y) seen from +z) extruded from z0 to z1 (z1 > z0)."""
-    lo = [b.vert((x, y, z0)) for x, y in outline]
-    hi = [b.vert((x, y, z1)) for x, y in outline]
-    b.face(hi, part, leaf)
-    b.face(list(reversed(lo)), part, leaf)
-    if sides:
-        n = len(outline)
-        for i in range(n):
-            j = (i + 1) % n
-            b.face((lo[i], lo[j], hi[j], hi[i]), part, leaf)
-    return lo, hi
-
-
 def band_along(b: Builder, outer, inner, z0: float, z1: float, part: int, leaf: int = 0, keep_under: bool = False) -> None:
     """A flat band on the face between two matching (x, y) polylines, from z0 to z1 (its underside left out unless
     keep_under)."""
@@ -255,95 +210,6 @@ def band_along(b: Builder, outer, inner, z0: float, z1: float, part: int, leaf: 
         bmesh.ops.delete(p.bm, geom=[f for f in p.bm.faces if f.normal.z < -0.9], context="FACES")
     b.merge(p)
 
-
-def cone(b: Builder, base, axis, radius: float, height: float, sides: int, part: int, leaf: int = 0) -> None:
-    """A round stud: an open cone standing on base along axis (smooth normals make it read as a dome)."""
-    axis = Vector(axis).normalized()
-    t, nm, bn = frames_along([Vector(base) - axis, Vector(base) + axis])[0]
-    ring = [b.vert(Vector(base) + (nm * math.cos(a) + bn * math.sin(a)) * radius) for a in (2 * math.pi * k / sides for k in range(sides))]
-    tip = b.vert(Vector(base) + axis * height)
-    for k in range(sides):
-        b.face((ring[k], ring[(k + 1) % sides], tip), part, leaf)
-
-
-def bisect_x(b: Builder, keep_negative: bool) -> None:
-    """Cuts a builder's mesh at x = 0, keeps one side and closes the cut tubes."""
-    bm = b.bm
-    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-    bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=(0, 0, 0), plane_no=(1, 0, 0) if keep_negative else (-1, 0, 0), clear_outer=True)
-    edges = [e for e in bm.edges if e.is_boundary and all(abs(v.co.x) < 1e-4 for v in e.verts)]
-    if not edges:
-        return
-    made = bmesh.ops.holes_fill(bm, edges=edges, sides=0)["faces"]
-    bm.normal_update()
-    for f in made:
-        near = [g for e in f.edges for g in e.link_faces if g is not f]
-        if near:
-            f[b.part] = near[0][b.part]
-            f[b.leaf] = near[0][b.leaf]
-        if (f.normal.x < 0) != keep_negative:
-            f.normal_flip()
-
-
-def arc_sweep(b: Builder, pts, radii, segments: int, part: int, leaf: int = 0, up=Vector((0, 0, 1)), half: float = 95.0):
-    """A ridge along pts: the upper part of a tube (from -half to +half degrees around {up}), open underneath."""
-    angles = [math.radians(-half + 2 * half * k / segments) for k in range(segments + 1)]
-    rings = []
-    for p, r, (t, nm, bn) in zip(pts, radii, frames_along(pts, up)):
-        rings.append([b.vert(p + (nm * math.cos(a) + bn * math.sin(a)) * r) for a in angles])
-    for i in range(len(rings) - 1):
-        for k in range(segments):
-            b.face((rings[i][k], rings[i][k + 1], rings[i + 1][k + 1], rings[i + 1][k]), part, leaf)
-    b.face(list(reversed(rings[0])), part, leaf)
-    b.face(rings[-1], part, leaf)
-
-
-def bezier(p0, p1, p2, p3, n: int):
-    return [p0 * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3 for t in (i / (n - 1) for i in range(n))]
-
-
-def torus(b: Builder, centre, radius: float, tube: float, segments: int, sides: int, part: int, leaf: int = 0,
-          axis=(0, 0, 1)) -> None:
-    """A closed ring of tube around axis (only (0, 0, 1) and (0, 1, 0) are needed)."""
-    c = Vector(centre)
-    ax = Vector(axis).normalized()
-    u = Vector((1, 0, 0))
-    w = ax.cross(u)
-    ring_c = [c + (u * math.cos(a) + w * math.sin(a)) * radius for a in (2 * math.pi * k / segments for k in range(segments))]
-    rings = []
-    for k, p in enumerate(ring_c):
-        t = (ring_c[(k + 1) % segments] - ring_c[k - 1]).normalized()
-        nm = (p - c).normalized()
-        bn = t.cross(nm)
-        rings.append([b.vert(p + (nm * math.cos(a) + bn * math.sin(a)) * tube) for a in (2 * math.pi * s / sides for s in range(sides))])
-    for k in range(segments):
-        k2 = (k + 1) % segments
-        for s in range(sides):
-            s2 = (s + 1) % sides
-            b.face((rings[k][s], rings[k][s2], rings[k2][s2], rings[k2][s]), part, leaf)
-
-
-def ring_at(b: Builder, centre, nm, bn, r: float, sides: int, phase: float = 0.0):
-    return [b.vert(centre + (nm * math.cos(a) + bn * math.sin(a)) * r) for a in (phase + 2 * math.pi * k / sides for k in range(sides))]
-
-
-def bridge(b: Builder, ra, rb, part: int, leaf: int = 0) -> None:
-    n = len(ra)
-    for k in range(n):
-        k2 = (k + 1) % n
-        b.face((ra[k], ra[k2], rb[k2], rb[k]), part, leaf)
-
-
-def mirror_z(b: Builder) -> None:
-    """Mirrors a builder's mesh through z = 0 (keeping faces outward)."""
-    for v in b.bm.verts:
-        v.co.z = -v.co.z
-    bmesh.ops.reverse_faces(b.bm, faces=b.bm.faces[:])
-
-
-def ccw(outline):
-    area = sum(outline[i][0] * outline[(i + 1) % len(outline)][1] - outline[(i + 1) % len(outline)][0] * outline[i][1] for i in range(len(outline)))
-    return list(outline) if area > 0 else list(reversed(outline))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -585,261 +451,491 @@ def select_only(obj: bpy.types.Object) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The sanctuary doors. Door-local Minecraft coordinates: x across (-4 .. 4), y up (0 .. 12), z out of the doorway
-# (the outside face at z = +T). Parts 1-8 are the planks (each its own tint), then the metals and the swirls.
+# Minecraft-style models (the doors and the glider): only axis-aligned boxes, measured in texels (1/16 block), every
+# face textured at 16 texels per block. Each face gets its own spot in the atlas and is painted texel by texel from
+# where that texel sits in the model, so patterns run on across neighbouring faces. Faces wholly hidden against other
+# boxes are left out.
 
-T = 0.375
-CENTRE = (0.0, 6.5)  # the emblem's middle
-HORN_R = 2.65
-INNER_R = 2.2
-SWIRLS = ((-1.0, 7.2, 1), (1.0, 7.2, -1), (0.0, 5.45, 1))  # x, y, turning direction
-PLANKS = ((1.04, 0.96, 1.1, 0.9), (0.92, 1.08, 0.97, 1.03))  # widths from the hinge to the middle
-STRAPS = ((1.55, 1.15), (4.75, 1.0), (7.35, 1.1))  # height, length of each hinge strap
-P_IRON, P_BRONZE, P_DISC, P_SPIRAL, P_THROAT, P_CLAMP, P_STUD = 20, 21, 22, 23, 24, 25, 26
-FLAT_PARTS = set(range(1, 9)) | {P_IRON}
+NORMALS = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+z": (0, 0, 1), "-z": (0, 0, -1)}
 
 
-def plank(b: Builder, x0: float, x1: float, part: int, leaf: int, dz: float) -> None:
-    """One board from x0 to x1, its top following the round arch, its faces chamfered."""
-    p = Builder()
-    phi0 = math.acos(max(-1.0, min(1.0, x1 / 4)))
-    phi1 = math.acos(max(-1.0, min(1.0, x0 / 4)))
-    n = max(2, math.ceil((phi1 - phi0) / math.radians(6)) + 1)
-    top = [(4 * math.cos(phi0 + (phi1 - phi0) * i / (n - 1)), 8 + 4 * math.sin(phi0 + (phi1 - phi0) * i / (n - 1))) for i in range(n)]
-    lo, hi = prism(p, [(x0, 0.0), (x1, 0.0)] + top, -T + dz, T + dz, part, leaf)
-    ring = len(lo)
-    edges = [p.bm.edges.get((r[i], r[(i + 1) % ring])) for r in (lo, hi) for i in range(ring)]
-    bmesh.ops.bevel(p.bm, geom=edges, offset=0.045, segments=1, affect="EDGES", profile=0.5, clamp_overlap=True)
-    p.tag(part, leaf)
-    b.merge(p)
+def face_corners(lo, hi, d: str):
+    """A box face's corners, counter-clockwise seen from outside, starting bottom-left (top faces: north is up)."""
+    x0, y0, z0 = lo
+    x1, y1, z1 = hi
+    return {
+        "+z": ((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)),
+        "-z": ((x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)),
+        "+x": ((x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)),
+        "-x": ((x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)),
+        "+y": ((x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)),
+        "-y": ((x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)),
+    }[d]
 
 
-def horn(b: Builder, s: int, leaf: int) -> None:
-    """One great horn (s = -1 left, +1 right): from the clasp at the top it follows the emblem's rim down the side,
-    leaves it, and opens into a flared mouth low on the side, pointing down and out."""
-    cx, cy = CENTRE
-    pts, radii = [], []
-    for k in range(23):
-        th = math.radians(90 + 110 * k / 22)
-        pts.append(Vector((cx - s * HORN_R * math.cos(th), cy + HORN_R * math.sin(th), T + 0.08)))
-        radii.append(0.16 + 0.07 * k / 22)
-    p0 = pts[-1]
+def texel_points(c: np.ndarray) -> np.ndarray:
+    """The centres of a face's texels (rows from its top edge down), in model texels."""
+    w = int(round(np.linalg.norm(c[1] - c[0])))
+    h = int(round(np.linalg.norm(c[3] - c[0])))
+    i = (np.arange(w) + 0.5) / w
+    j = (np.arange(h) + 0.5) / h
+    return c[3] + (c[2] - c[3]) * i[None, :, None] + (c[0] - c[3]) * j[:, None, None]
+
+
+class BoxModel:
+    """Boxes in texel coordinates, each with a tag its painter reads."""
+
+    def __init__(self, name: str):
+        self.name = name
+        self.boxes = []
+
+    def box(self, lo, hi, tag) -> None:
+        lo, hi = tuple(int(v) for v in lo), tuple(int(v) for v in hi)
+        assert all(a < b for a, b in zip(lo, hi)), (lo, hi)
+        self.boxes.append((lo, hi, tag))
+
+    def faces(self):
+        """(corners, direction, box) of every face not wholly covered by other boxes. A face partly covered, whose
+        open part is a rectangle, is cut down to that rectangle (the surface is the same, minus hidden texels)."""
+        lo = np.min([b[0] for b in self.boxes], axis=0) - 1
+        hi = np.max([b[1] for b in self.boxes], axis=0) + 1
+        occ = np.zeros(hi - lo, dtype=bool)
+        for a, b, _ in self.boxes:
+            occ[a[0] - lo[0]:b[0] - lo[0], a[1] - lo[1]:b[1] - lo[1], a[2] - lo[2]:b[2] - lo[2]] = True
+        out = []
+        for box in self.boxes:
+            for d, n in NORMALS.items():
+                c = np.array(face_corners(box[0], box[1], d), dtype=float)
+                cell = np.floor(texel_points(c) + np.array(n) * 0.5).astype(int) - lo
+                visible = ~occ[cell[..., 0], cell[..., 1], cell[..., 2]]
+                if not visible.any():
+                    continue
+                rows, cols = np.nonzero(visible.any(axis=1))[0], np.nonzero(visible.any(axis=0))[0]
+                r0, r1, c0, c1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+                if visible[r0:r1, c0:c1].all() and (r1 - r0, c1 - c0) != visible.shape:
+                    h, w = visible.shape
+                    across, down = (c[2] - c[3]) / w, (c[0] - c[3]) / h
+                    top_left = c[3] + across * c0 + down * r0
+                    c = np.array([top_left + down * (r1 - r0), top_left + down * (r1 - r0) + across * (c1 - c0),
+                                  top_left + across * (c1 - c0), top_left])
+                out.append((c, d, box))
+        return out
+
+
+def rectangles(mask: np.ndarray):
+    """Covers a boolean (rows, columns) mask with few rectangles (r0, c0, r1, c1), half-open: greedy runs grown
+    downwards, read along rows or along columns, whichever needs fewer."""
+    def greedy(m):
+        m = m.copy()
+        out = []
+        rows, cols = m.shape
+        for r in range(rows):
+            c = 0
+            while c < cols:
+                if not m[r, c]:
+                    c += 1
+                    continue
+                c1 = c
+                while c1 < cols and m[r, c1]:
+                    c1 += 1
+                r1 = r + 1
+                while r1 < rows and m[r1, c:c1].all():
+                    r1 += 1
+                m[r:r1, c:c1] = False
+                out.append((r, c, r1, c1))
+                c = c1
+        return out
+    a = greedy(mask)
+    b = [(c0, r0, c1, r1) for r0, c0, r1, c1 in greedy(mask.T)]
+    return a if len(a) <= len(b) else b
+
+
+def skyline_pack(sizes, width: int):
+    """Packs rectangles (w, h) into a strip {width} wide, tallest first, each where its top ends lowest (a skyline
+    packer). Returns the positions and the height used."""
+    order = sorted(range(len(sizes)), key=lambda k: (-sizes[k][1], -sizes[k][0]))
+    sky = [(0, 0, width)]  # segments (x, y, w) of the skyline, left to right
+    pos = [None] * len(sizes)
+    top = 0
+    for k in order:
+        w, h = sizes[k]
+        best = None
+        for i in range(len(sky)):
+            x = sky[i][0]
+            if x + w > width:
+                break
+            y, j, right = 0, i, x
+            while right < x + w:
+                y = max(y, sky[j][1])
+                right = sky[j][0] + sky[j][2]
+                j += 1
+            if best is None or y + h < best[0]:
+                best = (y + h, y, x)
+        if best is None:
+            return pos, 10 ** 9
+        _, y, x = best
+        pos[k] = (x, y)
+        cut = []
+        for sx, sy, sw in sky:
+            if sx + sw <= x or sx >= x + w:
+                cut.append((sx, sy, sw))
+                continue
+            if sx < x:
+                cut.append((sx, sy, x - sx))
+            if sx + sw > x + w:
+                cut.append((x + w, sy, sx + sw - x - w))
+        cut.append((x, y + h, w))
+        sky = []
+        for seg in sorted(cut):
+            if sky and sky[-1][1] == seg[1] and sky[-1][0] + sky[-1][2] == seg[0]:
+                sky[-1] = (sky[-1][0], seg[1], sky[-1][2] + seg[2])
+            else:
+                sky.append(seg)
+        top = max(top, y + h)
+    return pos, top
+
+
+def realize(models, painter, shade, png: Path, filler=(0.1, 0.08, 0.07)):
+    """Paints every visible face of {models} into one atlas (16 texels per block, the smallest power-of-two size that
+    holds them) and builds one flat-shaded Blender object per model, in blocks. Returns the objects."""
+    faces = [(m, f) for m in models for f in m.faces()]
+    sizes = [(int(round(np.linalg.norm(c[1] - c[0]))), int(round(np.linalg.norm(c[3] - c[0])))) for _, (c, _, _) in faces]
+    for w, h in ((64, 64), (128, 64), (128, 128), (256, 128), (256, 256), (512, 256), (512, 512), (1024, 512)):
+        pos, used = skyline_pack(sizes, w)
+        if used <= h and max(s[0] for s in sizes) <= w:
+            break
+    img = np.zeros((h, w, 3)) + filler
+    meshes = {m.name: ([], [], []) for m in models}
+    for (m, (c, d, box)), (u, v), (fw, fh) in zip(faces, pos, sizes):
+        img[v:v + fh, u:u + fw] = np.clip(painter(box[2], d, texel_points(c), box) * shade[d], 0, 1)
+        verts, quads, uvs = meshes[m.name]
+        base = len(verts)
+        verts.extend(bl(*(corner / 16)) for corner in c)
+        quads.append((base, base + 1, base + 2, base + 3))
+        uvs.extend(((u / w, 1 - (v + fh) / h), ((u + fw) / w, 1 - (v + fh) / h), ((u + fw) / w, 1 - v / h), (u / w, 1 - v / h)))
+    from PIL import Image
+    png.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGB").save(png, optimize=True)
+    objs = []
+    for m in models:
+        verts, quads, uvs = meshes[m.name]
+        mesh = bpy.data.meshes.new(m.name)
+        mesh.from_pydata(verts, [], quads)
+        layer = mesh.uv_layers.new(name="UVMap")
+        for poly in mesh.polygons:
+            poly.use_smooth = False
+            for li in poly.loop_indices:
+                layer.data[li].uv = uvs[mesh.loops[li].vertex_index]
+        objs.append(abx.link(bpy.data.objects.new(m.name, mesh)))
+    print(f"{png.name}: {w} x {h} texels, {len(faces)} faces")
+    return objs
+
+
+def hexes(*codes):
+    return np.array([hexcol(c) for c in codes])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The sanctuary doors. Door-local texels: x across (-64 .. 64), y up (0 .. 192), z out of the doorway (the outside
+# face at z = +6). Each leaf is a slab stepped along the round arch, with pixel-art relief on both faces: iron bands
+# 1 texel proud, the emblem's swirl bosses 1, the horns 2 (at 2-texel steps) and their clamps and the clasp 3.
+
+DOOR_T = 6
+EMBLEM = (0.0, 104.0)
+STRAP_Y = (25, 76, 118)
+STRAP_LEN = (18, 16, 17)
+SWIRL_AT = ((-16.0, 115.0, 1), (16.0, 115.0, -1), (0.0, 87.0, 1))
+WOOD = hexes("3d2716", "553820", "6b4a2b", "815a34", "966c3f")
+WOOD_GAP = hexcol("2a190c")
+IRON = hexes("222227", "393941", "53535d", "787884", "a3a3ad")
+RUST = hexcol("6b3c20")
+BRONZE = hexes("5a3612", "7f5220", "a46c2c", "c99242", "e9c06d")
+VERDIGRIS = hexcol("4f8a6c")
+BLUE = hexes("132a58", "1e438c", "3366bd", "5e96db", "b0dbf7")
+MOUTH = hexcol("170e08")
+DOOR_SHADE = {"+z": 1.0, "-z": 1.0, "+y": 1.0, "-y": 0.7, "+x": 0.84, "-x": 0.84}
+
+
+def arch_heights() -> np.ndarray:
+    """The leaf height (texels) of each texel column, x = -64 .. 63: the round arch as pixel steps."""
+    xc = (np.arange(128) - 64 + 0.5) / 16
+    return np.round(16 * (8 + np.sqrt(np.maximum(0.0, 16 - xc * xc)))).astype(int)
+
+
+def boards(seed: int):
+    """Shade indices of vertical boards: streaky grain, a dark joint between boards, a few knots, grime at the foot."""
+    rng = np.random.RandomState(seed)
+    idx = np.zeros((192, 128), dtype=int)
+    tones = rng.choice([1, 2, 2, 3], size=8)
+    for cx in range(128):
+        y = 0
+        while y < 192:
+            run = rng.randint(3, 12)
+            idx[y:y + run, cx] = tones[cx // 16] + rng.choice([-1, 0, 0, 0, 1])
+            y += run
+    for board in range(8):
+        for _ in range(2):
+            kx, ky = board * 16 + rng.randint(4, 11), rng.randint(20, 170)
+            idx[ky:ky + 2, kx:kx + 2] = 0
+            idx[ky + 2, kx] = idx[ky - 1, kx + 1] = 1
+    idx[:4] -= (rng.rand(4, 128) < 0.6)
+    col = WOOD[np.clip(idx, 0, 4)]
+    for cx in range(128):
+        if (cx < 64 and cx % 16 == 15) or (cx >= 64 and cx % 16 == 0):
+            col[:, cx] = WOOD_GAP
+    return col
+
+
+def stud(col, x: int, y: int) -> None:
+    col[y + 1, x + 64], col[y + 1, x + 65] = IRON[4], IRON[3]
+    col[y, x + 64], col[y, x + 65] = IRON[3], IRON[0]
+
+
+def iron_band(col, lvl, x0: int, x1: int, y0: int, y1: int, studs=(), level: int = 1, rng=None) -> None:
+    """An iron strap, a texel proud: lit along its top, shadowed along its foot, a few rust pixels, round studs."""
+    col[y0:y1, x0 + 64:x1 + 64] = IRON[2]
+    col[y1 - 1, x0 + 64:x1 + 64] = IRON[3]
+    col[y0, x0 + 64:x1 + 64] = IRON[1]
+    if rng is not None:
+        for _ in range((x1 - x0) // 10):
+            col[rng.randint(y0 + 1, y1 - 1), rng.randint(x0, x1) + 64] = RUST
+    lvl[y0:y1, x0 + 64:x1 + 64] = np.maximum(lvl[y0:y1, x0 + 64:x1 + 64], level)
+    for sx in studs:
+        stud(col, sx, (y0 + y1) // 2 - 1)
+
+
+def shade_edges(col, mask, palette) -> None:
+    """Pixel-art shading of a shape: base inside, lit where it meets the outside above or to the left, dark below or
+    to the right."""
+    up = np.zeros_like(mask)
+    up[:-1] = mask[1:]
+    down = np.zeros_like(mask)
+    down[1:] = mask[:-1]
+    left = np.zeros_like(mask)
+    left[:, 1:] = mask[:, :-1]
+    right = np.zeros_like(mask)
+    right[:, :-1] = mask[:, 1:]
+    col[mask] = palette[2]
+    col[mask & (~down | ~right)] = palette[1]
+    col[mask & (~up | ~left)] = palette[3]
+
+
+def texel_grid():
+    y, x = np.mgrid[0:192, 0:128]
+    return x - 64 + 0.5, y + 0.5
+
+
+def swirl_disc(col, lvl, cx: float, cy: float, r: float, turn: int, level: int = 1) -> None:
+    """A blue boss with a pale spiral winding into its heart."""
+    x, y = texel_grid()
+    disc = np.hypot(x - cx, y - cy) < r
+    shade_edges(col, disc, BLUE[[0, 0, 1, 1, 1]])
+    lvl[disc] = np.maximum(lvl[disc], level)
+    spiral = np.zeros_like(disc)
+    for t in np.linspace(0, 1, 400):
+        a = 0.6 + turn * 2.25 * 2 * math.pi * t
+        rr = 1.2 + (r - 3.0) * t
+        spiral |= np.hypot(x - (cx + rr * math.cos(a)), y - (cy + rr * math.sin(a))) < 0.85
+    spiral &= disc
+    col[spiral] = BLUE[3]
+    top = spiral.copy()
+    top[:-1] &= ~spiral[1:]
+    col[top] = BLUE[4]
+    col[(np.abs(x - cx) < 1) & (np.abs(y - cy) < 1)] = BLUE[4]
+
+
+def horn_samples(s: int):
+    """Points (x, y, half width) along one great horn (s = -1 left, +1 right), from the clasp at the top round the rim
+    and out to its mouth; and the mouth (centre, axis, radius)."""
+    cx, cy = EMBLEM
+    pts = []
+    for k in range(70):
+        th = math.radians(90 + 110 * k / 69)
+        pts.append((cx - s * 42 * math.cos(th), cy + 42 * math.sin(th), 3.3 + 1.1 * k / 69))
     th = math.radians(200)
-    tan0 = Vector((s * math.sin(th), math.cos(th), 0.0))
-    p3 = Vector((s * 3.15, 3.05, T + 0.30))
-    axis = Vector((s * 0.45, -0.89, 0.0)).normalized()
-    curve = bezier(p0, p0 + tan0 * 0.8, p3 - axis * 0.9 + Vector((0, 0, -0.1)), p3, 13)
-    for i, c in enumerate(curve[1:], 1):
-        t = i / 12
-        lift = T + 0.08 + 0.24 * t * t
-        pts.append(Vector((c.x, c.y, lift)))
-        radii.append(0.23 + 0.05 * min(1.0, t / 0.6) + 0.26 * max(0.0, (t - 0.6) / 0.4) ** 2.2)
-    rings = sweep(b, pts, radii, 10, P_BRONZE, leaf, cap0=True, cap1=False)
-    tn, nm, bn = frames_along(pts)[-1]
-    end, r = pts[-1], radii[-1]
-    lip1 = ring_at(b, end + tn * 0.05, nm, bn, r + 0.03, 10)
-    lip2 = ring_at(b, end + tn * 0.07, nm, bn, r - 0.06, 10)
-    deep1 = ring_at(b, end - tn * 0.12, nm, bn, r - 0.16, 10)
-    deep2 = ring_at(b, end - tn * 0.45, nm, bn, r * 0.35, 10)
-    bridge(b, rings[-1], lip1, P_BRONZE, leaf)
-    bridge(b, lip1, lip2, P_BRONZE, leaf)
-    bridge(b, lip2, deep1, P_THROAT, leaf)
-    bridge(b, deep1, deep2, P_THROAT, leaf)
-    b.face(deep2, P_THROAT, leaf)
-    # iron clamps around the horn
-    for idx in (7, 16, 28):
-        q, rr = pts[idx], radii[idx]
-        tq = (pts[idx + 1] - pts[idx - 1]).normalized()
-        sweep(b, [q - tq * 0.08, q - tq * 0.05, q + tq * 0.05, q + tq * 0.08], [rr + 0.01, rr + 0.04, rr + 0.04, rr + 0.01], 10, P_CLAMP, leaf)
+    p0 = np.array(pts[-1][:2])
+    tan0 = np.array((s * math.sin(th), math.cos(th)))
+    p3 = np.array((s * 50.0, 49.0))
+    axis = np.array((s * 0.45, -0.89)) / math.hypot(0.45, 0.89)
+    p1, p2 = p0 + tan0 * 13, p3 - axis * 14
+    for t in np.linspace(0, 1, 50)[1:]:
+        p = p0 * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3
+        pts.append((p[0], p[1], 4.4 + 0.6 * min(1.0, t / 0.6) + 3.8 * max(0.0, (t - 0.6) / 0.4) ** 2.2))
+    return np.array(pts), (p3, axis, pts[-1][2])
 
 
-def spoke(b: Builder, angle: float, leaf: int = 0) -> None:
-    """A short horn from the inner ring towards the middle, ending in a small dark mouth."""
-    cx, cy = CENTRE
-    d = Vector((math.cos(math.radians(angle)), math.sin(math.radians(angle)), 0.0))
-    pts = [Vector((cx, cy, 0.0)) + d * (INNER_R - 0.02 - 0.72 * k / 9) + Vector((0, 0, T + 0.02 + 0.035 * (k / 9) ** 2)) for k in range(10)]
-    radii = [0.06 + 0.075 * max(0.0, (k / 9 - 0.55) / 0.45) ** 1.8 for k in range(10)]
-    rings = sweep(b, pts, radii, 8, P_BRONZE, leaf, cap0=True, cap1=False)
-    tn, nm, bn = frames_along(pts)[-1]
-    lip = ring_at(b, pts[-1] + tn * 0.02, nm, bn, radii[-1] - 0.035, 8)
-    bridge(b, rings[-1], lip, P_BRONZE, leaf)
-    b.face(lip, P_THROAT, leaf)
+def emblem(col, lvl) -> None:
+    """The bronze emblem across both leaves: the inner ring with three horn spokes and three swirls drawn on the
+    boards, the two great horns raised (at 2-texel steps) with dark mouths, iron clamps, the clasp at the top."""
+    x, y = texel_grid()
+    cx, cy = EMBLEM
+    d = np.hypot(x - cx, y - cy)
+    ring = (d >= 33.5) & (d < 36.0)
+    col[ring] = BRONZE[2]
+    col[ring & (d >= 35.0) & (y > cy)] = BRONZE[3]
+    col[ring & (d < 34.5) & (y < cy)] = BRONZE[1]
+    for ang in (90, 210, 330):
+        u = np.array((math.cos(math.radians(ang)), math.sin(math.radians(ang))))
+        along = (x - cx) * u[0] + (y - cy) * u[1]
+        across = np.abs(-(x - cx) * u[1] + (y - cy) * u[0])
+        flare = 1.1 + np.clip((27.5 - along) / 3.0, 0, 1) * 1.2
+        spoke = (along > 23.5) & (along < 34) & (across < flare)
+        col[spoke] = BRONZE[2]
+        col[spoke & (across < 0.6) & (along > 26)] = BRONZE[3]
+        col[spoke & (along < 25) & (across < 1.1)] = MOUTH
+    for sx, sy, turn in SWIRL_AT:
+        swirl_disc(col, lvl, sx, sy, 12.5, turn)
+    # the horns, on a grid of 2 x 2 texel cells
+    gx, gy = x[::2, ::2] + 0.5, y[::2, ::2] + 0.5
+    horn = np.zeros(gx.shape, dtype=bool)
+    mouth = np.zeros(gx.shape, dtype=bool)
+    clamps = np.zeros(gx.shape, dtype=bool)
+    for s in (-1, 1):
+        pts, (p3, axis, rm) = horn_samples(s)
+        side = (gx * s) > 0
+        dist = np.min(np.hypot(gx[..., None] - pts[:, 0], gy[..., None] - pts[:, 1]) - pts[:, 2], axis=-1)
+        horn |= side & (dist <= 0.3)
+        mc = p3 - axis * 1.5
+        mouth |= side & (np.hypot(gx - mc[0], gy - mc[1]) < rm * 0.62)
+        for k in (22, 48, 92):
+            px, py, hw = pts[k]
+            tx, ty = pts[k + 1][0] - pts[k - 1][0], pts[k + 1][1] - pts[k - 1][1]
+            tl = math.hypot(tx, ty)
+            along = np.abs(((gx - px) * tx + (gy - py) * ty) / tl)
+            clamps |= side & (along < 1.6) & (np.hypot(gx - px, gy - py) < hw + 1.6)
+    clamps &= horn
+    cells = lambda m: np.repeat(np.repeat(m, 2, axis=0), 2, axis=1)  # noqa: E731
+    horn_t, mouth_t, clamp_t = cells(horn), cells(mouth), cells(clamps)
+    shade_edges(col, horn_t, BRONZE)
+    rng = np.random.RandomState(7)
+    speck = horn_t & (rng.rand(*horn_t.shape) < 0.012)
+    col[speck] = VERDIGRIS
+    lvl[horn_t] = np.maximum(lvl[horn_t], 2)
+    col[mouth_t] = MOUTH
+    lvl[mouth_t] = 1
+    shade_edges(col, clamp_t, IRON)
+    lvl[clamp_t] = 3
+    clasp = (np.abs(x) < 6) & (y > 141) & (y < 151)
+    shade_edges(col, clasp, IRON)
+    col[clasp & (np.abs(x) < 1) & (np.abs(y - 146) < 1)] = IRON[4]
+    lvl[clasp] = 3
 
 
-def swirl(b: Builder, cx: float, cy: float, r: float, turn: int, z: float, leaf: int = 0, segs: int = 20, ridge_pts: int = 30) -> None:
-    """A blue air swirl on the face z (looking +z): a chamfered round boss with a spiral ridge winding into it."""
-    def ring(rad, h, phase=0.0):
-        return [b.vert((cx + rad * math.cos(a), cy + rad * math.sin(a), z + h)) for a in (phase + 2 * math.pi * k / segs for k in range(segs))]
-    base, side, top = ring(r + 0.02, -0.012), ring(r, 0.045), ring(r - 0.045, 0.07)
-    bridge(b, base, side, P_DISC, leaf)
-    bridge(b, side, top, P_DISC, leaf)
-    b.face(top, P_DISC, leaf)
-    pts, radii = [], []
-    for k in range(ridge_pts):
-        t = k / (ridge_pts - 1)
-        a = 0.6 + turn * 2.3 * 2 * math.pi * t
-        rr = r * (0.08 + 0.78 * t)
-        pts.append(Vector((cx + rr * math.cos(a), cy + rr * math.sin(a), z + 0.068)))
-        radii.append(r * (0.035 + 0.035 * min(1.0, t * 1.6)))
-    arc_sweep(b, pts, radii, 3, P_SPIRAL, leaf)
+def door_canvases():
+    """The pixel art of both faces: colours (192, 128, 3) and relief levels (192, 128), row 0 at the foot."""
+    heights = arch_heights()
+    rng = np.random.RandomState(31)
+    front, back = boards(115), boards(116)
+    flv, blv = np.zeros((192, 128), dtype=int), np.zeros((192, 128), dtype=int)
+    for col in (front, back):
+        for cx, h in enumerate(heights):
+            col[h - 3, cx], col[h - 2, cx], col[h - 1, cx] = IRON[1], IRON[2], IRON[3]
+            if cx % 11 == 5:
+                col[h - 2, cx] = IRON[4]
+    # outside: hinge straps with spear tips, a low band, the emblem
+    for s in (-1, 1):
+        for yc, length in zip(STRAP_Y, STRAP_LEN):
+            hinge = -64 if s < 0 else 64
+            reach = length - 4
+            x0, x1 = (hinge, hinge + reach) if s < 0 else (hinge - reach, hinge)
+            iron_band(front, flv, x0, x1, yc - 3, yc + 3, rng=rng)
+            for k in range(4):  # the spear tip narrows a texel a side per column
+                tx = hinge + s * -(reach + k) - (1 if s > 0 else 0)
+                y0, y1 = yc - 3 + (k + 1) // 2, yc + 3 - (k + 1) // 2
+                front[y0:y1, tx + 64] = IRON[2]
+                front[y1 - 1, tx + 64] = IRON[3]
+                flv[y0:y1, tx + 64] = 1
+            for sxo in (3, 8, reach):
+                stud(front, hinge - s * sxo - (2 if s > 0 else 0), yc - 1)
+    iron_band(front, flv, -64, 64, 11, 17, studs=range(-60, 60, 12), rng=rng)
+    emblem(front, flv)
+    # inside: three bands, a ring pull on each leaf, a small swirl
+    for yc in STRAP_Y:
+        iron_band(back, blv, -64, 64, yc - 3, yc + 3, studs=[x for x in range(-60, 61, 14) if abs(x) > 3], rng=rng)
+    x, y = texel_grid()
+    for s in (-1, 1):
+        plate = (np.abs(x - s * 11) < 2) & (np.abs(y - 94) < 2)
+        shade_edges(back, plate, IRON)
+        blv[plate] = 1
+        d = np.hypot(x - s * 11, y - 87.5)
+        ring = (d > 2.4) & (d < 4.4) & ~plate
+        shade_edges(back, ring, IRON[[0, 1, 3, 4, 4]])
+        blv[ring] = 2
+    swirl_disc(back, blv, 0.0, 158.0, 9.5, -1)
+    for col, lvl in ((front, flv), (back, blv)):
+        above = np.arange(192)[:, None] >= heights[None, :]
+        col[above] = 0
+        lvl[above] = 0
+    return heights, front, flv, back, blv
 
 
-def door_leaf(leaf: int) -> Builder:
-    """Planks, iron, and the leaf's own horn (left leaf 0 at x < 0, right leaf 1)."""
-    s = -1 if leaf == 0 else 1
-    hx = 4.0 * s
-    b = Builder()
-    x = hx
-    for i, w in enumerate(PLANKS[leaf]):
-        nx = 0.0 if i == len(PLANKS[leaf]) - 1 else x - s * w
-        plank(b, min(x, nx), max(x, nx), 1 + leaf * 4 + i, leaf, (0.011, -0.008, 0.006, -0.012)[(i + leaf) % 4])
-        x = nx
-    # hinge straps: a spear-tipped strap on the outside, wrapped round the hinge edge into a band on the inside
-    for y, length in STRAPS:
-        w = 0.4
-        out = [(hx + s * 0.06, y - w / 2), (hx - s * (length - 0.4), y - w / 2), (hx - s * (length - 0.27), y - w / 2 - 0.08),
-               (hx - s * length, y), (hx - s * (length - 0.27), y + w / 2 + 0.08), (hx - s * (length - 0.4), y + w / 2), (hx + s * 0.06, y + w / 2)]
-        prism(b, ccw(out), T - 0.01, T + 0.05, P_IRON, leaf)
-        prism(b, ccw([(hx, y - w / 2), (hx + s * 0.06, y - w / 2), (hx + s * 0.06, y + w / 2), (hx, y + w / 2)]), -T - 0.05, T + 0.05, P_IRON, leaf)
-        prism(b, ccw([(hx + s * 0.06, y - w / 2), (-s * 0.005, y - w / 2), (-s * 0.005, y + w / 2), (hx + s * 0.06, y + w / 2)]), -T - 0.05, -T + 0.01, P_IRON, leaf)
-        for d in (0.25, 0.55, length - 0.2):
-            cone(b, (hx - s * d, y, T + 0.05), (0, 0, 1), 0.065, 0.06, 6, P_STUD, leaf)
-        for d in (0.3, 1.25, 2.2, 3.15):
-            cone(b, (hx - s * d, y, -T - 0.05), (0, 0, -1), 0.065, 0.06, 6, P_STUD, leaf)
-    # a low band across the outside
-    prism(b, ccw([(hx + s * 0.06, 0.72), (-s * 0.005, 0.72), (-s * 0.005, 1.08), (hx + s * 0.06, 1.08)]), T - 0.01, T + 0.045, P_IRON, leaf)
-    prism(b, ccw([(hx, 0.72), (hx + s * 0.06, 0.72), (hx + s * 0.06, 1.08), (hx, 1.08)]), -T + 0.01, T + 0.045, P_IRON, leaf)
-    for k in range(7):
-        cone(b, (hx - s * (0.3 + 0.55 * k), 0.9, T + 0.045), (0, 0, 1), 0.06, 0.055, 6, P_STUD, leaf)
-    # an iron edging round the arched top of the outside, studded
-    outer, inner = [(hx + s * 0.02, 7.75)], [(hx - s * 0.3, 7.75)]
-    n = 18
-    for k in range(n + 1):
-        phi = math.pi / 2 - s * (math.pi / 2) * (1 - k / n)
-        outer.append((4.02 * math.cos(phi), 8 + 4.02 * math.sin(phi)))
-        inner.append((3.7 * math.cos(phi), 8 + 3.7 * math.sin(phi)))
-        if k in (3, 7, 11, 15):
-            cone(b, (3.86 * math.cos(phi), 8 + 3.86 * math.sin(phi), T + 0.045), (0, 0, 1), 0.06, 0.055, 6, P_STUD, leaf)
-    band_along(b, outer, inner, T - 0.01, T + 0.045, P_IRON, leaf)
-    # a ring pull on the inside, by the middle
-    px, py = s * 0.55, 5.9
-    prism(b, ccw([(px, py + 0.2), (px - 0.2, py), (px, py - 0.2), (px + 0.2, py)]), -T - 0.03, -T + 0.01, P_IRON, leaf)
-    torus(b, (px, py - 0.24, -T - 0.075), 0.22, 0.034, 16, 5, P_STUD, leaf)
-    # the leaf's horn, with the parts of the emblem hidden in the slab cut away
-    e = Builder()
-    horn(e, s, leaf)
-    e.drop_behind(T - 0.004)
-    b.merge(e)
-    return b
+def door_leaf_model(leaf: int, heights, flv, blv) -> BoxModel:
+    """One leaf: the slab in steps under the arch, and the relief of both faces cut to this leaf's half."""
+    m = BoxModel(("sanctuary_door_left", "sanctuary_door_right")[leaf])
+    cols = np.arange(64) if leaf == 0 else np.arange(64, 128)
+    hs = heights[cols]
+    levels = sorted(set(hs.tolist()))
+    x_lo, x_hi = (-64, 0) if leaf == 0 else (0, 64)
+    m.box((x_lo, 0, -DOOR_T), (x_hi, levels[0], DOOR_T), "slab")
+    for below, level in zip(levels, levels[1:]):
+        inside = cols[hs >= level] - 64
+        m.box((inside.min(), below, -DOOR_T), (inside.max() + 1, level, DOOR_T), "slab")
+    # relief: one box per rectangle of equal height, standing on the face
+    for lvl, z0, step in ((flv, DOOR_T, 1), (blv, -DOOR_T, -1)):
+        half = lvl[:, cols]
+        for level in range(1, half.max() + 1):
+            for r0, c0, r1, c1 in rectangles(half == level):
+                za, zb = z0, z0 + step * level
+                m.box((cols[c0] - 64, r0, min(za, zb)), (cols[c1 - 1] - 63, r1, max(za, zb)), "front" if step > 0 else "back")
+    return m
 
 
-def shared_emblem(leaf: int) -> Builder:
-    """The parts of the emblem that cross the middle, cut down to one leaf's half: the inner ring, three spokes, the
-    three swirls and the clasp joining the horns at the top; and the small swirl on the inside face."""
-    e = Builder()
-    cx, cy = CENTRE
-    torus(e, (cx, cy, T + 0.025), INNER_R, 0.1, 56, 6, P_BRONZE)
-    for a in (90, 210, 330):
-        spoke(e, a)
-    for x, y, turn in SWIRLS:
-        swirl(e, x, y, 0.78, turn, T)
-    top = Vector((0.0, cy + HORN_R, T + 0.08))
-    sweep(e, [top + Vector((x, 0, 0)) for x in (-0.3, -0.24, 0.24, 0.3)], [0.2, 0.25, 0.25, 0.2], 10, P_CLAMP)
-    cone(e, top + Vector((0, 0, 0.235)), (0, 0, 1), 0.08, 0.08, 8, P_BRONZE)
-    e.drop_behind(T - 0.004)
-    inner = Builder()
-    swirl(inner, 0.0, 9.7, 0.6, -1, T, segs=18, ridge_pts=24)
-    torus(inner, (0.0, 9.7, T), 0.74, 0.04, 28, 4, P_STUD)
-    inner.drop_behind(T - 0.004)
-    mirror_z(inner)
-    e.merge(inner)
-    bisect_x(e, keep_negative=leaf == 0)
-    e.tag(leaf=leaf)
-    return e
+def door_painter(front, back, heights):
+    rng = np.random.RandomState(5)
+    edge_grain = WOOD[np.clip(2 + rng.choice([-1, 0, 0, 1], size=(16, 192)), 0, 4)]
+    straps = np.zeros(192, dtype=bool)
+    for yc in STRAP_Y:
+        straps[yc - 3:yc + 3] = True
 
-
-def build_door():
-    door = Builder()
-    for leaf in (0, 1):
-        b = door_leaf(leaf)
-        b.merge(shared_emblem(leaf))
-        door.merge(b)
-    return door.to_object("sanctuary_door", flat_parts=FLAT_PARTS)
-
-
-def paint_door(d) -> np.ndarray:
-    """Aged planks, iron, bronze and blue enamel, painted from the baked passes."""
-    P, N, ids, ao = d["P"], d["N"], d["id"], d["ao"]
-    x, y, z = P[..., 0], P[..., 1], P[..., 2]
-    plank = np.clip(ids - 1, 0, 7)
-    # wood: fibres running up the planks, wavy grain, grey weathering, darker towards the ground, knots
-    warp = fbm(P * (0.7, 0.09, 0.7) + plank[..., None] * 3.7, 2)
-    wave = np.sin(2 * np.pi * ((x + z) * 3.1 + warp * 1.7 + plank * 0.37))
-    fibre = fbm(P * (12, 0.7, 12), 1)
-    wood = mix(hexcol("82603f"), hexcol("614329"), np.clip(0.5 + 0.3 * wave + fibre * 0.35, 0, 1))
-    wood = mix(wood, hexcol("3f2a1a"), smoothstep(0.72, 0.95, 0.5 + 0.5 * wave) * 0.55)
-    weather = smoothstep(0.05, 0.35, fbm(P * (0.45, 0.22, 0.45) + 9.0, 2))
-    wood = mix(wood, hexcol("857868"), weather * 0.3)
-    knot_field = vnoise(P * (1.1, 0.35, 1.1) + plank[..., None] * 11.0)
-    wood = mix(wood, hexcol("3a2416"), smoothstep(0.84, 0.88, knot_field) * 0.85)
-    endgrain = smoothstep(0.55, 0.8, np.abs(N[..., 1]))
-    rings = 0.5 + 0.5 * np.sin(2 * np.pi * 7 * np.hypot(x % 1.0 - 0.5, z + 0.9))
-    wood = mix(wood, mix(hexcol("7a5a3c"), hexcol("4c3322"), rings), endgrain * 0.7)
-    tint = np.array([0.96, 1.05, 0.9, 1.0, 1.06, 0.93, 1.02, 0.97])[plank]
-    wood = wood * (tint * (0.74 + 0.26 * smoothstep(0.0, 1.8, y)))[..., None]
-    wood = shade(wood, d, 0.42, 1.0, hexcol("b08a5e"), 0.45)
-    # iron: dark, mottled, rusty in the hollows
-    iron = hexcol("37363c") * (1 + 0.3 * fbm(P * 9, 3))[..., None]
-    rust = smoothstep(0.2, 0.55, fbm(P * 2.6 + 4.0, 3) + (1 - ao) * 0.6)
-    iron = mix(iron, hexcol("74401f"), rust * 0.6)
-    iron = shade(iron, d, 0.45, 1.0, hexcol("9a9aa2"), 0.6)
-    clamp = shade(mix(hexcol("29252a"), hexcol("5e3018"), rust * 0.4), d, 0.45, 1.0, hexcol("8a7c70"), 0.6)
-    # bronze: warm, hammered, green verdigris settling in the hollows
-    bronze = mix(hexcol("8a5a2a"), hexcol("bd8a48"), smoothstep(-0.3, 0.3, fbm(P * 2.2, 2)))
-    verd = smoothstep(0.55, 0.9, (1 - ao) * 1.4 + fbm(P * 3.0 + 2.0, 2) * 0.45)
-    bronze = mix(bronze, hexcol("4f8a72"), verd * 0.6)
-    bronze = shade(bronze, d, 0.4, 1.0, hexcol("f6cf86"), 0.7)
-    throat = shade(np.zeros_like(P) + hexcol("1c120b"), d, 0.3)
-    # the swirls: deep blue enamel with a sky-blue ridge, its crest catching the light
-    disc = hexcol("1f4f8f") * (1 + 0.15 * fbm(P * 7, 3))[..., None]
-    disc = shade(disc, d, 0.45, 1.0, hexcol("5a8cc8"), 0.5)
-    crest = smoothstep(0.75, 0.98, np.abs(N[..., 2]))
-    ridge = mix(hexcol("4f8fd6"), hexcol("a9d6f6"), crest * 0.7)
-    ridge = shade(ridge, d, 0.5, 1.0, hexcol("e2f4ff"), 0.6)
-    out = np.zeros_like(P) + hexcol("3b2a1c")
-    for mask, colour in (((ids >= 1) & (ids <= 8), wood), (ids == P_IRON, iron), (ids == P_STUD, iron), (ids == P_CLAMP, clamp),
-                         (ids == P_BRONZE, bronze), (ids == P_THROAT, throat), (ids == P_DISC, disc), (ids == P_SPIRAL, ridge)):
-        out[mask] = colour[mask]
-    return out
+    def paint(tag, d, pts, box):
+        n = np.array(NORMALS[d])
+        q = np.floor(pts - n * 0.5).astype(int)
+        x, y, z = q[..., 0], np.clip(q[..., 1], 0, 191), q[..., 2]
+        if tag == "front" or (tag == "slab" and d == "+z"):
+            return front[y, x + 64]
+        if tag == "back" or (tag == "slab" and d == "-z"):
+            return back[y, x + 64]
+        if d == "+y":  # the iron capping the arch's steps
+            out = np.zeros(pts.shape) + IRON[2]
+            out[np.abs(z + 0.5) > DOOR_T - 1.5] = IRON[3]
+            return out
+        if d == "-y":  # the foot: end grain
+            out = WOOD[np.clip(1 + (np.abs(z) + x) % 3 // 2, 0, 4)]
+            return out
+        meeting = np.all(np.abs(pts[..., 0]) < 1e-6)
+        if not meeting and box[0][1] >= heights.min():  # a riser of the stepped arch
+            return np.zeros(pts.shape) + IRON[2]
+        out = edge_grain[np.clip(z + 8, 0, 15), y]
+        if not meeting:
+            out[straps[y]] = IRON[2]
+        return out
+    return paint
 
 
 def make_door():
-    """Builds, bakes, paints and exports the two door leaves; returns the door object (both leaves) for previews."""
-    door = build_door()
-    unwrap(door, angle=66, margin=0.003)
-    probe = probe_material("door_probe", bevel_radius=0.035)
-    door.data.materials.append(probe)
-    # bake the occlusion with the right leaf moved away, so the leaves do not darken each other's meeting edges
-    leaf = door.data.attributes["leaf"].data
-    right = sorted({v for p in door.data.polygons if round(leaf[p.index].value) == 1 for v in p.vertices})
-    home = [door.data.vertices[i].co.copy() for i in right]
-
-    def apart():
-        for i in right:
-            door.data.vertices[i].co.z += 40
-        door.data.update()
-
-    def together():
-        for i, co in zip(right, home):
-            door.data.vertices[i].co = co
-        door.data.update()
-
-    d = bake_all(door, DOOR_TEX, [probe], ao_distance=0.7, before_shading=apart, after_shading=together, margin=4)
-    save_texture(paint_door(d), TEX / "sanctuary/door.png", colors=72)
-    counts = [export_abm(door, MESH / f"sanctuary_door_{side}.abm", DOOR_EXPORT_SCALE, leaf=i) for i, side in enumerate(("left", "right"))]
-    use_material(door, textured_material("door", TEX / "sanctuary/door.png"))
-    bpy.data.materials.remove(probe)
-    return door, counts
+    """Builds, paints and exports the two door leaves; returns them (origins on their hinges) for the previews."""
+    heights, front, flv, back, blv = door_canvases()
+    models = [door_leaf_model(leaf, heights, flv, blv) for leaf in (0, 1)]
+    leaves = realize(models, door_painter(front, back, heights), DOOR_SHADE, TEX / "sanctuary/door.png")
+    counts = []
+    for leaf, (obj, model) in enumerate(zip(leaves, models)):
+        counts.append(export_abm(obj, MESH / f"{obj.name}.abm", DOOR_EXPORT_SCALE) + (len(model.boxes),))
+        hinge = bl(-4 if leaf == 0 else 4, 0, 0)
+        for v in obj.data.vertices:
+            v.co -= hinge
+        obj.location = hinge
+        use_material(obj, textured_material(obj.name, TEX / "sanctuary/door.png"))
+    return leaves, counts
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1024,165 +1120,128 @@ def make_comet():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The open glider. Minecraft coordinates: the staff along z (forward +z), the wings spreading along x, up +y.
+# The open glider, in boxes. Texels: the staff along z (forward +z, 36 long, 2 x 2 thick), the wings along x, up +y.
+# Each wing is a stepped fan of 1-texel cloth over 1-texel ribs, rising a texel past x = 12 (the dihedral).
 
-G_STAFF, G_LEATHER, G_METAL, G_TOP, G_UNDER, G_RIB = 1, 2, 3, 4, 5, 6
-HUB = Vector((0.0, 0.055, 0.12))
-TAIL_HUB = Vector((0.0, 0.05, -0.7))
-# rib directions (degrees from +z towards +x) and lengths: the main fan of each wing, and the tail fan
-WING_RIBS = ((16, 0.72), (40, 1.12), (64, 1.46), (90, 1.6), (114, 1.38), (138, 1.0), (162, 0.66))
-TAIL_RIBS = ((118, 0.42), (145, 0.5), (180, 0.53), (215, 0.5), (242, 0.42))
-SCALLOP = 0.09
-FABRIC_GAP = 0.006
-
-
-def fan_point(hub: Vector, ribs, i: int, u: float, s: float, rise: float, billow: float = 0.025) -> Vector:
-    """A point of a fan's cloth: panel i (between ribs i and i+1), u across it, s out from the hub (1 = the scalloped
-    edge). The cloth rises towards its edge (rise per unit) and bulges up between the ribs."""
-    (a0, l0), (a1, l1) = ribs[i], ribs[i + 1]
-    a = math.radians(a0 + (a1 - a0) * u)
-    reach = (l0 + (l1 - l0) * u) * (1 - SCALLOP * math.sin(math.pi * u))
-    r = s * reach
-    lift = rise * r + billow * math.sin(math.pi * u) * s
-    return hub + Vector((math.sin(a) * r, lift, math.cos(a) * r))
+STAFF_HALF = 18
+WING_RIBS = ((14, 10), (8, 19), (2, 26), (-4, 23), (-10, 13))  # (z row, half span) from front to back
+TAIL_RIBS = ((-14, 4), (-17, 7), (-20, 5))
+DIHEDRAL_X = 12
+CLOTH = hexes("8a2410", "b23a16", "d2521e", "e56f2b", "f4d48e")  # hem, seam, cloth, light cloth, pale stripe
+GLIDER_WOOD = hexes("5c3a1d", "7a4f28", "936233", "ad7a44")
+LEATHER = hexes("2e1a0e", "472a17", "5e3a21")
+METAL = hexes("5f5f6b", "8d8d99", "babac4", "dcdce4")
+GLIDER_SHADE = {"+y": 1.0, "-y": 0.72, "+x": 0.86, "-x": 0.86, "+z": 0.92, "-z": 0.92}
 
 
-def fan(b: Builder, hub: Vector, ribs, mirror: bool, rise: float, cols: int = 4, rows=(0.03, 0.36, 0.7, 1.0), rib_r: float = 0.012) -> None:
-    """A two-sided cloth fan over thin ribs (mirror: the left wing)."""
-    sx = -1 if mirror else 1
-    grid = []
-    for s in rows:
-        row = []
-        for i in range(len(ribs) - 1):
-            for c in range(cols if i < len(ribs) - 2 else cols + 1):
-                p = fan_point(hub, ribs, i, c / cols, s, rise)
-                row.append(Vector((p.x * sx, p.y, p.z)))
-        grid.append(row)
-    top = [[b.vert(p) for p in row] for row in grid]
-    under = [[b.vert(p - Vector((0, FABRIC_GAP, 0))) for p in row] for row in grid]
-    for r in range(len(rows) - 1):
-        for c in range(len(grid[0]) - 1):
-            # columns turn from +z towards +x and rows run outwards, so this order faces up (mirrored: the other)
-            corners = [(r, c), (r + 1, c), (r + 1, c + 1), (r, c + 1)]
-            if mirror:
-                corners.reverse()
-            b.face([top[i][j] for i, j in corners], G_TOP)
-            b.face([under[i][j] for i, j in reversed(corners)], G_UNDER)
-    for k, (a, length) in enumerate(ribs):
-        d = Vector((math.sin(math.radians(a)) * sx, 0, math.cos(math.radians(a))))
-        start = hub + d * 0.03 + Vector((0, rise * 0.03 - FABRIC_GAP - rib_r, 0))
-        end = hub + d * (length + 0.035) + Vector((0, rise * (length + 0.035) - FABRIC_GAP - rib_r, 0))
-        sweep(b, [start, end], [rib_r * (1.35 if k == 0 else 1.0)] * 2, 3, G_RIB, up=Vector((0, 1, 0)), phase=-math.pi / 3)
+def fan_rows(ribs, scallop: float) -> dict:
+    """Half span of each z row of a fan: straight out to each rib, dipping between them."""
+    rows = {}
+    for (za, la), (zb, lb) in zip(ribs, ribs[1:]):
+        for z in range(zb, za + 1):
+            t = (za - z) / (za - zb)
+            rows[z] = int(round(la + (lb - la) * t - scallop * math.sin(math.pi * t)))
+    return rows
 
 
-def build_glider() -> bpy.types.Object:
-    b = Builder()
-    z = Vector((0, 0, 1))
-    # the staff, its capped ends, the two grips and the collars holding the fans
-    sweep(b, [z * -0.97, z * 0.97], [0.033, 0.033], 8, G_STAFF)
-    for sign in (1, -1):
-        cap = [(0.955, 0.036), (0.97, 0.041), (1.05, 0.041), (1.085, 0.033), (1.1, 0.018)]
-        sweep(b, [z * (sign * zz) for zz, _ in cap], [r for _, r in cap], 8, G_METAL, cap0=True, cap1=True)
-        grip = [(-0.13, 0.034), (-0.11, 0.043), (-0.04, 0.046), (0.04, 0.046), (0.11, 0.043), (0.13, 0.034)]
-        sweep(b, [z * (sign * 0.25 + zz) for zz, _ in grip], [r for _, r in grip], 8, G_LEATHER)
-    for centre in (HUB.z, TAIL_HUB.z):
-        sweep(b, [z * (centre - 0.05), z * (centre - 0.04), z * (centre + 0.04), z * (centre + 0.05)], [0.034, 0.042, 0.042, 0.034], 8, G_METAL)
-    for hub in (HUB, TAIL_HUB):
-        base = Vector((0, 0.03, hub.z))
-        sweep(b, [base, base + Vector((0, 0.035, 0))], [0.05, 0.045], 8, G_METAL, up=Vector((0, 0, 1)))
-    for mirror in (False, True):
-        fan(b, HUB, WING_RIBS, mirror, rise=0.12)
-    fan(b, TAIL_HUB, TAIL_RIBS, False, rise=0.06, cols=2, rows=(0.08, 0.5, 1.0), rib_r=0.009)
-    return b.to_object("glider", flat_parts={G_RIB})
+GLIDER_X0, GLIDER_Z0 = -28, -22  # the cloth canvas: x -28 .. 27, z -22 .. 15
 
 
-def fan_coords(P: np.ndarray):
-    """For cloth pixels: (panel index, u across the panel, s out to the scalloped edge); tail panels count from 10."""
-    x, z = P[..., 0], P[..., 2]
-    tail = (z < TAIL_HUB.z + 0.03) & (np.abs(x) < 0.6)
-    panel = np.full(x.shape, -1)
-    u = np.zeros(x.shape)
-    s = np.zeros(x.shape)
-    for is_tail, hub, ribs in ((False, HUB, WING_RIBS), (True, TAIL_HUB, TAIL_RIBS)):
-        dx, dz = x - hub.x, z - hub.z
-        ang = np.degrees(np.arctan2(dx, dz)) % 360 if is_tail else np.degrees(np.arctan2(np.abs(dx), dz))
-        r = np.hypot(dx, dz)
-        for i in range(len(ribs) - 1):
-            (a0, l0), (a1, l1) = ribs[i], ribs[i + 1]
-            uu = (ang - a0) / (a1 - a0)
-            sel = (tail == is_tail) & (uu >= 0) & (uu <= 1) & (panel < 0)
-            reach = (l0 + (l1 - l0) * uu) * (1 - SCALLOP * np.sin(np.pi * np.clip(uu, 0, 1)))
-            panel = np.where(sel, i + (10 if is_tail else 0), panel)
-            u = np.where(sel, uu, u)
-            s = np.where(sel, r / np.maximum(reach, 1e-6), s)
-    return panel, u, s
+def cloth_canvas():
+    """The cloth seen from above, (z, x): dark hem at the edge, a pale stripe two texels in following it, panels
+    alternating in shade between the ribs, darker seams over the ribs."""
+    mask = np.zeros((38, 56), dtype=bool)
+    panel = np.zeros((38, 56), dtype=int)
+    seam = np.zeros((38, 56), dtype=bool)
+    for ribs, scallop in ((WING_RIBS, 2.0), (TAIL_RIBS, 1.0)):
+        rows = fan_rows(ribs, scallop)
+        for z, half in rows.items():
+            mask[z - GLIDER_Z0, -half - GLIDER_X0:half - GLIDER_X0] = True
+            panel[z - GLIDER_Z0] = sum(1 for rz, _ in ribs if rz > z)
+        for rz, _ in ribs:
+            seam[rz - GLIDER_Z0] = True
+    depth = np.zeros(mask.shape, dtype=int)
+    inner = mask.copy()
+    for k in range(1, 6):
+        depth[inner] = k
+        shrunk = inner.copy()
+        shrunk[1:] &= inner[:-1]
+        shrunk[:-1] &= inner[1:]
+        shrunk[:, 1:] &= inner[:, :-1]
+        shrunk[:, :-1] &= inner[:, 1:]
+        inner = shrunk
+    top = np.where((panel % 2 == 0)[..., None], CLOTH[2], CLOTH[3])
+    top[seam] = CLOTH[1]
+    top[(depth == 3) | (depth == 4)] = CLOTH[4]
+    top[depth == 1] = CLOTH[0]
+    top[~mask] = 0
+    return mask, top
 
 
-def paint_glider(d) -> np.ndarray:
-    P, N, ids = d["P"], d["N"], d["id"]
-    x, y, z = P[..., 0], P[..., 1], P[..., 2]
-    # cloth: red-orange, a faint weave, each panel its own shade, a gold band and a dark hem, darker seams at the ribs
-    panel, u, s = fan_coords(P)
-    cloth = mix(hexcol("c4441a"), hexcol("e2662a"), 0.5 + 0.5 * np.sin(panel * 2.3))
-    cloth = cloth * (1 + 0.06 * fbm(P * 40, 1) + 0.08 * fbm(P * 3, 2))[..., None]
-    band = smoothstep(0.6, 0.62, s) * (1 - smoothstep(0.69, 0.71, s))
-    cloth = mix(cloth, hexcol("f0b443"), band * 0.85)
-    cloth = mix(cloth, hexcol("7c1d0e"), smoothstep(0.9, 0.94, s))
-    seam = 1 - smoothstep(0.0, 0.06, np.minimum(u, 1 - u))
-    cloth = mix(cloth, hexcol("8e2a12"), seam * 0.55)
-    cloth = mix(cloth, hexcol("f7a35c"), smoothstep(0.75, 1.0, 1 - np.abs(s - 0.35) * 3) * 0.12)
-    under = cloth * 0.78
-    cloth = shade(cloth, d, 0.6, 1.0)
-    under = shade(under, d, 0.6, 1.0)
-    # wood: lengthwise grain round the staff, lighter ribs
-    ang = np.arctan2(y, x)
-    grain = 0.5 + 0.5 * np.sin(ang * 5 + fbm(P * (3, 3, 0.6), 2) * 4 + z * 1.5)
-    staff = mix(hexcol("9a6a3c"), hexcol("6a4426"), grain * 0.7 + 0.15 * fbm(P * (8, 8, 1.5), 2))
-    staff = shade(staff, d, 0.5, 1.0, hexcol("c39466"), 0.4)
-    rib = shade(mix(hexcol("b08654"), hexcol("7a5530"), 0.5 + 0.5 * fbm(P * 6, 2)), d, 0.5, 1.0, hexcol("d8b07a"), 0.4)
-    # leather wound round the grips
-    wrap = 0.5 + 0.5 * np.sin(2 * np.pi * (z * 26 + ang / (2 * np.pi) * 2))
-    leather = mix(hexcol("6b4128"), hexcol("3f2416"), smoothstep(0.55, 0.85, wrap))
-    leather = shade(leather, d, 0.45, 1.0, hexcol("94603a"), 0.4)
-    metal = shade(mix(hexcol("8c6a34"), hexcol("c39a52"), 0.5 + 0.5 * fbm(P * 10, 2)), d, 0.45, 1.0, hexcol("f2d898"), 0.7)
-    out = np.zeros_like(P) + hexcol("5a3a22")
-    for part, colour in ((G_TOP, cloth), (G_UNDER, under), (G_STAFF, staff), (G_RIB, rib), (G_LEATHER, leather), (G_METAL, metal)):
-        out[ids == part] = colour[ids == part]
-    return out
+def glider_model(mask) -> BoxModel:
+    m = BoxModel("glider")
+    m.box((-1, -1, -STAFF_HALF), (1, 1, STAFF_HALF), "staff")
+    xs = np.arange(mask.shape[1]) + GLIDER_X0
+    tail = (np.arange(mask.shape[0]) + GLIDER_Z0 < -12)[:, None]
+    near = (np.abs(xs + 0.5) < DIHEDRAL_X)[None, :]
+    for region, y0 in ((mask & (near | tail), 1), (mask & ~near & ~tail, 2)):
+        for r0, c0, r1, c1 in rectangles(region):
+            m.box((xs[c0], y0, r0 + GLIDER_Z0), (xs[c1 - 1] + 1, y0 + 1, r1 + GLIDER_Z0), "cloth")
+    for ribs in (WING_RIBS, TAIL_RIBS):
+        for z, half in ribs:
+            reach = half + 1
+            m.box((-min(reach, DIHEDRAL_X), 0, z), (min(reach, DIHEDRAL_X), 1, z + 1), "rib")
+            if reach > DIHEDRAL_X and ribs is WING_RIBS:
+                m.box((DIHEDRAL_X, 1, z), (reach, 2, z + 1), "rib")
+                m.box((-reach, 1, z), (-DIHEDRAL_X, 2, z + 1), "rib")
+    return m
+
+
+def glider_painter(top):
+    rng = np.random.RandomState(9)
+    grain = rng.choice([1, 2, 2, 3], size=(4, 40))
+
+    def paint(tag, d, pts, box):
+        n = np.array(NORMALS[d])
+        q = np.floor(pts - n * 0.5).astype(int)
+        x, y, z = q[..., 0], q[..., 1], q[..., 2]
+        if tag == "cloth":
+            canvas = top[np.clip(z - GLIDER_Z0, 0, 37), np.clip(x - GLIDER_X0, 0, 55)]
+            if d == "+y":
+                return canvas
+            if d == "-y":
+                return canvas * 0.82
+            return np.zeros(pts.shape) + CLOTH[0]
+        if tag == "rib":
+            return GLIDER_WOOD[2 + (x // 5) % 2]
+        across = np.where(np.abs(n[0]) > 0, y, x) + 1  # 0 or 1 round the staff
+        out = GLIDER_WOOD[grain[across % 4, (z + 20) % 40]]
+        az = np.abs(z + 0.5)
+        grip = (az > 2) & (az < 6)
+        wrap = (z + across) % 3 == 0
+        out[grip] = LEATHER[2]
+        out[grip & wrap] = LEATHER[0]
+        cap = az > STAFF_HALF - 2.5
+        out[cap] = METAL[2]
+        out[cap & (np.abs(az - (STAFF_HALF - 2)) < 0.6)] = METAL[0]
+        if d in ("+z", "-z"):
+            out[:] = METAL[3]
+        return out
+    return paint
 
 
 def make_glider():
-    glider = build_glider()
-    unwrap(glider, angle=60, margin=0.006)
-    probe = probe_material("glider_probe", bevel_radius=0.008)
-    glider.data.materials.append(probe)
-    d = bake_all(glider, GLIDER_TEX, [probe], ao_distance=0.25, margin=3)
-    save_texture(paint_glider(d), TEX / "glider/glider.png", colors=48)
-    count = export_abm(glider, MESH / "glider.abm")
+    mask, top = cloth_canvas()
+    model = glider_model(mask)
+    glider, = realize([model], glider_painter(top), GLIDER_SHADE, TEX / "glider/glider.png")
+    count = export_abm(glider, MESH / "glider.abm") + (len(model.boxes),)
     use_material(glider, textured_material("glider", TEX / "glider/glider.png"))
-    bpy.data.materials.remove(probe)
     return glider, count
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Previews: each prop with its finished texture, from two angles.
-
-def leaf_object(door: bpy.types.Object, leaf: int) -> bpy.types.Object:
-    """One leaf as its own object, its origin on the hinge (so it can swing open in the previews)."""
-    mesh = door.data.copy()
-    mesh.name = ("sanctuary_door_left", "sanctuary_door_right")[leaf]
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    layer = bm.faces.layers.float.get("leaf")
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if round(f[layer]) != leaf], context="FACES")
-    hinge = bl(-4 if leaf == 0 else 4, 0, 0)
-    bmesh.ops.translate(bm, vec=-hinge, verts=bm.verts[:])
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = abx.link(bpy.data.objects.new(mesh.name, mesh))
-    obj.location = hinge
-    return obj
-
+# Previews: each prop with its finished texture (nearest-filtered, so the doors' and the glider's pixels show), from
+# two angles, plus close-ups of the door's emblem and the glider's grips.
 
 def stone_wall() -> bpy.types.Object:
     """A wall of stone blocks round the doorway, for scale in the door previews."""
@@ -1203,9 +1262,9 @@ def stone_wall() -> bpy.types.Object:
     mat.use_nodes = True
     nt = mat.node_tree
     bricks = nt.nodes.new("ShaderNodeTexBrick")
-    bricks.inputs["Color1"].default_value = (0.24, 0.22, 0.2, 1)
-    bricks.inputs["Color2"].default_value = (0.18, 0.17, 0.16, 1)
-    bricks.inputs["Mortar"].default_value = (0.1, 0.095, 0.09, 1)
+    bricks.inputs["Color1"].default_value = (0.2, 0.19, 0.18, 1)
+    bricks.inputs["Color2"].default_value = (0.15, 0.145, 0.14, 1)
+    bricks.inputs["Mortar"].default_value = (0.08, 0.075, 0.07, 1)
     bricks.inputs["Scale"].default_value = 0.6
     coord = nt.nodes.new("ShaderNodeTexCoord")
     split = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -1223,6 +1282,7 @@ def stone_wall() -> bpy.types.Object:
 def camera(name: str, at, target, lens: float = 50) -> bpy.types.Object:
     data = bpy.data.cameras.new(name)
     data.lens = lens
+    data.clip_start = 0.05
     cam = abx.link(bpy.data.objects.new(name, data))
     cam.location = bl(*at)
     abx.look_at(cam, bl(*target))
@@ -1236,45 +1296,43 @@ def show_only(objs, everything) -> None:
 
 def build() -> None:
     scene = abx.reset_scene("props")
-    abx.setup_render(scene, 420, 420, 32)
-    abx.sky(scene)
+    abx.setup_render(scene, 380, 380, 32)
+    scene.view_settings.view_transform = "Standard"  # the textures' own colours, as the game shows them
+    abx.sky(scene, strength=0.75)
     day = scene.world
-    abx.sun(rotation=(0.85, 0.15, 0.55), energy=3.2)
-    door, door_counts = make_door()
+    abx.sun(rotation=(0.85, 0.15, 0.55), energy=2.2)
+    # the comet first, while the scene is empty: its occlusion bake must not see the other props at the origin
     rock, glow, rock_count, glow_count = make_comet()
+    (left, right), door_counts = make_door()
     glider, glider_count = make_glider()
 
-    left, right = leaf_object(door, 0), leaf_object(door, 1)
-    bpy.data.objects.remove(door)
     wall = stone_wall()
-    ground = abx.box("ground", (40, 40, 0.4), (0, 0, -0.2), abx.material("paving", (0.36, 0.33, 0.29), roughness=0.95))
-    abx.sky(scene, top=(0.04, 0.05, 0.12), bottom=(0.32, 0.2, 0.22), strength=0.9)
+    ground = abx.box("ground", (40, 40, 0.4), (0, 0, -0.2), abx.material("paving", (0.2, 0.18, 0.16), roughness=0.95))
+    abx.sky(scene, top=(0.04, 0.05, 0.12), bottom=(0.32, 0.2, 0.22), strength=0.7)
     dusk, scene.world = scene.world, day
     everything = [left, right, wall, ground, rock, glow, glider]
     for o in (rock, glow):
         o.location = bl(0, 30, 0)
     glider.location = bl(0, 60, 0)
+    door_set, comet_set, glider_set = {left, right, wall, ground}, {rock, glow}, {glider}
 
-    shots = []
-    show_only({left, right, wall, ground}, everything)
-    shots.append((camera("door_out", (6.5, 6.0, 19.0), (0, 6.0, 0), 38), "sanctuary doors, outside", None))
-    shots.append((camera("comet_a", (1.7, 31.0, 2.6), (0, 30, 0), 50), "comet + glow", dusk))
-    shots.append((camera("glider_above", (2.4, 63.2, 3.3), (0, 60.1, -0.15), 46), "glider, from above", None))
-    shots.append((camera("door_in", (-5.5, 6.5, -17.0), (0.0, 5.6, 0), 38), "doors, inside, swung open", None))
-    shots.append((camera("comet_b", (-2.5, 28.9, -1.7), (0, 30, 0), 50), "comet, other side", dusk))
-    shots.append((camera("glider_below", (-1.8, 57.6, 2.6), (0, 60.1, 0.0), 46), "glider, from below (the flyer's view)", None))
+    shots = [  # (camera, caption, objects, world, door opening in degrees)
+        (camera("door_out", (6.5, 6.0, 19.0), (0, 6.0, 0), 38), "sanctuary doors, outside", door_set, day, 0),
+        (camera("door_in", (-5.5, 6.5, -17.0), (0.0, 5.6, 0), 38), "doors, inside, swung open", door_set, day, 38),
+        (camera("door_emblem", (2.2, 6.8, 7.2), (-0.2, 6.3, 0), 50), "door emblem, close", door_set, day, 0),
+        (camera("comet_a", (1.7, 31.0, 2.6), (0, 30, 0), 50), "comet + glow", comet_set, dusk, 0),
+        (camera("comet_b", (-2.5, 28.9, -1.7), (0, 30, 0), 50), "comet, other side", comet_set, dusk, 0),
+        (camera("glider_grip", (0.55, 59.5, 0.95), (0, 60.0, 0.22), 50), "glider, staff and grips from below", glider_set, day, 0),
+        (camera("glider_above", (2.4, 63.2, 3.3), (0, 60.1, -0.15), 46), "glider, from above", glider_set, day, 0),
+        (camera("glider_below", (-1.8, 57.6, 2.6), (0, 60.1, 0.0), 46), "glider, from below (the flyer's view)", glider_set, day, 0),
+        (camera("door_edge", (1.5, 6.2, -4.5), (-3.0, 5.6, -1.7), 32), "door swung in: the relief from the side", door_set, day, 70),
+    ]
     previews, labels = [], []
-    for i, (cam, label, world) in enumerate(shots):
-        if cam.name.startswith("door"):
-            show_only({left, right, wall, ground}, everything)
-            opening = math.radians(38) if cam.name == "door_in" else 0.0
-            left.rotation_euler = (0, 0, opening)
-            right.rotation_euler = (0, 0, -opening)
-        elif cam.name.startswith("comet"):
-            show_only({rock, glow}, everything)
-        else:
-            show_only({glider}, everything)
-        scene.world = world or day
+    for i, (cam, label, objs, world, opening) in enumerate(shots):
+        show_only(objs, everything)
+        left.rotation_euler = (0, 0, math.radians(opening))
+        right.rotation_euler = (0, 0, -math.radians(opening))
+        scene.world = world
         previews.append(abx.render(scene, abx.PREVIEW_DIR / "props" / f"{i}.png", cam))
         labels.append(label)
     abx.contact_sheet(previews, 3, abx.PREVIEW_DIR / "props.jpg", labels)
@@ -1285,7 +1343,7 @@ def build() -> None:
     left.rotation_euler = right.rotation_euler = (0, 0, 0)
     for o in everything:
         o.hide_render = False
-    print("triangles: door", door_counts, "comet", rock_count, "glow", glow_count, "glider", glider_count)
+    print("door (triangles, vertices, boxes)", door_counts, "comet", rock_count, "glow", glow_count, "glider", glider_count)
     abx.save_blend("props")
 
 
