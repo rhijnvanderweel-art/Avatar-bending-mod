@@ -38,6 +38,11 @@ public abstract class LivingEntityRendererMixin {
 			// HumanoidModelMixin)
 			boolean standing = entity.getVehicle() instanceof StandingRide;
 			humanoid.setData(FrozenPoses.HUMANOID, FrozenPoses.humanoid(entity, standing));
+			// gliding: the staff in hand is the open glider over the head, not a second staff (decision 115)
+			if (humanoid.isFallFlying && Benders.publicState(entity).visual(com.avatarbending.item.WindStaffItem.GLIDE_VISUAL) != 0) {
+				if (humanoid.rightHandItemStack.is(com.avatarbending.registry.ModItems.WIND_STAFF)) humanoid.rightHandItemState.clear();
+				if (humanoid.leftHandItemStack.is(com.avatarbending.registry.ModItems.WIND_STAFF)) humanoid.leftHandItemState.clear();
+			}
 		}
 		// seismic sense: whoever is felt through the ground shows their name (decision 115)
 		if (com.avatarbending.client.earth.SeismicClient.felt(entity) && state.nameTag == null) {
