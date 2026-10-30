@@ -270,6 +270,21 @@
   "description": "Hostile bender skin water_2 (64x64 player layout)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/sky/moon_halo.png",
+  "category": "Effects",
+  "description": "64x64 soft round glow without rings, tinted in code (emissive, premultiplied)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png",
+  "category": "Effects",
+  "description": "128x128 red glowing cracks over the summoned moon (emissive, premultiplied)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png",
+  "category": "Effects",
+  "description": "128x128 full moon disc with seas, craters and rays (Moon Call)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/spirit/la.png",
   "category": "Entities",
   "description": "32x32 La koi texture (box model in SpiritFishRenderer)"

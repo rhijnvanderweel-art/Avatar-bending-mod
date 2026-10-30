@@ -754,11 +754,24 @@
         "attackDamage": 3.0
       },
       "moon_call": {
-        "_comment": "Avatar State, bloodbending 2: calls the full moon into the sky of this world for durationTicks (full-moon water abilities and bloodbending for everyone, day or night). Using it again sends it away; the cooldown starts then (decision 115). Costs no Avatar State power.",
+        "_comment": "Avatar State, bloodbending 2: calls the full moon into the sky of this world for durationTicks (full-moon water abilities and bloodbending for everyone, day or night). Using it again sends it away; the cooldown starts then (decision 115). Costs no Avatar State power. The ground shakes for everyone within summonShakeRadius. How it looks (decision 115): it swells over swellTicks from startSize to fullSize degrees across the sky, turns spinDegreesPerTick, and beats like a heart every beatTicks; it lights the night up to skyLight (tinted lightRed/Green/Blue), turns the night fog red by fogTint, and water within tideRadius leaps up towards it (tideDrops every other tick).",
         "power": 0,
         "cooldown": 3600,
         "staminaCost": 10.0,
-        "durationTicks": 6000
+        "durationTicks": 6000,
+        "summonShakeRadius": 200.0,
+        "swellTicks": 140,
+        "startSize": 4.0,
+        "fullSize": 22.0,
+        "spinDegreesPerTick": 0.05,
+        "beatTicks": 26,
+        "skyLight": 0.62,
+        "lightRed": 0.86,
+        "lightGreen": 0.82,
+        "lightBlue": 0.98,
+        "fogTint": 0.3,
+        "tideRadius": 18.0,
+        "tideDrops": 4
       }
     },
     "fire": {

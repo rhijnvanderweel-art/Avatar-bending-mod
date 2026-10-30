@@ -262,6 +262,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:blood.disarm` | Disarm wrenches a hand open | 0.9 | 1 ± 0.05 | synth `blood/disarm` | implemented, not heard |
 | `avatarbending:blood.loop` | Puppet Master held (client loop on the bloodbender) | 0.6 | 1 ± 0.05 | synth `blood/loop` | implemented, not heard |
 | `avatarbending:blood.v_heartbeat` | Vanilla layer: warden heartbeat | 0.7 | 1 ± 0.05 | vanilla `mob/warden/heartbeat_1`, vanilla `mob/warden/heartbeat_2`, vanilla `mob/warden/heartbeat_3`, vanilla `mob/warden/heartbeat_4` | implemented, not heard |
+| `avatarbending:blood.moon_pulse` | Moon Call: the summoned moon beats like a heart (everyone in that world hears it, every beat) | 0.45 | 1 ± 0.05 | vanilla `mob/warden/heartbeat_1`, vanilla `mob/warden/heartbeat_2`, vanilla `mob/warden/heartbeat_3` | implemented, not heard |
 | `avatarbending:blood.v_underwater` | Vanilla layer: going under water (muffled rush) | 0.5 | 1 ± 0.05 | vanilla `ambient/underwater/enter1`, vanilla `ambient/underwater/enter2`, vanilla `ambient/underwater/enter3` | implemented, not heard |
 
 ## Avatar

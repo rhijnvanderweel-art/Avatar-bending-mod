@@ -12,7 +12,8 @@ import com.avatarbending.world.CelestialEvents;
  * day or night. While it hangs there every water bender in that world bends with the full moon's strength
  * (full-moon abilities, bloodbending), for {@code durationTicks} or until the avatar uses it again to send it away.
  * Like the other sub-bending moves it costs no Avatar State power but has a long cooldown, which starts when the moon
- * is sent away (decision 115).
+ * is sent away (decision 115). Since round 8 it looks wrong on purpose: the ground trembles, and the moon swells far
+ * too big, beats like a heart and cracks red while it lights the night (drawn by the client's SummonedMoonRenderer).
  */
 final class MoonCall extends AvatarMove {
 	MoonCall(Bender bender) {
@@ -43,6 +44,8 @@ final class MoonCall extends AvatarMove {
 			if (!harmless()) CelestialEvents.summonMoon(level(), entity().getUUID(), cfg().i("durationTicks"));
 			farFx(level(), "blood.moon_call", at, Vec3.ZERO, 1f, 0, 256);
 			cue("blood.moon_call");
+			// the ground trembles as the moon is dragged out of its place (decision 115)
+			if (!harmless()) Cinematics.shake(level(), at, cfg().d("summonShakeRadius"), 0.5f, 40);
 			fired(true);
 		}
 		finish(EndReason.FINISHED);

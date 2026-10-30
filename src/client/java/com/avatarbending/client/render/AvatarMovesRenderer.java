@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Short-lived world-space pictures of the Avatar State moves (decision 109), started by server bursts: the Gale
  * Cannon's beam (a white-hot core of wind with spiralling rings, 100 blocks long), the pillar of fire that stabs down
- * from the sky where a phoenix strikes, Sky Splitter's colossal bolt, and the summoned full moon hanging in the sky;
+ * from the sky where a phoenix strikes, Sky Splitter's colossal bolt, and the summoned full moon hanging in the sky (drawn by SummonedMoonRenderer);
  * also the props of a running cutscene (Comet Fall's star).
  */
 public final class AvatarMovesRenderer {
@@ -27,8 +27,6 @@ public final class AvatarMovesRenderer {
 	}
 
 	private static final List<Transient> TRANSIENTS = new ArrayList<>();
-	/** The summoned moon (Moon Call) in this client's sky, until this game time (refreshed by the server). */
-	private static long moonUntil = -1;
 	/** The comet (Comet Fall's afterglow) burning in this client's sky, until this game time. */
 	private static long cometUntil = -1;
 
@@ -64,7 +62,7 @@ public final class AvatarMovesRenderer {
 
 	/** The server says a summoned moon hangs in this world's sky for {@code seconds} more (0: it is gone). */
 	public static void moon(float seconds) {
-		moonUntil = seconds <= 0 ? -1 : now() + (long) (seconds * 20) + 120;
+		SummonedMoonRenderer.update(seconds);
 	}
 
 	/** The server says the comet burns in this world's sky for {@code seconds} more (0: it is gone). */
@@ -73,17 +71,17 @@ public final class AvatarMovesRenderer {
 	}
 
 	public static boolean moonUp() {
-		return moonUntil > now();
+		return SummonedMoonRenderer.up();
 	}
 
 	public static void clear() {
 		TRANSIENTS.clear();
-		moonUntil = -1;
+		SummonedMoonRenderer.clear();
 		cometUntil = -1;
 	}
 
 	static void transients(PoseStack pose, SubmitNodeCollector c, double now, Vec3 cam) {
-		if (moonUp()) moon(pose, c, now, cam);
+		if (SummonedMoonRenderer.visible()) SummonedMoonRenderer.render(pose, c, now);
 		if (cometUntil > now()) comet(pose, c, now);
 		float[] star = com.avatarbending.client.fx.Cinema.prop("comet", Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
 		if (star != null && star[3] > 0.05f) cometStar(pose, c, new Vec3(star[0], star[1], star[2]).subtract(cam), star[3], now);
@@ -184,22 +182,6 @@ public final class AvatarMovesRenderer {
 		float s = Math.max(0.2f, radius) * 2f;
 		pose.scale(s, s * 0.7f, s);
 		FireModels.glow(c, WindModels.ball(), state(age), pose, WindModels.WIND_TEXTURE, color, alpha);
-		pose.popPose();
-	}
-
-	/** The summoned full moon: a huge pale disc high in the sky with a soft halo, in the same place for everyone. */
-	private static void moon(PoseStack pose, SubmitNodeCollector c, double now, Vec3 cam) {
-		float age = (float) (now % 24000.0);
-		Vec3 dir = new Vec3(0.35, 0.75, 0.55).normalize();
-		Vec3 at = dir.scale(180); // within the far plane even at the shortest view distance
-		EntityRenderState st = state(age);
-		pose.pushPose();
-		pose.translate(at.x, at.y, at.z);
-		float s = 30f;
-		pose.scale(s, s, s);
-		FireModels.glow(c, WindModels.ball(), st, pose, WaterModels.ICE, 0xF4F6FF, 0.95f);
-		pose.scale(1.5f, 1.5f, 1.5f);
-		FireModels.glow(c, WindModels.ball(), st, pose, WindModels.WIND_TEXTURE, 0xBFD4FF, 0.35f + 0.05f * (float) Math.sin(age * 0.05f));
 		pose.popPose();
 	}
 

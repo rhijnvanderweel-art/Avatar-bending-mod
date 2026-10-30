@@ -2252,6 +2252,26 @@
     ],
     "subtitle": "subtitles.avatarbending.blood.v_heartbeat"
   },
+  "blood.moon_pulse": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_3",
+        "volume": 0.45,
+        "pitch": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.moon_pulse"
+  },
   "blood.v_underwater": {
     "sounds": [
       {

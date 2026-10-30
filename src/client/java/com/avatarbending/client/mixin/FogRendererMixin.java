@@ -14,9 +14,13 @@ import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.FogRenderer;
 
 import com.avatarbending.client.fx.DustClouds;
+import com.avatarbending.client.render.SummonedMoonRenderer;
 import com.avatarbending.entity.DustCloud;
 
-/** Dust Veil: inside someone else's dust cloud the fog closes in to about three blocks and turns sandy. */
+/**
+ * Dust Veil: inside someone else's dust cloud the fog closes in to about three blocks and turns sandy. Moon Call's
+ * summoned moon gives the night fog a red cast (decision 115).
+ */
 @Mixin(FogRenderer.class)
 public abstract class FogRendererMixin {
 	@Inject(method = "setupFog", at = @At("RETURN"))
@@ -36,6 +40,7 @@ public abstract class FogRendererMixin {
 	@Inject(method = "computeFogColor", at = @At("TAIL"))
 	private void avatarbending$dustColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkness,
 			Vector4f color, CallbackInfo ci) {
+		SummonedMoonRenderer.fog(color);
 		DustCloud cloud = DustClouds.veiling(camera.entity(), camera.position());
 		if (cloud == null) return;
 		float k = 0.85f * cloud.density();

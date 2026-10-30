@@ -13,9 +13,11 @@
 		"GameRendererMixin",
 		"HumanoidModelMixin",
 		"KeyboardInputMixin",
+		"LightmapExtractorMixin",
 		"LivingEntityRendererMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",
+		"SkyRendererMixin",
 		"SoundOptionsScreenMixin"
 	],
 	"injectors": {

@@ -323,6 +323,9 @@ SOUNDS: list[S] = [
     S("water.v_frost_step", "Water", "Vanilla layer: snow step", [van("step/snow1"), van("step/snow2"), van("step/snow3"), van("step/snow4")], 0.6),
     S("blood.v_heartbeat", "Bloodbending", "Vanilla layer: warden heartbeat", [van("mob/warden/heartbeat_1"), van("mob/warden/heartbeat_2"),
       van("mob/warden/heartbeat_3"), van("mob/warden/heartbeat_4")], 0.7),
+    S("blood.moon_pulse", "Bloodbending", "Moon Call: the summoned moon beats like a heart (everyone in that world hears it, every beat)",
+      [van("mob/warden/heartbeat_1", 1.0, 0.55), van("mob/warden/heartbeat_2", 1.0, 0.55), van("mob/warden/heartbeat_3", 1.0, 0.55)], 0.45,
+      subtitle="The moon throbs"),
     S("blood.v_underwater", "Bloodbending", "Vanilla layer: going under water (muffled rush)", [van("ambient/underwater/enter1"),
       van("ambient/underwater/enter2"), van("ambient/underwater/enter3")], 0.5),
     # ---------------------------------------------------------------- avatar (phase 8)
