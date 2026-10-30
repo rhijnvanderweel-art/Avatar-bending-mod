@@ -258,6 +258,15 @@ public final class AvatarMovesClientFx {
 			Vec3 v = rnd(1).normalize().scale(0.5 + RANDOM.nextDouble() * 1.5);
 			spawn(level, k % 2 == 0 ? ModParticles.FLAME : ModParticles.SMOKE, c.x, c.y + 2, c.z, v.x, Math.abs(v.y), v.z);
 		}
+		// a towering column of fire and smoke over the crater, and embers raining down all round (decision 115)
+		for (int k = 0; k < Math.max(40, (int) (180 * q)); k++) {
+			double up = 0.9 + RANDOM.nextDouble() * 1.8;
+			spawn(level, k % 3 == 0 ? ModParticles.FLAME : ModParticles.SMOKE, c.x + rnd1(r * 0.4), c.y + 1, c.z + rnd1(r * 0.4), rnd1(0.25),
+					up, rnd1(0.25));
+		}
+		for (int k = 0; k < Math.max(30, (int) (120 * q)); k++) {
+			spawn(level, ModParticles.EMBER, c.x + rnd1(r * 2), c.y + 18 + RANDOM.nextDouble() * 25, c.z + rnd1(r * 2), rnd1(0.05), -0.25, rnd1(0.05));
+		}
 		flashNear(c, 260, 1f);
 	}
 

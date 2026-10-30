@@ -71,6 +71,8 @@ final class EarthenMoon extends AvatarMove {
 		ball.setup(c.i("formTicks") + c.i("fallTicks") + 60, c.f("radius"));
 		level().addFreshEntity(ball);
 		holdStill(true);
+		// decision 115: the forming is now short enough to be shot as a cutscene on the avatar's screen
+		cutscene("earthen_moon", c.i("formTicks"));
 		playAnim("avatar/earthen_moon_raise");
 		cue("earth.earthen_moon_start");
 	}
@@ -132,7 +134,7 @@ final class EarthenMoon extends AvatarMove {
 				colorN++;
 			}
 			BlockJobs.blast(level, top, hardness);
-			if (k == 0) {
+			if (k % 3 == 0) {
 				farFx(level, "earth.earthen_moon_chunk", Vec3.atCenterOf(top), ball.position().subtract(Vec3.atCenterOf(top)),
 						1f, mc == null ? 0x7A6A55 : mc.col, 128);
 			}

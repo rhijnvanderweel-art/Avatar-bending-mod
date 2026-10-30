@@ -2,7 +2,7 @@
 
 Each cutscene is a Blender scene at 20 frames per second (one frame per game tick) with stand-ins that move on the
 same timing as the game: a blocky avatar (posed roughly like the move's animation), and the tornado, the streams of
-air, the summoned comet or the Titan Wall. Every shot is a camera on a rig that tracks a target, keyframed for
+air, the summoned comet, the Titan Wall or the Earthen Moon. Every shot is a camera on a rig that tracks a target, keyframed for
 position, target, focal length, roll and an extra shake value; timeline markers switch between the shots (the cuts).
 A shot can follow the avatar (its rig is parented to the avatar, for when they fly up) or stay where the avatar
 stood at the start.
@@ -250,7 +250,7 @@ class Cutscene:
         abx.save_blend(f"cutscene_{self.id}")
 
 
-# ------------------------------------------------------------------ the four cutscenes
+# ------------------------------------------------------------------ the cutscenes
 
 def titan_wall() -> None:
     """Earth 1-3: the wall tears out of the ground in front of the avatar, towers over them, then topples away and slams
@@ -422,9 +422,68 @@ def comet_fall() -> None:
     c.finish()
 
 
+def earthen_moon() -> None:
+    """Earth 4-8 (decision 115): a stomp tears the ground open, rock streams up into a moon forming high overhead, the
+    camera circles the avatar under it, then looks past their shoulder to where it will be thrown (200 ticks, the move's
+    formTicks; the ball forms height 60 above, radius 25)."""
+    ticks = 200
+    c = Cutscene("earthen_moon", ticks, 12)
+    av = c.avatar
+    av.pose(0, (0, 0, 0), (0, 0, 0))
+    av.pose(8, (-20, 0, -10), (-20, 0, 10))
+    av.pose(14, (0, 0, -25), (0, 0, 25))
+    av.pose(40, (165, 0, -12), (165, 0, 12))
+    av.pose(160, (175, 0, -8), (175, 0, 8))
+    av.pose(185, (140, 0, -5), (140, 0, 5))
+    av.pose(200, (130, 0, -5), (130, 0, 5))
+    rock = abx.material("moon_rock", (0.42, 0.36, 0.28))
+    moon = ball("earthen_moon", 1.0, (0, 0, 60), rock)
+    for f in range(0, ticks + 1, 10):
+        s = max(0.5, 25 * (f / ticks) ** (1 / 3))
+        moon.scale = (s, s, s)
+        moon.keyframe_insert("scale", frame=f)
+    # chunks of ground streaming up into it from all round
+    rng = random.Random(115)
+    dirt = abx.material("chunk", (0.38, 0.30, 0.22))
+    for k in range(48):
+        a = rng.random() * math.tau
+        d = 4 + math.sqrt(rng.random()) * 36
+        start = rng.randint(14, ticks - 30)
+        size = 0.6 + rng.random() * 1.2
+        chunk = abx.box(f"chunk_{k}", (size, size, size), (math.cos(a) * d, math.sin(a) * d, 0.3), dirt)
+        chunk.keyframe_insert("location", frame=start)
+        chunk.location = (math.cos(a) * 3, math.sin(a) * 3, 60 - 25 * (start / ticks) ** (1 / 3))
+        chunk.keyframe_insert("location", frame=start + 28)
+        chunk.scale = (0.01, 0.01, 0.01)
+        chunk.keyframe_insert("scale", frame=start + 29)
+        chunk.scale = (1, 1, 1)
+        chunk.keyframe_insert("scale", frame=start + 27)
+        chunk.keyframe_insert("scale", frame=start)
+    # 1: low in front: the stomp that tears the ground open
+    c.shot("stomp", 0, 32, [
+        (0, (1.6, 3.2, 0.45), (0, 0, 1.0), 22, 0, 0),
+        (12, (1.5, 3.0, 0.4), (0, 0, 0.9), 22, 0, 0.5),
+        (32, (1.4, 2.8, 0.4), (0, 0, 1.3), 22, 0, 0.25)])
+    # 2: down on the ground beside the avatar, looking up at the moon forming as the rock streams into it
+    c.shot("rise", 32, 96, [
+        (32, (5.0, -7.0, 0.8), (0, 4, 20), 14, 0, 0.2),
+        (96, (6.5, -9.0, 0.8), (0, 2, 48), 14, 6, 0.3)])
+    # 3: circling far out, just above the treetops, so the tiny avatar and the whole moon above them are both in the frame
+    keys = []
+    for i, f in enumerate(range(96, 168, 12)):
+        a = math.radians(-60 + i * 38)
+        keys.append((f, (math.cos(a) * 62, math.sin(a) * 62, 13 + i * 1.5), (0, 0, 30), 13, 0, 0.25))
+    c.shot("orbit", 96, 168, keys)
+    # 4: from the ground right behind the avatar, looking up past their raised arms at the finished moon
+    c.shot("aim", 168, ticks, [
+        (168, (0.55, -1.1, 0.35), (0, 4, 40), 12, 0, 0.15),
+        (ticks, (0.5, -0.9, 0.3), (0, 3, 44), 13, -4, 0.3)])
+    c.finish()
+
+
 def build() -> None:
     (abx.PREVIEW_DIR / "cut").mkdir(parents=True, exist_ok=True)
-    for make in (titan_wall, sky_maelstrom, gale_cannon, comet_fall):
+    for make in (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon):
         make()
     (abx.PREVIEW_DIR / "cut").rmdir()
 

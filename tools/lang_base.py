@@ -192,7 +192,7 @@ ABILITIES = [
     ("earth.titan_wall", "Titan Wall", "Avatar State (earth 1-3). A wall forty blocks wide and two hundred high tears "
      "out of the ground in front of you and topples over onto everything there. Nobody in its path can escape until it "
      "lands. You cannot be hurt while it rises. Uses one of the state's three powers; needs the element's full potential."),
-    ("earth.earthen_moon", "Earthen Moon", "Avatar State (earth 4-8). For about 25 seconds you tear the ground up "
+    ("earth.earthen_moon", "Earthen Moon", "Avatar State (earth 4-8). For ten seconds you tear the ground up "
      "into a ball fifty blocks across high above you, sweeping up creatures with it, then hurl it where you look. "
      "Crushes, breaks armour and leaves a giant crater. Uses one of the state's three powers; needs the element's full potential."),
 ]

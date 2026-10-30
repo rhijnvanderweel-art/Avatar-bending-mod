@@ -7,16 +7,27 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.AvatarBending;
+import com.avatarbending.client.render.model.MeshAsset;
 import com.avatarbending.entity.CometEntity;
 
 /**
- * Comet Fall's meteor (decision 109): a huge ball of glowing rock wrapped in a shell of fire, a bow wave of white-hot
- * air in front where it tears through the atmosphere, and a long tail of fire and smoke streaming behind it.
+ * Comet Fall's meteor (decisions 109, 115): the rock modelled in Blender ({@code models/mesh/comet.abm}, dark basalt
+ * with molten cracks), tumbling, its cracks and a ragged mantle of flame glowing on top ({@code comet_glow.abm}, drawn
+ * emissive), and a tail of the same flame stretched out behind it, fading. No rings any more: the fire shell made of
+ * the shared wind ball read as rings around the rock. Without the meshes it falls back to that old look.
  */
 public class CometRenderer extends EntityRenderer<CometEntity, CometRenderer.State> {
+	private static final Identifier ROCK_MESH = AvatarBending.id("models/mesh/comet.abm");
+	private static final Identifier GLOW_MESH = AvatarBending.id("models/mesh/comet_glow.abm");
+	private static final Identifier ROCK_TEX = AvatarBending.id("textures/entity/comet/rock.png");
+	private static final Identifier GLOW_TEX = AvatarBending.id("textures/entity/comet/glow.png");
+
 	public static class State extends EntityRenderState {
 		float size;
 		float yaw;
@@ -50,6 +61,13 @@ public class CometRenderer extends EntityRenderer<CometEntity, CometRenderer.Sta
 
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+		MeshAsset rock = MeshAsset.get(ROCK_MESH);
+		MeshAsset glow = MeshAsset.get(GLOW_MESH);
+		if (rock != null && glow != null) {
+			meshes(state, pose, collector, rock, glow);
+			super.submit(state, pose, collector, camera);
+			return;
+		}
 		float t = state.ageInTicks;
 		float s = state.size;
 		pose.pushPose();
@@ -85,5 +103,38 @@ public class CometRenderer extends EntityRenderer<CometEntity, CometRenderer.Sta
 		}
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
+	}
+
+	/** The Blender comet: the rock, its glowing cracks and flame mantle, and a fading flame tail behind. */
+	private static void meshes(State state, PoseStack pose, SubmitNodeCollector collector, MeshAsset rock, MeshAsset glow) {
+		float t = state.ageInTicks;
+		float s = state.size;
+		pose.pushPose();
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-state.yaw));
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(-state.pitch));
+		// the tail first: stretched copies of the flame mantle streaming back along the fall, dimmer and wider
+		for (int k = 1; k <= 5; k++) {
+			float a = 0.75f - k * 0.13f;
+			pose.pushPose();
+			pose.translate((float) Math.sin(t * 0.17f + k) * s * 0.03f, 0, -s * 0.42f * k);
+			WindModels.rotate(pose, Axis.ZP.rotationDegrees((t * (6f + k) + k * 50f) % 360f));
+			float w = s * (1.05f + k * 0.06f);
+			pose.scale(w, w, s * 1.1f);
+			collector.submitCustomGeometry(pose, RenderTypes.eyes(GLOW_TEX), (p, buffer) -> glow.submit(p, buffer, 0f, 0f, -t * 0.03f, 0xFFFFFF, a,
+					WindModels.FULL_BRIGHT));
+			pose.popPose();
+		}
+		// the rock and its molten cracks, slowly tumbling
+		pose.pushPose();
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(t * 1.6f % 360f));
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(t * 1.1f % 360f));
+		pose.scale(s, s, s);
+		collector.submitCustomGeometry(pose, RenderTypes.entityCutoutCull(ROCK_TEX), (p, buffer) -> rock.submit(p, buffer, 0f, 0f, 0f, 0xFFFFFF, 1f,
+				WindModels.FULL_BRIGHT));
+		float flicker = 0.85f + 0.15f * (float) Math.sin(t * 0.9f);
+		collector.submitCustomGeometry(pose, RenderTypes.eyes(GLOW_TEX), (p, buffer) -> glow.submit(p, buffer, 0f, 0f, -t * 0.02f, 0xFFFFFF, flicker,
+				WindModels.FULL_BRIGHT));
+		pose.popPose();
+		pose.popPose();
 	}
 }
