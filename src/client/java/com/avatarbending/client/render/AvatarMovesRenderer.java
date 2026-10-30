@@ -49,8 +49,9 @@ public final class AvatarMovesRenderer {
 		add(new Transient(Kind.BEAM, from, dir, length, 22, now(), 0, 0xFFFFFF));
 	}
 
-	public static void pillar(Vec3 ground, float radius, int color) {
-		add(new Transient(Kind.PILLAR, ground, Vec3.ZERO, radius, 30, now(), 0, color));
+	/** A pillar of fire stabbing down from the sky onto {@code ground} and staying there for {@code life} ticks. */
+	public static void pillar(Vec3 ground, float radius, int color, float life) {
+		add(new Transient(Kind.PILLAR, ground, Vec3.ZERO, radius, life, now(), 0, color));
 	}
 
 	public static void splitter(Vec3 ground, float radius, int seed) {
@@ -153,18 +154,23 @@ public final class AvatarMovesRenderer {
 	}
 
 	/** A column of fire from high in the sky down onto the ground. */
+	/**
+	 * Phoenix Dive's beam (decision 115): its tip drives down from high in the sky to the ground in the first moments,
+	 * then the beam stands there stabbing into the earth, throbbing, for most of its life before it fades.
+	 */
 	private static void pillar(PoseStack pose, SubmitNodeCollector c, Transient t, float f, float age, Vec3 cam) {
 		Vec3 ground = t.a.subtract(cam);
 		boolean blue = FireModels.isBlue(t.color);
-		float grow = Math.min(1f, f * 5f);
-		float fade = 1f - f;
-		float height = 160f;
+		float height = 240f;
+		float down = Math.min(1f, f / 0.1f);
+		float fade = f < 0.75f ? 1f : 1f - (f - 0.75f) / 0.25f;
+		float bottom = height * (1f - down);
 		EntityRenderState st = state(age);
 		pose.pushPose();
-		pose.translate(ground.x, ground.y + height * 0.5f * grow, ground.z);
+		pose.translate(ground.x, ground.y + (height + bottom) * 0.5f, ground.z);
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 9f));
-		float r = t.size * 0.55f * (0.6f + 0.4f * fade);
-		pose.scale(r, height * grow, r);
+		float r = t.size * 0.55f * (0.75f + 0.25f * fade) * (1f + 0.06f * (float) Math.sin(age * 1.3f));
+		pose.scale(r, height - bottom, r);
 		FireModels.fire(c, WindModels.ball(), st, pose, blue, (int) (230 * fade) << 24 | 0xFFFFFF);
 		pose.scale(1.5f, 1f, 1.5f);
 		FireModels.glow(c, WindModels.ball(), st, pose, blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(blue), 0.8f * fade);

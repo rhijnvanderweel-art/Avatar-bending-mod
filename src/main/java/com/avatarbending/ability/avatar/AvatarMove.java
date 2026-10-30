@@ -102,7 +102,12 @@ public abstract class AvatarMove extends ActiveAbility {
 
 	/** Sends a burst to everyone in the level within {@code radius} (giant effects are seen from far away). */
 	protected static void farFx(ServerLevel level, String id, Vec3 pos, Vec3 dir, float scale, int color, double radius) {
+		farFx(level, id, pos, dir, scale, color, radius, level.getRandom().nextInt());
+	}
+
+	/** The same with a chosen {@code seed} (some bursts carry a number there, such as how long they last). */
+	protected static void farFx(ServerLevel level, String id, Vec3 pos, Vec3 dir, float scale, int color, double radius, int seed) {
 		ServerNet.sendAround(level, pos, radius, new Payloads.Fx(id, pos.x, pos.y, pos.z, (float) dir.x, (float) dir.y,
-				(float) dir.z, scale, color, level.getRandom().nextInt()));
+				(float) dir.z, scale, color, seed));
 	}
 }

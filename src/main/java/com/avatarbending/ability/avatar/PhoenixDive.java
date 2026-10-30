@@ -24,12 +24,13 @@ import com.avatarbending.registry.ModEntities;
 import com.avatarbending.world.Craters;
 
 /**
- * Phoenix Dive (Avatar State, fire 1-4; decision 109). The avatar shapes a phoenix of fire and flies it: their
- * camera rides the bird (the visual flag holds its entity id; the client puts its camera there) and it flies where
- * they look ({@code speed}, turning by {@code turnRate}), while their own body stands still and takes
- * {@code damageReduction} less damage. When it strikes a block or a creature, presses the key again, flies too far
- * ({@code maxDistance}) or too long ({@code maxTicks}), it explodes: a ball of fire ({@code radius}), a beam of fire
- * from the sky into the impact point, a crater and flames around it, impact frames and the screen shaking.
+ * Phoenix Dive (Avatar State, fire 1-4; decisions 109, 114, 115). The avatar shapes a phoenix of fire and flies it:
+ * their camera follows the bird from behind, a little further back than vanilla's third person ({@code cameraDistance};
+ * the visual flag holds its entity id), and it flies where they look ({@code speed}, turning by {@code turnRate}),
+ * while their own body stands still and takes {@code damageReduction} less damage. When it strikes a block or a
+ * creature, presses the key again, flies too far ({@code maxDistance}) or too long ({@code maxTicks}), it explodes: a
+ * big ball of fire ({@code radius}), a beam of fire from the sky that stabs into the impact point and stays there for
+ * {@code beamTicks}, a crater blasted out at once with flames around it, impact frames and the screen shaking.
  */
 final class PhoenixDive extends AvatarMove {
 	/** Benders flying a phoenix right now (their body takes less damage). */
@@ -126,9 +127,10 @@ final class PhoenixDive extends AvatarMove {
 			}
 			Craters.blast(level, BlockPos.containing(at), c.d("craterRadius"), c.d("craterDepth"), (float) c.d("maxHardness"), true);
 		}
-		farFx(level, "fire.phoenix_impact", at, Vec3.ZERO, (float) radius, bender.blueFire() ? 0x3F8CF0 : 0xFF7A1F, c.d("shakeRadius"));
+		farFx(level, "fire.phoenix_impact", at, Vec3.ZERO, (float) radius, bender.blueFire() ? 0x3F8CF0 : 0xFF7A1F, c.d("shakeRadius"),
+				c.i("beamTicks"));
 		cue("fire.phoenix_impact");
-		Cinematics.shake(level, at, c.d("shakeRadius"), 1.3f, 35);
+		Cinematics.shake(level, at, c.d("shakeRadius"), 1.6f, 45);
 		Cinematics.impactFrame(level, at, c.d("shakeRadius") * 0.6, 4);
 		if (bird != null) bird.discard();
 		fired(hit);

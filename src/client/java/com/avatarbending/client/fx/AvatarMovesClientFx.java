@@ -94,8 +94,9 @@ public final class AvatarMovesClientFx {
 		PhoenixEntity bird = riddenBird;
 		if (bird == null || bird.isRemoved()) return null;
 		Vec3 at = new Vec3(Mth.lerp(pt, bird.xo, bird.getX()), Mth.lerp(pt, bird.yo, bird.getY()) + 0.6, Mth.lerp(pt, bird.zo, bird.getZ()));
-		if (Minecraft.getInstance().options.getCameraType().isFirstPerson()) return at.add(look.scale(1.4));
-		return at.subtract(look.scale(7)).add(0, 1.5, 0);
+		// always behind the bird, a little further back than vanilla's third person, so the flyer sees all round it
+		double back = com.avatarbending.config.BendingConfig.get().d("abilities.fire.phoenix_dive.cameraDistance");
+		return at.subtract(look.scale(back)).add(0, back * 0.22, 0);
 	}
 
 	// ================================================================== air
@@ -215,7 +216,9 @@ public final class AvatarMovesClientFx {
 		boolean blue = com.avatarbending.client.render.FireModels.isBlue(fx.color());
 		FireVisualsRenderer.fireball(c, fx.scale(), 26, blue);
 		FireVisualsRenderer.fireShockwave(c, fx.scale() * 1.8f, 22, blue);
-		AvatarMovesRenderer.pillar(c, fx.scale() * 0.6f, fx.color());
+		// the beam from the sky lingers, stabbing into the ground (seed: its life in ticks)
+		AvatarMovesRenderer.pillar(c, fx.scale() * 0.6f, fx.color(), Math.max(30, fx.seed()));
+		FireVisualsRenderer.fireShockwave(c, fx.scale() * 3f, 34, blue);
 		for (int k = 0; k < Math.max(20, (int) (100 * q)); k++) {
 			Vec3 v = rnd(1).normalize().scale(0.3 + RANDOM.nextDouble() * 0.9);
 			spawn(level, blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME, c.x, c.y, c.z, v.x, Math.abs(v.y) * 0.8, v.z);

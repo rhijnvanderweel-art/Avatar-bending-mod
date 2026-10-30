@@ -115,7 +115,20 @@
     "protectBlockEntities": true,
     "lightsPerSourceTicks": 4,
     "sunBeamFadeTicks": 1500,
-    "_comment_sunBeam": "sunBeamFadeTicks: the Fire Temple's noon sunbeam fades in and out over this many ticks before and after the noon window (noonCenterTime +- noonWindow)."
+    "_comment_sunBeam": "sunBeamFadeTicks: the Fire Temple's noon sunbeam fades in and out over this many ticks before and after the noon window (noonCenterTime +- noonWindow).",
+    "craters": {
+      "_comment": "Avatar State impact craters (decision 115): carved at once, blocksPerTick block changes per tick (a giant crater takes a few ticks). The rim wanders in and out by rimWobble of the radius, the floor is rough by floorRoughness blocks, liningChance of the floor and wall blocks turn to rubble (scorched stone and magma for fire), a ring ejectaWidth of the radius wide piles up to ejectaHeight blocks per 10 blocks of radius, and up to maxDebris surface blocks (debrisPerArea, fewer per block on bigger craters) fly out at debrisSpeed, debrisLift upwards.",
+      "blocksPerTick": 25000,
+      "rimWobble": 0.14,
+      "floorRoughness": 1.2,
+      "liningChance": 0.7,
+      "ejectaWidth": 0.35,
+      "ejectaHeight": 2.0,
+      "maxDebris": 60,
+      "debrisPerArea": 0.6,
+      "debrisSpeed": 0.9,
+      "debrisLift": 0.85
+    }
   },
   "water": {
     "_comment": "Water bending in general. Sources (decision 115): waterbenders draw water from the air everywhere except in dry places (desert biomes and the Nether); there a still water block within sourceRange is needed, walls or not (rain and cold biomes still count as a source for water benders, and a filled waterskin works). Wet: the soaked status from water hits (Deep Freeze needs it).",
@@ -880,7 +893,7 @@
         }
       },
       "phoenix_dive": {
-        "_comment": "Avatar State, fire 1-4: fly a phoenix of fire from its own eyes (speed, turnRate towards where you look) while your body stands still and takes damageReduction less damage. It explodes on a block or creature, when pressed again, beyond maxDistance or after maxTicks: damage within radius (through shields), a fire beam from the sky, a crater (craterRadius, craterDepth, up to maxHardness) with fire.",
+        "_comment": "Avatar State, fire 1-4: fly a phoenix of fire from its own eyes (speed, turnRate towards where you look) while your body stands still and takes damageReduction less damage. It explodes on a block or creature, when pressed again, beyond maxDistance or after maxTicks: damage within radius (through shields), a fire beam from the sky that stabs into the ground for beamTicks, a crater (craterRadius, craterDepth, up to maxHardness; carved at once, see world.craters) with fire. Its flyer always watches from behind the bird, cameraDistance back (decision 115).",
         "power": 1,
         "cooldown": 900,
         "staminaCost": 15.0,
@@ -890,12 +903,14 @@
         "maxTicks": 240,
         "maxDistance": 120.0,
         "damage": 32.0,
-        "radius": 8.0,
-        "craterRadius": 5.0,
-        "craterDepth": 0.6,
-        "maxHardness": 5.0,
+        "radius": 16.0,
+        "craterRadius": 13.0,
+        "craterDepth": 0.55,
+        "maxHardness": 8.0,
         "damageReduction": 0.8,
-        "shakeRadius": 90.0
+        "shakeRadius": 130.0,
+        "beamTicks": 70,
+        "cameraDistance": 8.0
       },
       "comet_fall": {
         "_comment": "Avatar State, fire 5-8: the target is where you look when you use it (range). A cutscene while you drag the comet down (castTicks), then a meteor size blocks across falls over fallTicks from where the cutscene's star hung: spawnHeight above where you stood, spawnAhead ahead and spawnSide to the right (decision 113; tools/blender/build_cutscenes.py COMET_AT holds the same numbers). Everything within damageRadius takes damage (full within the rock's size), a crater craterRadius wide (craterDepth, up to maxHardness) ringed with fire, and for boostTicks every fire bender in that world bends as at noon with boostDamageMultiplier.",
@@ -909,10 +924,10 @@
         "spawnSide": 8.0,
         "fallTicks": 100,
         "size": 50.0,
-        "damageRadius": 40.0,
+        "damageRadius": 60.0,
         "damage": 70.0,
-        "craterRadius": 22.0,
-        "craterDepth": 0.55,
+        "craterRadius": 40.0,
+        "craterDepth": 0.5,
         "maxHardness": 50.0,
         "boostTicks": 6000,
         "boostDamageMultiplier": 1.15,
