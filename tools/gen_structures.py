@@ -78,7 +78,8 @@ _THIN_SUFFIXES = ("_stairs", "_slab", "_carpet", "_trapdoor", "_door", "_button"
                   "candle", "lantern", "torch", "campfire", "chest", "_pot", "flower_pot", "_sapling", "_tulip", "end_rod", "rod",
                   "_petals", "snow", "water", "lava", "air", "cobweb", "_fence_gate", "ladder", "lily_of_the_valley", "poppy",
                   "dandelion", "azure_bluet", "cornflower", "allium", "oxeye_daisy", "fern", "short_grass", "bush", "wheat",
-                  "carrots", "potatoes", "beetroots", "meditation_mat", "lily_pad", "bell", "skeleton_skull", "lever")
+                  "carrots", "potatoes", "beetroots", "meditation_mat", "lily_pad", "bell", "skeleton_skull", "lever",
+                  "statue", "_barrier")
 _POSTS = ("_fence", "_pane", "_wall")
 
 
@@ -230,6 +231,111 @@ def npc(kind: str) -> dict:
     return {"id": f"avatarbending:{kind}", "PersistenceRequired": Byte(1)}
 
 
+FACINGS = ["north", "east", "south", "west"]
+FACING_VEC = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
+
+
+def rotate_state(state: str, r: int) -> str:
+    """The block state turned r quarter turns clockwise seen from above (the game's Rotation.CLOCKWISE_90 r times)."""
+    r %= 4
+    if r == 0 or "[" not in state:
+        return state
+    name, rest = state.split("[", 1)
+    out = []
+    for kv in rest.rstrip("]").split(","):
+        k, v = kv.split("=")
+        if k == "facing" and v in FACINGS:
+            v = FACINGS[(FACINGS.index(v) + r) % 4]
+        elif k == "axis" and r % 2 and v in ("x", "z"):
+            v = "z" if v == "x" else "x"
+        elif k == "rotation":
+            v = str((int(v) + 4 * r) % 16)
+        elif k in FACINGS:
+            k = FACINGS[(FACINGS.index(k) + r) % 4]
+        out.append(f"{k}={v}")
+    return name + "[" + ",".join(out) + "]"
+
+
+def stamp(t: "Template", sub: "Template", x: int, y: int, z: int, r: int = 0, skip_air: bool = False):
+    """Copies a small template into a bigger one, turned r quarter turns clockwise, with the low corner of its turned
+    box at (x, y, z). Block entities and entities come along."""
+    r %= 4
+    sx, _, sz = sub.size
+
+    def turn(lx, lz):
+        w, d = sx, sz
+        for _ in range(r):
+            lx, lz = d - 1 - lz, lx
+            w, d = d, w
+        return lx, lz
+
+    for (lx, ly, lz), (state, nbt) in sub.blocks.items():
+        if skip_air and state == AIR:
+            continue
+        a, b = turn(lx, lz)
+        t.set(x + a, y + ly, z + b, rotate_state(state, r), nbt)
+    for (ex, ey, ez), nbt in sub.entities:
+        w, d = sx, sz
+        for _ in range(r):
+            ex, ez = d - ez, ex
+            w, d = d, w
+        t.entity(x + ex, y + ey, z + ez, nbt)
+
+
+def turned_size(sub: "Template", r: int) -> tuple[int, int]:
+    """The (x, z) size of a template turned r quarter turns."""
+    return (sub.size[2], sub.size[0]) if r % 2 else (sub.size[0], sub.size[2])
+
+
+def facing_turns(want: str, have: str = "south") -> int:
+    """The quarter turns clockwise that bring a door facing `have` round to face `want`."""
+    return (FACINGS.index(want) - FACINGS.index(have)) % 4
+
+
+# ---- statues and the sanctuary doors (block entities read by the mod's renderers)
+
+STATUE_BARRIER = "avatarbending:statue_barrier"
+
+
+def statue(t: "Template", x: int, y: int, z: int, statue_id: str, facing: str, height: int, across: int = 1, along: int = 1):
+    """A statue block at (x, y, z) standing on its plaque pedestal at y - 1 (the plaque on the `facing` side), looking
+    towards `facing`. The statue block only collides in its lower half, so invisible statue barriers fill a column of
+    (2 * across + 1) blocks across the statue's front by (2 * along + 1) deep, from the statue block's layer up to
+    y + height - 1 (the statue block itself excepted)."""
+    t.set(x, y - 1, z, f"avatarbending:statue_pedestal[facing={facing}]", {"id": "avatarbending:statue_pedestal", "Statue": statue_id})
+    t.set(x, y, z, f"avatarbending:statue[facing={facing}]", {"id": "avatarbending:statue", "Statue": statue_id})
+    fx, fz = FACING_VEC[facing]
+    for dy in range(height):
+        for a in range(-across, across + 1):
+            for b in range(-along, along + 1):
+                if dy == 0 and a == 0 and b == 0:
+                    continue
+                # a runs across the front (perpendicular to facing), b along the facing
+                dx, dz = (a, b) if fx == 0 else (b, a)
+                t.set(x + dx, y + dy, z + dz, STATUE_BARRIER)
+
+
+# from the left hinge to the right one, for a visitor outside looking against the door's facing
+DOOR_RIGHT = {"south": (1, 0), "north": (-1, 0), "east": (0, -1), "west": (0, 1)}
+
+
+def sanctuary_doorway(t: "Template", lx: int, y: int, lz: int, facing: str) -> list[tuple[int, int, int]]:
+    """The sanctuary doors: two leaves of 4 x 12 in one wall plane. `facing` points out of the sanctuary; (lx, y, lz)
+    is the bottom outer corner (hinge) of the leaf on a visitor's left, the visitor standing outside and looking
+    against `facing`. The two hinge blocks carry the leaves; the rest of the 8 x 12 opening is invisible door barrier.
+    Returns the opening's cells."""
+    rx, rz = DOOR_RIGHT[facing]
+    cells = []
+    for i in range(8):
+        for dy in range(12):
+            p = (lx + i * rx, y + dy, lz + i * rz)
+            cells.append(p)
+            t.set(*p, "avatarbending:door_barrier[open=false]")
+    t.set(lx, y, lz, f"avatarbending:sanctuary_door[facing={facing},side=left]", {"id": "avatarbending:sanctuary_door"})
+    t.set(lx + 7 * rx, y, lz + 7 * rz, f"avatarbending:sanctuary_door[facing={facing},side=right]", {"id": "avatarbending:sanctuary_door"})
+    return cells
+
+
 # ---- parts layouts
 
 ROTATIONS = {"none": 0, "clockwise_90": 1, "180": 2, "counterclockwise_90": 3}
@@ -265,18 +371,21 @@ def towards(x: int, z: int, tx: int = 0, tz: int = 0) -> tuple[int, int]:
 
 class Part:
     def __init__(self, template: str, x: int, z: int, rotation: str = "none", mode: str = "building", ground: int = 0,
-                 blend: int | None = None, max_slope: int | None = None, fill: str | None = None):
+                 blend: int | None = None, max_slope: int | None = None, fill: str | None = None, home: str | None = None):
         self.template, self.x, self.z, self.rotation, self.mode, self.ground = template, x, z, rotation, mode, ground
         self.blend, self.max_slope, self.fill = blend, max_slope, fill
+        self.home = home  # another structure whose template folder holds this part (shared, not written twice)
 
     def json(self, structure: str) -> dict:
-        d = {"template": f"avatarbending:{structure}/{self.template}", "x": self.x, "z": self.z, "rotation": self.rotation,
+        d = {"template": f"avatarbending:{self.home or structure}/{self.template}", "x": self.x, "z": self.z, "rotation": self.rotation,
              "mode": self.mode, "ground": self.ground}
         if self.mode == "building":
             d["blend"] = 6 if self.blend is None else self.blend
             d["max_slope"] = 6 if self.max_slope is None else self.max_slope
         if self.mode == "natural":
             d["fill"] = self.fill or "minecraft:blackstone"
+        if self.mode == "sea":
+            d["fill"] = self.fill or "minecraft:stone"
         return d
 
     def layout_xz(self, t: Template, lx: int, lz: int) -> tuple[int, int]:
@@ -291,13 +400,23 @@ class Part:
         return {self.layout_xz(t, x, z) for (x, y, z), (s, _n) in t.blocks.items() if s != AIR}
 
 
+MODES = ("building", "ground", "natural", "sea", "seabed")
+RIGID = ("natural", "sea", "seabed")  # placed whole, without shaping the ground around them
+
+
 def check_layout(name: str, parts: list[Part], templates: dict[str, Template]):
     """The rules of the parts structure: pads do not overlap, ground parts stay off the pads and hold no water, lava or
-    entities, entities only in building parts."""
+    entities (every rigid part may hold entities: they land where the template puts them), rigid parts keep off the
+    pads and each other, a sea part is the only part of its structure."""
     owner: dict = {}
     for p in parts:
+        if p.mode not in MODES:
+            raise SystemExit(f"{name}/{p.template}: unknown mode {p.mode}")
+        if p.mode == "sea" and len(parts) > 1:
+            raise SystemExit(f"{name}: a sea part must be the structure's only part")
+    for p in parts:
         t = templates[p.template]
-        if p.mode != "building" and t.entities:
+        if p.mode == "ground" and t.entities:
             raise SystemExit(f"{name}/{p.template}: entities in a {p.mode} part")
         if p.mode == "ground":
             bad = {s for (s, _n) in t.blocks.values() if _name(s) in ("minecraft:water", "minecraft:lava", "avatarbending:spirit_water")}
@@ -313,12 +432,22 @@ def check_layout(name: str, parts: list[Part], templates: dict[str, Template]):
             hit = p.columns(templates[p.template]) & set(owner)
             if hit:
                 raise SystemExit(f"{name}/{p.template}: ground part on the pad of {owner[next(iter(hit))]} at {sorted(hit)[:5]}")
+    rigid_cols: dict = {}
+    for p in parts:
+        if p.mode in RIGID:
+            cols = p.columns(templates[p.template])
+            hit = cols & (set(owner) | set(rigid_cols))
+            if hit:
+                c = next(iter(hit))
+                raise SystemExit(f"{name}/{p.template}: rigid part over {owner.get(c) or rigid_cols.get(c)} at {sorted(hit)[:5]}")
+            for c in cols:
+                rigid_cols[c] = p.template
 
 
-def structure_json(name: str, parts: list[Part], max_slope: int, spawn_overrides: dict) -> dict:
+def structure_json(name: str, parts: list[Part], max_slope: int, spawn_overrides: dict, biomes: str | None = None) -> dict:
     return {
         "type": "avatarbending:parts",
-        "biomes": f"#avatarbending:has_structure/{name}",
+        "biomes": biomes or f"#avatarbending:has_structure/{name}",
         "step": "surface_structures",
         "terrain_adaptation": "none",
         "spawn_overrides": spawn_overrides,
@@ -1154,11 +1283,16 @@ def pagoda_roof(t: Template, x0, z0, x1, z1, y, rings, keep: set):
         t.set(cx_, y - 1, cz_, HANGING_LANTERN)
 
 
-def fire_temple_building() -> Template:
-    """The temple at the foot of the volcano, its door facing west (-x). Ground layer 1."""
+ROKU_HALL = 7  # how much taller the temple with Roku's hall is
+
+
+def fire_temple_building(roku: bool = False) -> Template:
+    """The temple at the foot of the volcano, its door facing west (-x). Ground layer 1. With `roku`, the second tier
+    is a full second floor (stairs up from the main room) holding Roku's statue, which looks east through a round
+    window in the east wall, the side away from the volcano (see roku_hall)."""
     g = 1
     W, D = 38, 29
-    t = Template(W, g + 31, D)
+    t = Template(W, g + 31 + (ROKU_HALL if roku else 0), D)
     cx, cz = 19, 14
     shaft = {(cx + a, cz + b) for a in (-1, 0, 1) for b in (-1, 0, 1)}
     # ---- the stepped plinth (three steps) and a forecourt with a gateway on the west
@@ -1292,10 +1426,18 @@ def fire_temple_building() -> Template:
     for a in range(-2, 3):
         for b in range(-2, 3):
             t.set(cx + a, cy, cz + b, GOLD if max(abs(a), abs(b)) == 2 else SUN_LENS)
-    # ---- tier 2, roof 2, tier 3, roof 3
-    tiers = [(cx - 7, cz - 7, cx + 7, cz + 7, cy + 3, cy + 6), (cx - 4, cz - 4, cx + 4, cz + 4, cy + 10, cy + 12)]
-    roofs = [(cx - 9, cz - 9, cx + 9, cz + 9, cy + 7, 3), (cx - 6, cz - 6, cx + 6, cz + 6, cy + 13, 3)]
-    for (a0, b0, a1, b1, y0, y1), (r0, s0, r1, s1, ry, rings) in zip(tiers, roofs):
+    # ---- tier 2, roof 2, tier 3, roof 3 (with Roku's hall: the hall as wide as the main room, everything above it higher)
+    if roku:
+        e = ROKU_HALL
+        tiers = [(x0, z0, x1, z1, cy + 3, cy + 6 + e), (cx - 4, cz - 4, cx + 4, cz + 4, cy + 10 + e, cy + 12 + e)]
+        roofs = [(x0 - 2, z0 - 2, x1 + 2, z1 + 2, cy + 7 + e, 3), (cx - 6, cz - 6, cx + 6, cz + 6, cy + 13 + e, 3)]
+    else:
+        tiers = [(cx - 7, cz - 7, cx + 7, cz + 7, cy + 3, cy + 6), (cx - 4, cz - 4, cx + 4, cz + 4, cy + 10, cy + 12)]
+        roofs = [(cx - 9, cz - 9, cx + 9, cz + 9, cy + 7, 3), (cx - 6, cz - 6, cx + 6, cz + 6, cy + 13, 3)]
+    for n, ((a0, b0, a1, b1, y0, y1), (r0, s0, r1, s1, ry, rings)) in enumerate(zip(tiers, roofs)):
+        if roku and n == 0:
+            pagoda_roof(t, r0, s0, r1, s1, ry, rings, shaft)
+            continue  # the hall's walls: roku_hall, after the shaft
         for x in range(a0, a1 + 1):
             for z in range(b0, b1 + 1):
                 edge = x in (a0, a1) or z in (b0, b1)
@@ -1346,7 +1488,135 @@ def fire_temple_building() -> Template:
                     t.set(cx + a, gy, cz + b, NB)
                 else:
                     t.set(cx + a, gy, cz + b, stairs("nether_brick", face))
+    if roku:
+        roku_hall(t, x0, z0, x1, z1, fy, cy, cx, cz)
     return t
+
+
+# Roku's hall (temple_roku): the statue block, the gem's row and the round window. The statue looks east (+x), at the
+# window in the east wall: the side away from the volcano, so a low sun can reach it (decision in the report: the
+# layout turned 180 degrees puts this window towards the real sunset).
+ROKU_STATUE = (13, 16, 14)
+ROKU_GEM_Y = ROKU_STATUE[1] + 4  # the gem sits about 4.2 above the statue block's bottom
+ROKU_WINDOW = [(29, y, z) for y in (ROKU_GEM_Y - 1, ROKU_GEM_Y, ROKU_GEM_Y + 1) for z in (13, 14, 15)]
+
+
+def roku_hall(t: Template, x0, z0, x1, z1, fy, cy, cx, cz):
+    """The second floor of temple_roku: a red hall as wide as the main room on top of the first roof, the sun shaft
+    passing through it as an open well behind a railing, a straight stair up from the main room along its north wall,
+    and Roku's statue on a dais at the west end, looking east down the hall at a round window that lines up with the
+    gem in its forehead (clear air from the window to the gem, over the well's railing)."""
+    F = cy + 2  # the hall's floor: the top layer of the first roof (people stand at F + 1)
+    y0, y1 = F + 1, cy + 6 + ROKU_HALL
+    sx, sy, sz = ROKU_STATUE
+    t.fill(x0 + 1, y0, z0 + 1, x1 - 1, y1, z1 - 1, AIR)
+    # the walls: a black base course, red brick between basalt pilasters every 4, an ochre band on top, tall windows
+    for (normal, cols) in (((0, -1), [(x, z0) for x in range(x0, x1 + 1)]), ((0, 1), [(x, z1) for x in range(x0, x1 + 1)]),
+                           ((-1, 0), [(x0, z) for z in range(z0, z1 + 1)]), ((1, 0), [(x1, z) for z in range(z0, z1 + 1)])):
+        for i, (x, z) in enumerate(cols):
+            pil = i % 4 == 0
+            corner = i in (0, len(cols) - 1)
+            for y in range(y0, y1 + 1):
+                s = "minecraft:polished_basalt[axis=y]" if pil else RNB
+                if y == y0:
+                    s = PBB
+                if y == y1:
+                    s = PB if corner else OCHRE
+                t.set(x, y, z, s)
+            gem_bay = normal == (1, 0) and abs(z - cz) <= 1
+            if not pil and i % 4 == 2 and not gem_bay:
+                for y in range(y0 + 2, y0 + 7):
+                    t.set(x, y, z, "minecraft:red_stained_glass_pane")
+                t.set(x + normal[0], y0 + 1, z + normal[1], stairs("polished_blackstone", OPPOSITE[DIRS[normal]], "top"))
+    # the round window in line with the gem: open, framed in gold, a sill outside
+    for p in ROKU_WINDOW:
+        t.set(*p, AIR)
+    for z in range(cz - 1, cz + 2):
+        t.set(x1, ROKU_GEM_Y - 2, z, GOLD)
+        t.set(x1, ROKU_GEM_Y + 2, z, GOLD)
+        t.set(x1 + 1, ROKU_GEM_Y - 2, z, stairs("nether_brick", "west", "top"))
+    for y in range(ROKU_GEM_Y - 1, ROKU_GEM_Y + 2):
+        t.set(x1, y, cz - 2, GOLD)
+        t.set(x1, y, cz + 2, GOLD)
+    # the floor: black with a red border, gold-veined under the dais
+    for x in range(x0 + 1, x1):
+        for z in range(z0 + 1, z1):
+            if max(abs(x - cx), abs(z - cz)) <= 2:
+                continue  # the shaft's lining and well
+            border = x in (x0 + 1, x1 - 1) or z in (z0 + 1, z1 - 1)
+            t.set(x, F, z, RNB if border else (PBB if (x + z) % 2 else PB))
+    # the sun shaft crosses the hall as an open well: its lining stops at the floor, a railing round it
+    for y in range(y0, y1 + 1):
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                if max(abs(a), abs(b)) == 2:
+                    t.set(cx + a, y, cz + b, "minecraft:nether_brick_fence" if y == y0 else AIR)
+    # the stair from the main room up along the north wall, through the ceiling (rises east)
+    for i in range(10):
+        x, y = x0 + 3 + i, fy + 1 + i
+        for z in (z0 + 1, z0 + 2):
+            for yy in range(fy + 1, y):
+                t.set(x, yy, z, PBB)
+            t.set(x, y, z, stairs("polished_blackstone_brick", "east"))
+            for yy in range(y + 1, y + 4):
+                if yy <= F:
+                    t.set(x, yy, z, AIR)
+    for z in (z0 + 1, z0 + 2):  # a railing round the stairwell in the hall
+        t.set(x0 + 8, y0, z, "minecraft:nether_brick_fence")
+    for x in range(x0 + 8, x0 + 12):
+        t.set(x, y0, z0 + 3, "minecraft:nether_brick_fence")
+    # Roku's dais: a 5 x 5 step of black stone with gold, red candles on its corners
+    for a in range(-2, 3):
+        for b in range(-2, 3):
+            x, z = sx + a, sz + b
+            if abs(a) == 2 and abs(b) == 2:
+                t.set(x, sy - 2, z, PB)
+            elif abs(a) == 2 or abs(b) == 2:
+                face = "east" if a == -2 else "west" if a == 2 else "south" if b == -2 else "north"
+                t.set(x, sy - 2, z, stairs("polished_blackstone", face))
+            else:
+                t.set(x, sy - 2, z, "minecraft:gilded_blackstone" if (a, b) != (0, 0) else PB)
+    for (a, b) in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        t.set(sx + a, sy - 1, sz + b, "minecraft:red_candle[candles=3,lit=true,waterlogged=false]")
+    statue(t, sx, sy, sz, "roku_temple", "east", height=6, across=0, along=0)
+    # the sun on the wall behind him
+    for dz in range(-4, 5):
+        for dy in range(-3, 4):
+            d = math.hypot(dz, dy)
+            y = ROKU_GEM_Y + dy
+            if d <= 1.5:
+                t.set(x0 + 1, y, cz + dz, GOLD)
+            elif d <= 3.6 and (dz == 0 or dy == 0 or abs(dz) == abs(dy)):
+                t.set(x0 + 1, y, cz + dz, OCHRE)
+    # braziers in the corners, lanterns from the ceiling, banners (all clear of the window-to-gem line)
+    for (x, z) in ((x0 + 1, z1 - 1), (x1 - 1, z0 + 1), (x1 - 1, z1 - 1), (x0 + 1, z0 + 1)):
+        t.set(x, y0, z, PB)
+        t.set(x, y0 + 1, z, CAMPFIRE)
+    for (x, z) in ((x0 + 4, z0 + 4), (x1 - 4, z0 + 4), (x0 + 4, z1 - 4), (x1 - 4, z1 - 4)):
+        t.set(x, y1, z, HANGING_LANTERN)
+    for x in (x0 + 6, x1 - 6):
+        t.set(x, y0 + 7, z0 + 1, "minecraft:red_wall_banner[facing=south]")
+        t.set(x, y0 + 7, z1 - 1, "minecraft:red_wall_banner[facing=north]")
+    for z in range(cz - 1, cz + 2):  # a red runner from the well to the dais
+        t.set(sx + 3, y0, z, "minecraft:red_carpet")
+    for x in range(cx + 3, x1):
+        t.set(x, y0, cz, "minecraft:red_carpet")
+
+
+def check_roku(t: Template):
+    """Roku's statue looks east at the round window, and the gem's row is clear air all the way to it."""
+    sx, sy, sz = ROKU_STATUE
+    assert t.get(sx, sy, sz) == "avatarbending:statue[facing=east]", t.get(sx, sy, sz)
+    assert t.get(sx, sy - 1, sz).startswith("avatarbending:statue_pedestal[facing=east]")
+    for p in ROKU_WINDOW:
+        assert t.get(*p) == AIR, (p, t.get(*p))
+    for x in range(sx + 1, ROKU_WINDOW[0][0] + 1):
+        for y in (ROKU_GEM_Y - 1, ROKU_GEM_Y, ROKU_GEM_Y + 1):
+            assert t.get(x, y, sz) == AIR, f"the window-to-gem line is blocked at {(x, y, sz)}: {t.get(x, y, sz)}"
+    for x in range(ROKU_WINDOW[0][0] + 1, t.size[0]):
+        for y in range(ROKU_GEM_Y - 1, ROKU_GEM_Y + 2):
+            s = t.get(x, y, sz)
+            assert s in (None, AIR), f"something outside the window at {(x, y, sz)}: {s}"
 
 
 def fire_path() -> Template:
@@ -1380,6 +1650,19 @@ def fire_temple():
         {"type": "avatarbending:fire_nation_soldier", "weight": 10,
          "count": {"type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 2}}]}}
     return templates, parts, 14, overrides
+
+
+def fire_temple_roku():
+    """The same layout as fire_temple, with Roku's hall on the temple (3 in 10 fire temples: see STRUCTURE_SETS)."""
+    templates, parts, max_slope, overrides = fire_temple()
+    del templates["temple"]
+    templates["temple_roku"] = fire_temple_building(roku=True)
+    for p in parts:
+        if p.template == "temple":
+            p.template = "temple_roku"
+        else:
+            p.home = "fire_temple"  # the volcano and the path are fire_temple's own templates
+    return templates, parts, max_slope, overrides
 
 
 def check_sun_shaft(t: Template):
@@ -1820,6 +2103,511 @@ def spirit_island() -> Template:
     return t
 
 
+# =============================================================================================== kyoshi island
+
+ROOF_BLOCK = {"deepslate_tile": "minecraft:deepslate_tiles", "mud_brick": "minecraft:mud_bricks",
+              "dark_prismarine": "minecraft:dark_prismarine", "warped": "minecraft:warped_planks"}
+# the raised quarter of a hip roof's corner stair: facing and shape for the NW, NE, SW and SE corners
+_CORNER_STAIR = {(0, 0): ("south", "outer_left"), (1, 0): ("south", "outer_right"), (0, 1): ("north", "outer_right"),
+                 (1, 1): ("north", "outer_left")}
+
+
+def curved_roof(t: Template, x0, z0, x1, z1, y, mat: str, over: int = 2, ridge_tips: bool = True, max_rings: int | None = None,
+                ceiling: str | None = None) -> int:
+    """A hip roof over the walls x0..x1, z0..z1 (its eave layer at y) with a concave profile: a flat eave of slabs
+    `over` blocks out whose corners curl up, then stair rings rising one layer per ring (solid inside, the lowest
+    layer of `ceiling` under the room), a ridge of full blocks with curled-up ends. With `max_rings` it stops early
+    and leaves a flat top (a skirt roof round a taller storey). Returns the top layer."""
+    full = ROOF_BLOCK[mat]
+    a0, b0, a1, b1 = x0 - over, z0 - over, x1 + over, z1 + over
+    for x in range(a0, a1 + 1):  # the eave
+        for z in range(b0, b1 + 1):
+            if x in (a0, a1) or z in (b0, b1):
+                t.set(x, y, z, slab(mat))
+    for (cxi, czi), (x, z) in zip(((0, 0), (1, 0), (0, 1), (1, 1)), ((a0, b0), (a1, b0), (a0, b1), (a1, b1))):
+        t.set(x, y, z, full)
+        t.set(x, y + 1, z, stairs(mat, "west" if cxi == 0 else "east"))  # the curled-up tip, high on the outside
+    k = 1
+    top = y
+    while True:
+        ra0, rb0, ra1, rb1 = a0 + k, b0 + k, a1 - k, b1 - k
+        if ra0 > ra1 or rb0 > rb1 or (max_rings is not None and k > max_rings):
+            break
+        yy = y + k - 1
+        top = yy
+        if ra0 == ra1 or rb0 == rb1 or (ra1 - ra0 <= 1 and rb1 - rb0 <= 1):
+            t.fill(ra0, yy, rb0, ra1, yy, rb1, full)
+            if ridge_tips:
+                for x in range(ra0, ra1 + 1):
+                    for z in range(rb0, rb1 + 1):
+                        t.set(x, yy + 1, z, slab(mat))
+                if ra1 - ra0 >= rb1 - rb0:  # the ridge runs along x: curl its ends up
+                    for z in range(rb0, rb1 + 1):
+                        t.set(ra0, yy + 1, z, stairs(mat, "east"))
+                        t.set(ra1, yy + 1, z, stairs(mat, "west"))
+                else:
+                    for x in range(ra0, ra1 + 1):
+                        t.set(x, yy + 1, rb0, stairs(mat, "south"))
+                        t.set(x, yy + 1, rb1, stairs(mat, "north"))
+                top = yy + 1
+            break
+        for x in range(ra0, ra1 + 1):
+            for z in range(rb0, rb1 + 1):
+                edge_x, edge_z = x in (ra0, ra1), z in (rb0, rb1)
+                if edge_x and edge_z:
+                    f, shape = _CORNER_STAIR[(int(x == ra1), int(z == rb1))]
+                    t.set(x, yy, z, f"minecraft:{mat}_stairs[facing={f},half=bottom,shape={shape},waterlogged=false]")
+                elif edge_x or edge_z:
+                    face = "south" if z == rb0 else "north" if z == rb1 else "east" if x == ra0 else "west"
+                    t.set(x, yy, z, stairs(mat, face))
+                else:
+                    t.set(x, yy, z, (ceiling or full) if k == 1 else full)
+        k += 1
+    return top
+
+
+def lamp_post(t: Template, x, y, z, post: str = "minecraft:spruce_fence"):
+    """A lantern on a two-high post standing on (x, y - 1, z)."""
+    t.set(x, y, z, post)
+    t.set(x, y + 1, z, post)
+    t.set(x, y + 2, z, LANTERN)
+
+
+def tree(t: Template, x, y, z, kind: str, h: int, rnd: random.Random):
+    """A small tree standing on (x, y - 1, z): a trunk of h logs and a rounded crown of persistent leaves."""
+    log = {"oak": "minecraft:oak_log[axis=y]", "birch": "minecraft:birch_log[axis=y]", "cherry": "minecraft:cherry_log[axis=y]",
+           "spruce": "minecraft:spruce_log[axis=y]", "azalea": "minecraft:oak_log[axis=y]"}[kind]
+    leaves = {"oak": "oak_leaves", "birch": "birch_leaves", "cherry": "cherry_leaves", "spruce": "spruce_leaves",
+              "azalea": "flowering_azalea_leaves"}[kind]
+    leaf = f"minecraft:{leaves}[distance=1,persistent=true,waterlogged=false]"
+    for dy in range(h):
+        t.set(x, y + dy, z, log)
+    top = y + h
+    if kind == "spruce":
+        for dy, r in ((-3, 2.2), (-2, 1.5), (-1, 2.2), (0, 1.5), (1, 1.0), (2, 0.5)):
+            for (a, b) in disc(r):
+                if (a, b) != (0, 0) or dy >= 0:
+                    t.set(x + a, top + dy, z + b, leaf)
+        return
+    for dy in range(-2, 3):
+        r = {-2: 1.8, -1: 2.6, 0: 2.6, 1: 2.0, 2: 1.2}[dy]
+        for (a, b) in disc(r):
+            if (a, b) == (0, 0) and dy < 0:
+                continue
+            if math.hypot(a, b) > r - 0.6 and rnd.random() < 0.3:
+                continue
+            if t.get(x + a, top + dy, z + b) in (None, AIR):
+                t.set(x + a, top + dy, z + b, leaf)
+
+
+# the three house looks: (posts, wainscot, plaster panels, beams along x, door wood, roof, floor)
+KI_STYLES = [
+    ("minecraft:stripped_dark_oak_log[axis=y]", "minecraft:dark_oak_planks", "minecraft:calcite", "minecraft:dark_oak_log[axis=x]",
+     "dark_oak", "deepslate_tile", "minecraft:spruce_planks"),
+    ("minecraft:stripped_spruce_log[axis=y]", "minecraft:spruce_planks", "minecraft:white_terracotta", "minecraft:spruce_log[axis=x]",
+     "spruce", "dark_prismarine", "minecraft:oak_planks"),
+    ("minecraft:spruce_log[axis=y]", "minecraft:stripped_spruce_log[axis=y]", "minecraft:mud_bricks", "minecraft:stripped_spruce_log[axis=x]",
+     "spruce", "mud_brick", "minecraft:spruce_planks"),
+]
+
+
+def ki_house(w: int, d: int, style: int, seed: int, loot: str | None = None) -> Template:
+    """A Kyoshi Island house: a stone plinth, a dark timber frame with plaster panels and paper windows, a curved hip
+    roof of tiles, a door with a little porch roof in the middle of the south wall (+z). Floor layer 0 (the plinth
+    replaces the ground). Inside a bed, a low table with cushions, a lantern, a barrel, a flower, and maybe a chest."""
+    rnd = random.Random(seed)
+    post, wains, plaster, beam, door, roof, floor = KI_STYLES[style]
+    m = 3  # room for the eaves
+    x0, z0, x1, z1 = m, m, m + w - 1, m + d - 1
+    t = Template(w + 2 * m, 5 + (w + d) // 2 + 5, d + 2 * m)
+    wall_top = 5
+    for x in range(x0 - 1, x1 + 2):  # the stone plinth, one wider than the walls
+        for z in range(z0 - 1, z1 + 2):
+            edge = x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)
+            t.set(x, 0, z, ("minecraft:stone_bricks" if rnd.random() < 0.8 else "minecraft:mossy_stone_bricks") if edge else floor)
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            if not (x in (x0, x1) or z in (z0, z1)):
+                t.fill(x, 1, z, x, wall_top, z, AIR)
+                continue
+            k = (x - x0) if z in (z0, z1) else (z - z0)
+            is_post = (x in (x0, x1) and z in (z0, z1)) or k % 3 == 0
+            for y in range(1, wall_top + 1):
+                if is_post:
+                    s = post
+                elif y == 1:
+                    s = wains
+                elif y == wall_top:
+                    s = beam if z in (z0, z1) else beam.replace("axis=x", "axis=z")
+                else:
+                    s = plaster
+                t.set(x, y, z, s)
+            if not is_post and k % 3 == 2 and not (z == z1 and abs(x - (x0 + x1) // 2) <= 1):
+                # paper windows: white panes behind a spruce lattice (trapdoors look like it from outside)
+                t.set(x, 2, z, "minecraft:white_stained_glass_pane")
+                t.set(x, 3, z, "minecraft:white_stained_glass_pane")
+    mid = (x0 + x1) // 2
+    t.set(mid, 1, z1, f"minecraft:{door}_door[facing=south,half=lower,hinge=left,open=false,powered=false]")
+    t.set(mid, 2, z1, f"minecraft:{door}_door[facing=south,half=upper,hinge=left,open=false,powered=false]")
+    for x in (mid - 1, mid, mid + 1):  # a porch roof over the door and a step
+        t.set(x, 3, z1 + 1, stairs(roof, "north", "top") if x == mid else slab(roof, "top"))
+        t.set(x, 0, z1 + 2, "minecraft:stone_brick_slab[type=top,waterlogged=false]" if x == mid else "minecraft:stone_bricks")
+    t.set(mid - 1, 1, z1 + 1, LANTERN if style != 1 else "minecraft:potted_azalea_bush")
+    curved_roof(t, x0, z0, x1, z1, wall_top + 1, roof, ceiling=floor)
+    # inside
+    t.set(x0 + 1, 1, z0 + 1, "minecraft:red_bed[facing=north,occupied=false,part=head]" if style != 1 else
+          "minecraft:green_bed[facing=north,occupied=false,part=head]")
+    t.set(x0 + 1, 1, z0 + 2, "minecraft:red_bed[facing=north,occupied=false,part=foot]" if style != 1 else
+          "minecraft:green_bed[facing=north,occupied=false,part=foot]")
+    tx, tz = mid, (z0 + z1) // 2
+    t.set(tx, 1, tz, "minecraft:spruce_trapdoor[facing=north,half=top,open=false,powered=false,waterlogged=false]")
+    t.set(tx - 1, 1, tz, "minecraft:green_carpet")
+    t.set(tx + 1, 1, tz, "minecraft:green_carpet")
+    t.set(tx, 2, tz, "minecraft:flower_pot" if seed % 2 else "minecraft:potted_red_tulip")
+    t.set(x1 - 1, 1, z0 + 1, "minecraft:barrel[facing=up,open=false]")
+    t.set(x1 - 1, 2, z0 + 1, LANTERN)
+    if loot:
+        st, nbt = chest(loot, "south")
+        t.set(x1 - 2, 1, z0 + 1, st, nbt)
+    else:
+        t.set(x1 - 2, 1, z0 + 1, "minecraft:crafting_table" if seed % 3 else "minecraft:loom")
+    t.set(x0 + 1, 1, z1 - 1, "minecraft:potted_bamboo" if seed % 2 else "minecraft:potted_fern")
+    return t
+
+
+def ki_dojo() -> Template:
+    """The warriors' dojo: a long hall on a stone terrace with a two-tier tiled roof, open sliding fronts (the south
+    wall has three wide openings), a polished wooden floor, green banners, weapon racks along the walls and the fan
+    emblem in gold on the back wall. Door side south (+z), floor layer 1 (the terrace)."""
+    W, D = 15, 9
+    m = 4
+    x0, z0, x1, z1 = m, m, m + W - 1, m + D - 1
+    t = Template(W + 2 * m, 18, D + 2 * m)
+    g = 1
+    for x in range(x0 - 2, x1 + 3):  # the terrace: two steps of stone
+        for z in range(z0 - 2, z1 + 3):
+            edge = x in (x0 - 2, x1 + 2) or z in (z0 - 2, z1 + 2)
+            t.set(x, g - 1, z, "minecraft:stone_bricks")
+            t.set(x, g, z, "minecraft:polished_andesite" if edge else "minecraft:stone_bricks")
+    for x in range(x0 - 1, x1 + 2):
+        t.set(x, g, z1 + 2, stairs("stone_brick", "north"))
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            t.set(x, g, z, "minecraft:stripped_spruce_log[axis=x]" if (z - z0) % 2 else "minecraft:spruce_planks")
+    top = g + 6
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            if not (x in (x0, x1) or z in (z0, z1)):
+                t.fill(x, g + 1, z, x, top, z, AIR)
+                continue
+            k = (x - x0) if z in (z0, z1) else (z - z0)
+            is_post = (x in (x0, x1) and z in (z0, z1)) or k % 4 == 0
+            for y in range(g + 1, top + 1):
+                if is_post:
+                    s = "minecraft:stripped_dark_oak_log[axis=y]"
+                elif y == top:
+                    s = "minecraft:dark_oak_log[axis=x]" if z in (z0, z1) else "minecraft:dark_oak_log[axis=z]"
+                elif y == g + 1:
+                    s = "minecraft:dark_oak_planks"
+                else:
+                    s = "minecraft:calcite"
+                t.set(x, y, z, s)
+            if z == z1 and not is_post:  # the open front: wide openings between the posts
+                t.fill(x, g + 1, z, x, top - 2, z, AIR)
+            elif not is_post and k % 4 == 2 and g + 2 < top - 1:
+                t.fill(x, g + 3, z, x, g + 4, z, "minecraft:white_stained_glass_pane")
+    # the lower roof (a skirt round the hall) and the main roof above it
+    sk = curved_roof(t, x0, z0, x1, z1, top + 1, "deepslate_tile", over=3, max_rings=3, ceiling="minecraft:dark_oak_planks")
+    for x in range(x0 + 2, x1 - 1):  # the upper storey above the skirt roof
+        for z in range(z0 + 2, z1 - 1):
+            if x in (x0 + 2, x1 - 2) or z in (z0 + 2, z1 - 2):
+                post = (x - x0) % 4 == 2 and z in (z0 + 2, z1 - 2) or x in (x0 + 2, x1 - 2) and z in (z0 + 2, z1 - 2)
+                for y in (sk + 1, sk + 2):
+                    t.set(x, y, z, "minecraft:stripped_dark_oak_log[axis=y]" if post else
+                          ("minecraft:white_stained_glass_pane" if y == sk + 1 else "minecraft:calcite"))
+    curved_roof(t, x0 + 2, z0 + 2, x1 - 2, z1 - 2, sk + 3, "deepslate_tile", over=2)
+    # inside: banners, weapon racks, training mats, the fan in gold on the back wall
+    for x in (x0 + 2, x1 - 2):
+        t.set(x, g + 5, z0 + 1, "minecraft:green_wall_banner[facing=south]")
+    for z in (z0 + 2, z0 + 4, z0 + 6):
+        for x, f in ((x0 + 1, "east"), (x1 - 1, "west")):
+            t.set(x, g + 1, z, "minecraft:spruce_fence")
+            t.set(x, g + 2, z, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")  # a spear in its rack
+    cxm = (x0 + x1) // 2
+    for (a, b) in ((0, 0), (-1, 1), (0, 1), (1, 1), (-2, 2), (-1, 2), (0, 2), (1, 2), (2, 2)):
+        t.set(cxm + a, g + 5 - b, z0 + 1, GOLD if b < 2 else "minecraft:yellow_terracotta")
+    t.set(cxm, g + 2, z0 + 1, "minecraft:green_wall_banner[facing=south]")
+    for x in range(cxm - 3, cxm + 4):
+        for z in range(z0 + 3, z0 + 6):
+            t.set(x, g + 1, z, "minecraft:green_carpet" if (x + z) % 2 else "minecraft:lime_carpet")
+    st, nbt = chest("chests/kyoshi_island", "south")
+    t.set(x1 - 1, g + 1, z0 + 1, st, nbt)
+    t.set(x0 + 1, g + 1, z0 + 1, "minecraft:barrel[facing=up,open=false]")
+    for (x, z) in ((x0 + 3, z1 - 2), (x1 - 3, z1 - 2)):
+        t.set(x, top, z, HANGING_LANTERN)
+    t.set(cxm, top, z0 + 4, HANGING_LANTERN)
+    return t
+
+
+# =============================================================================================== fire nation wreck
+
+FN_L, FN_B, FN_DECK = 46.0, 5.5, 8.0  # length, half beam, deck height of the ship (ship coordinates u, v, w)
+FN_BREAK = (27.5, 29.5)  # the ship broke between these u: the stern keeps u < 27.5, the bow u > 29.5
+
+
+def fn_plan(u: float) -> float:
+    """Half-width of the hull at deck level along its length (u 0 = stern, FN_L = the ram bow), negative outside."""
+    if u < 0 or u > FN_L:
+        return -1.0
+    if u < 6:
+        return FN_B * math.sqrt(max(0.0, 1 - ((6 - u) / 6.8) ** 2))
+    if u <= 30:
+        return FN_B
+    return FN_B * max(0.0, 1 - ((u - 30) / (FN_L - 30)) ** 1.5)
+
+
+def fn_hw(u: float, w: float) -> float:
+    """Half-width of the hull at height w: a raked stem (the keel ends short of the bow tip) and a rounded bilge."""
+    if w < 0:
+        return -1.0
+    rake = (FN_DECK - min(w, FN_DECK)) * 0.9 * min(1.0, max(0.0, (u - 26) / 20))
+    hw = fn_plan(u + rake)
+    if hw < 0:
+        return -1.0
+    if w < 3:
+        hw *= 0.4 + 0.6 * math.sqrt(w / 3)
+    return hw
+
+
+def fn_inside(u, v, w) -> bool:
+    return 0 <= w < FN_DECK and abs(v) <= fn_hw(u, w)
+
+
+def fn_ship(u: float, v: float, w: float, rnd: random.Random) -> str | None:
+    """What the intact ship has at (u, v, w), or None (open: the sea or the sand gets in). Black steel plates with a
+    red band, ribs and portholes; a deck of dark tiles with iron railings and a raised black bulwark round the bow;
+    the deckhouse and bridge aft, the smokestack, a catapult on the foredeck; below deck the strongroom (stern),
+    the engine room, the hold and the crew quarters (bow), parted by bulkheads."""
+    av = abs(v)
+    if fn_inside(u, v, w):
+        shell = not all(fn_inside(u + du, v + dv, w + dw) for du, dv, dw in
+                        ((1.1, 0, 0), (-1.1, 0, 0), (0, 1.1, 0), (0, -1.1, 0), (0, 0, -1.1)))
+        if shell:
+            if 4 <= w < 5 and 9 <= u <= 34 and (u % 4) < 1:
+                return "minecraft:iron_bars"  # a porthole, its glass long gone
+            if rnd.random() < 0.03:
+                return None  # rusted through
+            if 5 <= w < 6:
+                return RNB
+            if 6 <= w < 8:
+                return PBB if rnd.random() < 0.85 else "minecraft:cracked_polished_blackstone_bricks"
+            if (u % 4) < 1:
+                return "minecraft:polished_basalt[axis=y]"
+            return rnd.choice((PB, PB, "minecraft:blackstone", "minecraft:polished_blackstone", "minecraft:basalt[axis=y]"))
+        if 7 <= w < 8:
+            if rnd.random() < 0.04:
+                return None  # holes in the deck
+            return "minecraft:deepslate_tiles" if (u + v) % 5 else "minecraft:polished_deepslate"
+        if 3 <= w < 4:
+            return PB if (u % 3) >= 1 else "minecraft:polished_basalt[axis=x]"
+        for bu in (8.0, 22.0, 31.0):  # bulkheads, a doorway in each
+            if bu <= u < bu + 1 and 4 <= w < 7:
+                if av < 1 and w < 6:
+                    return "minecraft:iron_bars" if bu == 8.0 else None  # the strongroom is barred
+                return PBB
+        return None
+    # the bulwark and railings on the deck's edge
+    if FN_DECK <= w < FN_DECK + 1 and fn_plan(u) >= 0 and fn_plan(u) - 1 < av <= fn_plan(u):
+        return PBB if u > 36 or u < 3 else "minecraft:iron_bars"
+    if FN_DECK + 1 <= w < FN_DECK + 2 and u > 38 and fn_plan(u) - 1 < av <= fn_plan(u):
+        return RNB  # the bow's red rim
+    # the deckhouse (captain's cabin) and the bridge above it
+    if 7 <= u < 19 and av <= 3.6 and FN_DECK <= w < FN_DECK + 3:
+        wall = av > 2.6 or u < 8 or u >= 18
+        if not wall:
+            return None
+        if u >= 18 and av < 1 and w < FN_DECK + 2:
+            return None  # its door, towards the bow
+        if FN_DECK + 1 <= w < FN_DECK + 2 and (u % 3) < 1:
+            return "minecraft:iron_bars"
+        return PBB
+    if 6.5 <= u < 19.5 and av <= 4.1 and FN_DECK + 3 <= w < FN_DECK + 4:
+        return RNB if (av > 3.6 or u < 7 or u >= 19) else PB
+    if 9 <= u < 16 and av <= 2.6 and FN_DECK + 4 <= w < FN_DECK + 6:
+        wall = av > 1.6 or u < 10 or u >= 15
+        if not wall:
+            return None
+        if w < FN_DECK + 5 and not ((av > 1.6) and (u < 10 or u >= 15)):
+            return "minecraft:black_stained_glass"
+        return PBB
+    if 8.5 <= u < 16.5 and av <= 3.1 and FN_DECK + 6 <= w < FN_DECK + 7:
+        return RNB if (av > 2.6 or u < 9 or u >= 16) else PB
+    # the smokestack: black, a red band, a rim on top
+    r = math.hypot(u - 21.5, v)
+    if FN_DECK <= w < FN_DECK + 13 and r <= 1.9:
+        if r < 0.9:
+            return None
+        if FN_DECK + 9 <= w < FN_DECK + 10.5:
+            return RNB
+        return PBB if w >= FN_DECK + 12 else PB
+    if FN_DECK + 12 <= w < FN_DECK + 13 and r <= 2.4:
+        return PBB if r >= 1.4 else None
+    # the catapult on the foredeck: a turntable and a broken throwing arm
+    if 33 <= u < 36 and av <= 1.5 and FN_DECK <= w < FN_DECK + 1:
+        return "minecraft:polished_blackstone_bricks" if av > 0.5 else "minecraft:gilded_blackstone"
+    if av < 0.5 and FN_DECK + 1 <= w < FN_DECK + 5:
+        arm_u = 34.5 + (w - FN_DECK - 1) * 1.1
+        if arm_u <= u < arm_u + 1:
+            return "minecraft:dark_oak_wood"
+    # a stump of a mast
+    if math.hypot(u - 39.5, v) < 0.6 and FN_DECK <= w < FN_DECK + 4:
+        return "minecraft:polished_basalt[axis=y]"
+    return None
+
+
+def _rot(axis: str, deg: float):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    if axis == "u":  # roll: turns (v, w)
+        return [[1, 0, 0], [0, c, -s], [0, s, c]]
+    if axis == "v":  # pitch: turns (u, w)
+        return [[c, 0, -s], [0, 1, 0], [s, 0, c]]
+    return [[c, -s, 0], [s, c, 0], [0, 0, 1]]  # yaw: turns (u, v)
+
+
+def _mul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def _apply(m, p):
+    return tuple(sum(m[i][k] * p[k] for k in range(3)) for i in range(3))
+
+
+class FnSection:
+    """One broken half of the ship and how it lies: turned about `pivot` (ship coordinates) by roll (about the ship's
+    length), pitch and yaw, then moved by `shift` (u, v, w)."""
+
+    def __init__(self, umin, umax, roll, pitch, yaw, pivot, shift):
+        self.umin, self.umax = umin, umax
+        self.m = _mul(_rot("w", yaw), _mul(_rot("v", pitch), _rot("u", roll)))
+        self.mt = [list(r) for r in zip(*self.m)]
+        self.pivot, self.shift = pivot, shift
+
+    def to_world(self, p):
+        q = _apply(self.m, tuple(p[i] - self.pivot[i] for i in range(3)))
+        return tuple(q[i] + self.pivot[i] + self.shift[i] for i in range(3))
+
+    def to_ship(self, p):
+        q = tuple(p[i] - self.pivot[i] - self.shift[i] for i in range(3))
+        q = _apply(self.mt, q)
+        return tuple(q[i] + self.pivot[i] for i in range(3))
+
+
+FN_SECTIONS = [  # the stern lies rolled over to one side, the bow is twisted away and dug in nose first
+    FnSection(-1.0, FN_BREAK[0], roll=16, pitch=-3, yaw=0, pivot=(14, 0, 0), shift=(0, 0, 0)),
+    FnSection(FN_BREAK[1], FN_L + 1, roll=-9, pitch=-9, yaw=11, pivot=(FN_BREAK[1], 0, 0), shift=(1.5, 1.0, 0)),
+]
+
+
+def fn_wreck_template() -> Template:
+    """The wreck (seabed part, ground layer 3): the two halves of the steel ship lying on the sea floor, sunk a few
+    blocks into it, with debris between them. Nothing inside the hull is set, so the sea (or the sand, below the floor)
+    fills it; no air pockets. Chests: three ordinary ones (the captain's cabin and the crew quarters) and the
+    strongroom's two treasure chests."""
+    rnd = random.Random(80)
+    W, H, D = 54, 27, 26
+    t = Template(W, H, D)
+    ox, oy, oz = 3.0, 2.4, 12.5  # where the ship's origin (stern, centre line, keel) lands in the template
+    for si, sec in enumerate(FN_SECTIONS):
+        for x in range(W):
+            for y in range(H):
+                for z in range(D):
+                    u, w, v = None, None, None
+                    su, sv, sw = sec.to_ship((x + 0.5 - ox, z + 0.5 - oz, y + 0.5 - oy))
+                    if not (sec.umin <= su < sec.umax):
+                        continue
+                    # torn edges at the break
+                    edge = FN_BREAK[0] - su if si == 0 else su - FN_BREAK[1]
+                    if edge < 2.5 and (math.sin(sv * 1.7 + sw * 2.3) + math.sin(sw * 0.9 - sv * 2.9)) * 1.25 + 1.2 > edge * 1.1 + 1.6:
+                        continue
+                    s = fn_ship(su, sv, sw, rnd)
+                    if s is not None:
+                        t.set(x, y, z, s)
+
+    def put(sec: FnSection, u, v, w, state, nbt=None):
+        """A block at ship point (u, v, w) of a section, standing on something (a floor plate is added if needed)."""
+        wx, wz, wy = sec.to_world((u, v, w))
+        x, y, z = int(math.floor(wx + ox)), int(math.floor(wy + oy)), int(math.floor(wz + oz))
+        while t.get(x, y, z) not in (None, AIR) and y < H - 1:
+            y += 1
+        if t.get(x, y - 1, z) in (None, AIR):
+            t.set(x, y - 1, z, PB)
+        t.set(x, y, z, state, nbt)
+        return x, y, z
+
+    stern, bow = FN_SECTIONS
+    placed = {"chests": [], "treasure": []}
+    # the strongroom in the stern: two treasure chests facing the barred door, gold-veined plates, a barrel
+    for v in (-2.0, 2.0):
+        st, nbt = chest("chests/fn_wreck_treasure", "east")
+        placed["treasure"].append(put(stern, 4.5, v, 4.2, st, nbt))
+    put(stern, 3.5, 0.0, 4.2, "minecraft:barrel[facing=up,open=false]")
+    put(stern, 6.5, -2.5, 4.2, "minecraft:gilded_blackstone")
+    # the engine room: a boiler of iron, furnaces, cauldrons, chains
+    for (u, v) in ((12.5, -1.0), (12.5, 0.0), (12.5, 1.0), (13.5, -1.0), (13.5, 0.0), (13.5, 1.0)):
+        put(stern, u, v, 4.2, "minecraft:iron_block")
+    for (u, v) in ((15.5, -2.5), (16.5, -2.5), (15.5, 2.5)):
+        put(stern, u, v, 4.2, "minecraft:blast_furnace[facing=east,lit=false]")
+    put(stern, 18.5, 2.5, 4.2, "minecraft:cauldron")
+    put(stern, 10.5, 3.0, 4.2, "minecraft:anvil[facing=north]")
+    # the captain's cabin in the deckhouse: a chest, a map table, a red rug
+    st, nbt = chest("chests/fn_wreck", "east")
+    placed["chests"].append(put(stern, 9.5, -1.8, FN_DECK + 0.2, st, nbt))
+    put(stern, 9.5, 1.5, FN_DECK + 0.2, "minecraft:cartography_table")
+    put(stern, 13.5, 0.0, FN_DECK + 0.2, "minecraft:red_carpet")
+    put(stern, 14.5, 0.0, FN_DECK + 0.2, "minecraft:red_carpet")
+    # the hold: barrels, some fallen over
+    for (u, v) in ((23.8, -2.5), (24.8, -2.5), (23.8, 2.5), (25.5, 0.5)):
+        put(stern, u, v, 4.2, "minecraft:barrel[facing=up,open=false]" if rnd.random() < 0.6 else "minecraft:barrel[facing=north,open=false]")
+    # the crew quarters in the bow: two chests, barrels, red bunks
+    for (u, v) in ((33.0, -2.5), (36.5, 2.5)):
+        st, nbt = chest("chests/fn_wreck", "west")
+        placed["chests"].append(put(bow, u, v, 4.2, st, nbt))
+    put(bow, 34.5, 2.5, 4.2, "minecraft:barrel[facing=up,open=false]")
+    put(bow, 35.0, -2.5, 4.2, "minecraft:red_wool")
+    put(bow, 36.0, -2.5, 4.2, "minecraft:red_wool")
+    # the anchor hanging off the bow by its chain, an anvil for the fluke
+    ax, az, ay = bow.to_world((41.0, 3.2, 6.0))
+    x, z = int(math.floor(ax + ox)), int(math.floor(az + oz))
+    top = int(math.floor(ay + oy))
+    for y in range(3, top + 1):
+        t.set(x, y, z + 1, "minecraft:chain[axis=y,waterlogged=false]")
+    t.set(x, 3, z + 1, "minecraft:anvil[facing=east]")
+    # debris between the halves on the sea floor (layer 3 is the floor's top block)
+    for _ in range(26):
+        x, z = rnd.randint(28, 36), rnd.randint(5, 21)
+        if t.get(x, 3, z) is None and t.get(x, 4, z) is None:
+            s = rnd.choice((PB, "minecraft:blackstone", "minecraft:chain[axis=x,waterlogged=false]", "minecraft:iron_bars", PBB,
+                            "minecraft:cracked_polished_blackstone_bricks", "minecraft:barrel[facing=up,open=false]"))
+            t.set(x, 3 if rnd.random() < 0.5 else 4, z, s)
+    t.meta = placed  # for the checks and the report
+    return t
+
+
+def fn_wreck():
+    templates = {"wreck": fn_wreck_template()}
+    parts = [Part("wreck", 0, 0, mode="seabed", ground=3)]
+    return templates, parts, 12, {}
+
+
+def check_wreck(t: Template):
+    chests = [(p, n["LootTable"]) for p, (s, n) in t.blocks.items() if s.startswith("minecraft:chest") and n]
+    treasure = [p for p, lt in chests if lt.endswith("fn_wreck_treasure")]
+    ordinary = [p for p, lt in chests if lt.endswith("chests/fn_wreck")]
+    assert len(treasure) == 2 and 2 <= len(ordinary) <= 3, (treasure, ordinary)
+    assert not any(s == AIR for s, _n in t.blocks.values()), "no air in a wreck: it would leave air pockets under water"
+    return ordinary, treasure
+
+
 # =============================================================================================== worldgen JSON
 
 STRUCTURES = {
@@ -1829,20 +2617,47 @@ STRUCTURES = {
     "northern_water_tribe": (northern_water_tribe, ["minecraft:ice_spikes", "minecraft:snowy_plains", "minecraft:snowy_taiga"], 40, 14, 7731202),
     "hamas_village": (hamas_village, ["minecraft:swamp", "minecraft:plains", "minecraft:taiga"], 36, 12, 7731203),
     "irohs_tea_camp": (irohs_tea_camp, ["minecraft:cherry_grove"], 24, 8, 7731204),
+    "fn_wreck": (fn_wreck, ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
+                            "minecraft:cold_ocean", "minecraft:beach", "minecraft:stony_shore"], 80, 30, 7731207),
 }
+# structures that take turns with another structure in its structure set (same biomes and spacing):
+# name: (builder, the other structure, this one's weight, the other's weight)
+VARIANTS = {
+    "fire_temple_roku": (fire_temple_roku, "fire_temple", 3, 7),  # 3 in 10 fire temples have Roku's hall
+}
+# structure tags (tags/worldgen/structure/<tag>.json): the destinations of the wreck's treasure maps
+STRUCTURE_TAGS = {
+    "fire_temple": ["fire_temple", "fire_temple_roku"],
+    "northern_water_tribe": ["northern_water_tribe"],
+    "hamas_village": ["hamas_village"],
+    "irohs_tea_camp": ["irohs_tea_camp"],
+}
+
+
+def all_structures() -> dict:
+    """name: builder, for the structures with their own structure set and for the variants."""
+    out = {name: v[0] for name, v in STRUCTURES.items()}
+    out.update({name: v[0] for name, v in VARIANTS.items()})
+    return out
 
 
 def build() -> tuple[dict[str, Template], dict[str, dict]]:
     """Every template (by its name under structure/) and every structure's JSON, without writing anything."""
     templates: dict[str, Template] = {}
     structures: dict[str, dict] = {}
-    for name, (builder, *_rest) in STRUCTURES.items():
+    for name, builder in all_structures().items():
         tmpls, parts, max_slope, overrides = builder()
         check_layout(name, parts, tmpls)
         for k, v in tmpls.items():
-            templates[f"{name}/{k}"] = v
-        structures[name] = structure_json(name, parts, max_slope, overrides)
+            if all(p.home is None for p in parts if p.template == k):
+                templates[f"{name}/{k}"] = v
+        base = VARIANTS[name][1] if name in VARIANTS else None
+        structures[name] = structure_json(name, parts, max_slope, overrides,
+                                          biomes=f"#avatarbending:has_structure/{base}" if base else None)
     check_sun_shaft(templates["fire_temple/temple"])
+    check_sun_shaft(templates["fire_temple_roku/temple_roku"])
+    check_roku(templates["fire_temple_roku/temple_roku"])
+    check_wreck(templates["fn_wreck/wreck"])
     templates["spirit_island"] = spirit_island()
     return templates, structures
 
@@ -1853,19 +2668,27 @@ def write_json(path: Path, obj) -> None:
 
 
 def worldgen(structures: dict[str, dict]):
-    for name, (_builder, biomes, spacing, separation, salt) in STRUCTURES.items():
+    for name in all_structures():
         write_json(DATA / f"worldgen/structure/{name}.json", structures[name])
+    for name, (_builder, biomes, spacing, separation, salt) in STRUCTURES.items():
+        members = [{"structure": f"avatarbending:{name}", "weight": 1}]
+        for vname, (_b, base, weight, base_weight) in VARIANTS.items():
+            if base == name:
+                members[0]["weight"] = base_weight
+                members.append({"structure": f"avatarbending:{vname}", "weight": weight})
         write_json(DATA / f"worldgen/structure_set/{name}.json", {
             "placement": {"type": "minecraft:random_spread", "salt": salt, "separation": separation, "spacing": spacing},
-            "structures": [{"structure": f"avatarbending:{name}", "weight": 1}],
+            "structures": members,
         })
         write_json(DATA / f"tags/worldgen/biome/has_structure/{name}.json",
                    {"replace": False, "values": [{"id": b, "required": False} for b in biomes]})
+    for tag, names in STRUCTURE_TAGS.items():
+        write_json(DATA / f"tags/worldgen/structure/{tag}.json", {"replace": False, "values": [f"avatarbending:{n}" for n in names]})
 
 
 def remove_stale(templates: dict[str, Template]):
     """The single templates and jigsaw pools of the old structures, and part templates that are no longer built."""
-    for name in STRUCTURES:
+    for name in all_structures():
         old = DATA / f"structure/{name}.nbt"
         if old.exists():
             old.unlink()

@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +33,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))
 import gen_structures as gs  # noqa: E402
 
-OUT = Path("/tmp/claude-0/-home-user-Avatar-mod-pictures/5a1f1477-7df5-5cca-bcf2-ea49cbe6a07c/scratchpad/structures")
+OUT = Path(os.environ.get("STRUCTURE_PREVIEW_OUT", Path(tempfile.gettempdir()) / "structure_previews"))
 
 # ------------------------------------------------------------------------------------------------ block looks
 
@@ -122,11 +124,40 @@ COLORS: dict[str, tuple] = {
     "minecraft:ladder": (130, 100, 60), "minecraft:scaffolding": (180, 150, 80), "minecraft:lever": (120, 110, 100),
     "minecraft:armor_stand": (150, 120, 80), "minecraft:brewing_stand": (120, 110, 90), "minecraft:skeleton_skull": (200, 200, 190),
     "minecraft:tripwire_hook": (120, 110, 100), "minecraft:heavy_core": (80, 80, 90), "minecraft:respawn_anchor": (40, 20, 60),
+    "minecraft:warped_planks": (43, 104, 99), "minecraft:warped_stem": ((57, 103, 103), (88, 44, 84)),
+    "minecraft:stripped_warped_stem": (57, 150, 147), "minecraft:light_blue_terracotta": (113, 108, 137),
+    "minecraft:cyan_terracotta": (86, 91, 91), "minecraft:blue_terracotta": (74, 59, 91), "minecraft:green_terracotta": (76, 83, 42),
+    "minecraft:lime_terracotta": (103, 117, 53), "minecraft:smooth_sandstone": (223, 214, 170), "minecraft:cut_sandstone": (217, 206, 159),
+    "minecraft:chiseled_sandstone": (216, 203, 155), "minecraft:polished_granite": (154, 106, 89), "minecraft:granite": (149, 103, 85),
+    "minecraft:mud_bricks": (137, 103, 79), "minecraft:packed_mud": (142, 107, 80), "minecraft:stripped_birch_log": (196, 176, 118),
+    "minecraft:stripped_dark_oak_log": (72, 56, 36), "minecraft:dark_oak_wood": (60, 46, 26), "minecraft:white_concrete": (207, 213, 214),
+    "minecraft:green_wool": (84, 109, 27), "minecraft:lime_wool": (112, 185, 25), "minecraft:magenta_wool": (189, 68, 179),
+    "minecraft:purple_wool": (121, 42, 172), "minecraft:pink_wool": (237, 141, 172),
+    "minecraft:green_stained_glass": (102, 127, 51), "minecraft:lime_stained_glass": (127, 204, 25),
+    "minecraft:emerald_block": (42, 203, 87), "minecraft:lapis_block": (31, 67, 140),
+    "minecraft:polished_deepslate": (72, 72, 73), "minecraft:chiseled_deepslate": (54, 54, 55),
+    "minecraft:chiseled_stone_bricks": (119, 118, 119),
+    "minecraft:flowering_azalea_leaves": (100, 128, 60), "minecraft:azalea_leaves": (90, 115, 44), "minecraft:birch_leaves": (128, 167, 85),
+    "minecraft:suspicious_sand": (219, 207, 163), "minecraft:clay": (160, 166, 179),
+    "minecraft:iron_block": (220, 220, 220), "minecraft:blast_furnace": (100, 100, 100), "minecraft:red_concrete": (142, 32, 32),
+    "minecraft:black_concrete": (8, 10, 15), "minecraft:gray_concrete": (54, 57, 61), "minecraft:netherite_block": (66, 61, 63),
+    "minecraft:tinted_glass": (44, 38, 46), "minecraft:waxed_oxidized_cut_copper": (79, 153, 126), "minecraft:oxidized_copper": (82, 162, 132),
+    "minecraft:redstone_lamp": (180, 100, 60), "minecraft:jack_o_lantern": (210, 130, 30), "minecraft:ochre_froglight": (245, 230, 160),
+    "minecraft:pearlescent_froglight": (240, 225, 230), "minecraft:verdant_froglight": (220, 240, 200),
+    "minecraft:green_candle": (80, 110, 30), "minecraft:lime_candle": (110, 180, 30), "minecraft:yellow_candle": (230, 190, 40),
+    "minecraft:orange_candle": (230, 120, 30), "minecraft:blue_candle": (50, 60, 160),
+    "minecraft:oak_boat": (162, 130, 78), "minecraft:spruce_boat": (114, 84, 48),
     # this mod
     "avatarbending:spirit_oasis_stone": (213, 224, 234), "avatarbending:spirit_oasis_grass": ((88, 180, 97), (171, 206, 189)),
     "avatarbending:spirit_water": (77, 146, 224), "avatarbending:spirit_grass": ((153, 229, 205), (145, 164, 184)),
     "avatarbending:spirit_stone": (151, 142, 181), "avatarbending:meditation_mat": (180, 70, 40),
     "avatarbending:sun_lens": (250, 205, 70), "avatarbending:hamas_chest": (80, 50, 40),
+    "avatarbending:sanctuary_stone": (196, 188, 174), "avatarbending:sanctuary_bricks": (186, 178, 163),
+    "avatarbending:sanctuary_tiles": (204, 197, 184), "avatarbending:sanctuary_pillar": ((210, 203, 190), (190, 182, 168)),
+    # the statue block shows its plinth; the invisible statue barriers stand in for the statue's body in previews
+    "avatarbending:statue": (150, 150, 145), "avatarbending:statue_pedestal": (170, 165, 155),
+    "avatarbending:statue_barrier": (165, 160, 152), "avatarbending:sanctuary_door": (95, 62, 34),
+    "avatarbending:door_barrier": (120, 80, 45),
 }
 
 TRANSPARENT = {  # id: alpha
@@ -136,6 +167,8 @@ TRANSPARENT = {  # id: alpha
     "minecraft:gray_stained_glass": 0.6, "minecraft:brown_stained_glass": 0.6,
     "minecraft:ice": 0.7, "minecraft:water": 0.55, "minecraft:lava": 0.95, "avatarbending:spirit_water": 0.6,
     "minecraft:cobweb": 0.35, "avatarbending:sun_lens": 0.6, "minecraft:iron_bars": 0.6,
+    "minecraft:green_stained_glass": 0.55, "minecraft:lime_stained_glass": 0.5, "minecraft:tinted_glass": 0.75,
+    "avatarbending:statue_barrier": 0.55, "avatarbending:door_barrier": 0.8,
 }
 
 EMISSIVE = {"minecraft:sea_lantern", "minecraft:glowstone", "minecraft:shroomlight", "minecraft:lava", "minecraft:magma_block",
@@ -149,7 +182,10 @@ PLANTS = {"lily_of_the_valley", "poppy", "dandelion", "azure_bluet", "white_tuli
           "lilac", "peony", "rose_bush", "tall_grass", "large_fern"}
 
 ENTITY_COLORS = {"avatarbending:water_tribe_bender": (40, 90, 200), "avatarbending:hama": (120, 20, 60),
-                 "avatarbending:iroh": (230, 120, 20), "avatarbending:spirit_fish": (255, 255, 255)}
+                 "avatarbending:iroh": (230, 120, 20), "avatarbending:spirit_fish": (255, 255, 255),
+                 "avatarbending:air_nomad": (250, 170, 30), "avatarbending:kyoshi_warrior": (40, 150, 60),
+                 "minecraft:spruce_boat": (114, 84, 48), "minecraft:oak_boat": (162, 130, 78)}
+BOATS = {"minecraft:spruce_boat", "minecraft:oak_boat"}
 
 FACINGS = ["north", "east", "south", "west"]
 UNKNOWN: set[str] = set()
@@ -502,6 +538,10 @@ def render(sc: Scene, k: int = 3, bg=((112, 150, 196), (178, 200, 222)), title: 
             b = (max(0, fx - 0.35), min(1, fx + 0.35), max(0, ey - cy - 0.1), min(1, ey - cy + 0.25), max(0, fz - 0.2), min(1, fz + 0.2))
             items.append(((cx + cy + cz) * 16 + 15, cx, cy, cz, s, b, (True, True, True)))
             continue
+        if kind in BOATS:  # a low hull, about a block long
+            b = (0.0, 1.0, max(0.0, ey - cy), min(1.0, ey - cy + 0.45), 0.15, 0.85)
+            items.append(((cx + cy + cz) * 16 + 15, cx, cy, cz, s, b, (True, True, True)))
+            continue
         for part, (y0, y1) in enumerate(((ey - cy, 1.0), (0.0, ey - cy + 0.8))):
             if y1 <= y0:
                 continue
@@ -620,7 +660,12 @@ TERRAIN = {  # structure: (surface block, soil, deep)
     "fire_temple": ("minecraft:red_sand", "minecraft:terracotta", "minecraft:orange_terracotta"),
     "hamas_village": ("minecraft:grass_block", "minecraft:dirt", "minecraft:stone"),
     "irohs_tea_camp": ("minecraft:grass_block", "minecraft:dirt", "minecraft:stone"),
+    "air_temple": ("minecraft:grass_block", "minecraft:dirt", "minecraft:stone"),
+    "kyoshi_island": ("minecraft:sand", "minecraft:sand", "minecraft:stone"),
+    "fn_wreck": ("minecraft:sand", "minecraft:gravel", "minecraft:stone"),
 }
+OCEAN = {"kyoshi_island": 46, "fn_wreck": 50}  # structures previewed on a sea floor at about this height
+SEA_LEVEL = 63  # water up to y 62, like the game's sea level
 
 
 def heightmap(W, D, relief, seed):
@@ -654,7 +699,8 @@ class Placed:
 
 def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief: float = 4.0, seed: int = 1,
              log=print) -> Scene:
-    """Places a parts structure on a synthetic hilly terrain the way PartsStructure / PartPiece do it."""
+    """Places a parts structure on a synthetic hilly terrain (or a sea floor under water, for the structures in OCEAN)
+    the way PartsStructure / PartPiece do it."""
     surf, soil, deep = TERRAIN.get(name, TERRAIN["hamas_village"])
     parts = struct["parts"]
     placed = []
@@ -676,12 +722,15 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
     x0, x1, z0, z1 = min(xs) - m, max(xs) + m, min(zs) - m, max(zs) + m
     W, D = x1 - x0 + 1, z1 - z0 + 1
     Hn = heightmap(W, D, relief, seed)
+    if name in OCEAN:
+        Hn = Hn - 64 + OCEAN[name]
     ymax_t = max(pl.t.size[1] for pl in placed)
     y0 = int(Hn.min()) - 16
-    Y = int(Hn.max()) + ymax_t + 16 - y0
+    Y = max(int(Hn.max()), SEA_LEVEL) + ymax_t + 16 - y0
     sc = Scene((W, Y, D), origin=(x0, y0, z0))
     g = sc.grid
     s_surf, s_soil, s_deep = sc.sid(surf), sc.sid(soil), sc.sid(deep)
+    s_water = sc.sid("minecraft:water")
     natural = {s_surf, s_soil, s_deep}
     for x in range(W):
         for z in range(D):
@@ -689,6 +738,8 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
             g[x, :h - 3, z] = s_deep
             g[x, max(0, h - 3):h, z] = s_soil
             g[x, h, z] = s_surf
+            if name in OCEAN and h + 1 < SEA_LEVEL - y0:
+                g[x, h + 1:SEA_LEVEL - y0, z] = s_water
 
     def top(gx, gz):  # grid y of the highest non-air block
         col = np.nonzero(g[gx, :, gz])[0]
@@ -713,6 +764,10 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
         sz_ = (min(bz), (min(bz) + max(bz)) // 2, max(bz))
         samples = sorted(int(Hn[a - x0, b - z0]) for a in sx_ for b in sz_)
         h0, spread = samples[4], samples[8] - samples[0]
+        if mode == "sea":  # the ground layer at sea level, the site has to be open sea
+            h0 = SEA_LEVEL
+            if Hn[(min(bx) + max(bx)) // 2 - x0, (min(bz) + max(bz)) // 2 - z0] > SEA_LEVEL - 5:
+                log(f"  ! {name}: {tname} centre not in open sea (site skipped)")
         heights.append((tname, h0))
         if mode == "building":
             ms = pl.part.get("max_slope", 6)
@@ -753,7 +808,7 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
                 yy = y - gl + h0 - y0
                 if 0 <= yy < Y:
                     g[gx, yy, gz] = sc.sid(st)
-        if mode == "natural":
+        if mode in ("natural", "sea"):
             fill = sc.sid(pl.part.get("fill", "minecraft:stone"))
             for (wx, wz), lst in cols.items():
                 if not inside(wx, wz):
@@ -764,7 +819,7 @@ def simulate(name: str, struct: dict, templates: dict, rotation: int = 0, relief
                 gx, gz = wx - x0, wz - z0
                 yy = min(nonair) - gl + h0 - y0 - 1
                 n = 0
-                while yy > 0 and n < 32 and g[gx, yy, gz] == 0:
+                while yy > 0 and n < 32 and g[gx, yy, gz] in (0, s_water):
                     g[gx, yy, gz] = fill
                     yy -= 1
                     n += 1

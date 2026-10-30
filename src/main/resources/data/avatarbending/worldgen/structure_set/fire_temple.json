@@ -8,7 +8,11 @@
   "structures": [
     {
       "structure": "avatarbending:fire_temple",
-      "weight": 1
+      "weight": 7
+    },
+    {
+      "structure": "avatarbending:fire_temple_roku",
+      "weight": 3
     }
   ]
 }
