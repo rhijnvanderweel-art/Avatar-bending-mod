@@ -661,8 +661,9 @@ def hair_shell(s: K.Statue, H: Head, tag, rows: int = 5, side_to: int = 13, back
     """Hair over a head, a texel out: over the top and the forehead's first {rows} rows (standing {fringe} proud),
     down the sides to {side_to} rows and the back to {back_to} rows."""
     x0, x1, y1, zb, zf = H.x0, H.x1, H.y1, H.zb, H.zf
-    s.box((x0 - 1, y1 - rows, zb - 1), (x1 + 1, y1 + top - 1, zf + fringe), tag)
-    s.box((x0, y1 + top - 1, zb), (x1, y1 + top, zf - 1), tag)
+    s.box((x0 - 1, y1 - rows, zb - 1), (x1 + 1, y1, zf + fringe), tag)
+    s.box((x0, y1, zb), (x1, y1 + top - 1, zf + fringe), tag)
+    s.box((x0 + 2, y1 + top - 1, zb + 2), (x1 - 2, y1 + top, zf - 2), tag)
     s.box((x0 - 1, y1 - side_to, zb), (x0, y1 - rows, zf - 6), tag)
     s.box((x1, y1 - side_to, zb), (x1 + 1, y1 - rows, zf - 6), tag)
     s.box((x0, y1 - back_to, zb - 1), (x1, y1 - rows, zb), tag)
@@ -670,7 +671,7 @@ def hair_shell(s: K.Statue, H: Head, tag, rows: int = 5, side_to: int = 13, back
 
 def parting(s: K.Statue, H: Head, rows: int, half: int = 2, fringe: int = 1) -> None:
     """Opens the fringe in the middle so the forehead shows (for an arrow)."""
-    s.box((H.cx - half, H.y1 - rows, H.zf - 1), (H.cx + half, H.y1, H.zf + fringe), VOID)
+    s.box((H.cx - half, H.y1 - rows, H.zf - 1), (H.cx + half, H.y1 - 1, H.zf + fringe), VOID)
     s.box((H.cx - half, H.y1 - rows, H.zf - 3), (H.cx + half, H.y1 - 1, H.zf), H.tag)
 
 
@@ -1012,10 +1013,10 @@ def korra() -> K.Statue:
     limb(s, (0, h.y1 - 3, h.zb - 6), (0, 88, h.zb - 8), (6, 4, 4), hair)
     s.box((-2, 80, h.zb - 9), (2, 88, h.zb - 6), hair)
     for sx in (-1, 1):
-        xa = h.x0 - 2 if sx < 0 else h.x1 - 2
-        s.box((xa, 82, 4), (xa + 4, h.y1 - 5, 8), dict(kind="braid", tone=3.0))
-        for y in (86, 94, 102):
-            s.box((xa - 1, y, 3), (xa + 5, y + 2, 9), wrap)
+        xa = h.x0 - 4 if sx < 0 else h.x1
+        s.box((xa, 78, 5), (xa + 4, h.y1 - 4, 9), dict(kind="braid", tone=3.0))
+        for y in (82, 90, 98):
+            s.box((xa - 1, y, 4), (xa + 5, y + 3, 10), wrap)
     return s
 
 
@@ -1197,12 +1198,12 @@ def roku() -> K.Statue:
     fist(s, (-5, 72, 13), (1, 80, 19), skin, "+z", "x")
     s.box((1, 70, 12), (4, 84, 20), dict(skin, fx=(fx_lines(("+x",), "z", [14.5, 16.5, 18.5], lo=79),)))
     s.box((-1, 80, 13), (1, 82, 16), skin)
-    h = Head(s, 0, 92, 11, "elder", tone=6.8)
+    h = Head(s, 0, 90, 11, "elder", tone=6.8)
     h.neck()
     hair_shell(s, h, grey, rows=2, side_to=12, back_to=17, fringe=0)
     s.box((-4, h.y1 + 1, -6), (4, h.y1 + 7, 2), grey)
     s.box((-5, h.y1 + 3, -7), (5, h.y1 + 6, 3), dict(GOLD, fx=(fx_lines(("+z", "-z", "+x", "-x"), "y", [h.y1 + 4.5]),)))
-    flame_plate(s, -4, h.y1 + 6, -3, -1, dict(GOLD, tone=6.2), rows=FLAME[3:])
+    flame_plate(s, -4, h.y1 + 5, -3, -1, dict(GOLD, tone=6.2))
     s.box((-1, h.row_y(5), h.zf), (1, h.row_y(2) + 1, h.zf + 1), dict(kind="gem", tone=5.0, glow=GEM_GLOW))
     s.sym((h.x1 - 2, h.y0 + 2, h.zb + 7), (h.x1 + 1, h.y1 - 6, h.zf - 2), grey)
     moustache(s, h, whisker, droop=12, half=6)
@@ -1565,11 +1566,11 @@ def kyoshi_island() -> K.Statue:
     s.sym((16, 98, -10), (29, 104, 10), dict(armour, y0=98))
     # arms outstretched, a little raised, the fans spread
     for sx in (-1, 1):
-        limb(s, (sx * 24, 108, 0), (sx * 44, 114, 2), (11, 11, 11), robe)
-        limb(s, (sx * 40, 111, 2), (sx * 52, 117, 4), (9, 9, 9), dict(armour, rh=3, cw=4))
-        fist(s, (sx * 55 - 5, 113, 0), (sx * 55 + 5, 124, 9), skin, "+z", "y")
-    fan_open(s, -55, 120, 23, 95, 215, 7, 9, dict(tone=5.6))
-    fan_open(s, 55, 120, 23, -35, 85, 7, 9, dict(tone=5.6))
+        limb(s, (sx * 24, 108, 0), (sx * 40, 113, 2), (11, 11, 11), robe)
+        limb(s, (sx * 37, 111, 2), (sx * 47, 116, 4), (9, 9, 9), dict(armour, rh=3, cw=4))
+        fist(s, (sx * 50 - 5, 112, 0), (sx * 50 + 5, 123, 9), skin, "+z", "y")
+    fan_open(s, -50, 119, 21.5, 95, 215, 7, 9, dict(tone=5.6))
+    fan_open(s, 50, 119, 21.5, -35, 85, 7, 9, dict(tone=5.6))
     h = Head(s, 0, 120, 14, "kyoshi28", tone=7.2, size=28)
     h.neck(depth=7)
     hair_shell(s, h, hair, rows=5, side_to=13, back_to=22, fringe=0)
@@ -1764,13 +1765,18 @@ def main(ids=None) -> None:
         render_sheet(entries, abx.PREVIEW_DIR / f"statues_{section}.jpg", scene, everything)
     ki = built["kyoshi_island"]
     rk = built["roku"]
-    extra = [(rk[1], "roku: face and gem, lit", ((rk[3] + 0.9, 6.4, 2.6), (rk[3], 6.25, 0), 40), True),
-             (rk[1], "roku: face and gem, unlit", ((rk[3] - 0.9, 6.4, 2.6), (rk[3], 6.25, 0), 40), False)]
+    extra = [(rk[1], "roku: face and gem, lit", ((rk[3] + 1.1, 6.7, 4.4), (rk[3], 6.45, 0.6), 40), True),
+             (rk[1], "roku: face and gem, unlit", ((rk[3] - 1.1, 6.7, 4.4), (rk[3], 6.45, 0.6), 40), False)]
     render_sheet([(ki[1], ki[3], ki[2]["height"], "kyoshi_island")], abx.PREVIEW_DIR / "statues_special.jpg", scene,
                  everything, extra=extra, cols=3)
     for sid, b in built.items():
         print(f"{sid}: {b[2]['verts']} vertices, {b[2]['height']:.2f} blocks, atlas {b[2]['atlas']}, x {b[2]['x']}, z {b[2]['z']}")
     abx.save_blend("statues")
+
+
+def build() -> None:
+    """Every statue, the index, the previews and the .blend (what build_all.py runs)."""
+    main()
 
 
 if __name__ == "__main__":
