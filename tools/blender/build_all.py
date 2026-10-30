@@ -1,5 +1,6 @@
-"""Builds everything made in Blender (decision 113): the tsunami mesh, the Earthen Moon block shape and the four
-Avatar State cutscenes, with their .blend files and preview pictures.
+"""Builds everything made in Blender (decision 113): the tsunami mesh, the Earthen Moon block shape, the four
+Avatar State cutscenes and the textured props (sanctuary doors, comet, glider), with their .blend files and preview
+pictures.
 
 Run with Blender's Python: `python tools/blender/build_all.py` with the `bpy` module installed
 (tools/requirements-blender.txt), or `blender -b -P tools/blender/build_all.py`. Each part can also run on its own.
@@ -13,9 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_cutscenes  # noqa: E402
 import build_earthen_moon  # noqa: E402
+import build_props  # noqa: E402
 import build_tsunami  # noqa: E402
 
 if __name__ == "__main__":
     build_tsunami.build()
     build_earthen_moon.build()
     build_cutscenes.build()
+    build_props.build()
