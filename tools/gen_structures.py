@@ -2622,6 +2622,1065 @@ def kyoshi_island():
     return templates, parts, 12, {}
 
 
+# =============================================================================================== air temple: the peak
+
+CALC, SSAND, CSAND = "minecraft:calcite", "minecraft:smooth_sandstone", "minecraft:cut_sandstone"
+WARPED = "minecraft:warped_planks"
+AT_K = 8  # the peak's skirt: layers under its ground layer
+AT_T1, AT_T2, AT_S = 6, 13, 21  # the lower terrace, the upper terrace and the summit, above the ground layer
+AT_REACH = (38, 38, 51)  # how far the peak reaches from the summit centre: sides, back (north), front (south)
+# the Air Nomad houses on the terraces: (dx, dz) from the summit centre, round (0) or square (1), chest
+AT_HOUSES = [(-11, 24, 1, None), (11, 24, 0, "chests/air_temple"), (-12, 36, 0, None), (12, 36, 1, None),
+             (-25, 31, 1, "chests/air_temple"), (25, 31, 0, None)]
+
+
+def at_ground(dx: int, dz: int) -> tuple[int, str] | None:
+    """The peak's surface above its ground layer at (dx, dz) from the summit centre, and what it is: the summit (a
+    rounded square), its masonry retaining wall, the upper terrace, a rock cliff, the lower terrace, the slope down to
+    the ground and the skirt below it. The terraces are widest at the front (south, +z)."""
+    dist = math.hypot(dx, dz)
+    fr = (max(0.0, dz / dist) ** 1.2) if dist else 0.0
+    d0 = (abs(dx) ** 4 + abs(dz) ** 4) ** 0.25
+    if d0 <= 18:
+        return AT_S, "summit"
+    if d0 <= 19:
+        return AT_S, "wall"
+    d = d0 + 0.7 * math.sin(dx * 0.37 + dz * 0.21) + 0.5 * math.sin(dz * 0.43 - dx * 0.29)
+    r_t2 = 22 + 7 * fr
+    r_c2 = r_t2 + 2
+    r_t1 = r_c2 + 3 + 7 * fr
+    r_sl = r_t1 + 4
+    if d <= r_t2:
+        return AT_T2, "t2"
+    if d <= r_c2:
+        return int(round(AT_T2 - (d - r_t2) / 2 * (AT_T2 - AT_T1))), "cliff"
+    if d <= r_t1:
+        return AT_T1, "t1"
+    if d <= r_sl:
+        return int(round(AT_T1 - (d - r_t1) / 4 * AT_T1)), "slope"
+    h = -int((d - r_sl) * 1.6) - 1
+    return (h, "skirt") if h >= -AT_K else None
+
+
+def at_stair(dz: int) -> int | None:
+    """The height of the grand staircase up the front of the peak (5 wide at dx -2..2) at dz from the summit centre."""
+    if dz <= 18:
+        return None
+    if dz <= 26:
+        return AT_S - (dz - 18)
+    if dz <= 29:
+        return AT_T2
+    if dz <= 36:
+        return AT_T2 - (dz - 29)
+    if dz <= 41:
+        return AT_T1
+    if dz <= 47:
+        return AT_T1 - (dz - 41)
+    return None
+
+
+def cone_roof(t: Template, cx: int, cz: int, y: int, r: float, finial: bool = True) -> int:
+    """A conical roof of teal planks with stair edges, round about (cx, cz), from layer y; a gold point on top."""
+    k = 0
+    while r - k * 0.9 >= 0.7:
+        cells = set(disc(r - k * 0.9))
+        for (a, b) in cells:
+            if any((a + da, b + db) not in cells for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                f = ("west" if a > 0 else "east") if abs(a) >= abs(b) else ("north" if b > 0 else "south")
+                t.set(cx + a, y + k, cz + b, stairs("warped", f))
+            else:
+                t.set(cx + a, y + k, cz + b, WARPED)
+        k += 1
+    t.set(cx, y + k, cz, WARPED)
+    if finial:
+        t.set(cx, y + k + 1, cz, GOLD)
+        t.set(cx, y + k + 2, cz, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
+    return y + k
+
+
+def round_tower(t: Template, cx: int, cz: int, y0: int, r: float, h: int, door: tuple[int, int] | None, windows: tuple = (3, 9)):
+    """A round tower of pale stone: walls of calcite with sandstone bands, floor at y0 - 1, open inside up to y0 + h - 1,
+    narrow windows of blue glass at the four points, a doorway towards `door` (a unit step)."""
+    for (a, b) in disc(r):
+        d = math.hypot(a, b)
+        t.set(cx + a, y0 - 1, cz + b, CALC if d > r - 1.05 else (SSAND if (a + b) % 2 else CALC))
+        for y in range(y0, y0 + h):
+            if d > r - 1.05:
+                t.set(cx + a, y, cz + b, SSAND if (y - y0) % 6 == 0 or y == y0 + h - 1 else CALC)
+            else:
+                t.set(cx + a, y, cz + b, AIR)
+    ri = int(math.floor(r))
+    for (a, b) in ((ri, 0), (-ri, 0), (0, ri), (0, -ri)):
+        if door and (a, b) == (door[0] * ri, door[1] * ri):
+            for y in range(y0, y0 + 3):
+                t.set(cx + a, y, cz + b, AIR)
+            continue
+        for wy in windows:
+            if wy + 1 < h - 1:
+                t.set(cx + a, y0 + wy, cz + b, "minecraft:light_blue_stained_glass_pane")
+                t.set(cx + a, y0 + wy + 1, cz + b, "minecraft:light_blue_stained_glass_pane")
+
+
+def nomad_house(variant: int, seed: int, loot: str | None = None) -> Template:
+    """An Air Nomad house, door south (+z), floor layer 0: a round hut of calcite with a teal cone (0) or a square house
+    with a curled teal roof (1); inside a bed, cushions, a candle, a barrel, maybe a chest."""
+    t = Template(11, 14, 11)
+    c = 5
+    if variant == 0:
+        round_tower(t, c, c, 1, 3.6, 4, (0, 1), windows=(1,))
+        cone_roof(t, c, c, 5, 4.6, finial=False)
+        t.set(c, 1, c - 2, "minecraft:orange_bed[facing=north,occupied=false,part=head]")
+        t.set(c, 1, c - 1, "minecraft:orange_bed[facing=north,occupied=false,part=foot]")
+        t.set(c - 2, 1, c, "minecraft:barrel[facing=up,open=false]")
+        t.set(c - 2, 2, c, "minecraft:candle[candles=3,lit=true,waterlogged=false]")
+        t.set(c + 2, 1, c, chest(loot, "west")[0] if loot else "minecraft:yellow_carpet", chest(loot, "west")[1] if loot else None)
+        t.set(c + 1, 1, c + 1, "minecraft:orange_carpet")
+    else:
+        x0, z0, x1, z1 = 2, 2, 8, 8
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                t.set(x, 0, z, SSAND if x in (x0, x1) or z in (z0, z1) else CALC)
+                edge = x in (x0, x1) or z in (z0, z1)
+                corner = x in (x0, x1) and z in (z0, z1)
+                for y in range(1, 5):
+                    if not edge:
+                        t.set(x, y, z, AIR)
+                    else:
+                        t.set(x, y, z, CSAND if corner or y == 4 else (SSAND if y == 1 else CALC))
+        for (x, z) in ((c, z0), (x0, c), (x1, c)):
+            t.set(x, 2, z, "minecraft:light_blue_stained_glass_pane")
+        t.set(c, 1, z1, AIR)
+        t.set(c, 2, z1, AIR)
+        curved_roof(t, x0, z0, x1, z1, 5, "warped", over=1, ceiling="minecraft:birch_planks")
+        t.set(x0 + 1, 1, z0 + 1, "minecraft:yellow_bed[facing=north,occupied=false,part=head]")
+        t.set(x0 + 1, 1, z0 + 2, "minecraft:yellow_bed[facing=north,occupied=false,part=foot]")
+        t.set(x1 - 1, 1, z0 + 1, "minecraft:barrel[facing=up,open=false]")
+        t.set(x1 - 1, 2, z0 + 1, LANTERN)
+        if loot:
+            st, nbt = chest(loot, "west")
+            t.set(x1 - 1, 1, z0 + 3, st, nbt)
+        t.set(c, 1, c, "minecraft:orange_carpet")
+        t.set(c + 1, 1, c, "minecraft:yellow_carpet")
+        t.set(x0 + 1, 1, z1 - 1, "minecraft:potted_azalea_bush")
+    t.set(c, 0, c + 4, SSAND)  # the doorstep
+    t.set(c - 1, 0, c + 4, CSAND)
+    t.set(c + 1, 0, c + 4, CSAND)
+    return t
+
+
+def at_peak() -> Template:
+    """The temple mountain (a natural part, ground layer AT_K): a peak of rock with two terraces on its front and a
+    masonry platform on top. The temple: a tall round main tower with a balcony hung with bells and a teal cone, a
+    prayer hall before it, four corner towers, a courtyard with a bell pavilion and garden beds, the sky bison stable
+    on the east (open to the cliff for the bison) and an orchard with a pond on the west, a gateway at the head of the
+    grand staircase. Six Air Nomad houses stand on the terraces along paths. Six Air Nomads, three chests."""
+    rnd = random.Random(48)
+    side, back, front = AT_REACH
+    W, D = 2 * side + 1, back + front + 1
+    cx, cz = side, back
+    K = AT_K
+    P = K + AT_S  # the summit's surface layer; people stand on P + 1
+    t = Template(W, P + 33, D)
+    rock = ("minecraft:stone", "minecraft:stone", "minecraft:andesite", "minecraft:stone", "minecraft:tuff", "minecraft:diorite")
+    hmap: dict = {}
+    for x in range(W):
+        for z in range(D):
+            g = at_ground(x - cx, z - cz)
+            if g:
+                hmap[(x, z)] = g
+    # flat pads under the houses (their terrace's height), the grand staircase
+    pads = {}
+    for (dx, dz, _v, _l) in AT_HOUSES:
+        level = AT_T2 if dz < 29 else AT_T1
+        for a in range(-5, 6):
+            for b in range(-5, 6):
+                pads[(cx + dx + a, cz + dz + b)] = level
+                hmap[(cx + dx + a, cz + dz + b)] = (level, "t2" if level == AT_T2 else "t1")
+    for z in range(D):
+        hs = at_stair(z - cz)
+        if hs is None:
+            continue
+        for x in range(cx - 3, cx + 4):
+            hmap[(x, z)] = (hs, "stair")
+    # the ground: grass over dirt on the terraces, bare rock on the cliffs, masonry on the summit's wall
+    for (x, z), (h, kind) in hmap.items():
+        y = K + h
+        nb = [hmap.get((x + a, z + b), (h, kind))[0] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        steep = max(abs(h - n) for n in nb)
+        if kind == "wall":
+            for yy in range(K + AT_T2 - 3, y + 1):
+                t.set(x, yy, z, CALC if (yy - K) % 4 == 0 else SSAND)
+            continue
+        if kind == "stair":
+            for yy in range(y - 4, y + 1):
+                t.set(x, yy, z, CSAND)
+            continue
+        if kind in ("cliff", "skirt") or (kind == "slope" and steep >= 2):
+            for yy in range(y - 4, y + 1):
+                t.set(x, yy, z, rnd.choice(rock))
+            if kind == "skirt" and steep <= 1 and rnd.random() < 0.5:
+                t.set(x, y, z, "minecraft:grass_block[snowy=false]")
+            continue
+        t.set(x, y, z, "minecraft:grass_block[snowy=false]")
+        t.set(x, y - 1, z, "minecraft:dirt")
+        t.set(x, y - 2, z, "minecraft:dirt")
+        t.set(x, y - 3, z, rnd.choice(rock))
+        # clear the mountain above the terraces and the summit (natural ground higher than the peak is cut away)
+        if kind in ("summit", "t1", "t2", "slope"):
+            for yy in range(y + 1, y + 9):
+                t.set(x, yy, z, AIR)
+    # rock outcrops on the cliffs and boulders on the terraces' edges
+    for _ in range(60):
+        x, z = rnd.randrange(W), rnd.randrange(D)
+        if hmap.get((x, z), (0, ""))[1] == "cliff" and abs(x - cx) > 4:
+            h = hmap[(x, z)][0]
+            t.set(x, K + h + 1, z, rnd.choice(rock))
+    # ---- the grand staircase: cut sandstone steps, balustrades with lanterns
+    for z in range(D):
+        hs = at_stair(z - cz)
+        if hs is None:
+            continue
+        nxt = at_stair(z - cz - 1)
+        nxt = AT_S if nxt is None else nxt
+        for x in range(cx - 2, cx + 3):
+            t.set(x, K + hs, z, stairs("sandstone", "north") if nxt > hs else SSAND)
+            for yy in range(K + hs + 1, K + hs + 5):
+                t.set(x, yy, z, AIR)
+        for x in (cx - 3, cx + 3):
+            t.set(x, K + hs, z, CSAND)
+            t.set(x, K + hs + 1, z, "minecraft:sandstone_wall")
+            if (z - cz) % 6 == 0:
+                t.set(x, K + hs + 1, z, "minecraft:chiseled_sandstone")
+                t.set(x, K + hs + 2, z, LANTERN)
+    # ---- the houses on the terraces, paths along the terraces to their doors, lanterns, trees, flowers
+    for (dx, dz, variant, loot) in AT_HOUSES:
+        level = pads[(cx + dx, cz + dz)]
+        h = nomad_house(variant, seed=dx * 3 + dz, loot=loot)
+        stamp(t, h, cx + dx - 5, K + level, cz + dz - 5)
+
+    def path(x0, z0, x1, z1, level):
+        n = max(abs(x1 - x0), abs(z1 - z0))
+        for i in range(n + 1):
+            x = x0 + round((x1 - x0) * i / max(1, n))
+            z = z0 + round((z1 - z0) * i / max(1, n))
+            for a in (0, 1):
+                xx, zz = (x, z + a) if abs(x1 - x0) >= abs(z1 - z0) else (x + a, z)
+                if hmap.get((xx, zz), (None,))[0] == level and t.get(xx, K + level, zz) in ("minecraft:grass_block[snowy=false]",):
+                    t.set(xx, K + level, zz, "minecraft:gravel" if rnd.random() < 0.3 else "minecraft:dirt_path")
+
+    path(cx - 17, cz + 29, cx + 17, cz + 29, AT_T2)
+    path(cx - 17, cz + 41, cx + 17, cz + 41, AT_T1)
+    for sgn in (-1, 1):
+        path(cx + sgn * 17, cz + 41, cx + sgn * 25, cz + 37, AT_T1)
+    for (dx, dz, level) in ((-6, 29, AT_T2), (6, 29, AT_T2), (-18, 29, AT_T2), (18, 29, AT_T2), (-6, 41, AT_T1), (6, 41, AT_T1),
+                            (-19, 40, AT_T1), (19, 40, AT_T1)):
+        x, z = cx + dx, cz + dz + 1
+        if hmap.get((x, z), (None,))[0] == level and t.get(x, K + level + 1, z) in (None, AIR):
+            t.set(x, K + level + 1, z, "minecraft:sandstone_wall")
+            t.set(x, K + level + 2, z, LANTERN)
+    for _ in range(90):  # trees and flowers on the terraces, away from the houses, paths and stairs
+        x, z = rnd.randrange(W), rnd.randrange(D)
+        h, kind = hmap.get((x, z), (None, ""))
+        if kind not in ("t1", "t2") or (x, z) in pads or abs(x - cx) <= 4:
+            continue
+        if t.get(x, K + h, z) != "minecraft:grass_block[snowy=false]" or t.get(x, K + h + 1, z) not in (None, AIR):
+            continue
+        if rnd.random() < 0.25 and all((x + a, z + b) not in pads for a in range(-3, 4) for b in range(-3, 4)):
+            tree(t, x, K + h + 1, z, rnd.choice(("azalea", "birch", "oak")), rnd.randint(3, 5), rnd)
+        else:
+            t.set(x, K + h + 1, z, rnd.choice(("minecraft:allium", "minecraft:cornflower", "minecraft:azure_bluet", "minecraft:oxeye_daisy",
+                                               "minecraft:short_grass", "minecraft:short_grass")))
+    at_temple(t, cx, cz, P, rnd)
+    # the nomads: two on the terraces (the others are in the temple)
+    t.entity(cx + 7.5, K + AT_T2 + 1, cz + 29.5, npc("air_nomad"))
+    t.entity(cx - 6.5, K + AT_T1 + 1, cz + 41.5, npc("air_nomad"))
+    return t
+
+
+def at_temple(t: Template, cx: int, cz: int, P: int, rnd: random.Random):
+    """The temple on the summit (surface layer P), laid out round the summit centre (cx, cz); see at_peak."""
+    def at(dx, dz):
+        return cx + dx, cz + dz
+
+    def d0(dx, dz):
+        return (abs(dx) ** 4 + abs(dz) ** 4) ** 0.25
+
+    # paving: calcite with sandstone lines in the courtyard and on the walks, grass in the gardens
+    for dx in range(-18, 19):
+        for dz in range(-18, 19):
+            if d0(dx, dz) > 18:
+                continue
+            x, z = at(dx, dz)
+            garden = (dx <= -10 and -8 <= dz <= 7) or (abs(dx) >= 6 and 8 <= dz <= 15)
+            if garden:
+                continue
+            t.set(x, P, z, SSAND if (dx % 4 == 0 or dz % 4 == 0) else CALC)
+    for dz in range(5, 19):  # the walk from the gateway to the hall: orange and yellow
+        for dx in (-1, 0, 1):
+            x, z = at(dx, dz)
+            t.set(x, P, z, "minecraft:yellow_terracotta" if dx == 0 else "minecraft:orange_terracotta")
+    # the parapet round the platform's edge, posts with lanterns, open at the stairs
+    for dx in range(-19, 20):
+        for dz in range(-19, 20):
+            dd = d0(dx, dz)
+            if 17.0 < dd <= 18.0 and not (dz > 0 and abs(dx) <= 2):
+                x, z = at(dx, dz)
+                post = (dx + dz) % 7 == 0
+                t.set(x, P + 1, z, "minecraft:chiseled_sandstone" if post else "minecraft:sandstone_wall")
+                if post:
+                    t.set(x, P + 2, z, LANTERN)
+    # the gateway at the head of the stairs: two pillars, a lintel with a little teal roof, orange banners
+    for dx in (-3, 3):
+        x, z = at(dx, 17)
+        t.fill(x, P + 1, z, x, P + 6, z, CSAND)
+        t.set(x, P + 1, z, "minecraft:chiseled_sandstone")
+    for dx in range(-4, 5):
+        x, z = at(dx, 17)
+        t.set(x, P + 7, z, SSAND if abs(dx) < 4 else CSAND)
+        t.set(x, P + 8, z, stairs("warped", "south") if abs(dx) < 4 else stairs("warped", "east" if dx < 0 else "west"))
+    for dx in (-3, 3):
+        x, z = at(dx, 18)
+        t.set(x, P + 5, z, "minecraft:orange_wall_banner[facing=south]")
+    # ---- the prayer hall
+    hx0, hz0, hx1, hz1 = cx - 7, cz - 3, cx + 7, cz + 5
+    for x in range(hx0, hx1 + 1):
+        for z in range(hz0, hz1 + 1):
+            edge = x in (hx0, hx1) or z in (hz0, hz1)
+            t.set(x, P, z, SSAND if edge else (CALC if (x + z) % 2 else "minecraft:white_terracotta"))
+            for y in range(P + 1, P + 6):
+                if not edge:
+                    t.set(x, y, z, AIR)
+                    continue
+                k = (x - hx0) if z in (hz0, hz1) else (z - hz0)
+                post = (x in (hx0, hx1) and z in (hz0, hz1)) or k % 3 == 0
+                t.set(x, y, z, CSAND if post or y == P + 5 else (SSAND if y == P + 1 else CALC))
+            k = (x - hx0) if z in (hz0, hz1) else (z - hz0)
+            if edge and k % 3 == 2 and not (z == hz1 and abs(x - cx) <= 2):
+                t.fill(x, P + 2, z, x, P + 3, z, "minecraft:light_blue_stained_glass_pane")
+    t.fill(cx - 1, P + 1, hz1, cx + 1, P + 3, hz1, AIR)  # the doorway
+    curved_roof(t, hx0, hz0, hx1, hz1, P + 6, "warped", over=2, ceiling="minecraft:birch_planks")
+    for dz in range(-2, 5):  # inside: a carpet to the shrine, cushions, candles, lanterns, the shrine with the air sign
+        x, z = at(0, dz)
+        t.set(x, P + 1, z, "minecraft:orange_carpet")
+    for (dx, dz) in ((-3, 0), (3, 0), (-3, 3), (3, 3), (-5, 1), (5, 1)):
+        x, z = at(dx, dz)
+        t.set(x, P + 1, z, "minecraft:yellow_carpet")
+    t.set(cx - 1, P + 1, hz0 + 1, slab("smooth_sandstone", "top"))
+    t.set(cx + 1, P + 1, hz0 + 1, slab("smooth_sandstone", "top"))
+    t.set(cx - 1, P + 2, hz0 + 1, "minecraft:white_candle[candles=4,lit=true,waterlogged=false]")
+    t.set(cx + 1, P + 2, hz0 + 1, "minecraft:white_candle[candles=4,lit=true,waterlogged=false]")
+    for (a, b) in ((0, 0), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1), (2, -1), (2, 0)):
+        t.set(cx + a, P + 3 + b, hz0 + 1, "minecraft:orange_terracotta" if (a, b) != (0, 0) else "minecraft:yellow_terracotta")
+    for (dx, dz) in ((-4, 1), (4, 1), (-4, 4), (4, 4)):
+        t.set(cx + dx, P + 5, cz + dz, HANGING_LANTERN)
+    st, nbt = chest("chests/air_temple", "east")
+    t.set(hx0 + 1, P + 1, hz0 + 4, st, nbt)
+    t.set(hx0 + 1, P + 1, hz0 + 5, "minecraft:barrel[facing=up,open=false]")
+    # ---- the main tower behind the hall: a door from the hall, a floor halfway up, a ladder to the bell balcony
+    tx, tz = at(0, -9)
+    round_tower(t, tx, tz, P + 1, 5.5, 16, (0, 1), windows=(3, 10))
+    t.set(tx, P + 1, cz - 3, AIR)
+    t.set(tx, P + 2, cz - 3, AIR)
+    for (a, b) in disc(4.4):
+        t.set(tx + a, P + 8, tz + b, "minecraft:birch_planks")
+        t.set(tx + a, P + 16, tz + b, SSAND)
+    for y in range(P + 1, P + 17):
+        t.set(tx, y, tz - 4, "minecraft:ladder[facing=south,waterlogged=false]")
+    t.set(tx, P + 16, tz - 5, AIR)
+    t.set(tx, P + 17, tz - 5, AIR)
+    for (a, b) in disc(7.0):  # the balcony: full sandstone (the bells hang under it), a railing
+        d = math.hypot(a, b)
+        if 4.4 < d <= 7.0:
+            t.set(tx + a, P + 16, tz + b, SSAND if (a, b) != (0, -5) else AIR)
+            if d > 6.0:
+                t.set(tx + a, P + 17, tz + b, "minecraft:sandstone_wall")
+    t.set(tx, P + 16, tz - 5, "minecraft:ladder[facing=south,waterlogged=false]")
+    for (a, b) in ((6, 0), (-6, 0), (0, 6), (4, 4), (-4, 4), (4, -4), (-4, -4)):
+        t.set(tx + a, P + 15, tz + b, "minecraft:bell[attachment=ceiling,facing=north,powered=false]")
+    round_tower(t, tx, tz, P + 17, 3.6, 5, (0, 1), windows=(2,))
+    for (a, b) in disc(2.6):
+        t.set(tx + a, P + 16, tz + b, CALC)
+    cone_roof(t, tx, tz, P + 22, 5.6)
+    t.set(tx, P + 7, tz + 2, HANGING_LANTERN)
+    t.set(tx, P + 21, tz, HANGING_LANTERN)
+    t.set(tx + 2, P + 1, tz - 2, "minecraft:white_candle[candles=3,lit=true,waterlogged=false]")
+    t.set(tx - 2, P + 1, tz - 2, "minecraft:white_candle[candles=3,lit=true,waterlogged=false]")
+    # ---- the courtyard: the bell pavilion, garden beds with flowering trees
+    bx, bz = at(0, 11)
+    for (a, b) in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+        t.fill(bx + a, P + 1, bz + b, bx + a, P + 4, bz + b, "minecraft:stripped_birch_log[axis=y]")
+    curved_roof(t, bx - 2, bz - 2, bx + 2, bz + 2, P + 5, "warped", over=1, ceiling="minecraft:birch_planks")
+    t.set(bx, P + 4, bz, "minecraft:bell[attachment=ceiling,facing=south,powered=false]")
+    for (a, b) in disc(1.5):
+        t.set(bx + a, P, bz + b, "minecraft:yellow_terracotta" if (a + b) % 2 else "minecraft:orange_terracotta")
+    for sx in (-1, 1):
+        for (dz0, dz1) in ((8, 15),):
+            for dx in range(6, 9):
+                for dz in range(dz0, dz1 + 1):
+                    x, z = at(sx * dx, dz)
+                    t.set(x, P, z, "minecraft:grass_block[snowy=false]")
+                    t.set(x, P + 1, z, rnd.choice(("minecraft:allium", "minecraft:pink_tulip", "minecraft:oxeye_daisy", AIR)))
+            x, z = at(sx * 7, 11)
+            t.set(x, P + 1, z, AIR)
+            tree(t, x, P + 1, z, "azalea", 3, rnd)
+    # ---- the sky bison stable on the east side, open to the cliff
+    sx0, sz0, sx1, sz1 = cx + 10, cz - 8, cx + 16, cz + 7
+    for x in range(sx0, sx1 + 1):
+        for z in range(sz0, sz1 + 1):
+            t.set(x, P, z, "minecraft:spruce_planks" if x < sx1 else SSAND)
+            wall = x == sx0 or z in (sz0, sz1)
+            for y in range(P + 1, P + 6):
+                if wall and x < sx1:
+                    post = z in (sz0, sz1) and x == sx0 or (x == sx0 and (z - sz0) % 5 == 0)
+                    t.set(x, y, z, "minecraft:stripped_birch_log[axis=y]" if post else (CALC if y > P + 1 else SSAND))
+                elif x == sx1 and z in (sz0, sz1, sz0 + 5, sz0 + 10):
+                    t.set(x, y, z, "minecraft:stripped_birch_log[axis=y]")
+                else:
+                    t.set(x, y, z, AIR)
+    curved_roof(t, sx0, sz0, sx1, sz1, P + 6, "warped", over=1, ceiling="minecraft:birch_planks")
+    for z in range(sz0 + 1, sz1):
+        if (z - sz0) % 3 == 0:
+            t.set(sx0 + 1, P + 1, z, "minecraft:water_cauldron[level=3]")
+        elif (z - sz0) % 3 == 1:
+            t.set(sx0 + 1, P + 1, z, "minecraft:hay_block[axis=y]")
+            t.set(sx0 + 1, P + 2, z, "minecraft:hay_block[axis=y]" if z % 2 else AIR)
+        else:
+            t.set(sx0 + 2, P + 1, z, "minecraft:hay_block[axis=x]")
+    for z in range(sz0 + 2, sz1 - 1):
+        for x in range(sx0 + 3, sx1):
+            t.set(x, P + 1, z, "minecraft:orange_carpet" if (x + z) % 3 else "minecraft:yellow_carpet")
+    t.set(sx0 + 3, P + 5, cz, HANGING_LANTERN)
+    # ---- the orchard on the west side: fruit trees, a pond with lilies, flowers, stone lanterns
+    for dx in range(-16, -9):
+        for dz in range(-8, 8):
+            x, z = at(dx, dz)
+            if d0(dx, dz) > 17:
+                continue
+            t.set(x, P, z, "minecraft:grass_block[snowy=false]")
+    for (a, b) in disc(1.8):
+        x, z = at(-13 + a, 0 + b)
+        t.set(x, P - 1, z, "minecraft:clay")
+        t.set(x, P, z, "minecraft:water")
+    x, z = at(-13, 1)
+    t.set(x, P + 1, z, "minecraft:lily_pad")
+    for (dx, dz) in ((-14, -6), (-11, 5), (-15, 4), (-11, -5)):
+        x, z = at(dx, dz)
+        tree(t, x, P + 1, z, "azalea", 3, rnd)
+    for (dx, dz) in ((-10, -2), (-10, 3)):
+        x, z = at(dx, dz)
+        t.set(x, P + 1, z, "minecraft:sandstone_wall")
+        t.set(x, P + 2, z, LANTERN)
+    # ---- the corner towers, doors towards the centre
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            x, z = at(12 * sx, 12 * sz)
+            door = (-sx, 0)
+            round_tower(t, x, z, P + 1, 3.6, 9, door, windows=(4,))
+            cone_roof(t, x, z, P + 10, 4.6)
+            t.set(x, P + 1, z, LANTERN)
+    # the nomads in the temple
+    for (dx, dz) in ((-4, 8), (4, 14), (3, 1), (13, -2)):
+        x, z = at(dx, dz)
+        t.entity(x + 0.5, P + 1, z + 0.5, npc("air_nomad"))
+
+
+# =============================================================================================== air temple: the holy cave
+
+SANCT_STONE, SANCT_BRICKS, SANCT_TILES = "avatarbending:sanctuary_stone", "avatarbending:sanctuary_bricks", "avatarbending:sanctuary_tiles"
+
+
+def sanct_pillar(axis: str = "y") -> str:
+    return f"avatarbending:sanctuary_pillar[axis={axis}]"
+
+
+# the holy cave template (cave part): the sanctuary's room, its shell, the doors, the passage
+SC_W = 66
+SC_ROOM = (3, 62, 2, 18, 3, 62)  # interior x0, x1, y0, y1, z0, z1 (people stand on y 2; the chapels are a step up)
+SC_G = 24  # the cave part's ground layer
+SC_DOOR = (29, 2, 63)  # the left hinge (visitor's left; the doors face south, out to the passage)
+SC_SPIRAL = (33, 83)  # the centre of the spiral stair
+# each section: its corner of the room, the order of its statues, and its colours and materials
+SC_ELEMENTS = {
+    "air": dict(corner=(-1, -1), statues=("aang", "yangchen", "dawa", "lhamo"),
+                floor=(CALC, SSAND, "minecraft:yellow_terracotta"), pillar="minecraft:quartz_pillar[axis=y]", beam="minecraft:smooth_quartz",
+                glass="yellow", carpets=("yellow", "orange", "white"), banners=("orange", "yellow"), candle="yellow_candle",
+                light="minecraft:ochre_froglight", rail="minecraft:sandstone_wall", step="smooth_sandstone", top="minecraft:chiseled_sandstone"),
+    "water": dict(corner=(1, -1), statues=("korra", "kuruk", "siku", "taqqiq"),
+                  floor=("minecraft:prismarine_bricks", "minecraft:dark_prismarine", "minecraft:light_blue_terracotta"),
+                  pillar="minecraft:dark_prismarine", beam="minecraft:prismarine_bricks", glass="light_blue", carpets=("light_blue", "blue", "cyan"),
+                  banners=("blue", "light_blue"), candle="light_blue_candle", light="minecraft:sea_lantern", rail="minecraft:prismarine_wall",
+                  step="prismarine_brick", top="minecraft:prismarine_bricks"),
+    "earth": dict(corner=(1, 1), statues=("kyoshi", "salai", "bao_shan", "lan_yue"),
+                  floor=("minecraft:mossy_stone_bricks", "minecraft:polished_andesite", "minecraft:green_terracotta"),
+                  pillar="minecraft:mossy_stone_bricks", beam="minecraft:green_terracotta", glass="lime", carpets=("green", "lime", "brown"),
+                  banners=("green", "lime"), candle="green_candle", light="minecraft:verdant_froglight", rail="minecraft:mossy_stone_brick_wall",
+                  step="mossy_stone_brick", top="minecraft:chiseled_stone_bricks"),
+    "fire": dict(corner=(-1, 1), statues=("roku", "szeto", "hoshen", "ryuka"),
+                 floor=("minecraft:polished_blackstone_bricks", RNB, "minecraft:gilded_blackstone"), pillar="minecraft:polished_basalt[axis=y]",
+                 beam=RNB, glass="red", carpets=("red", "orange", "black"), banners=("red", "orange"), candle="red_candle",
+                 light="minecraft:shroomlight", rail="minecraft:polished_blackstone_brick_wall", step="polished_blackstone_brick",
+                 top="minecraft:chiseled_polished_blackstone"),
+}
+
+
+def sc_statue_spots(corner: tuple[int, int]) -> list[tuple[int, int, str]]:
+    """The four statue columns of the section in a corner of the room: two along the end wall and two along the side
+    wall, each looking away from its wall into the section. (x, z, facing)."""
+    x0, x1, _y0, _y1, z0, z1 = SC_ROOM
+    sx, sz = corner
+
+    def mx(x):
+        return x if sx < 0 else x0 + x1 - x
+
+    def mz(z):
+        return z if sz < 0 else z0 + z1 - z
+
+    along_end = "south" if sz < 0 else "north"
+    along_side = "east" if sx < 0 else "west"
+    return [(mx(12), mz(7), along_end), (mx(20), mz(7), along_end), (mx(7), mz(12), along_side), (mx(7), mz(20), along_side)]
+
+
+def sc_section(t: Template, name: str, rnd: random.Random):
+    """One section of the sanctuary in its corner: a floor raised a step in the element's stones, a colonnade with a
+    glass screen and banners parting it from the central aisles (open in the middle of each side), the four statues on
+    their daises with candles and a glowing window of the element's glass behind each, lanterns, and a feature in the
+    corner: wind bells (air), a pool with a sea lantern (water), a rock garden with a green crystal (earth), a great
+    brazier (fire)."""
+    e = SC_ELEMENTS[name]
+    x0, x1, y0, _y1, z0, z1 = SC_ROOM
+    sx, sz = e["corner"]
+    # the section's square and its two open sides (towards the aisles)
+    ax0, ax1 = (x0, 24) if sx < 0 else (41, x1)
+    az0, az1 = (z0, 24) if sz < 0 else (41, z1)
+    bx = 24 if sx < 0 else 41  # the colonnade's line along z
+    bz = 24 if sz < 0 else 41  # and along x
+    f1, f2, f3 = e["floor"]
+    for x in range(ax0, ax1 + 1):
+        for z in range(az0, az1 + 1):
+            ring = max(abs(x - (ax0 + ax1) / 2), abs(z - (az0 + az1) / 2))
+            s = f1
+            if (x + z) % 4 == 0:
+                s = f2
+            if ring in (4.5, 5.5) or (x - z) % 9 == 0 and ring < 8:
+                s = f3
+            t.set(x, y0, z, s)
+    # the colonnade: pillars to the ceiling, an architrave, a glass screen above it, a low rail between the pillars
+    for i in range(22):
+        for (x, z) in (((bx, az0 + i) if sz < 0 else (bx, az1 - i)), ((ax0 + i, bz) if sx < 0 else (ax1 - i, bz))):
+            k = i
+            opening = 7 <= k <= 14
+            pillar = k in (1, 6, 15, 20) or k == 21
+            if pillar:
+                t.fill(x, y0 + 1, z, x, 18, z, e["pillar"])
+                t.set(x, 13, z, e["top"])
+            else:
+                if not opening:
+                    t.set(x, y0 + 1, z, e["rail"])
+                t.set(x, 14, z, e["beam"])
+                for y in range(15, 19):
+                    t.set(x, y, z, f"minecraft:{e['glass']}_stained_glass_pane")
+    for k in range(7, 15):  # the step up into the section at each opening
+        x, z = ((bx + (1 if sx < 0 else -1)), (az0 + k if sz < 0 else az1 - k))
+        t.set(x, y0, z, stairs(e["step"], "west" if sx < 0 else "east"))
+        x, z = ((ax0 + k if sx < 0 else ax1 - k), (bz + (1 if sz < 0 else -1)))
+        t.set(x, y0, z, stairs(e["step"], "north" if sz < 0 else "south"))
+    # banners on the pillars beside the openings, on both faces
+    for k, col in ((6, e["banners"][0]), (15, e["banners"][1])):
+        px, pz = bx, (az0 + k if sz < 0 else az1 - k)
+        out = 1 if sx < 0 else -1
+        t.set(px + out, 12, pz, f"minecraft:{col}_wall_banner[facing={'east' if out > 0 else 'west'}]")
+        t.set(px - out, 12, pz, f"minecraft:{col}_wall_banner[facing={'west' if out > 0 else 'east'}]")
+        px, pz = (ax0 + k if sx < 0 else ax1 - k), bz
+        out = 1 if sz < 0 else -1
+        t.set(px, 12, pz + out, f"minecraft:{col}_wall_banner[facing={'south' if out > 0 else 'north'}]")
+        t.set(px, 12, pz - out, f"minecraft:{col}_wall_banner[facing={'north' if out > 0 else 'south'}]")
+    # the statues on their daises, candles on the corners, a glowing window behind each
+    for (x, z, facing), sid in zip(sc_statue_spots((sx, sz)), e["statues"]):
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                if abs(a) == 2 and abs(b) == 2:
+                    t.set(x + a, y0 + 1, z + b, e["top"])
+                elif abs(a) == 2 or abs(b) == 2:
+                    face = "east" if a == -2 else "west" if a == 2 else "south" if b == -2 else "north"
+                    t.set(x + a, y0 + 1, z + b, stairs(e["step"], face))
+                else:
+                    t.set(x + a, y0 + 1, z + b, e["top"] if (a, b) != (0, 0) else f2)
+        for (a, b) in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+            t.set(x + a, y0 + 2, z + b, f"minecraft:{e['candle']}[candles=4,lit=true,waterlogged=false]")
+        statue(t, x, y0 + 3, z, sid, facing, height=8)
+        fx, fz = FACING_VEC[facing]
+        wx, wz = x - 3 * fx, z - 3 * fz  # the window on the wall behind
+        bx2, bz2 = x - 4 * fx, z - 4 * fz
+        for k in (-1, 0, 1):
+            for y in range(y0 + 4, y0 + 9):
+                px, pz = (wx + k, wz) if fx == 0 else (wx, wz + k)
+                qx, qz = (bx2 + k, bz2) if fx == 0 else (bx2, bz2 + k)
+                t.set(qx, y, qz, e["light"])
+                t.set(px, y, pz, f"minecraft:{e['glass']}_stained_glass")
+    # lanterns hanging from the ceiling on wall posts (a hanging lantern holds on to them) over the section's open floor
+    for (a, b) in ((14, 14), (20, 14), (14, 20), (20, 20)):
+        x = a if sx < 0 else x0 + x1 - a
+        z = b if sz < 0 else z0 + z1 - b
+        t.set(x, 18, z, e["rail"])
+        t.set(x, 17, z, e["rail"])
+        t.set(x, 16, z, HANGING_LANTERN if name != "water" else SOUL_HANGING)
+    # carpets in the open floor: a ring of the element's colours
+    cxs, czs = (17 if sx < 0 else x0 + x1 - 17), (17 if sz < 0 else z0 + z1 - 17)
+    for (a, b) in disc(3.5):
+        d = math.hypot(a, b)
+        col = e["carpets"][0] if d > 2.5 else e["carpets"][1] if d > 1.2 else e["carpets"][2]
+        t.set(cxs + a, y0 + 1, czs + b, f"minecraft:{col}_carpet")
+    # the corner feature
+    fxc, fzc = (6 if sx < 0 else x0 + x1 - 6), (6 if sz < 0 else z0 + z1 - 6)
+    if name == "air":  # a round meditation stone under wind bells hanging from the ceiling
+        for (a, b) in disc(2.2):
+            t.set(fxc + a, y0 + 1, fzc + b, SSAND if math.hypot(a, b) > 1.2 else "minecraft:yellow_terracotta")
+        t.set(fxc, y0 + 2, fzc, "minecraft:orange_carpet")
+        for (a, b) in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+            t.set(fxc + a, y0 + 2, fzc + b, "minecraft:white_candle[candles=4,lit=true,waterlogged=false]")
+        for (a, b) in ((-1, -1), (1, 1), (1, -1), (-1, 1), (0, 0)):
+            t.set(fxc + a, 18, fzc + b, "minecraft:bell[attachment=ceiling,facing=north,powered=false]")
+    elif name == "water":  # a pool round a column with a sea lantern, lily pads
+        for (a, b) in disc(2.5):
+            d = math.hypot(a, b)
+            t.set(fxc + a, y0 + 1, fzc + b, "minecraft:prismarine_bricks" if d > 1.6 else "minecraft:water")
+        t.set(fxc, y0 + 1, fzc, "minecraft:sea_lantern")
+        t.set(fxc + 1, y0 + 2, fzc, "minecraft:lily_pad")
+        t.fill(fxc, y0 + 2, fzc, fxc, y0 + 4, fzc, "minecraft:dark_prismarine")
+        t.set(fxc, y0 + 5, fzc, "minecraft:sea_lantern")
+    elif name == "earth":  # a rock garden: boulders, moss, ferns and a green crystal
+        for (a, b) in disc(2.6):
+            t.set(fxc + a, y0 + 1, fzc + b, "minecraft:moss_block")
+        for (a, b, hgt) in ((0, 0, 3), (-1, 1, 2), (1, -1, 1), (1, 1, 1)):
+            t.fill(fxc + a, y0 + 2, fzc + b, fxc + a, y0 + 1 + hgt, fzc + b, "minecraft:tuff" if hgt > 1 else "minecraft:andesite")
+        t.set(fxc, y0 + 5, fzc, "minecraft:verdant_froglight")
+        for (a, b) in ((-2, 0), (2, 0), (0, 2), (-1, -2)):
+            t.set(fxc + a, y0 + 2, fzc + b, "minecraft:fern")
+    else:  # fire: a great brazier on a stepped base
+        for (a, b) in disc(2.4):
+            t.set(fxc + a, y0 + 1, fzc + b, "minecraft:polished_blackstone_bricks" if math.hypot(a, b) > 1.2 else GOLD)
+        for (a, b) in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)):
+            t.set(fxc + a, y0 + 2, fzc + b, "minecraft:polished_blackstone")
+            t.set(fxc + a, y0 + 3, fzc + b, CAMPFIRE)
+
+
+def at_cave() -> Template:
+    """The holy cave (a natural part, ground layer SC_G): a carved arch in a rock outcrop opens on a hall, a spiral
+    stair winds down round a pillar of glowing stones, a passage and a vestibule lead to the sanctuary doors, and
+    behind them the sanctuary of the Avatars: a 60 x 60 hall 17 high in a shell of unbreakable sanctuary stone two
+    blocks thick on every side (the doors are the only way in). Four sections in the room's corners (air north-west,
+    water north-east, earth south-east, fire south-west, the order of the Avatar cycle round the room) with four
+    statues each, joined by cross-shaped aisles round a centre dais. Lit everywhere (no dark floor for mobs)."""
+    rnd = random.Random(60)
+    W, D, H = SC_W, 101, SC_G + 13
+    t = Template(W, H, D)
+    x0, x1, y0, y1, z0, z1 = SC_ROOM
+    # ---- the shell: two blocks of sanctuary stone round the room, a skin of stone round that, rock up to the ground
+    for x in range(0, W):
+        for z in range(0, 66):
+            for y in range(0, SC_G):
+                inside = x0 <= x <= x1 and z0 <= z <= z1 and y0 <= y <= y1
+                if inside:
+                    t.set(x, y, z, AIR)
+                    continue
+                shell = x0 - 2 <= x <= x1 + 2 and z0 - 2 <= z <= z1 + 2 and y <= y1 + 2
+                if shell:
+                    if y < y0:
+                        s = SANCT_TILES if y == y0 - 1 else SANCT_STONE
+                    elif y > y1:
+                        s = SANCT_BRICKS if y == y1 + 1 else SANCT_STONE
+                    else:
+                        s = SANCT_BRICKS if (y - y0) % 6 else SANCT_STONE
+                    t.set(x, y, z, s)
+                else:
+                    # rock, topped with grass over dirt where the ground would show if the land falls away
+                    t.set(x, y, z, "minecraft:grass_block[snowy=false]" if y == SC_G - 1 else "minecraft:dirt" if y == SC_G - 2 else
+                          ("minecraft:stone" if rnd.random() < 0.8 else "minecraft:andesite"))
+    # the floor: sanctuary tiles in a pattern (the floor itself is the shell)
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            t.set(x, y0 - 1, z, SANCT_BRICKS if (x % 8 == 0 or z % 8 == 0) else SANCT_TILES)
+    # pilasters of sanctuary pillars along the walls, beams under the ceiling over the aisles
+    for i in range(x0, x1 + 1, 6):
+        for (x, z) in ((i, z0), (i, z1), (x0, i), (x1, i)):
+            if 25 <= i <= 40:
+                continue  # the aisles' ends stay plain (the doors are in the south one)
+            t.fill(x, y0, z, x, y1, z, sanct_pillar("y"))
+    for z in range(z0, z1 + 1):
+        for x in (25, 40):
+            t.set(x, y1, z, sanct_pillar("z"))
+    for x in range(x0, x1 + 1):
+        for zz in (25, 40):
+            t.set(x, y1, zz, sanct_pillar("x"))
+    # ---- the four sections
+    for name in SC_ELEMENTS:
+        sc_section(t, name, rnd)
+    # ---- the central aisles: a runner from the doors, lamp posts, lanterns on posts, the centre dais
+    for z in range(z0, z1 - 4):
+        for x in range(31, 35):
+            if 26 <= z <= 39:
+                continue
+            t.set(x, y0, z, "minecraft:white_carpet" if x in (32, 33) else "minecraft:light_gray_carpet")
+    for x in range(x0, x1 + 1):
+        if 26 <= x <= 39:
+            continue
+        for z in range(31, 35):
+            t.set(x, y0, z, "minecraft:white_carpet" if z in (32, 33) else "minecraft:light_gray_carpet")
+    for k in (6, 14, 22, 43, 51, 59):
+        for (x, z) in ((26, k), (39, k), (k, 26), (k, 39)):
+            if z >= 57 and 28 <= x <= 37:
+                continue
+            t.set(x, y0, z, sanct_pillar("y"))
+            t.set(x, y0 + 1, z, "minecraft:chiseled_quartz_block")
+            t.set(x, y0 + 2, z, LANTERN)
+    for k in (10, 18, 47, 55):
+        for (x, z) in ((28, k), (37, k), (k, 28), (k, 37)):
+            t.set(x, y1, z, "minecraft:diorite_wall")
+            t.set(x, y1 - 1, z, "minecraft:diorite_wall")
+            t.set(x, y1 - 2, z, HANGING_LANTERN)
+    ccx, ccz = 32.5, 32.5  # the centre dais: the four colours in the four directions of their sections
+    quarter = {(-1, -1): SC_ELEMENTS["air"], (1, -1): SC_ELEMENTS["water"], (1, 1): SC_ELEMENTS["earth"], (-1, 1): SC_ELEMENTS["fire"]}
+    for x in range(25, 41):
+        for z in range(25, 41):
+            d = math.hypot(x - ccx, z - ccz)
+            if d > 6.6:
+                continue
+            q = quarter[(1 if x > ccx else -1, 1 if z > ccz else -1)]
+            if d > 5.6:
+                face = ("east" if x < ccx else "west") if abs(x - ccx) >= abs(z - ccz) else ("south" if z < ccz else "north")
+                t.set(x, y0, z, stairs("quartz", face))
+            else:
+                t.set(x, y0, z, q["floor"][2] if d > 4.2 else (q["floor"][0] if d > 2 else "minecraft:chiseled_quartz_block"))
+    for x in (32, 33):
+        for z in (32, 33):
+            t.fill(x, y0 + 1, z, x, y0 + 3, z, sanct_pillar("y"))
+            t.set(x, y0 + 4, z, "minecraft:pearlescent_froglight")
+    for x in (31, 34):
+        for z in (31, 34):
+            t.set(x, y0 + 1, z, "minecraft:white_candle[candles=4,lit=true,waterlogged=false]")
+    for y in range(y1 - 5, y1 + 1):  # a chandelier over the dais
+        t.set(32, y, 32, "minecraft:diorite_wall")
+    t.set(32, y1 - 6, 32, "minecraft:pearlescent_froglight")
+    for (a, b) in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        t.set(32 + a, y1 - 6, 32 + b, "minecraft:end_rod[facing=up]")
+    # ---- the doors in the south wall, framed in sanctuary pillars; their swing stays clear
+    lx, ly, lz = SC_DOOR
+    for x in range(lx, lx + 8):  # the opening through both layers of the wall
+        for y in range(ly, ly + 12):
+            t.set(x, y, lz + 1, AIR)
+    sanctuary_doorway(t, lx, ly, lz, "south")
+    for x in (lx - 1, lx + 8):
+        for z in (lz, lz + 1):
+            t.fill(x, ly, z, x, ly + 12, z, sanct_pillar("y"))
+    for x in range(lx - 1, lx + 9):
+        t.set(x, ly + 12, lz, sanct_pillar("x"))
+        t.set(x, ly + 12, lz + 1, sanct_pillar("x"))
+    for x in (lx - 1, lx + 8):  # inside: pillars beside the doors, clear of the leaves' swing
+        t.fill(x, ly, lz - 1, x, ly + 13, lz - 1, sanct_pillar("y"))
+    for x in range(lx - 1, lx + 9):
+        t.set(x, ly + 13, lz - 1, sanct_pillar("x"))
+    # outside: a frame of sanctuary stone round the portal, a lintel with a carved sign of the four elements
+    fz = lz + 2
+    for x in range(lx - 2, lx + 10):
+        for y in range(ly, ly + 15):
+            if lx <= x <= lx + 7 and y < ly + 12:
+                t.set(x, y, fz, AIR)
+            elif x in (lx - 2, lx - 1, lx + 8, lx + 9) or y >= ly + 12:
+                t.set(x, y, fz, sanct_pillar("y") if x in (lx - 1, lx + 8) and y < ly + 12 else SANCT_BRICKS)
+    for (x, s) in ((lx + 2, "minecraft:ochre_froglight"), (lx + 3, "minecraft:sea_lantern"), (lx + 4, "minecraft:verdant_froglight"),
+                   (lx + 5, "minecraft:shroomlight")):
+        t.set(x, ly + 13, fz, s)
+    # ---- the vestibule before the doors: a tall carved hall of stone brick with braziers
+    vx0, vx1, vz0, vz1 = 23, 42, fz + 1, fz + 7
+    for x in range(vx0 - 1, vx1 + 2):
+        for z in range(vz0, vz1 + 2):
+            for y in range(0, 19):
+                edge = x in (vx0 - 1, vx1 + 1) or z == vz1 + 1 or y in (0, 18)
+                if edge:
+                    t.set(x, y, z, "minecraft:stone_bricks" if rnd.random() < 0.85 else "minecraft:mossy_stone_bricks")
+                elif y == 1:
+                    t.set(x, y, z, "minecraft:polished_andesite" if (x + z) % 3 else CALC)
+                else:
+                    t.set(x, y, z, AIR)
+    for x in (vx0, vx1):
+        for z in (vz0 + 1, vz1 - 1):
+            t.set(x, 2, z, "minecraft:polished_blackstone")
+            t.set(x, 3, z, "minecraft:soul_campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]")
+    for x in range(vx0, vx1 + 1, 4):
+        t.set(x, 17, vz0 + 3, "minecraft:stone_brick_wall")
+        t.set(x, 16, vz0 + 3, HANGING_LANTERN)
+    for (x, col) in ((vx0 + 1, "white"), (vx0 + 3, "blue"), (vx1 - 3, "green"), (vx1 - 1, "red")):
+        t.set(x, 10, vz1, f"minecraft:{col}_wall_banner[facing=north]")
+    # ---- the passage from the vestibule to the foot of the spiral stair
+    sxc, szc = SC_SPIRAL
+    for z in range(vz1 + 1, szc - 4):
+        for x in range(sxc - 3, sxc + 3):
+            for y in range(0, 7):
+                edge = x in (sxc - 3, sxc + 2) or y in (0, 6)
+                t.set(x, y, z, ("minecraft:stone_bricks" if y else "minecraft:stone") if edge else
+                      ("minecraft:polished_andesite" if y == 1 else AIR))
+        if z % 3 == 0:
+            t.set(sxc - 2, 5, z, LANTERN.replace("hanging=false", "hanging=true"))
+    # ---- the spiral stair: two blocks wide round a pillar, a flight of five on each side, landings in the corners
+    top = SC_G
+    for a in range(-5, 6):
+        for b in range(-5, 6):
+            x, z = sxc + a, szc + b
+            for y in range(0, top + 6):
+                if max(abs(a), abs(b)) == 5:
+                    t.set(x, y, z, "minecraft:stone_bricks" if rnd.random() < 0.8 else "minecraft:cracked_stone_bricks")
+                elif max(abs(a), abs(b)) <= 2:
+                    glow = (a, b) in ((0, -2), (2, 0), (0, 2), (-2, 0)) and y % 5 == 3
+                    t.set(x, y, z, "minecraft:shroomlight" if glow else ("minecraft:chiseled_stone_bricks" if y % 5 == 0 else "minecraft:stone_bricks"))
+                else:
+                    t.set(x, y, z, "minecraft:stone")
+    # the path round the ring, clockwise seen from above: the foot on the north side (where the passage comes in),
+    # then a flight of five up each side and a landing in each corner, until the top (the ground layer)
+    side = {"east": [(4, k) for k in range(-2, 3)], "south": [(-k, 4) for k in range(-2, 3)],
+            "west": [(-4, -k) for k in range(-2, 3)], "north": [(k, -4) for k in range(-2, 3)]}
+    inner = {"east": [(3, k) for k in range(-2, 3)], "south": [(-k, 3) for k in range(-2, 3)],
+             "west": [(-3, -k) for k in range(-2, 3)], "north": [(k, -3) for k in range(-2, 3)]}
+    climb = {"east": "south", "south": "west", "west": "north", "north": "east"}  # each side's stairs rise this way
+    corner_after = {"east": [(3, 3), (4, 3), (3, 4), (4, 4)], "south": [(-3, 3), (-4, 3), (-3, 4), (-4, 4)],
+                    "west": [(-3, -3), (-4, -3), (-3, -4), (-4, -4)], "north": [(3, -3), (4, -3), (3, -4), (4, -4)]}
+    floor = 1
+    steps = [(side["north"] + inner["north"] + corner_after["north"], floor, None)]
+    for travel in ("east", "south", "west", "north", "east"):
+        for i in range(5):
+            if floor < top:
+                floor += 1
+                steps.append(([side[travel][i], inner[travel][i]], floor, climb[travel]))
+            else:
+                steps.append(([side[travel][i], inner[travel][i]], floor, None))
+        steps.append((corner_after[travel], floor, None))
+    assert floor == top, floor
+    for (cells, fy, facing) in steps:
+        for (a, b) in cells:
+            x, z = sxc + a, szc + b
+            t.set(x, fy, z, stairs("stone_brick", facing) if facing else "minecraft:polished_andesite")
+            for y in range(fy + 1, fy + 5):
+                t.set(x, y, z, AIR)
+    for x in range(sxc - 2, sxc + 2):  # the passage comes in through the shaft's north wall
+        t.set(x, 1, szc - 5, "minecraft:polished_andesite")
+        for y in range(2, 6):
+            t.set(x, y, szc - 5, AIR)
+    # the way out at the top: south through the wall from the south-east corner, into the entrance hall
+    for x in (sxc + 3, sxc + 4):
+        for z in range(szc + 5, szc + 7):
+            t.set(x, top, z, "minecraft:polished_andesite")
+            for y in range(top + 1, top + 5):
+                t.set(x, y, z, AIR)
+    # ---- the outcrop: a knoll of rock round the top of the stair and the entrance hall, the arch in its south face
+    ox, oz = sxc + 2, szc + 7
+    for x in range(10, 56):
+        for z in range(70, D):
+            dd = math.hypot((x - ox) / 1.25, z - oz)
+            hgt = int(13 - dd * 0.55 + 0.8 * math.sin(x * 0.7) * math.cos(z * 0.5))
+            if z > D - 6:
+                continue  # the forecourt
+            if hgt <= 0:
+                continue
+            for y in range(SC_G - 2, SC_G + hgt + 1):
+                if t.get(x, y, z) in (None, "minecraft:stone"):
+                    t.set(x, y, z, rnd.choice(("minecraft:stone", "minecraft:stone", "minecraft:andesite", "minecraft:tuff")))
+            if hgt <= 3 and rnd.random() < 0.6:
+                t.set(x, SC_G + hgt, z, "minecraft:grass_block[snowy=false]")
+    # the entrance hall: carved, candles, then the arch
+    ex0, ex1, ez0, ez1 = sxc + 1, sxc + 6, szc + 7, D - 7
+    for x in range(ex0 - 1, ex1 + 2):
+        for z in range(ez0, ez1 + 1):
+            for y in range(SC_G, SC_G + 7):
+                edge = x in (ex0 - 1, ex1 + 1) or y in (SC_G, SC_G + 6)
+                if edge:
+                    t.set(x, y, z, "minecraft:stone_bricks" if y > SC_G else "minecraft:polished_andesite")
+                else:
+                    t.set(x, y, z, AIR)
+    for z in range(ez0 + 1, ez1, 3):
+        t.set(ex0, SC_G + 1, z, "minecraft:white_candle[candles=3,lit=true,waterlogged=false]")
+        t.set(ex1, SC_G + 1, z, "minecraft:white_candle[candles=3,lit=true,waterlogged=false]")
+        t.set(ex0 + 2, SC_G + 5, z, HANGING_LANTERN)
+    az = ez1 + 1  # the arch's face
+    acx = (ex0 + ex1) // 2
+    for x in range(acx - 5, acx + 7):
+        for y in range(SC_G, SC_G + 10):
+            dx_ = x - acx - 0.5
+            opening = abs(dx_) <= 2.5 and (y <= SC_G + 4 or (y == SC_G + 5 and abs(dx_) <= 1.5))
+            if y == SC_G:
+                t.set(x, y, az, "minecraft:polished_andesite")
+            elif opening:
+                t.set(x, y, az, AIR)
+            elif abs(dx_) <= 4.5 and y <= SC_G + 7:
+                t.set(x, y, az, "minecraft:chiseled_stone_bricks" if abs(dx_) in (3.5,) or y == SC_G + 7 else "minecraft:stone_bricks")
+    for x in (acx - 2, acx + 3):
+        t.set(x, SC_G + 5, az, stairs("stone_brick", "east" if x < acx else "west", "top"))
+    t.set(acx, SC_G + 6, az, "minecraft:ochre_froglight")
+    t.set(acx + 1, SC_G + 6, az, "minecraft:ochre_froglight")
+    # the forecourt: paving, lanterns on posts either side of the arch, the mountain cut back above it
+    for x in range(acx - 6, acx + 8):
+        for z in range(az + 1, D):
+            t.set(x, SC_G, z, "minecraft:stone_bricks" if (x + z) % 4 else "minecraft:polished_andesite")
+            for y in range(SC_G + 1, SC_G + 7):
+                t.set(x, y, z, AIR)
+    for x in (acx - 4, acx + 5):
+        lamp_post(t, x, SC_G + 1, az + 2, "minecraft:stone_brick_wall")
+    return t
+
+
+def check_sanctuary(t: Template):
+    """The sanctuary is sealed: every block next to the room's air is sanctuary stone, a statue or barrier, a door or
+    door barrier, or decoration standing inside the room; the shell is two thick all round; the room is lit."""
+    x0, x1, y0, y1, z0, z1 = SC_ROOM
+    sealed = (SANCT_STONE, SANCT_BRICKS, SANCT_TILES, "avatarbending:sanctuary_pillar", "avatarbending:sanctuary_door", "avatarbending:door_barrier")
+    for x in range(x0 - 2, x1 + 3):
+        for z in range(z0 - 2, z1 + 3):
+            for y in range(y0 - 2, y1 + 3):
+                if x0 <= x <= x1 and z0 <= z <= z1 and y0 <= y <= y1:
+                    continue
+                s = t.get(x, y, z) or AIR
+                in_door = SC_DOOR[0] <= x <= SC_DOOR[0] + 7 and SC_DOOR[1] <= y <= SC_DOOR[1] + 11 and z in (SC_DOOR[2], SC_DOOR[2] + 1)
+                if in_door:
+                    want = "door" if z == SC_DOOR[2] else "open"
+                    if want == "door":
+                        assert _name(s) in ("avatarbending:sanctuary_door", "avatarbending:door_barrier"), (x, y, z, s)
+                    continue
+                assert _name(s) in sealed, f"the sanctuary's shell has {s} at {(x, y, z)}"
+    statues = [(p, n["Statue"]) for p, (s, n) in t.blocks.items() if s.startswith("avatarbending:statue[")]
+    pedestals = [p for p, (s, n) in t.blocks.items() if s.startswith("avatarbending:statue_pedestal")]
+    assert len(statues) == 16 and len(pedestals) == 16, (len(statues), len(pedestals))
+    dark = check_lit(t, x0, y0, z0, x1, y1, z1)
+    assert not dark, f"dark floor in the sanctuary: {dark[:8]} ({len(dark)})"
+    return statues
+
+
+LIGHT = {"minecraft:lantern": 15, "minecraft:soul_lantern": 10, "minecraft:sea_lantern": 15, "minecraft:glowstone": 15,
+         "minecraft:shroomlight": 15, "minecraft:ochre_froglight": 15, "minecraft:verdant_froglight": 15, "minecraft:pearlescent_froglight": 15,
+         "minecraft:campfire": 15, "minecraft:soul_campfire": 10, "minecraft:end_rod": 14, "minecraft:torch": 14, "minecraft:wall_torch": 14,
+         "minecraft:lava": 15, "minecraft:magma_block": 3, "minecraft:jack_o_lantern": 15}
+
+
+def check_lit(t: Template, x0, y0, z0, x1, y1, z1) -> list:
+    """Block light in a box (full opaque blocks stop it, everything else lets it through, sources outside the box are
+    ignored): every air cell standing on a full block must have some light, or mobs could spawn there."""
+    def emission(s):
+        n = _name(s)
+        if n.endswith("candle"):
+            props = dict(kv.split("=") for kv in s.split("[", 1)[1].rstrip("]").split(",")) if "[" in s else {}
+            return 3 * int(props.get("candles", "1")) if props.get("lit") == "true" else 0
+        return LIGHT.get(n, 0)
+
+    def opaque(s):
+        return s not in (None, AIR) and _is_full(s) and "glass" not in s and "barrier" not in s and "leaves" not in s and "ice" not in s
+
+    level: dict = {}
+    queue = []
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            for z in range(z0, z1 + 1):
+                em = emission(t.get(x, y, z) or AIR)
+                if em:
+                    level[(x, y, z)] = em
+                    queue.append((x, y, z))
+    i = 0
+    while i < len(queue):
+        x, y, z = queue[i]
+        i += 1
+        lv = level[(x, y, z)] - 1
+        if lv <= 0:
+            continue
+        for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            p = (x + dx, y + dy, z + dz)
+            if not (x0 <= p[0] <= x1 and y0 <= p[1] <= y1 and z0 <= p[2] <= z1):
+                continue
+            if opaque(t.get(*p)) or level.get(p, 0) >= lv:
+                continue
+            level[p] = lv
+            queue.append(p)
+    dark = []
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            for z in range(z0, z1 + 1):
+                if (t.get(x, y, z) or AIR) == AIR and opaque(t.get(x, y - 1, z) or (SANCT_TILES if y == y0 else None)) and level.get((x, y, z), 0) < 1:
+                    dark.append((x, y, z))
+    return dark
+
+
+def at_gate() -> Template:
+    """The gateway at the foot of the grand staircase (a building part, ground layer 1): a paved square with a gate of
+    two pale pillars under a little teal roof, orange banners, lantern posts. Being a building, it also keeps the air
+    temple off ground too steep for it (its max_slope)."""
+    g = 1
+    t = Template(11, 12, 7)
+    for x in range(11):
+        for z in range(7):
+            edge = x in (0, 10) or z in (0, 6)
+            t.set(x, g - 1, z, CSAND)
+            t.set(x, g, z, CSAND if edge else (CALC if (x + z) % 2 else SSAND))
+    for z in range(7):
+        t.set(5, g, z, "minecraft:yellow_terracotta")
+        t.set(4, g, z, "minecraft:orange_terracotta")
+        t.set(6, g, z, "minecraft:orange_terracotta")
+    for x in (2, 8):
+        t.set(x, g + 1, 3, "minecraft:chiseled_sandstone")
+        t.fill(x, g + 2, 3, x, g + 6, 3, CSAND)
+        t.set(x, g + 5, 2, "minecraft:orange_wall_banner[facing=north]")
+        t.set(x, g + 5, 4, "minecraft:yellow_wall_banner[facing=south]")
+    for x in range(1, 10):
+        t.set(x, g + 7, 3, SSAND)
+        t.set(x, g + 8, 3, WARPED if 2 <= x <= 8 else stairs("warped", "east" if x == 1 else "west"))
+        t.set(x, g + 7, 2, stairs("warped", "south", "top") if 2 <= x <= 8 else AIR)
+        t.set(x, g + 7, 4, stairs("warped", "north", "top") if 2 <= x <= 8 else AIR)
+    for x in (2, 8):
+        t.set(x, g + 7, 2, stairs("warped", "north"))
+        t.set(x, g + 7, 4, stairs("warped", "south"))
+    t.set(5, g + 9, 3, GOLD)
+    for (x, z) in ((0, 0), (10, 0), (0, 6), (10, 6)):
+        t.set(x, g + 1, z, "minecraft:sandstone_wall")
+        t.set(x, g + 2, z, LANTERN)
+    return t
+
+
+def at_path(parts: list[Part], templates: dict[str, Template]) -> Template:
+    """The path from the gateway down to the holy cave's forecourt (a ground part), kept off the other parts."""
+    S = 41
+    c = S // 2
+    t = Template(S, 4, S)
+    taken: set = set()
+    for p in parts:
+        taken |= p.columns(templates[p.template]) if p.mode != "ground" else set()
+    rnd = random.Random(49)
+    gate = next(p for p in parts if p.template == "gate")
+    z0 = gate.z + templates["gate"].size[2] // 2 + 1
+    cave = next(p for p in parts if p.template == "cave")
+    z1 = min(z for (_x, z) in cave.columns(templates["cave"])) - 1
+    for z in range(z0, z1 + 1):
+        f = (z - z0) / max(1, z1 - z0)
+        xm = int(round(3 * math.sin(f * math.pi * 1.5)))
+        for x in range(xm - 1, xm + 2):
+            if (x, z) in taken:
+                continue
+            t.set(x + c, 0, z + c, "minecraft:gravel" if rnd.random() < 0.35 else ("minecraft:cobblestone" if rnd.random() < 0.5 else CSAND))
+        if (z - z0) % 5 == 2:
+            side = 2 if (z - z0) % 10 == 2 else -2
+            x = xm + side
+            if (x, z) not in taken:
+                t.set(x + c, 0, z + c, CSAND)
+                t.set(x + c, 1, z + c, "minecraft:sandstone_wall")
+                t.set(x + c, 2, z + c, LANTERN)
+    return t
+
+
+def air_temple():
+    templates = {"peak": at_peak(), "cave": at_cave(), "gate": at_gate()}
+    parts = [
+        Part("peak", 0, -60, mode="natural", ground=AT_K, fill="minecraft:stone"),
+        Part("cave", 3, 58, "180", mode="natural", ground=SC_G, fill="minecraft:stone"),  # the arch faces the peak
+        Part("gate", 0, -12, ground=1, blend=4, max_slope=8),
+    ]
+    templates["path"] = at_path(parts, templates)
+    parts.append(Part("path", 0, 0, mode="ground", ground=0))
+    return templates, parts, 16, {}
+
+
 # =============================================================================================== fire nation wreck
 
 FN_L, FN_B, FN_DECK = 46.0, 5.5, 8.0  # length, half beam, deck height of the ship (ship coordinates u, v, w)
@@ -2825,7 +3884,7 @@ def fn_wreck_template() -> Template:
         placed["treasure"].append(put(stern, 4.5, v, 4.2, st, nbt))
     put(stern, 3.5, 0.0, 4.2, "minecraft:barrel[facing=up,open=false]")
     put(stern, 6.5, -2.5, 4.2, "minecraft:gilded_blackstone")
-    # the engine room: a boiler of iron, furnaces, cauldrons, chains
+    # the engine room: a boiler of iron, furnaces, cauldrons, an anvil
     for (u, v) in ((12.5, -1.0), (12.5, 0.0), (12.5, 1.0), (13.5, -1.0), (13.5, 0.0), (13.5, 1.0)):
         put(stern, u, v, 4.2, "minecraft:iron_block")
     for (u, v) in ((15.5, -2.5), (16.5, -2.5), (15.5, 2.5)):
@@ -2848,18 +3907,18 @@ def fn_wreck_template() -> Template:
     put(bow, 34.5, 2.5, 4.2, "minecraft:barrel[facing=up,open=false]")
     put(bow, 35.0, -2.5, 4.2, "minecraft:red_wool")
     put(bow, 36.0, -2.5, 4.2, "minecraft:red_wool")
-    # the anchor hanging off the bow by its chain, an anvil for the fluke
+    # the anchor hanging off the bow by a rope of iron bars, an anvil for the fluke
     ax, az, ay = bow.to_world((41.0, 3.2, 6.0))
     x, z = int(math.floor(ax + ox)), int(math.floor(az + oz))
     top = int(math.floor(ay + oy))
     for y in range(3, top + 1):
-        t.set(x, y, z + 1, "minecraft:chain[axis=y,waterlogged=false]")
+        t.set(x, y, z + 1, "minecraft:iron_bars")
     t.set(x, 3, z + 1, "minecraft:anvil[facing=east]")
     # debris between the halves on the sea floor (layer 3 is the floor's top block)
     for _ in range(26):
         x, z = rnd.randint(28, 36), rnd.randint(5, 21)
         if t.get(x, 3, z) is None and t.get(x, 4, z) is None:
-            s = rnd.choice((PB, "minecraft:blackstone", "minecraft:chain[axis=x,waterlogged=false]", "minecraft:iron_bars", PBB,
+            s = rnd.choice((PB, "minecraft:blackstone", "minecraft:iron_bars", PBB,
                             "minecraft:cracked_polished_blackstone_bricks", "minecraft:barrel[facing=up,open=false]"))
             t.set(x, 3 if rnd.random() < 0.5 else 4, z, s)
     t.meta = placed  # for the checks and the report
@@ -2890,6 +3949,8 @@ STRUCTURES = {
     "northern_water_tribe": (northern_water_tribe, ["minecraft:ice_spikes", "minecraft:snowy_plains", "minecraft:snowy_taiga"], 40, 14, 7731202),
     "hamas_village": (hamas_village, ["minecraft:swamp", "minecraft:plains", "minecraft:taiga"], 36, 12, 7731203),
     "irohs_tea_camp": (irohs_tea_camp, ["minecraft:cherry_grove"], 24, 8, 7731204),
+    "air_temple": (air_temple, ["minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "minecraft:windswept_forest",
+                                "minecraft:stony_peaks", "minecraft:jagged_peaks", "minecraft:meadow", "minecraft:grove"], 48, 18, 7731205),
     "kyoshi_island": (kyoshi_island, ["minecraft:ocean", "minecraft:lukewarm_ocean", "minecraft:warm_ocean", "minecraft:deep_lukewarm_ocean",
                                       "minecraft:deep_ocean"], 56, 20, 7731206),
     "fn_wreck": (fn_wreck, ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
@@ -2906,6 +3967,8 @@ STRUCTURE_TAGS = {
     "northern_water_tribe": ["northern_water_tribe"],
     "hamas_village": ["hamas_village"],
     "irohs_tea_camp": ["irohs_tea_camp"],
+    "air_temple": ["air_temple"],
+    "kyoshi_island": ["kyoshi_island"],
 }
 
 
@@ -2933,6 +3996,7 @@ def build() -> tuple[dict[str, Template], dict[str, dict]]:
     check_sun_shaft(templates["fire_temple_roku/temple_roku"])
     check_roku(templates["fire_temple_roku/temple_roku"])
     check_wreck(templates["fn_wreck/wreck"])
+    check_sanctuary(templates["air_temple/cave"])
     templates["spirit_island"] = spirit_island()
     return templates, structures
 
@@ -2998,6 +4062,30 @@ def pool(rolls, entries, conditions=None) -> dict:
     return p
 
 
+# the wreck's treasure maps: (structure tag, map decoration, the map's name)
+TREASURE_MAPS = [
+    ("hamas_village", "minecraft:red_x", "Map to a village of the swamps and plains"),
+    ("irohs_tea_camp", "minecraft:red_x", "Map to a tea camp in the cherry groves"),
+    ("air_temple", "minecraft:target_x", "Map to an Air Temple"),
+    ("kyoshi_island", "minecraft:target_x", "Map to Kyoshi Island"),
+    ("northern_water_tribe", "minecraft:target_x", "Map to the Northern Water Tribe"),
+    ("fire_temple", "minecraft:target_x", "Map to a Fire Temple"),
+]
+
+
+def treasure_map(dest: tuple[str, str, str]) -> dict:
+    """An empty map that the vanilla exploration_map function turns into a map to the nearest structure in the tag
+    avatarbending:<tag> (the destination is a plain tag id: the function reads it without a '#'). Searched up to 100
+    chunks away, unexplored chunks included; named through a translation key with an English fallback."""
+    tag, decoration, name = dest
+    return {"type": "minecraft:item", "name": "minecraft:map", "weight": 1, "functions": [
+        {"function": "minecraft:exploration_map", "destination": f"avatarbending:{tag}", "decoration": decoration, "zoom": 2,
+         "search_radius": 100, "skip_existing_chunks": False},
+        {"function": "minecraft:set_name", "target": "item_name",
+         "name": {"translate": f"item.avatarbending.treasure_map.{tag}", "fallback": name}},
+    ]}
+
+
 def loot_tables():
     """Chest loot of the structures. The scrolls: Hama's chest always holds the bloodbending scroll; Iroh's tea camp
     chest holds no scroll (Iroh himself gives the lightning scroll, one per Iroh), and the firebending scroll is not in
@@ -3017,6 +4105,26 @@ def loot_tables():
             pool((3, 5), [item("minecraft:sweet_berries", 5, (2, 6)), item("minecraft:cookie", 4, (2, 5)), item("minecraft:honey_bottle", 3),
                           item("minecraft:glass_bottle", 4, (1, 3)), item("minecraft:bread", 4, (1, 3)), item("minecraft:pink_petals", 4, (1, 4)),
                           item("minecraft:cherry_sapling", 2), item("minecraft:flower_pot", 2), item("minecraft:sugar", 4, (1, 4))])],
+        "air_temple": [
+            pool((3, 6), [item("minecraft:pumpkin_pie", 5, (1, 3)), item("minecraft:apple", 6, (2, 5)), item("minecraft:sweet_berries", 4, (2, 6)),
+                          item("minecraft:string", 4, (2, 5)), item("minecraft:feather", 5, (2, 6)), item("minecraft:candle", 4, (1, 3)),
+                          item("minecraft:orange_candle", 3, (1, 2)), item("minecraft:yellow_candle", 3, (1, 2)), item("minecraft:paper", 4, (2, 6)),
+                          item("minecraft:bread", 3, (1, 3)), item("minecraft:honey_bottle", 2), item("minecraft:gold_nugget", 3, (2, 6)),
+                          item("minecraft:gold_ingot", 1)])],
+        "kyoshi_island": [
+            pool((3, 6), [item("minecraft:cod", 6, (2, 5)), item("minecraft:salmon", 5, (1, 4)), item("minecraft:cooked_cod", 4, (1, 3)),
+                          item("minecraft:wheat", 5, (3, 8)), item("minecraft:bread", 4, (1, 3)), item("minecraft:dried_kelp", 4, (2, 6)),
+                          item("minecraft:iron_ingot", 4, (1, 3)), item("minecraft:leather", 4, (1, 3)), item("minecraft:green_dye", 3, (1, 3)),
+                          item("minecraft:lantern", 2), item("minecraft:gold_ingot", 2, (1, 2)), item("minecraft:gold_nugget", 3, (2, 6))])],
+        "fn_wreck": [
+            pool((3, 6), [item("minecraft:iron_ingot", 5, (1, 4)), item("minecraft:iron_nugget", 5, (3, 9)), item("minecraft:coal", 6, (2, 8)),
+                          item("minecraft:gunpowder", 4, (1, 4)), item("minecraft:iron_bars", 3, (2, 5)), item("minecraft:red_dye", 4, (2, 5)),
+                          item("minecraft:rotten_flesh", 4, (1, 4)), item("minecraft:charcoal", 3, (1, 4)), item("minecraft:fire_charge", 2, (1, 2)),
+                          item("minecraft:flint_and_steel", 1)])],
+        "fn_wreck_treasure": [
+            pool((3, 5), [item("minecraft:gold_ingot", 6, (2, 6)), item("minecraft:gold_nugget", 5, (4, 12)), item("minecraft:emerald", 5, (1, 4)),
+                          item("minecraft:diamond", 2, (1, 2)), item("minecraft:iron_ingot", 4, (2, 5)), item("minecraft:red_dye", 2, (2, 4))]),
+            pool((1, 2), [treasure_map(dest) for dest in TREASURE_MAPS])],
     }
     for name, pools in tables.items():
         write_json(DATA / f"loot_table/chests/{name}.json",

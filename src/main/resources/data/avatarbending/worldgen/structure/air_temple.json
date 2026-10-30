@@ -1,0 +1,46 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/air_temple",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 16,
+  "parts": [
+    {
+      "template": "avatarbending:air_temple/peak",
+      "x": 0,
+      "z": -60,
+      "rotation": "none",
+      "mode": "natural",
+      "ground": 8,
+      "fill": "minecraft:stone"
+    },
+    {
+      "template": "avatarbending:air_temple/cave",
+      "x": 3,
+      "z": 58,
+      "rotation": "180",
+      "mode": "natural",
+      "ground": 24,
+      "fill": "minecraft:stone"
+    },
+    {
+      "template": "avatarbending:air_temple/gate",
+      "x": 0,
+      "z": -12,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 1,
+      "blend": 4,
+      "max_slope": 8
+    },
+    {
+      "template": "avatarbending:air_temple/path",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "ground",
+      "ground": 0
+    }
+  ]
+}
