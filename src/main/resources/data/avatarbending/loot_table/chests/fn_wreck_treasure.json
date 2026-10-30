@@ -133,7 +133,7 @@
               "target": "item_name",
               "name": {
                 "translate": "item.avatarbending.treasure_map.hamas_village",
-                "fallback": "Map to a village of the swamps and plains"
+                "fallback": "Map to Hama's village"
               }
             }
           ]
@@ -156,7 +156,7 @@
               "target": "item_name",
               "name": {
                 "translate": "item.avatarbending.treasure_map.irohs_tea_camp",
-                "fallback": "Map to a tea camp in the cherry groves"
+                "fallback": "Map to Iroh's tea camp"
               }
             }
           ]

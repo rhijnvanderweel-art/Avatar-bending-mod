@@ -514,14 +514,16 @@ The animation runtime:
 
 ### 4.14 Structures (`world/structure/`, `tools/gen_structures.py`, decision 101)
 
-The four overworld structures use the mod's own structure type, **`avatarbending:parts`** (`PartsStructure`). The
-Spirit World island is a single template that `SpiritWorld` places from code.
+The overworld structures (fire temple and its Roku variant, Northern Water Tribe, Hama's village, Iroh's tea camp, Air
+Temple, Kyoshi Island, Fire Nation wreck) use the mod's own structure type, **`avatarbending:parts`**
+(`PartsStructure`). The Spirit World island is a single template that `SpiritWorld` places from code.
 
 - **Worldgen JSON** (`data/avatarbending/worldgen/structure/<name>.json`): the usual structure settings, then
   `"type": "avatarbending:parts"`, `"max_slope"` (structure-wide) and `"parts": [...]`. Each part has
   `template`, `x`, `z`, `rotation` (`none` / `clockwise_90` / `180` / `counterclockwise_90`), `mode`
-  (`building` / `ground` / `natural`), `ground` (the template layer that sits at ground level), `blend` (how far the
-  terrain slopes back), `max_slope` and `fill` (a block).
+  (`building` / `ground` / `natural` / `sea` / `seabed`), `ground` (the template layer that sits at ground level),
+  `blend` (how far the terrain slopes back), `max_slope` and `fill` (a block). A part's template may live in another
+  structure's folder (`fire_temple_roku` uses `fire_temple/volcano` and `fire_temple/path`).
 - **How a site is chosen** (`findGenerationPoint`):
   1. A random rotation is picked for the whole layout. Each part is turned around its centre and placed at its
      turned layout position.
@@ -530,6 +532,9 @@ Spirit World island is a single template that `SpiritWorld` places from code.
   3. The site is rejected if a building's spread is more than its `max_slope`, if more than 2 of its samples are
      wet, or if the medians of all rigid parts differ by more than the structure's `max_slope`.
   4. Rigid parts get `y = median − ground`. Ground parts are added after them, at the centre height.
+  5. A *sea* part (an island; the only part of its structure) gets `y = 63 − ground`: its layer `ground` lands at sea
+     level. The site must be open sea (the centre's ocean floor at least 4 below sea level, most samples wet). A
+     *seabed* part (a wreck) gets `y = median of the OCEAN_FLOOR samples − ground`, wet samples allowed.
 - **Placement** (`PartPiece`, a `TemplateStructurePiece`; its NBT saves `Rot`, `Mode`, `Ground`, `Blend`, `Fill`):
   - *building*: `shapeGround` runs first. In each column, the distance to the pad (the non-air footprint of layer
     `ground`) sets the allowed height difference. Natural ground is filled up to the target with the local surface
@@ -538,6 +543,11 @@ Spirit World island is a single template that `SpiritWorld` places from code.
     blackstone).
   - *ground*: placed with `GroundProcessor`, which moves each block to `top(column) + y − ground`. The column top
     skips leaves, logs and plants.
+  - *sea*: rigid, no ground shaping; every column is filled down to the sea floor with `fill`, like *natural*. So
+    anything over the water (the quay, the pier) stands on stone, and the boats are entities.
+  - *seabed*: rigid, nothing shaped or filled; the template sinks `ground` layers into the floor. The wreck sets no
+    air at all, so the sea (or the sand, below the floor) fills its insides instead of air pockets.
+  - Every rigid part may hold entities (the generator only forbids them in ground parts).
   - `postProcess` is overridden entirely, because vanilla recomputes the bounding box. Bounding boxes are grown for
     the blend and for the ground offsets.
   - A footprint cache reads template palettes through the `StructureTemplateAccess` accessor mixin.
@@ -561,8 +571,53 @@ Spirit World island is a single template that `SpiritWorld` places from code.
     - `hama_house` at (24,−3): `hamas_chest[facing=south]` at (8,3,2), and Hama at (8.5,3,4.5).
   - `irohs_tea_camp` (max_slope 10):
     - One `camp` building with Iroh at (9.5,1,12.5) and a chest at (10,1,2).
+  - `fire_temple_roku` (max_slope 14): 3 in 10 fire temples. The `fire_temple` structure set lists both, weights 7
+    and 3, so they share the spacing and biomes (its `biomes` points at `has_structure/fire_temple`).
+    - `volcano` and `path` from `fire_temple`; `temple_roku` (building, 38×39×29, ground 1): the temple with its
+      second tier as a full hall (floor y13, people on y14) reached by a stair along the main room's north wall.
+      Mats, lenses and chest as in `temple`; the shaft's glass is at y34 and crosses the hall as an open well behind
+      a railing. Roku: `statue_pedestal` (13,15,14) and `statue` (13,16,14), both `facing=east`, a 1×1 barrier column
+      at y17–21. The round window is open at x29, y19–21, z13–15; the gem's row y20 is clear air from x14 to the
+      window (`check_roku`). The window is on the side away from the volcano, which would block a low sun on the
+      door side.
+  - `air_temple` (max_slope 16; spacing 48, separation 18):
+    - `peak` (natural, ground 8, 77×62×90, fill stone) at (0,−60): a terraced rock peak, the summit centre at local
+      (38,·,38), its masonry top at y29. The upper terrace is at y21, the lower at y14, both widest on the front
+      (+z). Six Air Nomad houses stand on the terraces; a grand staircase runs up the front. The temple: main tower
+      (bell balcony at y45, ladder up inside), prayer hall, four corner towers, courtyard with a bell pavilion,
+      sky bison stable (east), orchard with a pond (west), gateway at the head of the stairs. Chests (air_temple) at
+      (32,30,39) (hall), (51,22,62) and (15,15,69) (houses). Six air nomads.
+    - `cave` (natural, ground 24, 66×37×101, fill stone, turned 180 so its arch faces the peak) at (3,58).
+      Locally: the arch at the south end (z95) in a rock knoll, then an entrance hall, a spiral stair round a glowing
+      pillar (centre (33,·,83)) from y24 down to y1, a passage, a vestibule (x23–42, z66–72), and the sanctuary.
+      Room interior x3–62, y2–18, z3–62, in a shell two thick of `sanctuary_stone/bricks/tiles/pillar` on every side
+      (floor y0–1, ceiling y19–20); stone and grass over it up to the ground layer. Doors in the south wall:
+      `sanctuary_door[facing=south,side=left]` (29,2,63) and `[side=right]` (36,2,63), 94 `door_barrier` filling
+      x29–36, y2–13, z63; the outer layer z64 of the opening is open; the doors swing over x29–36, z59–62 (kept
+      clear). Sections a step up in the corners: air NW (aang (12,5,7), yangchen (20,5,7) facing south; dawa
+      (7,5,12), lhamo (7,5,20) facing east), water NE (korra (53,5,7), kuruk (45,5,7) south; siku (58,5,12), taqqiq
+      (58,5,20) west), earth SE (kyoshi (53,5,58), salai (45,5,58) north; bao_shan (58,5,53), lan_yue (58,5,45)
+      west), fire SW (roku (12,5,58), szeto (20,5,58) north; hoshen (7,5,53), ryuka (7,5,45) east). Each statue
+      stands on its pedestal at y4 (plaque on the facing side), on a 5×5 dais, barriers 3×3 up to y12.
+      `check_sanctuary` asserts the seal, the 16 statues and pedestals, and light on every floor cell.
+    - `gate` (building, ground 1, blend 4, max_slope 8) at (0,−12): the gateway at the foot of the stairs, which also
+      keeps the temple off over-steep ground. `path` (ground) from it to the cave's forecourt.
+  - `kyoshi_island` (max_slope 12; spacing 56, separation 20): one `island` (sea, ground 6, 106×37×106, fill
+    stone). Beach, a wooded hill with a lookout (north), harbour cove with a quay, a pier and two spruce boats
+    (south). The village on the flat at y9: a plaza with Kyoshi on a four-step pedestal; `statue_pedestal`
+    (53,14,44) and `statue` (53,15,44), `facing=south`, looking down the main street to the harbour, barriers 5×3 at
+    y15–25. The plaque shows through a notch in the plinth, and players stand on the platform at (53,14,46). Nine
+    houses, the dojo with its yard, fields. Chests (kyoshi_island) at (23,10,50), (83,10,41) (dojo) and (87,10,58).
+    Seven kyoshi warriors.
+  - `fn_wreck` (max_slope 12; spacing 80, separation 30): one `wreck` (seabed, ground 3, 54×27×26), the ship in two
+    tilted halves. Chests: fn_wreck at (12,10,8) (captain's cabin), (38,6,12) and (40,7,18) (crew quarters);
+    fn_wreck_treasure at (7,6,9) and (7,7,13) in the barred strongroom (iron bars across its door).
 - **Biomes**: `tags/worldgen/biome/has_structure/<name>.json`. Spacing is in `worldgen/structure_set/<name>.json`.
-  Loot is in `loot_table/chests/{fire_temple,hama_house,irohs_tea_camp}.json`.
+  Loot is in `loot_table/chests/{fire_temple,hama_house,irohs_tea_camp,air_temple,kyoshi_island,fn_wreck,
+  fn_wreck_treasure}.json`. The treasure table's second pool always gives 1–2 maps: `minecraft:map` with the
+  vanilla `exploration_map` function, one entry per structure tag in `tags/worldgen/structure/` (`hamas_village`,
+  `irohs_tea_camp`, `air_temple`, `kyoshi_island`, `northern_water_tribe`, and `fire_temple`, which lists both fire
+  temples).
 - **Editing a structure**: change `tools/gen_structures.py`, run it (it writes the `.nbt` files and the worldgen
   JSON), then preview with `python3 tools/structure_preview.py [name/part] [--view se] [--cut-z N]`. The preview
   renders isometric pictures, including a whole structure on synthetic hills with the same placement rules.

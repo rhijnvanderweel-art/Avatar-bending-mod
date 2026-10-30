@@ -2,7 +2,7 @@
 """
 Builds the structure templates (.nbt) and their worldgen JSON from code.
 
-The four world structures are `avatarbending:parts` structures (worldgen/structure/<name>.json): each is laid out as
+The world structures are `avatarbending:parts` structures (worldgen/structure/<name>.json): each is laid out as
 several template PARTS (structure/<name>/<part>.nbt) that the game places one by one, each at its own ground height:
   - "building" parts are placed rigidly at the median ground height of their footprint; their layer `ground` replaces
     the top surface block (the floor / foundation layer); the game fills soil under the pad, cuts the terrain above it
@@ -10,8 +10,11 @@ several template PARTS (structure/<name>/<part>.nbt) that the game places one by
   - "ground" parts follow the terrain column by column (paths, plazas, the town wall, lamp posts, gardens).
   - "natural" parts are rigid with the gap under each column filled with one block (the volcano, with a skirt that
     continues its cone below the ground layer).
+  - "sea" parts (an island) put their layer `ground` at sea level and fill every column down to the sea floor; a sea
+    part is its structure's only part. "seabed" parts (a wreck) sit at the median height of the sea floor minus
+    `ground`, sunk into it, with nothing filled.
 The whole layout turns randomly in game, and each part can also turn on its own (houses with their doors towards the
-town centre).
+town centre). Every rigid part may hold entities.
 
   - fire_temple:          a big active volcano (natural; crater lake of lava, lava channels, smoke) and the Fire Nation
                           temple at its foot (building): a black-and-red pagoda with three roof tiers, gold trim and a
@@ -30,12 +33,31 @@ town centre).
                           house apart from the village, with Hama herself and her locked chest (avatarbending:hamas_chest).
   - irohs_tea_camp:       a small clearing with a tent, a low tea table with cushions, a teapot, a fire with a kettle and a
                           chest, and Iroh standing by his tea table.
+  - fire_temple_roku:     3 in 10 fire temples (the two share one structure set): the same volcano and path, and a temple
+                          whose second tier is a full floor, reached by a stair from the main room, where Roku's statue
+                          looks east through a round window in line with the gem in its forehead (the sun shaft crosses
+                          the hall as an open well behind a railing).
+  - air_temple:           a terraced mountain peak (natural) with the temple on its masonry summit (a tall round tower
+                          with a bell balcony and a teal cone, a prayer hall, corner towers, a courtyard with a bell
+                          pavilion, the sky bison stable, an orchard), six Air Nomad houses on its terraces, a grand
+                          staircase to a gateway (building) and a path to the holy cave (natural): an arch in a rock
+                          knoll, a spiral stair down, a vestibule, the sanctuary doors and the sealed sanctuary of the
+                          Avatars with its four sections of four statues.
+  - kyoshi_island:        an island (sea) with a beach, a wooded hill with a lookout, a harbour cove with a quay, pier
+                          and boats, and a village: plaza with Kyoshi's statue on a stepped pedestal, streets with
+                          lanterns, nine timber houses with curved tiled roofs, the warriors' dojo and training yard,
+                          fields, and Kyoshi warriors.
+  - fn_wreck:             a Fire Nation steel ship broken in two on the sea floor (seabed): black plates with a red band,
+                          deckhouse, bridge and smokestack, cabins with chests, and a barred strongroom with the two
+                          chests that hold maps to the mod's structures.
   - spirit_island:        the island of the Spirit World (placed by code, not by worldgen): spirit grass over a stone
                           underside, a pond with the spirit Tui and La, glowing pale trees.
 
 Building also checks the rules of the parts format (no overlapping pads, ground parts off the pads and without water,
-lava or entities) and the sun shaft (glass on top, only air down to the lenses, only air from the lenses to the mat),
-and removes templates that are no longer built (the old single templates and jigsaw pools included).
+lava or entities, rigid parts off each other), the sun shafts (glass on top, only air down to the lenses, only air from
+the lenses to the mat), Roku's window (clear air from the window to the gem), the sanctuary (sealed by its shell, 16
+statues, no dark floor) and the wreck's chests, and removes templates that are no longer built (the old single
+templates and jigsaw pools included).
 
 Run from the repository root:  python3 tools/gen_structures.py
 Preview pictures (isometric, on synthetic hills):  python3 tools/structure_preview.py   (see its docstring)
@@ -3853,7 +3875,6 @@ def fn_wreck_template() -> Template:
         for x in range(W):
             for y in range(H):
                 for z in range(D):
-                    u, w, v = None, None, None
                     su, sv, sw = sec.to_ship((x + 0.5 - ox, z + 0.5 - oz, y + 0.5 - oy))
                     if not (sec.umin <= su < sec.umax):
                         continue
@@ -4064,8 +4085,8 @@ def pool(rolls, entries, conditions=None) -> dict:
 
 # the wreck's treasure maps: (structure tag, map decoration, the map's name)
 TREASURE_MAPS = [
-    ("hamas_village", "minecraft:red_x", "Map to a village of the swamps and plains"),
-    ("irohs_tea_camp", "minecraft:red_x", "Map to a tea camp in the cherry groves"),
+    ("hamas_village", "minecraft:red_x", "Map to Hama's village"),
+    ("irohs_tea_camp", "minecraft:red_x", "Map to Iroh's tea camp"),
     ("air_temple", "minecraft:target_x", "Map to an Air Temple"),
     ("kyoshi_island", "minecraft:target_x", "Map to Kyoshi Island"),
     ("northern_water_tribe", "minecraft:target_x", "Map to the Northern Water Tribe"),

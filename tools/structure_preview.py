@@ -6,7 +6,9 @@ Offline previews of the structures built by tools/gen_structures.py, as isometri
   (b) a whole `avatarbending:parts` structure, placed on a synthetic gently hilly terrain with the same rules as the
       game's parts structure: building parts at the median ground height of their footprint with the soil fill under the
       pad, the cut above it and the 1:1 blend around it, ground parts following the (reshaped) terrain column by column,
-      natural parts rigid with their fill below, and the layout plus each part's own rotation.
+      natural parts rigid with their fill below, and the layout plus each part's own rotation. The structures in OCEAN
+      are placed on a sea floor under water instead: a sea part with its ground layer at sea level and its fill down to
+      the floor, a seabed part at the median floor height minus its ground layer.
 
     python3 tools/structure_preview.py                         # the standard set (every template and structure)
     python3 tools/structure_preview.py northern_water_tribe/palace [--view se|ne|nw|sw] [--cut-z 20] [--cut-y 12]
@@ -14,7 +16,10 @@ Offline previews of the structures built by tools/gen_structures.py, as isometri
     python3 tools/structure_preview.py fire_temple/temple --elevation south      # flat front view
 
 Cutaways remove every block with a coordinate above the given value (--cut-x / --cut-y / --cut-z, template or world
-coordinates); --keep-below-y keeps only the layers up to that y. Each block id has an approximate colour (unknown ids
+coordinates); --keep-x / --keep-z remove everything below that value. Pictures go to --out (default: the
+STRUCTURE_PREVIEW_OUT environment variable, else structure_previews in the temp directory). The invisible statue
+barriers are drawn as a translucent stone column (they stand in for the statue's body) and the door barriers as a
+translucent wooden leaf. Each block id has an approximate colour (unknown ids
 are drawn magenta and listed); glass, ice and water are drawn see-through; stairs, slabs, carpets, fences, lanterns,
 plants and the like get their rough shape. Entities are drawn as coloured markers (people as 0.6 x 1.8 posts).
 """
