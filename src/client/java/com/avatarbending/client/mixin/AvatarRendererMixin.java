@@ -44,6 +44,19 @@ public abstract class AvatarRendererMixin {
 		if (state.nameTag != null && !d.name().isEmpty()) state.nameTag = Component.literal(d.name());
 	}
 
+	/** Possessing a creature: its arm instead of your hand in first person (decision 115). */
+	@Inject(method = "renderRightHand", at = @At("HEAD"), cancellable = true)
+	private void avatarbending$bodyRightHand(PoseStack poseStack, SubmitNodeCollector collector, int light, Identifier skin, boolean sleeve,
+			CallbackInfo ci) {
+		if (com.avatarbending.client.render.PossessedBodies.firstPersonArm(poseStack, collector, light, true)) ci.cancel();
+	}
+
+	@Inject(method = "renderLeftHand", at = @At("HEAD"), cancellable = true)
+	private void avatarbending$bodyLeftHand(PoseStack poseStack, SubmitNodeCollector collector, int light, Identifier skin, boolean sleeve,
+			CallbackInfo ci) {
+		if (com.avatarbending.client.render.PossessedBodies.firstPersonArm(poseStack, collector, light, false)) ci.cancel();
+	}
+
 	@Inject(method = "renderHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart"))
 	private void avatarbending$firstPersonArm(PoseStack poseStack, SubmitNodeCollector collector, int light, Identifier skin,
 			ModelPart arm, boolean sleeve, CallbackInfo ci) {

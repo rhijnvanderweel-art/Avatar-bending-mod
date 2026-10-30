@@ -375,6 +375,8 @@ SOUNDS: list[S] = [
       subtitle="Hama speaks"),
     S("npc.iroh.voice", "NPC", "Iroh says something (a chat line or dialogue): a warm low 'hm-hm'", [synth("npc/iroh_voice")], 0.9,
       subtitle="Iroh speaks"),
+    S("earth.seismic_sense", "Earth", "Seismic sense wakes: a low thud through the ground (only you hear it)", [van("mob/warden/heartbeat_1", 0.9, 0.5),
+      van("mob/warden/heartbeat_2", 0.9, 0.5)], 0.7, subtitle="You feel the ground"),
     S("raid.horn", "World", "A Fire Nation war horn: a raid or a new wave begins (heard far away)", [synth("raid/horn")], 1.0,
       subtitle="War horn"),
     S("raid.victory", "World", "A Fire Nation raid is beaten", [van("ui/toast/challenge_complete", 1.0, 1.0), van("random/levelup", 0.8, 0.8)], 0.9,

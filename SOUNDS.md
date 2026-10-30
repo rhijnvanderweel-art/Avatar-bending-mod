@@ -213,6 +213,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:earth.v_smash` | Vanilla layer: mace ground smash | 0.7 | 1 ± 0.05 | vanilla `item/mace/smash_ground1`, vanilla `item/mace/smash_ground2`, vanilla `item/mace/smash_ground3`, vanilla `item/mace/smash_ground4` | implemented, not heard |
 | `avatarbending:earth.v_smash_heavy` | Vanilla layer: heavy mace smash | 0.8 | 1 ± 0.05 | vanilla `item/mace/smash_ground_heavy` | implemented, not heard |
 | `avatarbending:earth.v_smash_air` | Vanilla layer: mace swing | 0.6 | 1 ± 0.05 | vanilla `item/mace/smash_air1`, vanilla `item/mace/smash_air2`, vanilla `item/mace/smash_air3` | implemented, not heard |
+| `avatarbending:earth.seismic_sense` | Seismic sense wakes: a low thud through the ground (only you hear it) | 0.7 | 1 ± 0.05 | vanilla `mob/warden/heartbeat_1`, vanilla `mob/warden/heartbeat_2` | implemented, not heard |
 
 ## Water
 

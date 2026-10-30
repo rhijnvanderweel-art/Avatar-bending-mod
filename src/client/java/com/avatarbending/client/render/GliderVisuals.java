@@ -18,6 +18,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.client.render.model.MeshAsset;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 
 /**
  * The wind staff opened into a glider while its owner glides: the staff along the flight with two orange cloth wings
@@ -27,6 +30,8 @@ import com.avatarbending.AvatarBending;
  */
 public final class GliderVisuals {
 	private static final Identifier TEXTURE = AvatarBending.id("textures/entity/air/glider.png");
+	private static final Identifier MESH = AvatarBending.id("models/mesh/glider.abm");
+	private static final Identifier MESH_TEXTURE = AvatarBending.id("textures/entity/glider/glider.png");
 	private static WindModels.WindModel model;
 
 	private GliderVisuals() {
@@ -48,8 +53,18 @@ public final class GliderVisuals {
 		return model;
 	}
 
-	/** Draws the open glider of a bender gliding on the staff. */
+	/**
+	 * Draws the open glider of a bender gliding on the staff, held in both hands above the head (decision 115): the
+	 * Minecraft-style Blender glider ({@code models/mesh/glider.abm}), its staff in the raised hands ({@code
+	 * items.windStaff.gliderForward} along the body from the feet, {@code gliderUp} above it); the older box model if the
+	 * mesh is missing.
+	 */
 	public static void render(PoseStack pose, SubmitNodeCollector collector, LivingEntity e, Vec3 cam, float pt) {
+		MeshAsset mesh = MeshAsset.get(MESH);
+		if (mesh != null) {
+			held(pose, collector, e, cam, pt, mesh);
+			return;
+		}
 		float yaw = Mth.rotLerp(pt, e.yRotO, e.getYRot());
 		float pitch = Mth.lerp(pt, e.xRotO, e.getXRot());
 		double y = Math.toRadians(yaw);
@@ -72,6 +87,30 @@ public final class GliderVisuals {
 		int light = EarthVisualsRenderer.lightAt(e.level(), center);
 		collector.order(0).submitModel(model(), st, pose, RenderTypes.entitySolid(TEXTURE), light, OverlayTexture.NO_OVERLAY, -1, null,
 				EntityRenderState.NO_OUTLINE);
+		pose.popPose();
+	}
+
+	private static void held(PoseStack pose, SubmitNodeCollector collector, LivingEntity e, Vec3 cam, float pt, MeshAsset mesh) {
+		ConfigTree.Section c = BendingConfig.get().section("items.windStaff");
+		float yaw = Mth.rotLerp(pt, e.yRotO, e.getYRot());
+		float pitch = Mth.lerp(pt, e.xRotO, e.getXRot());
+		double y = Math.toRadians(yaw);
+		double p = Math.toRadians(pitch);
+		Vec3 look = new Vec3(-Math.sin(y) * Math.cos(p), -Math.sin(p), Math.cos(y) * Math.cos(p));
+		Vec3 back = new Vec3(-Math.sin(y) * Math.sin(p), Math.cos(p), Math.cos(y) * Math.sin(p));
+		Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
+		// the body lies along the view while gliding: the raised hands are past the head, the staff in them
+		Vec3 center = at.add(look.scale(c.d("gliderForward"))).add(back.scale(c.d("gliderUp")));
+		Vec3 rel = center.subtract(cam);
+		pose.pushPose();
+		pose.translate(rel.x, rel.y, rel.z);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(pitch));
+		float flutter = (float) Math.sin((e.tickCount + pt) * 0.9f) * 1.5f;
+		WindModels.rotate(pose, Axis.ZP.rotationDegrees(flutter));
+		int light = EarthVisualsRenderer.lightAt(e.level(), center);
+		collector.order(0).submitCustomGeometry(pose, RenderTypes.entitySolid(MESH_TEXTURE), (pp, buffer) -> mesh.submit(pp, buffer, 0f, 0f, 0f,
+				0xFFFFFF, 1f, light));
 		pose.popPose();
 	}
 }

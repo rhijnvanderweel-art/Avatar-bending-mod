@@ -98,7 +98,18 @@
     "introTicks": 400
   },
   "passives": {
-    "lightStepFallDamageMultiplier": 0.3
+    "lightStepFallDamageMultiplier": 0.3,
+    "seismicSense": {
+      "_comment": "Earth's seismic sense (decision 115), for earthbenders and the Avatar: tap sneak and then hold it again within tapTicks (held holdTicks) to feel the ground. While held (at most maxTicks) every creature standing on the ground within radius (and depth blocks up or down) is outlined green with its name, for you only, rescanned every scanTicks; a green ring ringWidth wide sweeps out every ringTicks. Crouch + the seismic menu key (up arrow) chooses whom it shows.",
+      "radius": 32.0,
+      "depth": 8.0,
+      "scanTicks": 10,
+      "maxTicks": 1200,
+      "tapTicks": 7,
+      "holdTicks": 6,
+      "ringTicks": 30,
+      "ringWidth": 1.4
+    }
   },
   "world": {
     "noonCenterTime": 6000,
@@ -200,10 +211,13 @@
   },
   "items": {
     "windStaff": {
+      "_comment": "The wind staff: a right click while gliding boosts (boostStrength, every boostCooldownTicks); held in the main hand it multiplies air damage by airDamageMultiplier and air range by airRangeMultiplier. While gliding the open glider is held in the raised hands (decision 115): gliderForward blocks along the body from the feet, gliderUp above it.",
       "boostStrength": 0.9,
       "boostCooldownTicks": 30,
       "airDamageMultiplier": 1.25,
-      "airRangeMultiplier": 1.4
+      "airRangeMultiplier": 1.4,
+      "gliderForward": 2.2,
+      "gliderUp": 0.3
     }
   },
   "npc": {

@@ -50,6 +50,7 @@ public final class ClientNetworking {
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Puppet.TYPE, (p, ctx) -> LocalRestraint.onPuppet(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Clash.TYPE, (p, ctx) -> com.avatarbending.client.render.ClashRenderer.onPacket(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Fx.TYPE, (p, ctx) -> com.avatarbending.client.fx.FxPlayer.play(p));
+		ClientPlayNetworking.registerGlobalReceiver(Payloads.SeismicTargets.TYPE, (p, ctx) -> com.avatarbending.client.earth.SeismicClient.targets(p.ids()));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.MeditationProgress.TYPE, (p, ctx) ->
 				com.avatarbending.client.hud.SpiritHud.progress(p.kind(), p.progress()));
 

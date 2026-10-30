@@ -167,6 +167,12 @@ public final class Possession {
 		return BY_USER.containsKey(e.getUUID());
 	}
 
+	/** Possessing a creature (not a player): such a body picks nothing up (decision 115). */
+	public static boolean isPossessingMob(LivingEntity e) {
+		Possession p = BY_USER.get(e.getUUID());
+		return p != null && !(p.target instanceof net.minecraft.world.entity.player.Player);
+	}
+
 	/** The bloodbender lets go (Puppet Master pressed again). */
 	public static void release(LivingEntity user) {
 		Possession p = BY_USER.get(user.getUUID());
@@ -474,7 +480,7 @@ public final class Possession {
 		if (ownKilled != null && user.isAlive()) user.hurtServer(user.level(), ownKilled, Float.MAX_VALUE);
 	}
 
-	/** The mob gets back its body, what the bloodbender left in its hands and armour, and its own inventory; the rest drops. */
+	/** The mob gets back its body, what the bloodbender left in its hands and armour, and its own inventory; nothing drops. */
 	private void giveBackToMob(ServerLevel level, Vec3 pos, float yaw, float pitch) {
 		Inventory inv = user.getInventory();
 		target.snapTo(pos.x, pos.y, pos.z, yaw, pitch);
@@ -491,20 +497,8 @@ public final class Possession {
 			SimpleContainer own = carrier.getInventory();
 			for (int k = 0; k < own.getContainerSize(); k++) own.setItem(k, k < carrierSlots ? inv.getItem(9 + k).copy() : ItemStack.EMPTY);
 		}
-		// everything else the bloodbender picked up drops at the mob's feet, except the quiver it never really had
-		int ammoLeft = ammo.getCount();
-		Set<Integer> equipment = Inventory.EQUIPMENT_SLOT_MAPPING.keySet();
-		for (int k = 0; k < inv.getContainerSize(); k++) {
-			if (k == inv.getSelectedSlot() || equipment.contains(k) || (k >= 9 && k < 9 + carrierSlots)) continue;
-			ItemStack stack = inv.getItem(k).copy();
-			if (stack.isEmpty()) continue;
-			if (ammoLeft > 0 && ItemStack.isSameItemSameComponents(stack, ammo)) {
-				int used = Math.min(ammoLeft, stack.getCount());
-				ammoLeft -= used;
-				stack.shrink(used);
-			}
-			if (!stack.isEmpty()) target.spawnAtLocation(level, stack);
-		}
+		// nothing else drops (decision 115): a possessed creature picks nothing up (ItemEntityMixin), and whatever else
+		// the bloodbender shuffled around in its body (the quiver it never really had) goes with the possession
 		if (target instanceof Mob mob) {
 			mob.setAggressive(false);
 			((MobAccess) mob).avatarbending$updateControlFlags();

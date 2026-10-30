@@ -97,6 +97,7 @@ public final class BenderVisualsRenderer {
 		WaterVisualsRenderer.transients(pose, collector, now, cam, level);
 		AvatarVisuals.transients(pose, collector, now, cam);
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
+		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);
 		ClashRenderer.render(pose, collector, cam, pt, level);
 	}
 

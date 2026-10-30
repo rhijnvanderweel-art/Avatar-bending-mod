@@ -124,6 +124,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.AvatarMovesClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.SummonedMoonRenderer::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.earth.SeismicClient::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}

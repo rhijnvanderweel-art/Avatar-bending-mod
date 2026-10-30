@@ -28,6 +28,8 @@ public abstract class LivingEntityRendererMixin {
 	private void avatarbending$samplePose(LivingEntity entity, LivingEntityRenderState state, float partialTick, CallbackInfo ci) {
 		// Deep Freeze: a frozen creature keeps the exact pose (and bending animation frame) it froze in
 		FrozenPoses.apply(entity, state);
+		// a creature possessed by Puppet Master is drawn where its bloodbender is, with no delay (decision 115)
+		com.avatarbending.client.render.PossessedBodies.pin(entity, state, partialTick);
 		long frozenAt = FrozenPoses.frozenAt(entity);
 		if (state instanceof HumanoidRenderState humanoid) {
 			state.setData(PoseLayer.POSE, frozenAt >= 0 ? PoseLayer.sampleAt(entity, frozenAt, 0f) : PoseLayer.sample(entity, partialTick));
@@ -36,6 +38,11 @@ public abstract class LivingEntityRendererMixin {
 			// HumanoidModelMixin)
 			boolean standing = entity.getVehicle() instanceof StandingRide;
 			humanoid.setData(FrozenPoses.HUMANOID, FrozenPoses.humanoid(entity, standing));
+		}
+		// seismic sense: whoever is felt through the ground shows their name (decision 115)
+		if (com.avatarbending.client.earth.SeismicClient.felt(entity) && state.nameTag == null) {
+			state.nameTag = entity.getDisplayName();
+			state.nameTagAttachment = new net.minecraft.world.phys.Vec3(0, entity.getBbHeight(), 0);
 		}
 		// Dust Veil: no name tag inside a dust cloud (LivingEntityRenderer decides name tags itself, so this is the place)
 		if (DustClouds.hidesName(entity)) {

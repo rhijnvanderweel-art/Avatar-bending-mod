@@ -49,7 +49,8 @@ public abstract class MinecraftMixin {
 	/** Dust Veil: the cloud's owner sees everyone inside it outlined, like the glowing effect, only for them. */
 	@Inject(method = "shouldEntityAppearGlowing", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$dustSight(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-		if (DustClouds.outlined(entity)) cir.setReturnValue(true);
+		// and earth's seismic sense outlines whoever it feels through the ground (decision 115)
+		if (DustClouds.outlined(entity) || com.avatarbending.client.earth.SeismicClient.felt(entity)) cir.setReturnValue(true);
 	}
 
 	@Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)

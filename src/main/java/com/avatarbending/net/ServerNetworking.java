@@ -58,6 +58,7 @@ public final class ServerNetworking {
 		s2c.registerLarge(Payloads.Config.TYPE, Payloads.Config.CODEC, 1 << 23);
 		s2c.register(Payloads.OpenScreen.TYPE, Payloads.OpenScreen.CODEC);
 		s2c.register(Payloads.Fx.TYPE, Payloads.Fx.CODEC);
+		s2c.register(Payloads.SeismicTargets.TYPE, Payloads.SeismicTargets.CODEC);
 		s2c.register(Payloads.Puppet.TYPE, Payloads.Puppet.CODEC);
 		s2c.register(Payloads.MeditationProgress.TYPE, Payloads.MeditationProgress.CODEC);
 		s2c.register(Payloads.Clash.TYPE, Payloads.Clash.CODEC);

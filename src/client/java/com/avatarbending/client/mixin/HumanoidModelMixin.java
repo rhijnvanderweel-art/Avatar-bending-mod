@@ -34,5 +34,15 @@ public abstract class HumanoidModelMixin {
 		if (pub != null && pub.visual(ScooterRide.VISUAL) != 0) {
 			((HumanoidModel<?>) (Object) this).root().y -= ScooterRide.liftPixels(state.ageInTicks);
 		}
+		// gliding on the wind staff: both arms reach up and hold the glider's staff (decision 115)
+		if (pub != null && state.isFallFlying && pub.visual(com.avatarbending.item.WindStaffItem.GLIDE_VISUAL) != 0) {
+			HumanoidModel<?> model = (HumanoidModel<?>) (Object) this;
+			model.rightArm.xRot = (float) -Math.PI;
+			model.leftArm.xRot = (float) -Math.PI;
+			model.rightArm.yRot = 0f;
+			model.leftArm.yRot = 0f;
+			model.rightArm.zRot = 0.32f;
+			model.leftArm.zRot = -0.32f;
+		}
 	}
 }

@@ -79,6 +79,18 @@ public final class Payloads {
 		}
 	}
 
+	/** Earth's seismic sense (decision 115): the creatures the player feels through the ground right now (empty = none). */
+	public record SeismicTargets(int[] ids) implements CustomPacketPayload {
+		public static final Type<SeismicTargets> TYPE = newType("seismic_targets");
+		public static final StreamCodec<RegistryFriendlyByteBuf, SeismicTargets> CODEC = StreamCodec.of(
+				(buf, p) -> buf.writeVarIntArray(p.ids), buf -> new SeismicTargets(buf.readVarIntArray()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** A press of the jump key during a beam clash (decision 115); the server counts it, a few per tick at most. */
 	public record ClashPush() implements CustomPacketPayload {
 		public static final Type<ClashPush> TYPE = newType("clash_push");

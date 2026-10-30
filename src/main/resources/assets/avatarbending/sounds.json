@@ -2614,6 +2614,21 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.iroh.voice"
   },
+  "earth.seismic_sense": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "volume": 0.63,
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "volume": 0.63,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.seismic_sense"
+  },
   "raid.horn": {
     "sounds": [
       {

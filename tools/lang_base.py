@@ -718,6 +718,9 @@ for key, text in [
 ]:
     L["message.avatarbending." + key] = text
 L["screen.avatarbending.dialogue.farewell"] = "Thank you"
+L["screen.avatarbending.seismic.title"] = "Seismic Sense: whom you feel"
+L["screen.avatarbending.seismic.player"] = " (player)"
+L["key.avatarbending.seismic_menu"] = "Seismic sense: choose whom to show (while crouching)"
 for key, text in [
         ("roku.teach_1", "So, the Avatar has come to my temple at last. I have waited a long time for the sun to set on you here."),
         ("roku.teach_2", "Fire is not only anger, and not only the sun. It is the breath of life, the warmth that every living thing carries."),

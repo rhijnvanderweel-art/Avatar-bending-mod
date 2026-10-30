@@ -37,6 +37,12 @@ public final class PlayerSettings {
 				d.setStat(HOTBAR_CHOSEN, 1);
 				Benders.syncData(p);
 			}
+			// earth's seismic sense (decision 115): held on and off, and who it shows
+			case "seismic" -> com.avatarbending.ability.earth.SeismicSense.setActive(p, "on".equals(value));
+			case "seismic_off" -> {
+				int bar = value.lastIndexOf('|');
+				if (bar > 0) com.avatarbending.ability.earth.SeismicSense.toggle(p, value.substring(0, bar), value.endsWith("|1"));
+			}
 			default -> {
 			}
 		}
