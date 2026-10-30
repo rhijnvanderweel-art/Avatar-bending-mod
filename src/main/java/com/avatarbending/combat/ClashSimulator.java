@@ -1,10 +1,15 @@
 package com.avatarbending.combat;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.Abilities;
@@ -29,7 +34,19 @@ import com.avatarbending.world.Scheduler;
  * the clash, so it really is the clash that decides; whatever is left of it goes away a few seconds after.
  */
 public final class ClashSimulator {
+	/** Dummies that cannot be hurt yet (until they are in their clash). */
+	private static final Set<UUID> SHIELDED = new HashSet<>();
+
 	private ClashSimulator() {
+	}
+
+	/** Damage guard (ServerEvents): a dummy waiting for its clash takes no damage. */
+	public static boolean shielded(LivingEntity e) {
+		return SHIELDED.contains(e.getUUID());
+	}
+
+	public static void clear() {
+		SHIELDED.clear();
 	}
 
 	/** The beam an element fires, or null (earth has none). */
@@ -70,7 +87,7 @@ public final class ClashSimulator {
 		dummy.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, pitch);
 		dummy.setYHeadRot(yaw);
 		dummy.setNoAi(true);
-		dummy.setInvulnerable(true);
+		SHIELDED.add(dummy.getUUID());
 		dummy.setCustomName(Component.translatable("command.avatarbending.creative.clash.dummy"));
 		level.addFreshEntity(dummy);
 		AbilityRunner.forceStart(new PlayerBender(player), mine, false, yoursFull && own == Element.WATER, yoursFull && own == Element.FIRE);
@@ -84,6 +101,7 @@ public final class ClashSimulator {
 	 */
 	private static void watch(ServerPlayer player, BenderNpc dummy, AbilityDef beam, boolean fullMoon, boolean noon, int age, boolean fired) {
 		if (!dummy.isAlive() || player.hasDisconnected()) {
+			SHIELDED.remove(dummy.getUUID());
 			if (dummy.isAlive()) dummy.discard();
 			return;
 		}
@@ -99,9 +117,10 @@ public final class ClashSimulator {
 			}
 		}
 		boolean clashing = BeamClash.inClash(dummy);
-		if (clashing) dummy.setInvulnerable(false);
+		if (clashing) SHIELDED.remove(dummy.getUUID());
 		if (age > 600 || (nowFired && !clashing && age > 40 && !Beams.hasBeam(player) && !Beams.hasBeam(dummy))) {
 			Scheduler.later(60, () -> {
+				SHIELDED.remove(dummy.getUUID());
 				if (dummy.isAlive()) dummy.discard();
 			});
 			return;

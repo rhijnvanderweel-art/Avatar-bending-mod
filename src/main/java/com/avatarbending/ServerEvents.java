@@ -102,6 +102,7 @@ public final class ServerEvents {
 			SpiritTrade.clear();
 			IrohDialogue.clear();
 			com.avatarbending.combat.Beams.clear();
+			com.avatarbending.combat.ClashSimulator.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -177,6 +178,7 @@ public final class ServerEvents {
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> restrained(player));
 
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			if (com.avatarbending.combat.ClashSimulator.shielded(entity)) return false;
 			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 			if (source.is(DamageTypes.IN_WALL)) {
 				Bender b = Benders.of(entity);
