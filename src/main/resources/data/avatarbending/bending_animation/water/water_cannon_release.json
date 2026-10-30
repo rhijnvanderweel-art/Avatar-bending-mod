@@ -1,0 +1,174 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Cannon release: the hands shove straight forward, palms out, and the jet bursts from between them ('release').",
+  "length": 6,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 1,
+  "events": {
+    "release": 2
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          8,
+          0,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -32,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -30,
+          0,
+          8
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          15,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          22,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          20,
+          0,
+          -10
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -74,
+          -17,
+          13
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -92,
+          -10,
+          4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -90,
+          -9,
+          4
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -74,
+          17,
+          -13
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -92,
+          10,
+          -4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -90,
+          9,
+          -4
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -15,
+          -13,
+          7
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -24,
+          -4,
+          2
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -22,
+          -4,
+          2
+        ]
+      }
+    ]
+  }
+}

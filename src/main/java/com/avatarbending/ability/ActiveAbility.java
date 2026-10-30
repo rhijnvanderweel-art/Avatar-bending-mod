@@ -271,6 +271,8 @@ public abstract class ActiveAbility {
 	}
 
 	private boolean drainUpkeep() {
+		// a beam held in a clash costs nothing more until the clash is decided (decision 115)
+		if (com.avatarbending.combat.Beams.clashing(this)) return true;
 		float drain = 0;
 		if (def.activation() == AbilityDef.ActivationType.HOLD && holding) drain = cfg().f("staminaPerTick");
 		if (def.activation() == AbilityDef.ActivationType.TOGGLE) drain = cfg().f("staminaPerSecond") / 20f;
@@ -301,6 +303,8 @@ public abstract class ActiveAbility {
 		if (ended) return;
 		if (action == InputAction.RIGHT_RELEASE && holding) {
 			holding = false;
+			// letting go during a beam clash does not stop the beam: the clash decides when it ends
+			if (com.avatarbending.combat.Beams.clashing(this)) return;
 			if (def.activation() == AbilityDef.ActivationType.HOLD || def.activation() == AbilityDef.ActivationType.CHARGE) {
 				onRelease();
 				return;

@@ -90,6 +90,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			com.avatarbending.client.render.FrozenPoses.tick();
 			ClientSounds.tick();
 			ScooterRide.tick(mc);
+			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
 		});
 		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, original -> (graphics, delta) -> {
@@ -103,6 +104,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("spirit"), SpiritHud::extract);
 		// cutscene bars and impact frames go over everything (decision 109)
 		HudElementRegistry.addLast(AvatarBending.id("cinema"), com.avatarbending.client.fx.Cinema::hud);
+		// the beam clash meter (decision 115)
+		HudElementRegistry.addLast(AvatarBending.id("clash"), com.avatarbending.client.render.ClashRenderer::hud);
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
@@ -202,5 +205,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		AvatarClientFx.register();
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
 		SpiritClientFx.register();
+		com.avatarbending.client.fx.ClashFx.register();
 	}
 }

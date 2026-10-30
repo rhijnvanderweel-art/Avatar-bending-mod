@@ -108,6 +108,78 @@ public final class WaterVisualsRenderer {
 		if (puppet != 0) strings(pose, c, e, puppet, cam, pt);
 		int frozen = pub.visual("water.frozen");
 		if (frozen != 0) frozen(pose, c, e, frozen, cam, pt, self);
+		int cannon = pub.visual("water.water_cannon");
+		if (cannon != 0 && !ClashRenderer.inClash(e)) cannon(pose, c, e, cannon, cam, pt, self);
+	}
+
+	/**
+	 * Water Cannon (decision 115): while charging, a ball of water between the hands that shrinks and spins faster as it is
+	 * pressed together; while firing, a straight jet as long as the server says, wrapped in spinning rings, foaming at
+	 * its end. Value: 1-101 charge, 200 + 2 x length firing; +1000 at full moon.
+	 */
+	private static void cannon(PoseStack pose, SubmitNodeCollector c, LivingEntity e, int v, Vec3 cam, float pt, boolean self) {
+		boolean moon = v >= 1000;
+		int k = v % 1000;
+		var cfg = BendingConfig.get().section("abilities.water.water_cannon");
+		if (moon) cfg = cfg.variant("fullMoon");
+		float t = e.tickCount + pt;
+		Vec3 eye = e.getEyePosition(pt);
+		Vec3 dir = e.getViewVector(pt);
+		Vec3 hands = eye.add(dir.scale(self ? 0.9 : 0.7)).add(0, -0.3, 0);
+		EntityRenderState st = state(t);
+		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());
+		if (k < 200) {
+			float charge = Math.max(0, k - 1) / 100f;
+			float size = (0.62f - 0.3f * charge) * (moon ? 1.5f : 1f);
+			Vec3 at = hands.subtract(cam);
+			pose.pushPose();
+			pose.translate(at.x, at.y, at.z);
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(t * (12f + 30f * charge) % 360f));
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(t * 7f % 360f));
+			pose.scale(size, size, size);
+			WaterModels.water(c, WindModels.ball(), st, pose, light, (self ? 0xB0 : 0xE6) << 24 | 0xFFFFFF);
+			pose.scale(1.5f, 0.35f, 1.5f);
+			WaterModels.water(c, WaterModels.tube(), st, pose, light, 0x90FFFFFF);
+			pose.popPose();
+			return;
+		}
+		double length = (k - 200) / 2.0;
+		float radius = cfg.f("radius");
+		Vec3 from = hands;
+		float yaw = (float) Math.toDegrees(Math.atan2(dir.x, dir.z));
+		float pitch = (float) Math.toDegrees(-Math.asin(Mth.clamp(dir.y, -1, 1)));
+		Vec3 rel = from.subtract(cam);
+		pose.pushPose();
+		pose.translate(rel.x, rel.y, rel.z);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(yaw));
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(pitch));
+		// the core: a solid jet, slightly pulsing with the pressure
+		float pulse = 1f + 0.08f * Mth.sin(t * 1.7f);
+		pose.pushPose();
+		pose.scale(radius * 2f / 0.2f * pulse, radius * 2f / 0.2f * pulse, (float) (length / 0.5));
+		WaterModels.water(c, WaterModels.segment(), st, pose, WindModels.FULL_BRIGHT, (self ? 0xC0 : 0xF0) << 24 | 0xFFFFFF);
+		pose.popPose();
+		// rings spinning along it
+		double spacing = 1.4;
+		double flow = (t * 0.9) % spacing;
+		for (double d = flow; d < length; d += spacing) {
+			if (self && d < 1.2) continue;
+			pose.pushPose();
+			pose.translate(0, 0, d);
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(90f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees((float) (t * 25f + d * 40f) % 360f));
+			float r = radius * 2.6f;
+			pose.scale(r, r * 0.6f, r);
+			WaterModels.water(c, WaterModels.tube(), st, pose, WindModels.FULL_BRIGHT, 0x88FFFFFF);
+			pose.popPose();
+		}
+		// foam where it ends
+		pose.translate(0, 0, length);
+		float f = radius * 2.4f;
+		pose.scale(f, f, f);
+		WindModels.rotate(pose, Axis.ZP.rotationDegrees(t * 30f % 360f));
+		WaterModels.foam(c, WindModels.ball(), st, pose, WindModels.FULL_BRIGHT, 0xD0FFFFFF);
+		pose.popPose();
 	}
 
 	private static Vec3 lerpPos(Entity e, float pt) {

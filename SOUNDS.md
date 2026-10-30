@@ -43,6 +43,14 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:status.burnout_fizz` | Fizz layer of the burn-out start | 0.6 | 1 ± 0.05 | vanilla `random/fizz` | implemented, not heard |
 | `avatarbending:status.burnout_end` | Burn-out effect ends (heard by nearby players) | 0.7 | 1 ± 0.05 | synth `status/burnout_end` | implemented, not heard |
 
+## Combat
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:clash.start` | Two beams meet and a beam clash begins (heard far away) | 1 | 1 ± 0.05 | synth `clash/start` | implemented, not heard |
+| `avatarbending:clash.loop` | A beam clash goes on (repeated while it lasts) | 0.8 | 1 ± 0.05 | synth `clash/loop` | implemented, not heard |
+| `avatarbending:clash.end` | A beam clash is decided: the winner's beam blasts through | 1 | 1 ± 0.05 | synth `clash/end` | implemented, not heard |
+
 ## Failure
 
 | Id | Trigger | Volume | Pitch | Source | Status |
@@ -205,6 +213,9 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:water.freeze` | Something (or water) freezes | 1 | 1 ± 0.05 | synth `water/freeze` | implemented, not heard |
 | `avatarbending:water.ice_shatter` | A frozen block of ice shatters | 1 | 1 ± 0.05 | synth `water/ice_shatter` | implemented, not heard |
 | `avatarbending:water.ice_melt` | Ice around a frozen creature melts | 0.6 | 1 ± 0.05 | synth `water/ice_melt` | implemented, not heard |
+| `avatarbending:water.cannon_charge` | Water Cannon starts charging (water pressed into a ball) | 0.85 | 1 ± 0.05 | synth `water/cannon_charge` | implemented, not heard |
+| `avatarbending:water.cannon_fire` | Water Cannon fires its jet | 1 | 1 ± 0.05 | synth `water/cannon_fire` | implemented, not heard |
+| `avatarbending:water.cannon_hit` | The Water Cannon's jet hits someone | 0.9 | 1 ± 0.05 | synth `water/cannon_hit` | implemented, not heard |
 | `avatarbending:water.wave_charge` | Crashing Wave starts charging | 0.8 | 1 ± 0.05 | synth `water/wave_charge` | implemented, not heard |
 | `avatarbending:water.wave_push` | Crashing Wave released (the push) | 0.8 | 1 ± 0.05 | synth `water/wave_push` | implemented, not heard |
 | `avatarbending:water.wave_release` | The wave sets off | 1 | 1 ± 0.05 | synth `water/wave_release` | implemented, not heard |
@@ -436,6 +447,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.ice_shatter` | Ice shatters | `water.ice_shatter` × 1, 1, +0; `water.v_glass` × 0.7, 0.9, +0 | implemented, not heard |
 | `water.ice_melt` | Ice melts | `water.ice_melt` × 1, 1, +0; `water.v_swim` × 0.3, 1.5, +0 | implemented, not heard |
 | `water.wave_charge` | Crashing Wave charging | `water.wave_charge` × 1, 1, +0; `water.v_whirl` × 0.5, 1, +0 | implemented, not heard |
+| `water.cannon_fire` | Water Cannon fires | `water.cannon_fire` × 1, 1, +0; `water.v_glass` × 0.2, 0.6, +0 | implemented, not heard |
+| `water.cannon_hit` | The jet hits | `water.cannon_hit` × 1, 1, +0; `earth.v_stone` × 0.35, 0.6, +0 | implemented, not heard |
 | `water.wave_push` | Crashing Wave released | `water.wave_push` × 1, 1, +0; `fire.v_sweep` × 0.4, 0.7, +0 | implemented, not heard |
 | `water.wave_release` | The wave sets off | `water.wave_release` × 1, 1, +0; `water.v_heavy_splash` × 0.6, 0.8, +0 | implemented, not heard |
 | `water.wave_crash` | The wave smashes against a wall | `water.wave_crash` × 1, 1, +0; `water.v_heavy_splash` × 0.9, 0.7, +0; `water.v_splash` × 0.6, 0.8, +3 | implemented, not heard |

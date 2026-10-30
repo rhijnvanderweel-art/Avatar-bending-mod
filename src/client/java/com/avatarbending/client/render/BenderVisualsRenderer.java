@@ -59,6 +59,7 @@ public final class BenderVisualsRenderer {
 			lastLevel = new WeakReference<>(level);
 			SHOCKWAVES.clear();
 			FireVisualsRenderer.clear();
+			ClashRenderer.clear();
 			EarthVisualsRenderer.clear();
 			WaterVisualsRenderer.clear();
 			AvatarVisuals.clear();
@@ -96,6 +97,7 @@ public final class BenderVisualsRenderer {
 		WaterVisualsRenderer.transients(pose, collector, now, cam, level);
 		AvatarVisuals.transients(pose, collector, now, cam);
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
+		ClashRenderer.render(pose, collector, cam, pt, level);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

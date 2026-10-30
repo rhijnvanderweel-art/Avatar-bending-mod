@@ -882,6 +882,30 @@ def water_whip_hit():
     return s.fade(s.mix((slap, 1.0, 0), (splash(0.35), 0.6, 0.01), (s.osc(0.15, 140, 70, "sine") * s.env_exp(0.15, 0.002, 0.04), 0.5, 0)))
 
 
+@sound("water/cannon_charge", "Water", "Water Cannon charging: water swirls in and is squeezed into a ball, the pressure rising")
+def water_cannon_charge():
+    dur = 1.8
+    swirl = s.sweep_bandpass(s.pink(dur), 250, 2600, q=2.2) * s.env_swell(dur, 0.85, 1.4)
+    hum = s.osc(dur, 70, 190, "sine") * s.env_swell(dur, 0.95, 2.0) * 0.5
+    return s.fade(s.mix((swirl, 0.8, 0), (bubbles(dur, 34, 500, 1800), 0.45, 0.05), (hum, 0.6, 0)))
+
+
+@sound("water/cannon_fire", "Water", "Water Cannon fires: a hard pressure burst into a roaring jet")
+def water_cannon_fire():
+    dur = 0.9
+    burst = s.bandpass(s.white(dur), 200, 6000) * s.env_exp(dur, 0.001, 0.12)
+    thump = s.osc(0.4, 120, 45, "sine") * s.env_exp(0.4, 0.001, 0.09)
+    jet = rush(dur, 500, 5000, 3.0, 0.2) * s.env_exp(dur, 0.01, 0.5)
+    return s.fade(s.mix((burst, 0.9, 0), (thump, 0.9, 0), (jet, 0.7, 0.03), (splash(0.5, 400, 5000, 70), 0.5, 0.05)))
+
+
+@sound("water/cannon_hit", "Water", "The jet slams into someone: a heavy, wet impact")
+def water_cannon_hit():
+    slam = s.bandpass(s.white(0.25), 150, 4000) * s.env_exp(0.25, 0.0005, 0.04)
+    body = s.osc(0.3, 95, 40, "sine") * s.env_exp(0.3, 0.001, 0.08)
+    return s.fade(s.mix((slam, 1.0, 0), (body, 0.9, 0), (splash(0.45, 300, 4500, 80), 0.7, 0.01)))
+
+
 @sound("water/whip_off", "Water", "Water Whip let go: the water splashes to the ground")
 def water_whip_off():
     return s.fade(splash(0.5, 200, 3500, 50))
@@ -1429,6 +1453,37 @@ def block_sun_shimmer():
     pad = s.lowpass(s.pink(dur), 2500) * s.env_swell(dur, 0.4, 1.5) * 0.08
     parts.append((pad, 1.0, 0.0))
     return s.fade(s.reverb(s.mix(*parts), wet=0.35, tail=0.8))
+
+
+# =================================================================== beam clashes (decision 115)
+
+@sound("clash/start", "Combat", "Two beams slam into each other: a deep boom and a burst of crackling energy")
+def clash_start():
+    dur = 1.6
+    boom = s.lowpass(s.brown(dur), 160, order=4) * s.env_exp(dur, 0.002, 0.45)
+    hit = s.osc(0.8, 90, 30, "sine") * s.env_exp(0.8, 0.001, 0.2)
+    crack = s.highpass(s.crackle(dur, 140, 0.003), 1500) * s.env_exp(dur, 0.005, 0.5)
+    roar = wind_bed(dur, 200, 3000, 6.0, 0.4) * s.env_swell(dur, 0.25, 1.2)
+    return s.fade(s.reverb(s.mix((boom, 1.0, 0), (hit, 1.0, 0), (crack, 0.5, 0.02), (roar, 0.6, 0.05)), wet=0.25, tail=0.6))
+
+
+@sound("clash/loop", "Combat", "A beam clash grinding on: two roaring forces pushing against each other")
+def clash_loop():
+    dur = 1.2
+    roar = wind_bed(dur, 120, 2600, 4.0, 0.5)
+    grind = s.bandpass(s.osc(dur, 55, 62, "saw"), 60, 900) * 0.4
+    crack = s.highpass(s.crackle(dur, 70, 0.003), 2000) * 0.5
+    return s.loopable(s.mix((roar, 0.8, 0), (grind, 0.6, 0), (crack, 0.4, 0)))
+
+
+@sound("clash/end", "Combat", "A beam clash is won: the winning beam blasts through in a huge explosion")
+def clash_end():
+    dur = 2.2
+    blast = s.lowpass(s.white(dur), 2500) * s.env_exp(dur, 0.001, 0.25)
+    boom = s.lowpass(s.brown(dur), 130, order=4) * s.env_exp(dur, 0.002, 0.8)
+    sub = s.osc(1.2, 70, 25, "sine") * s.env_exp(1.2, 0.001, 0.35)
+    debris = s.highpass(s.crackle(dur, 60, 0.004), 900) * s.env_exp(dur, 0.05, 0.7)
+    return s.fade(s.reverb(s.mix((blast, 0.9, 0), (boom, 1.0, 0), (sub, 1.0, 0), (debris, 0.5, 0.1)), wet=0.3, tail=0.9))
 
 
 def main() -> None:

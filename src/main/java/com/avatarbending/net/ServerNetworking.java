@@ -44,6 +44,7 @@ public final class ServerNetworking {
 		c2s.register(Payloads.SpiritChoice.TYPE, Payloads.SpiritChoice.CODEC);
 		c2s.register(Payloads.IrohChoice.TYPE, Payloads.IrohChoice.CODEC);
 		c2s.register(Payloads.PlayerSetting.TYPE, Payloads.PlayerSetting.CODEC);
+		c2s.register(Payloads.ClashPush.TYPE, Payloads.ClashPush.CODEC);
 
 		var s2c = PayloadTypeRegistry.clientboundPlay();
 		s2c.register(Payloads.Stamina.TYPE, Payloads.Stamina.CODEC);
@@ -59,6 +60,7 @@ public final class ServerNetworking {
 		s2c.register(Payloads.Fx.TYPE, Payloads.Fx.CODEC);
 		s2c.register(Payloads.Puppet.TYPE, Payloads.Puppet.CODEC);
 		s2c.register(Payloads.MeditationProgress.TYPE, Payloads.MeditationProgress.CODEC);
+		s2c.register(Payloads.Clash.TYPE, Payloads.Clash.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.ChooseElement.TYPE, (p, ctx) -> {
 			Element e;
@@ -74,6 +76,7 @@ public final class ServerNetworking {
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.MinigameResult.TYPE, (p, ctx) -> Minigame.result(ctx.player(), p.success()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.SpiritChoice.TYPE, (p, ctx) -> SpiritTrade.choose(ctx.player(), p.choice()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.IrohChoice.TYPE, (p, ctx) -> IrohDialogue.choose(ctx.player(), p.choice()));
+		ServerPlayNetworking.registerGlobalReceiver(Payloads.ClashPush.TYPE, (p, ctx) -> com.avatarbending.combat.BeamClash.press(ctx.player()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.PlayerSetting.TYPE,
 				(p, ctx) -> com.avatarbending.bender.PlayerSettings.apply(ctx.player(), p.key(), p.value()));
 

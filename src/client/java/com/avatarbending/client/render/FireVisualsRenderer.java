@@ -72,7 +72,8 @@ public final class FireVisualsRenderer {
 		boolean blue = pub.blueFire();
 		float age = e.tickCount + pt;
 		if (pub.visual("fire.flame_stream") != 0) cone(pose, c, e, cam, pt, age, blue, self, 7.5, 1.5, 0.75, 0.42f, 1.0);
-		int inferno = pub.visual("fire.inferno_blast");
+		// in a beam clash (decision 115) the clash draws the blast instead
+		int inferno = ClashRenderer.inClash(e) ? 0 : pub.visual("fire.inferno_blast");
 		if (inferno == 1) cone(pose, c, e, cam, pt, age, blue, self, 14, 3, 1.15, 0.6f, 1.0);
 		if (inferno == 2) {
 			// noon (decision 115): a narrow jet that flares out into the enormous blast, sized like the server's

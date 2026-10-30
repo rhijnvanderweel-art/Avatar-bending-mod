@@ -180,6 +180,24 @@
   "seconds": 0.9
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/clash/end.ogg",
+  "category": "Combat",
+  "description": "A beam clash is won: the winning beam blasts through in a huge explosion",
+  "seconds": 3.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/clash/loop.ogg",
+  "category": "Combat",
+  "description": "A beam clash grinding on: two roaring forces pushing against each other",
+  "seconds": 1.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/clash/start.ogg",
+  "category": "Combat",
+  "description": "Two beams slam into each other: a deep boom and a burst of crackling energy",
+  "seconds": 2.25
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg",
   "category": "Spirit World dialogue",
   "description": "One letter appearing in the spirit dialogue box (pitched per speaker in code)",
@@ -892,6 +910,24 @@
   "category": "Water",
   "description": "Icefall's water hanging in the air: sloshing and bubbling (loops)",
   "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/cannon_charge.ogg",
+  "category": "Water",
+  "description": "Water Cannon charging: water swirls in and is squeezed into a ball, the pressure rising",
+  "seconds": 1.85
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/cannon_fire.ogg",
+  "category": "Water",
+  "description": "Water Cannon fires: a hard pressure burst into a roaring jet",
+  "seconds": 0.93
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/cannon_hit.ogg",
+  "category": "Water",
+  "description": "The jet slams into someone: a heavy, wet impact",
+  "seconds": 0.48
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/water/draw.ogg",

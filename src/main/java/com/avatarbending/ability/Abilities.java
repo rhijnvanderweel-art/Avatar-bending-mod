@@ -46,6 +46,8 @@ public final class Abilities {
 	public static final AbilityDef CRASHING_WAVE = slot("water.crashing_wave", Element.WATER, 5, ActivationType.CHARGE, true, WaterskinUse.NONE);
 	public static final AbilityDef ICEFALL = slot("water.icefall", Element.WATER, 6, ActivationType.TAP, true, WaterskinUse.EMPTIES);
 	public static final AbilityDef FROST_BARRAGE = slot("water.frost_barrage", Element.WATER, 7, ActivationType.TOGGLE, true, WaterskinUse.EMPTIES);
+	/** Water 8 (decision 115): a charged ball of water bursting out as a high-pressure jet. */
+	public static final AbilityDef WATER_CANNON = slot("water.water_cannon", Element.WATER, 8, ActivationType.CHARGE, true, WaterskinUse.REUSABLE);
 	public static final AbilityDef PUPPET_MASTER = sub("blood.puppet_master", SubElement.BLOOD, 1, ActivationType.TAP);
 	public static final AbilityDef DISARM = sub("blood.disarm", SubElement.BLOOD, 2, ActivationType.TAP);
 
@@ -196,7 +198,7 @@ public final class Abilities {
 
 	/**
 	 * Avatar slot choices. Slot 1 is the main element (its base abilities); slots 2-7 map to ability numbers 3-8 of
-	 * each element, and slot 7 additionally offers Air 9 (Tailwind). Water has no ability 8, so it offers nothing in slot 7.
+	 * each element, and slot 7 additionally offers Air 9 (Tailwind). Since decision 115 water has an ability 8 (Water Cannon) too.
 	 */
 	public static List<AbilityDef> avatarOptions(int slot) {
 		List<AbilityDef> out = new ArrayList<>();

@@ -79,6 +79,18 @@ public final class Payloads {
 		}
 	}
 
+	/** A press of the jump key during a beam clash (decision 115); the server counts it, a few per tick at most. */
+	public record ClashPush() implements CustomPacketPayload {
+		public static final Type<ClashPush> TYPE = newType("clash_push");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ClashPush> CODEC = StreamCodec.of((buf, p) -> {
+		}, buf -> new ClashPush());
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Element chosen in the element selection screen. */
 	public record ChooseElement(String element) implements CustomPacketPayload {
 		public static final Type<ChooseElement> TYPE = newType("choose_element");
@@ -387,6 +399,32 @@ public final class Payloads {
 					buf.writeInt(p.seed);
 				}, buf -> new Fx(buf.readUtf(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(),
 						buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/**
+	 * A beam clash for the clients around it (decision 115): the two benders, the look of each beam ({@code air},
+	 * {@code fire}, {@code blue_fire}, {@code water}, "+" when empowered), the meter (-1 = b wins .. +1 = a wins), and
+	 * once it ends {@code active} false with the winner (1 = a, 2 = b, 0 = draw).
+	 */
+	public record Clash(int id, int userA, int userB, String kindA, String kindB, float progress, boolean active, int winner)
+			implements CustomPacketPayload {
+		public static final Type<Clash> TYPE = newType("clash");
+		public static final StreamCodec<RegistryFriendlyByteBuf, Clash> CODEC = StreamCodec.of((buf, p) -> {
+			buf.writeVarInt(p.id);
+			buf.writeVarInt(p.userA);
+			buf.writeVarInt(p.userB);
+			buf.writeUtf(p.kindA, 16);
+			buf.writeUtf(p.kindB, 16);
+			buf.writeFloat(p.progress);
+			buf.writeBoolean(p.active);
+			buf.writeVarInt(p.winner);
+		}, buf -> new Clash(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(16), buf.readUtf(16), buf.readFloat(),
+				buf.readBoolean(), buf.readVarInt()));
 
 		@Override
 		public Type<? extends CustomPacketPayload> type() {

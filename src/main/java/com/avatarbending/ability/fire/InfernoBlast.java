@@ -20,6 +20,7 @@ import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.Stamina;
+import com.avatarbending.combat.Beams;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
@@ -76,15 +77,19 @@ final class InfernoBlast extends ActiveAbility {
 			if (age > 40) finish(EndReason.FINISHED);
 			return;
 		}
-		if (age - blastStart > c.i("maxTicks")) {
+		if (age - blastStart > c.i("maxTicks") && !Beams.clashing(this)) {
 			finish(EndReason.FINISHED);
 			return;
 		}
 		ServerLevel level = level();
 		Vec3 origin = handPos(0.8);
-		Vec3 dir = look();
-		double range = c.d("range");
+		Vec3 dir = Beams.direction(this, look());
+		double fullRange = c.d("range");
 		double radius = c.d("coneRadius");
+		// a clashing beam (decision 115): the core of the blast meets the other beam; the clash cuts it short
+		Beams.update(this, user, def, origin, dir, fullRange, Math.max(1.0, radius * 0.25), noon);
+		double range = Beams.clip(this, origin, fullRange);
+		if (range < fullRange) radius *= range / fullRange;
 		if (age % Math.max(1, BendingConfig.get().i("world.lightsPerSourceTicks")) == 0) {
 			for (double f : new double[] {0.1, 0.45, 0.85}) TempLights.light(level, origin.add(dir.scale(range * f)), 15);
 		}
@@ -136,6 +141,7 @@ final class InfernoBlast extends ActiveAbility {
 
 	@Override
 	protected void onEnd(EndReason reason) {
+		Beams.remove(this);
 		LivingEntity e = entity();
 		Attr.clear(e, Attributes.MOVEMENT_SPEED, ROOT_SPEED);
 		Attr.clear(e, Attributes.JUMP_STRENGTH, ROOT_JUMP);

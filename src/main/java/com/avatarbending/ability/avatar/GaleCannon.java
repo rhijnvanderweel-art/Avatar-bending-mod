@@ -10,6 +10,7 @@ import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
 import com.avatarbending.bender.Bender;
+import com.avatarbending.combat.Beams;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.world.BlockJobs;
@@ -20,9 +21,16 @@ import com.avatarbending.world.BlockJobs;
  * fire (or it fires by itself after {@code aimTicks}). The beam is almost instant: {@code range} blocks in any
  * direction, straight through shields, guards and blocks, tearing out everything but the hardest blocks along its
  * {@code blockRadius} and slamming whatever stands in its {@code beamRadius}. The whole area shakes.
+ * <p>
+ * The beam then stays in the air for {@code beamTicks} (decision 115) as one of the clashing beams: if another bender's
+ * beam meets it (or is already coming at the avatar when they fire, in which case the instant blast is held back), a
+ * {@link Beams beam clash} decides it.
  */
 final class GaleCannon extends AvatarMove {
 	private boolean aiming;
+	private boolean firing;
+	private int fireStart;
+	private Vec3 fireDir;
 
 	GaleCannon(Bender bender) {
 		super(bender, Abilities.GALE_CANNON);
@@ -44,6 +52,17 @@ final class GaleCannon extends AvatarMove {
 	@Override
 	protected void onTick() {
 		ConfigTree.Section c = cfg();
+		if (firing) {
+			if (age - fireStart > c.i("beamTicks") && !Beams.clashing(this)) {
+				finish(EndReason.FINISHED);
+				return;
+			}
+			Vec3 dir = Beams.direction(this, fireDir);
+			Vec3 from = entity().getEyePosition().add(dir.scale(0.8));
+			Beams.update(this, entity(), def, from, dir, c.d("range"), c.d("beamRadius"), false);
+			if (Beams.clashing(this)) setVisual(4);
+			return;
+		}
 		if (!aiming) {
 			if (age % 3 == 0) {
 				farFx(level(), "air.gale_cannon_gather", handPos(0.6), Vec3.ZERO, 1f + age / (float) c.i("chargeTicks"), 0, 64);
@@ -61,11 +80,12 @@ final class GaleCannon extends AvatarMove {
 
 	@Override
 	protected void onInput(InputAction action) {
-		if (action == InputAction.RIGHT_PRESS && aiming) fire();
+		if (action == InputAction.RIGHT_PRESS && aiming && !firing) fire();
 	}
 
 	@Override
 	protected void onToggleOff() {
+		if (firing) return;
 		if (aiming) fire();
 		else finish(EndReason.TOGGLED_OFF);
 	}
@@ -79,7 +99,13 @@ final class GaleCannon extends AvatarMove {
 		double range = c.d("range");
 		Vec3 to = from.add(dir.scale(range));
 		boolean hit = false;
-		if (!harmless()) {
+		firing = true;
+		fireStart = age;
+		fireDir = dir;
+		setVisual(3);
+		// another beam already coming at the avatar: the two clash instead of the blast going off
+		boolean clash = Beams.update(this, user, def, from, dir, range, c.d("beamRadius"), false);
+		if (!harmless() && !clash) {
 			double beam = c.d("beamRadius");
 			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(beam),
 					e -> e != user && e.isAlive() && !e.isSpectator())) {
@@ -107,13 +133,17 @@ final class GaleCannon extends AvatarMove {
 			}
 		}
 		playAnim("avatar/gale_cannon_fire");
-		farFx(level, "air.gale_cannon_beam", from, dir, (float) range, 0, c.d("shakeRadius"));
+		if (!clash) farFx(level, "air.gale_cannon_beam", from, dir, (float) range, 0, c.d("shakeRadius"));
 		cue("air.gale_cannon_fire");
 		Cinematics.shake(level, user.position(), c.d("shakeRadius"), 1.4f, 40);
-		Cinematics.shake(level, to, c.d("shakeRadius") * 0.6, 1.0f, 30);
+		if (!clash) Cinematics.shake(level, to, c.d("shakeRadius") * 0.6, 1.0f, 30);
 		Cinematics.impactFrame(level, user.position(), c.d("shakeRadius") * 0.5, 3);
 		fired(hit);
 		startCooldown();
-		finish(EndReason.FINISHED);
+	}
+
+	@Override
+	protected void end(EndReason reason) {
+		Beams.remove(this);
 	}
 }

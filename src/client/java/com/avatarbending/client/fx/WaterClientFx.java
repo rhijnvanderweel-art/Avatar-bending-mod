@@ -119,6 +119,25 @@ public final class WaterClientFx {
 			WaterVisualsRenderer.ring(p.add(0, -0.9, 0), 3.5f, 12);
 			splash(level, p, 2f, q, new Vec3(0, 1, 0));
 		});
+		// Water Cannon (decision 115): droplets drawn into the ball, the burst from the hands, spray where the jet hits
+		FxPlayer.register("water.cannon_charge", (level, fx, q) -> {
+			Vec3 p = pos(fx);
+			for (int k = 0; k < Math.max(3, (int) (8 * q * fx.scale())); k++) {
+				Vec3 off = new Vec3(RANDOM.nextDouble() - 0.5, RANDOM.nextDouble() - 0.5, RANDOM.nextDouble() - 0.5).normalize().scale(1.4 + RANDOM.nextDouble());
+				spawn(level, ModParticles.WATER_DROP, p.x + off.x, p.y + off.y, p.z + off.z, -off.x * 0.12, -off.y * 0.12, -off.z * 0.12);
+			}
+		});
+		FxPlayer.register("water.cannon_burst", (level, fx, q) -> {
+			Vec3 p = pos(fx);
+			Vec3 d = dir(fx);
+			for (int k = 0; k < Math.max(10, (int) (26 * q * fx.scale())); k++) {
+				spawn(level, ModParticles.SPRAY, p.x, p.y, p.z, d.x * 0.6 + (RANDOM.nextDouble() - 0.5) * 0.4, d.y * 0.6 + (RANDOM.nextDouble() - 0.5) * 0.4,
+						d.z * 0.6 + (RANDOM.nextDouble() - 0.5) * 0.4);
+			}
+			WaterVisualsRenderer.ring(p, 1.2f * fx.scale(), 8);
+		});
+		FxPlayer.register("water.cannon_splash", (level, fx, q) -> splash(level, pos(fx), fx.scale(), q, dir(fx).scale(-1)));
+		FxPlayer.register("water.cannon_end", (level, fx, q) -> drops(level, pos(fx), 0.6f, (int) (14 * q)));
 		FxPlayer.register("water.drip", (level, fx, q) -> drops(level, pos(fx), fx.scale() * 0.4f, (int) (3 * q)));
 		FxPlayer.register("water.freeze_burst", (level, fx, q) -> {
 			Vec3 p = pos(fx);

@@ -103,6 +103,11 @@ ABILITIES = [
      "down."),
     ("water.frost_barrage", "Frost Barrage", "Toggle to form ice spikes that float around you. Right click fires them "
      "one by one where you look. Leftover spikes drop when you stop."),
+    ("water.water_cannon", "Water Cannon", "Hold to press water into a ball between your hands, then let go: it "
+     "bursts out as a high-pressure jet that follows your aim. Short range, but it hits hard, pushes back and leaves "
+     "everyone it touches wet for 15 seconds. Meeting another beam head-on starts a beam clash: mash jump to win it."),
+    ("water.water_cannon.full_moon", "Water Cannon (Full Moon)", "Under the full moon the jet is twice as thick, reaches "
+     "much further and hits harder."),
     ("blood.puppet_master", "Puppet Master", "Full moon only. Take over the body of the player or creature you look "
      "at and become them for 30 seconds: their view, their inventory and ender chest, everything they can do. A "
      "possessed player can only watch. Your own body stays behind; you take 40%% less damage while it lasts. Press "
@@ -126,9 +131,11 @@ ABILITIES = [
     ("fire.fire_daggers", "Fire Daggers", "Toggle to form a blade of fire in each hand. Left click to strike in a "
      "combo; hits knock back and set targets on fire."),
     ("fire.inferno_blast", "Inferno Blast", "Plant your feet and blast fire from both fists: far stronger than Flame "
-     "Stream and it sets blocks on fire, but you cannot move while blasting."),
-    ("fire.inferno_blast.noon", "Inferno Blast (Noon)", "With the sun's advantage at noon, Inferno Blast becomes an "
-     "enormous torrent of fire that burns and destroys everything in its path."),
+     "Stream and it sets blocks on fire, but you cannot move while blasting. Meeting another beam head-on starts a "
+     "beam clash: mash jump to win it."),
+    ("fire.inferno_blast.noon", "Inferno Blast (Noon)", "With the sun's advantage at noon, Inferno Blast starts as a "
+     "narrow jet and flares out into an enormous blast sixty blocks long that burns and destroys everything in its path. "
+     "It takes your whole stamina bar at once, then burns for up to ten seconds without needing any more."),
     ("lightning.lightning_strike", "Lightning Strike", "Gather energy and fire lightning from your fingertips. Nothing "
      "can block it: not shields, not walls, not spheres of air."),
     ("lightning.redirect", "Redirect", "Catch lightning aimed at you and send it away. No cooldown, but using it when "
@@ -160,37 +167,37 @@ ABILITIES = [
     # Avatar State moves (decision 109): what the fighting slots become while the Avatar State lasts
     ("air.sky_maelstrom", "Sky Maelstrom", "Avatar State (air 1-6). You spin up into the sky while a tornado a hundred "
      "blocks high forms around you. It roams, pulls creatures and loose blocks in, whirls and hurts them, carries them "
-     "to the top and flings them away to fall. It never touches you. Uses all the state's power."),
+     "to the top and flings them away to fall. It never touches you. Uses one of the state's three powers; needs the element's full potential."),
     ("air.gale_cannon", "Gale Cannon", "Avatar State (air 7-9). Every stream of air around rushes into your hands; then "
      "aim and press again: a near-instant beam of wind a hundred blocks long, in any direction, through every shield and "
-     "block. Uses half the state's power."),
-    ("water.oceans_wrath", "Ocean's Wrath", "Avatar State (water). A thunderstorm breaks, and fifty blocks behind you a "
-     "tsunami two hundred blocks high rises and rolls forward over everything in front of you. Uses all the state's power."),
+     "block. The beam hangs in the air a moment and can clash with another beam. Uses one of the state's three powers; needs the element's full potential."),
+    ("water.oceans_wrath", "Ocean's Wrath", "Avatar State (water). A thunderstorm breaks, and about ten blocks in front of "
+     "you a tsunami two hundred blocks high and 130 wide rises and rolls forward over everything. Uses one of the state's three powers; needs the element's full potential."),
     ("blood.blood_frenzy", "Blood Frenzy", "Avatar State (bloodbending 1). Look at a player: every creature around "
-     "them, hostile or not, turns on them for thirty seconds. Uses half the state's power."),
+     "them, hostile or not, turns on them for thirty seconds. Costs none of the state's power, but has a long cooldown."),
     ("blood.moon_call", "Moon Call", "Avatar State (bloodbending 2). Call the full moon into the sky, day or night: "
      "every waterbender in this world bends with its strength, and bloodbending works. Use again to send it away. "
-     "Uses half the state's power."),
+     "Costs none of the state's power, but has a long cooldown."),
     ("fire.phoenix_dive", "Phoenix Dive", "Avatar State (fire 1-4). Fly a phoenix of fire through its own eyes while "
      "your body stands still and takes 80%% less damage. It explodes where it strikes (or when you press again), with a "
-     "pillar of fire from the sky. Uses half the state's power."),
+     "pillar of fire from the sky. Uses one of the state's three powers; needs the element's full potential."),
     ("fire.comet_fall", "Comet Fall", "Avatar State (fire 5-8). Drag a comet fifty blocks across down from the sky "
      "onto the spot you look at: a giant crater, and for a while every firebender in the world burns as at noon. "
-     "Uses all the state's power."),
+     "Uses one of the state's three powers; needs the element's full potential."),
     ("lightning.sky_splitter", "Sky Splitter", "Avatar State (lightning). A colossal bolt splits the sky and strikes "
-     "where you look, instantly, through every shield, leaving a crater. Uses half the state's power."),
+     "where you look, instantly, through every shield, leaving a crater. Costs none of the state's power, but has a long cooldown."),
     ("earth.titan_wall", "Titan Wall", "Avatar State (earth 1-3). A wall forty blocks wide and two hundred high tears "
      "out of the ground in front of you and topples over onto everything there. Nobody in its path can escape until it "
-     "lands. You cannot be hurt while it rises. Uses all the state's power."),
+     "lands. You cannot be hurt while it rises. Uses one of the state's three powers; needs the element's full potential."),
     ("earth.earthen_moon", "Earthen Moon", "Avatar State (earth 4-8). For about 25 seconds you tear the ground up "
      "into a ball fifty blocks across high above you, sweeping up creatures with it, then hurl it where you look. "
-     "Crushes, breaks armour and leaves a giant crater. Uses all the state's power."),
+     "Crushes, breaks armour and leaves a giant crater. Uses one of the state's three powers; needs the element's full potential."),
 ]
 for aid, name, desc in ABILITIES:
     L["ability.avatarbending." + aid] = name
     L["ability.avatarbending." + aid + ".desc"] = desc
 for base in ["water.water_spout", "water.tide_shield", "water.water_whip", "water.deep_freeze", "water.crashing_wave",
-             "water.icefall", "water.frost_barrage"]:
+             "water.icefall", "water.frost_barrage", "water.water_cannon"]:
     L["ability.avatarbending." + base + ".full_moon"] = L["ability.avatarbending." + base] + " (Full Moon)"
 
 L["ability.avatarbending.tag.toggle"] = "Toggle"
@@ -227,6 +234,8 @@ L["message.avatarbending.avatar_state_end"] = "The Avatar State fades."
 L["message.avatarbending.full_potential"] = "You learned the full potential of %s!"
 L["message.avatarbending.full_potential.detail"] = "In the Avatar State, your %s abilities now become its giant moves (see the skill tree's Full potential page)."
 L["gui.avatarbending.avatar_state.ready"] = "Avatar State: ready"
+L["gui.avatarbending.clash.you"] = "You"
+L["gui.avatarbending.clash.mash"] = "BEAM CLASH! Mash %s!"
 L["gui.avatarbending.avatar_state.active"] = "Avatar State: active, %s left"
 L["gui.avatarbending.avatar_state.cooldown"] = "Avatar State: ready again in %s"
 L["gui.avatarbending.avatar_state.needs_fighting"] = "Only triggers in fighting mode (R)"
@@ -530,6 +539,10 @@ for key, text in [
         ("creative.sub.unknown", "Unknown sub-bending: use lightning or blood"),
         ("creative.sub.wrong_element", "%s cannot use %s: it belongs to another element"),
         ("creative.xp", "Gave %s %s exp (now %s)"),
+        ("creative.clash.started", "A clash dummy appears ahead. Fire your beam at it, then mash jump!"),
+        ("creative.clash.no_beam", "Your element has no beam to clash with (air, fire and water do)"),
+        ("creative.clash.no_opponent_beam", "Choose air, fire or water: earth has no beam"),
+        ("creative.clash.dummy", "Clash dummy"),
         ("creative.fullpotential.true", "%s learned the full potential of %s"),
         ("creative.fullpotential.false", "%s no longer knows the full potential of %s"),
         ("creative.fullpotential.all", "all four elements"),

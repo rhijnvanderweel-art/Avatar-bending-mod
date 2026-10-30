@@ -101,6 +101,7 @@ public final class ServerEvents {
 			Minigame.clear();
 			SpiritTrade.clear();
 			IrohDialogue.clear();
+			com.avatarbending.combat.Beams.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -236,6 +237,7 @@ public final class ServerEvents {
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		Freezes.tick(server);
+		com.avatarbending.combat.Beams.tick(server);
 		BlockJobs.tick(server);
 		TempLights.tick(server);
 		Minigame.tick(server);

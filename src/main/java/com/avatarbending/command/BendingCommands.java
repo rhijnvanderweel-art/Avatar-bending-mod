@@ -113,6 +113,17 @@ public final class BendingCommands {
 										.executes(c -> fullPotential(c, List.of(c.getSource().getPlayerOrException())))
 										.then(Commands.argument("targets", EntityArgument.players())
 												.executes(c -> fullPotential(c, EntityArgument.getPlayers(c, "targets")))))))
+						// practise a beam clash against a dummy (decision 115): its element, then full power for you, for it
+						.then(Commands.literal("clash").then(Commands.argument("element", StringArgumentType.word())
+								.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("air", "fire", "water"), b))
+								.executes(c -> clash(c, "normal", "normal"))
+								.then(Commands.argument("yours", StringArgumentType.word())
+										.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("normal", "full"), b))
+										.executes(c -> clash(c, StringArgumentType.getString(c, "yours"), "normal"))
+										.then(Commands.argument("theirs", StringArgumentType.word())
+												.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("normal", "full"), b))
+												.executes(c -> clash(c, StringArgumentType.getString(c, "yours"),
+														StringArgumentType.getString(c, "theirs")))))))
 						.then(Commands.literal("xp").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 								.executes(c -> creativeXp(c, List.of(c.getSource().getPlayerOrException())))
 								.then(Commands.argument("targets", EntityArgument.players())
@@ -308,6 +319,20 @@ public final class BendingCommands {
 			done++;
 		}
 		return done;
+	}
+
+	/** Starts a practice beam clash against a dummy bender of the given element ("full": noon or full-moon power). */
+	private static int clash(CommandContext<CommandSourceStack> c, String yours, String theirs) throws CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		Element e;
+		try {
+			e = Element.byName(StringArgumentType.getString(c, "element"));
+		} catch (IllegalArgumentException ex) {
+			return fail(c, "creative.clash.no_opponent_beam");
+		}
+		String problem = com.avatarbending.combat.ClashSimulator.start(p, e, yours.equals("full"), theirs.equals("full"));
+		if (problem != null) return fail(c, problem);
+		return ok(c, "creative.clash.started");
 	}
 
 	/** Adds bending exp (avatars then choose their own abilities with it, unlike /max). */

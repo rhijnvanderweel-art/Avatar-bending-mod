@@ -144,6 +144,31 @@
     ],
     "subtitle": "subtitles.avatarbending.status.stamina_empty"
   },
+  "clash.start": {
+    "sounds": [
+      {
+        "name": "avatarbending:clash/start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.clash.start"
+  },
+  "clash.loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:clash/loop",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.clash.loop"
+  },
+  "clash.end": {
+    "sounds": [
+      {
+        "name": "avatarbending:clash/end"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.clash.end"
+  },
   "status.full_moon": {
     "sounds": [
       {
@@ -1713,6 +1738,32 @@
       }
     ],
     "subtitle": "subtitles.avatarbending.water.ice_melt"
+  },
+  "water.cannon_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/cannon_charge",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.cannon_charge"
+  },
+  "water.cannon_fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/cannon_fire"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.cannon_fire"
+  },
+  "water.cannon_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/cannon_hit",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.cannon_hit"
   },
   "water.wave_charge": {
     "sounds": [

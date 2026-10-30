@@ -20,6 +20,7 @@ public final class WaterAbilities {
 		AbilityRegistry.register(AbilityImpl.of(Abilities.CRASHING_WAVE, CrashingWave::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.ICEFALL, Icefall::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FROST_BARRAGE, FrostBarrage::new));
+		AbilityRegistry.register(AbilityImpl.of(Abilities.WATER_CANNON, WaterCannon::new));
 		TideShield.init();
 		Freezes.init();
 	}

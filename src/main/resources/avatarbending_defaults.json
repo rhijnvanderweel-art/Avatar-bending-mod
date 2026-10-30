@@ -45,7 +45,7 @@
     "spamMin": 0.1,
     "thresholds": {
       "air": [0, 40, 120, 250, 420, 650, 950, 1300, 1750],
-      "water": [0, 40, 140, 300, 550, 900, 1350],
+      "water": [0, 40, 140, 300, 550, 900, 1350, 1850],
       "fire": [0, 40, 130, 280, 480, 750, 1100, 1550],
       "earth": [0, 40, 130, 280, 480, 750, 1100, 1550]
     },
@@ -139,7 +139,22 @@
     "animtestToggleTicks": 80
   },
   "combat": {
-    "fluidKnockbackCompensation": 2.2
+    "fluidKnockbackCompensation": 2.2,
+    "beamClash": {
+      "_comment": "Beam clashes (decision 115): Gale Cannon, Inferno Blast and Water Cannon meeting head-on. Each jump press pushes the clash point 1/pressesToWin of the way (times empoweredMultiplier for a noon or full-moon beam, avatarStateMultiplier for Gale Cannon); at most maxPressesPerTick count per tick. NPCs press npcPressesPerSecond. After maxTicks the side ahead wins (a draw throws both back by drawKnockback). The loser takes obliterateDamage through every guard and winKnockback. Clients within broadcastRadius see it; the two benders watch from the side, sideViewDistance times the clash's length away. /bending creative clash puts its dummy simulatorDistance ahead.",
+      "pressesToWin": 36,
+      "empoweredMultiplier": 1.25,
+      "avatarStateMultiplier": 1.2,
+      "maxPressesPerTick": 2,
+      "npcPressesPerSecond": 6.0,
+      "maxTicks": 400,
+      "obliterateDamage": 36.0,
+      "winKnockback": 2.6,
+      "drawKnockback": 1.4,
+      "broadcastRadius": 128.0,
+      "sideViewDistance": 0.75,
+      "simulatorDistance": 16.0
+    }
   },
   "items": {
     "windStaff": {
@@ -426,7 +441,7 @@
         "shakeRadius": 140.0
       },
       "gale_cannon": {
-        "_comment": "Avatar State, air 7-9: a cutscene while the air gathers in the avatar's hands (chargeTicks), then aim and press again (or it fires itself after aimTicks): a near-instant beam range blocks long in any direction, through every shield and block. Creatures within beamRadius take damage and are thrown (knockback); blocks within blockRadius of the beam up to maxHardness are torn out. Everyone within shakeRadius feels it.",
+        "_comment": "Avatar State, air 7-9: a cutscene while the air gathers in the avatar's hands (chargeTicks), then aim and press again (or it fires itself after aimTicks): a near-instant beam range blocks long in any direction, through every shield and block. Creatures within beamRadius take damage and are thrown (knockback); blocks within blockRadius of the beam up to maxHardness are torn out. Everyone within shakeRadius feels it. The beam stays in the air for beamTicks, where it can clash with another beam (decision 115).",
         "power": 1,
         "cooldown": 900,
         "staminaCost": 15.0,
@@ -439,7 +454,8 @@
         "knockback": 3.0,
         "blockRadius": 1.6,
         "maxHardness": 60.0,
-        "shakeRadius": 120.0
+        "shakeRadius": 120.0,
+        "beamTicks": 30
       }
     },
     "water": {
@@ -624,6 +640,29 @@
           "damage": 9.0,
           "knockback": 0.7,
           "wetSeconds": 16.0
+        }
+      },
+      "water_cannon": {
+        "_comment": "Water 8: charge (decision 115). Hold to press water into a ball between the hands (maxChargeTicks to full), let go: a high-pressure jet from the hands, range long and radius thick, for beamTicksMin to beamTicksMax ticks by the charge, following the aim. Every hitInterval whoever it touches takes damage (60-100% by charge), is pushed (knockback, knockbackUp) and stays wet for wetSeconds. It can clash with other beams.",
+        "cooldown": 260,
+        "staminaCost": 24.0,
+        "maxChargeTicks": 40,
+        "beamTicksMin": 16,
+        "beamTicksMax": 40,
+        "range": 14.0,
+        "radius": 0.55,
+        "damage": 3.0,
+        "hitInterval": 4,
+        "knockback": 0.45,
+        "knockbackUp": 0.08,
+        "wetSeconds": 15.0,
+        "fullMoon": {
+          "_comment": "Water Cannon (Full Moon): a thicker, longer, harder jet.",
+          "range": 24.0,
+          "radius": 1.1,
+          "damage": 4.5,
+          "knockback": 0.7,
+          "beamTicksMax": 56
         }
       },
       "oceans_wrath": {

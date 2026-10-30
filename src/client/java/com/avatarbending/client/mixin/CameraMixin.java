@@ -16,11 +16,13 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.client.fx.AvatarMovesClientFx;
 import com.avatarbending.client.fx.Cinema;
+import com.avatarbending.client.render.ClashRenderer;
 
 /**
  * The Avatar State's camera work (decisions 109, 113, 114): after vanilla placed the camera, a running cutscene moves
  * it along its Blender track (detaching it, so the player's body is drawn), rolls it and sets its field of view; while
- * the player flies a phoenix it sits on the bird with the player's own look; screen shakes jolt it.
+ * the player flies a phoenix it sits on the bird with the player's own look; in a beam clash it shows the clash from
+ * the side (decision 115); screen shakes jolt it. On the Air Scooter the view widens with speed.
  */
 @Mixin(Camera.class)
 public abstract class CameraMixin {
@@ -86,6 +88,15 @@ public abstract class CameraMixin {
 		Vec3 ride = scene == null ? AvatarMovesClientFx.phoenixCamera(partialTicks, avatarbending$look()) : null;
 		if (ride != null) {
 			setPosition(ride);
+			detached = true;
+		}
+		// beam clash: a side view of the whole clash (decision 115)
+		Vec3[] clash = scene == null && ride == null ? ClashRenderer.camera(partialTicks, position()) : null;
+		if (clash != null) {
+			Vec3 d = clash[1].subtract(clash[0]);
+			double len = Math.max(1e-4, d.length());
+			setRotation((float) Math.toDegrees(Math.atan2(-d.x, d.z)), (float) Math.toDegrees(-Math.asin(d.y / len)));
+			setPosition(clash[0]);
 			detached = true;
 		}
 		float[] shake = Cinema.shake(position(), partialTicks);
