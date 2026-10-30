@@ -2349,6 +2349,279 @@ def ki_dojo() -> Template:
     return t
 
 
+KI_S, KI_G, KI_R = 106, 6, 44.0  # island template size, its ground layer (at sea level), the shore's mean radius
+KI_V = 3  # the village ground: this many layers above the ground layer
+# (dx, dz) from the island's centre: the houses with their door's facing, size (w, d), look, and chest
+KI_HOUSES = [
+    (-20, -1, "south", 7, 6, 0, None), (-31, -1, "south", 7, 6, 2, "chests/kyoshi_island"),
+    (-11, 15, "north", 7, 6, 1, None), (11, 15, "north", 7, 6, 2, None), (-23, 15, "north", 7, 6, 0, None),
+    (23, 15, "north", 7, 6, 1, None), (-15, 27, "east", 7, 6, 2, None), (17, 27, "west", 7, 6, 0, None),
+    (35, 4, "north", 7, 6, 2, "chests/kyoshi_island"),
+]
+KI_STATUE = (0, -9)  # the statue block's column, (dx, dz) from the centre; it looks south down the main street
+KI_DOJO = (24, -9)
+
+
+def ki_island_template() -> Template:
+    """Kyoshi Island (a sea part: layer KI_G at sea level, every column filled down to the sea floor): a green island
+    with a sand beach, a wooded hill to the north and a harbour cove to the south. The village lies on the flat between
+    them: a paved plaza with Kyoshi's statue on a stepped pedestal looking down the main street to the harbour, a
+    cross street, ten timber houses with curved tiled roofs, the warriors' dojo with its training yard, terraced
+    fields with water channels, gardens and lantern posts, a stone quay round the cove with a pier, two boats and a
+    lookout pavilion on the hill. Seven Kyoshi warriors; three chests."""
+    rnd = random.Random(56)
+    S, g = KI_S, KI_G
+    c = S // 2
+    t = Template(S, g + KI_V + 28, S)
+
+    def cove(x, z, grow=0.0):
+        return ((x - c - 1) / (9.5 + grow)) ** 2 + ((z - c - 38) / (14.0 + grow)) ** 2 <= 1
+
+    def shore(x, z):
+        ang = math.atan2(z - c, x - c)
+        R = KI_R * (1 + 0.06 * math.sin(3 * ang + 0.6) + 0.04 * math.sin(5 * ang + 2.1) + 0.03 * math.sin(8 * ang + 1.0))
+        return math.hypot(x - c, z - c) / R
+
+    def village(x, z):
+        return shore(x, z) <= 0.87 and z - c >= -16
+
+    hill_at = (c - 4, c - 27)
+    height: dict = {}
+    for x in range(S):
+        for z in range(S):
+            r = shore(x, z) + rnd.uniform(-0.006, 0.006)
+            if r > 1.13:
+                continue
+            if r > 1.0:
+                h = -1 - int((r - 1.0) / 0.13 * 5)
+            elif r > 0.96:
+                h = 0
+            else:
+                base = min(KI_V, 1 + int((0.96 - r) * 30))
+                hill = 13 * math.exp(-((x - hill_at[0]) ** 2 + (z - hill_at[1]) ** 2) / (2 * 11.5 ** 2))
+                fade = min(1.0, max(0.0, ((c - 16) - z) / 12)) ** 0.8  # the hill eases into the flat of the village
+                h = base + int(round(hill * (fade if base == KI_V else 1.0)))
+                if village(x, z):
+                    h = KI_V
+            if cove(x, z) and z > c + 22:
+                h = -4
+            height[(x, z)] = h
+    # the ground: sand on the beach and the shelf, grass with dirt over stone inland, rock on the steep hillside
+    for (x, z), h in height.items():
+        steep = max(abs(h - height.get((x + dx, z + dz), h)) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        if h <= 0 or (h == 1 and shore(x, z) > 0.9):
+            top, under = ("minecraft:sand", "minecraft:sand") if rnd.random() < 0.93 else ("minecraft:gravel", "minecraft:sand")
+        elif steep >= 3 and h > KI_V + 2:
+            top = under = rnd.choice(("minecraft:stone", "minecraft:andesite", "minecraft:stone"))
+        else:
+            top, under = "minecraft:grass_block[snowy=false]", "minecraft:dirt"
+        depth = 1 if h < 0 else 3
+        for k in range(depth + 1):
+            y = g + h - k
+            if y >= 0:
+                t.set(x, y, z, top if k == 0 else (under if k < 3 else "minecraft:stone"))
+
+    def at(dx, dz):
+        return c + dx, c + dz
+
+    def surf(x, z):
+        return g + height.get((x, z), 0)
+
+    def pave(x, z, s):
+        if (x, z) in height and height[(x, z)] >= 1:
+            t.set(x, surf(x, z), z, s)
+
+    V = g + KI_V  # the village's ground layer; people stand on V + 1
+    stone_mix = ("minecraft:stone_bricks", "minecraft:stone_bricks", "minecraft:polished_andesite", "minecraft:mossy_stone_bricks",
+                 "minecraft:cracked_stone_bricks")
+    # ---- the plaza: stone paving with a ring round the statue, cherry trees in the corners, benches, lanterns
+    for dx in range(-12, 13):
+        for dz in range(-15, 5):
+            x, z = at(dx, dz)
+            d = math.hypot(dx - KI_STATUE[0], (dz - KI_STATUE[1]) * 1.3)
+            s = rnd.choice(stone_mix)
+            if 9.0 <= d <= 10.0:
+                s = "minecraft:chiseled_stone_bricks" if (dx + dz) % 2 else "minecraft:polished_andesite"
+            elif abs(dx) == 12 or dz in (-15, 4):
+                s = "minecraft:polished_andesite"
+            pave(x, z, s)
+    for (dx, dz) in ((-10, -13), (10, -13), (-10, 2), (10, 2)):
+        x, z = at(dx, dz)
+        for (a, b) in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            t.set(x + a, V, z + b, "minecraft:grass_block[snowy=false]")
+        tree(t, x, V + 1, z, "cherry", 4, rnd)
+    for (dx, dz, f) in ((-6, 2, "north"), (6, 2, "north"), (-11, -6, "east"), (11, -6, "west")):
+        x, z = at(dx, dz)
+        for k in (-1, 0, 1):
+            xx, zz = (x + k, z) if f == "north" else (x, z + k)
+            t.set(xx, V + 1, zz, stairs("spruce", f))
+    # ---- Kyoshi's statue on a stepped pedestal: four steps, a plinth notched at the front for the plaque
+    sx, sz = at(*KI_STATUE)
+    for i, (hw, hd) in enumerate(((7, 5), (6, 4), (5, 3), (4, 2))):
+        y = V + 1 + i
+        zc = sz + 1  # the steps are centred a block in front of the statue
+        for x in range(sx - hw, sx + hw + 1):
+            for z in range(zc - hd, zc + hd + 1):
+                edge = x in (sx - hw, sx + hw) or z in (zc - hd, zc + hd)
+                s = ("minecraft:stone_bricks" if (x + z + i) % 3 else "minecraft:mossy_stone_bricks") if edge else "minecraft:polished_andesite"
+                if z == zc + hd and abs(x - sx) <= 2:
+                    s = stairs("stone_brick", "north")  # the steps up at the front
+                t.set(x, y, z, s)
+    py = V + 5  # the plinth layer (on the 9 x 5 platform), the pedestal in its middle
+    for x in range(sx - 2, sx + 3):
+        for z in range(sz - 1, sz + 2):
+            if (x, z) == (sx, sz + 1):
+                continue  # the notch in front of the plaque
+            t.set(x, py, z, "minecraft:chiseled_stone_bricks" if abs(x - sx) == 2 else "minecraft:polished_andesite")
+    statue(t, sx, py + 1, sz, "kyoshi_island", "south", height=11, across=2, along=1)
+    for x in (sx - 4, sx + 4):  # lanterns on the platform's front corners
+        t.set(x, V + 5, sz + 3, LANTERN)
+    # ---- the streets: the main street to the harbour, the cross street, lanes; lantern posts along them
+    for dz in range(5, 25):
+        for dx in range(-2, 3):
+            x, z = at(dx, dz)
+            if not cove(x, z, 1.0):
+                pave(x, z, rnd.choice(stone_mix) if abs(dx) < 2 else "minecraft:polished_andesite")
+    for dx in range(-40, 41):
+        for dz in (6, 7, 8):
+            x, z = at(dx, dz)
+            if (x, z) in height and height[(x, z)] == KI_V and shore(x, z) < 0.86:
+                pave(x, z, rnd.choice(("minecraft:packed_mud", "minecraft:packed_mud", "minecraft:dirt_path", "minecraft:gravel")))
+    for (fx, fz, tx, tz) in ((13, -2, 13, 5), (-14, -12, -14, 5), (-20, -12, -14, -12)):
+        for k in range(max(abs(tx - fx), abs(tz - fz)) + 1):
+            dx = fx + (tx - fx) * k // max(1, max(abs(tx - fx), abs(tz - fz)))
+            dz = fz + (tz - fz) * k // max(1, max(abs(tx - fx), abs(tz - fz)))
+            for a in (0, 1):
+                x, z = at(dx + (a if fx == tx else 0), dz + (a if fz == tz else 0))
+                pave(x, z, "minecraft:dirt_path" if rnd.random() < 0.7 else "minecraft:packed_mud")
+    for dx in range(-36, 37, 8):
+        for dz in (5, 9):
+            x, z = at(dx + (4 if dz == 9 else 0), dz)
+            if (x, z) in height and height[(x, z)] == KI_V and shore(x, z) < 0.84 and abs(dx) > 3:
+                lamp_post(t, x, V + 1, z)
+    for dz in range(10, 24, 6):
+        for dx in (-3, 3):
+            x, z = at(dx, dz)
+            lamp_post(t, x, V + 1, z)
+    # ---- the houses
+    houses = []
+    for (dx, dz, facing, w, d, style, loot) in KI_HOUSES:
+        h = ki_house(w, d, style, seed=dx * 7 + dz, loot=loot)
+        r = facing_turns(facing)
+        tw, td = turned_size(h, r)
+        x, z = at(dx, dz)
+        stamp(t, h, x - tw // 2, V, z - td // 2, r)
+        houses.append((x - tw // 2, z - td // 2, x - tw // 2 + tw - 1, z - td // 2 + td - 1))
+    # ---- the dojo and its training yard: sand, straw targets on posts, target blocks, a weapon rack
+    dojo = ki_dojo()
+    dw, dd = dojo.size[0], dojo.size[2]
+    x, z = at(*KI_DOJO)
+    stamp(t, dojo, x - dw // 2, V - 1, z - dd // 2)
+    yard = (x - 9, z + dd // 2 + 1, x + 9, z + dd // 2 + 6)
+    for xx in range(yard[0], yard[2] + 1):
+        for zz in range(yard[1], yard[3] + 1):
+            edge = xx in (yard[0], yard[2]) or zz in (yard[1], yard[3])
+            pave(xx, zz, "minecraft:polished_andesite" if edge else ("minecraft:sand" if (xx + zz) % 4 else "minecraft:gravel"))
+    for k, xx in enumerate(range(yard[0] + 3, yard[2] - 1, 4)):
+        t.set(xx, V + 1, yard[1] + 2, "minecraft:spruce_fence")
+        t.set(xx, V + 2, yard[1] + 2, "minecraft:hay_block[axis=y]" if k % 2 == 0 else "minecraft:target[power=0]")
+    for xx in range(yard[0] + 1, yard[0] + 4):
+        t.set(xx, V + 1, yard[3] - 1, "minecraft:spruce_fence")
+        t.set(xx, V + 2, yard[3] - 1, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
+    # ---- the fields west of the plaza: wheat in rows with water channels, a scarecrow, a fence
+    fx0, fz0 = at(-37, -16)
+    for xx in range(fx0, fx0 + 17):
+        for zz in range(fz0, fz0 + 9):
+            if (xx, zz) not in height or height[(xx, zz)] != KI_V or shore(xx, zz) > 0.86:
+                continue
+            if any(a <= xx <= b and e <= zz <= f for (a, e, b, f) in houses):
+                continue
+            edge = xx in (fx0, fx0 + 16) or zz in (fz0, fz0 + 8)
+            if edge:
+                t.set(xx, V, zz, "minecraft:coarse_dirt")
+                t.set(xx, V + 1, zz, "minecraft:oak_fence")
+            elif (zz - fz0) % 4 == 0:
+                t.set(xx, V, zz, "minecraft:water")
+            else:
+                t.set(xx, V, zz, "minecraft:farmland[moisture=7]")
+                t.set(xx, V + 1, zz, "minecraft:wheat[age=7]")
+    t.set(fx0 + 8, V + 1, fz0 + 2, "minecraft:oak_fence")
+    t.set(fx0 + 8, V + 2, fz0 + 2, "minecraft:hay_block[axis=y]")
+    t.set(fx0 + 8, V + 3, fz0 + 2, "minecraft:carved_pumpkin[facing=south]")
+    t.set(fx0 + 16, V + 1, fz0 + 4, "minecraft:oak_fence_gate[facing=east,in_wall=false,open=false,powered=false]")
+    # ---- the harbour: a stone quay round the cove, a pier with bollards and lanterns, a fish stall
+    for (x, z), h in list(height.items()):
+        if cove(x, z, 1.6) and not cove(x, z) and z > c + 20 and shore(x, z) < 1.0:
+            for y in range(g - 4, g + 1):
+                t.set(x, y, z, "minecraft:stone_bricks" if y < g else rnd.choice(("minecraft:stone_bricks", "minecraft:polished_andesite")))
+            for y in range(g + 1, g + h + 1):
+                t.set(x, y, z, AIR)
+            height[(x, z)] = 0
+    px, pz = at(1, 24)
+    for zz in range(pz, pz + 12):
+        for xx in (px - 1, px, px + 1):
+            for y in range(g - 4, g):
+                t.set(xx, y, zz, "minecraft:stone_bricks")
+            t.set(xx, g, zz, "minecraft:spruce_planks")
+        if (zz - pz) % 4 == 3:
+            for xx in (px - 1, px + 1):
+                t.set(xx, g + 1, zz, "minecraft:spruce_fence")
+    t.set(px - 1, g + 2, pz + 11, LANTERN)
+    t.set(px + 1, g + 2, pz + 11, LANTERN)
+    sx_, sz_ = at(-7, 23)  # the fish stall: an awning on posts over barrels
+    for (a, b) in ((0, 0), (3, 0), (0, 2), (3, 2)):
+        t.fill(sx_ + a, surf(sx_, sz_) + 1, sz_ + b, sx_ + a, surf(sx_, sz_) + 2, sz_ + b, "minecraft:spruce_fence")
+    for a in range(-1, 5):
+        for b in range(-1, 4):
+            t.set(sx_ + a, surf(sx_, sz_) + 3, sz_ + b, slab("mud_brick") if a in (-1, 4) or b in (-1, 3) else "minecraft:mud_bricks")
+    for a in (1, 2):
+        t.set(sx_ + a, surf(sx_, sz_) + 1, sz_ + 1, "minecraft:barrel[facing=up,open=false]")
+    t.set(sx_ + 1, surf(sx_, sz_) + 2, sz_ + 1, "minecraft:smoker[facing=south,lit=false]")
+    # ---- the lookout on the hill: a small pavilion with a curved roof, a stone path up to it
+    hx, hz = hill_at
+    top_h = height[(hx, hz)]
+    for a in range(-2, 3):
+        for b in range(-2, 3):
+            t.set(hx + a, g + top_h, hz + b, "minecraft:stone_bricks")
+            for y in range(g + top_h + 1, g + top_h + 5):
+                t.set(hx + a, y, hz + b, AIR)
+    for (a, b) in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+        t.fill(hx + a, g + top_h + 1, hz + b, hx + a, g + top_h + 3, hz + b, "minecraft:stripped_dark_oak_log[axis=y]")
+    curved_roof(t, hx - 2, hz - 2, hx + 2, hz + 2, g + top_h + 4, "deepslate_tile", over=1)
+    t.set(hx, g + top_h + 3, hz, HANGING_LANTERN)
+    zz = hz + 3
+    while zz < c - 14:  # steps down the slope towards the plaza
+        hh = height.get((hx, zz), KI_V)
+        for xx in (hx, hx + 1):
+            t.set(xx, g + hh, zz, "minecraft:cobblestone" if rnd.random() < 0.6 else "minecraft:mossy_cobblestone")
+        zz += 1
+    # ---- trees on the hill and round the edges of the village
+    for _ in range(140):
+        x, z = rnd.randint(4, S - 5), rnd.randint(4, S - 5)
+        h = height.get((x, z))
+        if h is None or h < KI_V or (village(x, z) and shore(x, z) < 0.8) or math.hypot(x - hx, z - hz) < 5 or abs(x - hx) <= 2 and z > hz:
+            continue
+        if t.get(x, g + h + 1, z) is not None or "grass" not in (t.get(x, g + h, z) or ""):
+            continue
+        kind = rnd.choice(("oak", "oak", "birch", "spruce", "cherry")) if h > KI_V else "oak"
+        tree(t, x, g + h + 1, z, kind, rnd.randint(4, 6), rnd)
+    # ---- people and boats
+    for (dx, dz) in ((KI_DOJO[0] - 4, 3), (KI_DOJO[0] + 2, 4), (KI_DOJO[0] + 6, 2),  # training in the yard
+                     (-5, -2), (5, -3), (0, 12), (4, 23)):
+        x, z = at(dx, dz)
+        t.entity(x + 0.5, surf(x, z) + 1, z + 0.5, npc("kyoshi_warrior"))
+    for (dx, dz) in ((-4, 33), (6, 40)):
+        x, z = at(dx, dz)
+        t.entity(x + 0.5, g - 0.45, z + 0.5, {"id": "minecraft:spruce_boat"})
+    return t
+
+
+def kyoshi_island():
+    templates = {"island": ki_island_template()}
+    parts = [Part("island", 0, 0, mode="sea", ground=KI_G, fill="minecraft:stone")]
+    return templates, parts, 12, {}
+
+
 # =============================================================================================== fire nation wreck
 
 FN_L, FN_B, FN_DECK = 46.0, 5.5, 8.0  # length, half beam, deck height of the ship (ship coordinates u, v, w)
@@ -2617,6 +2890,8 @@ STRUCTURES = {
     "northern_water_tribe": (northern_water_tribe, ["minecraft:ice_spikes", "minecraft:snowy_plains", "minecraft:snowy_taiga"], 40, 14, 7731202),
     "hamas_village": (hamas_village, ["minecraft:swamp", "minecraft:plains", "minecraft:taiga"], 36, 12, 7731203),
     "irohs_tea_camp": (irohs_tea_camp, ["minecraft:cherry_grove"], 24, 8, 7731204),
+    "kyoshi_island": (kyoshi_island, ["minecraft:ocean", "minecraft:lukewarm_ocean", "minecraft:warm_ocean", "minecraft:deep_lukewarm_ocean",
+                                      "minecraft:deep_ocean"], 56, 20, 7731206),
     "fn_wreck": (fn_wreck, ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
                             "minecraft:cold_ocean", "minecraft:beach", "minecraft:stony_shore"], 80, 30, 7731207),
 }
