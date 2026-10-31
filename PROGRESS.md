@@ -785,6 +785,9 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Seismic sense shows creatures standing on the ground only (by design: it is felt through the earth); flying and swimming creatures are not felt.
 - Puppet Master: creatures without humanoid arms (cows, creepers...) show no hand at all in first person.
 - Roku's sunbeam is a line of light motes from the statue's window side, not a rendered beam.
+- Roku's gem lights at sunset whichever way his window happens to face (the window faces away from the volcano so the hill never blocks it; the sun's real direction is not traced).
+- Statue details to look at in game: Kyoshi's closed fan reads as a dark slat, Lan Yue's hands are thin from below, and the original Avatars share a few face designs (they differ in hair, clothes and props).
+- In the sanctuary the statues stand 7 to 8 blocks tall on 1-block pedestals; the Fire Temple's Roku is the same model at two thirds of the size, so his gem is small.
 
 **Deviations**
 

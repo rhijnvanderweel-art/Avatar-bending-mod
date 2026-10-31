@@ -18,21 +18,24 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
   - Hostile benders.
   - Hama: she waterbends and bloodbends (the old Puppet Master hold), and drops the key to her locked chest when
     defeated by bending (NPCs killed without bending drop nothing).
-  - Iroh: tea, one lightning scroll per Iroh, the evil meter.
-  - Peaceful Water Tribe benders.
-- Items: the waterskin, the wind staff and three scrolls.
-- Four terrain-fitting structures: the Fire Temple, the Northern Water Tribe, Hama's village and Iroh's tea camp.
+  - Iroh: tea, one lightning scroll per Iroh, the evil meter. Hama and Iroh fight as bosses (boss bar, second wind).
+  - Peaceful Water Tribe benders, Air Nomads and (non-bending) Kyoshi Warriors.
+  - Every NPC bender has the benders' blessing (blocks most non-bending player damage); Fire Nation raids.
+  - Roku's and Kyoshi's spirits (seen only by avatars) teach full potential.
+- Items: the waterskin, the wind staff, three scrolls, the benders' blessing and the Fire Nation revenge potion.
+- Eight terrain-fitting structures: the Fire Temple (and its Roku variant), the Northern Water Tribe, Hama's village,
+  Iroh's tea camp, the air temple with the sanctuary of the Avatars, Kyoshi Island and the Fire Nation wreck.
 - Meditation and a small Spirit World with Tui and La.
-- 24 achievements.
+- 27 achievements.
 
-All 12 planned phases and seven request rounds after them are finished.
+All 12 planned phases and eight request rounds after them are finished.
 
-**Current state**: requests round 7 is done (decision 114: Phoenix Dive could not be steered because the camera
-was switched to the bird; it now rides the bird without switching the camera entity). Round 6 (decision 113) moved
-the giant models and cutscenes to Blender. Round 3's mob-possession fixes (own hand and skin showing inside a
-possessed mob, leftover drops) are parked at the owner's request. The last code commit is `67eff2b`; CI run #210
-passed on it (build, smoke test, world test, gameplay test). The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/40552767273/artifacts/12756061973
+**Current state**: requests round 8 is done (decision 115, the owner's big update list): full potential per element,
+the air temple and its sanctuary (Blender box-model statues, wind-opened doors), Roku's and Kyoshi's spirits, Kyoshi
+Island, the Fire Nation wreck, Air Nomads and Kyoshi Warriors, bosses, the blessing, raids, beam clashes, Water
+Cannon, seismic sense, hotbar schemes, Moon Call's new moon, possession fixes and much more (see PROGRESS.md). Round
+3's mob-possession fixes are done in round 8. The last code commit and its green CI run and jar link are in the round
+8 section of PROGRESS.md' final message to the owner; check `git log` for the latest.
 
 **The owner has started playing the mod** (round 7 was their first in-game report). Anything they have not reported
 on is still unseen and unheard; keep writing "implemented, not visually verified / not heard" until they confirm.
@@ -47,7 +50,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **115**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **116**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
