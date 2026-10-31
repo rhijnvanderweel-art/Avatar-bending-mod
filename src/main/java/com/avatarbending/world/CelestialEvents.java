@@ -50,6 +50,26 @@ public final class CelestialEvents {
 		announce(level);
 	}
 
+	/**
+	 * Sweeps the world's own clock forward to {@code target} (a time of day) over {@code ticks}, so the sun races down
+	 * and night falls (decision 115: Moon Call turns it night). Nothing happens in a dimension without a day clock.
+	 */
+	public static void sweepToTime(ServerLevel level, long target, int ticks) {
+		var clock = level.dimensionTypeRegistration().value().defaultClock();
+		if (clock.isEmpty()) return;
+		long now = TimeConditions.timeOfDay(level);
+		long total = Math.floorMod(target - now, 24000L);
+		if (total == 0) return;
+		int steps = Math.max(1, ticks);
+		long per = total / steps;
+		long rest = total - per * steps;
+		for (int k = 0; k < steps; k++) {
+			long add = per + (k < rest ? 1 : 0);
+			if (add <= 0) continue;
+			Scheduler.later(k, () -> level.getServer().clockManager().addTicks(clock.get(), (int) add));
+		}
+	}
+
 	public static void dismissMoon(ServerLevel level) {
 		MOONS.remove(level.dimension());
 		announce(level);

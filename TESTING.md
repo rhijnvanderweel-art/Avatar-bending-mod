@@ -703,3 +703,22 @@ Setup: creative world with cheats. Most checks: `/element @s avatar`, `/max @s`,
 - `water/tentacle_combo_1`-`4` and `water/tentacle_loop`: the slaps, the slam and the spin read well, the tentacles leave from the hands.
 - The arms holding the glider while gliding.
 - The spirits of Roku and Kyoshi: floating, see-through, facing you.
+
+## Requests round 9 (bigger impacts, fixes)
+
+Setup: `/element @s avatar`, `/max @s`, fighting mode on, `/bending creative avatarstate true`, `/bending creative fullpotential all true`. Open ground; stand 60+ blocks away from the target for the craters.
+
+- [ ] **Comet Fall**: the crater is about 150 blocks across (three times the meteor), cracks run out of it, the screen shakes violently and keeps shaking with rumbling aftershocks for several seconds.
+- [ ] **Earthen Moon**: the cutscene plays (stomp, rock rising, circling, looking up past your arms at the moon); the impact crater is about 150 across with cracks and the earthquake.
+- [ ] **Phoenix Dive**: you see the bird while flying it (whatever your F5 setting); its crater is about 90 across with cracks and a quake.
+- [ ] **Puppet Master on a zombie**: first person shows the world, not the inside of a zombie head; F5 shows the zombie.
+- [ ] **Moon Call at noon** (`/time set 6000`): the sun races down and it is midnight in about three seconds, with the summoned moon up.
+
+**2 players**
+
+- [ ] B, 100 blocks away, feels A's Comet Fall quake and aftershocks and hears the rumble.
+- [ ] B sees night fall when A calls the moon.
+
+**Animation review**
+
+- None changed; check the Earthen Moon cutscene's framing (the avatar's raise pose seen from the cutscene cameras).

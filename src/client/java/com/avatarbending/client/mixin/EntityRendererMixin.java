@@ -24,6 +24,12 @@ public abstract class EntityRendererMixin {
 			CallbackInfoReturnable<Boolean> cir) {
 		PossessionData.Disguise d = entity.getAttached(ModAttachments.DISGUISE);
 		if (d != null && d.bodyId() != 0) cir.setReturnValue(false);
+		// and in first person the bloodbender does not see the inside of the creature's head they look out of
+		var mc = net.minecraft.client.Minecraft.getInstance();
+		if (mc.player != null && mc.options.getCameraType().isFirstPerson()) {
+			PossessionData.Disguise own = mc.player.getAttached(ModAttachments.DISGUISE);
+			if (own != null && own.bodyId() == entity.getId()) cir.setReturnValue(false);
+		}
 	}
 
 	@Inject(method = "shouldShowName", at = @At("HEAD"), cancellable = true)

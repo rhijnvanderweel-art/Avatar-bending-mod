@@ -23,8 +23,10 @@ import com.avatarbending.config.ConfigTree;
  * within a few ticks ({@code world.craters.blocksPerTick}, far above the normal block budget), not dug out over
  * seconds. The shape is meant to look like a real impact rather than a perfect bowl: the rim wanders in and out, the
  * floor is rough, the walls are lined with rubble (scorched stone and magma for fire), a ring of thrown-out earth
- * piles up round the edge, and chunks of the ground fly out as falling blocks that land around it. It obeys
- * mobGriefing, bending-proof blocks and {@code maxHardness} like every other bending block change.
+ * piles up round the edge, and chunks of the ground fly out as falling blocks that land around it. The biggest impacts
+ * also split the ground: fissures run out from the rim, narrowing and getting shallower as they go
+ * ({@code fissureLength}, {@code fissureWidth}, {@code fissureDepth}, as shares of the radius). It obeys mobGriefing,
+ * bending-proof blocks and {@code maxHardness} like every other bending block change.
  */
 public final class Craters {
 	private static final BlockState[] RUBBLE = {Blocks.COARSE_DIRT.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(),
@@ -45,6 +47,11 @@ public final class Craters {
 	 * scorches the walls and sets the rim burning.
 	 */
 	public static void blast(ServerLevel level, BlockPos center, double radius, double depth, float maxHardness, boolean fire) {
+		blast(level, center, radius, depth, maxHardness, fire, 0);
+	}
+
+	/** Like {@link #blast(ServerLevel, BlockPos, double, double, float, boolean)}, with {@code fissures} cracks running out. */
+	public static void blast(ServerLevel level, BlockPos center, double radius, double depth, float maxHardness, boolean fire, int fissures) {
 		if (!BlockJobs.griefing(level) || radius <= 0) return;
 		ConfigTree.Section c = BendingConfig.get().section("world.craters");
 		RandomSource rnd = RandomSource.create(center.asLong() ^ level.getGameTime());
@@ -103,9 +110,51 @@ public final class Craters {
 				}
 			}
 		}
+		fissures(level, center, radius, fissures, maxHardness, rnd, c, carve, after, lining);
 		carve.sort((x, y) -> Double.compare(x.pos.distSqr(center), y.pos.distSqr(center)));
 		fling(level, center, flung, c);
 		apply(level, carve, after, 0, c.i("blocksPerTick"), fire ? rimFires(center, radius, rnd) : List.of());
+	}
+
+	/** Cracks splitting the ground outwards from the rim, each wandering a little, narrowing and shallowing to nothing. */
+	private static void fissures(ServerLevel level, BlockPos center, double radius, int count, float maxHardness, RandomSource rnd,
+			ConfigTree.Section c, List<Change> carve, List<Change> after, BlockState[] lining) {
+		BlockState air = Blocks.AIR.defaultBlockState();
+		for (int k = 0; k < count; k++) {
+			double a = (k + rnd.nextDouble() * 0.7) * Math.PI * 2 / count;
+			double start = radius * 0.85;
+			double length = radius * c.d("fissureLength") * (0.6 + rnd.nextDouble() * 0.8);
+			double width = Math.max(1.5, radius * c.d("fissureWidth"));
+			double deepest = Math.max(2, radius * c.d("fissureDepth"));
+			for (double t = 0; t < length; t += 0.8) {
+				double f = t / length;
+				a += (rnd.nextDouble() - 0.5) * 0.06;
+				double half = width * (1 - f * 0.85) * 0.5;
+				int down = (int) Math.round(deepest * (1 - f));
+				int cx = center.getX() + (int) Math.round(Math.cos(a) * (start + t));
+				int cz = center.getZ() + (int) Math.round(Math.sin(a) * (start + t));
+				int r = (int) Math.ceil(half);
+				for (int dx = -r; dx <= r; dx++) {
+					for (int dz = -r; dz <= r; dz++) {
+						if (dx * dx + dz * dz > half * half + 0.25) continue;
+						int x = cx + dx, z = cz + dz;
+						int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+						if (Math.abs(top - center.getY()) > radius) continue;
+						for (int dy = 0; dy <= down; dy++) {
+							BlockPos p = new BlockPos(x, top - dy, z);
+							BlockState s = level.getBlockState(p);
+							if (s.isAir() || !BlockJobs.breakable(level, p, s, maxHardness)) continue;
+							carve.add(new Change(p, air, dy == down ? Block.UPDATE_ALL : Block.UPDATE_CLIENTS));
+						}
+						BlockPos floor = new BlockPos(x, top - down - 1, z);
+						BlockState fs = level.getBlockState(floor);
+						if (!fs.isAir() && BlockJobs.breakable(level, floor, fs, maxHardness) && rnd.nextFloat() < 0.5f) {
+							after.add(new Change(floor, lining[rnd.nextInt(lining.length)], Block.UPDATE_CLIENTS));
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/** Chunks of the crater's surface fly out and land round it as blocks. */

@@ -576,6 +576,12 @@
   "seconds": 2.22
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/quake_rumble.ogg",
+  "category": "Impacts",
+  "description": "An aftershock: a long, deep rumble of the ground heaving",
+  "seconds": 3.5
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/impact/water_heavy.ogg",
   "category": "Impacts",
   "description": "A heavy water hit: a deep slap and a crashing splash",

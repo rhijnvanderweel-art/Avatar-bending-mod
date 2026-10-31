@@ -24,8 +24,9 @@ import com.avatarbending.world.Craters;
  * meteor {@code size} blocks across then falls from where that star was ({@code spawnHeight} above the avatar,
  * {@code spawnAhead} ahead and {@code spawnSide} to the right; decision 113), burning through the air
  * ({@link CometEntity}, {@code fallTicks}), and strikes: everything within {@code damageRadius} takes heavy damage
- * even without a direct hit, the ground is blasted into a giant crater
- * ({@code craterRadius}) ringed with fire, everyone around feels the shake and sees the impact frames, and for
+ * even without a direct hit, the ground is blasted into a giant crater {@code craterScale} times as wide as the meteor,
+ * ringed with fire and cracked by fissures, an earthquake shakes everyone around (aftershocks included; decision 115)
+ * and they see the impact frames, and for
  * {@code boostTicks} the comet empowers every fire bender in the world (noon variants, {@code boostDamageMultiplier}).
  */
 final class CometFall extends AvatarMove {
@@ -107,16 +108,21 @@ final class CometFall extends AvatarMove {
 				BendingDamage.ignite(e, 10f);
 				BendingDamage.knockback(bender, e, e.position().subtract(at), 2.5 * f + 0.5, 1.0 * f + 0.3);
 			}
-			Craters.blast(level, BlockPos.containing(at), c.d("craterRadius"), c.d("craterDepth"), (float) c.d("maxHardness"), true);
+			// the crater is craterScale times as wide as the meteor itself (decision 115)
+			Craters.blast(level, BlockPos.containing(at), craterRadius(c), c.d("craterDepth"), (float) c.d("maxHardness"), true, c.i("fissures"));
 			CelestialEvents.comet(level, c.i("boostTicks"));
 		}
 		if (comet != null) comet.discard();
-		farFx(level, "fire.comet_impact", at, Vec3.ZERO, (float) c.d("craterRadius"), 0, c.d("shakeRadius"));
+		farFx(level, "fire.comet_impact", at, Vec3.ZERO, (float) craterRadius(c), 0, c.d("shakeRadius"));
 		cue("fire.comet_fall_impact");
-		Cinematics.shake(level, at, c.d("shakeRadius"), 2.0f, 60);
+		Cinematics.quake(level, at, c.d("shakeRadius"), c);
 		Cinematics.impactFrame(level, at, c.d("shakeRadius") * 0.7, 6);
 		fired(hit);
 		startCooldown();
+	}
+
+	private static double craterRadius(com.avatarbending.config.ConfigTree.Section c) {
+		return c.d("size") * 0.5 * c.d("craterScale");
 	}
 
 	@Override

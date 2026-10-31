@@ -324,6 +324,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/impact/earth_heavy.ogg` | A heavy earth hit: a deep crunching thud and falling grit |
 | `src/main/resources/assets/avatarbending/sounds/impact/fire_heavy.ogg` | A heavy fire hit: a deep whoomp, a flash of crackle and a short roar |
 | `src/main/resources/assets/avatarbending/sounds/impact/lightning_heavy.ogg` | A heavy lightning hit: a sharp crack over a rolling boom |
+| `src/main/resources/assets/avatarbending/sounds/impact/quake_rumble.ogg` | An aftershock: a long, deep rumble of the ground heaving |
 | `src/main/resources/assets/avatarbending/sounds/impact/water_heavy.ogg` | A heavy water hit: a deep slap and a crashing splash |
 
 ### Items

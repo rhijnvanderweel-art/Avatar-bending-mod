@@ -34,6 +34,25 @@ public final class Cinematics {
 				strength, 0, level.getRandom().nextInt()));
 	}
 
+	/**
+	 * An earthquake after a giant impact (decision 115): a violent shake for everyone within {@code radius}, then
+	 * {@code aftershocks} more, each {@code gap} ticks apart and weaker, with a deep rumble, so the ground keeps heaving
+	 * as if it were coming apart. The section {@code c} holds {@code quakeStrength}, {@code quakeTicks},
+	 * {@code aftershocks} and {@code aftershockGap}.
+	 */
+	public static void quake(ServerLevel level, Vec3 pos, double radius, com.avatarbending.config.ConfigTree.Section c) {
+		float strength = c.f("quakeStrength");
+		shake(level, pos, radius, strength, c.i("quakeTicks"));
+		int shocks = c.i("aftershocks");
+		for (int k = 1; k <= shocks; k++) {
+			float s = strength * (1f - (float) k / (shocks + 1)) * 0.8f;
+			com.avatarbending.world.Scheduler.later(k * c.i("aftershockGap"), () -> {
+				shake(level, pos, radius, s, c.i("aftershockGap") + 10);
+				com.avatarbending.sound.BendingSounds.play(level, pos, "avatar.quake_rumble", Math.max(0.4f, s / strength) * 2f);
+			});
+		}
+	}
+
 	/** Impact frames for everyone within {@code radius} who can see the point: {@code frames} flashes of black and white. */
 	public static void impactFrame(ServerLevel level, Vec3 pos, double radius, int frames) {
 		ServerNet.sendAround(level, pos, radius, new Payloads.Fx("avatar.impact_frame", pos.x, pos.y, pos.z, (float) radius, frames, 0,

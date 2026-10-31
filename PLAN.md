@@ -541,3 +541,10 @@ Defaults chosen where the spec or brief left room (I may change any of these on 
     - **The wind staff** is held while gliding: both arms raise the Minecraft-style glider over the head.
     - **Impact sounds**: five generated heavy impact layers (air, fire, water, earth, lightning) under every strong hit.
     - **Icons** are 32x32 with livelier colours; water symbols turn dark blue while the full moon empowers them.
+116. **Request round 9: bigger impacts and four fixes.**
+    - **Craters**: Comet Fall's and Earthen Moon's craters are three times as wide as the rock itself (`craterScale` 3: radius 75 for the 50-block rocks), not a fixed radius. Phoenix Dive's crater grows from radius 13 to 45 and its blast from 16 to 36: the owner asked for "at least ten times as big", read as ten times the area it covers (radius about ×3.3); ten times the radius (130) would carve some 2.5 million blocks at once and stall the server. All three crack the ground with fissures running out of the rim (`world.craters.fissure*`).
+    - **Quakes**: after these impacts `Cinematics.quake` shakes everyone around violently and keeps shaking with weaker aftershocks and a deep rumble (`quakeStrength`, `quakeTicks`, `aftershocks`, `aftershockGap`); the client allows stronger combined shakes.
+    - **Earthen Moon's cutscene** never played: the client only registers the cutscene ids it lists, and `earthen_moon` was missing from that list. Now it plays.
+    - **The phoenix** was hidden for its flyer whenever their camera setting was first person, but since round 8 the camera always sits behind the bird; now the bird is always drawn.
+    - **Possessing a mob**: in first person the bloodbender no longer sees the creature they control (its head was around the camera); in third person it shows as before.
+    - **Moon Call turns night**: called by day, the world's clock sweeps forward to midnight over three seconds (the 26.3 world-clock API, `clockManager().addTicks`), so the sun races down as the moon rises.

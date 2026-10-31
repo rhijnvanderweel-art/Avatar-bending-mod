@@ -375,6 +375,8 @@ SOUNDS: list[S] = [
       subtitle="Hama speaks"),
     S("npc.iroh.voice", "NPC", "Iroh says something (a chat line or dialogue): a warm low 'hm-hm'", [synth("npc/iroh_voice")], 0.9,
       subtitle="Iroh speaks"),
+    S("avatar.quake_rumble", "Impacts", "An aftershock after a giant impact: the ground rumbles (heard far away)", [synth("impact/quake_rumble")], 1.0,
+      subtitle="The ground rumbles"),
     S("impact.air", "Impacts", "Heavy layer under strong air hits (decision 115)", [synth("impact/air_heavy")], 0.8),
     S("impact.fire", "Impacts", "Heavy layer under strong fire hits", [synth("impact/fire_heavy")], 0.8),
     S("impact.water", "Impacts", "Heavy layer under strong water hits", [synth("impact/water_heavy")], 0.8),

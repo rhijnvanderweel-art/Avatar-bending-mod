@@ -37,7 +37,8 @@ import com.avatarbending.world.Craters;
  * the spot the avatar looks at that moment ({@code range}, {@code fallTicks}) and smashes down: whoever it lands on
  * directly takes {@code damageDirect}, anyone carried inside {@code damageInside}, everyone else within
  * {@code nearRadius} still a lot ({@code damageNear}, less further out); worn gear with durability loses
- * {@code armorDamage}. It leaves a giant crater ({@code craterRadius}), with shaking and impact frames for all.
+ * {@code armorDamage}. It leaves a giant crater ({@code craterScale} times as wide as the moon, cracks running out of it; decision 115), with an
+ * earthquake and impact frames for all.
  */
 final class EarthenMoon extends AvatarMove {
 	private EarthenMoonEntity ball;
@@ -220,13 +221,15 @@ final class EarthenMoon extends AvatarMove {
 				wearOut(e, c.i("armorDamage"));
 				BendingDamage.knockback(bender, e, e.position().subtract(at), 2.0, 0.9);
 			}
-			Craters.blast(level, BlockPos.containing(at), c.d("craterRadius"), c.d("craterDepth"), (float) c.d("craterHardness"), false);
+			// the crater is craterScale times as wide as the moon itself (decision 115)
+			Craters.blast(level, BlockPos.containing(at), c.d("radius") * c.d("craterScale"), c.d("craterDepth"), (float) c.d("craterHardness"), false,
+					c.i("fissures"));
 		}
 		carried.clear();
 		carriedEntities.clear();
-		farFx(level, "earth.earthen_moon_impact", at, Vec3.ZERO, (float) c.d("craterRadius"), ball.color(), c.d("shakeRadius"));
+		farFx(level, "earth.earthen_moon_impact", at, Vec3.ZERO, (float) (c.d("radius") * c.d("craterScale")), ball.color(), c.d("shakeRadius"));
 		cue("earth.earthen_moon_impact");
-		Cinematics.shake(level, at, c.d("shakeRadius"), 2.0f, 60);
+		Cinematics.quake(level, at, c.d("shakeRadius"), c);
 		Cinematics.impactFrame(level, at, c.d("shakeRadius") * 0.7, 6);
 		fired(hit);
 		startCooldown();

@@ -3,7 +3,6 @@ package com.avatarbending.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -14,14 +13,14 @@ import com.avatarbending.entity.PhoenixEntity;
 
 /**
  * Phoenix Dive's firebird (decision 109): a fiery body and head, two great wings of flame beating slowly, and a long
- * flowing tail, all glowing (blue for a blue-fire bender). Not drawn for the player whose camera rides it.
+ * flowing tail, all glowing (blue for a blue-fire bender). Drawn for its flyer too: their camera always sits behind it
+ * (decision 115), so the bird is what they steer by.
  */
 public class PhoenixRenderer extends EntityRenderer<PhoenixEntity, PhoenixRenderer.State> {
 	public static class State extends EntityRenderState {
 		float yaw;
 		float pitch;
 		boolean blue;
-		boolean riding;
 	}
 
 	public PhoenixRenderer(EntityRendererProvider.Context context) {
@@ -39,12 +38,10 @@ public class PhoenixRenderer extends EntityRenderer<PhoenixEntity, PhoenixRender
 		state.yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
 		state.pitch = net.minecraft.util.Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
 		state.blue = FireModels.isBlue(entity.color());
-		state.riding = com.avatarbending.client.fx.AvatarMovesClientFx.riding(entity) && Minecraft.getInstance().options.getCameraType().isFirstPerson();
 	}
 
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-		if (state.riding) return;
 		float t = state.ageInTicks;
 		pose.pushPose();
 		pose.translate(0, 0.6f, 0);

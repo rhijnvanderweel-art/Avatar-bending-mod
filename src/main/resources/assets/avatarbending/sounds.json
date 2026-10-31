@@ -2614,6 +2614,14 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.iroh.voice"
   },
+  "avatar.quake_rumble": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/quake_rumble"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.quake_rumble"
+  },
   "impact.air": {
     "sounds": [
       {

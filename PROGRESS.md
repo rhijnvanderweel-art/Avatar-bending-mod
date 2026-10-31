@@ -794,3 +794,27 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The statues are Blender box models drawn by an indestructible statue block on a pedestal, with invisible indestructible blocks for their bodies, rather than statues built from blocks: built from blocks at that size they could not look good (decision 115).
 - Kyoshi Warriors are not benders (as in the show): they fight with an iron blade as their war fan.
 - The Kyoshi Island statue is the size the owner asked for (about ten blocks), so it is smaller than the sanctuary's room-sized figures would suggest.
+
+## Requests round 9 (bigger impacts, fixes)
+
+**Done** (decision 116)
+
+- **Craters**: Comet Fall and Earthen Moon now blast a crater three times as wide as the meteor or moon itself (150 blocks across). Phoenix Dive's crater is about ten times the area it was (90 blocks across) and its blast reaches much further. Cracks split the ground outwards from all three craters.
+- **Earthquakes**: after those impacts the screen shakes much harder, and aftershocks keep the ground heaving for several seconds with a deep rumble.
+- **Earthen Moon's cutscene** now really plays (it was never hooked up on the client).
+- **Phoenix Dive**: you see the phoenix you are flying.
+- **Puppet Master on a mob**: in first person you no longer look at the inside of the mob's head; in third person you still see the mob.
+- **Moon Call**: called by day, the sun races down and it turns night (the clock sweeps to midnight in three seconds).
+
+**Animations**: none changed.
+
+**Sounds**: new: the aftershock rumble. Implemented, not heard.
+
+**Not done / known issues**
+
+- Implemented, not visually verified: the new crater sizes, fissures and quakes. A 150-block crater carves a few hundred thousand blocks over about a second; on a weak server that can stutter.
+- Moon Call moves the world's clock forward (like `/time add`), so it also moves the day count on.
+
+**Deviations**
+
+- Phoenix Dive's crater is about ten times its old *area* (radius 13 → 45), not ten times its width: ten times the width would carve millions of blocks at once and freeze the server (decision 116).

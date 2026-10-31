@@ -30,7 +30,7 @@ public final class Cinema {
 	}
 
 	/** Every cutscene the server can start; each has a track in assets/avatarbending/cutscene/. */
-	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall"};
+	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon"};
 	private static final List<Shake> SHAKES = new ArrayList<>();
 	private static CutsceneTrack track;
 	private static long sceneStart;
@@ -177,14 +177,15 @@ public final class Cinema {
 		}
 		total += trackShake(pt);
 		if (total <= 0.001f) return null;
-		total = Math.min(total, 3f);
+		// the giant impacts stack several shakes and aftershocks: let them get violent (decision 115)
+		total = Math.min(total, 4.5f);
 		double k = now * 2.7;
 		return new float[] {
 				(float) (Math.sin(k * 1.9) + Math.sin(k * 3.7) * 0.5) * total * 1.6f,
 				(float) (Math.cos(k * 2.3) + Math.sin(k * 4.1) * 0.5) * total * 1.2f,
-				(float) Math.sin(k * 3.1) * total * 0.06f,
-				(float) Math.cos(k * 2.9) * total * 0.06f,
-				(float) Math.sin(k * 2.2 + 1) * total * 0.06f};
+				(float) Math.sin(k * 3.1) * total * 0.09f,
+				(float) Math.cos(k * 2.9) * total * 0.09f,
+				(float) Math.sin(k * 2.2 + 1) * total * 0.09f};
 	}
 
 	/** Black bars during cutscenes, and impact frames over everything. */

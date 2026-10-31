@@ -125,12 +125,12 @@ final class PhoenixDive extends AvatarMove {
 				BendingDamage.ignite(e, 8f);
 				BendingDamage.knockback(bender, e, e.position().subtract(at), 1.6, 0.8);
 			}
-			Craters.blast(level, BlockPos.containing(at), c.d("craterRadius"), c.d("craterDepth"), (float) c.d("maxHardness"), true);
+			Craters.blast(level, BlockPos.containing(at), c.d("craterRadius"), c.d("craterDepth"), (float) c.d("maxHardness"), true, c.i("fissures"));
 		}
 		farFx(level, "fire.phoenix_impact", at, Vec3.ZERO, (float) radius, bender.blueFire() ? 0x3F8CF0 : 0xFF7A1F, c.d("shakeRadius"),
 				c.i("beamTicks"));
 		cue("fire.phoenix_impact");
-		Cinematics.shake(level, at, c.d("shakeRadius"), 1.6f, 45);
+		Cinematics.quake(level, at, c.d("shakeRadius"), c);
 		Cinematics.impactFrame(level, at, c.d("shakeRadius") * 0.6, 4);
 		if (bird != null) bird.discard();
 		fired(hit);

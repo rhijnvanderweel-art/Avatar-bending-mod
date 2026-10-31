@@ -1507,6 +1507,15 @@ def clash_end():
     return s.fade(s.reverb(s.mix((blast, 0.9, 0), (boom, 1.0, 0), (sub, 1.0, 0), (debris, 0.5, 0.1)), wet=0.3, tail=0.9))
 
 
+@sound("impact/quake_rumble", "Impacts", "An aftershock: a long, deep rumble of the ground heaving")
+def impact_quake_rumble():
+    dur = 2.6
+    rumble = s.lowpass(s.brown(dur), 90, order=4) * s.env_swell(dur, 0.25, 1.4)
+    grind = s.lowpass(s.crackle(dur, 40, 0.006), 600) * s.env_swell(dur, 0.35, 1.2) * 0.5
+    sub = s.osc(dur, 42, 34, "sine") * s.env_swell(dur, 0.3, 1.3) * 0.7
+    return s.fade(s.reverb(s.mix((rumble, 1.0, 0), (grind, 0.7, 0.1), (sub, 0.9, 0)), wet=0.25, tail=0.8))
+
+
 @sound("impact/air_heavy", "Impacts", "A heavy air hit: a concussive whump with a burst of wind")
 def impact_air_heavy():
     dur = 0.9

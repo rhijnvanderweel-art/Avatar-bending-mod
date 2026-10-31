@@ -326,6 +326,7 @@ and the subtitle strings). One line per sound event and per cue.
 
 | Id | Trigger | Volume | Pitch | Source | Status |
 |---|---|---|---|---|---|
+| `avatarbending:avatar.quake_rumble` | An aftershock after a giant impact: the ground rumbles (heard far away) | 1 | 1 ± 0.05 | synth `impact/quake_rumble` | implemented, not heard |
 | `avatarbending:impact.air` | Heavy layer under strong air hits (decision 115) | 0.8 | 1 ± 0.05 | synth `impact/air_heavy` | implemented, not heard |
 | `avatarbending:impact.fire` | Heavy layer under strong fire hits | 0.8 | 1 ± 0.05 | synth `impact/fire_heavy` | implemented, not heard |
 | `avatarbending:impact.water` | Heavy layer under strong water hits | 0.8 | 1 ± 0.05 | synth `impact/water_heavy` | implemented, not heard |

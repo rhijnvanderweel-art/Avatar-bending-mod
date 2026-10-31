@@ -144,11 +144,11 @@ The Avatar builds a path through all four elements in the skill tree: slot 1 dec
 | Air 7-9 | **Gale Cannon** | The air streams into your hands (a cutscene); aim anywhere and press again: an instant 100-block beam through every shield and block. |
 | Water | **Ocean's Wrath** | A thunderstorm breaks, then a tsunami 200 blocks high and 130 wide rises about ten blocks in front of you and rolls forward over everything, curling over into a barrel as it comes. |
 | Fire 1-4 | **Phoenix Dive** | Fly a phoenix of fire through its own eyes; it explodes where it strikes, with a pillar of fire from the sky. Your body takes 80 % less damage meanwhile. |
-| Fire 5-8 | **Comet Fall** | Drag a burning meteor 50 blocks across down from the sky (a cutscene) onto where you looked: a giant crater, and for five minutes every firebender burns as at noon. |
+| Fire 5-8 | **Comet Fall** | Drag a burning meteor 50 blocks across down from the sky (a cutscene) onto where you looked: a crater three times its size, cracks in the ground and an earthquake, and for five minutes every firebender burns as at noon. |
 | Earth 1-3 | **Titan Wall** | A wall 40 wide and 200 high rises (a cutscene; you cannot be hurt meanwhile) and topples onto everything in front; nobody in its path can get out. |
 | Earth 4-8 | **Earthen Moon** | For 10 seconds (a cutscene) you tear the ground up into a ball 50 blocks across above you, built block by block from the very blocks you tore out (creatures get swept up into it), then hurl it where you look: crushing damage, ruined armour, a giant crater. |
 | Bloodbending 1 | **Blood Frenzy** | Every creature around the player you look at turns on them for 30 seconds. |
-| Bloodbending 2 | **Moon Call** | Drags a swollen, throbbing, red-cracked moon into the sky: the full moon for every waterbender, day or night, and a much brighter night; use again to send it away. |
+| Bloodbending 2 | **Moon Call** | Drags a swollen, throbbing, red-cracked moon into the sky: called by day the sun races down and it turns night; the full moon for every waterbender and a much brighter night; use again to send it away. |
 | Lightning | **Sky Splitter** | A colossal bolt strikes where you look, instantly, leaving a crater. |
 
 A giant move needs its element's **full potential**, learned once per element: **air** in the sanctuary under an air temple (read the plaque of every air Avatar's statue), **fire** from Avatar Roku's spirit in a Fire Temple's upper floor at sunset, **earth** from Avatar Kyoshi's spirit by her statue on Kyoshi Island at midnight, **water** from Tui and La in the Spirit World. Only avatars see the spirits. The skill tree shows these moves on their own pages.

@@ -1498,10 +1498,13 @@ craters.floorRoughness = 1.2
 craters.liningChance = 0.7
 craters.ejectaWidth = 0.35
 craters.ejectaHeight = 2.0
-craters.maxDebris = 60
+craters.maxDebris = 160
 craters.debrisPerArea = 0.6
 craters.debrisSpeed = 0.9
 craters.debrisLift = 0.85
+craters.fissureLength = 1.3
+craters.fissureWidth = 0.05
+craters.fissureDepth = 0.2
 sanctuary.doorOpenTicks = 200
 sanctuary.doorSwingTicks = 30
 sanctuary.doorWindReach = 4.0
@@ -1761,7 +1764,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `puppet_master`: cooldown=400; staminaCost=10.0; range=16.0; aimDegrees=6.0; durationTicks=160; burnOutTicks=200; maxDistance=24.0; speedModifier=1.0; _comment_possess="Players (decision 107): look at a player or one of possessTypes and become them for possessTicks: their view, inventory, ender chest, experience, health and hunger; a possessed player can only watch. Your own body stays behind; you take possessDamageReduction less damage in either body. Ends early when you press Puppet Master again or walk the body more than possessMaxDistance from your own. Then possessCooldown and burnOutTicks. A possessed skeleton, stray, bogged, parched or pillager carries possessArrows arrows. NPC bloodbenders (Hama) use the old hold above (durationTicks, maxDistance, speedModifier, cooldown)."; possessTicks=600; possessCooldown=1200; possessMaxDistance=48.0; possessDamageReduction=0.4; possessArrows=16; possessTypes=["minecraft:wandering_trader", "minecraft:zombie", "minecraft:skeleton", "minecraft:piglin", "minecraft:villager", "minecraft:drowned", "minecraft:iron_golem", "minecraft:zombified_piglin", "minecraft:bogged", "minecraft:creeper", "minecraft:husk", "minecraft:parched", "minecraft:piglin_brute", "minecraft:pillager", "minecraft:stray", "minecraft:vindicator", "minecraft:wither_skeleton", "minecraft:zombie_villager"]
 - `disarm`: cooldown=200; staminaCost=6.0; range=16.0; aimDegrees=6.0; burnOutTicks=100
 - `blood_frenzy`: power=0; cooldown=3600; staminaCost=15.0; range=128.0; aimDegrees=8.0; radius=128.0; dragonRetargetTicks=60; wardenAnger=150; durationTicks=600; speed=1.3; reach=1.2; attackInterval=20; attackDamage=3.0
-- `moon_call`: power=0; cooldown=3600; staminaCost=10.0; durationTicks=6000; summonShakeRadius=200.0; swellTicks=140; startSize=4.0; fullSize=22.0; spinDegreesPerTick=0.05; beatTicks=26; skyLight=0.62; lightRed=0.86; lightGreen=0.82; lightBlue=0.98; fogTint=0.3; tideRadius=18.0; tideDrops=4
+- `moon_call`: power=0; cooldown=3600; staminaCost=10.0; durationTicks=6000; summonShakeRadius=200.0; swellTicks=140; startSize=4.0; fullSize=22.0; spinDegreesPerTick=0.05; beatTicks=26; skyLight=0.62; lightRed=0.86; lightGreen=0.82; lightBlue=0.98; fogTint=0.3; tideRadius=18.0; tideDrops=4; nightTime=18000; nightSweepTicks=60
 
 #### `abilities.fire`
 
@@ -1773,8 +1776,8 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `fire_slam`: cooldown=160; staminaCost=26.0; reach=3.0; radius=3.6; damage=9.0; igniteSeconds=5.0; knockback=1.3; knockbackUp=0.6; destroyBlocks=true; fireChance=0.35
 - `fire_daggers`: cooldown=100; staminaCost=10.0; staminaPerSecond=0.8; strikeCost=2.5; damage=4.0; finisherDamage=6.5; reach=3.3; arcDegrees=110.0; knockback=0.45; finisherKnockback=1.0; igniteSeconds=3.0; strikeTicks=10; comboResetTicks=26; maxTicks=1200
 - `inferno_blast`: cooldown=400; staminaCost=20.0; staminaPerTick=0.75; maxTicks=80; range=14.0; coneRadius=3.0; damage=4.0; hitInterval=4; igniteSeconds=6.0; push=0.12; fireBlockChance=0.12; fireBlocksPerTick=3; destroyBlocks=false; flare=1.0; drainAllStamina=false; noon{cooldown=1200, staminaCost=30.0, staminaPerTick=0.0, drainAllStamina=true, maxTicks=200, range=64.0, coneRadius=24.0, flare=1.7, damage=7.0, hitInterval=4, igniteSeconds=8.0, push=0.25, fireBlockChance=0.4, fireBlocksPerTick=40, destroyBlocks=true, hardnessLimit=4.0, destroySlicesPerTick=3}
-- `phoenix_dive`: power=1; cooldown=900; staminaCost=15.0; staminaPerSecond=0.0; speed=1.3; turnRate=0.22; maxTicks=240; maxDistance=120.0; damage=32.0; radius=16.0; craterRadius=13.0; craterDepth=0.55; maxHardness=8.0; damageReduction=0.8; shakeRadius=130.0; beamTicks=70; cameraDistance=8.0
-- `comet_fall`: power=1; cooldown=2400; staminaCost=25.0; range=200.0; castTicks=80; spawnHeight=170.0; spawnAhead=45.0; spawnSide=8.0; fallTicks=100; size=50.0; damageRadius=60.0; damage=70.0; craterRadius=40.0; craterDepth=0.5; maxHardness=50.0; boostTicks=6000; boostDamageMultiplier=1.15; shakeRadius=260.0
+- `phoenix_dive`: power=1; cooldown=900; staminaCost=15.0; staminaPerSecond=0.0; speed=1.3; turnRate=0.22; maxTicks=240; maxDistance=120.0; damage=32.0; radius=36.0; craterRadius=45.0; craterDepth=0.55; maxHardness=8.0; damageReduction=0.8; shakeRadius=220.0; beamTicks=70; cameraDistance=8.0; fissures=7; quakeStrength=2.6; quakeTicks=80; aftershocks=4; aftershockGap=25
+- `comet_fall`: power=1; cooldown=2400; staminaCost=25.0; range=200.0; castTicks=80; spawnHeight=170.0; spawnAhead=45.0; spawnSide=8.0; fallTicks=100; size=50.0; damageRadius=90.0; damage=70.0; craterDepth=0.5; maxHardness=50.0; boostTicks=6000; boostDamageMultiplier=1.15; shakeRadius=320.0; craterScale=3.0; fissures=10; quakeStrength=3.2; quakeTicks=100; aftershocks=6; aftershockGap=25
 
 #### `abilities.lightning`
 
@@ -1793,7 +1796,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `sky_crash`: cooldown=900; staminaCost=34.0; targetRange=40.0; dropHeight=28.0; fallSpeed=1.6; size=3.2; directDamage=16.0; directRadius=1.8; splashDamage=5.0; radius=6.0; knockback=1.6; knockbackUp=0.7; craterRadius=3.0; destroyBlocks=true; hardnessLimit=4.0
 - `earth_wave`: cooldown=300; staminaCost=14.0; staminaPerSecond=1.2; height=1.4; rideSpeed=0.6; rideAcceleration=0.18; damage=6.0; knockback=1.6; knockbackUp=0.6; hitCooldownTicks=20; maxTicks=600
 - `titan_wall`: power=1; cooldown=1800; staminaCost=20.0; distance=3.0; width=40.0; height=200.0; riseTicks=80; holdTicks=20; fallTicks=40; crumbleTicks=60; areaHeight=24.0; trapMargin=0.6; damage=60.0; flattenHeight=12; shakeRadius=240.0; cutsceneSettleTicks=15
-- `earthen_moon`: power=1; cooldown=2400; staminaCost=25.0; formTicks=200; height=60.0; radius=25.0; gatherRadius=40.0; gatherInner=4.0; gatherBlocksPerTick=32; maxHardness=5.0; liftSpeed=0.9; range=150.0; fallTicks=40; damageDirect=70.0; damageInside=80.0; damageNear=30.0; nearRadius=45.0; armorDamage=200; craterRadius=22.0; craterDepth=0.55; craterHardness=50.0; shakeRadius=260.0; paletteSize=6
+- `earthen_moon`: power=1; cooldown=2400; staminaCost=25.0; formTicks=200; height=60.0; radius=25.0; gatherRadius=40.0; gatherInner=4.0; gatherBlocksPerTick=32; maxHardness=5.0; liftSpeed=0.9; range=150.0; fallTicks=40; damageDirect=70.0; damageInside=80.0; damageNear=30.0; nearRadius=80.0; armorDamage=200; craterDepth=0.55; craterHardness=50.0; shakeRadius=320.0; paletteSize=6; craterScale=3.0; fissures=10; quakeStrength=3.2; quakeTicks=100; aftershocks=6; aftershockGap=25
 
 
 ## E. Registries, payloads and data files
@@ -1849,7 +1852,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `recipe/` (2): `waterskin.json`, `wind_staff.json`
 - `advancement/` (27): bending/a_fair_trade, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/duel, bending/elemental_master, bending/fighting_stance, bending/first_bend, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/high_noon, bending/lightning_obeys, bending/moonlit, bending/outnumbered, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/strings_attached, bending/the_avatar_whole, bending/true_blue, bending/ungrateful_with_a_blessing, bending/wind_at_your_back
 - `assets/avatarbending/textures/` (308 png): block/ (20), entity/air/ (2), entity/avatar/ (2), entity/blood/ (1), entity/comet/ (2), entity/earth/ (3), entity/equipment/humanoid/ (1), entity/fire/ (3), entity/glider/ (1), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (2), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (13), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
-- `assets/avatarbending/sounds/` (204 ogg, own synthesized placeholders; others point at vanilla files)
+- `assets/avatarbending/sounds/` (205 ogg, own synthesized placeholders; others point at vanilla files)
 
 
 ## F. Tools (`tools/`)
@@ -2333,7 +2336,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **IceSpikeRenderer**: An ice spike, point first along its flight; a dropped one lies on the ground and shrinks as it melts.
 - **MaelstromRenderer**: Sky Maelstrom's tornado (decision 109): dozens of stacked rings of wind, a funnel that widens towards the top, each tier spinning fast in alternating directions and swaying, with a dark band of dust and debris at its foot and a wide churning cloud cap at the top. Grows from the ground up as the entity's size (current height) grows.
 - **NpcRenderer**: NPC benders: the player model (with its outer skin layer; slim arms for Hama) and the skins of their variant. As humanoid models they get the same bending pose layer as players, and the same fire dagger, stone armour / fists and water layers.
-- **PhoenixRenderer**: Phoenix Dive's firebird (decision 109): a fiery body and head, two great wings of flame beating slowly, and a long flowing tail, all glowing (blue for a blue-fire bender). Not drawn for the player whose camera rides it.
+- **PhoenixRenderer**: Phoenix Dive's firebird (decision 109): a fiery body and head, two great wings of flame beating slowly, and a long flowing tail, all glowing (blue for a blue-fire bender). Drawn for its flyer too: their camera always sits behind it (decision 115), so the bird is what they steer by.
 - **PossessedBodies**: A creature possessed by a player's Puppet Master, as clients draw it (decisions 107, 115). Its picture is pinned to the bloodbender's own (smoothly moving) position, turn and stride every frame, instead of trailing behind the server's position updates: no delay and no sliding while standing still.
 - **SanctuaryDoorRenderer**: The sanctuary's great doors (decision 115): each hinge block draws its leaf, the Minecraft-style Blender mesh (`models/mesh/sanctuary_door_left/right.abm`, exported at a quarter of its size: 4 blocks wide, 12 high), and swings it inwards about the hinge over `world.sanctuary.doorSwingTicks` when the doorway opens, back when it shuts. The mesh's outside (+Z) faces the block's facing, the way visitors come.
 - **SpiritFishRenderer**: Tui and La: a box-model koi (body, head, tail with a fin that swings behind it, a dorsal fin and two side fins) swimming in a circle. The oasis fish are drawn normally, lit by the world.
