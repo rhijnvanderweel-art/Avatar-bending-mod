@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (114 so far).
+`PLAN.md` §18 has the numbered design decisions (116 so far).
 
 ## The project
 
@@ -28,16 +28,16 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 - Meditation and a small Spirit World with Tui and La.
 - 27 achievements.
 
-All 12 planned phases and eight request rounds after them are finished.
+All 12 planned phases and nine request rounds after them are finished.
 
-**Current state**: requests round 8 is done (decision 115, the owner's big update list): full potential per element,
-the air temple and its sanctuary (Blender box-model statues, wind-opened doors), Roku's and Kyoshi's spirits, Kyoshi
-Island, the Fire Nation wreck, Air Nomads and Kyoshi Warriors, bosses, the blessing, raids, beam clashes, Water
-Cannon, seismic sense, hotbar schemes, Moon Call's new moon, possession fixes and much more (see PROGRESS.md). Round
-3's mob-possession fixes are done in round 8. The last code commit is `a326957`; CI run #256 passed on it (build,
-smoke test, world test with all eight structures and the sanctuary's air trial, gameplay test). The jar is the
+**Current state**: requests round 9 is done (decision 116): Comet Fall and Earthen Moon craters three times the rock,
+a much bigger Phoenix Dive crater, fissures and earthquakes with aftershocks, the Earthen Moon cutscene really
+registered on the client, the phoenix drawn for its flyer, a possessed mob hidden from its bloodbender in first person,
+and Moon Call sweeping the clock to midnight. Round 8 (decision 115) was the big update (structures, statues, spirits,
+NPCs, raids, seismic sense and more; see PROGRESS.md). The last code commit is `61895e4`; CI run #260 passed on it
+(build, smoke test, world test with all eight structures and the air trial, gameplay test). The jar is the
 `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/41183010019/artifacts/13035134889
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/41251697225/artifacts/13061014151
 
 **The owner has started playing the mod** (round 7 was their first in-game report). Anything they have not reported
 on is still unseen and unheard; keep writing "implemented, not visually verified / not heard" until they confirm.
