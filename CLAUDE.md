@@ -34,8 +34,10 @@ All 12 planned phases and eight request rounds after them are finished.
 the air temple and its sanctuary (Blender box-model statues, wind-opened doors), Roku's and Kyoshi's spirits, Kyoshi
 Island, the Fire Nation wreck, Air Nomads and Kyoshi Warriors, bosses, the blessing, raids, beam clashes, Water
 Cannon, seismic sense, hotbar schemes, Moon Call's new moon, possession fixes and much more (see PROGRESS.md). Round
-3's mob-possession fixes are done in round 8. The last code commit and its green CI run and jar link are in the round
-8 section of PROGRESS.md' final message to the owner; check `git log` for the latest.
+3's mob-possession fixes are done in round 8. The last code commit is `a326957`; CI run #256 passed on it (build,
+smoke test, world test with all eight structures and the sanctuary's air trial, gameplay test). The jar is the
+`avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/41183010019/artifacts/13035134889
 
 **The owner has started playing the mod** (round 7 was their first in-game report). Anything they have not reported
 on is still unseen and unheard; keep writing "implemented, not visually verified / not heard" until they confirm.
