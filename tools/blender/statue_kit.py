@@ -177,18 +177,6 @@ def taper(s: Statue, y0: int, y1: int, w0: float, w1: float, front0: float, fron
         s.box((round(cx - w), y, round(zb)), (round(cx + w), min(y + step, y1), round(zf)), tag, **kw)
 
 
-def disc_y(s: Statue, cx, y0, y1, cz, r, tag, rz=None, **kw) -> Part | None:
-    """A stepped round (or oval) slab, axis vertical."""
-    rz = r if rz is None else rz
-    lo = np.array((math.floor(cx - r), y0, math.floor(cz - rz)))
-    hi = np.array((math.ceil(cx + r), y1, math.ceil(cz + rz)))
-    x = np.arange(lo[0], hi[0]) + 0.5
-    z = np.arange(lo[2], hi[2]) + 0.5
-    inside = ((x[:, None] - cx) / r) ** 2 + ((z[None, :] - cz) / rz) ** 2 <= 1.0
-    mask = np.repeat(inside[:, None, :], y1 - y0, axis=1)
-    return s.cells(lo, mask, tag, **kw)
-
-
 def plate_z(s: Statue, lo_xy, mask2d: np.ndarray, z0: int, z1: int, tag, **kw) -> Part | None:
     """A flat shape facing +z: the cells of a 2D mask (rows from the top, columns along +x) from z0 to z1."""
     h, w = mask2d.shape

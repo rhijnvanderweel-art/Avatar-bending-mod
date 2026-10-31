@@ -5,7 +5,7 @@
   "name": "Avatar Aang",
   "real": true,
   "description": "Aang was the last of the Air Nomads, frozen in ice for a century before he woke to end the Hundred Year War. Gentle and playful, he found ways to win without taking a life.",
-  "height": 7.938,
+  "height": 7.9375,
   "glow": "eyes"
  },
  {
@@ -23,7 +23,7 @@
   "name": "Avatar Dawa",
   "real": false,
   "description": "Dawa was an Air Nomad of the Eastern Air Temple who walked the world for ninety years with nothing but his robe. He ended a famine by teaching rival valleys to share one harvest.",
-  "height": 7.938,
+  "height": 7.9375,
   "glow": "eyes"
  },
  {
@@ -50,7 +50,7 @@
   "name": "Avatar Kuruk",
   "real": true,
   "description": "Kuruk of the Northern Water Tribe was a big-hearted wanderer who spent his life hunting dark spirits that preyed on people. He fought those battles alone, so few knew what they cost him.",
-  "height": 7.688,
+  "height": 7.6875,
   "glow": null
  },
  {
@@ -86,7 +86,7 @@
   "name": "Avatar Szeto",
   "real": true,
   "description": "Szeto served the Fire Lord as a royal advisor and spent his life in the work of government. He used that office to bring order and prosperity to the Fire Nation and to aid the poor.",
-  "height": 7.938,
+  "height": 7.9375,
   "glow": null
  },
  {
@@ -95,7 +95,7 @@
   "name": "Avatar Hoshen",
   "real": false,
   "description": "Hoshen was a Fire Nation general who laid down his command the day he learned he was the Avatar. He spent the rest of his life guarding the border villages he had once raided.",
-  "height": 7.562,
+  "height": 7.5625,
   "glow": null
  },
  {
@@ -104,7 +104,7 @@
   "name": "Avatar Ryuka",
   "real": false,
   "description": "Ryuka was a dancer from the Fire Nation's southern islands who learned firebending from the dragons. Her flames were said to be warm enough to heal and bright enough to guide ships home.",
-  "height": 7.812,
+  "height": 7.8125,
   "glow": null
  },
  {

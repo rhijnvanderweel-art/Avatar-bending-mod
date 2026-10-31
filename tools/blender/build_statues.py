@@ -332,6 +332,17 @@ def k_cloud(F: K.Face) -> None:
     """A carved cloud: wavy grooves like wind lines, curling at the ends."""
     F.tone += F.tag.get("tone", 6.3)
     F.smooth += 0.4
+    if F.tag.get("curl") == F.d:
+        # a curling scroll on the puff's face, round the middle of the puff
+        c = (np.array(F.part.lo) + np.array(F.part.hi)) / 2
+        du = F.u - (c[2] if F.side else c[0])
+        dv = F.y - c[1]
+        r = np.hypot(du, dv)
+        turn = (r / 2.6 - np.arctan2(dv, du) / TAU) % 1.0
+        rmax = min(F.part.hi[1] - F.part.lo[1], (F.part.hi[2] - F.part.lo[2]) if F.side else (F.part.hi[0] - F.part.lo[0])) / 2 - 1.5
+        F.incise((turn < 0.3) & (r < rmax) & (r > 0.8), 0.9, 1.3)
+        F.tone[(turn > 0.45) & (turn < 0.75) & (r < rmax)] += 0.5
+        return
     wave = np.sin(F.y * 0.55 + 2.2 * np.sin(F.u * 0.16 + F.y * 0.05))
     F.incise(np.abs(wave) < 0.16, 0.8, 1.1)
     F.tone[wave > 0.55] += 0.5
@@ -505,24 +516,6 @@ def fx_lines(faces, axis: str, positions, lo=-999, hi=999, depth=0.8, dark=1.0, 
         for p in positions:
             sel |= np.abs(c - p) < 0.5
         F.incise(sel & (o >= lo) & (o < hi), depth, dark)
-    return fx
-
-
-def fx_bands(segs, faces=("+z",), width=1.0, height=1.0, light=0.4, edge=True):
-    """Raised bands along segments ((u0, y0), (u1, y1)) in the face plane (u = x on fronts, z on sides)."""
-    def fx(F: K.Face) -> None:
-        if F.d not in faces:
-            return
-        p = np.stack([F.u, F.y], -1)
-        best = np.full(F.x.shape, 99.0)
-        for a, b in segs:
-            a, b = np.asarray(a, float), np.asarray(b, float)
-            ab = b - a
-            t = np.clip(((p - a) @ ab) / (ab @ ab), 0, 1)
-            best = np.minimum(best, np.linalg.norm(p - (a + t[..., None] * ab), axis=-1))
-        F.raise_(best < width, height, light)
-        if edge:
-            F.incise((best >= width) & (best < width + 1.0), 0.5, 0.6)
     return fx
 
 
@@ -718,12 +711,6 @@ def open_hand(s: K.Statue, x0: int, y0: int, z0: int, tag, thumb: int = -1, palm
     s.box((tx, y0 + 1, z0 + 1), (tx + 2, y0 + palm_h - 1, z0 + depth), tag)
 
 
-def flat_hand(s: K.Statue, x0: int, y0: int, z0: int, tag, length: int = 9, w: int = 9, thick: int = 3) -> None:
-    """A flat hand lying palm down (or up), fingers pointing +z, finger lines on top."""
-    s.box((x0, y0, z0), (x0 + w, y0 + thick, z0 + length), dict(tag, fx=tuple(tag.get("fx", ())) + (
-        fx_lines(("+y", "-y"), "x", [x0 + w * k / 4 - 0.5 for k in range(1, 4)], lo=z0 + length - 5, other="z"),)))
-
-
 def boot(s: K.Statue, x0: int, x1: int, tag, z0: int = -5, z1: int = 9, h: int = 8, toe: int = 2) -> None:
     s.box((x0, 0, z0), (x1, h, z1), tag)
     s.box((x0, 0, z1), (x1, 3, z1 + toe), tag)
@@ -760,11 +747,10 @@ def closed_fan(s: K.Statue, lo, hi, tag) -> None:
     """A folded fan: a slat bundle with rib lines along it."""
     lo, hi = np.asarray(lo), np.asarray(hi)
     long_axis = int(np.argmax(hi - lo))
-    ax = "xyz"[long_axis]
     other = [a for a in range(3) if a != long_axis][0]
     pos = [lo[other] + k + 0.5 for k in range(1, int(hi[other] - lo[other]), 1)]
-    s.box(lo, hi, dict(tag, kind="metal", tone=tag.get("tone", 6.0), fx=(fx_lines(("+z", "-z", "+x", "-x"), "xyz"[other], pos[::1], depth=0.4, dark=0.6),)))
-    del ax
+    s.box(lo, hi, dict(tag, kind="metal", tone=tag.get("tone", 6.0),
+                       fx=(fx_lines(("+z", "-z", "+x", "-x"), "xyz"[other], pos, depth=0.4, dark=0.6),)))
 
 
 def flame_plate(s: K.Statue, x0: int, y0: int, z0: int, z1: int, tag, rows=FLAME) -> None:
@@ -932,12 +918,13 @@ def lhamo() -> K.Statue:
     s = K.Statue("lhamo", "air")
     plinth(s, "air")
     cloud = dict(kind="cloud")
-    # the cloud in rounded tiers, puffs overlapping round a core, narrowing to the seat
-    rounded(s, (-30, 0, -28), (30, 12, 28), 12, cloud, step=2)
-    for lo, hi in (((-34, 6, -8), (-8, 22, 24)), ((6, 4, -26), (34, 20, 4)), ((-16, 14, -28), (12, 30, -4)),
-                   ((-2, 12, 6), (28, 28, 30)), ((-28, 20, -18), (-2, 34, 8)), ((4, 22, -12), (28, 36, 14))):
-        rounded(s, lo, hi, 8, cloud, step=2)
-    rounded(s, (-24, 32, -18), (24, 44, 20), 10, cloud, step=2)
+    # the cloud: rounded tiers narrowing to the seat, puffs round them carved with curling scrolls
+    for (x0, y0, z0), (x1, y1, z1), r in (((-32, 0, -30), (32, 14, 30), 14), ((-28, 12, -25), (28, 26, 26), 12),
+                                          ((-22, 24, -19), (22, 36, 21), 10), ((-24, 34, -14), (24, 44, 20), 8)):
+        rounded(s, (x0, y0, z0), (x1, y1, z1), r, cloud, step=2)
+    for lo, hi, face in (((-30, 6, 8), (-10, 22, 31), "+z"), ((10, 2, 6), (32, 18, 30), "+z"), ((-6, 18, 14), (16, 34, 28), "+z"),
+                         ((-34, 16, -16), (-12, 32, 8), "-x"), ((14, 14, -22), (34, 30, 2), "+x"), ((-14, 4, -32), (10, 20, -14), "-z")):
+        rounded(s, lo, hi, 7, dict(cloud, curl=face), step=2)
     robe = cloth(5.6, sp=6, amp=1.0)
     shawl = cloth(4.2, sp=7, amp=1.1)
     hair = dict(kind="hair", tone=3.2)
@@ -1524,11 +1511,14 @@ def lan_yue() -> K.Statue:
     s.box((-3, 49, 9), (3, 57, 10), GOLD)
     rounded(s, (-8, 84, -6), (8, 89, 7), 2, robe)
     s.sym((12, 78, -9), (23, 88, 9), dict(armour, y0=78))
-    s.sym((13, 64, -5), (21, 80, 5), robe)
-    s.sym((13, 57, -3), (20, 65, 14), dict(armour, rh=3, cw=4))
+    # arms angled down and out, palms pressing down over the ground on both sides
     for sx in (-1, 1):
-        x0 = 12 if sx > 0 else -21
-        flat_hand(s, x0, 56, 14, skin, length=10, w=9, thick=3)
+        limb(s, (sx * 17, 80, 0), (sx * 23, 66, 2), (8, 8, 8), robe)
+        limb(s, (sx * 23, 66, 2), (sx * 29, 56, 5), (7, 7, 7), dict(armour, rh=3, cw=4))
+        x0 = 27 if sx > 0 else -37
+        s.box((x0, 50, 0), (x0 + 10, 53, 11), dict(skin, fx=(fx_lines(("+y", "-y"), "z", [3.5, 5.5, 7.5], lo=x0 + 5 if sx > 0 else x0,
+                                                                     hi=x0 + 10 if sx > 0 else x0 + 5, other="x"),)))
+        s.box((x0 + (0 if sx > 0 else 7), 51, 9), (x0 + (3 if sx > 0 else 10), 53, 13), skin)
     h = Head(s, 0, 90, 11, "fierce", tone=6.8)
     h.neck(depth=4)
     hair_shell(s, h, hair, rows=4, side_to=10, back_to=17)
