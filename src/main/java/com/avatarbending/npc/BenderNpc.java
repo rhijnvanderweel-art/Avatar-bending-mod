@@ -143,7 +143,11 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		};
 		if (variant.kind() == NpcVariant.Kind.PEACEFUL) retaliate.setAlertOthers();
 		// the Kyoshi Warriors fight with their fans instead of bending (decision 115)
-		if (!variant.bends()) this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true));
+		if (!variant.bends()) {
+			this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true));
+			// vanilla's melee goal only starts with a path; without one, walk straight at the target
+			this.goalSelector.addGoal(3, new ChargeGoal());
+		}
 		retaliate.setUnseenMemoryTicks(memory);
 		this.targetSelector.addGoal(1, retaliate);
 		switch (variant.kind()) {
@@ -399,6 +403,41 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	@Override
 	public SoundSource getSoundSource() {
 		return variant == NpcVariant.IROH || variant.kind() == NpcVariant.Kind.PEACEFUL ? SoundSource.NEUTRAL : super.getSoundSource();
+	}
+
+	/**
+	 * A Kyoshi Warrior's fallback when no path to the target can be found (vanilla's melee goal then never starts):
+	 * walk straight at it, jumping over steps, and strike when in reach.
+	 */
+	private final class ChargeGoal extends Goal {
+		private int cooldown;
+
+		ChargeGoal() {
+			setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+		}
+
+		@Override
+		public boolean canUse() {
+			LivingEntity t = getTarget();
+			return t != null && t.isAlive();
+		}
+
+		@Override
+		public void tick() {
+			LivingEntity t = getTarget();
+			if (t == null) return;
+			getLookControl().setLookAt(t, 30f, 30f);
+			if (isWithinMeleeAttackRange(t)) {
+				if (--cooldown <= 0 && level() instanceof ServerLevel server) {
+					cooldown = 20;
+					swing(InteractionHand.MAIN_HAND);
+					doHurtTarget(server, t);
+				}
+				return;
+			}
+			getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), 1.2);
+			if (horizontalCollision && onGround()) getJumpControl().jump();
+		}
 	}
 
 	/** Walks back home when there is nothing to fight and it is too far away. */
