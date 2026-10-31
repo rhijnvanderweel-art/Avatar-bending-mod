@@ -430,7 +430,6 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 			if (isWithinMeleeAttackRange(t)) {
 				if (--cooldown <= 0 && level() instanceof ServerLevel server) {
 					cooldown = 20;
-					swing(InteractionHand.MAIN_HAND);
 					doHurtTarget(server, t);
 				}
 				return;
