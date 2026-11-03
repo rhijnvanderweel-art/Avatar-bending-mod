@@ -46,7 +46,8 @@ python3.13 -m venv venv && venv/bin/pip install bpy==5.2.3 numpy scipy pillow
 venv/bin/python trailer/blender/build_trailer.py          # → out/avatar_bending_trailer.blend (about 2 minutes)
 venv/bin/python trailer/audio/make_audio.py               # → audio/*.wav and out/trailer_mix.wav (needs out/cues.json)
 venv/bin/python trailer/blender/build_trailer.py          # again, so the sound strips go into the .blend
-venv/bin/python trailer/blender/render_frames.py out/avatar_bending_trailer.blend out/frames 1 1704
+venv/bin/python trailer/blender/render_frames.py out/avatar_bending_trailer.blend out/frames 1 1704 \
+       --res 1280x720 --samples 6 --fast                 # the cheap settings used without a graphics card
 ffmpeg -framerate 24 -i out/frames/%05d.png -i out/trailer_mix.wav -c:v libx264 -crf 17 -pix_fmt yuv420p \
        -c:a aac -b:a 192k -shortest out/avatar_bending_trailer.mp4
 ```

@@ -4,3 +4,4 @@ out/*.blend1
 out/frames/
 out/skins/
 *.wav
+!out/

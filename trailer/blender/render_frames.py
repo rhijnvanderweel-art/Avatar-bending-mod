@@ -29,7 +29,18 @@ if "--samples" in args:
     sc.eevee.taa_render_samples = int(args[args.index("--samples") + 1])
 if "--shadow" in args:
     sc.eevee.shadow_resolution_scale = float(args[args.index("--shadow") + 1])
+if "--fast" in args:
+    # settings for a computer without a graphics card (software OpenGL): coarser haze, opaque leaf shadows
+    ee = sc.eevee
+    ee.volumetric_tile_size = "8"
+    ee.volumetric_samples = 32
+    ee.volumetric_shadow_samples = 8
+    for m in bpy.data.materials:
+        if m.name in ("Leaves", "Plants"):
+            m.use_transparent_shadow = False
 sc.render.resolution_percentage = 100
+if hasattr(sc.render.image_settings, "media_type"):
+    sc.render.image_settings.media_type = "IMAGE"
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGB"
 done = 0
