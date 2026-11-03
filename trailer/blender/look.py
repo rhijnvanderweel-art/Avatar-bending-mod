@@ -32,7 +32,7 @@ def render_settings(scene, preview=False):
     scene.render.resolution_percentage = 100
     scene.render.film_transparent = False
     ee = scene.eevee
-    ee.taa_render_samples = 8 if preview else 24
+    ee.taa_render_samples = 4 if preview else 6
     ee.use_raytracing = True
     ee.ray_tracing_method = "SCREEN"
     try:
@@ -46,7 +46,7 @@ def render_settings(scene, preview=False):
     ee.use_shadows = True
     ee.shadow_ray_count = 1
     ee.shadow_step_count = 6
-    ee.shadow_resolution_scale = 0.5 if preview else 1.0
+    ee.shadow_resolution_scale = 0.5 if preview else 0.75
     ee.volumetric_start = 0.5
     ee.volumetric_end = 160.0
     ee.volumetric_tile_size = "8" if preview else "4"
@@ -142,7 +142,7 @@ def make_sky(scene):
     lp = N.new("ShaderNodeLightPath")
     bg2 = N.new("ShaderNodeBackground")
     bg2.inputs["Color"].default_value = (0.42, 0.55, 0.78, 1)
-    bg2.inputs["Strength"].default_value = 0.55
+    bg2.inputs["Strength"].default_value = 0.95
     mix = N.new("ShaderNodeMixShader")
     link(nt, lp.outputs["Is Camera Ray"], mix.inputs[0])
     link(nt, bg2.outputs[0], mix.inputs[1])
@@ -152,7 +152,7 @@ def make_sky(scene):
     return w
 
 
-def make_haze(scene, density=0.0028):
+def make_haze(scene, density=0.0022):
     """A big volume box over the whole map: aerial perspective and light shafts through the leaves."""
     me = bpy.data.meshes.new("Haze")
     import bmesh
@@ -182,7 +182,7 @@ def make_haze(scene, density=0.0028):
 
 def make_sun(scene):
     ld = bpy.data.lights.new("Sun", "SUN")
-    ld.energy = 4.2
+    ld.energy = 4.6
     ld.color = SUN_COLOR
     ld.angle = math.radians(1.6)
     try:

@@ -87,7 +87,7 @@ def build(story, chars, world):
         rng = np.random.default_rng(int(r * 1e6))
         return fwd * (6 + rng.uniform(0, 7)) + V((side * rng.uniform(2, 6), 0, rng.uniform(2, 7)))
 
-    text3d.build("Title", ["AVATAR BENDING", "MINECRAFT ATLA MOD"], origin, 0.0, [0.17, 0.105], title_mat,
+    text3d.build("Title", ["AVATAR BENDING", "MINECRAFT ATLA MOD"], origin, 0.0, [0.112, 0.074], title_mat,
                  appear, brk, vel, collection=vfx.col())
     P.emitter("title dust", (tp[0], TEXT_Y, 2.0), S["dust"], start=t_text, duration=0.2, count=24, life=1.6,
               speed=3.0, direction=tuple(fwd), spread=0.9, drag=1.6, radius=1.5, size=0.8, size_end=2.0, seed=12)
@@ -151,19 +151,19 @@ def build(story, chars, world):
                   gravity=14, drag=0.6, radius=0.25, size=0.2, size_end=0.12, seed=30 + i)
         if i > 0:
             # Zuko's flame guard meets the water: fire flare and steam
-            ring = vfx.ring_obj(f"Flame Guard {i}", vfx.fire_mat(), radius=0.55, thick=0.16, height=0.5, n=8)
+            ring = vfx.ring_obj(f"Flame Guard {i}", vfx.fire_mat(), radius=0.38, thick=0.1, height=0.32, n=8)
             ring.location = zc + (rig.at("katara", "body", th) - zc).normalized() * 0.45
             ring.rotation_euler = (math.radians(90), 0, math.atan2(*(V(story.KAT_POS1) - V(Z0)).yx) - math.pi / 2)
-            vfx.key_scale_uniform(ring, [(th - 0.1, 0.0), (th, 1.0), (th + 0.25, 1.5), (th + 0.32, 0.0)])
+            vfx.key_scale_uniform(ring, [(th - 0.1, 0.0), (th, 0.9), (th + 0.22, 1.2), (th + 0.3, 0.0)])
             ring.visible_shadow = False
             P.emitter(f"guard flames {i}", tuple(ring.location), S["flame"], start=th - 0.04, duration=0.12, count=40,
                       life=0.4, speed=2.5, spread=1.0, gravity=-3, drag=3, radius=0.4, size=0.55, size_end=0.15, seed=40 + i)
             P.emitter(f"steam {i}", tuple(ring.location), S["steam"], start=th, duration=0.3, count=22, life=1.4,
-                      speed=1.2, direction=(0, 0, 1), spread=0.8, gravity=-1.2, drag=1.4, radius=0.4, size=0.6,
-                      size_end=1.6, seed=50 + i)
+                      speed=1.2, direction=(0, 0, 1), spread=0.8, gravity=-1.2, drag=1.4, radius=0.3, size=0.4,
+                      size_end=1.0, seed=50 + i)
             L = vfx.point_light(f"guard light {i}", (1, 0.55, 0.2), 0.0)
             L.location = ring.location
-            vfx.key_energy(L, [(th - 0.1, 0), (th, 1500), (th + 0.35, 0)])
+            vfx.key_energy(L, [(th - 0.1, 0), (th, 500), (th + 0.35, 0)])
     P.emitter("whip drips", [tuple(p) for p in [s[1][-1] for s in shapes]], S["water"], start=t_start,
               duration=t_end - t_start, count=90, life=0.5, speed=0.5, spread=1.0, gravity=10, drag=1.0, radius=0.08,
               size=0.12, size_end=0.08, seed=60)
@@ -217,7 +217,7 @@ def build(story, chars, world):
     vfx.key_scale_uniform(cres, [(tk - 0.2, 0.0), (tk - 0.08, 0.9), (tk + 0.15, 1.15), (tk + 0.32, 0.0)])
     L = vfx.point_light("kick light", (1, 0.55, 0.2), 0.0)
     L.location = zp + V((0, 0, 0.4))
-    vfx.key_energy(L, [(tk - 0.25, 0), (tk, 1600), (tk + 0.4, 0)])
+    vfx.key_energy(L, [(tk - 0.25, 0), (tk, 650), (tk + 0.4, 0)])
     fa = ev["aang_fall"]["t"]
     afp = V((*story.aang_fallen, world.ground_z(*story.aang_fallen)))
     P.emitter("aang fall dust", tuple(afp + V((0, 0, 0.1))), S["dust"], start=fa, duration=0.15, count=22, life=1.6,
@@ -382,22 +382,22 @@ def dust_veil(story, S, rig):
     ob.data.materials.append(m)
     ob.visible_shadow = False
     # grow, hold, get blown apart
-    sx = [(td - 0.01, 0.3), (td + 0.5, 11.0), (td + 1.2, 13.0), (ta, 13.5), (ta + 0.6, 26.0)]
+    sx = [(td - 0.01, 0.3), (td + 0.7, 6.5), (td + 1.4, 13.0), (ta, 13.5), (ta + 0.6, 26.0)]
     for t, s in sx:
         K.key(ob, "scale", 0, F(t), s, "BEZIER")
         K.key(ob, "scale", 1, F(t), s, "BEZIER")
         K.key(ob, "scale", 2, F(t), max(0.3, s * 0.32), "BEZIER")
-    for t, d in [(td - 0.01, 0.0), (td + 0.3, 2.6), (ta, 2.4), (ta + 0.45, 0.25), (ta + 0.75, 0.0)]:
+    for t, d in [(td - 0.01, 0.0), (td + 0.3, 4.5), (ta, 4.2), (ta + 0.45, 0.4), (ta + 0.75, 0.0)]:
         K.key(nt, 'nodes["Density"].outputs[0].default_value', 0, F(t), d, "BEZIER")
     dens.outputs[0].default_value = 0.0
     # churning dust blobs (the mod's dust boxes)
     dm = vfx.dust_mat()
     rng = np.random.default_rng(9)
-    for i in range(16):
+    for i in range(26):
         ang = rng.uniform(0, 2 * math.pi)
-        rad = rng.uniform(1.0, 9.5)
+        rad = rng.uniform(0.5, 10.5)
         p = c + V((math.cos(ang) * rad, math.sin(ang) * rad, rng.uniform(0.6, 3.2)))
-        s = rng.uniform(2.0, 3.6)
+        s = rng.uniform(2.6, 4.4)
         b = vfx.obj(f"Dust Blob {i}", vfx.box_mesh(f"dust blob {i}", [((0, 0, 0), (s, s, s * 0.7), tuple(rng.uniform(-25, 25, 3)))]), dm)
         b.visible_shadow = False
         outdir = (p - c).normalized()
@@ -408,8 +408,8 @@ def dust_veil(story, S, rig):
         vfx.key_vis(b, td + 0.05, ta + 0.7, grow=0.3)
     P.emitter("veil burst", tuple(c + V((0, 0, 0.4))), S["dust"], start=td, duration=0.35, count=90, life=2.4,
               speed=9.0, direction=(0, 0, 0.12), spread=1.0, drag=1.6, radius=0.6, size=1.5, size_end=4.2, seed=100)
-    P.emitter("veil drift", tuple(c + V((0, 0, 1.2))), S["dust"], start=td + 0.4, duration=ta - td - 0.4, count=120,
-              life=2.6, speed=0.5, spread=1.0, drag=1.0, radius=9.0, size=2.6, size_end=3.6, seed=101)
+    P.emitter("veil drift", tuple(c + V((0, 0, 1.2))), S["dust"], start=td + 0.4, duration=ta - td - 0.4, count=230,
+              life=2.6, speed=0.5, spread=1.0, drag=1.0, radius=10.0, size=3.4, size_end=4.6, seed=101)
     # Aang's blast clears it
     air_burst("Aang Blast", S, ta, V((*story.AANG_C, 0.1)), radius=14.0, rings=3)
     P.emitter("blast dust", (story.AANG_C[0], story.AANG_C[1], 0.8), S["dust"], start=ta, duration=0.25, count=140,
@@ -602,8 +602,8 @@ def azula_fx(story, S, rig, world):
     def appear(li, frac, r):
         return ts + li * 0.35 + frac * 0.5 + r * 0.25
 
-    text3d.build("Sub-bending Text", ["FIRST MINECRAFT ATLA MOD", "FEATURING SUB-BENDING"], (az[0], az[1] + 9.0, gz + 3.2),
-                 0.0, [0.3, 0.3], tm, appear, collection=vfx.col())
+    text3d.build("Sub-bending Text", ["FIRST MINECRAFT ATLA MOD", "FEATURING SUB-BENDING"], (az[0], az[1] + 15.0, gz + 6.4),
+                 0.0, [0.118, 0.118], tm, appear, collection=vfx.col())
     for t, v in [(ts - 0.1, 0.0), (ts, 9.0), (ts + 0.08, 2.0), (ts + 0.16, 8.0), (ts + 0.3, 5.0)]:
         K.key(tm.node_tree, 'nodes["Glow"].outputs[0].default_value', 0, F(t), v, "LINEAR")
 
@@ -677,12 +677,12 @@ def awakening_fx(story, S, rig, world):
     o = N.new("ShaderNodeOutputMaterial")
     L.new(ad.outputs[0], o.inputs["Surface"])
     em.surface_render_method = "BLENDED"
-    for tt, v in [(te - 0.01, 0.0), (te + 0.06, 40.0), (te + 0.5, 14.0), (te + 2.0, 20.0)]:
+    for tt, v in [(te - 0.01, 0.0), (te + 0.06, 3.0), (te + 0.5, 1.4), (te + 2.0, 2.0)]:
         K.key(nt, 'nodes["Emit"].inputs[1].default_value', 0, F(tt, False), v, "BEZIER")
     # two quads in front of the eyes (head bone space: x right, y up from the neck, z = backwards)
     for side, x in (("r", 0.117), ("l", -0.117)):
         me = bpy.data.meshes.new(f"eye glow {side}")
-        s = 0.18
+        s = 0.075
         me.from_pydata([(-s, 0, -s), (s, 0, -s), (s, 0, s), (-s, 0, s)], [], [(0, 1, 2, 3)])
         uvl = me.uv_layers.new(name="UVMap")
         for i, uvv in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -700,7 +700,7 @@ def awakening_fx(story, S, rig, world):
     head = rig.at("aang", "head", te, warp=False)
     Lg = vfx.point_light("Avatar light", (0.5, 0.8, 1.0), 0.0)
     Lg.location = head + V((0, 0, 0.3))
-    vfx.key_energy(Lg, [(te - 0.01, 0), (te + 0.08, 3500), (te + 0.6, 1200), (te + 2.0, 1800)], warp=False)
+    vfx.key_energy(Lg, [(te - 0.01, 0), (te + 0.08, 160), (te + 0.6, 60), (te + 2.0, 90)], warp=False)
     seat = V((*story.aang_seat, world.ground_z(*story.aang_seat)))
     air_burst("Avatar Burst", S, te + 0.05, seat + V((0, 0, 0.2)), radius=7.0, rings=3, real=True, warp=False)
     # swirl of wind rings rising around him (real time)

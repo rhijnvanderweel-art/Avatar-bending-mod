@@ -39,6 +39,9 @@ NPCs, raids, seismic sense and more; see PROGRESS.md). The last code commit is `
 `avatarbending-jar` artifact of that run:
 https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/41251697225/artifacts/13061014151
 
+**The trailer** (decision 117): `trailer/` holds a scripted Blender trailer for the mod (see `trailer/README.md` and
+NOTES.md §4.16c). EEVEE does render headless here once `libegl1 libegl-mesa0` are installed (software OpenGL).
+
 **The owner has started playing the mod** (round 7 was their first in-game report). Anything they have not reported
 on is still unseen and unheard; keep writing "implemented, not visually verified / not heard" until they confirm.
 All art and sounds are generated placeholders.
@@ -52,7 +55,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **117**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **118**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

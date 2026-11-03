@@ -203,7 +203,7 @@ def skin_material(name, png_path, glow_mask=None, closed_eyes=None):
         nt.links.new(tg.outputs["Color"], mul.inputs[0])
         nt.links.new(gv.outputs[0], mul.inputs[1])
         em = N.new("ShaderNodeEmission")
-        em.inputs["Color"].default_value = (0.55, 0.85, 1.0, 1)
+        em.inputs["Color"].default_value = (0.28, 0.66, 1.0, 1)
         nt.links.new(mul.outputs[0], em.inputs["Strength"])
         add = N.new("ShaderNodeAddShader")
         nt.links.new(shader, add.inputs[0])

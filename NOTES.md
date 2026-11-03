@@ -732,6 +732,16 @@ Temple, Kyoshi Island, Fire Nation wreck) use the mod's own structure type, **`a
   shake; positions in blocks with the avatar at the origin facing +Y), run it, look at the storyboard. Keep the
   stand-ins in step with the game (rise heights, wall timing) when the config changes.
 
+### 4.16c The trailer (`trailer/`, decision 117)
+
+A 71-second Blender trailer for the mod, separate from the mod's code. `trailer/README.md` explains how to open it,
+render it on a real GPU and rebuild it. `python trailer/blender/build_trailer.py [--preview]` (bpy 5.2) writes
+`trailer/out/avatar_bending_trailer.blend` and the cue sheet `trailer/out/cues.json`; `trailer/audio/make_audio.py`
+turns the cue sheet into the score, effects and ambience stems; `trailer/blender/render_frames.py` renders resumably;
+`trailer/blender/storyboard.py` renders contact sheets to review. The choreography is in `story.py` (story seconds),
+the cameras and grade in `shots.py` (real seconds), the effects in `story_fx.py`. EEVEE renders headless here through
+Mesa's software EGL (`apt-get install libegl1 libegl-mesa0`); per-frame cost is dominated by geometry, not pixels.
+
 ### 4.17 Achievements (`advancement/`)
 
 - One criterion trigger, `avatarbending:bending` (`BendingTrigger`), with an `event` name and an optional `min`.

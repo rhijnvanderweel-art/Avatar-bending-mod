@@ -220,6 +220,10 @@ def main():
     write_wav(HERE / "music.wav", mus)
     write_wav(HERE / "sfx.wav", fx)
     write_wav(HERE / "ambience.wav", amb)
+    import subprocess
+    for nm in ("music", "sfx", "ambience"):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(HERE / f"{nm}.wav"), "-c:a", "libvorbis", "-q:a", "6",
+                        str(HERE / f"{nm}.ogg")], check=True)
     mix = master(mus, fx, amb)
     write_wav(OUT / "trailer_mix.wav", mix)
     print("done", flush=True)

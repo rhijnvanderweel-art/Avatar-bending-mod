@@ -644,8 +644,8 @@ class Story:
         self.ev("toph_punch_shoulder", 47.25)
         # everybody comes together in the middle
         C = (3.4, 8.0)
-        spots = {"aang": (C[0] - 0.4, C[1] + 1.2), "zuko": (C[0] + 1.3, C[1] + 0.4), "katara": (C[0] - 1.6, C[1] - 0.2),
-                 "toph": (C[0] + 0.2, C[1] - 1.0)}
+        spots = {"aang": (C[0] - 0.5, C[1] + 1.4), "zuko": (C[0] + 1.6, C[1] + 0.3), "katara": (C[0] - 1.6, C[1] + 0.3),
+                 "toph": (C[0] + 0.6, C[1] + 1.5)}
         self.group_spots = spots
         starts = {"aang": self.aang_fallen, "zuko": self.zuko_after_help, "katara": nn, "toph": tp}
         t0s = {"aang": 47.3, "zuko": 47.3, "katara": 47.8, "toph": 47.7}
@@ -800,7 +800,7 @@ class Story:
         mat = a.c.mat
         K.key(mat.node_tree, 'nodes["EyesClosed"].outputs[0].default_value', 0, F(t_open_real, False), 1.0, "CONSTANT")
         K.key(mat.node_tree, 'nodes["EyesClosed"].outputs[0].default_value', 0, F(t_open_real + 0.04, False), 0.0, "CONSTANT")
-        for tt, v in ((t_open_real - 0.01, 0.0), (t_open_real + 0.08, 30.0), (t_open_real + 0.5, 16.0), (t_open_real + 2.0, 22.0)):
+        for tt, v in ((t_open_real - 0.01, 0.0), (t_open_real + 0.08, 4.0), (t_open_real + 0.5, 2.2), (t_open_real + 2.0, 3.0)):
             K.key(mat.node_tree, 'nodes["Glow"].outputs[0].default_value', 0, F(tt, False), v, "BEZIER")
         self.ev("eyes_open", anim.story_from_real(t_open_real), real=t_open_real)
         a.warp = True

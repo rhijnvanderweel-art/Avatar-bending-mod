@@ -222,7 +222,7 @@ def rock_mat(name="Rock", tint=(0.62, 0.56, 0.5)):
     return m
 
 
-def dust_mat(name="Dust", alpha=0.45, tint=(0.80, 0.68, 0.50)):
+def dust_mat(name="Dust", alpha=0.62, tint=(0.80, 0.68, 0.50)):
     if name in _MATS:
         return _MATS[name]
     m, nt = _new_mat(f"FX {name}")
@@ -438,7 +438,7 @@ def fireball(name, S, t0, t_hit, p_from, p_to, arc=0.4, blue=False, size=0.62, i
     shell.visible_shadow = False
     if light:
         L = point_light(f"{name} light", (1.0, 0.55, 0.2) if not blue else (0.4, 0.6, 1.0), 0.0, parent=core)
-        key_energy(L, [(t0 - 0.01, 0), (t0 + 0.05, 900), (t_hit - 0.02, 800), (t_hit + 0.03, 0)], warp)
+        key_energy(L, [(t0 - 0.01, 0), (t0 + 0.05, 380), (t_hit - 0.02, 320), (t_hit + 0.03, 0)], warp)
     frames = []
     f0, f1 = F(t0, warp), F(t_hit, warp)
     n = max(2, int(round((t_hit - t0) * FPS)) + 1)
@@ -465,7 +465,7 @@ def fireball(name, S, t0, t_hit, p_from, p_to, arc=0.4, blue=False, size=0.62, i
                       speed=7.0, spread=1.0, gravity=6.0, drag=1.5, radius=0.2, size=0.1, size_end=0.05, seed=seed + 5)
             fl_l = point_light(f"{name} flash", (1.0, 0.6, 0.25), 0.0)
             fl_l.location = b
-            key_energy(fl_l, [(t_hit - 0.01, 0), (t_hit + 0.03, 4000), (t_hit + 0.5, 0)], warp)
+            key_energy(fl_l, [(t_hit - 0.01, 0), (t_hit + 0.03, 1500), (t_hit + 0.5, 0)], warp)
         else:
             d = Vector(deflect_dir).normalized()
             P.emitter(f"{name} scatter", tuple(b), fl, start=t_hit, duration=0.08, count=55, life=0.5, speed=7.5,
@@ -478,7 +478,7 @@ def fireball(name, S, t0, t_hit, p_from, p_to, arc=0.4, blue=False, size=0.62, i
                       spread=1.0, drag=3.0, radius=0.3, size=0.8, size_end=1.6, seed=seed + 8)
             fl_l = point_light(f"{name} flash", (1.0, 0.6, 0.25), 0.0)
             fl_l.location = b
-            key_energy(fl_l, [(t_hit - 0.01, 0), (t_hit + 0.03, 1800), (t_hit + 0.3, 0)], warp)
+            key_energy(fl_l, [(t_hit - 0.01, 0), (t_hit + 0.03, 700), (t_hit + 0.3, 0)], warp)
     return core
 
 

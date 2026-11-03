@@ -72,6 +72,7 @@ class Shots:
             f0, f1 = int(round(1 + t0 * FPS)), int(round(1 + t1 * FPS))
             prev = None
             frames = list(range(f0 - 1, f1 + 2, 1))
+            sh["cams"] = []
             for f in frames:
                 tr = (f - 1) / FPS
                 tt = min(max(tr, t0), t1)
@@ -81,6 +82,7 @@ class Shots:
                 focus = V(res[3]) if len(res) > 3 and res[3] is not None else tgt
                 sk = self.shake_at(tr)
                 loc = loc + sk * 0.6
+                sh["cams"].append(tuple(loc))
                 d = (tgt - loc)
                 q = d.to_track_quat("-Z", "Y")
                 e = q.to_euler("XYZ", prev) if prev is not None else q.to_euler("XYZ")
@@ -139,8 +141,8 @@ class Shots:
             left = V((-fwd.y, fwd.x, 0))
             base = V((p[0], p[1], w.ground_z(p[0], p[1])))
             tg = toph(t) + V((0, 0, 0.1))
-            return base + left * 2.75 - fwd * 0.4 + V((0, 0, 2.0)), tg, 32, tg
-        self.add("S03 Ride Side", 9.6, 11.9, s3, lens=32, fstop=4.0)
+            return base + left * 2.3 + fwd * 4.2 + V((0, 0, 1.75)), tg, 24, tg
+        self.add("S03 Ride Side", 9.6, 11.9, s3, lens=24, fstop=4.0)
 
         # S4 — behind her as she bursts out into the clearing
         def s4(t):
@@ -156,21 +158,21 @@ class Shots:
         to_t = flat(V((tp_hit[0], tp_hit[1], 0)) - zv)
         right = V((to_t.y, -to_t.x, 0))
         self.add("S05 Zuko Fires", 13.4, 14.2,
-                 lambda t: (zv - to_t * 2.3 + right * 0.85 + V((0, 0, 1.85)), toph(t) + V((0, 0, 0.3)), 38), lens=38)
+                 lambda t: (zv - to_t * 3.4 + right * 1.35 + V((0, 0, 2.15)), toph(t) + V((0, 0, 0.3)), 34), lens=34)
 
         # S6 — the hit, from the side
         hitp = V((tp_hit[0], tp_hit[1], w.ground_z(*tp_hit)))
         _, dh, _ = ride_pos(T_HIT1)
         fwd = V((dh[0], dh[1], 0)).normalized()
         left = V((-fwd.y, fwd.x, 0))
-        cam6 = hitp + left * 6.0 - fwd * 1.5 + V((0, 0, 1.5))
+        cam6 = hitp + left * 6.8 - fwd * 1.8 + V((0, 0, 2.1))
         self.add("S06 Toph Hit", 14.2, 15.9, lambda t: (cam6, hitp.lerp(toph(t), 0.65) + V((0, 0, 0.5)), 28), lens=28)
         self.shake(T_HIT1, 0.09)
 
         # S7 — she gets up, stomps a boulder out of the ground, punches it away
         rest = V((*s.toph_rest, w.ground_z(*s.toph_rest)))
         to_z = flat(zv - rest)
-        cam7 = rest + _rot(to_z, -52) * 4.3 + V((0, 0, 0.95))
+        cam7 = rest + _rot(to_z, -52) * 4.6 + V((0, 0, 1.3))
         b1 = V(s.boulder1["p_ground"])
 
         def s7(t):
@@ -208,7 +210,7 @@ class Shots:
                  lambda t: (who("katara", t) * 0.0 + kp1 - to_zk * 2.3 + leftk * 0.8 + V((0, 0, 1.85)), who("zuko", t) + V((0, 0, 0.2)), 34),
                  lens=34)
         zp3 = V((*s.zuko_pos3, w.ground_z(*s.zuko_pos3)))
-        cam10b = zp3 + _rot(-to_zk, -58) * 2.9 + V((0, 0, 1.25))
+        cam10b = zp3 + _rot(to_zk, 70) * 3.4 + V((0, 0, 1.4))
         self.add("S11 Flame Guard", 23.0, 24.2, lambda t: (cam10b, who("zuko", t) + V((0, 0, 0.3)), 40, who("zuko", t)),
                  lens=40, fstop=2.8)
         for l in s.whip_lashes[1:]:
@@ -216,7 +218,7 @@ class Shots:
 
         # S12 — Toph slides in between, the dust veil
         self.add("S12 Dust Veil", 24.2, 26.0,
-                 lambda t: (V((3.1, 4.4, 0.9)).lerp(V((3.1, 3.6, 1.05)), (t - 24.2) / 1.8), V((3.0, 11.6, 1.25)), 24), lens=24)
+                 lambda t: (V((3.1, 3.2, 1.05)).lerp(V((3.1, 1.6, 1.3)), (t - 24.2) / 1.8), V((3.0, 11.6, 1.25)), 24), lens=24)
         self.shake(ev["toph_dust"]["t"], 0.06)
 
         # S13 — high above: a quiet sea of dust, then the blast
@@ -256,7 +258,8 @@ class Shots:
         perp2 = V((-kt.y, kt.x, 0))
         if perp2.y > 0:
             perp2 = -perp2
-        cam18 = mid2 + perp2 * 8.6 + V((0, 0, 1.8))
+        sidek = V((-kt.y, kt.x, 0))
+        cam18 = kp + kt * 3.0 + sidek * 1.3 + V((0, 0, 2.1))
 
         def s17(t):
             u = anim.ease((t - 35.3) / 1.3)
@@ -266,14 +269,14 @@ class Shots:
             tg = (who("aang", t) + V((0, 0, 0.3))).lerp(mid2 + V((0, 0, 1.1)), anim.ease(min(1.0, u * 1.3)))
             return p, tg, 26
         self.add("S17 Fly Over", 35.3, 36.6, s17, lens=26)
-        self.add("S18 Ice vs Stone", 36.6, 38.9, lambda t: (cam18, mid2 + V((0, 0, 1.1)), 28), lens=28)
+        self.add("S18 Ice vs Stone", 36.6, 38.9, lambda t: (cam18, tpp + V((0, 0, 1.2)), 30), lens=30)
         for ts in s.spike_times:
             self.shake(ts + 0.18, 0.015)
 
         # S19 — behind Toph: the wall sinks, the boulder rises and flies
         rightt = V((kt.y, -kt.x, 0))
         self.add("S19 Behind Toph", 38.9, 40.0,
-                 lambda t: (tpp - kt * 2.6 + rightt * 0.95 + V((0, 0, 1.7)), kp + V((0, 0, 1.0)), 32), lens=32)
+                 lambda t: (tpp - kt * 3.6 + rightt * 1.35 + V((0, 0, 1.95)), kp + V((0, 0, 1.0)), 30), lens=30)
 
         # S20 — Katara dives
         cam20 = kp + _rot(-kt, -62) * 3.6 + V((0, 0, 0.8))
@@ -327,21 +330,21 @@ class Shots:
         AZ = V((*s.azula_pos, w.ground_z(*s.azula_pos)))
         dz_ = flat(AZ - tsp)
         rt2 = V((dz_.y, -dz_.x, 0))
-        cam28 = tsp - dz_ * 1.55 + rt2 * 0.5 + V((0, 0, 1.55))
+        cam28 = tsp - dz_ * 2.3 + rt2 * 1.15 + V((0, 0, 1.9))
 
         def s28(t):
             k = anim.ease(min(1.0, max(0.0, (t - 54.5) / 0.9)))
             focus = who("toph", t, "arm_r").lerp(AZ + V((0, 0, 1.5)), k)
-            return cam28, AZ + V((0, 0, 1.2)), 40, focus
-        self.add("S28 Point", 54.0, 55.7, s28, lens=40, fstop=2.0)
+            return cam28, AZ + V((0, 0, 1.2)), 50, focus
+        self.add("S28 Point", 54.0, 55.7, s28, lens=50, fstop=2.0)
 
         # S29 — Azula, lightning on her fingers, the words behind her
         da = flat(C - AZ)
 
         def s29(t):
             u = (t - 55.7) / 3.1
-            return AZ + da * (7.4 - 1.4 * anim.ease(u)) + V((0, 0, -1.2)), AZ + V((0, 0, 1.9)), 32
-        self.add("S29 Azula", 55.7, 58.8, s29, lens=32)
+            return AZ + da * (8.6 - 1.6 * anim.ease(u)) + V((0, 0, 0.35)), AZ + V((0, 0, 2.4)), 30
+        self.add("S29 Azula", 55.7, 58.8, s29, lens=30)
 
         # S30 — the charge; slow motion while they leap
         def s30(t):
@@ -366,7 +369,7 @@ class Shots:
         def s32(t):
             hd = r.at("aang", "head", t, warp=False)
             u = anim.ease(min(1.0, (t - 62.6) / (te - 0.1 - 62.6)))
-            dist = 2.6 - 1.85 * u - 0.12 * max(0.0, t - te)
+            dist = 2.7 - 1.45 * u - 0.08 * max(0.0, t - te)
             p = hd + fa * dist + V((0, 0, 0.05 - 0.25 * (1 - u)))
             return p, hd + V((0, 0, -0.02)), 45, hd
         self.add("S32 Avatar", 62.6, END, s32, lens=45, fstop=2.0)
@@ -410,10 +413,10 @@ class Shots:
         key(62.55, (0.82, 0.88, 1.0, 1), 0.55, 0.9)
         key(62.65, (0.78, 0.84, 0.95, 1), 0.62, 0.95, 0.6)
         key(te - 0.05, (0.78, 0.84, 0.95, 1), 0.62, 0.95, 0.6)
-        key(te + 0.08, (1.25, 1.35, 1.5, 1), 1.0, 0.6, 1.4)
-        key(te + 1.0, (0.95, 1.02, 1.12, 1), 0.95, 0.8, 0.9)
+        key(te + 0.08, (1.04, 1.1, 1.2, 1), 1.0, 0.7, 0.95)
+        key(te + 1.0, (0.92, 0.98, 1.08, 1), 0.92, 0.85, 0.75)
         # flash to white, then black
-        for t, v, col in [(0, 0.0, (1, 1, 1, 1)), (te + 1.5, 0.0, (1, 1, 1, 1)), (te + 2.15, 1.0, (1, 1, 1, 1))]:
+        for t, v, col in [(0, 0.0, (1, 1, 1, 1)), (te + 1.75, 0.0, (1, 1, 1, 1)), (te + 2.15, 1.0, (1, 1, 1, 1))]:
             K.key(ng, 'nodes["Fade"].inputs[0].default_value', 0, 1 + t * FPS, v, "BEZIER")
             for i in range(4):
                 K.key(ng, 'nodes["Fade"].inputs[7].default_value', i, 1 + t * FPS, col[i], "CONSTANT")

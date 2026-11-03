@@ -67,7 +67,8 @@ def earth_rumble(dur, seed=5):
 
 def stomp(seed=6):
     x = thump(110, 40, 0.7, 0.12) + lp(white(0.7, R(seed)), 900) * env_exp(0.7, 0.05) * 0.6
-    x = x + np.pad(rock_debris(0.5, seed, 30) * 0.5, (n(0.05), 0))[:n(0.7)]
+    deb = np.pad(rock_debris(0.5, seed, 30) * 0.5, (n(0.05), 0))
+    x[:len(deb)] += deb[:len(x)]
     return stereo(norm(soft_clip(x, 1.5)), 0.2)
 
 
@@ -243,7 +244,10 @@ def freeze(seed=36):
     dur = 1.0
     x = crackle(dur, 260, seed, 2000, 0.003) * env_points(dur, [(0, 0), (0.1, 1), (0.7, 0.6), (1.0, 0)])
     x += lp(brown(dur, R(seed + 1)), 200) * env_exp(dur, 0.2) * 0.5
-    return reverb(stereo(norm(x), 0.6), 1.4, 0.25) + ice_form(seed + 2, 0.8)[:n(1.0)] * 0.0
+    out = reverb(stereo(norm(x), 0.6), 1.4, 0.25)
+    tink = ice_form(seed + 2, 0.8)
+    out[:len(tink)] += tink * 0.5
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ air

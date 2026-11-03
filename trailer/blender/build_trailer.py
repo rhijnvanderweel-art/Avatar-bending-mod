@@ -39,11 +39,10 @@ def log(msg, t0=[time.time()]):
 
 def camera_tree(w: W.World):
     """The tree the opening shot is filmed from: a trunk beside the path with a branch under the camera."""
-    w._tree(5, -131, "oak", h=6)
-    for x in (3, 4):
+    w._tree(6, -131, "oak", h=6)
+    for x in (4, 5):
         w.set(x, -132, 5, W.OAK_LOG)
-    for (x, y, z) in [(2, -131, 7), (3, -131, 7), (3, -130, 7), (2, -130, 6), (3, -133, 6), (3, -132, 7),
-                      (2, -133, 5), (3, -134, 5), (4, -129, 6), (3, -129, 7)]:
+    for (x, y, z) in [(4, -134, 6), (4, -128, 5), (4, -127, 6)]:
         w.set(x, y, z, W.OAK_LEAVES, replace=False)
 
 
@@ -116,7 +115,15 @@ def main():
     anim.K.ch.clear()
     log("cameras + grade")
 
-    worldbuild.build(w, sc)
+    # keep plants out of the way of low cameras, then mesh the world
+    for x in sh.list:
+        for (cx, cy, cz) in x["cams"][::3]:
+            if cz - w.ground_z(cx, cy) < 1.7:
+                w.clear_plants_near(cx, cy, 1.4)
+    full, lod = worldbuild.build(w, sc)
+    worldbuild.set_visibility(full, lod, [(int(round(1 + x["t0"] * FPS)), x["cams"]) for x in sh.list])
+    anim.K.write()
+    anim.K.ch.clear()
     log("world meshes")
 
     # cue sheet for the sound design (real seconds)
@@ -131,6 +138,26 @@ def main():
     add_audio(sc)
 
     sc.frame_set(1)
+    if not PREVIEW:
+        # ready for a full-quality render on a computer with a graphics card
+        sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+        sc.eevee.taa_render_samples = 32
+        sc.eevee.shadow_resolution_scale = 1.0
+        sc.eevee.volumetric_tile_size = "4"
+        sc.render.use_sequencer = False
+        try:
+            if hasattr(sc.render.image_settings, "media_type"):
+                sc.render.image_settings.media_type = "VIDEO"
+            sc.render.image_settings.file_format = "FFMPEG"
+            sc.render.ffmpeg.format = "MPEG4"
+            sc.render.ffmpeg.codec = "H264"
+            sc.render.ffmpeg.constant_rate_factor = "HIGH"
+            sc.render.ffmpeg.audio_codec = "AAC"
+            sc.render.ffmpeg.audio_bitrate = 192
+            sc.render.filepath = "//avatar_bending_trailer_render.mp4"
+        except Exception as e:
+            print("video output not set:", e)
+            sc.render.filepath = "//frames/"
     path = OUT / ("avatar_bending_trailer_preview.blend" if PREVIEW else "avatar_bending_trailer.blend")
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
@@ -138,13 +165,13 @@ def main():
 
 
 def add_audio(sc):
-    stems = [("Music", AUDIO / "music.wav", 1), ("Sound Effects", AUDIO / "sfx.wav", 2), ("Ambience", AUDIO / "ambience.wav", 3)]
+    stems = [("Music", AUDIO / "music.ogg", 1), ("Sound Effects", AUDIO / "sfx.ogg", 2), ("Ambience", AUDIO / "ambience.ogg", 3)]
     if not any(p.exists() for _, p, _ in stems):
         return
     if sc.sequence_editor is None:
         sc.sequence_editor_create()
     se = sc.sequence_editor
-    strips = getattr(se, "strips", None) or se.sequences
+    strips = se.strips if hasattr(se, "strips") else se.sequences
     for name, p, ch in stems:
         if p.exists():
             st = strips.new_sound(name, str(p), channel=ch, frame_start=1)

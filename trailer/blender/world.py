@@ -181,6 +181,7 @@ class World:
                 if top == PATH:
                     self.path_blocks.add((i, j))
         self._trees()
+        self._trim_path()
         self._rocks()
         self._plants()
 
@@ -193,6 +194,9 @@ class World:
             h = int(r.integers(4, 7)) if kind == "oak" else int(r.integers(5, 8))
         if big:
             h += 2
+        if not hasattr(self, "tree_info"):
+            self.tree_info = []
+        self.tree_info.append((x, y, base, h, big, kind))
         # the block under the trunk becomes dirt
         self.set(x, y, base - 1, DIRT)
         if big:
@@ -226,7 +230,11 @@ class World:
             i, j = x - self.x0, y - self.y0
             if self.dpath[i, j] < 3.6 or self.ell[i, j] < 1.07 or self.pond_mask[i, j]:
                 continue
-            if abs(x - 1) < 3 and -134 < y < -122:     # keep the camera tree's view open; it is placed by hand
+            if abs(x - 2) < 7 and -139 < y < -122:     # keep the camera tree's view open; it is placed by hand
+                continue
+            if -131 < y < -106 and self.dpath[i, j] < 7.5:     # room for the title over the path
+                continue
+            if 28 < y < 52 and abs(x - RIDGE_C[0]) < 11:      # open sky behind Azula for the words
                 continue
             rd = math.hypot((x - RIDGE_C[0]) / 7.5, (y - RIDGE_C[1]) / 5.5)
             if rd < 0.85:
@@ -256,6 +264,14 @@ class World:
             self.set(x, y, z, OAK_LEAVES, replace=False)
             if r.random() < 0.5:
                 self.set(x + int(r.integers(-1, 2)), y + int(r.integers(-1, 2)), z, OAK_LEAVES, replace=False)
+
+    def _trim_path(self):
+        """Keep a tunnel along the path: no leaves within 2.6 blocks of its middle below 4.5 blocks up."""
+        mask = self.dpath < 2.6
+        k_hi = int(4.5 - self.z0)
+        sub = self.B[:, :, :k_hi]
+        leaf = (sub == OAK_LEAVES) | (sub == BIRCH_LEAVES)
+        sub[leaf & mask[:, :, None]] = AIR
 
     def _rocks(self):
         """Mossy boulders scattered through the forest and around the clearing edge."""
