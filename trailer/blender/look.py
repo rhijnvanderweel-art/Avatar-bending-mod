@@ -12,8 +12,8 @@ from mathutils import Vector
 
 from common import FPS, RES
 
-SUN_DIR = Vector((-0.42, 0.78, 0.46)).normalized()      # direction *towards* the sun
-SUN_COLOR = (1.0, 0.80, 0.58)
+SUN_DIR = Vector((-0.40, 0.80, 0.40)).normalized()      # direction *towards* the sun
+SUN_COLOR = (1.0, 0.78, 0.50)
 
 
 def nodes_clear(nt):
@@ -88,13 +88,13 @@ def make_sky(scene):
     ramp = N.new("ShaderNodeValToRGB")
     cr = ramp.color_ramp
     cr.elements[0].position = 0.0
-    cr.elements[0].color = (0.98, 0.78, 0.56, 1)       # warm horizon haze
+    cr.elements[0].color = (1.0, 0.82, 0.58, 1)        # warm summer horizon
     cr.elements[1].position = 0.55
-    cr.elements[1].color = (0.20, 0.42, 0.85, 1)       # deep blue zenith
+    cr.elements[1].color = (0.10, 0.30, 0.86, 1)       # deep blue zenith
     e = cr.elements.new(0.12)
-    e.color = (0.72, 0.74, 0.80, 1)
+    e.color = (0.60, 0.76, 0.95, 1)
     e = cr.elements.new(0.28)
-    e.color = (0.42, 0.60, 0.92, 1)
+    e.color = (0.30, 0.52, 0.95, 1)
     mr = N.new("ShaderNodeMapRange")
     mr.inputs["From Min"].default_value = -0.02
     mr.inputs["From Max"].default_value = 1.0
@@ -108,13 +108,13 @@ def make_sky(scene):
     clamp = N.new("ShaderNodeClamp")
     link(nt, dot.outputs["Value"], clamp.inputs["Value"])
     p1 = N.new("ShaderNodeMath"); p1.operation = "POWER"; p1.inputs[1].default_value = 6.0
-    p2 = N.new("ShaderNodeMath"); p2.operation = "POWER"; p2.inputs[1].default_value = 90.0
-    p3 = N.new("ShaderNodeMath"); p3.operation = "POWER"; p3.inputs[1].default_value = 3500.0
+    p2 = N.new("ShaderNodeMath"); p2.operation = "POWER"; p2.inputs[1].default_value = 45.0
+    p3 = N.new("ShaderNodeMath"); p3.operation = "POWER"; p3.inputs[1].default_value = 1100.0
     for p in (p1, p2, p3):
         link(nt, clamp.outputs[0], p.inputs[0])
-    g1 = N.new("ShaderNodeMath"); g1.operation = "MULTIPLY"; g1.inputs[1].default_value = 0.55
-    g2 = N.new("ShaderNodeMath"); g2.operation = "MULTIPLY"; g2.inputs[1].default_value = 2.5
-    g3 = N.new("ShaderNodeMath"); g3.operation = "MULTIPLY"; g3.inputs[1].default_value = 60.0
+    g1 = N.new("ShaderNodeMath"); g1.operation = "MULTIPLY"; g1.inputs[1].default_value = 0.7
+    g2 = N.new("ShaderNodeMath"); g2.operation = "MULTIPLY"; g2.inputs[1].default_value = 3.5
+    g3 = N.new("ShaderNodeMath"); g3.operation = "MULTIPLY"; g3.inputs[1].default_value = 90.0
     link(nt, p1.outputs[0], g1.inputs[0]); link(nt, p2.outputs[0], g2.inputs[0]); link(nt, p3.outputs[0], g3.inputs[0])
     a1 = N.new("ShaderNodeMath"); a1.operation = "ADD"
     a2 = N.new("ShaderNodeMath"); a2.operation = "ADD"
@@ -125,7 +125,7 @@ def make_sky(scene):
     link(nt, ramp.outputs["Color"], sunc.inputs[6])
     glowcol = N.new("ShaderNodeMix"); glowcol.data_type = "RGBA"; glowcol.blend_type = "MULTIPLY"
     glowcol.inputs[0].default_value = 1.0
-    glowcol.inputs[6].default_value = (1.0, 0.72, 0.42, 1)
+    glowcol.inputs[6].default_value = (1.0, 0.70, 0.36, 1)
     link(nt, a2.outputs[0], glowcol.inputs[7])
     link(nt, glowcol.outputs[2], sunc.inputs[7])
     # below the horizon: dim greenish ground bounce
@@ -152,7 +152,7 @@ def make_sky(scene):
     return w
 
 
-def make_haze(scene, density=0.0022):
+def make_haze(scene, density=0.0009):
     """A big volume box over the whole map: aerial perspective and light shafts through the leaves."""
     me = bpy.data.meshes.new("Haze")
     import bmesh
@@ -170,9 +170,9 @@ def make_haze(scene, density=0.0022):
     nodes_clear(nt)
     v = nt.nodes.new("ShaderNodeVolumePrincipled")
     v.name = "HazeVolume"
-    v.inputs["Color"].default_value = (0.96, 0.90, 0.80, 1)
+    v.inputs["Color"].default_value = (1.0, 0.84, 0.60, 1)
     v.inputs["Density"].default_value = density
-    v.inputs["Anisotropy"].default_value = 0.75
+    v.inputs["Anisotropy"].default_value = 0.85
     o = nt.nodes.new("ShaderNodeOutputMaterial")
     link(nt, v.outputs[0], o.inputs["Volume"])
     ob.data.materials.append(m)
@@ -182,7 +182,7 @@ def make_haze(scene, density=0.0022):
 
 def make_sun(scene):
     ld = bpy.data.lights.new("Sun", "SUN")
-    ld.energy = 4.6
+    ld.energy = 5.6
     ld.color = SUN_COLOR
     ld.angle = math.radians(1.6)
     try:
@@ -381,8 +381,8 @@ def compositor(scene):
     glare = N.new("CompositorNodeGlare")
     glare.name = "Bloom"
     _set_enum_input(glare, "Type", "Bloom")
-    glare.inputs["Threshold"].default_value = 0.9
-    glare.inputs["Strength"].default_value = 0.55
+    glare.inputs["Threshold"].default_value = 0.75
+    glare.inputs["Strength"].default_value = 0.8
     try:
         glare.inputs["Size"].default_value = 0.85
     except Exception:
