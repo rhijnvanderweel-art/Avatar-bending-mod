@@ -5,3 +5,4 @@ out/frames/
 out/skins/
 *.wav
 !out/
+out/*.png
