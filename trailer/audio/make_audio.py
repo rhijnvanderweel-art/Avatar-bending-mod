@@ -53,7 +53,7 @@ def wind(dur, level=1.0, seed=2, bright=1.0):
     t = t_axis(dur)
     mod = 0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t + 1) * np.sin(2 * np.pi * 0.07 * t)
     base = lp(pink(dur, rng), 500 * bright) * mod
-    leaves = hp(pink(dur, rng), 3000) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * t + 2)) * 0.35 * bright
+    leaves = lp(hp(pink(dur, rng), 2500), 7000) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * t + 2)) * 0.2 * bright
     return stereo(norm(base + leaves) * level, 0.8)
 
 
@@ -64,7 +64,7 @@ def ambience(cues):
     forest = wind(14.0, 0.45, 3) + birds(14.0, 2.4, 4) * 1.2
     forest[n(12.5):] *= np.linspace(1, 0.4, len(forest) - n(12.5))[:, None]
     place(A, forest, 0.0)
-    clearing = wind(stop - 13.4, 0.4, 5, 1.2) + birds(stop - 13.4, 0.9, 6)
+    clearing = wind(stop - 13.4, 0.3, 5, 0.8) + birds(stop - 13.4, 0.9, 6)
     clearing[:n(0.6)] *= np.linspace(0, 1, n(0.6))[:, None]
     # muffled inside the dust
     d0, d1 = R("toph_dust") - 13.4, R("aang_blast") - 13.4
@@ -215,7 +215,7 @@ def main():
     # levels
     mus *= 0.42 / max(1e-9, np.percentile(np.abs(mus), 99.5))
     fx *= 0.62 / max(1e-9, np.percentile(np.abs(fx), 99.9))
-    amb *= 0.14 / max(1e-9, np.percentile(np.abs(amb), 99.5))
+    amb *= 0.09 / max(1e-9, np.percentile(np.abs(amb), 99.5))
     # duck music under the biggest hits
     write_wav(HERE / "music.wav", mus)
     write_wav(HERE / "sfx.wav", fx)
