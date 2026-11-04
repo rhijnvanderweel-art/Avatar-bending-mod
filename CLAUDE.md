@@ -33,15 +33,17 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 
 All 12 planned phases and eleven request rounds after them are finished.
 
-**Current state**: requests round 10 ("Fixes 3", decision 118) is done: the spirit oasis moved into a cavern under the
-Northern Water Tribe palace (a moon-ice window in the hall's floor), reached through a shrine whose moon seal opens
-when four moon dials show the moon waking (`world/oasis/OasisSeals`); the sanctuary doors open through a Blender
-cutscene of twin air beams into their horns (`world/sanctuary/DoorCutscene`); nobody can be hurt in any cutscene
-(`combat/CutsceneGuard`); Stone Armor and the Deep Freeze ice are faceted Blender meshes with growth frames
-(`tools/blender/build_shells.py`). See NOTES.md §4.21. The last code commit is `d14422b`; CI run #280 passed on it
-(build, smoke test, world test with all eight structures, the air trial, the oasis riddle and the door cutscene,
-gameplay test). The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/41829141685/artifacts/13322885515
+**Current state**: requests round 11 ("Fixes 4", decision 119) is done: elite mode for air, water, fire and earth
+(`ability/elite/EliteMode`): 60 bending damage in 30 s fills a meter, V enters it (an entry cutscene per element with
+typed phrases), the bending bar becomes the elite hotbar (`client/hud/EliteHud`) for 2 minutes, then a 10-minute wait;
+13 elite moves (water 4, air 4, fire 1, earth 4), two-person cutscenes (Hand Cannon, Undertow Strike), silhouette
+impact frames (`client/fx/Silhouette`, `SilhouetteLayer`) and the Fair Duel sky arena (`world/arena/DuelArenas`);
+`/bending creative elite true|false|ready`. See NOTES.md §4.22. The last code commit is `101cdec`; CI run #288 passed
+on it (build, smoke test, world test, gameplay test with all 13 elite moves cast). The jar is the `avatarbending-jar`
+artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/41874633792/artifacts/13346840721
+Round 10 (decision 118) put the oasis behind the moon riddle, gave the sanctuary doors a cutscene, made every
+cutscene invulnerable and remodelled Stone Armor and the ice in Blender (NOTES.md §4.21).
 Round 9 (decision 116) made the big impacts bigger; round 8 (decision 115) was the big update (see PROGRESS.md).
 
 **The trailer** (decision 117): `trailer/` holds a scripted Blender trailer for the mod (see `trailer/README.md` and
