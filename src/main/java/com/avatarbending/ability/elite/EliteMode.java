@@ -275,6 +275,20 @@ public final class EliteMode {
 	/** Every server tick: elite mode runs out, readiness runs out. */
 	public static void tick(MinecraftServer server) {
 		if (server.getTickCount() % 5 != 0) return;
+		// old damage drops out of the window, so the meter drains while the bender stops dealing it
+		if (server.getTickCount() % 20 == 0) {
+			for (UUID id : List.copyOf(DEALT.keySet())) {
+				ServerPlayer p = server.getPlayerList().getPlayer(id);
+				if (p == null) {
+					DEALT.remove(id);
+					continue;
+				}
+				Deque<double[]> dealt = DEALT.get(id);
+				float sum = sum(dealt, now(p) - cfg().i("windowTicks"));
+				if (dealt.isEmpty()) DEALT.remove(id);
+				if (!ready(p)) setMeter(p, Math.min(1f, sum / Math.max(1f, cfg().f("damageThreshold"))));
+			}
+		}
 		for (UUID id : List.copyOf(ACTIVE.keySet())) {
 			ServerPlayer p = server.getPlayerList().getPlayer(id);
 			State s = ACTIVE.get(id);

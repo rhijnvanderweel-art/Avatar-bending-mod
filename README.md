@@ -40,6 +40,7 @@ The jar of every commit is on the repository's **Actions** page: open the latest
 | Choose element | `G` | Element selection (only while you have none) |
 | Ability slots | `1`–`7`, mouse wheel | *Keys* scheme: cast the ability (click abilities need an empty hand); the wheel moves through the item hotbar on the left. *Scroll* scheme: select a slot, right click casts |
 | Seismic menu | crouch + `↑` | Earth: choose whom seismic sense shows |
+| Elite mode | `V` | Enter elite mode once its meter is full (air, water, fire and earth), or leave it |
 | Sub-element bar | `↑` / `↓` | Switch to your 2-slot lightning / bloodbending bar and back |
 | Sub-element slots | `←` / `→` | Pick sub-slot 1 or 2 |
 | Right click | | Bend with the selected slot (tap, hold, charge or toggle) |
@@ -155,6 +156,35 @@ A giant move needs its element's **full potential**, learned once per element: *
 
 Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall, Earthen Moon) are shot in Blender and only you see your own. **Nobody can hurt you while you are in a cutscene** (also not knock you back, freeze, bloodbend or possess you).
 
+### Elite mode
+
+Airbenders, waterbenders, firebenders and earthbenders (not the Avatar) have an **elite mode**. Deal **60 bending damage within 30 seconds** and the small meter beside your bending bar fills; when it is full a banner says elite mode is ready, and for one minute you can press **V** (in fighting mode) to enter it. A cutscene of your element plays (you cannot be hurt during it) while words of how strong you feel appear above the hotbar, different every time:
+
+- **Water**: drops of water gather and float up round you, then you stamp and they all shatter.
+- **Air**: a beam of wind strikes down on you from the sky and roars for a few seconds, until you stamp and it stops dead.
+- **Fire**: fire starts at your feet and climbs until flames five blocks high cover you, then you sweep your arms and it is gone.
+- **Earth**: spikes of rock close in round you, boulders rain down on them until you are buried, then you blast it all away.
+
+Then your bending bar becomes the **elite hotbar** (a frame of running light in your element's colours) for **two minutes**, with new moves:
+
+| Element | Slot | Move | What it does |
+|---|---|---|---|
+| Water | 1 | **Tide Bubble** (toggle) | A ball of water covers you completely and takes every blow until it is worn through. Using another ability makes it fall apart; switch it off and it bursts outwards, hitting and soaking everyone round you. |
+| Water | 2 | **Ring Tide** | A wave rises in a ring round you and rolls outwards in every direction. |
+| Water | 3 | **Glacier Path** | Stamp towards where you look: ice spikes burst up in a line, growing as it runs; at the first creature it reaches a huge spike erupts: heavy damage, and frozen. |
+| Water | 4 | **Hailstorm** | It rains over where you look and you freeze the drops: ice spikes hail down for eight seconds. |
+| Air | 1 | **Sky Lance** | A beam of wind comes down from the sky where you look (5 s cooldown). |
+| Air | 2 | **Hand Cannon** | Look at someone: you are behind them, palm on their back, and a small blast of huge force goes through their chest (a cutscene both of you see, nobody can hurt either of you meanwhile; impact frames). Then you are burned out and slowed. |
+| Air | 3 | **Tempest Wall** (charge) | Hands together, stand steady, let go: a wall of wind 80 wide and 50 long; everyone in it is hurt every moment and can hardly get out. |
+| Air | 4 | **Undertow Strike** | Look at someone: you rip them towards you and punch them with their own speed (a cutscene for both; impact frames). Then a shorter burn-out. |
+| Fire | 1 | **Fire Geyser** | The ground where you point cracks and a geyser of fire roars out of it (5.5 s cooldown). |
+| Earth | 1 | **Boulder Storm** | Four boulders instead of one: left click throws the one nearest your crosshair, hold left click and all of them fly. |
+| Earth | 2 | **Earth Spikes** | A great spike of rock under whoever (or wherever) you look, with smaller ones round it (2.5 s cooldown). |
+| Earth | 3 | **Fair Duel** | You and whoever you look at rise into the sky on a 40 x 40 stone platform only you two can stand on. A countdown (neither can move, but you can eat, scroll and open your inventory), then you fight with your normal hotbar. Nobody else can hurt you, nobody can leave (no ender pearls, chorus fruit, jumping off or flying away). When one of you loses, the platform sinks back down. |
+| Earth | 4 | **Crushing Walls** | Two walls of rock rise in front of you and you clap them together on whoever is between them (impact frames). |
+
+The **impact frames** of Hand Cannon, Undertow Strike and Crushing Walls turn the whole picture black for a moment, with only the bender, the blast and the target in white. Press **V** again to leave elite mode early. After leaving it (or when the two minutes are up, you die or start a Fair Duel) elite mode needs **10 minutes** before its meter fills again; the meter shows the minutes left. Everyone sees your elite aura, the entry and every move.
+
 ---
 
 ## Items
@@ -216,6 +246,7 @@ Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (
 | `/bending creative nostamina true\|false [players]` · `nocooldowns true\|false [players]` · `avatarstate true\|false [players]` | Testing: bend without using stamina, or without cooldowns, or (Avatars only) stay in the Avatar State for good with unlimited power and no cooldowns, stamina or burn-out (each stays on until switched off) |
 | `/bending creative sub <lightning\|blood> true\|false [players]` · `xp <amount> [players]` · `fullpotential <air\|water\|fire\|earth\|all> true\|false [players]` | Testing: give or take a sub-element, give bending exp, give or take an element's full potential |
 | `/bending creative clash <air\|fire\|water> [normal\|full] [normal\|full]` | Practise a beam clash against a dummy bender (your power, its power) |
+| `/bending creative elite true\|false\|ready [players]` | Testing: endless elite mode (`true`: entered at once, no meter, no time limit, no cooldown; V still goes in and out), back to normal (`false`), or fill the meter now (`ready`) |
 | `/bending blessing <targets> true\|false` | Show or hide the benders' blessing necklace on NPC benders |
 | `/bending debug cooldowns reset` · `stamina refill` · `unlockall` | Testing helpers |
 | `/bending debug moon force\|auto` · `noon force\|auto` | Force the full moon / noon |

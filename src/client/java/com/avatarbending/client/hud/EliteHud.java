@@ -213,7 +213,7 @@ public final class EliteHud {
 	/** The "ready" banner, and the lines said in the entry cutscene, typed out above the hotbar. */
 	public static void drawText(GuiGraphicsExtractor g, net.minecraft.client.DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null || mc.options.hideGui) return;
+		if (mc.level == null) return; // hidden with the rest of the HUD (F1) by the HUD element registry
 		Font font = mc.font;
 		int w = g.guiWidth(), h = g.guiHeight();
 		double now = mc.level.getGameTime() + delta.getGameTimeDeltaPartialTick(false);

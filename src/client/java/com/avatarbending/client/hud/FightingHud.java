@@ -106,9 +106,9 @@ public final class FightingHud {
 		if (pub.avatarState()) {
 			Ui.sprite(g, Sprites.ACTIVE_GLOW, bx + 2, y0 + 2, 18, 18, Ui.alpha(0x9FE7FF, 0.5f + 0.5f * Ui.pulse(700)));
 			// time left in the Avatar State, just above the medallion
-			float left = ClientState.cooldownFraction(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER, pt);
+			float stateLeft = ClientState.cooldownFraction(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER, pt);
 			g.fill(bx + 1, y0 - 4, bx + 21, y0 - 1, 0xA0000000);
-			g.fill(bx + 2, y0 - 3, bx + 2 + Math.round(18 * left), y0 - 2, 0xFF7FD4FF);
+			g.fill(bx + 2, y0 - 3, bx + 2 + Math.round(18 * stateLeft), y0 - 2, 0xFF7FD4FF);
 			// the state's power still left for its giant moves: one pip each (decision 109)
 			int budget = com.avatarbending.ability.avatar.AvatarMoves.budget();
 			int left2 = Math.max(0, budget - com.avatarbending.ability.avatar.AvatarMoves.spent(data));
