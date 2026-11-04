@@ -109,6 +109,8 @@ public final class ServerEvents {
 			com.avatarbending.combat.ClashSimulator.clear();
 			com.avatarbending.combat.CutsceneGuard.clear();
 			com.avatarbending.world.sanctuary.DoorCutscene.clear();
+			com.avatarbending.ability.elite.EliteMode.clear();
+			com.avatarbending.world.arena.DuelArenas.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -152,6 +154,7 @@ public final class ServerEvents {
 			com.avatarbending.ability.fire.FireAbilities.forget(player.getUUID());
 			com.avatarbending.entity.TailwindEntity.forget(player.getUUID());
 			com.avatarbending.world.sanctuary.DoorCutscene.forget(player);
+			com.avatarbending.ability.elite.EliteMode.forget(player);
 			com.avatarbending.combat.CutsceneGuard.forget(player.getUUID());
 		});
 		// creatures that despawn or unload never die or log out: drop what was kept about them (a long-running server
@@ -176,7 +179,10 @@ public final class ServerEvents {
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			AbilityRunner.endAll(entity, EndReason.DEATH);
 			AnimationSync.stopAll(entity);
-			if (entity instanceof ServerPlayer p) AvatarState.reset(p);
+			if (entity instanceof ServerPlayer p) {
+				AvatarState.reset(p);
+				com.avatarbending.ability.elite.EliteMode.onDeath(p);
+			}
 		});
 
 		EntityTrackingEvents.START_TRACKING.register(AnimationSync::onStartTracking);
@@ -185,6 +191,9 @@ public final class ServerEvents {
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> restrained(player));
 		AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> restrained(player));
 		UseItemCallback.EVENT.register((player, level, hand) -> restrained(player));
+		// a Fair Duel cannot be left with an ender pearl or chorus fruit (decision 119)
+		UseItemCallback.EVENT.register((player, level, hand) -> !level.isClientSide()
+				&& com.avatarbending.world.arena.DuelArenas.blocksItem(player, player.getItemInHand(hand)) ? InteractionResult.FAIL : InteractionResult.PASS);
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> restrained(player));
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> restrained(player));
 
@@ -192,6 +201,9 @@ public final class ServerEvents {
 			// nobody is hurt while they watch a cutscene (decision 118); the void and /kill still count
 			if (com.avatarbending.combat.CutsceneGuard.isProtected(entity) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
 			if (com.avatarbending.combat.ClashSimulator.shielded(entity)) return false;
+			// decision 119: a Tide Bubble takes the hit; a duellist can only be hurt by their opponent
+			if (!com.avatarbending.ability.elite.EliteAbilities.allowDamage(entity, source, amount)) return false;
+			if (!com.avatarbending.world.arena.DuelArenas.allowDamage(entity, source)) return false;
 			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 			if (source.is(DamageTypes.IN_WALL)) {
 				Bender b = Benders.of(entity);
@@ -254,6 +266,8 @@ public final class ServerEvents {
 		com.avatarbending.spirit.AvatarSpirits.tick(server);
 		com.avatarbending.world.raid.FireNationRaid.tick(server);
 		com.avatarbending.ability.earth.SeismicSense.tick(server);
+		com.avatarbending.ability.elite.EliteMode.tick(server);
+		com.avatarbending.world.arena.DuelArenas.tick(server);
 		Freezes.tick(server);
 		com.avatarbending.combat.Beams.tick(server);
 		BlockJobs.tick(server);

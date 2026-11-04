@@ -108,6 +108,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// the beam clash meter (decision 115)
 		HudElementRegistry.addLast(AvatarBending.id("clash"), com.avatarbending.client.render.ClashRenderer::hud);
 		HudElementRegistry.addLast(AvatarBending.id("blackout"), com.avatarbending.client.fx.SanctuaryClientFx::hud);
+		// elite mode (decision 119): the ready banner and the lines said in the entry cutscene
+		HudElementRegistry.addLast(AvatarBending.id("elite_text"), com.avatarbending.client.hud.EliteHud::drawText);
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
@@ -126,6 +128,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.SummonedMoonRenderer::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryDoorFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.EliteFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.earth.SeismicClient::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
@@ -172,6 +175,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.EARTHEN_MOON, com.avatarbending.client.render.EarthenMoonRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			// the silhouette impact frames (decision 119): any creature can be drawn white over the black
+			com.avatarbending.client.render.SilhouetteLayer.attach(renderer, helper);
 			if (renderer instanceof AvatarRenderer<?> avatar) {
 				helper.register(new DaggerLayer<>(avatar));
 				helper.register(new EarthLayers<>(avatar));
@@ -218,5 +223,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		com.avatarbending.client.fx.SanctuaryClientFx.register();
 		com.avatarbending.client.fx.SanctuaryDoorFx.register();
 		com.avatarbending.client.fx.OasisClientFx.register();
+		com.avatarbending.client.hud.EliteHud.register();
+		com.avatarbending.client.fx.EliteFx.register();
+		com.avatarbending.client.fx.Silhouette.register();
 	}
 }

@@ -70,6 +70,12 @@ public final class FightingInput {
 		while (Keys.FIGHTING_MODE.consumeClick()) toggleFighting();
 		while (Keys.SKILL_TREE.consumeClick()) ScreenOpener.openSkillTree();
 		while (Keys.CHOOSE_ELEMENT.consumeClick()) ScreenOpener.openElementSelect(false);
+		// elite mode (decision 119): the server decides whether it is ready
+		while (Keys.ELITE.consumeClick()) {
+			if (ClientState.fighting && mc.gui.screen() == null) {
+				net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new Payloads.PlayerSetting("elite", "toggle"));
+			}
+		}
 
 		BenderData data = ClientState.data();
 		// right after the first element choice: how should the fighting hotbar work? (asked once, decision 115)
@@ -91,7 +97,7 @@ public final class FightingInput {
 		if (keysScheme) {
 			abilityKeys(mc, player, data);
 		} else {
-			for (int i = 0; i < BenderData.SLOTS; i++) {
+			for (int i = 0; i < com.avatarbending.client.hud.EliteHud.slotCount(); i++) {
 				if (pressed(Keys.keyName(KeyBindings.SLOT_BINDINGS.get(i)))) selectSlot(i);
 			}
 			for (int k = 0; k < 2; k++) {
@@ -146,6 +152,7 @@ public final class FightingInput {
 			}
 			if (!pressed(Keys.keyName(binding)) && !clicked) continue;
 			if (binding.equals(heldKey)) continue;
+			if (KeyBindings.SLOT_BINDINGS.indexOf(binding) >= com.avatarbending.client.hud.EliteHud.slotCount()) continue;
 			releaseKey();
 			selectSlot(KeyBindings.SLOT_BINDINGS.indexOf(binding));
 			pressKey(mc, player, binding);
@@ -248,7 +255,7 @@ public final class FightingInput {
 		if (ClientState.subActive) {
 			setSub(true, ClientState.subSlot == 0 ? 1 : 0);
 		} else {
-			selectSlot(Math.floorMod(ClientState.slot + direction, BenderData.SLOTS));
+			selectSlot(Math.floorMod(ClientState.slot + direction, com.avatarbending.client.hud.EliteHud.slotCount()));
 		}
 		return true;
 	}

@@ -115,6 +115,11 @@ public final class ModBlocks {
 	/** A carved moon disc beside the seal, turned by hand through the moon's eight faces. */
 	public static final Block MOON_DIAL = register("moon_dial", MoonDialBlock::new, sacred().mapColor(MapColor.SNOW).sound(SoundType.STONE));
 
+	/** The platform of a Fair Duel (decision 119): solid only for the two fighters. */
+	public static final Block ARENA_STONE = register("arena_stone", com.avatarbending.block.ArenaStoneBlock::new,
+			sacred().mapColor(MapColor.STONE).sound(SoundType.STONE).noOcclusion().isValidSpawn((s, l, p, t) -> false)
+					.isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+
 	private ModBlocks() {
 	}
 

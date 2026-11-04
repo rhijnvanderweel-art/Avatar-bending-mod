@@ -68,27 +68,37 @@ public final class FightingHud {
 
 		int x0 = w / 2 - BAR_W / 2;
 		int y0 = h - BAR_H;
-		Ui.sprite(g, Sprites.ABILITY_BAR, x0, y0, BAR_W, BAR_H);
-		for (int i = 0; i < BenderData.SLOTS; i++) {
-			int cx = x0 + 1 + i * CELL;
-			AbilityDef[] defs = slotDefs(data, i);
-			boolean selected = !ClientState.subActive && ClientState.slot == i;
-			drawSlot(g, font, data, pub, defs, cx, y0, accent, selected, pt, cfg);
-			if (i == 0 && defs[0] == null && data.element() == Element.AVATAR) {
-				// avatar before choosing a main element in the skill tree
-				Ui.sprite(g, Sprites.elementSmall(Element.AVATAR), cx + 2, y0 + 3, 16, 16, 0x80FFFFFF);
+		// elite mode (decision 119): the elite hotbar takes the place of the fighting hotbar
+		Element elite = EliteHud.hotbarElement(pub);
+		int left = x0, right = x0 + BAR_W;
+		if (elite != null) {
+			EliteHud.drawBar(g, font, data, pub, elite, w, h, pt, cfg);
+			int barW = Math.max(1, Abilities.eliteOf(elite).size()) * EliteHud.CELL + 12;
+			left = w / 2 - barW / 2 - 2;
+			right = w / 2 + barW / 2 + 2;
+		} else {
+			Ui.sprite(g, Sprites.ABILITY_BAR, x0, y0, BAR_W, BAR_H);
+			for (int i = 0; i < BenderData.SLOTS; i++) {
+				int cx = x0 + 1 + i * CELL;
+				AbilityDef[] defs = slotDefs(data, i);
+				boolean selected = !ClientState.subActive && ClientState.slot == i;
+				drawSlot(g, font, data, pub, defs, cx, y0, accent, selected, pt, cfg);
+				if (i == 0 && defs[0] == null && data.element() == Element.AVATAR) {
+					// avatar before choosing a main element in the skill tree
+					Ui.sprite(g, Sprites.elementSmall(Element.AVATAR), cx + 2, y0 + 3, 16, 16, 0x80FFFFFF);
+				}
+				if (cfg.b("client.hud.showSlotNumbers")) {
+					String label = keyLabel(Keys.keyName(KeyBindings.SLOT_BINDINGS.get(i)));
+					g.text(font, label, cx + 2, y0 + 12, 0xFFD8D2C4, true);
+				}
 			}
-			if (cfg.b("client.hud.showSlotNumbers")) {
-				String label = keyLabel(Keys.keyName(KeyBindings.SLOT_BINDINGS.get(i)));
-				g.text(font, label, cx + 2, y0 + 12, 0xFFD8D2C4, true);
+			if (!ClientState.subActive) {
+				Ui.sprite(g, Sprites.SELECTION, x0 - 1 + ClientState.slot * CELL, y0 - 1, 24, 24, Ui.opaque(accent));
 			}
-		}
-		if (!ClientState.subActive) {
-			Ui.sprite(g, Sprites.SELECTION, x0 - 1 + ClientState.slot * CELL, y0 - 1, 24, 24, Ui.opaque(accent));
 		}
 
 		// element medallion
-		int bx = x0 - 24;
+		int bx = left - 24;
 		Ui.sprite(g, Sprites.ELEMENT_BADGE, bx, y0, 22, 22);
 		Element shown = data.element() == Element.AVATAR && data.mainElement() != null && data.mainElement() != Element.AVATAR
 				? data.mainElement() : data.element();
@@ -111,11 +121,13 @@ public final class FightingHud {
 			// the Avatar State is ready: a small light-blue gem in the medallion's corner
 			g.fill(bx + 17, y0 + 2, bx + 20, y0 + 5, Ui.alpha(0x7FD4FF, 0.6f + 0.4f * Ui.pulse(1400)));
 		}
+		// the elite meter, ready badge or wait (decision 119)
+		EliteHud.drawMeter(g, font, data, pub, bx, y0, pt);
 
 		// sub-element hotbar
 		List<AbilityDef> subs = Abilities.subAbilitiesFor(data);
 		if (!subs.isEmpty()) {
-			int sx = x0 + BAR_W + 4;
+			int sx = right + 4;
 			int subAccent = subs.getFirst().sub() == com.avatarbending.bender.SubElement.LIGHTNING ? 0x9FD8FF : 0xD4344F;
 			Ui.sprite(g, Sprites.SUB_BAR, sx, y0, 42, BAR_H, ClientState.subActive ? Ui.WHITE : 0xFFA0A0A0);
 			for (int k = 0; k < 2; k++) {
@@ -161,7 +173,7 @@ public final class FightingHud {
 		return new AbilityDef[] {id.isEmpty() ? null : Abilities.byId(id), null};
 	}
 
-	private static void drawSlot(GuiGraphicsExtractor g, Font font, BenderData data, PublicBenderState pub, AbilityDef[] defs,
+	static void drawSlot(GuiGraphicsExtractor g, Font font, BenderData data, PublicBenderState pub, AbilityDef[] defs,
 			int cx, int y0, int accent, boolean selected, float pt, ConfigTree cfg) {
 		int ix = cx + 2;
 		int iy = y0 + 3;

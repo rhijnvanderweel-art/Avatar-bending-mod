@@ -266,6 +266,294 @@
     ],
     "subtitle": "subtitles.avatarbending.block.oasis_seal.close"
   },
+  "elite.ready": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/ready"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.ready"
+  },
+  "elite.leave": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/leave"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.leave"
+  },
+  "elite.enter_water": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/enter_water"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.enter_water"
+  },
+  "elite.climax_water": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/climax_water"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.climax_water"
+  },
+  "elite.enter_air": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/enter_air"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.enter_air"
+  },
+  "elite.climax_air": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/climax_air"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.climax_air"
+  },
+  "elite.enter_fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/enter_fire"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.enter_fire"
+  },
+  "elite.climax_fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/climax_fire"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.climax_fire"
+  },
+  "elite.enter_earth": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/enter_earth"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.enter_earth"
+  },
+  "elite.climax_earth": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/climax_earth"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.climax_earth"
+  },
+  "elite.bubble_form": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/bubble_form"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.bubble_form"
+  },
+  "elite.bubble_pop": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/bubble_pop"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.bubble_pop"
+  },
+  "elite.bubble_burst": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/bubble_burst"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.bubble_burst"
+  },
+  "elite.ring_tide": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/ring_tide"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.ring_tide"
+  },
+  "elite.ice_crack": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/ice_crack"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.ice_crack"
+  },
+  "elite.ice_spike_big": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/ice_spike_big"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.ice_spike_big"
+  },
+  "elite.hailstorm": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/hailstorm"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.hailstorm"
+  },
+  "elite.hail_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/hail_loop"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.hail_loop"
+  },
+  "elite.sky_lance": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/sky_lance"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.sky_lance"
+  },
+  "elite.gust_step": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/gust_step"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.gust_step"
+  },
+  "elite.hand_cannon": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/hand_cannon"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.hand_cannon"
+  },
+  "elite.tempest_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/tempest_charge"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.tempest_charge"
+  },
+  "elite.tempest_wall": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/tempest_wall"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.tempest_wall"
+  },
+  "elite.undertow_pull": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/undertow_pull"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.undertow_pull"
+  },
+  "elite.undertow_punch": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/undertow_punch"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.undertow_punch"
+  },
+  "elite.geyser_rumble": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/geyser_rumble"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.geyser_rumble"
+  },
+  "elite.geyser_erupt": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/geyser_erupt"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.geyser_erupt"
+  },
+  "elite.boulders_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/boulders_rise"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.boulders_rise"
+  },
+  "elite.boulders_volley": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/boulders_volley"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.boulders_volley"
+  },
+  "elite.spike_erupt": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/spike_erupt"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.spike_erupt"
+  },
+  "elite.walls_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/walls_rise"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.walls_rise"
+  },
+  "elite.walls_slam": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/walls_slam"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.walls_slam"
+  },
+  "elite.duel_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/duel_rise"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.duel_rise"
+  },
+  "elite.duel_count": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/duel_count"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.duel_count"
+  },
+  "elite.duel_fight": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/duel_fight"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.duel_fight"
+  },
+  "elite.duel_lower": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/duel_lower"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.duel_lower"
+  },
   "spirit.avatar_appear": {
     "sounds": [
       {

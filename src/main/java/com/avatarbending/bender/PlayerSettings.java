@@ -43,6 +43,8 @@ public final class PlayerSettings {
 				int bar = value.lastIndexOf('|');
 				if (bar > 0) com.avatarbending.ability.earth.SeismicSense.toggle(p, value.substring(0, bar), value.endsWith("|1"));
 			}
+			// the elite key (decision 119): into elite mode, or out of it
+			case "elite" -> com.avatarbending.ability.elite.EliteMode.toggle(p);
 			default -> {
 			}
 		}

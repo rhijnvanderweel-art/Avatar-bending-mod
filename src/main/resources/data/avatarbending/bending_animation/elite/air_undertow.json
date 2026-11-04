@@ -1,0 +1,203 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Undertow Strike: the left hand reaches out and rips back ('pull' at 6), drawing the target in, the right fist cocked at the hip; as it arrives the right fist drives straight forward ('punch' at 19).",
+  "length": 44,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "pull": 6,
+    "punch": 19
+  },
+  "bones": {
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -95,
+          10,
+          -5
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -90,
+          10,
+          -5
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -40,
+          20,
+          -20
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 19,
+        "rot": [
+          10,
+          0,
+          -20
+        ]
+      },
+      {
+        "t": 44,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          30,
+          0,
+          15
+        ]
+      },
+      {
+        "t": 17,
+        "rot": [
+          35,
+          0,
+          15
+        ]
+      },
+      {
+        "t": 19,
+        "rot": [
+          -92,
+          -8,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 32,
+        "rot": [
+          -85,
+          -6,
+          0
+        ]
+      },
+      {
+        "t": 44,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 17,
+        "rot": [
+          0,
+          25,
+          0
+        ]
+      },
+      {
+        "t": 19,
+        "rot": [
+          -6,
+          -25,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 44,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 19,
+        "rot": [
+          -25,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 44,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 19,
+        "rot": [
+          20,
+          0,
+          -6
+        ]
+      },
+      {
+        "t": 44,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -127,6 +127,18 @@ public final class BendingCommands {
 												.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("normal", "full"), b))
 												.executes(c -> clash(c, StringArgumentType.getString(c, "yours"),
 														StringArgumentType.getString(c, "theirs")))))))
+						// decision 119: elite mode as long as you like (true), its meter full at once (ready), out of it (false)
+						.then(Commands.literal("elite")
+								.then(Commands.literal("ready")
+										.executes(c -> elite(c, "ready", List.of(c.getSource().getPlayerOrException())))
+										.then(Commands.argument("targets", EntityArgument.players())
+												.executes(c -> elite(c, "ready", EntityArgument.getPlayers(c, "targets")))))
+								.then(Commands.argument("on", BoolArgumentType.bool())
+										.executes(c -> elite(c, BoolArgumentType.getBool(c, "on") ? "true" : "false",
+												List.of(c.getSource().getPlayerOrException())))
+										.then(Commands.argument("targets", EntityArgument.players())
+												.executes(c -> elite(c, BoolArgumentType.getBool(c, "on") ? "true" : "false",
+														EntityArgument.getPlayers(c, "targets"))))))
 						.then(Commands.literal("xp").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 								.executes(c -> creativeXp(c, List.of(c.getSource().getPlayerOrException())))
 								.then(Commands.argument("targets", EntityArgument.players())
@@ -234,6 +246,28 @@ public final class BendingCommands {
 							}
 							return ok(c, "config_reload");
 						})))));
+	}
+
+	/**
+	 * {@code /bending creative elite true|false|ready [targets]} (decision 119): endless elite mode (entered at once, no
+	 * time limit, no meter, no cooldown; the elite key still goes in and out), off again, or the meter filled now.
+	 */
+	private static int elite(CommandContext<CommandSourceStack> c, String what, Collection<ServerPlayer> targets) {
+		int done = 0;
+		for (ServerPlayer p : targets) {
+			if (!com.avatarbending.ability.elite.EliteMode.hasElite(Benders.data(p).element())) {
+				c.getSource().sendFailure(Component.translatable("command.avatarbending.creative.elite.no_element", p.getName()));
+				continue;
+			}
+			switch (what) {
+				case "ready" -> com.avatarbending.ability.elite.EliteMode.forceReady(p);
+				case "true" -> com.avatarbending.ability.elite.EliteMode.setEndless(p, true);
+				default -> com.avatarbending.ability.elite.EliteMode.setEndless(p, false);
+			}
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.elite." + what, p.getName()), true);
+			done++;
+		}
+		return done;
 	}
 
 	/** {@code /bending creative <name> <true|false> [targets]}: switches a testing mode for yourself or the targets. */

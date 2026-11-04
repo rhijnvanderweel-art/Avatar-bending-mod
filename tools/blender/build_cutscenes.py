@@ -619,7 +619,217 @@ def sanctuary_door() -> None:
     c.finish()
 
 
-SCENES = (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon, sanctuary_door)
+# ------------------------------------------------------------------ elite mode (decision 119)
+# lengths and climaxes in step with config elite.entry.<element> (ticks, climax) and the elite animations
+
+
+def _cylinder(name, radius, height, mat, at=(0, 0, 0)):
+    obj = lathe(name, [(radius, 0), (radius, height)], 16, mat)
+    obj.location = at
+    return obj
+
+
+def elite_water() -> None:
+    """Elite water entry (70 ticks): drops gather round the bender and circle, a stamp at 50 and they shatter."""
+    c = Cutscene("elite_water", 70, 14)
+    av = c.avatar
+    av.pose(0, (0, 0, 0), (0, 0, 0))
+    av.pose(30, (95, -30, 0), (95, 30, 0))
+    av.pose(44, (150, -10, 0), (150, 10, 0))
+    av.pose(50, (30, -70, 0), (30, 70, 0))
+    av.pose(70, (0, 0, 0), (0, 0, 0))
+    water = abx.material("drops", (0.25, 0.55, 0.95), emission=0.6, alpha=0.8)
+    rng = random.Random(119)
+    for k in range(14):
+        a0, r, z = rng.uniform(0, math.tau), rng.uniform(1.4, 2.5), rng.uniform(0.3, 2.4)
+        drop = ball(f"drop{k}", 0.3, (0, 0, 0), water)
+        for f in range(0, 71, 5):
+            grow = min(1.0, f / 44)
+            burst = max(0.0, (f - 50) / 8)
+            a = a0 + f * (0.05 + 0.08 * grow)
+            rr = r * (1 + burst * 3)
+            drop.location = (math.cos(a) * rr, math.sin(a) * rr, z)
+            sc = max(0.01, (0.25 + 0.75 * grow) * (1 - min(1.0, burst)))
+            drop.scale = (sc, sc, sc)
+            drop.keyframe_insert("location", frame=f)
+            drop.keyframe_insert("scale", frame=f)
+    # 1: circling at chest height as the drops gather
+    keys = [(f, (math.cos(math.radians(-60 + f * 2.4)) * 4.5, math.sin(math.radians(-60 + f * 2.4)) * 4.5, 1.5), (0, 0, 1.2), 22, 0, 0)
+            for f in range(0, 31, 6)]
+    c.shot("gather", 0, 30, keys)
+    # 2: low in front looking up at the hands lifted over the head, the drops all round
+    c.shot("rise", 30, 48, [(30, (0.8, 3.0, 0.4), (0, 0, 1.9), 18, 0, 0.05), (48, (0.7, 2.7, 0.4), (0, 0, 2.1), 18, 0, 0.1)])
+    # 3: wide in front as the foot stamps and every drop shatters
+    c.shot("shatter", 48, 70, [(48, (2.5, 6.5, 2.6), (0, 0, 1.0), 18, 0, 0), (50, (2.5, 6.5, 2.6), (0, 0, 1.0), 18, 0, 0.6),
+                                (70, (2.8, 7.2, 2.8), (0, 0, 1.0), 18, 0, 0)])
+    c.finish()
+
+
+def elite_air() -> None:
+    """Elite air entry (70 ticks): a beam of wind strikes down on the bender and roars on; the stamp at 52 stops it dead."""
+    c = Cutscene("elite_air", 70, 14)
+    av = c.avatar
+    av.pose(0, (0, 0, 0), (0, 0, 0))
+    av.pose(6, (170, 0, 0), (170, 0, 0))
+    av.pose(46, (175, 0, 0), (175, 0, 0))
+    av.pose(52, (20, -60, 0), (20, 60, 0))
+    av.pose(70, (0, 0, 0), (0, 0, 0))
+    wind = abx.material("beam", (0.9, 0.95, 1.0), emission=3.0, alpha=0.55)
+    beam = _cylinder("sky_beam", 1.5, 70, wind)
+    for f, sc in ((0, 0.01), (3, 0.01), (6, 1.0), (51, 1.0), (52, 0.01)):
+        beam.scale = (sc, sc, 1)
+        beam.keyframe_insert("scale", frame=f)
+    # 1: from the ground beside, looking straight up the beam striking down
+    c.shot("sky", 0, 20, [(0, (2.2, -2.5, 0.3), (0, 0, 12), 14, 0, 0.1), (20, (2.0, -2.3, 0.3), (0, 0, 9), 14, 0, 0.3)])
+    # 2: in front, the arms raised into the roaring wind
+    c.shot("roar", 20, 46, [(20, (0.6, 4.0, 1.4), (0, 0, 1.6), 20, 0, 0.25), (46, (0.5, 3.4, 1.5), (0, 0, 1.8), 20, 0, 0.3)])
+    # 3: low and wide from the side as the foot stamps and the wind stops
+    c.shot("stamp", 46, 70, [(46, (5.0, 1.5, 0.4), (0, 0, 0.9), 18, 0, 0.1), (52, (5.0, 1.5, 0.4), (0, 0, 0.9), 18, 0, 0.7),
+                              (70, (5.5, 1.8, 0.5), (0, 0, 1.0), 18, 0, 0)])
+    c.finish()
+
+
+def elite_fire() -> None:
+    """Elite fire entry (80 ticks): fire climbs from the feet until it wraps the bender five blocks high; at 58 the arms
+    sweep it away."""
+    c = Cutscene("elite_fire", 80, 14)
+    av = c.avatar
+    av.pose(0, (0, 0, 0), (0, 0, 0))
+    av.pose(50, (60, -40, 0), (60, 40, 0))
+    av.pose(58, (100, 0, -80), (100, 0, 80))
+    av.pose(80, (0, 0, 0), (0, 0, 0))
+    fire = abx.material("fire_wrap", (1.0, 0.45, 0.1), emission=12.0, alpha=0.7)
+    column = _cylinder("fire_wrap", 1.0, 5.2, fire)
+    for f, h in ((0, 0.02), (50, 1.0), (58, 1.0), (62, 0.01)):
+        column.scale = (1, 1, h)
+        column.keyframe_insert("scale", frame=f)
+    # 1: close on the feet as the fire catches
+    c.shot("feet", 0, 24, [(0, (0.9, 1.6, 0.25), (0, 0, 0.3), 24, 0, 0), (24, (0.8, 1.5, 0.3), (0, 0, 0.5), 24, 0, 0.05)])
+    # 2: rising in front with the flames up to five blocks
+    c.shot("climb", 24, 50, [(24, (0.5, 3.5, 0.5), (0, 0, 1.0), 18, 0, 0.05), (50, (0.5, 4.5, 4.5), (0, 0, 2.5), 18, 0, 0.15)])
+    # 3: wide in front as the arms sweep the fire away
+    c.shot("sweep", 50, 80, [(50, (1.5, 7.0, 2.2), (0, 0, 1.6), 18, 0, 0), (58, (1.5, 7.0, 2.2), (0, 0, 1.6), 18, 0, 0.5),
+                              (80, (1.8, 7.6, 2.3), (0, 0, 1.5), 18, 0, 0)])
+    c.finish()
+
+
+def elite_earth() -> None:
+    """Elite earth entry (100 ticks): spikes close in round the bender, boulders bury them, at 80 it is blasted apart."""
+    c = Cutscene("elite_earth", 100, 16)
+    av = c.avatar
+    av.pose(0, (0, 0, 0), (0, 0, 0))
+    av.pose(20, (40, -20, 0), (40, 20, 0))
+    av.pose(76, (-40, -20, 0), (-40, 20, 0))
+    av.pose(80, (110, -80, 0), (110, 80, 0))
+    av.pose(100, (0, 0, 0), (0, 0, 0))
+    rock = abx.material("entry_rock", (0.45, 0.4, 0.33))
+    for k in range(10):
+        a = k * math.tau / 10
+        pivot = abx.empty(f"spike_pivot{k}", (math.cos(a) * 2, math.sin(a) * 2, 0))
+        pivot.rotation_euler = (0, 0, a)
+        spike = abx.box(f"spike{k}", (0.8, 0.8, 3.6), (0, 0, 1.8), rock, pivot)
+        for f, sc in ((0, 0.01), (2 + k, 0.01), (20 + k, 1.0)):
+            pivot.scale = (1, 1, sc)
+            pivot.keyframe_insert("scale", frame=f)
+        pivot.rotation_euler = (0, math.radians(-24), a)
+        pivot.keyframe_insert("rotation_euler", frame=20 + k)
+        pivot.keyframe_insert("rotation_euler", frame=80)
+        pivot.keyframe_insert("location", frame=80)
+        pivot.location = (math.cos(a) * 9, math.sin(a) * 9, 4)
+        pivot.rotation_euler = (0, math.radians(-90), a)
+        pivot.keyframe_insert("location", frame=96)
+        pivot.keyframe_insert("rotation_euler", frame=96)
+    rng = random.Random(1190)
+    for k in range(9):
+        start = 30 + k * 3.5
+        a, r = rng.uniform(0, math.tau), rng.uniform(0, 1.4)
+        rest = (math.cos(a) * r, math.sin(a) * r, 3.0 + rng.uniform(0, 1.2))
+        b = abx.box(f"boulder{k}", (1.4, 1.4, 1.3), (rest[0], rest[1], rest[2] + 16), rock)
+        b.keyframe_insert("location", frame=int(start))
+        b.location = rest
+        b.keyframe_insert("location", frame=int(start + 8))
+        b.keyframe_insert("location", frame=80)
+        b.location = (rest[0] + math.cos(a) * 10, rest[1] + math.sin(a) * 10, rest[2] + 5)
+        b.keyframe_insert("location", frame=96)
+    # 1: low and circling as the spikes close in
+    c.shot("spikes", 0, 30, [(0, (3.5, -3.5, 0.5), (0, 0, 1.2), 16, 0, 0.1), (30, (4.5, 2.0, 0.6), (0, 0, 1.4), 16, 0, 0.2)])
+    # 2: high and wide as the boulders bury it all
+    c.shot("burial", 30, 74, [(30, (6, 8, 7), (0, 0, 2), 18, 0, 0.1), (74, (5, 7, 6), (0, 0, 2.5), 18, 0, 0.2)])
+    # 3: low in front as the mound is blasted apart
+    c.shot("blast", 74, 100, [(74, (1.5, 6.5, 1.0), (0, 0, 1.8), 16, 0, 0.1), (80, (1.5, 6.5, 1.0), (0, 0, 1.8), 16, 0, 1.0),
+                               (100, (2.0, 8.0, 1.4), (0, 0, 1.6), 16, 0, 0)])
+    c.finish()
+
+
+def _target(name, at):
+    mat = abx.material(name + "_cloth", (0.7, 0.15, 0.12))
+    skin = abx.material(name + "_skin", (0.78, 0.58, 0.42))
+    root = abx.empty(name, at)
+    abx.box(name + "_legs", (0.5, 0.25, 0.75), (0, 0, 0.375), mat, root)
+    abx.box(name + "_body", (0.5, 0.25, 0.75), (0, 0, 1.125), mat, root)
+    abx.box(name + "_head", (0.5, 0.5, 0.5), (0, 0, 1.75), skin, root)
+    return root
+
+
+def elite_hand_cannon() -> None:
+    """Hand Cannon (50 ticks): behind the target, palm on its back; the blast at 24 bursts out of its chest."""
+    c = Cutscene("elite_hand_cannon", 50, 12)
+    av = c.avatar
+    av.pose(0, (30, 0, 0), (0, 0, 0))
+    av.pose(8, (88, 0, 0), (80, 0, 0))
+    av.pose(24, (70, 0, 0), (60, 0, 0))
+    av.pose(50, (0, 0, 0), (0, 0, 0))
+    tgt = _target("target", (0, 0.9, 0))
+    tgt.keyframe_insert("location", frame=24)
+    tgt.location = (0, 4.5, 0.5)
+    tgt.keyframe_insert("location", frame=34)
+    wind = abx.material("blast", (1.0, 1.0, 1.0), emission=8.0, alpha=0.8)
+    blast = abx.box("blast", (0.6, 7.0, 0.6), (0.3, 4.4, 1.3), wind)
+    for f, sc in ((0, 0.01), (23, 0.01), (25, 1.0), (34, 0.01)):
+        blast.scale = (sc, sc, sc)
+        blast.keyframe_insert("scale", frame=f)
+    # 1: over the bender's shoulder at the target's back
+    c.shot("behind", 0, 12, [(0, (0.9, -1.4, 1.9), (0, 1, 1.3), 26, 0, 0), (12, (0.8, -1.2, 1.85), (0, 1, 1.3), 28, 0, 0)])
+    # 2: close from the side on the palm pressed to the back
+    c.shot("palm", 12, 23, [(12, (2.0, 0.6, 1.4), (0, 0.6, 1.3), 35, 0, 0), (23, (1.8, 0.6, 1.4), (0, 0.6, 1.3), 38, 0, 0.1)])
+    # 3: in front of the target and off to the side as the wind bursts out of its chest
+    c.shot("blast", 23, 34, [(23, (2.4, 4.2, 1.3), (0, 0.9, 1.3), 22, 0, 0.2), (25, (2.4, 4.2, 1.3), (0, 0.9, 1.3), 22, 0, 1.2),
+                              (34, (2.9, 4.6, 1.4), (0, 2.2, 1.1), 22, 0, 0.2)])
+    # 4: wide from the side as the target is thrown away
+    c.shot("after", 34, 50, [(34, (5, 2, 1.6), (0, 2, 1.2), 20, 0, 0), (50, (5.5, 2.5, 1.8), (0, 3, 1.0), 20, 0, 0)])
+    c.finish()
+
+
+def elite_undertow() -> None:
+    """Undertow Strike (44 ticks): the target is ripped in from far ahead (6-18) and punched as it arrives (19)."""
+    c = Cutscene("elite_undertow", 44, 12)
+    av = c.avatar
+    av.pose(0, (0, 0, 0), (0, 0, 0))
+    av.pose(4, (0, 0, 0), (95, 0, 0))
+    av.pose(14, (-30, 0, 0), (40, 0, 0))
+    av.pose(19, (92, 0, 0), (-10, 0, 0))
+    av.pose(44, (0, 0, 0), (0, 0, 0))
+    tgt = _target("target", (0, 14, 0))
+    for f in range(6, 19, 2):
+        t = (f - 6) / 12
+        tgt.location = (0, 14 + (1.3 - 14) * t * t, math.sin(t * math.pi) * 0.8)
+        tgt.keyframe_insert("location", frame=f)
+    tgt.location = (0, 6, 1.5)
+    tgt.keyframe_insert("location", frame=30)
+    # 1: in front, close, the hand reaching out
+    c.shot("reach", 0, 6, [(0, (0.8, 2.2, 1.6), (0, 0, 1.5), 24, 0, 0), (6, (0.7, 2.0, 1.6), (0, 0, 1.5), 24, 0, 0.1)])
+    # 2: over the bender's shoulder down the pull line as the target rushes in
+    c.shot("pull", 6, 18, [(6, (0.7, -1.5, 1.8), (0, 12, 1.3), 22, 0, 0.1), (18, (0.6, -1.3, 1.7), (0, 3, 1.3), 24, 0, 0.3)])
+    # 3: close from the side on the punch, panning after the target as it is thrown
+    c.shot("punch", 18, 30, [(18, (2.4, 1.0, 1.4), (0, 1.0, 1.3), 26, 0, 0.2), (20, (2.4, 1.0, 1.4), (0, 1.0, 1.3), 26, 0, 1.0),
+                              (30, (3.4, 0.2, 1.6), (0, 3.8, 1.3), 24, 0, 0.1)])
+    # 4: wide as the target flies away
+    c.shot("after", 30, 44, [(30, (4.5, -2, 2), (0, 4, 1.2), 20, 0, 0), (44, (5, -2.5, 2.2), (0, 6, 1.2), 20, 0, 0)])
+    c.finish()
+
+
+SCENES = (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon, sanctuary_door, elite_water, elite_air, elite_fire,
+          elite_earth, elite_hand_cannon, elite_undertow)
 
 
 def build(only=()) -> None:

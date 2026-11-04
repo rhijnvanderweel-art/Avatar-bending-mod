@@ -396,6 +396,222 @@
   "seconds": 0.8
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/boulders_rise.ogg",
+  "category": "Elite",
+  "description": "Boulder Storm: four boulders tear out of the ground",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/boulders_volley.ogg",
+  "category": "Elite",
+  "description": "Boulder Storm: every boulder flies at once",
+  "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/bubble_burst.ogg",
+  "category": "Elite",
+  "description": "Tide Bubble bursts outwards with a heavy splash",
+  "seconds": 2.31
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/bubble_form.ogg",
+  "category": "Elite",
+  "description": "Tide Bubble: water swells up round the bender and closes",
+  "seconds": 1.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/bubble_pop.ogg",
+  "category": "Elite",
+  "description": "Tide Bubble falls apart in a splash",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/climax_air.ogg",
+  "category": "Elite",
+  "description": "Elite air entry: the stamp stops the wind dead",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/climax_earth.ogg",
+  "category": "Elite",
+  "description": "Elite earth entry: the whole mound of rock is blasted apart",
+  "seconds": 2.42
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/climax_fire.ogg",
+  "category": "Elite",
+  "description": "Elite fire entry: the arms sweep the fire away in a whoosh of flame",
+  "seconds": 1.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/climax_water.ogg",
+  "category": "Elite",
+  "description": "Elite water entry: the stamp, and every drop shatters in a burst of spray",
+  "seconds": 2.11
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/duel_count.ogg",
+  "category": "Elite",
+  "description": "Fair Duel: a deep bell counts down",
+  "seconds": 2.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/duel_fight.ogg",
+  "category": "Elite",
+  "description": "Fair Duel: a gong: fight!",
+  "seconds": 4.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/duel_lower.ogg",
+  "category": "Elite",
+  "description": "Fair Duel: the platform sinks back to the ground",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/duel_rise.ogg",
+  "category": "Elite",
+  "description": "Fair Duel: a great platform of stone rumbles up into the sky",
+  "seconds": 3.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/enter_air.ogg",
+  "category": "Elite",
+  "description": "Elite air entry: a beam of wind strikes down from the sky and roars on",
+  "seconds": 3.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/enter_earth.ogg",
+  "category": "Elite",
+  "description": "Elite earth entry: spikes of rock grind up round the bender, boulders crash down on them",
+  "seconds": 4.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/enter_fire.ogg",
+  "category": "Elite",
+  "description": "Elite fire entry: fire catches at the feet and climbs into a roaring column",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/enter_water.ogg",
+  "category": "Elite",
+  "description": "Elite water entry: drops of water gathering out of the air, swirling faster",
+  "seconds": 3.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/geyser_erupt.ogg",
+  "category": "Elite",
+  "description": "Fire Geyser: a column of fire roars out of the ground",
+  "seconds": 3.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/geyser_rumble.ogg",
+  "category": "Elite",
+  "description": "Fire Geyser: the ground cracks, glows and hisses",
+  "seconds": 1.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/gust_step.ogg",
+  "category": "Elite",
+  "description": "Hand Cannon: the bender is behind the target in a gust",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/hail_loop.ogg",
+  "category": "Elite",
+  "description": "Hailstorm: ice spikes pattering and cracking down",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/hailstorm.ogg",
+  "category": "Elite",
+  "description": "Hailstorm: thunder rolls and the rain begins, turning to ice",
+  "seconds": 3.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/hand_cannon.ogg",
+  "category": "Elite",
+  "description": "Hand Cannon: a small blast of enormous force, through the target and out of its chest",
+  "seconds": 2.42
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/ice_crack.ogg",
+  "category": "Elite",
+  "description": "Glacier Path: an ice spike cracks out of the ground",
+  "seconds": 0.81
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/ice_spike_big.ogg",
+  "category": "Elite",
+  "description": "Glacier Path: a huge ice spike erupts",
+  "seconds": 2.15
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/leave.ogg",
+  "category": "Elite",
+  "description": "The elite power lets go: a falling whoosh and a soft falling chord",
+  "seconds": 2.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/ready.ogg",
+  "category": "Elite",
+  "description": "A rising run of bright bells: elite mode is ready",
+  "seconds": 3.16
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/ring_tide.ogg",
+  "category": "Elite",
+  "description": "Ring Tide: a wave rises all round and rolls away",
+  "seconds": 2.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/sky_lance.ogg",
+  "category": "Elite",
+  "description": "Sky Lance: a whistle from high above and a thunderclap of wind",
+  "seconds": 2.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/spike_erupt.ogg",
+  "category": "Elite",
+  "description": "Earth Spikes: a great spike of rock bursts out of the ground",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/tempest_charge.ogg",
+  "category": "Elite",
+  "description": "Tempest Wall: the wind gathers into the bender's hands",
+  "seconds": 2.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/tempest_wall.ogg",
+  "category": "Elite",
+  "description": "Tempest Wall: an enormous wall of wind roars out",
+  "seconds": 4.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/undertow_pull.ogg",
+  "category": "Elite",
+  "description": "Undertow Strike: the target is ripped towards the bender",
+  "seconds": 1.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/undertow_punch.ogg",
+  "category": "Elite",
+  "description": "Undertow Strike: the punch lands with all the speed behind it",
+  "seconds": 2.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/walls_rise.ogg",
+  "category": "Elite",
+  "description": "Crushing Walls: two walls of rock grind up out of the ground",
+  "seconds": 1.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/elite/walls_slam.ogg",
+  "category": "Elite",
+  "description": "Crushing Walls: the walls slam together",
+  "seconds": 2.8
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/fail/burn_out.ogg",
   "category": "Failure",
   "description": "Tried to bend while burned out: weak sizzle",

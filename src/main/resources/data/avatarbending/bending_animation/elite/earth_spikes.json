@@ -1,0 +1,117 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Earth Spikes: a quick stamp ('release' at 6), the right fist punching up from low to high.",
+  "length": 14,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 6
+  },
+  "bones": {
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -70,
+          0,
+          6
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          4,
+          0,
+          10
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          8,
+          0,
+          -4
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -6,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          30,
+          0,
+          20
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -150,
+          0,
+          10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 14,
+        "rot": [
+          -30,
+          0,
+          10
+        ]
+      }
+    ]
+  }
+}

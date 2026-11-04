@@ -89,6 +89,7 @@ public final class BendingDamage {
 		cookIfFire(target, kind);
 		if (!target.hurtServer(level, source, amount)) return 0;
 		if (hadArmor) Achievements.fire(attacker.player(), Achievements.ARMOR_HIT);
+		com.avatarbending.ability.elite.EliteMode.onDealt(attacker, amount);
 		return amount;
 	}
 
@@ -103,7 +104,9 @@ public final class BendingDamage {
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
 		cookIfFire(target, kind);
-		return target.hurtServer(level, source, amount) ? amount : 0;
+		if (!target.hurtServer(level, source, amount)) return 0;
+		com.avatarbending.ability.elite.EliteMode.onDealt(attacker, amount);
+		return amount;
 	}
 
 	/**

@@ -1,0 +1,84 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Tide Bubble let go: the arms pull in, then fling out wide as the bubble bursts.",
+  "length": 14,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 7
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -40,
+          20,
+          20
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -60,
+          40,
+          10
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -90,
+          -10,
+          100
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -40,
+          -20,
+          -20
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -60,
+          -40,
+          -10
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -90,
+          10,
+          -100
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

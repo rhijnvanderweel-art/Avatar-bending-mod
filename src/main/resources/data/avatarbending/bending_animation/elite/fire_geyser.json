@@ -1,0 +1,108 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Fire Geyser: the right palm presses down towards the ground, then sweeps up hard ('release' at 9) as the fire roars out.",
+  "length": 16,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 9
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -40,
+          0,
+          20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -170,
+          0,
+          10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -20,
+          0,
+          10
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          10,
+          0,
+          -20
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          12,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

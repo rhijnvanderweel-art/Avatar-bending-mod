@@ -1179,6 +1179,30 @@ Every file under `data/avatarbending/bending_animation/<group>/<name>.json` (id 
 | `earth/stone_wall_loop` | 20 | upper | yes |  |  | right_arm, left_arm, body (+first_person) | Stone Wall held: palms stay up and forward, pushing, with a slight strain. |
 | `earth/stone_wall_start` | 8 | upper |  | release@4 | release->earth.wall_rise | right_arm, left_arm, body (+first_person) | Stone Wall start: a short crouch with the hands low, then both palms drive up and forward as the wall rises ('release'). |
 
+### elite
+
+| id | len | layer | loop | events | cues | bones | motion |
+|---|---|---|---|---|---|---|---|
+| `elite/air_enter` | 70 | full |  | climax@52 |  | right_arm, left_arm, right_leg, left_leg, head | Made by tools/gen_elite_anims.py (decision 119). Elite air entry: both arms reach straight up into the beam of wind striking down, held there as it roars, then the right foot stamps ('climax' at 52), arms snapping down and out, and the wind stops dead. |
+| `elite/air_hand_cannon` | 50 | full |  | release@24 |  | right_arm, left_arm, body, right_leg, left_leg | Made by tools/gen_elite_anims.py (decision 119). Hand Cannon: behind the target, the right palm goes flat onto its back (8), the left hand braces the right wrist, a breath, then the blast ('release' at 24) jolts the arm back; held, then let go. |
+| `elite/air_lance` | 16 | upper |  | release@9 |  | right_arm, head | Made by tools/gen_elite_anims.py (decision 119). Sky Lance: the right arm points up to the sky, then sweeps down at the target ('release' at 9). |
+| `elite/air_tempest_charge` | 40 | full |  |  |  | right_arm, left_arm, right_leg, left_leg, body | Made by tools/gen_elite_anims.py (decision 119). Tempest Wall charge: both hands come together and push forward, palms pressed, and the bender stands steady, legs apart, leaning a little into it while the wind gathers (held until let go). |
+| `elite/air_tempest_release` | 22 | full |  |  |  | right_arm, left_arm, body, right_leg, left_leg | Made by tools/gen_elite_anims.py (decision 119). Tempest Wall release: the joined hands thrust out and the wall of wind roars away; the body is pushed back by it, then recovers. |
+| `elite/air_undertow` | 44 | full |  | pull@6, punch@19 |  | left_arm, right_arm, body, right_leg, left_leg | Made by tools/gen_elite_anims.py (decision 119). Undertow Strike: the left hand reaches out and rips back ('pull' at 6), drawing the target in, the right fist cocked at the hip; as it arrives the right fist drives straight forward ('punch' at 19). |
+| `elite/earth_boulders` | 18 | full |  | release@8 |  | right_leg, left_leg, right_arm, left_arm | Made by tools/gen_elite_anims.py (decision 119). Boulder Storm: a stamp ('release' at 8) and both arms heave up and out, raising the four boulders. |
+| `elite/earth_duel` | 18 | full |  | release@8 |  | right_leg, left_leg, right_arm, left_arm | Made by tools/gen_elite_anims.py (decision 119). Fair Duel: the right arm points at the opponent, a stamp ('release' at 8), and both arms rise as the platform carries them up. |
+| `elite/earth_enter` | 100 | full |  | climax@80 |  | right_arm, left_arm, right_leg, left_leg, body, root | Made by tools/gen_elite_anims.py (decision 119). Elite earth entry: a wide, low stance while the spikes and boulders close in; at 'climax' (80) the arms drive back, then burst up and out with the whole body and the mound flies apart. |
+| `elite/earth_spikes` | 14 | full |  | release@6 |  | right_leg, left_leg, right_arm | Made by tools/gen_elite_anims.py (decision 119). Earth Spikes: a quick stamp ('release' at 6), the right fist punching up from low to high. |
+| `elite/earth_walls` | 32 | full |  | rise@6, release@22 |  | right_arm, left_arm, body, right_leg, left_leg | Made by tools/gen_elite_anims.py (decision 119). Crushing Walls: both arms swing out wide to the sides as the walls tear up ('rise' at 6), held, then clap together in front ('release' at 22) and the walls slam. |
+| `elite/fire_enter` | 80 | full |  | climax@58 |  | right_arm, left_arm, body, head, root | Made by tools/gen_elite_anims.py (decision 119). Elite fire entry: the fire climbs while the bender breathes in, arms drawn in and crossed before the chest; at 'climax' (58) both arms sweep out wide and the fire is torn away. |
+| `elite/fire_geyser` | 16 | upper |  | release@9 |  | right_arm, left_arm, body | Made by tools/gen_elite_anims.py (decision 119). Fire Geyser: the right palm presses down towards the ground, then sweeps up hard ('release' at 9) as the fire roars out. |
+| `elite/water_bubble` | 14 | upper |  | release@6 |  | right_arm, left_arm | Made by tools/gen_elite_anims.py (decision 119). Tide Bubble: both hands sweep round and out, drawing the water closed round the body. |
+| `elite/water_bubble_burst` | 14 | upper |  | release@7 |  | right_arm, left_arm | Made by tools/gen_elite_anims.py (decision 119). Tide Bubble let go: the arms pull in, then fling out wide as the bubble bursts. |
+| `elite/water_enter` | 70 | full |  | climax@50 |  | right_arm, left_arm, right_leg, left_leg, body, head | Made by tools/gen_elite_anims.py (decision 119). Elite water entry: both hands rise and circle as the drops gather, then lift high over the head; the right foot stamps ('climax' at 50) and the arms fling out as every drop shatters. |
+| `elite/water_hail` | 26 | upper |  | release@14 |  | right_arm, left_arm, head | Made by tools/gen_elite_anims.py (decision 119). Hailstorm: both hands rise to the sky ('release' at 14, the rain begins) and the fists close to freeze it. |
+| `elite/water_ring` | 18 | full |  | release@10 |  | right_arm, left_arm, root, right_leg, left_leg | Made by tools/gen_elite_anims.py (decision 119). Ring Tide: both arms rise high, then come down hard and out to the sides ('release' at 10) and the wave rolls out all round; a dip of the knees. |
+| `elite/water_stamp` | 16 | full |  | release@7 |  | right_leg, left_leg, right_arm, left_arm, body | Made by tools/gen_elite_anims.py (decision 119). Glacier Path: the right foot lifts and stamps forward ('release' at 7), the right hand thrusts down and forward along the line of ice. |
+
 ### fire
 
 | id | len | layer | loop | events | cues | bones | motion |
@@ -1248,7 +1272,7 @@ Every file under `data/avatarbending/bending_animation/<group>/<name>.json` (id 
 | `water/waterskin_draw` | 14 | overlay |  |  |  | right_arm, body, head (+first_person) | Water drawn from the worn waterskin: the right hand reaches across to the bag at the left hip, pulls the water out and swings it up in front, then the ability's own animation goes on. Overlay channel, so it plays over the ability's pose. |
 | `water/waterskin_fill` | 22 | upper |  |  |  | body, head, right_arm, left_arm (+first_person) | Refilling the waterskin: bend down towards the water, hold the bag in, straighten up. |
 
-132 animation files.
+151 animation files.
 
 ## C. Sound cues
 
@@ -1517,6 +1541,39 @@ stateMoves.firePhoenixUpTo = 4
 stateMoves.earthWallUpTo = 3
 _comment_intro = "The first introTicks of the Avatar State (decisions 110, 112): a bubble of air, rings of water and fire and circling rocks around the avatar, who keeps moving and bending freely (no lift, no hover)."
 introTicks = 400
+```
+
+### `elite`
+
+Elite mode (decision 119), for the four elements (not the Avatar). Dealing damageThreshold bending damage within windowTicks makes it ready for readyTicks; the elite key (V) then plays the element's entry cutscene (entry.<element>: ticks long, the climax at climax, when creatures within pushRadius are pushed back by push and the screen shakes by shake) and the hotbar becomes the elite hotbar for durationTicks. Leaving it (the key, time running out, death, logout, the Fair Duel) starts a wait of cooldownTicks (10 minutes). fxRange: how far away the entry is seen. The entry cutscenes were shot in Blender for these lengths.
+
+```
+damageThreshold = 60.0
+windowTicks = 600
+readyTicks = 1200
+durationTicks = 2400
+cooldownTicks = 12000
+fxRange = 96.0
+entry.water.ticks = 70
+entry.water.climax = 50
+entry.water.pushRadius = 5.0
+entry.water.push = 0.9
+entry.water.shake = 0.4
+entry.air.ticks = 70
+entry.air.climax = 52
+entry.air.pushRadius = 6.0
+entry.air.push = 1.2
+entry.air.shake = 0.5
+entry.fire.ticks = 80
+entry.fire.climax = 58
+entry.fire.pushRadius = 5.0
+entry.fire.push = 0.9
+entry.fire.shake = 0.4
+entry.earth.ticks = 100
+entry.earth.climax = 80
+entry.earth.pushRadius = 7.0
+entry.earth.push = 1.4
+entry.earth.shake = 0.8
 ```
 
 ### `passives`
@@ -1819,6 +1876,10 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `staff_slash`: cooldown=24; staminaCost=6.0; damage=5.0; width=2.4; speed=2.0; range=22.0; knockback=1.1; knockbackUp=0.2
 - `sky_maelstrom`: power=1; cooldown=1800; staminaCost=20.0; riseTicks=100; riseHeight=24.0; glideTicks=200; durationTicks=400; height=100.0; baseRadius=6.0; topRadius=19.0; speed=0.12; pullRadius=42.0; pullStrength=0.16; spinSpeed=0.9; liftSpeed=0.32; damagePerTick=0.6; launchAt=0.88; launchSpeed=3.4; launchUp=1.4; blockRadius=8.0; blocksPerTick=2; blockMaxHardness=2.0; maxDebris=60; shakeRadius=140.0
 - `gale_cannon`: power=1; cooldown=900; staminaCost=15.0; staminaPerSecond=0.0; chargeTicks=60; aimTicks=200; range=100.0; beamRadius=2.5; damage=40.0; knockback=3.0; blockRadius=1.6; maxHardness=60.0; shakeRadius=120.0; beamTicks=30
+- `elite_sky_lance`: cooldown=100; staminaCost=12.0; range=40.0; radius=2.5; damage=9.0; knockback=1.2; shake=0.35; shakeRadius=18.0
+- `elite_hand_cannon`: cooldown=900; staminaCost=30.0; range=24.0; behind=0.9; cutsceneTicks=50; damage=24.0; knockback=2.6; knockbackUp=0.5; shake=1.2; impactFrames=4; blastLength=7.0; burnOutTicks=300; slowTicks=300; slowLevel=2
+- `elite_tempest_wall`: cooldown=700; staminaCost=30.0; maxChargeTicks=40; minCharge=0.5; width=80.0; length=50.0; height=20.0; blastTicks=60; damagePerTick=0.5; drift=0.35; pullIn=0.12
+- `elite_undertow_strike`: cooldown=600; staminaCost=24.0; range=30.0; cutsceneTicks=44; pullTicks=12; strikeDistance=1.3; damage=18.0; knockback=3.0; knockbackUp=0.7; shake=1.0; impactFrames=3; burnOutTicks=160; slowTicks=160; slowLevel=1
 
 #### `abilities.water`
 
@@ -1831,6 +1892,10 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `frost_barrage`: cooldown=300; staminaCost=14.0; staminaPerSecond=0.25; spikes=7; spikeSize=1.0; fireCooldownTicks=20; speed=2.6; range=40.0; damage=4.5; knockback=0.35; wetSeconds=0.0; groundTicks=100; maxTicks=1200; fullMoon{spikes=3, spikeSize=1.9, damage=9.0, knockback=0.7, wetSeconds=16.0}
 - `water_cannon`: cooldown=260; staminaCost=24.0; maxChargeTicks=40; beamTicksMin=16; beamTicksMax=40; range=14.0; radius=0.55; damage=3.0; hitInterval=4; knockback=0.45; knockbackUp=0.08; wetSeconds=15.0; fullMoon{range=24.0, radius=1.1, damage=4.5, knockback=0.7, beamTicksMax=56}
 - `oceans_wrath`: power=1; cooldown=1800; staminaCost=25.0; stormTicks=2400; callTicks=60; flashInterval=15; flashRadius=40.0; spawnAhead=10.0; width=130.0; height=200.0; riseTicks=30; speed=1.3; durationTicks=220; backReach=0.72; frontReach=0.62; hitInterval=10; damage=10.0; push=1.6; lift=0.6; breakHardness=0.3; breakHeight=6; shakeRadius=200.0
+- `elite_tide_bubble`: cooldown=300; staminaCost=12.0; staminaPerSecond=1.5; durability=60.0; maxTicks=1200; burstRadius=6.0; burstDamage=9.0; burstKnockback=1.6; wetSeconds=8.0
+- `elite_ring_tide`: cooldown=160; staminaCost=18.0; radius=14.0; expandTicks=24; damage=7.0; knockback=1.8; knockbackUp=0.45; wetSeconds=8.0
+- `elite_glacier_path`: cooldown=200; staminaCost=20.0; range=24.0; step=1.2; stepTicks=1; startSize=0.6; endSize=2.2; finalSize=5.0; hitRadius=1.1; damage=14.0; launch=0.6; freezeTicks=80
+- `elite_hailstorm`: cooldown=600; staminaCost=30.0; range=40.0; radius=10.0; cloudHeight=18.0; durationTicks=160; hitChance=0.12; damage=2.0; wetSeconds=6.0
 
 #### `abilities.blood`
 
@@ -1851,6 +1916,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `inferno_blast`: cooldown=400; staminaCost=20.0; staminaPerTick=0.75; maxTicks=80; range=14.0; coneRadius=3.0; damage=4.0; hitInterval=4; igniteSeconds=6.0; push=0.12; fireBlockChance=0.12; fireBlocksPerTick=3; destroyBlocks=false; flare=1.0; drainAllStamina=false; noon{cooldown=1200, staminaCost=30.0, staminaPerTick=0.0, drainAllStamina=true, maxTicks=200, range=64.0, coneRadius=24.0, flare=1.7, damage=7.0, hitInterval=4, igniteSeconds=8.0, push=0.25, fireBlockChance=0.4, fireBlocksPerTick=40, destroyBlocks=true, hardnessLimit=4.0, destroySlicesPerTick=3}
 - `phoenix_dive`: power=1; cooldown=900; staminaCost=15.0; staminaPerSecond=0.0; speed=1.3; turnRate=0.22; maxTicks=240; maxDistance=120.0; damage=32.0; radius=36.0; craterRadius=45.0; craterDepth=0.55; maxHardness=8.0; damageReduction=0.8; shakeRadius=220.0; beamTicks=70; cameraDistance=8.0; fissures=7; quakeStrength=2.6; quakeTicks=80; aftershocks=4; aftershockGap=25
 - `comet_fall`: power=1; cooldown=2400; staminaCost=25.0; range=200.0; castTicks=80; spawnHeight=170.0; spawnAhead=45.0; spawnSide=8.0; fallTicks=100; size=50.0; damageRadius=90.0; damage=70.0; craterDepth=0.5; maxHardness=50.0; boostTicks=6000; boostDamageMultiplier=1.15; shakeRadius=320.0; craterScale=3.0; fissures=10; quakeStrength=3.2; quakeTicks=100; aftershocks=6; aftershockGap=25
+- `elite_fire_geyser`: cooldown=110; staminaCost=14.0; range=36.0; rumbleTicks=10; eruptTicks=40; height=9.0; radius=1.8; hitEvery=5; damage=4.0; launch=1.1; igniteSeconds=4.0
 
 #### `abilities.lightning`
 
@@ -1870,12 +1936,16 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `earth_wave`: cooldown=300; staminaCost=14.0; staminaPerSecond=1.2; height=1.4; rideSpeed=0.6; rideAcceleration=0.18; damage=6.0; knockback=1.6; knockbackUp=0.6; hitCooldownTicks=20; maxTicks=600
 - `titan_wall`: power=1; cooldown=1800; staminaCost=20.0; distance=3.0; width=40.0; height=200.0; riseTicks=80; holdTicks=20; fallTicks=40; crumbleTicks=60; areaHeight=24.0; trapMargin=0.6; damage=60.0; flattenHeight=12; shakeRadius=240.0; cutsceneSettleTicks=15
 - `earthen_moon`: power=1; cooldown=2400; staminaCost=25.0; formTicks=200; height=60.0; radius=25.0; gatherRadius=40.0; gatherInner=4.0; gatherBlocksPerTick=32; maxHardness=5.0; liftSpeed=0.9; range=150.0; fallTicks=40; damageDirect=70.0; damageInside=80.0; damageNear=30.0; nearRadius=80.0; armorDamage=200; craterDepth=0.55; craterHardness=50.0; shakeRadius=320.0; paletteSize=6; craterScale=3.0; fissures=10; quakeStrength=3.2; quakeTicks=100; aftershocks=6; aftershockGap=25
+- `elite_boulder_storm`: cooldown=240; staminaCost=22.0; size=1.6; floatTicks=200; speed=1.6; range=40.0; damage=9.0; knockback=1.2; knockbackUp=0.35; volleyHoldTicks=8
+- `elite_spike_field`: cooldown=50; staminaCost=12.0; range=32.0; height=4.5; smallSpikes=5; ringRadius=1.6; radius=1.6; damage=10.0; launch=1.0
+- `elite_fair_duel`: cooldown=1200; staminaCost=25.0; range=24.0; size=40; height=30; clearance=10; spotOffset=8.0; riseTicks=60; countdownTicks=80; ceiling=30.0; maxTicks=6000; npcMaxTicks=200; lowerTicks=60
+- `elite_crushing_walls`: cooldown=400; staminaCost=24.0; distance=6.0; gap=4.0; wallLength=5.0; wallHeight=4.0; slamAfter=16; damage=20.0; shake=1.0; impactFrames=4
 
 
 ## E. Registries, payloads and data files
 
 - **Items** (`ModItems`): achievement_icon, waterskin, wind_staff, bloodbending_scroll, firebending_scroll, lightning_scroll, hamas_key, fire_nation_revenge_potion, benders_blessing; plus spawn eggs for every NPC entity type.
-- **Blocks** (`ModBlocks`): spirit_oasis_stone, spirit_oasis_grass, spirit_water, spirit_grass, spirit_stone, meditation_mat, sun_lens, hamas_chest, sanctuary_stone, sanctuary_bricks, sanctuary_tiles, sanctuary_pillar, statue, statue_barrier, statue_pedestal, sanctuary_door, door_barrier, moon_ice, oasis_seal, moon_dial.
+- **Blocks** (`ModBlocks`): spirit_oasis_stone, spirit_oasis_grass, spirit_water, spirit_grass, spirit_stone, meditation_mat, sun_lens, hamas_chest, sanctuary_stone, sanctuary_bricks, sanctuary_tiles, sanctuary_pillar, statue, statue_barrier, statue_pedestal, sanctuary_door, door_barrier, moon_ice, oasis_seal, moon_dial, arena_stone.
 - **Entity types** (`ModEntities`): air_projectile, twister, fire_projectile, earth_boulder, dust_cloud, tailwind, water_spout, water_wave, earth_wave, ice_spike, water_blob, maelstrom, tsunami, phoenix, comet, titan_wall, earthen_moon, spirit_fish, avatar_spirit; NPC types (`Npcs`, one per `NpcVariant` AIR, WATER, FIRE, EARTH, SOLDIER, HAMA, IROH, TRIBE): air_bender, water_bender, fire_bender, earth_bender, fire_nation_soldier, hama, iroh, water_tribe_bender.
 - **Particles** (`ModParticles`): air_puff, wind_streak, air_ring, flame, flame_blue, ember, ember_blue, smoke, spark, spark_blue, dust, water_drop, spray, steam, ice_shard, blood_mote.
 - **Mob effects** (`ModEffects`): burn_out, wet.
@@ -1924,8 +1994,8 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `function/` (1): `achievement_sound.mcfunction`
 - `recipe/` (2): `waterskin.json`, `wind_staff.json`
 - `advancement/` (27): bending/a_fair_trade, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/duel, bending/elemental_master, bending/fighting_stance, bending/first_bend, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/high_noon, bending/lightning_obeys, bending/moonlit, bending/outnumbered, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/strings_attached, bending/the_avatar_whole, bending/true_blue, bending/ungrateful_with_a_blessing, bending/wind_at_your_back
-- `assets/avatarbending/textures/` (322 png): block/ (31), entity/air/ (2), entity/avatar/ (2), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (3), entity/glider/ (1), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (3), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (13), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
-- `assets/avatarbending/sounds/` (211 ogg, own synthesized placeholders; others point at vanilla files)
+- `assets/avatarbending/textures/` (337 png): block/ (32), entity/ (1), entity/air/ (2), entity/avatar/ (2), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (3), entity/glider/ (1), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (3), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (17), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (15), gui/sprites/ability/fire/ (12), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (23), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
+- `assets/avatarbending/sounds/` (247 ogg, own synthesized placeholders; others point at vanilla files)
 
 
 ## F. Tools (`tools/`)
@@ -1946,10 +2016,12 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/ci/inspect.sh`: Development helper used by .github/workflows/inspect.yml. Reads one command per line from the request file and prints the answer. jars                    list the Minecraft jars Loom resolved findjars                list every jar under the Gradle/Loom caches 
 - `tools/ci/unfold_log.py`: Turns a saved GitHub job log into plain text: python3 tools/ci/unfold_log.py <in> <out>. <in> is either the JSON the GitHub MCP tool get_job_logs saved (its "logs_content") or a raw log.
 - `tools/ci/waitci.sh`: Waits for the GitHub Actions run of a commit and prints "<status> <conclusion> <run id> #<run number>". tools/ci/waitci.sh <sha> [workflow name, default: build]     (use "inspect" for the ci-inspect branch) Only push runs count (a pull request from this branch
+- `tools/elite_textures.py`: Round 11 art for elite mode (decision 119; original placeholders): - entity/white.png: plain white, drawn unlit over the bender and the target in the silhouette impact frames; - block/arena_stone.png: the Fair Duel's platform, dark carved stone with a pale ...
 - `tools/fmt_json.py`: Pretty-prints JSON files with 2-space indent but keeps arrays of numbers/strings on one line (easier to tune).
 - `tools/gen_advancements.py`: Generates the "Bending" advancement tab (data/avatarbending/advancement/bending/*.json) and the item model that gives every achievement its own icon. Each achievement lists the phase that builds what it needs; only achievements up to ACTIVE_PHASE are writte...
 - `tools/gen_assets_todo.py`: Builds ASSETS_TODO.md from the texture/sound manifests plus the list of placeholders still to come. Run from the repository root after the generators: python3 tools/gen_assets_todo.py
 - `tools/gen_combat_anims.py`: Generates the Stone Fists and Fire Daggers animations (guard, strikes, block) with attached shoulders.
+- `tools/gen_elite_anims.py`: Writes the elite mode animations (decision 119) into data/avatarbending/bending_animation/elite/: the four entry cutscenes' poses and every elite move. Rotations in degrees (x = pitch: negative lifts an arm or leg forward, y = yaw, z = roll: positive swings...
 - `tools/gen_lang.py`: Writes assets/avatarbending/lang/en_us.json from tools/lang_base.py plus the sound subtitles (tools/sound_defs.py).
 - `tools/gen_notes_index.py`: Regenerates the reference appendix of NOTES.md from the source tree. Everything between the generated:begin and generated:end comment markers in NOTES.md is replaced: abilities (from Abilities.java + en_us.json), animations (every bending_animation JSON wit...
 - `tools/gen_scooter_anims.py`: Generates the Air Scooter animations: standing balanced on the ball (reference img. 2), arms out, a gentle sway.
@@ -2058,6 +2130,26 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **StoneFists**: Earth 5 (toggle): stone gauntlets form around both hands (drawn for everyone). A quick left click punches; quick punches chain into a three-hit combo (right cross, left hook, uppercut finisher that lifts the target).
 - **StoneWall**: Earth 1 (hold, base slot): both palms push up and a wall of the ground's own material rises row by row from the ground `distance` blocks in front, `width` wide and `height` tall. As real (temporary) blocks it stops every projectile, wave, flame and walker; only lightning passes.
 
+### `com.avatarbending.ability.elite` (main)
+
+- **BoulderStorm**: Elite earth 1, Boulder Storm (tap): instead of one boulder, a stomp tears four out of the ground round the bender, floating there (`floatTicks`). A left click sends the one nearest the crosshair flying where the bender looks; holding left click (`volleyHoldTicks`) sends all that are left there at once.
+- **CrushingWalls**: Elite earth 4, Crushing Walls (tap): two walls of rock (`wallLength` long, `wallHeight` high) tear out of the ground `distance` blocks in front of the bender, `gap` apart on either side of where they look, then the bender claps them together: whoever stands between them is crushed (`damage`). The slam shakes the ground, and the bender and every player caught see silhouette impact frames.
+- **EliteAbilities**: Registers the elite moves (decision 119): each may only start while its bender's elite hotbar is up.
+- **EliteAbility**: Base of the elite moves (decision 119): aiming at a creature or a spot on the ground, hits of the move's own element, the burn-out and slowness some of them leave, and the two-person cutscenes of the air moves (both see the same shot and neither can be hurt by anyone else until it ends) with their black-and-white silhouette impact frames.
+- **EliteEntry**: The entry into elite mode (decision 119): a cutscene on the bender's own screen (shot in Blender, `cutscene/elite_ .json`) while everyone around sees it happen (`elite.enter`, drawn by the client's EliteFx), with lines the bender "says" above the hotbar, different each time (`elite.phrases`). Water: drops of water gather out of the air and circle the bender, growing; a stamp and they all shatter.
+- **EliteMode**: Elite mode (decision 119): every element but the Avatar has it. A bender who deals `elite.damageThreshold` bending damage within `elite.windowTicks` becomes ready for it (for `readyTicks`); pressing the elite key then plays their element's entry cutscene (`EliteEntry`) and their fighting hotbar becomes the elite hotbar (`Abilities#eliteOf`) for `durationTicks`.
+- **FairDuel**: Elite earth 3, Fair Duel (tap): the bender stamps at the creature they look at (`range`) and the two of them are raised into the sky on a platform of stone for a one-on-one fight (`DuelArenas`). The bender leaves elite mode for the fight: they fight with their own hotbar.
+- **FireGeyser**: Elite fire 1, Fire Geyser (tap, short cooldown): the bender points at the ground where they look (`range`); it cracks and glows for `rumbleTicks`, then a geyser of fire roars out of it, `height` blocks high, for `eruptTicks`. Whoever stands in it (`radius`) is burned and thrown up, every `hitEvery` ticks.
+- **GlacierPath**: Elite water 3, Glacier Path (tap): the bender stamps towards where they look, and ice spikes burst out of the ground in a line running that way, small at first and taller the further the line runs (`stepTicks` per `step` blocks, up to `range`). When the line reaches a creature, one huge spike erupts under it: a heavy blow (`damage`) and it is frozen solid for `freezeTicks`.
+- **Hailstorm**: Elite water 4, Hailstorm (tap): the bender raises their hands to the sky over where they look (`range`) and a cloud breaks into rain over a circle of `radius`; the bender freezes the drops as they fall, so it rains ice spikes for `durationTicks`. Every creature under it is struck again and again (`hitChance` per tick, `damage` each) and soaked.
+- **HandCannon**: Elite air 2, Hand Cannon (tap): the bender looks at a creature (`range`) and is behind it in a gust, their palm on its back; the target cannot move. A small blast of enormous force leaves the palm and the wind bursts out of the target's chest.
+- **RingTide**: Elite water 2, Ring Tide (tap): the bender brings both arms down and a wave rises all round them and rolls outwards in every direction at once, a ring growing to `radius` over `expandTicks`. Whoever the wave front passes is hit once, soaked and carried outwards.
+- **SkyLance**: Elite air 1, Sky Lance (tap, short cooldown): the bender points where they look (`range`) and a beam of wind comes down out of the sky onto that spot: everyone within `radius` is hit and driven down and outwards. A small shake for those around, no impact frames.
+- **SpikeField**: Elite earth 2, Earth Spikes (tap, low cooldown): a great spike of rock (`height` high) bursts out of the ground under the creature the bender looks at, or wherever on the ground they look (`range`), with a ring of smaller ones round it. Whoever stands on it (`radius`) is hit hard and thrown into the air.
+- **TempestWall**: Elite air 3, Tempest Wall (charge): the bender puts both hands together, thrusts them forward and stands steady, held in place while the wind gathers (`maxChargeTicks`). Let go once charged (`minCharge`) and an enormous blast leaves the hands: a wall of wind `width` wide running `length` ahead and `height` high, for `blastTicks`.
+- **TideBubble**: Elite water 1, Tide Bubble (toggle): a ball of water closes round the bender and takes every hit (bending or not, knockback too) until its `durability` is used up. Using any other ability makes it fall apart; letting go of it (the toggle again) makes it burst outwards: everyone within `burstRadius` is hit and thrown back.
+- **UndertowStrike**: Elite air 4, Undertow Strike (tap): the bender looks at a creature (`range`) and rips it towards them with the wind, very fast (`pullTicks`); as it arrives, they punch it with all of its own speed behind the blow. Both see it as a cutscene (`cutscene/elite_undertow.json`) and nobody else can hurt either meanwhile; the punch lands with a screen shake and silhouette impact frames.
+
 ### `com.avatarbending.ability.fire` (main)
 
 - **CrescentKick**: Fire 3 (tap): a spinning kick with a burning foot sends a horizontal crescent of fire at waist height. It cuts a slot through soft blocks on its way (up to `maxBlocksCut`), lights wood and stops at hard blocks.
@@ -2126,6 +2218,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 ### `com.avatarbending.block` (main)
 
+- **ArenaStoneBlock**: The stone of a Fair Duel's platform (decision 119): indestructible, and solid only for the two fighters (the public visual flag `DuelArenas#VISUAL`, so the clients agree); everyone and everything else falls straight through.
 - **DoorBarrierBlock**: The invisible body of the sanctuary doors (decision 115): it fills the doorway behind the drawn leaves and blocks the way while they are shut; open, it lets everything through. A right click on it acts like one on the doors.
 - **HamasChestBlock**: Hama's locked chest (decision 102). Only Hama's key opens it: the key is used up, the lock falls off and it becomes an ordinary chest holding Hama's things and her bloodbending scroll (loot table `chests/hama_house`), opened for the player right away.
 - **InvisibleBarrierBlock**: The invisible body of an Avatar statue (decision 115): solid to walk into, but with no outline and no picture (the statue's mesh is drawn by its statue block), so clicks and looks pass through to what is behind. Indestructible.
@@ -2290,6 +2383,10 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **TempLights**: Light from fire and lightning: vanilla has no dynamic light, so fire effects place invisible `minecraft:light` blocks in air (or water, waterlogged) along their path and refresh them while they burn. Every light expires a few ticks after its source stops refreshing it, all are removed when the server stops, and the positions are kept in saved data so lights left behind by a crash are removed on the next start.
 - **TimeConditions**: Full moon and noon, from vanilla's own clock and moon phase. Debug commands can force either on.
 
+### `com.avatarbending.world.arena` (main)
+
+- **DuelArenas**: The Fair Duel (elite earth 3, decision 119): the earthbender and the one creature they looked at are raised into the sky on a `size` x `size` platform of arena stone, one block thick, `height` blocks over the highest ground under it (more if the hills are higher). Nobody else can stand on it: the stone is only solid for the two fighters.
+
 ### `com.avatarbending.world.oasis` (main)
 
 - **OasisSeals**: The riddle of the spirit oasis (decision 118). The oasis lies deep under the Northern Water Tribe's palace; the way down starts in a shrine in the palace hall, closed by a moon seal of carved ice.
@@ -2341,6 +2438,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **CutsceneTrack**: A cutscene shot in Blender (decision 113), read from `assets/avatarbending/cutscene/ .json` (written by `tools/blender/build_cutscenes.py`). One sample per game tick: the camera position and look direction in the avatar's frame (x right, y up, z forward of where they faced when it began), roll, vertical field of view and an extra shake; the shots (where the cuts are and whether a shot follows the avatar or stays w...
 - **DustClouds**: Client view of Dust Veil clouds, refreshed every tick: who is veiled (thick dust fog for everyone inside except the cloud's owner), whom the owner sees outlined, and whose name tag is hidden (anyone inside a cloud).
 - **EarthClientFx**: Earth particles, debris and loop sounds on the client: block debris of the actual ground (the Fx colour carries the block state id), dust, and rock chunks that fly and fall (drawn by `EarthVisualsRenderer`). Sources are the same as for the other elements: bender visual flags (Earth Wave), effect entities (boulders, dust clouds) and server bursts.
+- **EliteFx**: The client side of elite mode's bursts (decision 119): each server burst becomes an effect for `EliteRenderer` (shapes drawn in the world) plus particles, every tick while it lasts: spray and mist for water, wind streaks and puffs for air, flames, embers and smoke for fire, dust and flying rock for earth. A bender in elite mode trails a faint glow of their element for everyone.
 - **FireClientFx**: Fire and lightning particles and loop sounds on the client (the 3D flames are drawn by the renderers in `client.render`). Like the air effects, everything comes from synced state that every client sees: benders' public visual flags (Flame Stream, Inferno Blast, Flame Guard, Fire Daggers, the Fire Slam fireball, a charging Lightning Strike, an open Redirect), fire projectiles, and server bursts.
 - **FireParticle**: Fire particles from white sprites, coloured in code so the same sprites serve orange and blue fire: flames that rise, shrink and cool from white-yellow to red (or white-cyan to deep blue); embers that drift up and flicker; smoke that rises, grows and fades; short lightning sparks; sandy earthbending dust that billows out and settles. Flames, embers and sparks are fully lit, so they glow at night.
 - **FxPlayer**: Client-side effect bursts. Each element registers handlers by effect id; the server only sends the id, position, direction, scale, colour and a seed, so every client spawns the same effect at its own quality setting.
@@ -2348,6 +2446,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **OasisClientFx**: The moon seal of the oasis shrine (decision 118), for everyone around: when the riddle is solved the ice melts away (mist rising off the doorway, meltwater and shards of ice falling); when it closes, frost gathers out of the air and the ice grows back.
 - **SanctuaryClientFx**: The client side of the sanctuary and of the spirits of past Avatars (decision 115): the wind bursting from the air statues when they wake, the blackout that follows (the screen goes black, holds, and slowly comes back), the beam of the setting sun on Roku's gem, the mist Kyoshi rises from, and the glow in which the spirits appear and fade. Also the burst when a boss (Hama, Iroh) gets its second wind.
 - **SanctuaryDoorFx**: What everyone around sees of the sanctuary doors' cutscene (decision 118): two beams of air from the bender's hands into the mouths of the doors' two great bronze horns, the wind racing up through the horns round the emblem (a bright head with a glowing trail along each horn, the path read from `models/mesh/sanctuary_door_horns.json`, written by `tools/blender/build_cutscenes.py` from the door model), the clasp at...
+- **Silhouette**: Silhouette impact frames (decision 119), on this client only: for a few frames the whole picture goes black (the lightmap, the fog and the sky), and only the bender and their target are drawn, pure white, by the `SilhouetteLayer`, with the blast itself (it is drawn fully lit, so it stays bright). Started by the server's `elite.silhouette` burst (the frames and the two entity ids).
 - **SpiritClientFx**: Spirit World and meditation effects: soft motes drifting up around a meditating bender (orange embers in the Fire Temple, moon-blue sparks at the oasis), the shimmer of the veil when someone crosses it, the light the firebending scroll appears in, the moon blessing, the red threads of the bloodbending trade and the column of the element's own motes that rises around an avatar who learns an element's full potential...
 - **WaterClientFx**: Water, ice and blood particles and loop sounds on the client: splashes, spray and droplets, steam where water meets fire, shards of breaking ice, frost and snowflakes, the faint red motes of bloodbending. Sources are the same as for the other elements: bender visual flags (shield, whip, barrage, charging wave, bloodbending, frozen creatures), effect entities (spout, wave, spikes, Icefall's water) and server bursts.
 - **WaterParticle**: Water particles from white sprites, coloured in code: droplets that fall and stretch, spray that bursts out and fades, white steam that rises and swells (water meeting fire), ice shards that tumble and fall, and the faint dark-red motes of bloodbending. All are lit by the world except the blood motes, which glow a little.
@@ -2361,6 +2460,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.client.hud` (client)
 
 - **AvatarHud**: The Avatar State on the local player's screen: a bright light-blue flash when it begins (also for anyone standing close), then a faint glow pulsing at the screen edges while it lasts. Drawn under the rest of the HUD.
+- **EliteHud**: Elite mode on the HUD (decision 119): the elite hotbar that replaces the fighting hotbar (bigger slots in a frame of the element's colour with a light running round it, a gold "ELITE" banner, rising sparks and the time left in a shimmering bar), the meter beside the medallion (filling with the bending damage dealt; a pulsing "ELITE" badge with the key when it is ready; the minutes left while it cools down), the ba...
 - **Feedback**: Sounds, action-bar hints and toasts for things the server tells the local player.
 - **FightingHud**: Fighting-mode HUD (layout idea from reference img. 1, original art): 7 ability slots where the hotbar normally is, the element medallion to their left, the 2-slot sub-element hotbar to their right, and the normal hotbar drawn vertically on the left edge of the screen.
 - **SpiritHud**: The meditation progress ring (below the crosshair: a ring of pixels that fills, with the sun for the Fire Temple and the moon for the oasis and the Spirit World) and the soft white-blue veil that covers the screen for a moment when crossing into or out of the Spirit World.
@@ -2415,6 +2515,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **EarthVisualsRenderer**: Earth drawn in world space: the rolling wave of rock under an Earth Wave rider, and short-lived shapes started by server bursts: rock chunks that fly and fall (shattered boulders, armour and gauntlets falling off), the dust ring marking where a Sky Crash boulder will land, and expanding rings of dust on impact.
 - **EarthWaveRenderer**: The Earth Wave: a big wave of torn-up earth, about four blocks wide, that its rider stands on. Rough blocks of the ground's own colour pile up into a plateau under the rider's feet and a crest in front of them that leans forward over a steep front, where rocks keep tumbling over; behind, the wave trails off into a low tail.
 - **EarthenMoonRenderer**: Earthen Moon (decisions 109, 113): a moon of real blocks. Its shape was modelled in Blender and turned into blocks (`tools/blender/build_earthen_moon.py`, `models/voxel/earthen_moon.abv`): a lumpy sphere with boulders and torn slabs jutting out and craters punched in, one block per cell at full size.
+- **EliteRenderer**: Everything elite mode draws in the world (decision 119), for every viewer: the four entry scenes (water drops gathering round the bender, the beam of wind striking down on them, the fire wrapping them, the spikes and boulders burying them), the Tide Bubble round its holder, the Ring Tide's wave, ice and rock spikes (Blender meshes, see `tools/blender/build_shells.py`), the Hailstorm's cloud and falling spikes, the...
 - **FireModels**: Drawing fire and lightning: the same box shapes as the wind effects (ball, ring, crescent) plus a dagger and a beam segment, drawn with an original rising-flame texture (orange, or blue for blue-fire benders) in the translucent scrolling render type, and a second additive pass (the charged-creeper "energy swirl" render type) for the glow. Everything is fully lit, so fire lights up the dark.
 - **FireProjectileRenderer**: Fireball: a churning ball of flame with a glow and a tapering comet tail. Crescent Kick: a horizontal crescent of fire.
 - **FireVisualsRenderer**: Fire and lightning drawn in world space (so they also show in first person): the flowing cones of Flame Stream and Inferno Blast (enormous at noon), the Flame Guard disc, the fireball gathered for Fire Slam, the arcs around the fingers while Lightning Strike charges, and short-lived shapes started by server bursts: explosion fireballs and rings, and the lightning bolts themselves (jagged, forked, flickering).
@@ -2427,6 +2528,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **PossessedBodies**: A creature possessed by a player's Puppet Master, as clients draw it (decisions 107, 115). Its picture is pinned to the bloodbender's own (smoothly moving) position, turn and stride every frame, instead of trailing behind the server's position updates: no delay and no sliding while standing still.
 - **SanctuaryDoorRenderer**: The sanctuary's great doors (decision 115): each hinge block draws its leaf, the Minecraft-style Blender mesh (`models/mesh/sanctuary_door_left/right.abm`, exported at a quarter of its size: 4 blocks wide, 12 high), and swings it inwards about the hinge over `world.sanctuary.doorSwingTicks` when the doorway opens, back when it shuts. The mesh's outside (+Z) faces the block's facing, the way visitors come.
 - **ShellGrowth**: When the Stone Armor and the Deep Freeze ice of each creature began (decision 118), on this client: their Blender meshes have growth frames (the rock climbing up the body, the ice growing out of the ground), played from the moment the visual flag first shows. Watched every client tick over the rendered creatures; forgotten when the flag goes.
+- **SilhouetteLayer**: The white figures of the silhouette impact frames (decision 119): while they last, the bender and the target are drawn again over themselves in pure white, unlit, so they stand out of the black picture. Added to every creature's renderer; the render state says whether this one is shown (`#SHOWN`, set in LivingEntityRendererMixin).
 - **SpiritFishRenderer**: Tui and La: a box-model koi (body, head, tail with a fin that swings behind it, a dorsal fin and two side fins) swimming in a circle. The oasis fish are drawn normally, lit by the world.
 - **StatueRenderer**: The Avatar statues (decision 115): each statue block draws its Blender mesh (`models/mesh/statue_ .abm`, exported at a quarter of its size like the sanctuary doors) with its stone texture, standing on the block's lower half and looking towards the block's facing. While the statue is lit its glow mask (eyes, or Roku's gem) is drawn again on top with the emissive render type, fading in and out.
 - **SummonedMoonRenderer**: The moon Moon Call drags into the sky (decision 115), drawn the same for everyone in that world. It is meant to look wrong: it appears small and then swells over `swellTicks` until it looms enormous over the horizon, it slowly turns (the real moon never does), and it beats like a heart (`beatTicks`: a double throb, with a low heartbeat everyone in the world hears) while red cracks spread over it and its glow bleed...

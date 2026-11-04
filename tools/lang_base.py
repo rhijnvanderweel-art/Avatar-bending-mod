@@ -195,6 +195,40 @@ ABILITIES = [
     ("earth.earthen_moon", "Earthen Moon", "Avatar State (earth 4-8). For ten seconds you tear the ground up "
      "into a ball fifty blocks across high above you, sweeping up creatures with it, then hurl it where you look. "
      "Crushes, breaks armour and leaves a giant crater. Uses one of the state's three powers; needs the element's full potential."),
+    # elite mode (decision 119): the elite hotbars
+    ("water.elite_tide_bubble", "Tide Bubble", "Elite water. A ball of water closes round you and takes every blow (and "
+     "every push) until it is worn through. Any other ability makes it fall apart; let go of it and it bursts outwards, "
+     "hitting and soaking everyone round you."),
+    ("water.elite_ring_tide", "Ring Tide", "Elite water. A wave rises all round you and rolls outwards in every direction "
+     "at once, hitting, soaking and carrying away everyone it passes."),
+    ("water.elite_glacier_path", "Glacier Path", "Elite water. Stamp towards where you look: ice spikes burst out of the "
+     "ground in a line, taller the further it runs. When it reaches someone, a huge spike erupts under them: a heavy "
+     "blow, and they are frozen solid."),
+    ("water.elite_hailstorm", "Hailstorm", "Elite water. Raise your hands to the sky over where you look: it rains, and "
+     "you freeze the drops as they fall. For eight seconds ice spikes hail down on everyone under the cloud."),
+    ("air.elite_sky_lance", "Sky Lance", "Elite air. Point, and a beam of wind comes down out of the sky onto that spot, "
+     "hitting everyone there hard. Short cooldown."),
+    ("air.elite_hand_cannon", "Hand Cannon", "Elite air. Look at someone: you are behind them in a gust, your palm on "
+     "their back, and they cannot move. A small blast of enormous force goes out of your palm and through their chest. "
+     "Both of you see it as a cutscene and neither can be hurt by anyone else meanwhile. Huge damage through every "
+     "defence; afterwards you are burned out and slowed."),
+    ("air.elite_tempest_wall", "Tempest Wall", "Elite air. Hold to put your hands together and gather the wind, standing "
+     "steady; let go and a wall of wind 80 blocks wide roars 50 blocks ahead. Everyone in it is hurt every moment and "
+     "carried along, and can hardly get out."),
+    ("air.elite_undertow_strike", "Undertow Strike", "Elite air. Look at someone and rip them towards you with the wind, "
+     "very fast, then punch them with all of their own speed behind the blow. Both of you see it as a cutscene. "
+     "Heavy damage; afterwards you are burned out for a while."),
+    ("fire.elite_fire_geyser", "Fire Geyser", "Elite fire. Point at the ground: it cracks and glows, and a geyser of fire "
+     "roars out of it, burning and throwing up everyone standing there. Short cooldown."),
+    ("earth.elite_boulder_storm", "Boulder Storm", "Elite earth. Four boulders tear out of the ground round you instead of "
+     "one. Left click throws the one nearest your crosshair where you look; hold left click and all of them fly there."),
+    ("earth.elite_spike_field", "Earth Spikes", "Elite earth. A great spike of rock bursts out of the ground under "
+     "whoever you look at (or wherever you look), with smaller ones round it, throwing them into the air. Low cooldown."),
+    ("earth.elite_fair_duel", "Fair Duel", "Elite earth. You and whoever you look at are raised into the sky on a "
+     "platform of stone that only you two can stand on. A countdown, then you fight one on one, with your own hotbar: "
+     "nobody else can hurt either of you and nobody can leave. When one of you loses, the platform sinks back down."),
+    ("earth.elite_crushing_walls", "Crushing Walls", "Elite earth. Two walls of rock tear out of the ground in front of "
+     "you, one each side of where you look, and you clap them together: whoever stands between them is crushed."),
 ]
 for aid, name, desc in ABILITIES:
     L["ability.avatarbending." + aid] = name
@@ -265,6 +299,8 @@ for reason, text in [
         ("avatar_state_only", "%s only exists in the Avatar State."),
         ("avatar_power_spent", "The Avatar State has no power left for %s."),
         ("possessing", "You are in another body: press Puppet Master again to let go first."),
+        ("elite_only", "%s is only on the elite hotbar."),
+        ("duel_busy", "One of you is already in a duel."),
         ("not_on_water", "%s needs a lake, river or the sea under you."),
         ("small_water", "This water is too small for %s."),
         ("avatar.not_avatar", "Only the Avatar chooses slots."),
@@ -530,6 +566,10 @@ for key, text in [
         ("spiritworld_already", "You are already in the Spirit World"),
         ("spiritworld_not_in", "You are not in the Spirit World"),
         ("spiritworld_missing", "The Spirit World could not be opened (see the server log)"),
+        ("creative.elite.true", "%s is now in elite mode for as long as you like (no meter, no time limit, no cooldown; the elite key still goes in and out)"),
+        ("creative.elite.false", "%s is out of elite mode and its meter works normally again"),
+        ("creative.elite.ready", "%s can enter elite mode now (meter full, no cooldown)"),
+        ("creative.elite.no_element", "%s has no element with elite mode (the Avatar has none)"),
         ("creative.nostamina.true", "%s now bends without stamina"),
         ("creative.nostamina.false", "%s uses stamina again"),
         ("creative.nocooldowns.true", "%s now bends without cooldowns"),
@@ -730,6 +770,52 @@ L["screen.avatarbending.dialogue.farewell"] = "Thank you"
 L["screen.avatarbending.seismic.title"] = "Seismic Sense: whom you feel"
 L["screen.avatarbending.seismic.player"] = " (player)"
 L["key.avatarbending.seismic_menu"] = "Seismic sense: choose whom to show (while crouching)"
+L["key.avatarbending.elite_mode"] = "Elite mode (when ready)"
+
+# ------------------------------------------------------------------ elite mode (decision 119)
+L["hud.avatarbending.elite.title"] = "ELITE %s"
+L["hud.avatarbending.elite.ready"] = "ELITE [%s]"
+L["hud.avatarbending.elite.ready_banner"] = "Elite mode is ready! Press %s"
+for key, text in [
+        ("no_element", "Only waterbenders, airbenders, firebenders and earthbenders have elite mode."),
+        ("not_fighting", "Enter fighting mode first (R)."),
+        ("busy", "Not now."),
+        ("cooldown", "Elite mode is not ready again yet: about %s more minutes."),
+        ("not_ready", "Elite mode is not ready: deal more bending damage, fast."),
+        ("entered", "Elite %s!"),
+        ("duel.fight", "FIGHT!"),
+        ("duel.subtitle", "A fair duel: only the two of you"),
+        ("duel.won", "%s wins the duel"),
+        ("duel.draw", "The duel is over"),
+        ("duel.no_escape", "There is no way out of a duel."),
+]:
+    L["message.avatarbending." + (key if key.startswith("duel") else "elite." + key)] = text
+L["block.avatarbending.arena_stone"] = "Duel Stone"
+PHRASES = {
+    "water": ["The ocean answers me. I can feel every drop.", "Push and pull... the tide is mine now.",
+              "I feel the moon in my veins.", "Water is strongest when it is everywhere at once.",
+              "Like the ocean, I am calm and I am endless.", "Every wave I have ever bent was practice for this.",
+              "The water is singing. I finally hear it.", "Ice and wave, one breath, one body.",
+              "Tui and La, lend me your strength.", "I am the current. Nothing stands against the sea."],
+    "air": ["The wind lifts everything off my shoulders.", "I am as free as the sky above me.",
+            "Every breath is a storm waiting to happen.", "The air moves when I move. We are one.",
+            "Light as a feather, heavy as a hurricane.", "Let go of everything, and the wind becomes yours.",
+            "I can hear the sky breathing.", "Nothing holds me down any more.",
+            "The monks were right: the air never stops.", "Feel that? The whole sky just turned towards me."],
+    "fire": ["The fire in me is finally awake.", "I am not afraid of the flame. I am the flame.",
+             "Breath is life. Breath is fire.", "The sun itself burns behind my eyes.",
+             "Every spark I have ever made was leading to this.", "Fire is life, not only destruction... but today, it is both.",
+             "I can feel the heat of a thousand dragons.", "My spirit is a furnace. Let it burn.",
+             "Control, then power. Now I have both.", "The flames bow to me today."],
+    "earth": ["The earth is solid. So am I.", "I can feel every stone beneath my feet.",
+              "Neutral jing... and now, the earth moves for me.", "Rock does not break. Rock waits, and then it crushes.",
+              "I am the mountain. Try to move me.", "The ground speaks, and I am listening.",
+              "Stand firm, strike once, strike hard.", "Every boulder is mine to throw.",
+              "The earth remembers everything. Today it remembers me.", "Heavy, steady, unstoppable."],
+}
+for el, lines in PHRASES.items():
+    for k, text in enumerate(lines):
+        L[f"elite.avatarbending.{el}.phrase.{k}"] = text
 for key, text in [
         ("roku.teach_1", "So, the Avatar has come to my temple at last. I have waited a long time for the sun to set on you here."),
         ("roku.teach_2", "Fire is not only anger, and not only the sun. It is the breath of life, the warmth that every living thing carries."),

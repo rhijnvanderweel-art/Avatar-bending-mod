@@ -1,0 +1,220 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Crushing Walls: both arms swing out wide to the sides as the walls tear up ('rise' at 6), held, then clap together in front ('release' at 22) and the walls slam.",
+  "length": 32,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "rise": 6,
+    "release": 22
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -15,
+          0,
+          85
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -20,
+          0,
+          90
+        ]
+      },
+      {
+        "t": 22,
+        "rot": [
+          -90,
+          -35,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 26,
+        "rot": [
+          -88,
+          -32,
+          2
+        ]
+      },
+      {
+        "t": 32,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -15,
+          0,
+          -85
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -20,
+          0,
+          -90
+        ]
+      },
+      {
+        "t": 22,
+        "rot": [
+          -90,
+          35,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 26,
+        "rot": [
+          -88,
+          32,
+          -2
+        ]
+      },
+      {
+        "t": 32,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 22,
+        "rot": [
+          10,
+          0,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 32,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -12,
+          0,
+          14
+        ]
+      },
+      {
+        "t": 26,
+        "rot": [
+          -12,
+          0,
+          14
+        ]
+      },
+      {
+        "t": 32,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          10,
+          0,
+          -14
+        ]
+      },
+      {
+        "t": 26,
+        "rot": [
+          10,
+          0,
+          -14
+        ]
+      },
+      {
+        "t": 32,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

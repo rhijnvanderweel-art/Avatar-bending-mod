@@ -69,6 +69,47 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:raid.horn` | A Fire Nation war horn: a raid or a new wave begins (heard far away) | 1 | 1 ± 0.05 | synth `raid/horn` | implemented, not heard |
 | `avatarbending:raid.victory` | A Fire Nation raid is beaten | 0.9 | 1 ± 0.05 | vanilla `ui/toast/challenge_complete`, vanilla `random/levelup` | implemented, not heard |
 
+## Elite
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:elite.ready` | Elite mode (decision 119): elite mode is ready | 1 | 1 ± 0.05 | synth `elite/ready` | implemented, not heard |
+| `avatarbending:elite.leave` | Elite mode (decision 119): elite power fades | 1 | 1 ± 0.05 | synth `elite/leave` | implemented, not heard |
+| `avatarbending:elite.enter_water` | Elite mode (decision 119): water gathers | 1 | 1 ± 0.05 | synth `elite/enter_water` | implemented, not heard |
+| `avatarbending:elite.climax_water` | Elite mode (decision 119): water shatters | 1 | 1 ± 0.05 | synth `elite/climax_water` | implemented, not heard |
+| `avatarbending:elite.enter_air` | Elite mode (decision 119): wind strikes down | 1 | 1 ± 0.05 | synth `elite/enter_air` | implemented, not heard |
+| `avatarbending:elite.climax_air` | Elite mode (decision 119): wind stops dead | 1 | 1 ± 0.05 | synth `elite/climax_air` | implemented, not heard |
+| `avatarbending:elite.enter_fire` | Elite mode (decision 119): fire climbs | 1 | 1 ± 0.05 | synth `elite/enter_fire` | implemented, not heard |
+| `avatarbending:elite.climax_fire` | Elite mode (decision 119): fire swept away | 1 | 1 ± 0.05 | synth `elite/climax_fire` | implemented, not heard |
+| `avatarbending:elite.enter_earth` | Elite mode (decision 119): rock buries | 1 | 1 ± 0.05 | synth `elite/enter_earth` | implemented, not heard |
+| `avatarbending:elite.climax_earth` | Elite mode (decision 119): rock blasted apart | 1 | 1 ± 0.05 | synth `elite/climax_earth` | implemented, not heard |
+| `avatarbending:elite.bubble_form` | Elite mode (decision 119): water bubble forms | 1 | 1 ± 0.05 | synth `elite/bubble_form` | implemented, not heard |
+| `avatarbending:elite.bubble_pop` | Elite mode (decision 119): water bubble splashes | 1 | 1 ± 0.05 | synth `elite/bubble_pop` | implemented, not heard |
+| `avatarbending:elite.bubble_burst` | Elite mode (decision 119): water bubble bursts | 1 | 1 ± 0.05 | synth `elite/bubble_burst` | implemented, not heard |
+| `avatarbending:elite.ring_tide` | Elite mode (decision 119): ring of waves | 1 | 1 ± 0.05 | synth `elite/ring_tide` | implemented, not heard |
+| `avatarbending:elite.ice_crack` | Elite mode (decision 119): ice cracks up | 1 | 1 ± 0.05 | synth `elite/ice_crack` | implemented, not heard |
+| `avatarbending:elite.ice_spike_big` | Elite mode (decision 119): huge ice spike | 1 | 1 ± 0.05 | synth `elite/ice_spike_big` | implemented, not heard |
+| `avatarbending:elite.hailstorm` | Elite mode (decision 119): hailstorm breaks | 1 | 1 ± 0.05 | synth `elite/hailstorm` | implemented, not heard |
+| `avatarbending:elite.hail_loop` | Elite mode (decision 119): hail falls | 1 | 1 ± 0.05 | synth `elite/hail_loop` | implemented, not heard |
+| `avatarbending:elite.sky_lance` | Elite mode (decision 119): wind lance strikes | 1 | 1 ± 0.05 | synth `elite/sky_lance` | implemented, not heard |
+| `avatarbending:elite.gust_step` | Elite mode (decision 119): gust | 1 | 1 ± 0.05 | synth `elite/gust_step` | implemented, not heard |
+| `avatarbending:elite.hand_cannon` | Elite mode (decision 119): hand cannon blast | 1 | 1 ± 0.05 | synth `elite/hand_cannon` | implemented, not heard |
+| `avatarbending:elite.tempest_charge` | Elite mode (decision 119): wind gathers | 1 | 1 ± 0.05 | synth `elite/tempest_charge` | implemented, not heard |
+| `avatarbending:elite.tempest_wall` | Elite mode (decision 119): tempest roars | 1 | 1 ± 0.05 | synth `elite/tempest_wall` | implemented, not heard |
+| `avatarbending:elite.undertow_pull` | Elite mode (decision 119): pulled by the wind | 1 | 1 ± 0.05 | synth `elite/undertow_pull` | implemented, not heard |
+| `avatarbending:elite.undertow_punch` | Elite mode (decision 119): punch lands | 1 | 1 ± 0.05 | synth `elite/undertow_punch` | implemented, not heard |
+| `avatarbending:elite.geyser_rumble` | Elite mode (decision 119): ground glows | 1 | 1 ± 0.05 | synth `elite/geyser_rumble` | implemented, not heard |
+| `avatarbending:elite.geyser_erupt` | Elite mode (decision 119): fire geyser erupts | 1 | 1 ± 0.05 | synth `elite/geyser_erupt` | implemented, not heard |
+| `avatarbending:elite.boulders_rise` | Elite mode (decision 119): boulders rise | 1 | 1 ± 0.05 | synth `elite/boulders_rise` | implemented, not heard |
+| `avatarbending:elite.boulders_volley` | Elite mode (decision 119): boulders fly | 1 | 1 ± 0.05 | synth `elite/boulders_volley` | implemented, not heard |
+| `avatarbending:elite.spike_erupt` | Elite mode (decision 119): rock spike erupts | 1 | 1 ± 0.05 | synth `elite/spike_erupt` | implemented, not heard |
+| `avatarbending:elite.walls_rise` | Elite mode (decision 119): rock walls rise | 1 | 1 ± 0.05 | synth `elite/walls_rise` | implemented, not heard |
+| `avatarbending:elite.walls_slam` | Elite mode (decision 119): rock walls slam | 1 | 1 ± 0.05 | synth `elite/walls_slam` | implemented, not heard |
+| `avatarbending:elite.duel_rise` | Elite mode (decision 119): platform rises | 1 | 1 ± 0.05 | synth `elite/duel_rise` | implemented, not heard |
+| `avatarbending:elite.duel_count` | Elite mode (decision 119): countdown bell | 1 | 1 ± 0.05 | synth `elite/duel_count` | implemented, not heard |
+| `avatarbending:elite.duel_fight` | Elite mode (decision 119): gong: fight! | 1 | 1 ± 0.05 | synth `elite/duel_fight` | implemented, not heard |
+| `avatarbending:elite.duel_lower` | Elite mode (decision 119): platform sinks | 1 | 1 ± 0.05 | synth `elite/duel_lower` | implemented, not heard |
+
 ## Spirit
 
 | Id | Trigger | Volume | Pitch | Source | Status |

@@ -1666,6 +1666,114 @@ def oasis_seal_close():
     return s.fade(s.reverb(s.mix((shimmer, 0.8, 0), (tones, 0.6, 0), (thud, 0.8, 1.5)), wet=0.45, tail=1.0))
 
 
+# ---------------------------------------------------------------- elite mode (decision 119)
+
+def _boom(dur, f0=70, f1=30, cut=160):
+    return s.mix((s.osc(dur, f0, f1, "sine") * s.env_exp(dur, 0.002, dur * 0.35), 1.0, 0),
+                 (s.lowpass(s.brown(dur), cut, order=4) * s.env_exp(dur, 0.002, dur * 0.4), 0.9, 0))
+
+
+def _crack(dur=0.25, lo=1500, hi=7000):
+    return s.bandpass(s.white(dur), lo, hi) * s.env_exp(dur, 0.001, dur * 0.25)
+
+
+def _rumble(dur, cut=120, peak=0.5):
+    return s.lowpass(s.brown(dur), cut, order=4) * s.env_swell(dur, peak, 1.3)
+
+
+ELITE_SOUNDS = {
+    "elite/ready": ("A rising run of bright bells: elite mode is ready", lambda: s.fade(s.reverb(s.mix(
+        *[(bell(1.6, f, 0.6), 0.45, k * 0.09) for k, f in enumerate((523.25, 659.25, 783.99, 1046.5, 1318.5))],
+        (whoosh(1.2, 600, 5000, peak=0.6) * 0.5, 0.6, 0)), wet=0.45, tail=1.2))),
+    "elite/leave": ("The elite power lets go: a falling whoosh and a soft falling chord", lambda: s.fade(s.reverb(s.mix(
+        (whoosh(1.4, 4000, 400, peak=0.3), 0.7, 0), (bell(1.6, 659.25, 0.8), 0.3, 0.1), (bell(1.6, 440.0, 0.9), 0.3, 0.3)),
+        wet=0.4, tail=1.0))),
+    "elite/enter_water": ("Elite water entry: drops of water gathering out of the air, swirling faster", lambda: s.fade(s.reverb(s.mix(
+        (wind_bed(2.6, 300, 2400, 2.0, 0.6) * s.env_swell(2.6, 0.85, 1.4) * 0.5, 0.6, 0),
+        *[(bell(0.25, 900 + 140 * k, 0.05) * 0.25, 0.4, 0.15 + k * 0.17) for k in range(12)]), wet=0.4, tail=0.8))),
+    "elite/climax_water": ("Elite water entry: the stamp, and every drop shatters in a burst of spray", lambda: s.fade(s.reverb(s.mix(
+        (_boom(0.8), 0.9, 0), (s.lowpass(s.white(1.2), 3000) * s.env_exp(1.2, 0.005, 0.35), 0.8, 0.01),
+        *[(bell(0.3, f, 0.06) * 0.3, 0.4, 0.05 + 0.04 * k) for k, f in enumerate((1400, 1800, 1200, 2100, 1600))]), wet=0.35, tail=0.9))),
+    "elite/enter_air": ("Elite air entry: a beam of wind strikes down from the sky and roars on", lambda: s.fade(s.reverb(s.mix(
+        (whoosh(0.7, 5000, 600, peak=0.2), 0.8, 0), (wind_bed(2.6, 200, 3500, 4.0, 0.3) * s.env_adsr(2.6, 0.3, 0.2, 0.9, 0.05), 0.8, 0.2),
+        (_rumble(2.6, 90, 0.4), 0.6, 0.2)), wet=0.3, tail=0.4))),
+    "elite/climax_air": ("Elite air entry: the stamp stops the wind dead", lambda: s.fade(s.reverb(s.mix(
+        (_boom(0.7, 90, 35), 1.0, 0), (whoosh(0.5, 2500, 300, peak=0.1) * 0.5, 0.6, 0)), wet=0.3, tail=0.8))),
+    "elite/enter_fire": ("Elite fire entry: fire catches at the feet and climbs into a roaring column", lambda: s.fade(s.reverb(s.mix(
+        (flame_bed(3.0, 120, 1400, 70.0) * s.env_swell(3.0, 0.85, 1.6), 0.9, 0), (_rumble(3.0, 140, 0.8), 0.6, 0)), wet=0.3, tail=0.6))),
+    "elite/climax_fire": ("Elite fire entry: the arms sweep the fire away in a whoosh of flame", lambda: s.fade(s.reverb(s.mix(
+        (whoosh(0.9, 300, 3000, peak=0.25), 0.9, 0), (flame_bed(0.9, 200, 2000, 120.0) * s.env_exp(0.9, 0.01, 0.3), 0.7, 0),
+        (_boom(0.6, 80, 40), 0.6, 0)), wet=0.35, tail=0.8))),
+    "elite/enter_earth": ("Elite earth entry: spikes of rock grind up round the bender, boulders crash down on them", lambda: s.fade(s.reverb(s.mix(
+        (_rumble(4.0, 110, 0.4), 1.0, 0), (s.bandpass(s.brown(1.4), 150, 900) * s.env_swell(1.4, 0.4, 1.2) * 0.6, 0.8, 0.1),
+        *[(_boom(0.5, 75, 40, 220) * 0.6, 0.6, 1.6 + 0.18 * k) for k in range(9)]), wet=0.3, tail=0.6))),
+    "elite/climax_earth": ("Elite earth entry: the whole mound of rock is blasted apart", lambda: s.fade(s.reverb(s.mix(
+        (_boom(1.4, 60, 25, 200), 1.0, 0), (s.crackle(1.4, 160, 0.003) * s.env_exp(1.4, 0.005, 0.5) * 0.7, 0.8, 0.02),
+        *[(_crack(0.15, 800, 4000), 0.5, 0.05 * k) for k in range(8)]), wet=0.35, tail=1.0))),
+    "elite/bubble_form": ("Tide Bubble: water swells up round the bender and closes", lambda: s.fade(s.reverb(s.mix(
+        (s.sweep_bandpass(s.white(1.2), 300, 1600, q=2.0) * s.env_swell(1.2, 0.6, 1.4), 0.7, 0), (_rumble(1.2, 160, 0.6), 0.5, 0)),
+        wet=0.35, tail=0.6))),
+    "elite/bubble_pop": ("Tide Bubble falls apart in a splash", lambda: s.fade(s.reverb(s.mix(
+        (s.lowpass(s.white(0.7), 2500) * s.env_exp(0.7, 0.003, 0.2), 0.8, 0), (bell(0.3, 1300, 0.05) * 0.3, 0.4, 0.02)), wet=0.3, tail=0.5))),
+    "elite/bubble_burst": ("Tide Bubble bursts outwards with a heavy splash", lambda: s.fade(s.reverb(s.mix(
+        (_boom(0.9, 85, 35), 0.9, 0), (s.lowpass(s.white(1.4), 3200) * s.env_exp(1.4, 0.005, 0.45), 0.9, 0.01)), wet=0.35, tail=0.9))),
+    "elite/ring_tide": ("Ring Tide: a wave rises all round and rolls away", lambda: s.fade(s.reverb(s.mix(
+        (s.sweep_bandpass(s.pink(2.0), 200, 1200, q=1.2) * s.env_swell(2.0, 0.35, 1.3), 0.9, 0), (_rumble(2.0, 120, 0.3), 0.6, 0)),
+        wet=0.35, tail=0.8))),
+    "elite/ice_crack": ("Glacier Path: an ice spike cracks out of the ground", lambda: s.fade(s.reverb(s.mix(
+        (_crack(0.2), 0.9, 0), (bell(0.4, 1900, 0.08) * 0.25, 0.4, 0.01)), wet=0.25, tail=0.4))),
+    "elite/ice_spike_big": ("Glacier Path: a huge ice spike erupts", lambda: s.fade(s.reverb(s.mix(
+        (_boom(0.9, 70, 30), 0.9, 0), *[(_crack(0.25, 1200, 6000), 0.6, 0.03 * k) for k in range(5)],
+        (bell(1.2, 1046.5, 0.4) * 0.3, 0.4, 0.05)), wet=0.35, tail=0.9))),
+    "elite/hailstorm": ("Hailstorm: thunder rolls and the rain begins, turning to ice", lambda: s.fade(s.reverb(s.mix(
+        (_boom(1.8, 55, 30, 140), 0.8, 0), (s.lowpass(s.white(2.4), 5000) * s.env_swell(2.4, 0.7, 1.5) * 0.5, 0.7, 0.3)), wet=0.45, tail=1.2))),
+    "elite/hail_loop": ("Hailstorm: ice spikes pattering and cracking down", lambda: s.fade(s.mix(
+        *[(_crack(0.06, 2000, 8000), 0.4, k * 0.05) for k in range(28)], (s.lowpass(s.white(1.6), 4000) * 0.15, 0.5, 0)))),
+    "elite/sky_lance": ("Sky Lance: a whistle from high above and a thunderclap of wind", lambda: s.fade(s.reverb(s.mix(
+        (s.osc(0.5, 2400, 600, "sine") * s.env_swell(0.5, 0.7, 2.0) * 0.25, 0.5, 0), (_boom(1.0, 95, 35), 1.0, 0.35),
+        (whoosh(0.8, 3000, 400, peak=0.1), 0.7, 0.35)), wet=0.35, tail=0.9))),
+    "elite/gust_step": ("Hand Cannon: the bender is behind the target in a gust", lambda: s.fade(whoosh(0.45, 600, 4000, peak=0.5))),
+    "elite/hand_cannon": ("Hand Cannon: a small blast of enormous force, through the target and out of its chest", lambda: s.fade(s.reverb(s.mix(
+        (_crack(0.12, 2000, 9000), 1.0, 0), (_boom(1.2, 110, 30, 220), 1.0, 0), (whoosh(1.2, 4500, 300, peak=0.08), 0.8, 0.02)),
+        wet=0.4, tail=1.2))),
+    "elite/tempest_charge": ("Tempest Wall: the wind gathers into the bender's hands", lambda: s.fade(s.reverb(s.mix(
+        (s.sweep_bandpass(s.pink(2.0), 200, 2500, q=1.5) * s.env_swell(2.0, 0.95, 1.4), 0.8, 0)), wet=0.3, tail=0.4))),
+    "elite/tempest_wall": ("Tempest Wall: an enormous wall of wind roars out", lambda: s.fade(s.reverb(s.mix(
+        (_boom(1.0, 70, 30), 0.9, 0), (wind_bed(3.2, 150, 2800, 3.0, 0.3) * s.env_adsr(3.2, 0.1, 0.3, 0.85, 0.8), 1.0, 0),
+        (_rumble(3.2, 90, 0.3), 0.7, 0)), wet=0.35, tail=0.9))),
+    "elite/undertow_pull": ("Undertow Strike: the target is ripped towards the bender", lambda: s.fade(s.reverb(s.mix(
+        (s.sweep_bandpass(s.white(0.7), 300, 5000, q=2.5) * s.env_swell(0.7, 0.85, 2.0), 0.9, 0)), wet=0.3, tail=0.4))),
+    "elite/undertow_punch": ("Undertow Strike: the punch lands with all the speed behind it", lambda: s.fade(s.reverb(s.mix(
+        (_crack(0.1, 1500, 8000), 0.9, 0), (_boom(1.0, 100, 32, 200), 1.0, 0), (whoosh(0.8, 2500, 300, peak=0.1), 0.6, 0.02)),
+        wet=0.35, tail=1.0))),
+    "elite/geyser_rumble": ("Fire Geyser: the ground cracks, glows and hisses", lambda: s.fade(s.reverb(s.mix(
+        (_rumble(0.8, 130, 0.7), 0.9, 0), (s.highpass(s.white(0.8), 3000) * s.env_swell(0.8, 0.8, 1.5) * 0.3, 0.5, 0)), wet=0.3, tail=0.3))),
+    "elite/geyser_erupt": ("Fire Geyser: a column of fire roars out of the ground", lambda: s.fade(s.reverb(s.mix(
+        (_boom(0.8, 75, 35), 0.9, 0), (flame_bed(2.4, 150, 1800, 110.0) * s.env_adsr(2.4, 0.05, 0.3, 0.8, 0.8), 1.0, 0)), wet=0.3, tail=0.7))),
+    "elite/boulders_rise": ("Boulder Storm: four boulders tear out of the ground", lambda: s.fade(s.reverb(s.mix(
+        *[(_boom(0.45, 80, 45, 260) * 0.7, 0.7, 0.07 * k) for k in range(4)],
+        (s.bandpass(s.brown(1.0), 120, 700) * s.env_swell(1.0, 0.3, 1.2) * 0.6, 0.7, 0)), wet=0.3, tail=0.6))),
+    "elite/boulders_volley": ("Boulder Storm: every boulder flies at once", lambda: s.fade(s.mix(
+        *[(whoosh(0.6, 300, 1800, peak=0.4) * 0.6, 0.7, 0.05 * k) for k in range(4)]))),
+    "elite/spike_erupt": ("Earth Spikes: a great spike of rock bursts out of the ground", lambda: s.fade(s.reverb(s.mix(
+        (_boom(0.8, 80, 35, 240), 1.0, 0), *[(_crack(0.18, 500, 3000), 0.5, 0.02 * k) for k in range(4)]), wet=0.3, tail=0.7))),
+    "elite/walls_rise": ("Crushing Walls: two walls of rock grind up out of the ground", lambda: s.fade(s.reverb(s.mix(
+        (s.bandpass(s.brown(1.4), 90, 600) * s.env_swell(1.4, 0.6, 1.2), 1.0, 0), (_rumble(1.4, 100, 0.5), 0.8, 0)), wet=0.3, tail=0.5))),
+    "elite/walls_slam": ("Crushing Walls: the walls slam together", lambda: s.fade(s.reverb(s.mix(
+        (_crack(0.15, 600, 5000), 0.8, 0), (_boom(1.6, 65, 25, 220), 1.0, 0), (s.crackle(1.2, 120, 0.004) * s.env_exp(1.2, 0.01, 0.4) * 0.6, 0.7, 0.03)),
+        wet=0.4, tail=1.2))),
+    "elite/duel_rise": ("Fair Duel: a great platform of stone rumbles up into the sky", lambda: s.fade(s.reverb(s.mix(
+        (_rumble(3.2, 100, 0.5), 1.0, 0), (s.bandpass(s.brown(3.2), 120, 600) * s.env_swell(3.2, 0.5, 1.2) * 0.5, 0.7, 0)), wet=0.35, tail=0.6))),
+    "elite/duel_count": ("Fair Duel: a deep bell counts down", lambda: s.fade(s.reverb(bell(1.4, 220.0, 0.8) * 0.8, wet=0.4, tail=0.8))),
+    "elite/duel_fight": ("Fair Duel: a gong: fight!", lambda: s.fade(s.reverb(s.mix(
+        (bell(2.6, 146.8, 1.6), 0.8, 0), (bell(2.6, 220.0, 1.4), 0.5, 0), (_boom(0.8, 70, 40), 0.6, 0)), wet=0.45, tail=1.4))),
+    "elite/duel_lower": ("Fair Duel: the platform sinks back to the ground", lambda: s.fade(s.reverb(s.mix(
+        (_rumble(3.0, 90, 0.6), 1.0, 0), (s.osc(3.0, 70, 45, "sine") * s.env_swell(3.0, 0.5, 1.2) * 0.4, 0.6, 0)), wet=0.35, tail=0.6))),
+}
+for _name, (_desc, _fn) in ELITE_SOUNDS.items():
+    sound(_name, "Elite", _desc)(_fn)
+
+
 @sound("spirit/avatar_appear", "Spirit", "A past Avatar's spirit appears: a shimmering bell swell")
 def spirit_avatar_appear():
     dur = 2.4

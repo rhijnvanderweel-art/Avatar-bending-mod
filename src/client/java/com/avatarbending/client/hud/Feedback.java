@@ -87,7 +87,7 @@ public final class Feedback {
 	public static void onCooldownsChanged(Set<String> active) {
 		if (ClientState.fighting) {
 			for (String id : lastCooldowns) {
-				if (!active.contains(id) && !id.equals(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER)) {
+				if (!active.contains(id) && !id.equals(com.avatarbending.net.ServerNetworking.AVATAR_STATE_TIMER) && !id.startsWith("elite.")) {
 					ClientSounds.ui("status.cooldown_ready");
 					break;
 				}

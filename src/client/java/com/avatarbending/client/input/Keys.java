@@ -28,6 +28,8 @@ public final class Keys {
 	public static KeyMapping SKILL_TREE;
 	public static KeyMapping CHOOSE_ELEMENT;
 	public static KeyMapping SEISMIC_MENU;
+	/** Decision 119: into elite mode once it is ready, and out of it. */
+	public static KeyMapping ELITE;
 	/** The fighting keys by binding id ({@link KeyBindings}), in Controls order. */
 	private static final Map<String, KeyMapping> FIGHTING = new LinkedHashMap<>();
 	private static boolean migrated;
@@ -41,6 +43,7 @@ public final class Keys {
 		CHOOSE_ELEMENT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.choose_element", InputConstants.KEY_G, CATEGORY));
 		// decision 115: crouch and press it to choose who earth's seismic sense shows
 		SEISMIC_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.seismic_menu", InputConstants.KEY_UP, CATEGORY));
+		ELITE = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.elite_mode", InputConstants.KEY_V, CATEGORY));
 		int order = 10;
 		for (String binding : KeyBindings.FIGHTING_ORDER) {
 			InputConstants.Key key = FightingInput.key(KeyBindings.defaultKey(binding));

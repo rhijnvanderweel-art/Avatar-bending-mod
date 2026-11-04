@@ -15,6 +15,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png` | 32x32 symbol of air.air_scooter (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_hand_cannon.png` | 32x32 symbol of air.elite_hand_cannon (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_sky_lance.png` | 32x32 symbol of air.elite_sky_lance (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_tempest_wall.png` | 32x32 symbol of air.elite_tempest_wall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_undertow_strike.png` | 32x32 symbol of air.elite_undertow_strike (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png` | 32x32 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png` | 32x32 symbol of air.gale_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 32x32 symbol of air.gust (hotbar, skill tree, info panel, toast) |
@@ -38,6 +42,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png` | 32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_boulder_storm.png` | 32x32 symbol of earth.elite_boulder_storm (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_crushing_walls.png` | 32x32 symbol of earth.elite_crushing_walls (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_fair_duel.png` | 32x32 symbol of earth.elite_fair_duel (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_spike_field.png` | 32x32 symbol of earth.elite_spike_field (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png` | 32x32 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast) |
@@ -47,6 +55,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png` | 32x32 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png` | 32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/elite_fire_geyser.png` | 32x32 symbol of fire.elite_fire_geyser (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast) |
@@ -63,6 +72,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png` | 32x32 night-blue full-moon symbol of water.crashing_wave |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 32x32 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png` | 32x32 night-blue full-moon symbol of water.deep_freeze |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_glacier_path.png` | 32x32 symbol of water.elite_glacier_path (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_hailstorm.png` | 32x32 symbol of water.elite_hailstorm (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_ring_tide.png` | 32x32 symbol of water.elite_ring_tide (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_tide_bubble.png` | 32x32 symbol of water.elite_tide_bubble (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png` | 32x32 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png` | 32x32 night-blue full-moon symbol of water.frost_barrage |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 32x32 symbol of water.icefall (hotbar, skill tree, info panel, toast) |
@@ -152,6 +165,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg` | A locked chest tried: wood knocks and an iron padlock rattles |
 | `src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg` | A key turns with two clicks, the padlock clunks open and drops, the lid creaks |
 | `src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg` | Noon light in the Fire Temple: a soft, warm shimmer of high bells |
+| `src/main/resources/assets/avatarbending/textures/block/arena_stone.png` | 16x16 duel stone: the Fair Duel's platform, dark carved stone with a ring |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png` | 16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element) |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png` | 16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png` | 16x16 Hama's locked chest, sides and back, with a ring handle |
@@ -252,6 +266,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png` | 128x128 full moon disc with seas, craters and rays (Moon Call) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
+| `src/main/resources/assets/avatarbending/textures/entity/white.png` | 16x16 plain white: the bender and target in silhouette impact frames |
 | `src/main/resources/assets/avatarbending/textures/misc/sun_beam.png` | 16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically) |
 
 ### Element symbols
@@ -268,6 +283,47 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire_small.png` | 16x16 fire element symbol (HUD badge, avatar skill tree nodes) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png` | 32x32 water element symbol (element selection, skill tree header) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water_small.png` | 16x16 water element symbol (HUD badge, avatar skill tree nodes) |
+
+### Elite
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/elite/boulders_rise.ogg` | Boulder Storm: four boulders tear out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/boulders_volley.ogg` | Boulder Storm: every boulder flies at once |
+| `src/main/resources/assets/avatarbending/sounds/elite/bubble_burst.ogg` | Tide Bubble bursts outwards with a heavy splash |
+| `src/main/resources/assets/avatarbending/sounds/elite/bubble_form.ogg` | Tide Bubble: water swells up round the bender and closes |
+| `src/main/resources/assets/avatarbending/sounds/elite/bubble_pop.ogg` | Tide Bubble falls apart in a splash |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_air.ogg` | Elite air entry: the stamp stops the wind dead |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_earth.ogg` | Elite earth entry: the whole mound of rock is blasted apart |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_fire.ogg` | Elite fire entry: the arms sweep the fire away in a whoosh of flame |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_water.ogg` | Elite water entry: the stamp, and every drop shatters in a burst of spray |
+| `src/main/resources/assets/avatarbending/sounds/elite/duel_count.ogg` | Fair Duel: a deep bell counts down |
+| `src/main/resources/assets/avatarbending/sounds/elite/duel_fight.ogg` | Fair Duel: a gong: fight! |
+| `src/main/resources/assets/avatarbending/sounds/elite/duel_lower.ogg` | Fair Duel: the platform sinks back to the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/duel_rise.ogg` | Fair Duel: a great platform of stone rumbles up into the sky |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_air.ogg` | Elite air entry: a beam of wind strikes down from the sky and roars on |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_earth.ogg` | Elite earth entry: spikes of rock grind up round the bender, boulders crash down on them |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_fire.ogg` | Elite fire entry: fire catches at the feet and climbs into a roaring column |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_water.ogg` | Elite water entry: drops of water gathering out of the air, swirling faster |
+| `src/main/resources/assets/avatarbending/sounds/elite/geyser_erupt.ogg` | Fire Geyser: a column of fire roars out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/geyser_rumble.ogg` | Fire Geyser: the ground cracks, glows and hisses |
+| `src/main/resources/assets/avatarbending/sounds/elite/gust_step.ogg` | Hand Cannon: the bender is behind the target in a gust |
+| `src/main/resources/assets/avatarbending/sounds/elite/hail_loop.ogg` | Hailstorm: ice spikes pattering and cracking down |
+| `src/main/resources/assets/avatarbending/sounds/elite/hailstorm.ogg` | Hailstorm: thunder rolls and the rain begins, turning to ice |
+| `src/main/resources/assets/avatarbending/sounds/elite/hand_cannon.ogg` | Hand Cannon: a small blast of enormous force, through the target and out of its chest |
+| `src/main/resources/assets/avatarbending/sounds/elite/ice_crack.ogg` | Glacier Path: an ice spike cracks out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/ice_spike_big.ogg` | Glacier Path: a huge ice spike erupts |
+| `src/main/resources/assets/avatarbending/sounds/elite/leave.ogg` | The elite power lets go: a falling whoosh and a soft falling chord |
+| `src/main/resources/assets/avatarbending/sounds/elite/ready.ogg` | A rising run of bright bells: elite mode is ready |
+| `src/main/resources/assets/avatarbending/sounds/elite/ring_tide.ogg` | Ring Tide: a wave rises all round and rolls away |
+| `src/main/resources/assets/avatarbending/sounds/elite/sky_lance.ogg` | Sky Lance: a whistle from high above and a thunderclap of wind |
+| `src/main/resources/assets/avatarbending/sounds/elite/spike_erupt.ogg` | Earth Spikes: a great spike of rock bursts out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/tempest_charge.ogg` | Tempest Wall: the wind gathers into the bender's hands |
+| `src/main/resources/assets/avatarbending/sounds/elite/tempest_wall.ogg` | Tempest Wall: an enormous wall of wind roars out |
+| `src/main/resources/assets/avatarbending/sounds/elite/undertow_pull.ogg` | Undertow Strike: the target is ripped towards the bender |
+| `src/main/resources/assets/avatarbending/sounds/elite/undertow_punch.ogg` | Undertow Strike: the punch lands with all the speed behind it |
+| `src/main/resources/assets/avatarbending/sounds/elite/walls_rise.ogg` | Crushing Walls: two walls of rock grind up out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/walls_slam.ogg` | Crushing Walls: the walls slam together |
 
 ### Entities
 

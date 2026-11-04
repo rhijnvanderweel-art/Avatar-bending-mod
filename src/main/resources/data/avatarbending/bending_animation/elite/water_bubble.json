@@ -1,0 +1,82 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Tide Bubble: both hands sweep round and out, drawing the water closed round the body.",
+  "length": 14,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 6
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -80,
+          30,
+          50
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -50,
+          10,
+          70
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -20,
+          0,
+          30
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -80,
+          -30,
+          -50
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -50,
+          -10,
+          -70
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -20,
+          0,
+          -30
+        ]
+      }
+    ]
+  }
+}

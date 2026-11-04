@@ -1716,6 +1716,200 @@ def render(ability_id: str, theme: str | None = None) -> Image.Image:
     return ic.finish()
 
 
+# ------------------------------------------------------------------------------------------------ elite mode (decision 119)
+
+def elite_mark(ic):
+    """The elite star: a gold four-pointed spark in the top right corner of every elite symbol."""
+    with ic.obj(glow=("#ffe07a", 1.6, 0.6)) as o:
+        star = m_poly([(26.5, 1.5), (27.6, 4.4), (30.5, 5.5), (27.6, 6.6), (26.5, 9.5), (25.4, 6.6), (22.5, 5.5), (25.4, 4.4)])
+        o.paint(star, "gold", 1 - sh_lin(26.5, 1.5, 26.5, 9.5) * 0.6, 1, -1)
+    sparkle(ic, 26, 5, "white")
+
+
+@glyph("water.elite_tide_bubble")
+def _(ic):
+    # the bender inside a ball of water that throws an arrow back
+    with ic.obj(glow=("#8fd0ff", 1.8, 0.45)) as o:
+        o.paint(m_ring(15, 16.5, 9.5, 12.2), "water", np.clip((np.hypot(X - 15, Y - 16.5) - 9.5) / 2.7, 0, 1), 0, -1)
+        o.tone(m_ring(15, 16.5, 10.8, 11.6) & (X < 12) & (Y < 13), "water", 4)
+    with ic.obj(outline=False, bevel=False) as o:
+        o.paint(m_disc(15, 16.5, 9.4), "water", 0.6, 1, 2, alpha=0.35)
+    figure(ic, 15.0, 9.5, "stance", s=0.8)
+    hostile_arrow(ic, (30.5, 25.5), (26.0, 23.0))
+    blob(ic, [(4, 6), (27, 27), (3, 26)], "foam", 1, size=1)
+    elite_mark(ic)
+
+
+@glyph("water.elite_ring_tide")
+def _(ic):
+    # waves rolling out in rings from the bender in the middle
+    for rx, ry, w in ((13.5, 5.5, 2.2), (9.0, 3.6, 1.8)):
+        with ic.obj(glow=("#8fd0ff", 1.2, 0.35)) as o:
+            ring = m_ell(16, 22, rx, ry) & ~m_ell(16, 22, rx - w, ry - w * 0.55)
+            o.paint(ring, "water", sh_lin(16, 22 + ry, 16, 22 - ry), 0, -1)
+            o.tone(ring & (Y < 22 - ry * 0.4), "foam", 2)
+    figure(ic, 16.0, 7.0, "push", s=0.8)
+    blob(ic, [(3, 18), (29, 18), (6, 26), (26, 27)], "foam", 1, size=1)
+    elite_mark(ic)
+
+
+@glyph("water.elite_glacier_path")
+def _(ic):
+    # a line of ice spikes, taller and taller, ending in a huge one
+    with ic.obj() as o:
+        o.paint(m_rect(1, 26, 30, 29), "ice", sh_lin(16, 29, 16, 26), 0, 2)
+    for k, (cx, h, w) in enumerate(((4.0, 4.0, 3.0), (8.5, 6.0, 3.6), (13.5, 8.5, 4.2), (19.0, 11.0, 4.8), (25.5, 20.5, 8.5))):
+        spike = m_poly([(cx - w / 2, 26), (cx + w / 2, 26), (cx + 0.4, 26 - h)])
+        with ic.obj(glow=("#bff0ff", 1.2 + 0.2 * k, 0.35)) as o:
+            o.paint(spike, "ice", 0.4, 1, 2)
+            o.paint(spike & (X < cx), "ice", 1 - sh_lin(cx, 26 - h, cx, 26) * 0.4, 2, -1)
+    blob(ic, [(22, 8), (29, 10), (24, 4)], "ice", 3, size=1)
+    sparkle(ic, 25, 9, "white", big=True)
+    elite_mark(ic)
+
+
+@glyph("water.elite_hailstorm")
+def _(ic):
+    # a dark cloud raining ice spikes
+    with ic.obj(glow=("#b6c4e6", 1.0, 0.3)) as o:
+        cloud = m_ell(10, 8, 7, 4) | m_ell(18, 6.5, 7.5, 5) | m_ell(23, 9, 6, 3.6)
+        o.paint(cloud, "cloud", sh_lin(16, 13, 16, 2), 0, -1)
+    for cx, top in ((7, 14), (13, 17), (19, 14.5), (25, 17.5), (10, 22), (22, 23)):
+        spike = m_poly([(cx - 1.3, top), (cx + 1.3, top), (cx, top + 5.5)])
+        with ic.obj(glow=("#bff0ff", 1.0, 0.3)) as o:
+            o.paint(spike, "ice", 0.6, 1, -1)
+        streak(ic, [(cx, top - 3), (cx, top - 0.5)], 0.8, 0.8, "ice", 2, 3, a0=0.1)
+    with ic.obj() as o:
+        o.paint(m_rect(1, 28, 30, 30), "ice", 0.4, 0, 2)
+    elite_mark(ic)
+
+
+@glyph("air.elite_sky_lance")
+def _(ic):
+    # a beam of wind out of the sky onto the ground, a ring where it strikes
+    with ic.obj(glow=("#fff0c0", 2.4, 0.5)) as o:
+        beam = m_rect(12, 0, 19, 24)
+        o.paint(beam, "wind", 1 - np.abs(X - 15.5) / 4.2, 1, -1)
+    with ic.obj(glow=("#fff0c0", 1.4, 0.4)) as o:
+        o.paint(m_ell(15.5, 25, 11, 3.0) & ~m_ell(15.5, 25, 8.4, 1.8), "wind", 0.7, 1, -1)
+    for x in (6, 25):
+        streak(ic, [(15.5, 25), (x, 21)], 1.2, 0.6, "wind", 1, 3, a0=0.3)
+    sparkle(ic, 15, 24, "white", big=True)
+    elite_mark(ic)
+
+
+@glyph("air.elite_hand_cannon")
+def _(ic):
+    # the bender's palm on the target's back, the wind bursting out of the target's chest
+    figure(ic, 8.0, 8.0, "push", s=0.95)
+    figure(ic, 16.5, 8.0, "stance", s=0.95, cloth="hostile", hair=True)
+    cx, cy = 21.0, 15.0
+    for a in range(-40, 41, 20):
+        r = math.radians(a)
+        streak(ic, [(cx, cy), (cx + 9 * math.cos(r), cy + 9 * math.sin(r))], 1.8, 0.5, "wind", 1, -1, a0=0.6, glow=("#fff0c0", 1.4, 0.4))
+    sparkle(ic, 20, 15, "white", big=True)
+    elite_mark(ic)
+
+
+@glyph("air.elite_tempest_wall")
+def _(ic):
+    # both hands thrust forward and a vast fan of wind roaring away
+    for k in range(6):
+        y = 6 + k * 4.2
+        streak(ic, [(10, 15.5 + (y - 15.5) * 0.15), (30, y)], 1.0 + 0.5 * (k % 2), 2.4, "wind", 1, -1, a0=0.5, glow=("#fff0c0", 1.0, 0.3))
+    figure(ic, 6.0, 8.0, "push", s=0.9)
+    elite_mark(ic)
+
+
+@glyph("air.elite_undertow_strike")
+def _(ic):
+    # the target ripped in on the wind, straight into the bender's fist
+    for y in (11, 15, 19):
+        streak(ic, [(30, y), (17, 15)], 1.0, 0.6, "wind", 1, 3, a0=0.2)
+    figure(ic, 18.5, 8.5, "stance", s=0.8, cloth="hostile", flip=True)
+    figure(ic, 7.0, 7.5, "push", s=0.95)
+    with ic.obj(glow=("#ffffff", 1.8, 0.6)) as o:
+        burst = m_poly([(13, 11), (14.5, 14), (18, 14.5), (14.8, 16.2), (15.5, 19.5), (13, 17), (10.5, 19), (11.4, 15.8), (8.5, 14), (11.8, 13.8)])
+        o.paint(burst, "wind", 0.9, 2, -1)
+    elite_mark(ic)
+
+
+@glyph("fire.elite_fire_geyser")
+def _(ic):
+    # a crack in the ground and a column of fire roaring out of it
+    with ic.obj() as o:
+        o.paint(m_rect(1, 25, 30, 29), "char", sh_lin(16, 29, 16, 25), 0, -1)
+        o.tone(m_line([(10, 26), (13, 27), (16, 25.5), (19, 27.5), (22, 26)], 1.0), "gold", 2)
+    prof = (lambda t: 3.0 + 4.0 * t)
+    m, _s = stroke([(16, 25), (15, 18), (17, 11), (16, 3)], prof)
+    with ic.obj(glow=("#ffb040", 2.4, 0.55)) as o:
+        o.paint(m, "flame", 1 - sh_lin(16, 3, 16, 25) * 0.8, 0, -1)
+        o.tone(m & m_line([(16, 24), (15.4, 16), (16.4, 8)], 1.2), "flame", 4)
+    blob(ic, [(9, 9), (23, 7), (25, 14), (7, 16)], "flame", 3, size=1)
+    elite_mark(ic)
+
+
+@glyph("earth.elite_boulder_storm")
+def _(ic):
+    # four boulders hanging round the bender, ready to fly
+    figure(ic, 16.0, 11.0, "up", s=0.75)
+    for k, (cx, cy, r) in enumerate(((6.5, 8.5, 4.2), (25.0, 9.5, 4.0), (7.5, 21.0, 4.0), (24.5, 22.0, 4.2))):
+        boulder(ic, cx, cy, r, "rock", seed=11 + k)
+    with ic.obj() as o:
+        o.paint(m_rect(3, 28, 28, 30), "grass", 0.5, 0, 2)
+    elite_mark(ic)
+
+
+@glyph("earth.elite_spike_field")
+def _(ic):
+    # a great spike of rock bursting out of the ground, someone thrown above it
+    with ic.obj() as o:
+        o.paint(m_rect(1, 26, 30, 29), "grass", 0.5, 0, 2)
+    for cx, h, w in ((7, 7, 4.5), (25, 8, 5)):
+        sp = m_poly([(cx - w / 2, 26), (cx + w / 2, 26), (cx, 26 - h)])
+        with ic.obj() as o:
+            o.paint(sp, "stone", 0.5, 1, 3)
+    big = m_poly([(10.5, 26), (21.5, 26), (17, 9), (15.5, 7)])
+    with ic.obj() as o:
+        o.paint(big, "stone", 1 - sh_lin(10, 16, 22, 16) * 0.7, 1, -1)
+        o.tone(big & m_line([(14, 25), (16, 10)], 0.9), "stone", 4)
+    figure(ic, 16.0, 0.5, "duck", s=0.6, cloth="hostile")
+    blob(ic, [(4, 20), (27, 19), (9, 16)], "rock", 3, size=2)
+    elite_mark(ic)
+
+
+@glyph("earth.elite_fair_duel")
+def _(ic):
+    # two fighters face each other on a slab of stone high in the sky
+    with ic.obj(outline=False, bevel=False) as o:
+        o.paint(m_ell(16, 28, 9, 1.6), "shadow", 1.0, alpha=0.3)
+    with ic.obj() as o:
+        slab = m_rect(2, 19, 29, 22)
+        o.paint(slab, "stone", sh_lin(16, 22, 16, 19), 1, -1)
+        o.tone(m_rect(2, 23, 29, 23), "stone", 0)
+    blob(ic, [(8, 25), (22, 26), (15, 24)], "rock", 2, size=1)
+    figure(ic, 9.0, 6.0, "stance", s=0.9)
+    figure(ic, 22.0, 6.0, "stance", s=0.9, flip=True, cloth="hostile")
+    sparkle(ic, 15.5, 12, "white")
+    elite_mark(ic)
+
+
+@glyph("earth.elite_crushing_walls")
+def _(ic):
+    # two walls of rock clapped together, crushing what stands between them
+    with ic.obj() as o:
+        o.paint(m_rect(1, 27, 30, 29), "grass", 0.5, 0, 2)
+    with ic.obj() as o:
+        bricks(o, m_rect(3, 8, 11, 27), "stone", 3, 8, bw=5, bh=3, lo=1, hi=3)
+        bricks(o, m_rect(20, 8, 28, 27), "stone", 20, 8, bw=5, bh=3, lo=1, hi=3)
+    arrow(ic, (1.0, 5.0), (9.0, 5.0), "stone", w=1.8, head=3.4, hw=2.8, lo=1)
+    arrow(ic, (30.0, 5.0), (22.0, 5.0), "stone", w=1.8, head=3.4, hw=2.8, lo=1)
+    with ic.obj(glow=("#fff0c0", 1.8, 0.5)) as o:
+        burst = m_poly([(15.5, 11), (17, 15), (20, 16), (17, 17.5), (17.5, 22), (15.5, 18.5), (13.5, 22), (14, 17.5), (11, 16), (14, 15)])
+        o.paint(burst, "dust", 0.9, 1, -1)
+    elite_mark(ic)
+
+
 def generate(tex: Path, register: Callable[[Path, str, str], None]) -> list[str]:
     done = []
     for ability_id in GLYPHS:
