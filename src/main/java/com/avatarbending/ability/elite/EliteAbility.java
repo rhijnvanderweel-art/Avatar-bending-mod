@@ -46,14 +46,15 @@ abstract class EliteAbility extends ActiveAbility {
 		if (target != null) return target.position();
 		BlockHitResult hit = Aim.block(entity(), range, false);
 		Vec3 at = hit != null ? hit.getLocation() : entity().getEyePosition().add(look().scale(range));
-		return groundUnder(level(), at, 24);
+		return groundUnder(at, 24);
 	}
 
 	/** The top of the ground under {@code at} (up to {@code depth} below; just above it when it is in the ground). */
-	protected static Vec3 groundUnder(ServerLevel level, Vec3 at, int depth) {
+	protected Vec3 groundUnder(Vec3 at, int depth) {
 		Vec3 from = at.add(0, 1.5, 0);
-		HitResult hit = level.clip(new ClipContext(from, from.add(0, -depth - 1.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY,
-				(net.minecraft.world.entity.Entity) null));
+		// ClipContext needs an entity for its collision context (a null one throws): the bender's
+		HitResult hit = level().clip(new ClipContext(from, from.add(0, -depth - 1.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY,
+				entity()));
 		return hit.getType() == HitResult.Type.MISS ? at : hit.getLocation();
 	}
 

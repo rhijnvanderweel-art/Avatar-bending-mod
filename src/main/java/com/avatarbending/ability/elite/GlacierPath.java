@@ -54,7 +54,7 @@ final class GlacierPath extends EliteAbility {
 		ConfigTree.Section c = cfg();
 		nextStep = age + c.i("stepTicks");
 		travelled += c.d("step");
-		Vec3 point = groundUnder(level(), at.add(dir.scale(travelled)).add(0, 1, 0), 6);
+		Vec3 point = groundUnder(at.add(dir.scale(travelled)).add(0, 1, 0), 6);
 		float f = (float) Math.min(1, travelled / c.d("range"));
 		float size = (float) (c.d("startSize") + (c.d("endSize") - c.d("startSize")) * f);
 		Fx.send(level(), "elite.ice_spike", point, dir, size, WaterCombat.ICE);
@@ -71,7 +71,7 @@ final class GlacierPath extends EliteAbility {
 
 	/** The line found someone: a huge spike under them, a heavy blow, frozen solid. */
 	private void erupt(LivingEntity target, ConfigTree.Section c) {
-		Vec3 under = groundUnder(level(), target.position().add(0, 0.5, 0), 6);
+		Vec3 under = groundUnder(target.position().add(0, 0.5, 0), 6);
 		Fx.send(level(), "elite.ice_spike", under, dir, c.f("finalSize"), WaterCombat.ICE);
 		BendingSounds.play(level(), under, "elite.ice_spike_big", 1.4f);
 		shake(under, 20, 0.4f, 10);

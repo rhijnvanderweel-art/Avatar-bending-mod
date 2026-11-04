@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (118 so far).
+`PLAN.md` §18 has the numbered design decisions (119 so far).
 
 ## The project
 
@@ -14,6 +14,8 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main` only holds the owner's pictures.
 
 - Elements: air, water, fire and earth, plus the Avatar.
+- Elite mode for air, water, fire and earth (`ability/elite/`): a damage meter, the V key, an elite hotbar of 13 new
+  moves in all, entry cutscenes, the Fair Duel sky arena (`world/arena/DuelArenas`).
 - Sub-bending: lightning and bloodbending (a player's Puppet Master possesses the target, `ability/blood/Possession`). Full-moon and noon variants. The Avatar State, with its own ten giant moves (`ability/avatar/AvatarMoves`).
 - NPCs:
   - Hostile benders.
@@ -29,7 +31,7 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - Meditation and a small Spirit World with Tui and La.
 - 27 achievements.
 
-All 12 planned phases and nine request rounds after them are finished.
+All 12 planned phases and eleven request rounds after them are finished.
 
 **Current state**: requests round 10 ("Fixes 3", decision 118) is done: the spirit oasis moved into a cavern under the
 Northern Water Tribe palace (a moon-ice window in the hall's floor), reached through a shrine whose moon seal opens
@@ -58,7 +60,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **119**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **120**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

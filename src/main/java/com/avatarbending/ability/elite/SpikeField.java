@@ -40,7 +40,7 @@ final class SpikeField extends EliteAbility {
 		Fx.send(level(), "elite.rock_spike", at, lookFlat(), (float) c.d("height"), ground);
 		for (int k = 0; k < c.i("smallSpikes"); k++) {
 			double a = k * Math.PI * 2 / c.i("smallSpikes") + level().getRandom().nextDouble() * 0.6;
-			Vec3 p = groundUnder(level(), at.add(Math.cos(a) * c.d("ringRadius"), 1, Math.sin(a) * c.d("ringRadius")), 4);
+			Vec3 p = groundUnder(at.add(Math.cos(a) * c.d("ringRadius"), 1, Math.sin(a) * c.d("ringRadius")), 4);
 			Fx.send(level(), "elite.rock_spike", p, new Vec3(Math.cos(a), 0, Math.sin(a)), (float) (c.d("height") * 0.45), ground);
 		}
 		BendingSounds.play(level(), at, "elite.spike_erupt", 1.5f);

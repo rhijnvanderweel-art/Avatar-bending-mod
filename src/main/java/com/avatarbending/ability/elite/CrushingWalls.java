@@ -46,7 +46,7 @@ final class CrushingWalls extends EliteAbility {
 		ConfigTree.Section c = cfg();
 		if (event.equals("rise") && risen < 0) {
 			dir = lookFlat();
-			centre = groundUnder(level(), entity().position().add(dir.scale(c.d("distance"))).add(0, 1, 0), 6);
+			centre = groundUnder(entity().position().add(dir.scale(c.d("distance"))).add(0, 1, 0), 6);
 			risen = age;
 			int ground = EarthCombat.stateId(level().getBlockState(BlockPos.containing(centre).below()));
 			Fx.send(level(), "elite.crush_walls", centre, dir, (float) c.d("gap"), ground);

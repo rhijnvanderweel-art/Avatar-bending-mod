@@ -755,3 +755,47 @@ Setup: `/locate structure avatarbending:northern_water_tribe` and `/locate struc
 - [ ] `air/door_blast` (new; also `/bending debug animtest air/door_blast`): a sink into a wide stance with the hands drawn back past the hips, both arms thrust out forward, up and apart at the horns' mouths (the beams start on that frame), held there with a slight tremble while leaning into the push, then lowered while looking up at the doors.
 - [ ] The door cutscene's framing: the beams meet the horns' mouths, the emblem is in frame while the wind runs up, the clasp shot sees the clasp.
 - [ ] Stone Armor and the freeze ice are not animations, but check their growth: the rock climbs from the feet to the crown, the ice grows from the ground up.
+
+## Requests round 11 ("Fixes 4": elite mode)
+
+Setup: `/element @s water` (then air, fire, earth), `/max @s`, fighting mode on (R). `/bending creative elite ready` fills the meter, `/bending creative elite true` gives endless elite mode, `false` ends it. Mobs to hit: `/summon zombie` a few times, or `/bending debug spawnnpc <variant>`.
+
+- [ ] **The meter**: a small bar beside the bending bar. Bending zombies fills it (60 bending damage within 30 seconds); sword hits do not. Stop bending and it drains again within 30 seconds. Full: a chime, a flash of the element's colour and "Elite mode is ready! Press V" above the hotbar; the meter glows "ELITE [V]". After a minute without pressing V it empties again.
+- [ ] **Entering**: V out of fighting mode says to enter fighting mode first; V with an empty meter says to deal more damage. V when ready starts the entry cutscene (you cannot move or be hurt; zombies' hits do nothing), then "Elite <element>!" and the elite hotbar.
+- [ ] **Water entry**: drops gather and float up round you while the camera circles, you rise into a stance, stamp, and every drop shatters (spray, a splash ring, a crack, a shake); creatures near are pushed back.
+- [ ] **Air entry**: the camera looks up as a beam of wind comes down from the sky onto you, roars round you for a few seconds, then you stamp and it stops dead with a blast.
+- [ ] **Fire entry**: fire at your feet grows until flames about five blocks high cover you; you sweep your arms out and it is gone with a burst.
+- [ ] **Earth entry**: spikes of rock rise round you and close in, boulders rain down on them until a mound buries you, then it all flies apart.
+- [ ] **Phrases**: during the entry two lines type themselves out above the hotbar, then fade. Enter a few times (`/bending creative elite ready` again after leaving, with `nocooldowns` or `elite true`/`false`): the lines differ.
+- [ ] **The elite hotbar**: a dark frame with a light running round it and sparks in the element's colours, "ELITE WATER" (etc.) over it, the four (fire: one) elite moves with their icons and a glowing mark, cooldowns, key labels and a bar of the time left (two minutes). Keys 1-4 / the wheel select only those slots.
+- [ ] **Leaving**: V again (or two minutes, or dying) ends it: a burst, a sound, the normal bending bar back. The meter then shows the minutes left (10); V says how many minutes. Relog: the wait goes on.
+- [ ] **Endless**: `/bending creative elite true`: you go in at once, no timer runs out, V leaves and enters again with no wait. `false`: out, and the meter works normally.
+- [ ] **Tide Bubble** (water 1, toggle): a ball of water closes round you; zombies, arrows and bending do not hurt or push you; the ball wobbles and thins as it takes hits and bursts when worn through. Switch it off: it bursts outwards, hitting and soaking everyone within 6 blocks. Use Ring Tide while it is up: the bubble just falls apart.
+- [ ] **Ring Tide** (water 2): a ring of water rises round you and rolls out to about 14 blocks, hitting everyone it passes once and carrying them outwards.
+- [ ] **Glacier Path** (water 3): a stamp; small ice spikes burst up in a line towards where you look, bigger as it runs; at the first creature a huge spike erupts: heavy damage, launched and frozen solid.
+- [ ] **Hailstorm** (water 4): a cloud forms over where you look, rain falls and freezes; for eight seconds ice spikes hail down, hitting creatures under the open sky (not under a roof).
+- [ ] **Sky Lance** (air 1): a beam of wind comes down from the sky where you look, a little screen shake, no black frames; 5 s cooldown.
+- [ ] **Hand Cannon** (air 2): look at a zombie (or player): you appear behind it, it cannot move; the cutscene shows your palm on its back, a small white blast going through its chest and out the front, black frames with only you, it and the blast white, a strong shake; it flies off with a lot of damage. Then you are burned out and slowed. Nobody can hurt either of you during the cutscene.
+- [ ] **Tempest Wall** (air 3, charge): hold: hands together, you stand still; let go: a wall of wind 80 wide roars 50 blocks ahead for three seconds; creatures in it are hurt every moment and carried along, and walking out of it sideways is very hard.
+- [ ] **Undertow Strike** (air 4): look at a zombie up to 30 blocks away: the cutscene shows it ripped towards you very fast, your punch as it arrives, black frames, a shake, and it flies off. Less damage than Hand Cannon, a shorter burn-out.
+- [ ] **Fire Geyser** (fire 1): point at the ground: it cracks and glows, then a geyser of fire about 9 blocks high roars out for two seconds, burning and throwing up whoever stands there. Blue with blue fire. About 5.5 s cooldown.
+- [ ] **Boulder Storm** (earth 1): four boulders tear out of the ground and float round you; a left click throws the one nearest your crosshair where you look; holding left click throws all that are left.
+- [ ] **Earth Spikes** (earth 2): a big rock spike bursts out under the zombie you look at (or wherever you look), with smaller ones round it, throwing it up; you can cast it again after about 2.5 s.
+- [ ] **Fair Duel** (earth 3): look at a zombie: you both rise on a 40 x 40 stone platform about 30 blocks up; "3", "2", "1", "FIGHT!" (neither can move, but you can eat, scroll and open your inventory), then fight with your normal hotbar. The platform cannot be broken. Jump off: you are put back on it. An ender pearl does nothing. Kill the zombie: "<you> wins the duel" and the platform sinks back to the ground with you on it.
+- [ ] **Crushing Walls** (earth 4): two walls of rock rise a few blocks ahead, one each side of where you look, and slam together: black frames, a shake, heavy damage to whoever is between them.
+
+**2 players**
+
+- [ ] B sees A's elite aura, A's entry cutscene from outside (the drops, the beam, the fire, the rock mound) and hears it; B is pushed back at the climax; B's camera stays B's own. B sees no phrases and no elite hotbar of A's.
+- [ ] B sees every elite move of A's: the bubble round A, the ring wave, the ice spikes, the hail, the sky beam, the tempest, the geyser, the boulders, the spikes, the walls.
+- [ ] Hand Cannon and Undertow Strike on B: B sees the same cutscene as A (from the same camera), with the black-and-white frames; C (a third player, or B watching A use it on a zombie) cannot hurt A or B during it.
+- [ ] Fair Duel against B: B rises with A and sees the countdown; neither can move until FIGHT. C, standing where the platform appears, falls through it and cannot hit A or B, and A and B cannot hit C. B jumps off: put back. B throws an ender pearl: nothing. When B dies, A sinks back down.
+- [ ] Tide Bubble on A: B's bending and arrows do not hurt A until the bubble is worn through; B sees it burst.
+
+**Animation review**
+
+- [ ] `elite/water_enter`, `air_enter`, `fire_enter`, `earth_enter` (also `/bending debug animtest elite/<name>`): water: the hands circle and lift, the right foot stamps on 50 and the arms fling out; air: both arms up into the beam, a stamp on 52 with the arms snapping down; fire: arms crossed before the chest, swept out wide on 58; earth: a low wide stance, the arms drive back and burst up and out on 80.
+- [ ] `elite/water_bubble` (both hands sweep round, closing the water) and `water_bubble_burst` (arms in, then flung out); `water_ring` (arms high, then down hard and out, a dip of the knees; the wave on frame 10); `water_stamp` (the right foot stamps forward on 7, the hand thrusts down along the ice); `water_hail` (both hands to the sky on 14, the fists close).
+- [ ] `elite/air_lance` (the right arm points at the sky, then sweeps down at the target on 9); `air_hand_cannon` (the palm flat on the target's back, the left hand bracing the wrist, the blast jolting the arm on 24); `air_tempest_charge` (hands pressed together and pushed forward, legs apart, held steady) and `air_tempest_release` (the thrust, pushed back by it); `air_undertow` (the left hand rips back on 6, the right fist drives forward on 19).
+- [ ] `elite/fire_geyser` (the palm presses down to the ground, then sweeps up on 9); `earth_boulders` (a stamp on 8, both arms heave up); `earth_spikes` (a quick stamp on 6, a fist punching up); `earth_duel` (a point at the opponent, a stamp on 8, both arms rise); `earth_walls` (arms swing out wide on 6, a clap in front on 22).
+- [ ] The six cutscenes' framing: water and air circle the bender, fire starts at the feet and pulls back, earth goes high and wide for the burial; Hand Cannon and Undertow keep both the bender and the target in frame.

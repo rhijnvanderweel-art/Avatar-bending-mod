@@ -53,7 +53,7 @@ final class BoulderStorm extends EliteAbility {
 		double[][] spots = {{-1.6, 0.6, 1.9}, {1.6, 0.6, 1.9}, {-2.4, -0.8, 1.3}, {2.4, -0.8, 1.3}};
 		for (double[] s : spots) {
 			Vec3 spot = entity().position().add(side.scale(s[0])).add(f.scale(s[1]));
-			Vec3 ground = groundUnder(level(), spot, 4);
+			Vec3 ground = groundUnder(spot, 4);
 			Vec3 anchor = ground.add(0, size * 0.5 + s[2], 0);
 			boulders.add(EarthBoulder.raise(bender, def, harmless(), ground.add(0, -size * 0.5, 0), anchor, size, c.i("floatTicks")));
 			Fx.send(level(), "earth.rise", ground, Vec3.ZERO, size,

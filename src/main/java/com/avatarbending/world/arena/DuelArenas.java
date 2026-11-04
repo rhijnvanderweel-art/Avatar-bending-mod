@@ -177,14 +177,16 @@ public final class DuelArenas {
 				}
 			}
 			case COUNTDOWN -> {
-				int step = c.i("countdownTicks") / 4;
-				if (t % Math.max(1, step) == 0) {
-					int n = 3 - (int) (t / Math.max(1, step));
-					title(a, n > 0 ? Component.literal(Integer.toString(n)) : Component.translatable("message.avatarbending.duel.fight"),
-							n == 3 ? Component.translatable("message.avatarbending.duel.subtitle") : Component.empty());
-					BendingSounds.play(a.level, Vec3.atCenterOf(a.centre), n > 0 ? "elite.duel_count" : "elite.duel_fight", 1.6f);
+				// 3, 2, 1 spread over the countdown, then FIGHT on the very tick they can move
+				int step = Math.max(1, c.i("countdownTicks") / 3);
+				int n = 3 - (int) (t / step);
+				if (t < c.i("countdownTicks") && t % step == 0 && n > 0) {
+					title(a, Component.literal(Integer.toString(n)), n == 3 ? Component.translatable("message.avatarbending.duel.subtitle") : Component.empty());
+					BendingSounds.play(a.level, Vec3.atCenterOf(a.centre), "elite.duel_count", 1.6f);
 				}
 				if (t >= c.i("countdownTicks")) {
+					title(a, Component.translatable("message.avatarbending.duel.fight"), Component.empty());
+					BendingSounds.play(a.level, Vec3.atCenterOf(a.centre), "elite.duel_fight", 1.6f);
 					hold(a.user, false);
 					hold(a.target, false);
 					next(a, Phase.FIGHT);
