@@ -215,8 +215,6 @@ public final class EliteRenderer {
 		pose.popPose();
 	}
 
-	}
-
 	// ------------------------------------------------------------------ the entry scenes
 
 	private static void entry(PoseStack pose, SubmitNodeCollector c, Effect e, float t, Vec3 cam, ClientLevel level, float pt, float age) {

@@ -162,28 +162,28 @@ Airbenders, waterbenders, firebenders and earthbenders (not the Avatar) have an 
 
 - **Water**: drops of water gather and float up round you, then you stamp and they all shatter.
 - **Air**: a beam of wind strikes down on you from the sky and roars for a few seconds, until you stamp and it stops dead.
-- **Fire**: fire starts at your feet and climbs until flames five blocks high cover you, then you sweep your arms and it is gone.
-- **Earth**: spikes of rock close in round you, boulders rain down on them until you are buried, then you blast it all away.
+- **Fire**: fire catches at your feet and spreads out of them in a widening spiral until flames five blocks high cover you, then you sweep your arms and it is gone.
+- **Earth**: spikes of the ground's own blocks rise and lean in until they close over your head, boulders rain down on them until you are buried, then you blast it all away.
 
-Then your bending bar becomes the **elite hotbar** (a frame of running light in your element's colours) for **two minutes**, with new moves:
+Then your bending bar becomes the **elite hotbar** (a frame of running light in your element's colours) for **two minutes**. Everyone can tell: your eyes blaze in your element's colours, motes of your element circle you, and the edges of your own screen glow with a slow pulse. The new moves:
 
 | Element | Slot | Move | What it does |
 |---|---|---|---|
-| Water | 1 | **Tide Bubble** (toggle) | A ball of water covers you completely and takes every blow until it is worn through. Using another ability makes it fall apart; switch it off and it bursts outwards, hitting and soaking everyone round you. |
-| Water | 2 | **Ring Tide** | A wave rises in a ring round you and rolls outwards in every direction. |
-| Water | 3 | **Glacier Path** | Stamp towards where you look: ice spikes burst up in a line, growing as it runs; at the first creature it reaches a huge spike erupts: heavy damage, and frozen. |
-| Water | 4 | **Hailstorm** | It rains over where you look and you freeze the drops: ice spikes hail down for eight seconds. |
-| Air | 1 | **Sky Lance** | A beam of wind comes down from the sky where you look (5 s cooldown). |
-| Air | 2 | **Hand Cannon** | Look at someone: you are behind them, palm on their back, and a small blast of huge force goes through their chest (a cutscene both of you see, nobody can hurt either of you meanwhile; impact frames). Then you are burned out and slowed. |
-| Air | 3 | **Tempest Wall** (charge) | Hands together, stand steady, let go: a wall of wind 80 wide and 50 long; everyone in it is hurt every moment and can hardly get out. |
-| Air | 4 | **Undertow Strike** | Look at someone: you rip them towards you and punch them with their own speed (a cutscene for both; impact frames). Then a shorter burn-out. |
-| Fire | 1 | **Fire Geyser** | The ground where you point cracks and a geyser of fire roars out of it (5.5 s cooldown). |
-| Earth | 1 | **Boulder Storm** | Four boulders instead of one: left click throws the one nearest your crosshair, hold left click and all of them fly. |
-| Earth | 2 | **Earth Spikes** | A great spike of rock under whoever (or wherever) you look, with smaller ones round it (2.5 s cooldown). |
-| Earth | 3 | **Fair Duel** | You and whoever you look at rise into the sky on a 40 x 40 stone platform only you two can stand on. A countdown (neither can move, but you can eat, scroll and open your inventory), then you fight with your normal hotbar. Nobody else can hurt you, nobody can leave (no ender pearls, chorus fruit, jumping off or flying away). When one of you loses, the platform sinks back down. |
-| Earth | 4 | **Crushing Walls** | Two walls of rock rise in front of you and you clap them together on whoever is between them (impact frames). |
+| Water | 1 | **Tide Bubble** (toggle) | A great ball of sea water covers you completely and takes every blow until it is worn through. Using another ability makes it fall apart; switch it off and it explodes outwards: a dome of water and a ring wave throwing everyone within 10 blocks. |
+| Water | 2 | **Ring Tide** | A wall of sea 6-7 blocks high rises in a ring round you and rolls out to 24 blocks. |
+| Water | 3 | **Glacier Path** | Stamp towards where you look: spikes of ice blocks burst up in a line, growing as it runs; at the first creature it reaches a colossal spire of ice erupts with smaller ones round it: heavy damage, and frozen. |
+| Water | 4 | **Hailstorm** | A storm cloud wheels over where you look, thunder in it; ice rains down for eight seconds and giant ice spears crash down near anyone under it. |
+| Air | 1 | **Sky Lance** | The clouds open over where you look and a beam of wind slams down (5 s cooldown). |
+| Air | 2 | **Hand Cannon** | Look at someone: you are behind them, palm on their back; in slow motion the wind is crushed under your palm, then the blast goes into their back and bursts out of their chest (a cutscene both of you see, nobody can hurt either of you meanwhile; two beats of impact frames). Then you are burned out and slowed. |
+| Air | 3 | **Tempest Wall** (charge) | Hands together, stand steady, let go: the wind leaves your fists and fans out in a moment into a wall 80 wide and 50 long; everyone in it is hurt every moment and can hardly get out. |
+| Air | 4 | **Undertow Strike** | Look at someone: the wind seizes them and rips them towards you; in slow motion they reach your fist, and you punch them with their own speed (a cutscene for both; impact frames). Then a shorter burn-out. |
+| Fire | 1 | **Fire Geyser** | The ground where you point cracks and glows, and a geyser of fire 14 blocks high roars out of it, throwing lava bombs (5.5 s cooldown). |
+| Earth | 1 | **Boulder Storm** | Four big boulders instead of one: left click throws the one nearest your crosshair, hold left click and all of them fly. |
+| Earth | 2 | **Earth Spikes** | Great spikes of the ground's own blocks burst up under whoever (or wherever) you look, each a different shape (2.5 s cooldown). |
+| Earth | 3 | **Fair Duel** | You and whoever you look at rise into the sky on a 40 x 40 stone platform only you two can stand on. A countdown (neither can move, but you can eat, scroll and open your inventory), then you fight with your normal hotbar. Nobody else can hurt you, nobody can leave (no ender pearls, chorus fruit, jumping off or flying away). When one of you loses, the platform sinks back down, and your elite mode comes back with the time it had left. |
+| Earth | 4 | **Crushing Walls** | Two walls of the ground's own blocks rise in front of you and you clap them together on whoever is between them (impact frames). |
 
-The **impact frames** of Hand Cannon, Undertow Strike and Crushing Walls turn the whole picture black for a moment, with only the bender, the blast and the target in white. Press **V** again to leave elite mode early. After leaving it (or when the two minutes are up, you die or start a Fair Duel) elite mode needs **10 minutes** before its meter fills again; the meter shows the minutes left. Everyone sees your elite aura, the entry and every move.
+The **impact frames** of Hand Cannon, Undertow Strike and Crushing Walls turn the whole picture black for a moment, with only the bender, the blast and the target in white. Press **V** again to leave elite mode early. After leaving it (or when the two minutes are up, or you die) elite mode needs **10 minutes** before its meter fills again; the meter shows the minutes left. A Fair Duel only pauses it. Everyone sees your elite aura, the entry and every move.
 
 ---
 
