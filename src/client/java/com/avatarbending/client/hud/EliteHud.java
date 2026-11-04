@@ -210,6 +210,31 @@ public final class EliteHud {
 
 	// ------------------------------------------------------------------ banners and phrases
 
+	/** The element's glow at the edges of the elite bender's screen (decision 120): a slow, heavy pulse, like a heartbeat. */
+	private static final Element[] VIGNETTE_ORDER = {Element.AIR, Element.WATER, Element.FIRE, Element.EARTH};
+	private static final int[] VIGNETTE = {0xCFE6FF, 0x2A8CFF, 0xFF5A1A, 0x6FBF3A};
+
+	private static void vignette(GuiGraphicsExtractor g, int w, int h, double now) {
+		Element e = hotbarElement(ClientState.publicState());
+		if (e == null) return;
+		int rgb = 0xFFFFFF;
+		for (int k = 0; k < VIGNETTE_ORDER.length; k++) if (VIGNETTE_ORDER[k] == e) rgb = VIGNETTE[k];
+		// two beats close together, then a rest
+		double beat = (now % 30) / 30.0;
+		float pulse = (float) (Math.exp(-Math.pow((beat - 0.08) * 14, 2)) + 0.7 * Math.exp(-Math.pow((beat - 0.24) * 14, 2)));
+		float strength = 0.16f + 0.12f * pulse;
+		int bands = 14, depth = Math.max(18, Math.min(w, h) / 7);
+		for (int k = 0; k < bands; k++) {
+			float a = strength * (1 - k / (float) bands) * (1 - k / (float) bands);
+			int c = Ui.alpha(rgb, a);
+			int d0 = depth * k / bands, d1 = depth * (k + 1) / bands;
+			g.fill(0, d0, w, d1, c);
+			g.fill(0, h - d1, w, h - d0, c);
+			g.fill(d0, d1, d1, h - d1, c);
+			g.fill(w - d1, d1, w - d0, h - d1, c);
+		}
+	}
+
 	/** The "ready" banner, and the lines said in the entry cutscene, typed out above the hotbar. */
 	public static void drawText(GuiGraphicsExtractor g, net.minecraft.client.DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
@@ -217,6 +242,7 @@ public final class EliteHud {
 		Font font = mc.font;
 		int w = g.guiWidth(), h = g.guiHeight();
 		double now = mc.level.getGameTime() + delta.getGameTimeDeltaPartialTick(false);
+		vignette(g, w, h, now);
 		if (readyShown >= 0 && now - readyShown < 70) {
 			float a = (float) Math.min(1, Math.min((now - readyShown) / 6.0, (70 - (now - readyShown)) / 12.0));
 			String line = Component.translatable("hud.avatarbending.elite.ready_banner", key()).getString();

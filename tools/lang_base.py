@@ -782,6 +782,7 @@ for key, text in [
         ("busy", "Not now."),
         ("cooldown", "Elite mode is not ready again yet: about %s more minutes."),
         ("not_ready", "Elite mode is not ready: deal more bending damage, fast."),
+        ("in_duel", "Your elite mode waits until the duel is over."),
         ("entered", "Elite %s!"),
         ("duel.fight", "FIGHT!"),
         ("duel.subtitle", "A fair duel: only the two of you"),

@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "elite.ice_spike_big",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_glass",
+      "volume": 0.9,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_smash_heavy",
+      "volume": 0.7,
+      "pitch": 1.2,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "impact.water",
+      "volume": 1.0,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

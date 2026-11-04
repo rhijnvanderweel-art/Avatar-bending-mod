@@ -129,15 +129,23 @@ def main():
     anim("air_lance", "Sky Lance: the right arm points up to the sky, then sweeps down at the target ('release' at 9).", 16, "upper",
          {"right_arm": [k(0, (0, 0, 0)), k(5, (-175, 0, 5), ease="ease_out_quad"), k(9, (-75, 0, 0), ease="ease_in_expo"), k(16, (-10, 0, 5))],
           "head": [k(0, (0, 0, 0)), k(5, (-30, 0, 0)), k(9, (10, 0, 0)), k(16, (0, 0, 0))]}, events={"release": 9})
-    anim("air_hand_cannon", "Hand Cannon: behind the target, the right palm goes flat onto its back (8), the left hand braces "
-         "the right wrist, a breath, then the blast ('release' at 24) jolts the arm back; held, then let go.", 50, "full",
-         {"right_arm": [k(0, (-30, 0, 0)), k(8, (-88, -10, 0), ease="ease_out_quad"), k(22, (-86, -10, 0)), k(24, (-70, -5, 10), ease="ease_out_expo"),
-                        k(40, (-75, -5, 10)), k(50, (0, 0, 0))],
-          "left_arm": [k(0, (0, 0, 0)), k(10, (-80, 30, -10)), k(22, (-80, 32, -8)), k(24, (-60, 20, -15)), k(50, (0, 0, 0))],
-          "body": [k(0, (0, 0, 0)), k(10, (6, 0, 0)), k(24, (-8, 0, 0), ease="ease_out_expo"), k(50, (0, 0, 0))],
-          "right_leg": [k(0, (0, 0, 0)), k(8, (-25, 0, 4)), k(40, (-25, 0, 4)), k(50, (0, 0, 0))],
-          "left_leg": [k(0, (0, 0, 0)), k(8, (20, 0, -4)), k(40, (20, 0, -4)), k(50, (0, 0, 0))]},
-         events={"release": 24})
+    # decision 120: the Hand Cannon's cutscene is 96 ticks; the palm is laid on slowly, held through the slow motion,
+    # the blast ('blast' at 52) goes into the back, and the wind bursts out of the chest ('exit' at 58)
+    tremble = [k(30 + 2 * n, (-88 + (1.5 if n % 2 else -1.5), -10, 0)) for n in range(11)]
+    anim("air_hand_cannon", "Hand Cannon: the bender lands low behind the target out of the gust, then slowly raises the "
+         "right palm and lays it flat on the target's back ('palm' at 26), the left hand bracing the wrist; held, "
+         "trembling, through the slow motion; the blast ('blast' at 52) jolts the arm back and the wind leaves the "
+         "target's chest ('exit' at 58); the arm stays out, then is let go.", 96, "full",
+         {"right_arm": [k(0, (20, 0, 10)), k(10, (10, 0, 8)), k(26, (-88, -10, 0), ease="ease_in_out_quad")] + tremble +
+                       [k(52, (-88, -10, 0)), k(54, (-66, -4, 12), ease="ease_out_expo"), k(60, (-72, -5, 10)), k(80, (-78, -6, 6)), k(96, (0, 0, 0))],
+          "left_arm": [k(0, (-20, 0, -12)), k(14, (-10, 0, -10)), k(28, (-80, 30, -10), ease="ease_in_out_quad"), k(50, (-82, 32, -8)),
+                       k(54, (-58, 18, -16), ease="ease_out_expo"), k(80, (-50, 10, -14)), k(96, (0, 0, 0))],
+          "body": [k(0, (14, 0, 0)), k(10, (8, 0, 0)), k(26, (6, 0, 0)), k(50, (12, 0, 0)), k(53, (-9, 0, 0), ease="ease_out_expo"),
+                   k(70, (-4, 0, 0)), k(96, (0, 0, 0))],
+          "head": [k(0, (10, 0, 0)), k(26, (14, 0, 0)), k(50, (18, 0, 0)), k(54, (-6, 0, 0), ease="ease_out_expo"), k(96, (0, 0, 0))],
+          "right_leg": [k(0, (-35, 0, 8)), k(10, (-25, 0, 6)), k(80, (-25, 0, 4)), k(96, (0, 0, 0))],
+          "left_leg": [k(0, (25, 0, -8)), k(10, (20, 0, -4)), k(80, (20, 0, -4)), k(96, (0, 0, 0))]},
+         events={"palm": 26, "blast": 52, "exit": 58}, blend_in=1)
     arm = [k(0, (0, 0, 0)), k(8, (-90, -25, 0), ease="ease_out_quad"), k(20, (-92, -26, 2)), k(30, (-88, -24, -2)), k(40, (-91, -25, 0))]
     anim("air_tempest_charge", "Tempest Wall charge: both hands come together and push forward, palms pressed, and the bender "
          "stands steady, legs apart, leaning a little into it while the wind gathers (held until let go).", 40, "full",
@@ -149,15 +157,22 @@ def main():
          "is pushed back by it, then recovers.", 22, "full",
          {"right_arm": arm, "left_arm": both(arm), "body": [k(0, (8, 0, 0)), k(3, (-10, 0, 0), ease="ease_out_expo"), k(22, (0, 0, 0))],
           "right_leg": [k(0, (-18, 0, 12)), k(22, (0, 0, 0))], "left_leg": [k(0, (14, 0, -12)), k(22, (0, 0, 0))]})
-    anim("air_undertow", "Undertow Strike: the left hand reaches out and rips back ('pull' at 6), drawing the target in, "
-         "the right fist cocked at the hip; as it arrives the right fist drives straight forward ('punch' at 19).", 44, "full",
-         {"left_arm": [k(0, (0, 0, 0)), k(4, (-95, 10, -5), ease="ease_out_quad"), k(6, (-90, 10, -5)), k(14, (-40, 20, -20), ease="ease_in_quad"),
-                       k(19, (10, 0, -20)), k(44, (0, 0, 0))],
-          "right_arm": [k(0, (0, 0, 0)), k(10, (30, 0, 15)), k(17, (35, 0, 15)), k(19, (-92, -8, 0), ease="ease_out_expo"), k(32, (-85, -6, 0)),
-                        k(44, (0, 0, 0))],
-          "body": [k(0, (0, 0, 0)), k(17, (0, 25, 0)), k(19, (-6, -25, 0), ease="ease_out_expo"), k(44, (0, 0, 0))],
-          "right_leg": [k(0, (0, 0, 0)), k(19, (-25, 0, 6)), k(44, (0, 0, 0))], "left_leg": [k(0, (0, 0, 0)), k(19, (20, 0, -6)), k(44, (0, 0, 0))]},
-         events={"pull": 6, "punch": 19})
+    # decision 120: the Undertow Strike's cutscene is 90 ticks: reach and grab ('grab' at 12), rip ('pull' at 24), the
+    # target crawls in through the slow motion while the fist draws back, then the punch ('punch' at 60)
+    anim("air_undertow", "Undertow Strike: the left hand reaches out towards the far target, fingers spread, and the wind "
+         "takes hold of it ('grab' at 12); it rips back ('pull' at 24) and the target is dragged in, the right fist cocked "
+         "at the hip and the body twisted; through the slow motion the fist draws back further and further; then it drives "
+         "straight forward ('punch' at 60) and stays out before the bender lets go.", 90, "full",
+         {"left_arm": [k(0, (0, 0, 0)), k(10, (-96, 10, -6), ease="ease_out_quad"), k(22, (-94, 12, -6)), k(26, (-40, 20, -20), ease="ease_in_expo"),
+                       k(40, (-20, 15, -25)), k(58, (-10, 12, -28)), k(62, (12, 0, -20), ease="ease_out_expo"), k(90, (0, 0, 0))],
+          "right_arm": [k(0, (0, 0, 0)), k(26, (25, 0, 12)), k(40, (35, 0, 15)), k(58, (48, 0, 22), ease="ease_in_out_quad"),
+                        k(60, (-94, -8, 0), ease="ease_out_expo"), k(76, (-88, -6, 0)), k(90, (0, 0, 0))],
+          "body": [k(0, (0, 0, 0)), k(26, (0, 20, 0)), k(58, (4, 38, 0), ease="ease_in_out_quad"), k(60, (-8, -28, 0), ease="ease_out_expo"),
+                   k(76, (-4, -20, 0)), k(90, (0, 0, 0))],
+          "head": [k(0, (0, 0, 0)), k(40, (6, -15, 0)), k(58, (8, -30, 0)), k(61, (0, 20, 0), ease="ease_out_expo"), k(90, (0, 0, 0))],
+          "right_leg": [k(0, (0, 0, 0)), k(40, (-15, 0, 6)), k(60, (-30, 0, 8), ease="ease_out_expo"), k(90, (0, 0, 0))],
+          "left_leg": [k(0, (0, 0, 0)), k(40, (14, 0, -6)), k(60, (24, 0, -8), ease="ease_out_expo"), k(90, (0, 0, 0))]},
+         events={"grab": 12, "pull": 24, "punch": 60}, blend_in=2)
 
     # ---------------------------------------------------------------- fire
     anim("fire_geyser", "Fire Geyser: the right palm presses down towards the ground, then sweeps up hard ('release' at 9) "

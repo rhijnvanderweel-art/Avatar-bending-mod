@@ -30,7 +30,6 @@ import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.sound.BendingSounds;
-import com.avatarbending.util.Motion;
 import com.avatarbending.world.TempBlocks;
 
 /**
@@ -67,6 +66,8 @@ public final class DuelArenas {
 		final Vec3 spotTarget;
 		final boolean players;
 		final List<BlockPos> blocks = new ArrayList<>();
+		/** This phase's path of each fighter (user, target): from, to. */
+		final Vec3[] from = new Vec3[2], to = new Vec3[2];
 		Phase phase = Phase.RISING;
 		long phaseStart;
 		final long started;
@@ -134,14 +135,20 @@ public final class DuelArenas {
 		Arena a = new Arena(level, u, target, centre, half, base.add(axis.scale(c.d("spotOffset"))), base.subtract(axis.scale(c.d("spotOffset"))),
 				level.getGameTime());
 		ARENAS.add(a);
+		a.from[0] = a.startUser;
+		a.from[1] = a.startTarget;
+		a.to[0] = a.spotUser;
+		a.to[1] = a.spotTarget;
 		for (LivingEntity e : List.of(u, target)) {
 			Benders.setPublic(e, Benders.publicState(e).withVisual(VISUAL, 1));
 			CutsceneGuard.protect(e, c.i("riseTicks") + c.i("countdownTicks"));
 			Hover.start(e);
 		}
-		double ground = Math.min(u.getY(), target.getY());
-		Fx.send(level, "elite.duel_platform", new Vec3(centre.getX() + 0.5, ground, centre.getZ() + 0.5),
-				new Vec3(y + 1 - ground, c.i("riseTicks"), 1), half * 2, 0);
+		lift(u, a.spotUser, c.i("riseTicks"));
+		lift(target, a.spotTarget, c.i("riseTicks"));
+		// the platform's top comes up out of the ground under the lower fighter to the arena's height
+		double ground = Math.floor(Math.min(u.getY(), target.getY()));
+		platform(a, ground, y + 1, c.i("riseTicks"));
 		BendingSounds.play(level, mid, "elite.duel_rise", 2f);
 		return true;
 	}
@@ -162,9 +169,7 @@ public final class DuelArenas {
 		switch (a.phase) {
 			case RISING -> {
 				float f = Math.min(1f, t / (float) Math.max(1, c.i("riseTicks")));
-				float e = f * f * (3 - 2 * f);
-				move(a.user, a.startUser.add(a.spotUser.subtract(a.startUser).scale(e)));
-				move(a.target, a.startTarget.add(a.spotTarget.subtract(a.startTarget).scale(e)));
+				follow(a, f);
 				if (f >= 1f) {
 					build(a);
 					for (LivingEntity le : List.of(a.user, a.target)) {
@@ -206,18 +211,19 @@ public final class DuelArenas {
 			}
 			case LOWERING -> {
 				float f = Math.min(1f, t / (float) Math.max(1, c.i("lowerTicks")));
-				for (LivingEntity le : List.of(a.user, a.target)) {
-					if (!alive(le)) continue;
-					Vec3 from = new Vec3(le.getX(), a.centre.getY() + 1, le.getZ());
-					double ground = a.level.getHeight(Heightmap.Types.MOTION_BLOCKING, le.getBlockX(), le.getBlockZ());
-					move(le, new Vec3(le.getX(), from.y + (ground - from.y) * f, le.getZ()));
-				}
+				follow(a, f);
 				if (f >= 1f) {
-					for (LivingEntity le : List.of(a.user, a.target)) {
+					LivingEntity[] both = {a.user, a.target};
+					for (int i = 0; i < 2; i++) {
+						LivingEntity le = both[i];
 						Hover.stop(le);
 						le.resetFallDistance();
 						Benders.setPublic(le, Benders.publicState(le).withVisual(VISUAL, 0));
+						// a player's own client brought them down; only someone far off their path is put in place
+						if (alive(le) && a.to[i] != null && le.position().distanceToSqr(a.to[i]) > 2.25) place(le, a.to[i]);
 					}
+					// the bender's elite mode comes back (decision 120)
+					if (a.user instanceof ServerPlayer p && alive(p)) com.avatarbending.ability.elite.EliteMode.resume(p);
 					return true;
 				}
 			}
@@ -234,16 +240,39 @@ public final class DuelArenas {
 		return e.isAlive() && !e.isRemoved() && e.level() != null;
 	}
 
-	/** Moves a fighter smoothly towards {@code at} (players by velocity, which their own client follows; others are set there). */
-	private static void move(LivingEntity e, Vec3 at) {
-		if (!alive(e)) return;
-		if (e instanceof ServerPlayer) {
-			Motion.set(e, at.subtract(e.position()));
-		} else {
-			e.snapTo(at.x, at.y, at.z, e.getYRot(), e.getXRot());
-			e.setDeltaMovement(Vec3.ZERO);
+	/**
+	 * Carries both fighters along this phase's paths ({@code f} 0 to 1, eased). A player is moved by their own client,
+	 * which was sent the path ({@link #lift}): steering a player by velocity from the server, which only learns where
+	 * they are a moment late, made them bob up and down all the way (decision 120). Anyone else is set on the path.
+	 */
+	private static void follow(Arena a, float f) {
+		float e = f * f * (3 - 2 * f);
+		LivingEntity[] both = {a.user, a.target};
+		for (int i = 0; i < 2; i++) {
+			LivingEntity le = both[i];
+			if (!alive(le) || a.from[i] == null) continue;
+			le.resetFallDistance();
+			if (le instanceof ServerPlayer) continue;
+			Vec3 at = a.from[i].add(a.to[i].subtract(a.from[i]).scale(e));
+			le.snapTo(at.x, at.y, at.z, le.getYRot(), le.getXRot());
+			le.setDeltaMovement(Vec3.ZERO);
 		}
-		e.resetFallDistance();
+	}
+
+	/** Tells a player fighter's client to carry them smoothly to {@code to} over {@code ticks} (the eased path of {@link #follow}). */
+	private static void lift(LivingEntity e, Vec3 to, int ticks) {
+		if (e instanceof ServerPlayer p) Fx.sendTo(p, "elite.duel_lift", to, Vec3.ZERO, ticks, 0);
+	}
+
+	/**
+	 * The platform moving between two heights over {@code ticks}, drawn by every client out of the same duel stone the
+	 * real platform is built of: its top from {@code fromTop} to {@code toTop}, on the arena's own block grid.
+	 */
+	private static void platform(Arena a, double fromTop, double toTop, int ticks) {
+		// rising, it stays a moment at the top so the real platform is there before the drawn one goes
+		int hold = toTop > fromTop ? 6 : 0;
+		Fx.sendSeeded(a.level, "elite.duel_platform", new Vec3(a.centre.getX(), fromTop, a.centre.getZ()), new Vec3(toTop - fromTop, ticks, hold),
+				a.half * 2, 0, a.half, BendingConfig.get().d("sound.fxRange") + a.half * 2);
 	}
 
 	private static void place(LivingEntity e, Vec3 at) {
@@ -311,14 +340,24 @@ public final class DuelArenas {
 		}
 		for (BlockPos p : a.blocks) TempBlocks.remove(a.level, p, false);
 		a.blocks.clear();
+		int ticks = cfg().i("lowerTicks");
 		double ground = a.level.getHeight(Heightmap.Types.MOTION_BLOCKING, a.centre.getX(), a.centre.getZ());
-		Fx.send(a.level, "elite.duel_platform", new Vec3(a.centre.getX() + 0.5, a.centre.getY(), a.centre.getZ() + 0.5),
-				new Vec3(ground - a.centre.getY(), cfg().i("lowerTicks"), -1), a.half * 2, 0);
+		platform(a, a.centre.getY() + 1, ground, ticks);
 		BendingSounds.play(a.level, Vec3.atCenterOf(a.centre), "elite.duel_lower", 2f);
-		for (LivingEntity le : List.of(a.user, a.target)) {
+		LivingEntity[] both = {a.user, a.target};
+		for (int i = 0; i < 2; i++) {
+			LivingEntity le = both[i];
 			hold(le, false);
-			if (alive(le)) Hover.start(le);
-			else Benders.setPublic(le, Benders.publicState(le).withVisual(VISUAL, 0));
+			a.from[i] = null;
+			a.to[i] = null;
+			if (!alive(le)) {
+				Benders.setPublic(le, Benders.publicState(le).withVisual(VISUAL, 0));
+				continue;
+			}
+			Hover.start(le);
+			a.from[i] = le.position();
+			a.to[i] = new Vec3(le.getX(), a.level.getHeight(Heightmap.Types.MOTION_BLOCKING, le.getBlockX(), le.getBlockZ()), le.getZ());
+			lift(le, a.to[i], ticks);
 		}
 		next(a, Phase.LOWERING);
 	}

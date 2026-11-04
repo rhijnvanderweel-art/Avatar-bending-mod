@@ -107,6 +107,14 @@ abstract class EliteAbility extends ActiveAbility {
 		if (target instanceof ServerPlayer tp && tp != bender.player()) ServerNet.send(tp, fx);
 	}
 
+	/**
+	 * The impact flash of the giant moves, smaller (decision 120): {@code frames} black-and-white flashes for everyone
+	 * within {@code radius} who can see the point, for the elite moves' biggest blows.
+	 */
+	protected void flash(Vec3 at, double radius, int frames) {
+		if (!harmless() && frames > 0) Cinematics.impactFrame(level(), at, radius, frames);
+	}
+
 	/** A short shake for everyone around (no impact frames). */
 	protected void shake(Vec3 at, double radius, float strength, int ticks) {
 		if (!harmless()) Cinematics.shake(level(), at, radius, strength, ticks);

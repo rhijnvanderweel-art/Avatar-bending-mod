@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "elite.enter_fire",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_ignite",
+      "volume": 0.9,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fire",
+      "volume": 0.8,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 10
+    }
+  ]
+}

@@ -109,6 +109,14 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:elite.duel_count` | Elite mode (decision 119): countdown bell | 1 | 1 ± 0.05 | synth `elite/duel_count` | implemented, not heard |
 | `avatarbending:elite.duel_fight` | Elite mode (decision 119): gong: fight! | 1 | 1 ± 0.05 | synth `elite/duel_fight` | implemented, not heard |
 | `avatarbending:elite.duel_lower` | Elite mode (decision 119): platform sinks | 1 | 1 ± 0.05 | synth `elite/duel_lower` | implemented, not heard |
+| `avatarbending:elite.resume` | Elite mode (decision 120): the duel is over and elite mode comes back | 1 | 1 ± 0.05 | synth `elite/resume` | implemented, not heard |
+| `avatarbending:elite.storm_thunder` | Elite mode (decision 120): thunder in the Hailstorm's cloud | 1 | 1 ± 0.05 | synth `elite/storm_thunder` | implemented, not heard |
+| `avatarbending:elite.hail_crash` | Elite mode (decision 120): a giant ice spear crashes down | 1 | 1 ± 0.05 | synth `elite/hail_crash` | implemented, not heard |
+| `avatarbending:elite.sky_lance_charge` | Elite mode (decision 120): the clouds open before the Sky Lance | 1 | 1 ± 0.05 | synth `elite/sky_lance_charge` | implemented, not heard |
+| `avatarbending:elite.palm_charge` | Elite mode (decision 120): the Hand Cannon's wind gathers under the palm | 1 | 1 ± 0.05 | synth `elite/palm_charge` | implemented, not heard |
+| `avatarbending:elite.slowmo` | Elite mode (decision 120): slow motion in a cutscene | 1 | 1 ± 0.05 | synth `elite/slowmo` | implemented, not heard |
+| `avatarbending:elite.chest_burst` | Elite mode (decision 120): the Hand Cannon's wind bursts out of the chest | 1 | 1 ± 0.05 | synth `elite/chest_burst` | implemented, not heard |
+| `avatarbending:elite.undertow_grab` | Elite mode (decision 120): the Undertow Strike's wind seizes the target | 1 | 1 ± 0.05 | synth `elite/undertow_grab` | implemented, not heard |
 
 ## Spirit
 
@@ -444,6 +452,35 @@ and the subtitle strings). One line per sound event and per cue.
 
 | Cue | Trigger | Layers (sound × volume, pitch, delay ticks) | Status |
 |---|---|---|---|
+| `elite.climax_water` | Elite water entry climax | `elite.climax_water` × 1, 1, +0; `avatar.v_splash` × 1, 0.8, +0; `water.v_heavy_splash` × 0.8, 0.9, +2; `impact.water` × 1, 0.8, +0 | implemented, not heard |
+| `elite.climax_air` | Elite air entry climax | `elite.climax_air` × 1, 1, +0; `avatar.v_sonic` × 0.7, 1.3, +0; `air.v_breeze_burst` × 0.9, 0.7, +0; `impact.air` × 1, 0.8, +0 | implemented, not heard |
+| `elite.climax_fire` | Elite fire entry climax | `elite.climax_fire` × 1, 1, +0; `avatar.v_ghast_fire` × 0.8, 0.8, +0; `fire.v_explode` × 0.8, 0.9, +1; `impact.fire` × 1, 0.8, +0 | implemented, not heard |
+| `elite.climax_earth` | Elite earth entry climax | `elite.climax_earth` × 1, 1, +0; `earth.v_smash_heavy` × 1, 0.75, +0; `fire.v_explode` × 0.7, 0.6, +1; `earth.v_deepslate` × 0.8, 0.7, +3; `impact.earth` × 1, 0.75, +0 | implemented, not heard |
+| `elite.enter_earth` | Elite earth entry | `elite.enter_earth` × 1, 1, +0; `earth.v_deepslate` × 0.6, 0.6, +30; `earth.v_smash` × 0.7, 0.8, +32; `earth.v_smash` × 0.7, 0.75, +44; `earth.v_smash` × 0.7, 0.85, +56 | implemented, not heard |
+| `elite.enter_water` | Elite water entry | `elite.enter_water` × 1, 1, +0; `avatar.v_conduit` × 0.7, 1.2, +0; `water.v_bubbles` × 0.7, 0.8, +10 | implemented, not heard |
+| `elite.enter_air` | Elite air entry | `elite.enter_air` × 1, 1, +0; `lightning.v_thunder` × 0.5, 1.4, +14; `air.v_whirl` × 0.8, 0.7, +16 | implemented, not heard |
+| `elite.enter_fire` | Elite fire entry | `elite.enter_fire` × 1, 1, +0; `fire.v_ignite` × 0.9, 0.7, +0; `fire.v_fire` × 0.8, 0.8, +10 | implemented, not heard |
+| `elite.ready` | Elite mode is ready | `elite.ready` × 1, 1, +0; `avatar.v_beacon` × 0.5, 1.3, +0 | implemented, not heard |
+| `elite.bubble_burst` | Tide Bubble bursts | `elite.bubble_burst` × 1, 1, +0; `avatar.v_splash` × 1, 0.75, +0; `water.v_heavy_splash` × 0.9, 0.8, +2; `impact.water` × 1, 0.75, +0 | implemented, not heard |
+| `elite.ring_tide` | Ring Tide rises and rolls | `elite.ring_tide` × 1, 1, +0; `avatar.v_splash` × 0.9, 0.65, +8; `water.v_heavy_splash` × 0.8, 0.7, +10; `impact.water` × 0.9, 0.7, +10 | implemented, not heard |
+| `elite.ice_spike_big` | Glacier Path's colossal spike | `elite.ice_spike_big` × 1, 1, +0; `water.v_glass` × 0.9, 0.6, +0; `earth.v_smash_heavy` × 0.7, 1.2, +0; `impact.water` × 1, 0.8, +0 | implemented, not heard |
+| `elite.ice_crack` | Glacier Path's spikes | `elite.ice_crack` × 1, 1, +0; `water.v_glass` × 0.4, 1.1, +0 | implemented, not heard |
+| `elite.hailstorm` | The Hailstorm breaks | `elite.hailstorm` × 1, 1, +0; `avatar.v_thunder` × 0.8, 0.9, +0 | implemented, not heard |
+| `elite.storm_thunder` | Thunder in the Hailstorm | `elite.storm_thunder` × 1, 1, +0; `lightning.v_thunder` × 0.8, 0.9, +0 | implemented, not heard |
+| `elite.hail_crash` | A giant ice spear crashes | `elite.hail_crash` × 1, 1, +0; `water.v_glass` × 0.8, 0.7, +0; `impact.water` × 0.8, 1, +0 | implemented, not heard |
+| `elite.sky_lance` | Sky Lance strikes | `elite.sky_lance` × 1, 1, +0; `lightning.v_thunder` × 0.6, 1.5, +0; `air.v_smash` × 0.8, 0.9, +0; `impact.air` × 1, 0.85, +0 | implemented, not heard |
+| `elite.hand_cannon` | Hand Cannon: the blast into the back | `elite.hand_cannon` × 1, 1, +0; `avatar.v_sonic` × 0.6, 1.6, +0; `impact.air` × 1, 1.1, +0 | implemented, not heard |
+| `elite.chest_burst` | Hand Cannon: the wind out of the chest | `elite.chest_burst` × 1, 1, +0; `avatar.v_sonic` × 1, 0.8, +0; `fire.v_explode` × 0.6, 1.3, +0; `impact.air` × 1, 0.7, +0 | implemented, not heard |
+| `elite.slowmo` | Slow motion in a cutscene | `elite.slowmo` × 1, 1, +0; `blood.v_heartbeat` × 1, 0.8, +0; `blood.v_heartbeat` × 0.8, 0.75, +16 | implemented, not heard |
+| `elite.tempest_wall` | Tempest Wall roars out | `elite.tempest_wall` × 1, 1, +0; `avatar.v_roar` × 0.7, 1.3, +0; `air.v_breeze_burst` × 1, 0.6, +0; `impact.air` × 1, 0.8, +0 | implemented, not heard |
+| `elite.undertow_punch` | Undertow Strike's punch | `elite.undertow_punch` × 1, 1, +0; `earth.v_smash_heavy` × 0.8, 1.3, +0; `avatar.v_sonic` × 0.8, 1.1, +0; `impact.air` × 1, 0.75, +0 | implemented, not heard |
+| `elite.undertow_pull` | Undertow Strike's pull | `elite.undertow_pull` × 1, 1, +0; `air.v_whirl` × 0.6, 1.4, +0 | implemented, not heard |
+| `elite.geyser_erupt` | Fire Geyser erupts | `elite.geyser_erupt` × 1, 1, +0; `avatar.v_ghast_fire` × 0.8, 0.7, +0; `fire.v_explode` × 0.7, 0.8, +0; `impact.fire` × 1, 0.8, +0 | implemented, not heard |
+| `elite.spike_erupt` | Earth Spikes burst up | `elite.spike_erupt` × 1, 1, +0; `earth.v_smash` × 0.8, 0.85, +0; `earth.v_basalt` × 0.6, 0.7, +2; `impact.earth` × 0.9, 0.9, +0 | implemented, not heard |
+| `elite.boulders_rise` | Boulder Storm's boulders rise | `elite.boulders_rise` × 1, 1, +0; `earth.v_deepslate` × 0.7, 0.7, +0; `earth.v_smash` × 0.5, 0.9, +2 | implemented, not heard |
+| `elite.walls_rise` | Crushing Walls rise | `elite.walls_rise` × 1, 1, +0; `earth.v_deepslate` × 0.7, 0.6, +0 | implemented, not heard |
+| `elite.walls_slam` | Crushing Walls slam | `elite.walls_slam` × 1, 1, +0; `earth.v_smash_heavy` × 1, 0.7, +0; `fire.v_explode` × 0.6, 0.6, +0; `earth.v_basalt` × 0.7, 0.7, +2; `impact.earth` × 1, 0.7, +0 | implemented, not heard |
+| `elite.duel_fight` | Fair Duel: fight! | `elite.duel_fight` × 1, 1, +0; `avatar.v_anchor` × 0.6, 0.8, +0 | implemented, not heard |
 | `status.burnout_start` | Burn-out starts | `status.burnout_start` × 1, 1, +0; `status.burnout_fizz` × 1, 0.7, +2 | implemented, not heard |
 | `status.burnout_end` | Burn-out ends | `status.burnout_end` × 1, 1, +0 | implemented, not heard |
 | `air.gust` | Gust release frame | `air.gust` × 1, 1, +0; `air.v_wind_charge` × 0.6, 1.5, +0 | implemented, not heard |

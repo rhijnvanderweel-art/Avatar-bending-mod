@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "elite.ice_crack",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_glass",
+      "volume": 0.4,
+      "pitch": 1.1,
+      "pitch_jitter": 0.15,
+      "delay": 0
+    }
+  ]
+}

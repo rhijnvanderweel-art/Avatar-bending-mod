@@ -41,7 +41,8 @@ final class RingTide extends EliteAbility {
 		centre = groundUnder(entity().position(), 4);
 		started = age;
 		Fx.send(level(), "elite.ring_tide", centre, new Vec3(c.i("expandTicks"), 0, 0), (float) c.d("radius"), WaterCombat.WATER);
-		com.avatarbending.sound.BendingSounds.play(level(), centre, "elite.ring_tide", 1.6f);
+		com.avatarbending.sound.BendingSounds.play(level(), centre, "elite.ring_tide", 2.4f);
+		shake(centre, c.d("radius") * 1.6, c.f("shake"), c.i("expandTicks"));
 		startCooldown();
 	}
 

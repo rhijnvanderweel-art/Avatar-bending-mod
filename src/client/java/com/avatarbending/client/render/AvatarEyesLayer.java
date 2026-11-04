@@ -21,7 +21,8 @@ import com.avatarbending.bender.PublicBenderState;
  * additive, so they shine in the dark for everyone: the white-hot eye pixels themselves over the skin, then in front of
  * the face three soft blooms per eye, each a gaussian that fades to nothing (a white heart, a blue glow, a faint wide
  * haze). The textures are premultiplied, as the eyes render type adds colour and ignores alpha; round 4's halo
- * texture was not, which drew hard-edged blue discs that looked like glasses. The light breathes slowly.
+ * texture was not, which drew hard-edged blue discs that looked like glasses. The light breathes slowly. In elite mode
+ * the same eyes blaze in the element's colours (decision 120), so everyone sees who has reached for that power.
  */
 public class AvatarEyesLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
 	private static final Identifier EYES = AvatarBending.id("textures/entity/avatar/eyes.png");
@@ -38,6 +39,13 @@ public class AvatarEyesLayer<S extends HumanoidRenderState, M extends HumanoidMo
 	private record Bloom(float w, float h, int rgb, float strength) {
 	}
 
+	/** The elite blooms, by element (air, water, fire, earth): the same three layers in each element's light. */
+	private static final Bloom[][] ELITE_BLOOMS = {
+			{new Bloom(10f, 5.5f, 0xB8D8F0, 0.26f), new Bloom(6.5f, 3.4f, 0xE4F2FF, 0.7f), new Bloom(3.6f, 1.8f, 0xFFFFFF, 0.6f)},
+			{new Bloom(10f, 5.5f, 0x1460E0, 0.3f), new Bloom(6.5f, 3.4f, 0x2AA8FF, 0.75f), new Bloom(3.6f, 1.8f, 0xD0F4FF, 0.55f)},
+			{new Bloom(10f, 5.5f, 0xE02A08, 0.3f), new Bloom(6.5f, 3.4f, 0xFF7A1E, 0.75f), new Bloom(3.6f, 1.8f, 0xFFE2A8, 0.55f)},
+			{new Bloom(10f, 5.5f, 0x2F9A2A, 0.28f), new Bloom(6.5f, 3.4f, 0x8AD848, 0.72f), new Bloom(3.6f, 1.8f, 0xF0FFC8, 0.55f)}};
+
 	public AvatarEyesLayer(RenderLayerParent<S, M> parent) {
 		super(parent);
 	}
@@ -45,7 +53,15 @@ public class AvatarEyesLayer<S extends HumanoidRenderState, M extends HumanoidMo
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector collector, int light, S state, float yRot, float xRot) {
 		PublicBenderState pub = state.getData(DaggerLayer.PUBLIC);
-		if (pub == null || !pub.avatarState() || state.isInvisible) return;
+		if (pub == null || state.isInvisible) return;
+		Bloom[] blooms = BLOOMS;
+		if (!pub.avatarState()) {
+			// elite mode (decision 120): the eyes blaze in the element's own colours
+			int elite = pub.visual(com.avatarbending.ability.elite.EliteMode.VISUAL) % 100;
+			if (elite <= 0 || elite > ELITE_BLOOMS.length) return;
+			blooms = ELITE_BLOOMS[elite - 1];
+		}
+		Bloom[] shown = blooms;
 		float pulse = 0.9f + 0.1f * (float) Math.sin(state.ageInTicks * 0.15f);
 		collector.order(1).submitModel(getParentModel(), state, pose, RenderTypes.eyes(EYES), WindModels.FULL_BRIGHT,
 				OverlayTexture.NO_OVERLAY, FireModels.scale(0xFFFFFF, pulse), null, EntityRenderState.NO_OUTLINE);
@@ -56,7 +72,7 @@ public class AvatarEyesLayer<S extends HumanoidRenderState, M extends HumanoidMo
 		pose.translate(0, 0, -4.1f);
 		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(GLOW), (p, buffer) -> {
 			for (float x : EYE_X) {
-				for (Bloom b : BLOOMS) quad(p, buffer, x, EYE_Y, b.w() * (0.95f + 0.05f * pulse), b.h(), FireModels.scale(b.rgb(), b.strength() * pulse));
+				for (Bloom b : shown) quad(p, buffer, x, EYE_Y, b.w() * (0.95f + 0.05f * pulse), b.h(), FireModels.scale(b.rgb(), b.strength() * pulse));
 			}
 		});
 		pose.popPose();

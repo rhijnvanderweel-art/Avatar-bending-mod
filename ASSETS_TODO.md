@@ -290,40 +290,48 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 |---|---|
 | `src/main/resources/assets/avatarbending/sounds/elite/boulders_rise.ogg` | Boulder Storm: four boulders tear out of the ground |
 | `src/main/resources/assets/avatarbending/sounds/elite/boulders_volley.ogg` | Boulder Storm: every boulder flies at once |
-| `src/main/resources/assets/avatarbending/sounds/elite/bubble_burst.ogg` | Tide Bubble bursts outwards with a heavy splash |
-| `src/main/resources/assets/avatarbending/sounds/elite/bubble_form.ogg` | Tide Bubble: water swells up round the bender and closes |
-| `src/main/resources/assets/avatarbending/sounds/elite/bubble_pop.ogg` | Tide Bubble falls apart in a splash |
-| `src/main/resources/assets/avatarbending/sounds/elite/climax_air.ogg` | Elite air entry: the stamp stops the wind dead |
+| `src/main/resources/assets/avatarbending/sounds/elite/bubble_burst.ogg` | Tide Bubble bursts outwards: an explosion of water |
+| `src/main/resources/assets/avatarbending/sounds/elite/bubble_form.ogg` | Tide Bubble: the sea swells up round the bender and closes with a deep gulp |
+| `src/main/resources/assets/avatarbending/sounds/elite/bubble_pop.ogg` | Tide Bubble falls apart in a heavy splash |
+| `src/main/resources/assets/avatarbending/sounds/elite/chest_burst.ogg` | Hand Cannon: the wind bursts out of the target's chest: a deep, slowed explosion of air |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_air.ogg` | Elite air entry: the stamp stops the roaring wind dead with a thunderclap |
 | `src/main/resources/assets/avatarbending/sounds/elite/climax_earth.ogg` | Elite earth entry: the whole mound of rock is blasted apart |
-| `src/main/resources/assets/avatarbending/sounds/elite/climax_fire.ogg` | Elite fire entry: the arms sweep the fire away in a whoosh of flame |
-| `src/main/resources/assets/avatarbending/sounds/elite/climax_water.ogg` | Elite water entry: the stamp, and every drop shatters in a burst of spray |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_fire.ogg` | Elite fire entry: the arms tear the fire away in a blast of flame |
+| `src/main/resources/assets/avatarbending/sounds/elite/climax_water.ogg` | Elite water entry: the stamp, and every drop shatters in a crash of water |
 | `src/main/resources/assets/avatarbending/sounds/elite/duel_count.ogg` | Fair Duel: a deep bell counts down |
-| `src/main/resources/assets/avatarbending/sounds/elite/duel_fight.ogg` | Fair Duel: a gong: fight! |
-| `src/main/resources/assets/avatarbending/sounds/elite/duel_lower.ogg` | Fair Duel: the platform sinks back to the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/duel_fight.ogg` | Fair Duel: a great gong and a boom: fight! |
+| `src/main/resources/assets/avatarbending/sounds/elite/duel_lower.ogg` | Fair Duel: the platform sinks back to the ground with a long grinding rumble |
 | `src/main/resources/assets/avatarbending/sounds/elite/duel_rise.ogg` | Fair Duel: a great platform of stone rumbles up into the sky |
-| `src/main/resources/assets/avatarbending/sounds/elite/enter_air.ogg` | Elite air entry: a beam of wind strikes down from the sky and roars on |
-| `src/main/resources/assets/avatarbending/sounds/elite/enter_earth.ogg` | Elite earth entry: spikes of rock grind up round the bender, boulders crash down on them |
-| `src/main/resources/assets/avatarbending/sounds/elite/enter_fire.ogg` | Elite fire entry: fire catches at the feet and climbs into a roaring column |
-| `src/main/resources/assets/avatarbending/sounds/elite/enter_water.ogg` | Elite water entry: drops of water gathering out of the air, swirling faster |
-| `src/main/resources/assets/avatarbending/sounds/elite/geyser_erupt.ogg` | Fire Geyser: a column of fire roars out of the ground |
-| `src/main/resources/assets/avatarbending/sounds/elite/geyser_rumble.ogg` | Fire Geyser: the ground cracks, glows and hisses |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_air.ogg` | Elite air entry: a howl from the sky, the beam of wind strikes down and roars on |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_earth.ogg` | Elite earth entry: spikes of rock grind up round the bender, boulders crash down on them one after another |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_fire.ogg` | Elite fire entry: fire catches at the feet with a whoomp and climbs into a roaring blaze |
+| `src/main/resources/assets/avatarbending/sounds/elite/enter_water.ogg` | Elite water entry: the sea swells, drops of water gather and swirl faster and faster |
+| `src/main/resources/assets/avatarbending/sounds/elite/geyser_erupt.ogg` | Fire Geyser: the ground bursts and a column of fire roars out of it |
+| `src/main/resources/assets/avatarbending/sounds/elite/geyser_rumble.ogg` | Fire Geyser: the ground cracks, glows and hisses, a growl rising under it |
 | `src/main/resources/assets/avatarbending/sounds/elite/gust_step.ogg` | Hand Cannon: the bender is behind the target in a gust |
-| `src/main/resources/assets/avatarbending/sounds/elite/hail_loop.ogg` | Hailstorm: ice spikes pattering and cracking down |
-| `src/main/resources/assets/avatarbending/sounds/elite/hailstorm.ogg` | Hailstorm: thunder rolls and the rain begins, turning to ice |
-| `src/main/resources/assets/avatarbending/sounds/elite/hand_cannon.ogg` | Hand Cannon: a small blast of enormous force, through the target and out of its chest |
-| `src/main/resources/assets/avatarbending/sounds/elite/ice_crack.ogg` | Glacier Path: an ice spike cracks out of the ground |
-| `src/main/resources/assets/avatarbending/sounds/elite/ice_spike_big.ogg` | Glacier Path: a huge ice spike erupts |
-| `src/main/resources/assets/avatarbending/sounds/elite/leave.ogg` | The elite power lets go: a falling whoosh and a soft falling chord |
-| `src/main/resources/assets/avatarbending/sounds/elite/ready.ogg` | A rising run of bright bells: elite mode is ready |
-| `src/main/resources/assets/avatarbending/sounds/elite/ring_tide.ogg` | Ring Tide: a wave rises all round and rolls away |
-| `src/main/resources/assets/avatarbending/sounds/elite/sky_lance.ogg` | Sky Lance: a whistle from high above and a thunderclap of wind |
-| `src/main/resources/assets/avatarbending/sounds/elite/spike_erupt.ogg` | Earth Spikes: a great spike of rock bursts out of the ground |
-| `src/main/resources/assets/avatarbending/sounds/elite/tempest_charge.ogg` | Tempest Wall: the wind gathers into the bender's hands |
-| `src/main/resources/assets/avatarbending/sounds/elite/tempest_wall.ogg` | Tempest Wall: an enormous wall of wind roars out |
-| `src/main/resources/assets/avatarbending/sounds/elite/undertow_pull.ogg` | Undertow Strike: the target is ripped towards the bender |
+| `src/main/resources/assets/avatarbending/sounds/elite/hail_crash.ogg` | Hailstorm: a giant spear of ice crashes down and shatters |
+| `src/main/resources/assets/avatarbending/sounds/elite/hail_loop.ogg` | Hailstorm: ice spikes pattering and cracking down hard |
+| `src/main/resources/assets/avatarbending/sounds/elite/hailstorm.ogg` | Hailstorm: thunder rolls, the wind rises and the rain begins, turning to ice |
+| `src/main/resources/assets/avatarbending/sounds/elite/hand_cannon.ogg` | Hand Cannon: the blast goes into the target's back: a sharp crack of enormous force |
+| `src/main/resources/assets/avatarbending/sounds/elite/ice_crack.ogg` | Glacier Path: a spike of ice cracks up out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/ice_spike_big.ogg` | Glacier Path: a colossal spire of ice erupts |
+| `src/main/resources/assets/avatarbending/sounds/elite/leave.ogg` | The elite power lets go: a falling whoosh, a low drop and a falling chord |
+| `src/main/resources/assets/avatarbending/sounds/elite/palm_charge.ogg` | Hand Cannon: the air is crushed into a knot under the palm, the pressure rising and rising |
+| `src/main/resources/assets/avatarbending/sounds/elite/ready.ogg` | A rising run of bright bells over a deep swell: elite mode is ready |
+| `src/main/resources/assets/avatarbending/sounds/elite/resume.ogg` | The duel is over and the elite power comes back: a rising swell and a deep chord |
+| `src/main/resources/assets/avatarbending/sounds/elite/ring_tide.ogg` | Ring Tide: the sea rises all round with a roar and rolls away in a crash |
+| `src/main/resources/assets/avatarbending/sounds/elite/sky_lance.ogg` | Sky Lance: a thunderclap of wind slams down out of the sky |
+| `src/main/resources/assets/avatarbending/sounds/elite/sky_lance_charge.ogg` | Sky Lance: the clouds wheel open and a howl comes down from high above |
+| `src/main/resources/assets/avatarbending/sounds/elite/slowmo.ogg` | Slow motion: the world drops to a crawl with a deep, stretched whoom |
+| `src/main/resources/assets/avatarbending/sounds/elite/spike_erupt.ogg` | Earth Spikes: great spikes of rock burst out of the ground |
+| `src/main/resources/assets/avatarbending/sounds/elite/storm_thunder.ogg` | Hailstorm: thunder cracks in the storm cloud and rolls away |
+| `src/main/resources/assets/avatarbending/sounds/elite/tempest_charge.ogg` | Tempest Wall: the wind is drawn in from all round into the joined hands |
+| `src/main/resources/assets/avatarbending/sounds/elite/tempest_wall.ogg` | Tempest Wall: the wind explodes out of the fists and roars on like a hurricane |
+| `src/main/resources/assets/avatarbending/sounds/elite/undertow_grab.ogg` | Undertow Strike: a lash of wind races out and seizes the target |
+| `src/main/resources/assets/avatarbending/sounds/elite/undertow_pull.ogg` | Undertow Strike: the target is ripped towards the bender with a rushing roar |
 | `src/main/resources/assets/avatarbending/sounds/elite/undertow_punch.ogg` | Undertow Strike: the punch lands with all the speed behind it |
 | `src/main/resources/assets/avatarbending/sounds/elite/walls_rise.ogg` | Crushing Walls: two walls of rock grind up out of the ground |
-| `src/main/resources/assets/avatarbending/sounds/elite/walls_slam.ogg` | Crushing Walls: the walls slam together |
+| `src/main/resources/assets/avatarbending/sounds/elite/walls_slam.ogg` | Crushing Walls: the walls slam together with a crushing boom |
 
 ### Entities
 

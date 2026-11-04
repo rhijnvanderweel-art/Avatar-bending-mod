@@ -772,59 +772,91 @@ def _target(name, at):
 
 
 def elite_hand_cannon() -> None:
-    """Hand Cannon (50 ticks): behind the target, palm on its back; the blast at 24 bursts out of its chest."""
-    c = Cutscene("elite_hand_cannon", 50, 12)
+    """Hand Cannon (96 ticks, decision 120): the bender lands behind the target out of a gust, lays the palm on its back
+    (26), a slow-motion close-up from the side while the wind gathers under the palm, the blast into the back (52,
+    impact frames), the wind bursting out of the chest seen from the front (58, impact frames again), then the
+    target thrown away."""
+    c = Cutscene("elite_hand_cannon", 96, 12)
     av = c.avatar
-    av.pose(0, (30, 0, 0), (0, 0, 0))
-    av.pose(8, (88, 0, 0), (80, 0, 0))
-    av.pose(24, (70, 0, 0), (60, 0, 0))
-    av.pose(50, (0, 0, 0), (0, 0, 0))
+    av.pose(0, (-20, 0, 0), (0, 0, 0))
+    av.pose(10, (-10, 0, 0), (0, 0, 0))
+    av.pose(26, (88, 0, 0), (80, 0, 0))
+    av.pose(52, (88, 0, 0), (82, 0, 0))
+    av.pose(54, (66, 0, 0), (58, 0, 0))
+    av.pose(80, (78, 0, 0), (50, 0, 0))
+    av.pose(96, (0, 0, 0), (0, 0, 0))
     tgt = _target("target", (0, 0.9, 0))
-    tgt.keyframe_insert("location", frame=24)
-    tgt.location = (0, 4.5, 0.5)
-    tgt.keyframe_insert("location", frame=34)
+    tgt.keyframe_insert("location", frame=58)
+    tgt.location = (0, 3.0, 0.4)
+    tgt.keyframe_insert("location", frame=64)
+    tgt.location = (0, 11.0, 1.6)
+    tgt.keyframe_insert("location", frame=80)
+    tgt.location = (0, 15.0, 0.2)
+    tgt.keyframe_insert("location", frame=96)
     wind = abx.material("blast", (1.0, 1.0, 1.0), emission=8.0, alpha=0.8)
-    blast = abx.box("blast", (0.6, 7.0, 0.6), (0.3, 4.4, 1.3), wind)
-    for f, sc in ((0, 0.01), (23, 0.01), (25, 1.0), (34, 0.01)):
+    knot = abx.box("knot", (0.3, 0.3, 0.3), (0.0, 0.72, 1.3), wind)
+    for f, sc in ((0, 0.01), (26, 0.01), (51, 1.6), (53, 0.01)):
+        knot.scale = (sc, sc, sc)
+        knot.keyframe_insert("scale", frame=f)
+    blast = abx.box("blast", (0.6, 7.0, 0.6), (0.0, 4.6, 1.3), wind)
+    for f, sc in ((0, 0.01), (57, 0.01), (66, 1.0), (82, 0.01)):
         blast.scale = (sc, sc, sc)
         blast.keyframe_insert("scale", frame=f)
-    # 1: over the bender's shoulder at the target's back
-    c.shot("behind", 0, 12, [(0, (0.9, -1.4, 1.9), (0, 1, 1.3), 26, 0, 0), (12, (0.8, -1.2, 1.85), (0, 1, 1.3), 28, 0, 0)])
-    # 2: close from the side on the palm pressed to the back
-    c.shot("palm", 12, 23, [(12, (2.0, 0.6, 1.4), (0, 0.6, 1.3), 35, 0, 0), (23, (1.8, 0.6, 1.4), (0, 0.6, 1.3), 38, 0, 0.1)])
-    # 3: in front of the target and off to the side as the wind bursts out of its chest
-    c.shot("blast", 23, 34, [(23, (2.4, 4.2, 1.3), (0, 0.9, 1.3), 22, 0, 0.2), (25, (2.4, 4.2, 1.3), (0, 0.9, 1.3), 22, 0, 1.2),
-                              (34, (2.9, 4.6, 1.4), (0, 2.2, 1.1), 22, 0, 0.2)])
-    # 4: wide from the side as the target is thrown away
-    c.shot("after", 34, 50, [(34, (5, 2, 1.6), (0, 2, 1.2), 20, 0, 0), (50, (5.5, 2.5, 1.8), (0, 3, 1.0), 20, 0, 0)])
+    # 1: wide from the side as the bender lands behind the target out of the gust
+    c.shot("arrive", 0, 12, [(0, (5.5, 0.2, 1.6), (0, 0.5, 1.2), 24, 0, 0.2), (12, (5.2, 0.3, 1.6), (0, 0.5, 1.2), 26, 0, 0)])
+    # 2: over the bender's shoulder, pushing in slowly as the palm is laid on the back
+    c.shot("lay", 12, 30, [(12, (0.8, -1.4, 1.9), (0, 0.9, 1.3), 28, 0, 0), (30, (0.6, -0.8, 1.75), (0, 0.9, 1.3), 36, 0, 0)])
+    # 3: slow motion: close from the side on the palm while the wind gathers under it, creeping in
+    c.shot("slowmo", 30, 52, [(30, (2.2, 0.2, 1.45), (0.1, 0.6, 1.3), 40, 0, 0), (52, (1.75, 0.45, 1.4), (0.1, 0.65, 1.3), 50, -4, 0.05)])
+    # 4: the blast into the back, the same view shaking
+    c.shot("blast", 52, 56, [(52, (1.75, 0.45, 1.4), (0.1, 0.65, 1.3), 50, -4, 1.5), (56, (1.9, 0.4, 1.42), (0.1, 0.65, 1.3), 46, 0, 0.6)])
+    # 5: in front of the target, off to the side, as the wind bursts out of its chest, still slow
+    c.shot("chest", 56, 72, [(56, (1.6, 3.2, 1.35), (0, 1.1, 1.3), 34, 3, 1.0), (60, (1.7, 3.4, 1.35), (0, 1.3, 1.3), 34, 0, 0.6),
+                              (72, (2.6, 4.4, 1.5), (0, 3.0, 1.2), 28, 0, 0.1)])
+    # 6: wide behind and to the side, following the target as it is thrown
+    c.shot("launch", 72, 96, [(72, (4.6, 0.5, 2.0), (0, 5, 1.3), 24, 0, 0.2), (84, (4.8, 5.0, 2.2), (0, 11, 1.4), 28, 0, 0),
+                               (96, (4.6, 8.5, 2.0), (0, 14.5, 0.6), 30, 0, 0)])
     c.finish()
 
 
 def elite_undertow() -> None:
-    """Undertow Strike (44 ticks): the target is ripped in from far ahead (6-18) and punched as it arrives (19)."""
-    c = Cutscene("elite_undertow", 44, 12)
+    """Undertow Strike (90 ticks, decision 120): the hand reaches out and the wind grabs the far target (12), rips it
+    in (24-40), then slow motion while it crawls the last stretch and the fist draws back (40-60), the punch (60,
+    impact frames) and the target thrown away."""
+    c = Cutscene("elite_undertow", 90, 12)
     av = c.avatar
     av.pose(0, (0, 0, 0), (0, 0, 0))
-    av.pose(4, (0, 0, 0), (95, 0, 0))
-    av.pose(14, (-30, 0, 0), (40, 0, 0))
-    av.pose(19, (92, 0, 0), (-10, 0, 0))
-    av.pose(44, (0, 0, 0), (0, 0, 0))
+    av.pose(10, (0, 0, 0), (96, 0, 0))
+    av.pose(22, (0, 0, 0), (94, 0, 0))
+    av.pose(26, (-25, 0, 0), (40, 0, 0))
+    av.pose(58, (-48, 0, 0), (10, 0, 0))
+    av.pose(60, (94, 0, 0), (-12, 0, 0))
+    av.pose(76, (88, 0, 0), (0, 0, 0))
+    av.pose(90, (0, 0, 0), (0, 0, 0))
     tgt = _target("target", (0, 14, 0))
-    for f in range(6, 19, 2):
-        t = (f - 6) / 12
-        tgt.location = (0, 14 + (1.3 - 14) * t * t, math.sin(t * math.pi) * 0.8)
+    tgt.keyframe_insert("location", frame=24)
+    for f in range(24, 41, 2):
+        t = (f - 24) / 16
+        tgt.location = (0, 14 + (2.8 - 14) * t * t, math.sin(t * math.pi) * 0.8)
         tgt.keyframe_insert("location", frame=f)
-    tgt.location = (0, 6, 1.5)
-    tgt.keyframe_insert("location", frame=30)
+    tgt.location = (0, 1.3, 0.0)
+    tgt.keyframe_insert("location", frame=60)
+    tgt.location = (0, 10, 1.5)
+    tgt.keyframe_insert("location", frame=76)
+    tgt.location = (0, 15, 0.4)
+    tgt.keyframe_insert("location", frame=90)
     # 1: in front, close, the hand reaching out
-    c.shot("reach", 0, 6, [(0, (0.8, 2.2, 1.6), (0, 0, 1.5), 24, 0, 0), (6, (0.7, 2.0, 1.6), (0, 0, 1.5), 24, 0, 0.1)])
-    # 2: over the bender's shoulder down the pull line as the target rushes in
-    c.shot("pull", 6, 18, [(6, (0.7, -1.5, 1.8), (0, 12, 1.3), 22, 0, 0.1), (18, (0.6, -1.3, 1.7), (0, 3, 1.3), 24, 0, 0.3)])
-    # 3: close from the side on the punch, panning after the target as it is thrown
-    c.shot("punch", 18, 30, [(18, (2.4, 1.0, 1.4), (0, 1.0, 1.3), 26, 0, 0.2), (20, (2.4, 1.0, 1.4), (0, 1.0, 1.3), 26, 0, 1.0),
-                              (30, (3.4, 0.2, 1.6), (0, 3.8, 1.3), 24, 0, 0.1)])
-    # 4: wide as the target flies away
-    c.shot("after", 30, 44, [(30, (4.5, -2, 2), (0, 4, 1.2), 20, 0, 0), (44, (5, -2.5, 2.2), (0, 6, 1.2), 20, 0, 0)])
+    c.shot("reach", 0, 12, [(0, (0.8, 2.2, 1.6), (0, 0, 1.5), 24, 0, 0), (12, (0.7, 2.0, 1.6), (0, 0, 1.5), 26, 0, 0)])
+    # 2: at the far target as the wind wraps round it
+    c.shot("grab", 12, 24, [(12, (1.8, 11.2, 1.7), (0, 14, 1.1), 30, 0, 0.1), (24, (1.6, 11.6, 1.6), (0, 14, 1.1), 34, 0, 0.2)])
+    # 3: over the bender's shoulder down the pull line as the target rushes in
+    c.shot("pull", 24, 40, [(24, (0.7, -1.5, 1.8), (0, 12, 1.3), 22, 0, 0.1), (40, (0.6, -1.3, 1.7), (0, 3, 1.3), 26, 0, 0.3)])
+    # 4: slow motion, close from the side: the target crawls in, the fist draws back
+    c.shot("slowmo", 40, 60, [(40, (3.8, 1.1, 1.5), (0, 1.1, 1.3), 32, 0, 0), (60, (3.2, 0.9, 1.4), (0, 0.8, 1.3), 40, 3, 0.05)])
+    # 5: the punch, shaking, pulling back to follow the target
+    c.shot("punch", 60, 68, [(60, (3.2, 0.9, 1.4), (0, 0.8, 1.3), 40, 3, 1.5), (68, (3.6, 0.4, 1.5), (0, 3.5, 1.3), 30, 0, 0.4)])
+    # 6: wide as the target flies away
+    c.shot("launch", 68, 90, [(68, (4.5, -2, 2), (0, 5, 1.2), 22, 0, 0), (90, (5, -2.5, 2.2), (0, 12, 1.2), 22, 0, 0)])
     c.finish()
 
 

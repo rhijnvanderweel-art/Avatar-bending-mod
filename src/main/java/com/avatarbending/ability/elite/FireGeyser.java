@@ -57,8 +57,8 @@ final class FireGeyser extends EliteAbility {
 		ConfigTree.Section c = cfg();
 		int t = age - placedAt - c.i("rumbleTicks");
 		if (t == 0) {
-			BendingSounds.play(level(), at, "elite.geyser_erupt", 1.8f);
-			shake(at, 20, 0.3f, 12);
+			BendingSounds.play(level(), at, "elite.geyser_erupt", 2.6f);
+			shake(at, 28, c.f("shake"), 16);
 		}
 		if (t > c.i("eruptTicks")) {
 			fired(anyHit);

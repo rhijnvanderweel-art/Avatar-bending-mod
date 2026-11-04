@@ -18,10 +18,11 @@ import com.avatarbending.sound.BendingSounds;
 /**
  * Elite air 2, Hand Cannon (tap): the bender looks at a creature ({@code range}) and is behind it in a gust, their
  * palm on its back; the target cannot move. A small blast of enormous force leaves the palm and the wind bursts out of
- * the target's chest. Both see it as a cutscene ({@code cutscene/elite_hand_cannon.json}) and nobody else can hurt
- * either until it ends; screen shake and silhouette impact frames (black, with the two of them and the blast white)
- * land with the blast. It does {@code damage} through every defense, then the bender is burned out for
- * {@code burnOutTicks} and slowed.
+ * the target's chest. Both see it as a cutscene ({@code cutscene/elite_hand_cannon.json}, 96 ticks since decision
+ * 120: the arrival, the palm laid on, a slow-motion close-up while the wind gathers under it, the blast into the back
+ * with the first silhouette impact frames, then the wind out of the chest seen from the front with the second, then the
+ * target thrown away) and nobody else can hurt either until it ends. It does {@code damage} through every defense when
+ * the wind leaves the chest, then the bender is burned out for {@code burnOutTicks} and slowed.
  */
 final class HandCannon extends EliteAbility {
 	private LivingEntity target;
@@ -70,26 +71,52 @@ final class HandCannon extends EliteAbility {
 		BendingSounds.play(level(), spot, "elite.gust_step", 1f);
 	}
 
+	/**
+	 * The cutscene's beats (decision 120): the palm is laid on the back and the wind gathers under it through the slow
+	 * motion ({@code palm}); the blast goes into the back with the first impact frames ({@code blast}); a moment later the
+	 * wind bursts out of the chest with the second, and that is when the blow lands ({@code exit}).
+	 */
 	@Override
 	protected void onEvent(String event) {
-		if (!event.equals("release") || blasted || target == null) return;
-		blasted = true;
+		if (target == null) return;
 		ConfigTree.Section c = cfg();
 		Vec3 dir = target.position().subtract(entity().position()).multiply(1, 0, 1);
 		dir = dir.lengthSqr() < 1e-4 ? lookFlat() : dir.normalize();
 		Vec3 chest = target.position().add(0, target.getBbHeight() * 0.6, 0);
-		Fx.sendSeeded(level(), "elite.palm_blast", chest, dir, (float) c.d("blastLength"), 0xFFFFFF, entity().getId(), 96);
-		BendingSounds.play(level(), chest, "elite.hand_cannon", 1.8f);
-		shake(chest, 32, c.f("shake"), 18);
-		silhouette(target, c.i("impactFrames"));
-		// the cutscene's own blow lands; everyone else still cannot touch the target
-		int left = CutsceneGuard.left(target);
-		CutsceneGuard.release(target);
-		float dealt = harmless() ? 0 : BendingDamage.pierce(bender, target, def, BendingDamage.Kind.AIR, c.f("damage"));
-		if (dealt > 0) BendingDamage.knockback(bender, target, dir, c.d("knockback"), c.d("knockbackUp"));
-		if (left > 0 && target.isAlive()) CutsceneGuard.protect(target, left);
-		fired(dealt > 0);
-		startCooldown();
+		Vec3 back = chest.subtract(dir.scale(target.getBbWidth() * 0.5 + 0.05));
+		switch (event) {
+			case "palm" -> {
+				Fx.sendSeeded(level(), "elite.palm_charge", back, dir, c.i("chargeTicks"), 0xFFFFFF, entity().getId(), 96);
+				BendingSounds.play(level(), back, "elite.palm_charge", 1.4f);
+				BendingSounds.play(level(), back, "elite.slowmo", 1.6f);
+			}
+			case "blast" -> {
+				Fx.sendSeeded(level(), "elite.palm_blast", back, dir, 1.5f, 0xFFFFFF, entity().getId(), 96);
+				BendingSounds.play(level(), back, "elite.hand_cannon", 2.2f);
+				shake(chest, 32, c.f("shake") * 0.7f, 10);
+				silhouette(target, c.i("impactFrames"));
+			}
+			case "exit" -> {
+				if (blasted) return;
+				blasted = true;
+				Fx.sendSeeded(level(), "elite.chest_burst", chest.add(dir.scale(target.getBbWidth() * 0.5)), dir, (float) c.d("blastLength"),
+						0xFFFFFF, entity().getId(), 96);
+				BendingSounds.play(level(), chest, "elite.chest_burst", 2.4f);
+				shake(chest, 40, c.f("shake"), 18);
+				silhouette(target, c.i("exitFrames"));
+				// the cutscene's own blow lands; everyone else still cannot touch the target
+				int left = CutsceneGuard.left(target);
+				CutsceneGuard.release(target);
+				EliteEntry.hold(target, false);
+				float dealt = harmless() ? 0 : BendingDamage.pierce(bender, target, def, BendingDamage.Kind.AIR, c.f("damage"));
+				if (dealt > 0) BendingDamage.knockback(bender, target, dir, c.d("knockback"), c.d("knockbackUp"));
+				if (left > 0 && target.isAlive()) CutsceneGuard.protect(target, left);
+				fired(dealt > 0);
+				startCooldown();
+			}
+			default -> {
+			}
+		}
 	}
 
 	@Override

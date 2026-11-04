@@ -62,6 +62,12 @@ public final class EliteMode {
 	/** When each ready player's readiness runs out. */
 	private static final Map<UUID, Long> READY_UNTIL = new HashMap<>();
 
+	/** An elite mode put aside for a Fair Duel (decision 120): its element and the time it still had. */
+	private record Paused(Element element, long left) {
+	}
+
+	private static final Map<UUID, Paused> PAUSED = new HashMap<>();
+
 	private EliteMode() {
 	}
 
@@ -129,7 +135,7 @@ public final class EliteMode {
 	/** Bending damage a bender dealt (from BendingDamage): fills their meter. */
 	public static void onDealt(Bender attacker, float amount) {
 		ServerPlayer p = attacker.player();
-		if (p == null || amount <= 0 || !hasElite(attacker.element()) || inElite(p) || onCooldown(p) || ready(p)) return;
+		if (p == null || amount <= 0 || !hasElite(attacker.element()) || inElite(p) || suspended(p) || onCooldown(p) || ready(p)) return;
 		ConfigTree.Section c = cfg();
 		long now = now(p);
 		Deque<double[]> dealt = DEALT.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
@@ -185,6 +191,7 @@ public final class EliteMode {
 		String why = null;
 		if (b == null || !hasElite(d.element())) why = "no_element";
 		else if (!b.fighting()) why = "not_fighting";
+		else if (suspended(p)) why = "in_duel";
 		else if (CutsceneGuard.isProtected(p)) why = "busy";
 		else if (onCooldown(p)) why = "cooldown";
 		else if (!ready(p) && !endless(p)) why = "not_ready";
@@ -249,6 +256,51 @@ public final class EliteMode {
 
 	private static void setVisual(ServerPlayer p, int value) {
 		Benders.setPublic(p, Benders.publicState(p).withVisual(VISUAL, value));
+	}
+
+	/**
+	 * Puts elite mode aside for a Fair Duel (decision 120): the elite moves end and the normal hotbar comes back for the
+	 * fight, but no cooldown starts and the time left is kept; {@link #resume} gives it back when the duel is over.
+	 */
+	public static void suspend(ServerPlayer p) {
+		State s = ACTIVE.remove(p.getUUID());
+		if (s == null) return;
+		for (ActiveAbility a : AbilityRunner.allActive(p)) {
+			if (Abilities.isElite(a.def())) a.finish(EndReason.INTERRUPTED);
+		}
+		long left = s.until == Long.MAX_VALUE ? Long.MAX_VALUE : Math.max(20, s.until - Math.max(now(p), s.activeFrom));
+		PAUSED.put(p.getUUID(), new Paused(s.element, left));
+		setVisual(p, 0);
+		syncTimers(p);
+	}
+
+	/** True while the player's elite mode waits for their duel to end. */
+	public static boolean suspended(ServerPlayer p) {
+		return PAUSED.containsKey(p.getUUID());
+	}
+
+	/** The duel is over and the bender is back on the ground: their elite mode comes back with the time it had left. */
+	public static void resume(ServerPlayer p) {
+		Paused z = PAUSED.remove(p.getUUID());
+		if (z == null || !p.isAlive() || Benders.data(p).element() != z.element) return;
+		long now = now(p);
+		ACTIVE.put(p.getUUID(), new State(z.element, now, now, z.left == Long.MAX_VALUE ? Long.MAX_VALUE : now + z.left));
+		setVisual(p, z.element.ordinal() + 1);
+		Fx.send(p.level(), "elite.resume", p.position(), Vec3.ZERO, 1f, z.element.color());
+		BendingSounds.play(p, "elite.resume");
+		p.sendOverlayMessage(Component.translatable("message.avatarbending.elite.entered", Component.translatable(z.element.translationKey())));
+		syncTimers(p);
+	}
+
+	/** A paused elite mode that will not come back (the bender lost the duel or left): its cooldown starts. */
+	private static void dropPaused(ServerPlayer p) {
+		if (PAUSED.remove(p.getUUID()) == null || endless(p)) return;
+		BenderData d = Benders.data(p);
+		long now = now(p);
+		d.setStat(COOLDOWN_FROM, now);
+		d.setStat(COOLDOWN_UNTIL, now + cfg().i("cooldownTicks"));
+		Benders.syncData(p);
+		syncTimers(p);
 	}
 
 	/** The elite timers in the cooldown sync are out of date. */
@@ -338,18 +390,21 @@ public final class EliteMode {
 	/** The bender died: elite mode ends (and its cooldown starts). */
 	public static void onDeath(ServerPlayer p) {
 		leave(p, false);
+		dropPaused(p);
 		READY_UNTIL.remove(p.getUUID());
 		DEALT.remove(p.getUUID());
 	}
 
 	public static void forget(ServerPlayer p) {
 		leave(p, false);
+		dropPaused(p);
 		READY_UNTIL.remove(p.getUUID());
 		DEALT.remove(p.getUUID());
 	}
 
 	public static void clear() {
 		ACTIVE.clear();
+		PAUSED.clear();
 		DEALT.clear();
 		READY_UNTIL.clear();
 	}

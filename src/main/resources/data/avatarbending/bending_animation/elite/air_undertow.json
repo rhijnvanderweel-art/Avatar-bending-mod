@@ -1,12 +1,13 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Undertow Strike: the left hand reaches out and rips back ('pull' at 6), drawing the target in, the right fist cocked at the hip; as it arrives the right fist drives straight forward ('punch' at 19).",
-  "length": 44,
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Made by tools/gen_elite_anims.py (decision 119). Undertow Strike: the left hand reaches out towards the far target, fingers spread, and the wind takes hold of it ('grab' at 12); it rips back ('pull' at 24) and the target is dragged in, the right fist cocked at the hip and the body twisted; through the slow motion the fist draws back further and further; then it drives straight forward ('punch' at 60) and stays out before the bender lets go.",
+  "length": 90,
   "layer": "full",
   "blend_in": 2,
   "blend_out": 5,
   "events": {
-    "pull": 6,
-    "punch": 19
+    "grab": 12,
+    "pull": 24,
+    "punch": 60
   },
   "bones": {
     "left_arm": [
@@ -19,41 +20,58 @@
         ]
       },
       {
-        "t": 4,
+        "t": 10,
         "rot": [
-          -95,
+          -96,
           10,
-          -5
+          -6
         ],
         "ease": "ease_out_quad"
       },
       {
-        "t": 6,
+        "t": 22,
         "rot": [
-          -90,
-          10,
-          -5
+          -94,
+          12,
+          -6
         ]
       },
       {
-        "t": 14,
+        "t": 26,
         "rot": [
           -40,
           20,
           -20
         ],
-        "ease": "ease_in_quad"
+        "ease": "ease_in_expo"
       },
       {
-        "t": 19,
+        "t": 40,
         "rot": [
-          10,
-          0,
-          -20
+          -20,
+          15,
+          -25
         ]
       },
       {
-        "t": 44,
+        "t": 58,
+        "rot": [
+          -10,
+          12,
+          -28
+        ]
+      },
+      {
+        "t": 62,
+        "rot": [
+          12,
+          0,
+          -20
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 90,
         "rot": [
           0,
           0,
@@ -71,15 +89,15 @@
         ]
       },
       {
-        "t": 10,
+        "t": 26,
         "rot": [
-          30,
+          25,
           0,
-          15
+          12
         ]
       },
       {
-        "t": 17,
+        "t": 40,
         "rot": [
           35,
           0,
@@ -87,24 +105,33 @@
         ]
       },
       {
-        "t": 19,
+        "t": 58,
         "rot": [
-          -92,
+          48,
+          0,
+          22
+        ],
+        "ease": "ease_in_out_quad"
+      },
+      {
+        "t": 60,
+        "rot": [
+          -94,
           -8,
           0
         ],
         "ease": "ease_out_expo"
       },
       {
-        "t": 32,
+        "t": 76,
         "rot": [
-          -85,
+          -88,
           -6,
           0
         ]
       },
       {
-        "t": 44,
+        "t": 90,
         "rot": [
           0,
           0,
@@ -122,24 +149,84 @@
         ]
       },
       {
-        "t": 17,
+        "t": 26,
         "rot": [
           0,
-          25,
+          20,
           0
         ]
       },
       {
-        "t": 19,
+        "t": 58,
         "rot": [
-          -6,
-          -25,
+          4,
+          38,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      },
+      {
+        "t": 60,
+        "rot": [
+          -8,
+          -28,
           0
         ],
         "ease": "ease_out_expo"
       },
       {
-        "t": 44,
+        "t": 76,
+        "rot": [
+          -4,
+          -20,
+          0
+        ]
+      },
+      {
+        "t": 90,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 40,
+        "rot": [
+          6,
+          -15,
+          0
+        ]
+      },
+      {
+        "t": 58,
+        "rot": [
+          8,
+          -30,
+          0
+        ]
+      },
+      {
+        "t": 61,
+        "rot": [
+          0,
+          20,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 90,
         "rot": [
           0,
           0,
@@ -157,15 +244,24 @@
         ]
       },
       {
-        "t": 19,
+        "t": 40,
         "rot": [
-          -25,
+          -15,
           0,
           6
         ]
       },
       {
-        "t": 44,
+        "t": 60,
+        "rot": [
+          -30,
+          0,
+          8
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 90,
         "rot": [
           0,
           0,
@@ -183,15 +279,24 @@
         ]
       },
       {
-        "t": 19,
+        "t": 40,
         "rot": [
-          20,
+          14,
           0,
           -6
         ]
       },
       {
-        "t": 44,
+        "t": 60,
+        "rot": [
+          24,
+          0,
+          -8
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 90,
         "rot": [
           0,
           0,

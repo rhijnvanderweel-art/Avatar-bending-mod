@@ -554,6 +554,70 @@
     ],
     "subtitle": "subtitles.avatarbending.elite.duel_lower"
   },
+  "elite.resume": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/resume"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.resume"
+  },
+  "elite.storm_thunder": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/storm_thunder"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.storm_thunder"
+  },
+  "elite.hail_crash": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/hail_crash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.hail_crash"
+  },
+  "elite.sky_lance_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/sky_lance_charge"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.sky_lance_charge"
+  },
+  "elite.palm_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/palm_charge"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.palm_charge"
+  },
+  "elite.slowmo": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/slowmo"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.slowmo"
+  },
+  "elite.chest_burst": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/chest_burst"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.chest_burst"
+  },
+  "elite.undertow_grab": {
+    "sounds": [
+      {
+        "name": "avatarbending:elite/undertow_grab"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.elite.undertow_grab"
+  },
   "spirit.avatar_appear": {
     "sounds": [
       {

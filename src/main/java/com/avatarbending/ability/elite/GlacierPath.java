@@ -73,8 +73,17 @@ final class GlacierPath extends EliteAbility {
 	private void erupt(LivingEntity target, ConfigTree.Section c) {
 		Vec3 under = groundUnder(target.position().add(0, 0.5, 0), 6);
 		Fx.send(level(), "elite.ice_spike", under, dir, c.f("finalSize"), WaterCombat.ICE);
-		BendingSounds.play(level(), under, "elite.ice_spike_big", 1.4f);
-		shake(under, 20, 0.4f, 10);
+		// a crown of smaller spires bursts up round the great one (decision 120)
+		int crown = c.i("crownSpikes");
+		for (int k = 0; k < crown; k++) {
+			double a = k * Math.PI * 2 / crown + level().getRandom().nextDouble() * 0.5;
+			double r = c.d("crownRadius") * (0.8 + level().getRandom().nextDouble() * 0.4);
+			Vec3 p = groundUnder(under.add(Math.cos(a) * r, 1, Math.sin(a) * r), 4);
+			Fx.send(level(), "elite.ice_spike", p, dir, c.f("finalSize") * (0.35f + level().getRandom().nextFloat() * 0.2f), WaterCombat.ICE);
+		}
+		BendingSounds.play(level(), under, "elite.ice_spike_big", 2.4f);
+		shake(under, 32, c.f("shake"), 14);
+		flash(under, 40, c.i("flash"));
 		float dealt = hit(target, BendingDamage.Kind.ICE, c.f("damage"), dir, 0.2, c.d("launch"));
 		if (dealt > 0 && !harmless()) Freezes.freeze(target, c.i("freezeTicks"), 0, 1f);
 		fired(dealt > 0);

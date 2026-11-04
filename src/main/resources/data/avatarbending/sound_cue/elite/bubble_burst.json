@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "elite.bubble_burst",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "avatar.v_splash",
+      "volume": 1.0,
+      "pitch": 0.75,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_heavy_splash",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    },
+    {
+      "sound": "impact.water",
+      "volume": 1.0,
+      "pitch": 0.75,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

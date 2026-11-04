@@ -10,8 +10,9 @@ import com.avatarbending.world.arena.DuelArenas;
 
 /**
  * Elite earth 3, Fair Duel (tap): the bender stamps at the creature they look at ({@code range}) and the two of them
- * are raised into the sky on a platform of stone for a one-on-one fight ({@link DuelArenas}). The bender leaves elite
- * mode for the fight: they fight with their own hotbar.
+ * are raised into the sky on a platform of stone for a one-on-one fight ({@link DuelArenas}). The bender's elite mode
+ * is put aside for the fight (they fight with their own hotbar) and comes back, with the time it had left, when the
+ * duel is over and they are back on the ground (decision 120).
  */
 final class FairDuel extends EliteAbility {
 	private boolean started;
@@ -44,8 +45,8 @@ final class FairDuel extends EliteAbility {
 		if (DuelArenas.start(bender, target)) {
 			fired(true);
 			startCooldown();
-			// the fight is with the bender's own hotbar
-			if (bender.player() instanceof ServerPlayer p) EliteMode.leave(p, false);
+			// the fight is with the bender's own hotbar; elite mode waits and comes back when the duel is over (decision 120)
+			if (bender.player() instanceof ServerPlayer p) EliteMode.suspend(p);
 		}
 		finish(EndReason.FINISHED);
 	}

@@ -45,7 +45,9 @@ final class CrushingWalls extends EliteAbility {
 	protected void onEvent(String event) {
 		ConfigTree.Section c = cfg();
 		if (event.equals("rise") && risen < 0) {
-			dir = lookFlat();
+			// the walls are real blocks on the world's grid (decision 120): they face the nearest compass direction
+			Vec3 look = lookFlat();
+			dir = Math.abs(look.x) > Math.abs(look.z) ? new Vec3(Math.signum(look.x), 0, 0) : new Vec3(0, 0, Math.signum(look.z) == 0 ? 1 : Math.signum(look.z));
 			centre = groundUnder(entity().position().add(dir.scale(c.d("distance"))).add(0, 1, 0), 6);
 			risen = age;
 			int ground = EarthCombat.stateId(level().getBlockState(BlockPos.containing(centre).below()));
@@ -62,8 +64,8 @@ final class CrushingWalls extends EliteAbility {
 		double halfLen = c.d("wallLength") / 2, half = c.d("gap");
 		AABB box = new AABB(centre, centre).inflate(Math.abs(side.x) * half + Math.abs(dir.x) * halfLen + 0.5, 0,
 				Math.abs(side.z) * half + Math.abs(dir.z) * halfLen + 0.5).expandTowards(0, c.d("wallHeight"), 0);
-		BendingSounds.play(level(), centre, "elite.walls_slam", 2f);
-		shake(centre, 28, c.f("shake"), 14);
+		BendingSounds.play(level(), centre, "elite.walls_slam", 2.6f);
+		shake(centre, 36, c.f("shake"), 16);
 		List<LivingEntity> caught = new ArrayList<>();
 		for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, box, e -> e != entity() && e.isAlive())) {
 			Vec3 rel = e.position().subtract(centre);

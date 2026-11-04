@@ -100,10 +100,13 @@ final class TideBubble extends EliteAbility {
 		BendingSounds.play(level(), at, "elite.bubble_burst", 1.4f);
 		boolean any = false;
 		for (LivingEntity e : around(at, c.d("burstRadius"))) {
-			any |= hit(e, BendingDamage.Kind.WATER, c.f("burstDamage"), e.position().subtract(at), c.d("burstKnockback"), 0.4) > 0;
+			// the nearer, the harder the water hits (decision 120)
+			float near = (float) (1 - 0.5 * Math.min(1, e.position().distanceTo(at) / c.d("burstRadius")));
+			any |= hit(e, BendingDamage.Kind.WATER, c.f("burstDamage") * near, e.position().subtract(at), c.d("burstKnockback") * near, 0.55) > 0;
 			WaterCombat.soak(e, c.f("wetSeconds"), harmless());
 		}
-		shake(at, 16, 0.35f, 10);
+		shake(at, c.d("burstRadius") * 3, c.f("burstShake"), 16);
+		flash(at, c.d("burstRadius") * 2.5, c.i("burstFlash"));
 		fired(any);
 		finish(EndReason.TOGGLED_OFF);
 	}

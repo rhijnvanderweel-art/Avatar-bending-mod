@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "elite.spike_erupt",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_smash",
+      "volume": 0.8,
+      "pitch": 0.85,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_basalt",
+      "volume": 0.6,
+      "pitch": 0.7,
+      "pitch_jitter": 0.1,
+      "delay": 2
+    },
+    {
+      "sound": "impact.earth",
+      "volume": 0.9,
+      "pitch": 0.9,
+      "pitch_jitter": 0.06,
+      "delay": 0
+    }
+  ]
+}

@@ -55,7 +55,12 @@ final class UndertowStrike extends EliteAbility {
 	@Override
 	protected void onEvent(String event) {
 		if (target == null) return;
-		if (event.equals("pull") && pullFrom < 0) {
+		if (event.equals("grab")) {
+			// the wind reaches out and takes hold of the far target (decision 120)
+			Fx.sendSeeded(level(), "elite.undertow_grab", entity().position().add(0, 1.3, 0), target.position().subtract(entity().position()),
+					cfg().i("pullTicks"), 0xE8F4FF, target.getId(), 96);
+			BendingSounds.play(level(), target.position(), "elite.undertow_grab", 1.6f);
+		} else if (event.equals("pull") && pullFrom < 0) {
 			pullFrom = age;
 			start = target.position();
 			BendingSounds.play(level(), target.position(), "elite.undertow_pull", 1.4f);
@@ -71,11 +76,24 @@ final class UndertowStrike extends EliteAbility {
 		if (target == null) return;
 		ConfigTree.Section c = cfg();
 		if (pullFrom >= 0 && !punched && !harmless()) {
-			// rushed in along the line to a step in front of the bender, faster and faster
-			float f = Math.min(1f, (age - pullFrom) / (float) Math.max(1, c.i("pullTicks")));
-			f = f * f;
+			// rushed in along the line, faster and faster, to just short of the bender; then the slow motion: it crawls the
+			// last stretch onto the fist (decision 120)
+			int tp = age - pullFrom, pullTicks = Math.max(1, c.i("pullTicks"));
 			Vec3 front = entity().position().add(lookFlat().scale(c.d("strikeDistance")));
-			Vec3 at = start.add(front.subtract(start).scale(f)).add(0, Math.sin(f * Math.PI) * 0.8, 0);
+			Vec3 near = entity().position().add(lookFlat().scale(c.d("strikeDistance") + c.d("slowGap")));
+			Vec3 at;
+			if (tp <= pullTicks) {
+				float f = tp / (float) pullTicks;
+				f = f * f;
+				at = start.add(near.subtract(start).scale(f)).add(0, Math.sin(f * Math.PI) * 0.8, 0);
+			} else {
+				if (tp == pullTicks + 1) {
+					Fx.sendSeeded(level(), "elite.fist_charge", entity().position(), lookFlat(), c.i("slowTicks"), 0xFFFFFF, entity().getId(), 96);
+					BendingSounds.play(level(), entity().position(), "elite.slowmo", 1.6f);
+				}
+				float g = Math.min(1f, (tp - pullTicks) / (float) Math.max(1, c.i("slowTicks")));
+				at = near.add(front.subtract(near).scale(g)).add(0, 0.25 * (1 - g), 0);
+			}
 			if (target instanceof ServerPlayer tp) tp.teleportTo(at.x, at.y, at.z);
 			else target.snapTo(at.x, at.y, at.z, target.getYRot(), target.getXRot());
 			target.setDeltaMovement(Vec3.ZERO);

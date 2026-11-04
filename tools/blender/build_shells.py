@@ -21,11 +21,10 @@ Coordinates: Blender X = the wearer's right, Y = forward, Z = up; armour in mode
 written in blocks; freeze in blocks around its centre. The .abm is written directly (abx.write_abm) so every frame
 keeps one topology.
 
-Since decision 119 it also makes the elite moves' spikes: `elite_rock_spike` (a faceted, tapering spike of rock with
-broken shards at its foot) and `elite_ice_spike` (a cluster of hexagonal ice crystals round a tall one), 1 block high,
-scaled by the game.
+(Round 11's elite spike meshes were dropped in round 12, decision 120: the elite spikes are built of real blocks in the
+game, see client/render/BlockShapes.)
 
-Writes models/mesh/stone_armor_<part>.abm, freeze_tall.abm, freeze_wide.abm, elite_rock_spike.abm, elite_ice_spike.abm, the textures
+Writes models/mesh/stone_armor_<part>.abm, freeze_tall.abm, freeze_wide.abm, the textures
 textures/entity/earth/stone_armor_rock.png, stone_armor_rock_cracked.png and textures/entity/water/freeze_ice.png,
 tools/blender/blend/shells.blend and tools/blender/previews/shells.jpg.
 
@@ -274,36 +273,6 @@ def freeze_pieces(half: tuple[float, float, float], rng: np.random.RandomState) 
     return pieces
 
 
-def spike_pieces(rng: np.random.RandomState, ice: bool) -> list[Piece]:
-    """The elite spikes (decision 119), 1 block tall on the origin: a faceted rock spike with a couple of broken shards
-    at its foot, or a cluster of ice crystals round one tall one."""
-    pieces: list[Piece] = []
-    if ice:
-        base = np.zeros(3)
-        pieces.append(Piece(hex_crystal(base, np.array((0.05, 0.03, 1.0)), 1.0, 0.2, 0.3), (0.86, 0.95, 1.0), 0.78, base, 0, rng,
-                            jitter=0.05, kind="crystal"))
-        for k in range(4):
-            a = k * math.pi / 2 + rng.uniform(-0.4, 0.4)
-            b = np.array((math.cos(a) * 0.12, math.sin(a) * 0.12, 0))
-            ax = np.array((math.cos(a) * 0.55, math.sin(a) * 0.55, 1.0))
-            pieces.append(Piece(hex_crystal(b, ax, rng.uniform(0.3, 0.55), rng.uniform(0.07, 0.11), rng.uniform(0, 1)), (0.8, 0.93, 1.0),
-                                0.7, b, 0, rng, jitter=0.05, kind="crystal"))
-        return pieces
-    pts = []
-    for z, r, n in ((0.0, 0.3, 9), (0.3, 0.22, 8), (0.62, 0.13, 7), (0.86, 0.06, 5)):
-        for k in range(n):
-            a = k * 2 * math.pi / n + rng.uniform(-0.3, 0.3)
-            rr = r * rng.uniform(0.8, 1.1)
-            pts.append((math.cos(a) * rr, math.sin(a) * rr, z + rng.uniform(-0.03, 0.03)))
-    pts.append((rng.uniform(-0.03, 0.03), rng.uniform(-0.03, 0.03), 1.0))
-    pieces.append(Piece(np.array(pts), ROCK[1], 1.0, np.zeros(3), 0, rng, jitter=0.12))
-    for k in range(3):
-        a = rng.uniform(0, 2 * math.pi)
-        c = np.array((math.cos(a) * 0.3, math.sin(a) * 0.3, 0.06))
-        pieces.append(Piece(chunk_points(c, (0.09, 0.08, 0.1), rng, 6, 0.45, 30, 0.3), ROCK[rng.randint(len(ROCK))], 1.0, c, 0, rng, jitter=0.14))
-    return pieces
-
-
 # ------------------------------------------------------------------ frames and export
 
 def ease(t: float) -> float:
@@ -517,19 +486,10 @@ def build() -> None:
         obj.scale = scale
     del frozen
 
-    # the elite spikes (decision 119), standing on the ground in front of the stand-ins
-    for name, ice, seed, at, size in (("elite_rock_spike", False, 1195, (2.6, 2.2, 0), 2.2), ("elite_ice_spike", True, 1196, (-0.8, 2.4, 0), 2.0)):
-        rng = np.random.RandomState(seed)
-        pieces = spike_pieces(rng, ice)
-        uvs, cols, pos, tris = export(pieces, MESH / f"{name}.abm", lambda piece, progress: 1.0, 1, 1.0)
-        obj = to_object(name, uvs, cols, pos, tris, ice_png if ice else rock_png, ice)
-        obj.location = at
-        obj.scale = (size * (0.5 if ice else 0.6), size * (0.5 if ice else 0.6), size)
-
     cams = []
     for name, loc, target in (("armor_front", (0.9, 3.6, 1.5), (0.7, 0.3, 1.0)), ("armor_back", (-0.4, -3.2, 1.9), (0.7, 0.2, 1.0)),
                               ("armor_close", (0.55, 1.45, 1.75), (0, 0, 1.6)), ("freeze_front", (-3.1, 4.2, 1.6), (-3.2, 0.4, 0.9)),
-                              ("freeze_side", (-0.4, 2.2, 2.4), (-3.2, 0.4, 0.8)), ("elite_spikes", (0.9, 6.2, 1.4), (0.9, 2.3, 1.0))):
+                              ("freeze_side", (-0.4, 2.2, 2.4), (-3.2, 0.4, 0.8))):
         data = bpy.data.cameras.new(name)
         data.lens = 40 if "close" in name else 32
         cam = abx.link(bpy.data.objects.new(name, data))
