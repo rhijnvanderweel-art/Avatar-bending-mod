@@ -12,6 +12,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -22,12 +23,13 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.ability.water.FrostBarrage;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.render.model.MeshAsset;
 import com.avatarbending.config.BendingConfig;
 
 /**
  * Water drawn in world space from public visual flags: the Tide Shield in front of a bender, the ice spikes of Frost
  * Barrage floating around them, water gathering for a Crashing Wave, the glowing strings of Puppet Master, and blocks
- * of ice around frozen creatures (one shared block for a full-moon freeze). Plus short-lived shapes started by server
+ * of hacked ice around frozen creatures, modelled in Blender (one shared block for a full-moon freeze; decision 118). Plus short-lived shapes started by server
  * bursts: water flowing from its source to the hands, the lash of the Water Whip, the frost of Deep Freeze and the ring
  * marking where Icefall will land.
  */
@@ -310,14 +312,31 @@ public final class WaterVisualsRenderer {
 		}
 		Vec3 center = box.getCenter().subtract(cam);
 		float t = e.tickCount + pt;
+		int light = EarthVisualsRenderer.lightAt(e.level(), box.getCenter());
+		float pad = group >= 2 ? 1.25f : 1.18f;
+		float sx = (float) box.getXsize() * pad + 0.15f, sy = (float) box.getYsize() * pad + 0.1f, sz = (float) box.getZsize() * pad + 0.15f;
+		// decision 118: hacked ice modelled in Blender, grown out of the ground; tall for people, a block for the rest
+		boolean tall = group < 2 && sy > 1.8f * Math.max(sx, sz);
+		MeshAsset mesh = MeshAsset.get(tall ? FREEZE_TALL : FREEZE_WIDE);
 		pose.pushPose();
 		pose.translate(center.x, center.y, center.z);
-		float pad = group >= 2 ? 1.25f : 1.18f;
-		pose.scale((float) box.getXsize() * pad + 0.15f, (float) box.getYsize() * pad + 0.1f, (float) box.getZsize() * pad + 0.15f);
-		WaterModels.ice(c, WaterModels.iceBlock(), state(t), pose, EarthVisualsRenderer.lightAt(e.level(), box.getCenter()),
-				(self ? 0x90 : 0xC8) << 24 | 0xFFFFFF);
+		if (mesh != null) {
+			pose.scale(sx, tall ? sy / 3f : sy, sz);
+			float frame = Math.min(1f, ShellGrowth.freezeAge(e, pt) / FREEZE_GROW_TICKS) * (mesh.frames - 1);
+			float alpha = self ? 0.7f : 1f;
+			c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(FREEZE_TEXTURE),
+					(p, buffer) -> mesh.submitSorted(p, buffer, frame, 0f, 0f, 0xFFFFFF, alpha, light));
+		} else {
+			pose.scale(sx, sy, sz);
+			WaterModels.ice(c, WaterModels.iceBlock(), state(t), pose, light, (self ? 0x90 : 0xC8) << 24 | 0xFFFFFF);
+		}
 		pose.popPose();
 	}
+
+	private static final net.minecraft.resources.Identifier FREEZE_TALL = com.avatarbending.AvatarBending.id("models/mesh/freeze_tall.abm");
+	private static final net.minecraft.resources.Identifier FREEZE_WIDE = com.avatarbending.AvatarBending.id("models/mesh/freeze_wide.abm");
+	private static final net.minecraft.resources.Identifier FREEZE_TEXTURE = com.avatarbending.AvatarBending.id("textures/entity/water/freeze_ice.png");
+	private static final float FREEZE_GROW_TICKS = 6f;
 
 	/** A water (or blood) link between two points, made of the segment model stretched and turned to fit. */
 	private static void link(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Vec3 a, Vec3 b, boolean blood) {

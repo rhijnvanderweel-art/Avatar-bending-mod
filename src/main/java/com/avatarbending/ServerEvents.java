@@ -107,6 +107,8 @@ public final class ServerEvents {
 			IrohDialogue.clear();
 			com.avatarbending.combat.Beams.clear();
 			com.avatarbending.combat.ClashSimulator.clear();
+			com.avatarbending.combat.CutsceneGuard.clear();
+			com.avatarbending.world.sanctuary.DoorCutscene.clear();
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
@@ -149,6 +151,8 @@ public final class ServerEvents {
 			Restraints.forget(player.getUUID());
 			com.avatarbending.ability.fire.FireAbilities.forget(player.getUUID());
 			com.avatarbending.entity.TailwindEntity.forget(player.getUUID());
+			com.avatarbending.world.sanctuary.DoorCutscene.forget(player);
+			com.avatarbending.combat.CutsceneGuard.forget(player.getUUID());
 		});
 		// creatures that despawn or unload never die or log out: drop what was kept about them (a long-running server
 		// would otherwise collect an entry for every hostile bender that ever fought)
@@ -185,6 +189,8 @@ public final class ServerEvents {
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> restrained(player));
 
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			// nobody is hurt while they watch a cutscene (decision 118); the void and /kill still count
+			if (com.avatarbending.combat.CutsceneGuard.isProtected(entity) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
 			if (com.avatarbending.combat.ClashSimulator.shielded(entity)) return false;
 			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 			if (source.is(DamageTypes.IN_WALL)) {

@@ -163,6 +163,8 @@ COLORS: dict[str, tuple] = {
     "avatarbending:statue": (150, 150, 145), "avatarbending:statue_pedestal": (170, 165, 155),
     "avatarbending:statue_barrier": (165, 160, 152), "avatarbending:sanctuary_door": (95, 62, 34),
     "avatarbending:door_barrier": (120, 80, 45),
+    # the way down to the oasis (decision 118)
+    "avatarbending:moon_ice": (200, 232, 252), "avatarbending:oasis_seal": (150, 205, 240), "avatarbending:moon_dial": (60, 72, 110),
 }
 
 TRANSPARENT = {  # id: alpha
@@ -174,6 +176,7 @@ TRANSPARENT = {  # id: alpha
     "minecraft:cobweb": 0.35, "avatarbending:sun_lens": 0.6, "minecraft:iron_bars": 0.6,
     "minecraft:green_stained_glass": 0.55, "minecraft:lime_stained_glass": 0.5, "minecraft:tinted_glass": 0.75,
     "avatarbending:statue_barrier": 0.55, "avatarbending:door_barrier": 0.8,
+    "avatarbending:moon_ice": 0.35, "avatarbending:oasis_seal": 0.75,
 }
 
 EMISSIVE = {"minecraft:sea_lantern", "minecraft:glowstone", "minecraft:shroomlight", "minecraft:lava", "minecraft:magma_block",

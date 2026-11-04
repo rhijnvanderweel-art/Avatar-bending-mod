@@ -124,6 +124,47 @@ public final class MeshAsset {
 		}
 	}
 
+	/**
+	 * Like {@link #submit}, but the triangles go out from the farthest to the nearest as seen from the camera (decision
+	 * 118), so a see-through mesh with faces inside it (the freeze ice) blends right from every side. The camera is the
+	 * origin of the pose's space.
+	 */
+	public void submitSorted(PoseStack.Pose p, VertexConsumer buffer, float frame, float du, float dv, int tint, float alpha, int light) {
+		float f = Math.max(0f, Math.min(frames - 1, frame));
+		int a = Math.min(frames - 1, (int) f), b = Math.min(frames - 1, a + 1);
+		float t = f - a;
+		int baseA = a * vertices * 3, baseB = b * vertices * 3;
+		for (int i = 0; i < vertices; i++) {
+			int ka = baseA + i * 3, kb = baseB + i * 3, s = i * 6;
+			for (int c = 0; c < 3; c++) {
+				scratch[s + c] = (pos[ka + c] + (pos[kb + c] - pos[ka + c]) * t) / 8192f;
+				scratch[s + 3 + c] = (nrm[ka + c] + (nrm[kb + c] - nrm[ka + c]) * t) / 127f;
+			}
+		}
+		org.joml.Vector3f cam = new org.joml.Matrix4f(p.pose()).invert().transformPosition(new org.joml.Vector3f());
+		int n = tris.length / 3;
+		long[] order = new long[n];
+		for (int k = 0; k < n; k++) {
+			float d = 0;
+			for (int c = 0; c < 3; c++) {
+				int s = tris[k * 3 + c] * 6;
+				float dx = scratch[s] - cam.x, dy = scratch[s + 1] - cam.y, dz = scratch[s + 2] - cam.z;
+				d += dx * dx + dy * dy + dz * dz;
+			}
+			// the bits of a positive float sort like the float: distance in the high bits, the triangle in the low ones
+			order[k] = (long) Float.floatToIntBits(d) << 32 | k;
+		}
+		java.util.Arrays.sort(order);
+		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb = (tint & 0xFF) / 255f;
+		for (int o = n - 1; o >= 0; o--) { // farthest first
+			int k = (int) (order[o] & 0xFFFFFFFFL);
+			vertex(p, buffer, tris[k * 3], du, dv, tr, tg, tb, alpha, light);
+			vertex(p, buffer, tris[k * 3 + 1], du, dv, tr, tg, tb, alpha, light);
+			vertex(p, buffer, tris[k * 3 + 2], du, dv, tr, tg, tb, alpha, light);
+			vertex(p, buffer, tris[k * 3 + 2], du, dv, tr, tg, tb, alpha, light);
+		}
+	}
+
 	private void vertex(PoseStack.Pose p, VertexConsumer buffer, int i, float du, float dv, float tr, float tg, float tb, float alpha, int light) {
 		int s = i * 6;
 		int c = color[i];

@@ -21,6 +21,10 @@ import com.avatarbending.block.DoorBarrierBlock;
 import com.avatarbending.block.HamasChestBlock;
 import com.avatarbending.block.InvisibleBarrierBlock;
 import com.avatarbending.block.MeditationMatBlock;
+import com.avatarbending.block.MoonDialBlock;
+import com.avatarbending.block.MoonIceBlock;
+import com.avatarbending.block.OasisSealBlock;
+import com.avatarbending.block.OasisSealBlockEntity;
 import com.avatarbending.block.SanctuaryDoorBlock;
 import com.avatarbending.block.SanctuaryDoorBlockEntity;
 import com.avatarbending.block.SpiritWaterBlock;
@@ -34,7 +38,8 @@ import com.avatarbending.block.SunLensBlockEntity;
 /**
  * Hama's locked chest, and the sacred blocks of the structures: the spirit oasis (stone, grass, water), the Spirit World island (grass, stone),
  * the Fire Temple's meditation mat, and the air temple sanctuary (decision 115: its stone, the Avatar statues, their
- * pedestals and invisible bodies, the great doors and the doorway's invisible barrier). All of them are indestructible like bedrock (no mining, blast-proof, pistons
+ * pedestals and invisible bodies, the great doors and the doorway's invisible barrier), and the way down to the oasis
+ * (decision 118: the moon ice window, the moon seal and its moon dials). All of them are indestructible like bedrock (no mining, blast-proof, pistons
  * cannot move them, bending cannot break them) and drop nothing. They have items for creative builders and
  * {@code /give}, but are not in the creative tabs.
  */
@@ -95,6 +100,20 @@ public final class ModBlocks {
 	public static final Block DOOR_BARRIER = register("door_barrier", DoorBarrierBlock::new, sacred().mapColor(MapColor.NONE)
 			.sound(SoundType.WOOD).noOcclusion().isViewBlocking((s, l, p, a) -> false).isSuffocating((s, l, p) -> false)
 			.isRedstoneConductor((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false));
+
+	// ------------------------------------------------------------------ the way down to the spirit oasis (decision 118)
+	/** The clear window in the palace hall's floor over the oasis. */
+	public static final Block MOON_ICE = register("moon_ice", MoonIceBlock::new, sacred().mapColor(MapColor.ICE).sound(SoundType.GLASS)
+			.noOcclusion().lightLevel(s -> 3).isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false)
+			.isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	/** The carved ice closing the shrine's doorway; melts away when the moon dials are right. */
+	public static final Block OASIS_SEAL = register("oasis_seal", OasisSealBlock::new, sacred().mapColor(MapColor.ICE).sound(SoundType.GLASS)
+			.noOcclusion().lightLevel(s -> s.getValue(OasisSealBlock.OPEN) ? 0 : 5).isValidSpawn((s, l, p, t) -> false)
+			.isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	public static final BlockEntityType<OasisSealBlockEntity> OASIS_SEAL_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			AvatarBending.id("oasis_seal"), new BlockEntityType<>(OasisSealBlockEntity::new, Set.of(OASIS_SEAL)));
+	/** A carved moon disc beside the seal, turned by hand through the moon's eight faces. */
+	public static final Block MOON_DIAL = register("moon_dial", MoonDialBlock::new, sacred().mapColor(MapColor.SNOW).sound(SoundType.STONE));
 
 	private ModBlocks() {
 	}

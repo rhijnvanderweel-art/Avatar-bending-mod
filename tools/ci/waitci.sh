@@ -7,7 +7,7 @@
 sha=$1
 name=${2:-build}
 for i in $(seq 1 120); do
-  out=$(curl -s "https://api.github.com/repos/rhijnvanderweel-art/avatar-mod-pictures/actions/runs?head_sha=$sha" | python3 -c "
+  out=$(curl -s "https://api.github.com/repos/rhijnvanderweel-art/Avatar-bending-mod/actions/runs?head_sha=$sha" | python3 -c "
 import json,sys
 d=json.load(sys.stdin)
 r=[x for x in d.get('workflow_runs',[]) if x['name']=='$name' and x['event']=='push']

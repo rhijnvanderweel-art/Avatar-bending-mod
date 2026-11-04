@@ -14,7 +14,7 @@ import com.avatarbending.client.gui.Ui;
 import com.avatarbending.net.Payloads;
 
 /**
- * The camera work of the Avatar State moves (decisions 109, 113), on this client only: cutscenes, screen shakes (any
+ * The camera work of the Avatar State moves and the sanctuary doors (decisions 109, 113, 118), on this client only: cutscenes, screen shakes (any
  * number at once, each fading with time and with distance from its centre) and impact frames (a few frames of stark
  * black and white over the whole screen).
  * <p>
@@ -30,7 +30,7 @@ public final class Cinema {
 	}
 
 	/** Every cutscene the server can start; each has a track in assets/avatarbending/cutscene/. */
-	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon"};
+	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon", "sanctuary_door"};
 	private static final List<Shake> SHAKES = new ArrayList<>();
 	private static CutsceneTrack track;
 	private static long sceneStart;

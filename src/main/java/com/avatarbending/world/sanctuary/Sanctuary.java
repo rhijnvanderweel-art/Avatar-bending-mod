@@ -22,6 +22,7 @@ import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.block.StatueBlock;
 import com.avatarbending.block.StatueBlockEntity;
+import com.avatarbending.combat.CutsceneGuard;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
@@ -103,11 +104,14 @@ public final class Sanctuary {
 		Scheduler.later(c.i("burstTicks"), () -> {
 			// everyone in the room blacks out, the avatar too
 			double r = c.d("blackoutRadius");
+			// a blackout counts as a cutscene: nobody in it can be hurt (decision 118)
 			for (ServerPlayer other : level.getEntitiesOfClass(ServerPlayer.class, new AABB(at, at).inflate(r))) {
 				ServerNet.send(other, new Payloads.Fx("sanctuary.blackout", at.x, at.y, at.z, c.i("blackoutTicks"), 0, 0, 1, 0, 0));
+				CutsceneGuard.protect(other, c.i("blackoutTicks"));
 			}
 			if (p.level() == level && p.position().distanceTo(at) > r) {
 				ServerNet.send(p, new Payloads.Fx("sanctuary.blackout", at.x, at.y, at.z, c.i("blackoutTicks"), 0, 0, 1, 0, 0));
+				CutsceneGuard.protect(p, c.i("blackoutTicks"));
 			}
 			BendingSounds.play(level, at, "sanctuary.blackout", 1.5f);
 			Scheduler.later(c.i("blackoutTicks"), () -> {

@@ -157,6 +157,17 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png` | 16x16 Hama's locked chest, sides and back, with a ring handle |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png` | 16x16 Hama's locked chest, lid seen from above |
 | `src/main/resources/assets/avatarbending/textures/block/meditation_mat.png` | 16x16 Meditation mat in the Fire Temple |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_0.png` | 16x16 moon dial face: the new moon |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_1.png` | 16x16 moon dial face: the waxing crescent |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_2.png` | 16x16 moon dial face: the first quarter |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_3.png` | 16x16 moon dial face: the waxing gibbous |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_4.png` | 16x16 moon dial face: the full moon |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_5.png` | 16x16 moon dial face: the waning gibbous |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_6.png` | 16x16 moon dial face: the last quarter |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_7.png` | 16x16 moon dial face: the waning crescent |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_side.png` | 16x16 moon dial, carved white stone side |
+| `src/main/resources/assets/avatarbending/textures/block/moon_ice.png` | 16x16 moon ice: the clear window over the spirit oasis (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/oasis_seal.png` | 16x16 moon seal: carved ice with a crescent moon (translucent) |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png` | 16x16 sanctuary bricks |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_side.png` | 16x16 fluted sanctuary pillar, side |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png` | 16x16 sanctuary pillar, top |
@@ -652,11 +663,17 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/oasis/dial_turn.ogg` | A moon dial of the oasis seal turned by hand: a short stone grind, a click and a soft chime (decision 118) |
+| `src/main/resources/assets/avatarbending/sounds/oasis/seal_close.ogg` | Ice grows back over the shrine's doorway: a rising crystal shimmer and a soft thud |
+| `src/main/resources/assets/avatarbending/sounds/oasis/seal_open.ogg` | The moon seal melts away: ice cracking, a rush of meltwater and a rising chord of bells (decision 118) |
 | `src/main/resources/assets/avatarbending/sounds/raid/horn.ogg` | A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath |
 | `src/main/resources/assets/avatarbending/sounds/sanctuary/awaken.ogg` | The air Avatars wake: a rising chord of wind and a deep hum through the stone |
 | `src/main/resources/assets/avatarbending/sounds/sanctuary/blackout.ogg` | Everything goes dark: a soft rushing fall into silence |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_blast.ogg` | Two beams of air blasted at the sanctuary doors (decision 118): a rising double roar that holds |
 | `src/main/resources/assets/avatarbending/sounds/sanctuary/door_close.ogg` | The sanctuary doors swing shut and boom closed |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_horns.ogg` | The wind runs up through the great bronze horns of the doors: a deep hollow horn call over rushing air |
 | `src/main/resources/assets/avatarbending/sounds/sanctuary/door_open.ogg` | The sanctuary's great wooden doors grind open: a deep creak over a stone rumble |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_unlock.ogg` | The iron clasp at the top of the doors springs open: a ratchet, a heavy clank and a burst of air |
 
 ## Still to come (generated in later phases)
 

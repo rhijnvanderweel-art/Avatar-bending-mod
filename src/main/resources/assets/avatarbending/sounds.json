@@ -216,6 +216,56 @@
     ],
     "subtitle": "subtitles.avatarbending.sanctuary.blackout"
   },
+  "sanctuary.door_blast": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_blast"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.door_blast"
+  },
+  "sanctuary.door_horns": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_horns"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.door_horns"
+  },
+  "sanctuary.door_unlock": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_unlock"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.door_unlock"
+  },
+  "block.moon_dial.turn": {
+    "sounds": [
+      {
+        "name": "avatarbending:oasis/dial_turn",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.moon_dial.turn"
+  },
+  "block.oasis_seal.open": {
+    "sounds": [
+      {
+        "name": "avatarbending:oasis/seal_open"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.oasis_seal.open"
+  },
+  "block.oasis_seal.close": {
+    "sounds": [
+      {
+        "name": "avatarbending:oasis/seal_close",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.oasis_seal.close"
+  },
   "spirit.avatar_appear": {
     "sounds": [
       {

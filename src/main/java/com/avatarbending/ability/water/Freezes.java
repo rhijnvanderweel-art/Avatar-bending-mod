@@ -96,6 +96,7 @@ public final class Freezes {
 	/** Freezes a creature for {@code ticks}. {@code group} 0 = its own ice; {@code multiplier} > 1 = full-moon shatter. */
 	public static void freeze(LivingEntity e, int ticks, int group, float multiplier) {
 		if (!(e.level() instanceof ServerLevel level) || !e.isAlive()) return;
+		if (com.avatarbending.combat.CutsceneGuard.isProtected(e)) return; // nobody freezes in a cutscene (decision 118)
 		long until = level.getGameTime() + ticks;
 		Frozen old = FROZEN.get(e.getUUID());
 		if (old != null) {

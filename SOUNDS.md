@@ -60,6 +60,12 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:block.statue_pedestal.read` | Reading a statue's plaque | 0.7 | 1 ± 0.05 | vanilla `block/tuff/step1`, vanilla `block/tuff/step2` | implemented, not heard |
 | `avatarbending:sanctuary.awaken` | The air Avatars wake in the sanctuary: eyes alight, wind bursting from the statues | 1 | 1 ± 0.05 | synth `sanctuary/awaken` | implemented, not heard |
 | `avatarbending:sanctuary.blackout` | Everyone in the sanctuary blacks out | 1 | 1 ± 0.05 | synth `sanctuary/blackout` | implemented, not heard |
+| `avatarbending:sanctuary.door_blast` | Two beams of air blasted into the horns of the sanctuary doors (the door cutscene, decision 118) | 1 | 1 ± 0.05 | synth `sanctuary/door_blast` | implemented, not heard |
+| `avatarbending:sanctuary.door_horns` | The wind runs up through the bronze horns of the sanctuary doors | 1 | 1 ± 0.05 | synth `sanctuary/door_horns` | implemented, not heard |
+| `avatarbending:sanctuary.door_unlock` | The iron clasp of the sanctuary doors springs open | 1 | 1 ± 0.05 | synth `sanctuary/door_unlock` | implemented, not heard |
+| `avatarbending:block.moon_dial.turn` | A moon dial of the oasis seal is turned to the next face of the moon | 0.8 | 1 ± 0.05 | synth `oasis/dial_turn` | implemented, not heard |
+| `avatarbending:block.oasis_seal.open` | The moon seal melts away from the shrine's doorway (the oasis riddle is solved) | 1 | 1 ± 0.05 | synth `oasis/seal_open` | implemented, not heard |
+| `avatarbending:block.oasis_seal.close` | Ice grows back over the shrine's doorway | 0.9 | 1 ± 0.05 | synth `oasis/seal_close` | implemented, not heard |
 | `avatarbending:raid.horn` | A Fire Nation war horn: a raid or a new wave begins (heard far away) | 1 | 1 ± 0.05 | synth `raid/horn` | implemented, not heard |
 | `avatarbending:raid.victory` | A Fire Nation raid is beaten | 0.9 | 1 ± 0.05 | vanilla `ui/toast/challenge_complete`, vanilla `random/levelup` | implemented, not heard |
 

@@ -1607,6 +1607,65 @@ def sanctuary_blackout():
     return s.fade(s.reverb(s.mix((fall, 0.8, 0), (sub, 0.9, 0)), wet=0.5, tail=1.5))
 
 
+@sound("sanctuary/door_blast", "World", "Two beams of air blasted at the sanctuary doors (decision 118): a rising double roar that holds")
+def sanctuary_door_blast():
+    dur = 2.4
+    left = wind_bed(dur, 260, 5200, 5.5, 0.35) * s.env_adsr(dur, 0.12, 0.3, 0.85, 0.5)
+    right = wind_bed(dur, 320, 6000, 6.3, 0.35) * s.env_adsr(dur, 0.14, 0.3, 0.85, 0.5)
+    onset = whoosh(0.6, 400, 2600, peak=0.4)
+    body = s.lowpass(s.brown(dur), 260) * s.env_adsr(dur, 0.2, 0.3, 0.7, 0.6) * 0.5
+    return s.fade(s.reverb(s.mix((onset, 0.9, 0), (left, 0.7, 0.05), (right, 0.7, 0.08), (body, 0.6, 0.1)), wet=0.3, tail=0.8))
+
+
+@sound("sanctuary/door_horns", "World", "The wind runs up through the great bronze horns of the doors: a deep hollow horn call over rushing air")
+def sanctuary_door_horns():
+    dur = 2.6
+    vib = 1 + 0.006 * np.sin(np.linspace(0, dur * 2 * np.pi * 4.5, int(dur * s.SR)))
+    base = s.osc(dur, 73.4, 73.4, "saw")
+    tone = s.bandpass(base * vib[: len(base)], 60, 700) * s.env_adsr(dur, 0.45, 0.4, 0.85, 0.9)
+    upper = s.bandpass(s.osc(dur, 110, 111, "saw"), 90, 900) * s.env_adsr(dur, 0.7, 0.4, 0.6, 0.9) * 0.45
+    breath = wind_bed(dur, 180, 2600, 3.0, 0.4) * s.env_swell(dur, 0.5, 1.2) * 0.8
+    return s.fade(s.reverb(s.mix((tone, 0.8, 0), (upper, 0.6, 0.15), (breath, 0.9, 0)), wet=0.45, tail=1.4))
+
+
+@sound("sanctuary/door_unlock", "World", "The iron clasp at the top of the doors springs open: a ratchet, a heavy clank and a burst of air")
+def sanctuary_door_unlock():
+    dur = 1.6
+    ratchet = s.mix(*[(s.bandpass(s.white(0.05), 900, 4200) * s.env_exp(0.05, 0.001, 0.02), 0.6, k * 0.055) for k in range(6)])
+    clank = s.mix((bell(1.2, 196.0, 0.25), 0.6, 0), (bell(1.2, 293.7, 0.2), 0.4, 0))
+    thud = s.osc(0.7, 70, 40, "sine") * s.env_exp(0.7, 0.002, 0.2)
+    puff = whoosh(0.8, 2400, 500, peak=0.3)
+    return s.fade(s.reverb(s.mix((ratchet, 0.8, 0), (clank, 0.9, 0.34), (thud, 1.0, 0.34), (puff, 0.7, 0.36)), wet=0.4, tail=1.0))
+
+
+@sound("oasis/dial_turn", "World", "A moon dial of the oasis seal turned by hand: a short stone grind, a click and a soft chime (decision 118)")
+def oasis_dial_turn():
+    grind = s.bandpass(s.brown(0.32), 200, 1600) * s.env_adsr(0.32, 0.02, 0.1, 0.7, 0.12) * 0.7
+    click = s.bandpass(s.white(0.04), 1200, 5000) * s.env_exp(0.04, 0.001, 0.015)
+    chime = bell(1.0, 880.0, 0.35) * 0.35
+    return s.fade(s.reverb(s.mix((grind, 0.9, 0), (click, 0.8, 0.28), (chime, 0.6, 0.3)), wet=0.3, tail=0.6))
+
+
+@sound("oasis/seal_open", "World", "The moon seal melts away: ice cracking, a rush of meltwater and a rising chord of bells (decision 118)")
+def oasis_seal_open():
+    dur = 3.4
+    cracks = s.mix(*[(s.bandpass(s.white(0.06), 1500, 7000) * s.env_exp(0.06, 0.001, 0.02), 0.5, t) for t in (0.0, 0.11, 0.19, 0.33, 0.42, 0.6)])
+    melt = s.lowpass(s.pink(dur), 2400) * s.env_swell(dur, 0.35, 1.3) * 0.45
+    drips = s.mix(*[(bell(0.4, f, 0.08) * 0.2, 0.5, t) for f, t in ((1567.98, 0.9), (1318.5, 1.2), (1760.0, 1.5), (1174.7, 1.9))])
+    chord = s.mix((bell(dur, 523.25, 1.1), 0.4, 0.6), (bell(dur, 659.25, 1.1), 0.35, 0.8), (bell(dur, 783.99, 1.2), 0.3, 1.0),
+                  (bell(dur, 1046.5, 1.2), 0.25, 1.2))
+    return s.fade(s.reverb(s.mix((cracks, 0.9, 0), (melt, 0.8, 0.1), (drips, 0.6, 0), (chord, 0.8, 0)), wet=0.5, tail=1.5))
+
+
+@sound("oasis/seal_close", "World", "Ice grows back over the shrine's doorway: a rising crystal shimmer and a soft thud")
+def oasis_seal_close():
+    dur = 2.2
+    shimmer = s.sweep_bandpass(s.white(dur), 900, 6000, q=3.0) * s.env_swell(dur, 0.7, 1.6) * 0.5
+    tones = s.mix((bell(dur, 1174.7, 0.6), 0.3, 0.2), (bell(dur, 1567.98, 0.6), 0.25, 0.5), (bell(dur, 2093.0, 0.6), 0.2, 0.8))
+    thud = s.osc(0.5, 90, 50, "sine") * s.env_exp(0.5, 0.002, 0.15)
+    return s.fade(s.reverb(s.mix((shimmer, 0.8, 0), (tones, 0.6, 0), (thud, 0.8, 1.5)), wet=0.45, tail=1.0))
+
+
 @sound("spirit/avatar_appear", "Spirit", "A past Avatar's spirit appears: a shimmering bell swell")
 def spirit_avatar_appear():
     dur = 2.4

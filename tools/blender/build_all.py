@@ -1,6 +1,7 @@
-"""Builds everything made in Blender (decision 113): the tsunami mesh, the Earthen Moon block shape, the four
-Avatar State cutscenes, the textured props (sanctuary doors, comet, glider) and the Avatar statues of the sanctuary
-and Kyoshi Island (decision 115), with their .blend files and preview pictures.
+"""Builds everything made in Blender (decision 113): the tsunami mesh, the Earthen Moon block shape, the Avatar State
+cutscenes and the sanctuary doors' cutscene (decision 118), the textured props (sanctuary doors, comet, glider), the
+Stone Armor and Deep Freeze shells (decision 118) and the Avatar statues of the sanctuary and Kyoshi Island (decision
+115), with their .blend files and preview pictures.
 
 Run with Blender's Python: `python tools/blender/build_all.py` with the `bpy` module installed
 (tools/requirements-blender.txt), or `blender -b -P tools/blender/build_all.py`. Each part can also run on its own.
@@ -15,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_cutscenes  # noqa: E402
 import build_earthen_moon  # noqa: E402
 import build_props  # noqa: E402
+import build_shells  # noqa: E402
 import build_statues  # noqa: E402
 import build_tentacle_combo  # noqa: E402
 import build_tsunami  # noqa: E402
@@ -24,5 +26,6 @@ if __name__ == "__main__":
     build_earthen_moon.build()
     build_cutscenes.build()
     build_props.build()
+    build_shells.build()
     build_tentacle_combo.build()
     build_statues.build()

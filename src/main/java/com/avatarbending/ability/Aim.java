@@ -13,7 +13,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * "The creature you are looking at": the living entity closest to the crosshair within {@code range} blocks and
  * {@code degrees} of the aim, that the user can see (no wall in between). Forgiving on purpose, so abilities that
- * need a target (Deep Freeze, bloodbending) do not demand pixel-perfect aim.
+ * need a target (Deep Freeze, bloodbending) do not demand pixel-perfect aim. Someone watching a cutscene is never
+ * picked (decision 118).
  */
 public final class Aim {
 	private Aim() {
@@ -27,7 +28,7 @@ public final class Aim {
 		double bestDot = -1;
 		AABB box = user.getBoundingBox().expandTowards(look.scale(range)).inflate(range * Math.sin(Math.toRadians(degrees)) + 1.5);
 		for (LivingEntity e : user.level().getEntitiesOfClass(LivingEntity.class, box,
-				e -> e != user && e.isAlive() && !e.isSpectator() && filter.test(e))) {
+				e -> e != user && e.isAlive() && !e.isSpectator() && !com.avatarbending.combat.CutsceneGuard.isProtected(e) && filter.test(e))) {
 			Vec3 center = e.position().add(0, e.getBbHeight() * 0.5, 0);
 			Vec3 to = center.subtract(eye);
 			double dist = to.length();

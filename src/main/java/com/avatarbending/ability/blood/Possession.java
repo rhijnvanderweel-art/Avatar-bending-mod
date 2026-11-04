@@ -149,7 +149,7 @@ public final class Possession {
 
 	/** Can a player possess this creature: another player (not a spectator) or one of {@code possessTypes}? */
 	public static boolean canPossess(LivingEntity e) {
-		if (involved(e)) return false;
+		if (involved(e) || com.avatarbending.combat.CutsceneGuard.isProtected(e)) return false;
 		if (e instanceof ServerPlayer p) return !p.isSpectator();
 		String id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
 		for (String allowed : BendingConfig.get().strings(SECTION + ".possessTypes")) {

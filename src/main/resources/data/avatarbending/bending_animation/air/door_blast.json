@@ -1,0 +1,85 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. The sanctuary doors' cutscene (decision 118): the bender sinks into a wide stance and draws both hands back past the hips, then thrusts both arms out forward, up and apart at the two horns' mouths ('release' = the beams leave the hands) and holds them there against the push of the wind, leaning into it, then lowers the arms and straightens to watch the doors open.",
+  "length": 76,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 8,
+  "events": {
+    "release": 12
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 8, "rot": [34, 0, 20], "ease": "ease_out_quad" },
+      { "t": 12, "rot": [-112, 28, 8], "ease": "ease_out_expo" },
+      { "t": 18, "rot": [-108, 30, 6] },
+      { "t": 26, "rot": [-113, 27, 9] },
+      { "t": 34, "rot": [-109, 31, 6] },
+      { "t": 42, "rot": [-113, 28, 8] },
+      { "t": 54, "rot": [-110, 29, 7] },
+      { "t": 64, "rot": [-30, 8, 14], "ease": "ease_in_out_sine" },
+      { "t": 76, "rot": [0, 0, 4] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 8, "rot": [34, 0, -20], "ease": "ease_out_quad" },
+      { "t": 12, "rot": [-112, -28, -8], "ease": "ease_out_expo" },
+      { "t": 18, "rot": [-109, -31, -6] },
+      { "t": 26, "rot": [-113, -27, -9] },
+      { "t": 34, "rot": [-108, -30, -6] },
+      { "t": 42, "rot": [-112, -28, -8] },
+      { "t": 54, "rot": [-110, -29, -7] },
+      { "t": 64, "rot": [-30, -8, -14], "ease": "ease_in_out_sine" },
+      { "t": 76, "rot": [0, 0, -4] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 8, "rot": [14, 0, 0], "ease": "ease_out_quad" },
+      { "t": 12, "rot": [-6, 0, 0], "ease": "ease_out_expo" },
+      { "t": 30, "rot": [-4, 0, 0] },
+      { "t": 54, "rot": [-6, 0, 0] },
+      { "t": 66, "rot": [-3, 0, 0] },
+      { "t": 76, "rot": [0, 0, 0] }
+    ],
+    "head": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 8, "rot": [6, 0, 0] },
+      { "t": 12, "rot": [-14, 0, 0], "ease": "ease_out_expo" },
+      { "t": 54, "rot": [-16, 0, 0] },
+      { "t": 66, "rot": [-24, 0, 0] },
+      { "t": 76, "rot": [-10, 0, 0] }
+    ],
+    "right_leg": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 8, "rot": [-10, 0, 16], "ease": "ease_out_quad" },
+      { "t": 12, "rot": [-14, 0, 15], "ease": "ease_out_expo" },
+      { "t": 54, "rot": [-12, 0, 15] },
+      { "t": 66, "rot": [-4, 0, 6] },
+      { "t": 76, "rot": [0, 0, 0] }
+    ],
+    "left_leg": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 8, "rot": [12, 0, -16], "ease": "ease_out_quad" },
+      { "t": 12, "rot": [10, 0, -15], "ease": "ease_out_expo" },
+      { "t": 54, "rot": [10, 0, -15] },
+      { "t": 66, "rot": [4, 0, -6] },
+      { "t": 76, "rot": [0, 0, 0] }
+    ],
+    "root": [
+      { "t": 0, "pos": [0, 0, 0] },
+      { "t": 8, "pos": [0, 1.6, 0], "ease": "ease_out_quad" },
+      { "t": 12, "pos": [0, 1.2, 0], "ease": "ease_out_expo" },
+      { "t": 54, "pos": [0, 1.2, 0] },
+      { "t": 66, "pos": [0, 0.4, 0] },
+      { "t": 76, "pos": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 12, "rot": [-38, 10, 0], "ease": "ease_out_expo" },
+      { "t": 54, "rot": [-36, 12, 0] },
+      { "t": 66, "rot": [0, 0, 0] }
+    ]
+  }
+}

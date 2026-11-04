@@ -30,6 +30,61 @@
   "description": "16x16 Meditation mat in the Fire Temple"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_0.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the new moon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_1.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waxing crescent"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_2.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the first quarter"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_3.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waxing gibbous"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_4.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the full moon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_5.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waning gibbous"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_6.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the last quarter"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_7.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waning crescent"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_side.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial, carved white stone side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_ice.png",
+  "category": "Blocks",
+  "description": "16x16 moon ice: the clear window over the spirit oasis (translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/oasis_seal.png",
+  "category": "Blocks",
+  "description": "16x16 moon seal: carved ice with a crescent moon (translucent)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png",
   "category": "Blocks",
   "description": "16x16 sanctuary bricks"

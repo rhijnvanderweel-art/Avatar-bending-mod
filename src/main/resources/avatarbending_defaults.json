@@ -144,10 +144,23 @@
       "fissureDepth": 0.2
     },
     "sanctuary": {
-      "_comment": "The air temple sanctuary (decision 115). Doors: open for wind (an airbending effect within doorWindReach in front of the doorway) or a right click from inside, swing over doorSwingTicks, shut after doorOpenTicks unless someone stands in the doorway. Statues: drawn up to statueViewDistance blocks away. The air trial: an avatar who reads every air statue's plaque within trialRadius of a pedestal wakes them: their eyes glow for statueGlowTicks and wind bursts from statueHeadHeight above each statue block; after burstTicks everyone within blackoutRadius blacks out for blackoutTicks, then the avatar learns air's full potential.",
+      "_comment": "The air temple sanctuary (decision 115). Doors: open for wind (an airbending effect within doorWindReach in front of the doorway, through the door cutscene below) or a right click from inside, swing over doorSwingTicks, shut after doorOpenTicks unless someone stands in the doorway. Statues: drawn up to statueViewDistance blocks away. The air trial: an avatar who reads every air statue's plaque within trialRadius of a pedestal wakes them: their eyes glow for statueGlowTicks and wind bursts from statueHeadHeight above each statue block; after burstTicks everyone within blackoutRadius blacks out for blackoutTicks, then the avatar learns air's full potential.",
       "doorOpenTicks": 200,
       "doorSwingTicks": 30,
       "doorWindReach": 4.0,
+      "_comment_doorCutscene": "Decision 118: from outside only an airbending player opens the doors, through a cutscene of doorCutsceneTicks (its camera was shot in Blender for 124 ticks; the steps below are timed to it). An air ability started while looking at the closed doors within doorTriggerReach, or an airbending effect of a player within doorWindOwnerRange reaching the space in front of them, starts it. The player steps doorStand blocks in front of the middle of the doorway (or the nearest free spot), cannot move or be hurt; at doorBeamTick two beams of air leave their hands for the horns' mouths (until doorBeamEndTick), at doorFlowTick the wind runs up through the horns for doorFlowTicks to the clasp doorClaspHeight up, which springs at doorUnlockTick; the doors open at doorOpenTick. Everyone within doorFxRadius sees it. One cutscene per door at a time.",
+      "doorCutsceneTicks": 124,
+      "doorTriggerReach": 14.0,
+      "doorWindOwnerRange": 40.0,
+      "doorStand": 5.0,
+      "doorBeamTick": 12,
+      "doorBeamEndTick": 54,
+      "doorFlowTick": 20,
+      "doorFlowTicks": 42,
+      "doorClaspHeight": 9.1,
+      "doorUnlockTick": 66,
+      "doorOpenTick": 74,
+      "doorFxRadius": 96.0,
       "statueViewDistance": 128,
       "trialRadius": 48,
       "statueGlowTicks": 220,
@@ -155,6 +168,12 @@
       "burstTicks": 40,
       "blackoutRadius": 48.0,
       "blackoutTicks": 100
+    },
+    "oasis": {
+      "_comment": "The way down to the spirit oasis under the Northern Water Tribe's palace (decision 118). The moon seal in the hall's shrine opens when the moon dials within dialRadius of its key block, read from left to right, show solution (phases: 0 new, 1 waxing crescent, 2 first quarter, 3 waxing gibbous, 4 full, 5 waning gibbous, 6 last quarter, 7 waning crescent). It closes again sealOpenTicks later once nobody stands in or by the doorway, and the dials are turned to other faces.",
+      "solution": [1, 2, 3, 4],
+      "dialRadius": 4,
+      "sealOpenTicks": 600
     },
     "raid": {
       "_comment": "Fire Nation raids (decision 115). A soldier defeated by bending drops the revenge potion with potionDropChance. Drunk within checkRadius of Air Nomads or Kyoshi Warriors it starts a raid: waves waves of baseSoldiers + soldiersPerWave per wave after the first, coming from spawnDistance away, waveDelayTicks apart; the raid area is radius around the defenders, who attack soldiers within fightRange. Every player who stood in the area gets rewardExp bending exp and maps (searching mapSearchChunks) to Hama's village, Iroh's tea camp and the other of air temple / Kyoshi Island. It ends without reward after abandonTicks with no player around or maxTicks in all.",

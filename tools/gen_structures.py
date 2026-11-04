@@ -807,13 +807,17 @@ def nwt_palace() -> Template:
             t.set(cx + a, my - 3 - (1 if a % 3 == 0 else 0), z, PI)
     t.set(cx, my + 6, 14, "minecraft:end_rod[facing=up]")
 
-    # ---------------------------------------------------------------- inside: the oasis hall
+    # ---------------------------------------------------------------- inside: the hall over the oasis (decision 118)
+    # the spirit oasis lies deep under the hall now: in the middle of the floor a round window of moon ice looks down on
+    # it, and the way down starts in the shrine by the west wall (nwt_oasis_way)
     x0, z0, x1, z1 = tiers[0][0]
     for x in range(x0 + 1, x1):
         for z in range(z0 + 1, z1):
             d = math.hypot(x - cx, z - cz)
             s = QBR
-            if 7.3 < d <= 8.3:
+            if d <= OASIS_WINDOW:
+                s = MOON_ICE
+            elif d <= OASIS_WINDOW + 1.0 or 7.3 < d <= 8.3:
                 s = BI
             elif d > 8.3 and (abs(x - cx) == abs(z - cz)):
                 s = PI
@@ -821,22 +825,8 @@ def nwt_palace() -> Template:
     for z in range(22, z1):
         for x in (21, 22, 23):
             t.set(x, P + 1, z, "minecraft:light_blue_carpet" if x == 22 else "minecraft:white_carpet")
-    for (a, b) in disc(7.3):
-        x, z = cx + a, cz + b
-        d = math.hypot(a, b)
-        if d <= 3.6:
-            t.set(x, P - 1, z, "avatarbending:spirit_oasis_stone")
-            t.set(x, P, z, "avatarbending:spirit_water")
-            t.set(x, P + 1, z, "avatarbending:spirit_water")
-        elif d <= 6.3:
-            t.set(x, P, z, "avatarbending:spirit_oasis_stone")
-            t.set(x, P + 1, z, "avatarbending:spirit_oasis_grass")
-        else:
-            t.set(x, P + 1, z, "avatarbending:spirit_oasis_stone")
-    for (fx, fz) in ((-5, 0), (5, 1), (0, -5), (1, 5), (-4, -3), (4, 3), (-3, 4), (3, -4), (-5, 2), (5, -2)):
-        t.set(cx + fx, P + 2, cz + fz, "minecraft:lily_of_the_valley")
-    for (lx, lz) in ((-6, -6), (6, -6), (-6, 6), (6, 6)):
-        t.set(cx + lx, P + 1, cz + lz, "avatarbending:spirit_oasis_stone")
+    for (lx, lz) in ((-6, -6), (6, -6), (-6, 6), (6, 6)):  # lamps round the window
+        t.set(cx + lx, P + 1, cz + lz, SQZ)
         t.set(cx + lx, P + 2, cz + lz, SEA)
     # columns round the oasis with soul lanterns on top
     for (px, pz) in ((cx - 9, cz - 9), (cx + 9, cz - 9), (cx - 9, cz + 9), (cx + 9, cz + 9)):
@@ -874,12 +864,200 @@ def nwt_palace() -> Template:
                 if abs(dx) + abs(dy) + abs(dz) <= 2:
                     t.set(cx + dx, moon_y + dy, cz + dz, SEA)
     t.set(cx, top_in + 1, cz, SEA)
-    # Tui and La, and two benders by the door
-    t.entity(cx - 1.5 + 0.5, P + 1.4, cz + 0.5, fish(0, False))
-    t.entity(cx + 1.5 + 0.5, P + 1.4, cz + 0.5, fish(1, False))
+    # two benders by the door
     t.entity(18.5, P + 1, 24.5, npc("water_tribe_bender"))
     t.entity(26.5, P + 1, 24.5, npc("water_tribe_bender"))
-    return t
+    # everything so far moves up OASIS_DEPTH layers, and the oasis is dug in under it
+    deep = Template(W, t.size[1] + OASIS_DEPTH, D)
+    for (x, y, z), b in t.blocks.items():
+        deep.blocks[(x, y + OASIS_DEPTH, z)] = b
+    for (x, y, z), nbt in t.entities:
+        deep.entities.append(((x, y + OASIS_DEPTH, z), nbt))
+    nwt_oasis_way(deep, P + OASIS_DEPTH, cx, cz)
+    return deep
+
+
+# The way down to the spirit oasis (decision 118). The palace template is OASIS_DEPTH layers deeper than it used to be
+# (its ground layer is PALACE_GROUND): under the hall lies a domed cavern with the oasis, reached through a shrine by
+# the hall's west wall. Its moon seal (oasis_seal, key in the middle of the bottom row) opens when the four moon dials
+# beside it show the moon's waking from left to right (world.oasis.solution); behind it a stair leads down west under
+# the wing, turns south, goes on down, and a level tunnel runs east into the cavern. The cavern, the tunnel and the
+# shrine are wrapped in indestructible spirit oasis stone, so the only way in is through the seal.
+OASIS_DEPTH = 12
+PALACE_GROUND = 1 + OASIS_DEPTH
+OASIS_WINDOW = 5.5
+MOON_ICE = "avatarbending:moon_ice"
+OASIS_STONE = "avatarbending:spirit_oasis_stone"
+OASIS_SACRED = {OASIS_STONE, "avatarbending:spirit_oasis_grass", "avatarbending:spirit_water", MOON_ICE}
+OASIS_DIAL_PHASES = {17: 5, 16: 0, 12: 7, 11: 2}  # the dials' faces as built (z: phase), not the answer
+
+
+def nwt_oasis_way(t: Template, P: int, cx: int, cz: int) -> None:
+    """The shrine, the tunnel and the oasis cavern, in the deepened palace template (P = the hall's floor layer)."""
+    inner: dict[tuple[int, int, int], str] = {}
+
+    def keep(x, y, z, state=AIR):
+        inner[(x, y, z)] = state
+
+    def column(x, z, floor, state, height=3):
+        keep(x, floor, z, state)
+        for y in range(floor + 1, floor + 1 + height):
+            keep(x, y, z)
+
+    # ---- the shrine by the west wall: x 11..15, z 11..17, its face (x = 15) towards the hall's middle
+    sx0, sx1, sz0, sz1 = 11, 15, 11, 17
+    for x in range(sx0, sx1 + 1):
+        for z in range(sz0, sz1 + 1):
+            for y in range(P + 1, P + 6):
+                t.set(x, y, z, OASIS_STONE)
+            t.set(x, P + 6, z, OASIS_STONE)
+    for z in range(sz0, sz1 + 1):  # a cornice of quartz stairs round the roof, a crescent on top
+        t.set(sx1 + 1, P + 6, z, stairs("quartz", "west", "top"))
+    for x in range(sx0, sx1 + 1):
+        t.set(x, P + 6, sz0 - 1, stairs("quartz", "south", "top"))
+        t.set(x, P + 6, sz1 + 1, stairs("quartz", "north", "top"))
+    for (a, b) in crescent(2.6, 2.0, (1.1, 0.7)):
+        t.set(sx0 + 2, P + 9 + b, cz + a, SEA)
+    t.set(sx0 + 2, P + 7, cz, CQZ)
+    # the seal: three wide, three high in the face; the four dials beside it at eye height
+    for z in (13, 14, 15):
+        for y in range(P + 1, P + 4):
+            key = "true" if (z == 14 and y == P + 1) else "false"
+            t.set(sx1, y, z, f"avatarbending:oasis_seal[facing=east,key={key},open=false]")
+    for z, phase in OASIS_DIAL_PHASES.items():
+        t.set(sx1, P + 2, z, f"avatarbending:moon_dial[facing=east,phase={phase}]")
+    for z in (sz0, sz1):  # soul lanterns on the corners of the face
+        t.set(sx1 + 1, P + 1, z, SQZ)
+        t.set(sx1 + 1, P + 2, z, SOUL_LANTERN)
+    # behind the seal: a landing, then the stair down west under the shrine's back and the hall's west wall
+    for z in (13, 14, 15):
+        keep(14, P, z, OASIS_STONE)
+        for y in range(P + 1, P + 6):
+            keep(14, y, z)
+        for x in (12, 13):
+            for y in range(P + 1, P + 6):
+                keep(x, y, z)
+    for x in range(13, 5, -1):  # x 13 .. 6: one step down per block (floor P-1 .. P-8)
+        for z in (13, 14, 15):
+            column(x, z, P - (14 - x), stairs("quartz", "east"), height=3 if x < 13 else 5)
+    for x in (5, 4, 3):  # the corner landing
+        for z in (13, 14, 15):
+            column(x, z, P - 9, stairs("quartz", "east") if x == 5 else PI)
+    # south under the wing, down to the cavern's floor
+    floor_y = P - 14
+    for z in range(16, 21):  # z 16 .. 20: floor P-10 .. P-14
+        for x in (3, 4, 5):
+            column(x, z, P - 10 - (z - 16), stairs("quartz", "north"))
+    for z in (21, 22):
+        for x in (3, 4, 5):
+            column(x, z, floor_y, PI)
+    # east, level, into the cavern
+    for x in range(6, 18):
+        for z in (20, 21, 22):
+            column(x, z, floor_y, BI if z == 21 else PI)
+    lanterns = [(9, P - 5 + 3, 14), (4, P - 9 + 3, 14), (4, P - 12 + 3, 18), (4, floor_y + 3, 21), (9, floor_y + 3, 21), (13, floor_y + 3, 21)]
+    for x, y, z in lanterns:
+        keep(x, y, z, SOUL_HANGING)
+
+    # ---- the cavern: a dome over the oasis, its top flat under the window
+    R = 9.5
+    for (a, b) in disc(R):
+        x, z = cx + a, cz + b
+        d = math.hypot(a, b)
+        if d <= OASIS_WINDOW:
+            top = P - 1
+        else:
+            top = int(floor_y + 4 + (P - 1 - floor_y - 4) * math.sqrt(max(0.0, 1 - ((d - OASIS_WINDOW) / (R - OASIS_WINDOW)) ** 2)))
+        for y in range(floor_y + 1, top + 1):
+            keep(x, y, z)
+        if d <= 3.6:  # the pond
+            keep(x, floor_y - 1, z, OASIS_STONE)
+            keep(x, floor_y, z, "avatarbending:spirit_water")
+            keep(x, floor_y + 1, z, "avatarbending:spirit_water")
+        elif d <= 6.3:  # the island's grass
+            keep(x, floor_y, z, OASIS_STONE)
+            keep(x, floor_y + 1, z, "avatarbending:spirit_oasis_grass")
+        elif d <= 7.3:  # its rim
+            keep(x, floor_y, z, OASIS_STONE)
+            keep(x, floor_y + 1, z, OASIS_STONE)
+        else:  # the walk round it
+            keep(x, floor_y, z, BI if d <= 8.3 else (PI if abs(a) == abs(b) else QBR))
+    for (fx, fz) in ((-5, 0), (5, 1), (0, -5), (1, 5), (-4, -3), (4, 3), (-3, 4), (3, -4), (-5, 2), (5, -2)):
+        keep(cx + fx, floor_y + 2, cz + fz, "minecraft:lily_of_the_valley")
+    for (lx, lz) in ((-6, -6), (6, -6), (-6, 6), (6, 6)):
+        keep(cx + lx, floor_y + 1, cz + lz, OASIS_STONE)
+        keep(cx + lx, floor_y + 2, cz + lz, SEA)
+    for (lx, lz) in ((-7, 0), (7, 0), (0, -7), (0, 7)):  # soul lanterns hanging from the dome
+        d = 7.0
+        top = int(floor_y + 4 + (P - 1 - floor_y - 4) * math.sqrt(max(0.0, 1 - ((d - OASIS_WINDOW) / (R - OASIS_WINDOW)) ** 2)))
+        keep(cx + lx, top, cz + lz, SOUL_HANGING)
+
+    # ---- write it, then wrap everything in the indestructible shell
+    for (x, y, z), state in inner.items():
+        t.set(x, y, z, state)
+    for (x, y, z) in list(inner):
+        for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            n = (x + dx, y + dy, z + dz)
+            if n in inner:
+                continue
+            have = t.get(*n)
+            if have in OASIS_SACRED or (have or "").startswith(("avatarbending:oasis_seal", "avatarbending:moon_dial")):
+                continue
+            t.set(*n, OASIS_STONE)
+    # Tui and La circle in the pond
+    t.entity(cx - 1.0, floor_y + 1.4, cz + 0.5, fish(0, False))
+    t.entity(cx + 2.0, floor_y + 1.4, cz + 0.5, fish(1, False))
+    check_oasis(t, P, cx, cz, inner)
+
+
+def check_oasis(t: Template, P: int, cx: int, cz: int, inner) -> None:
+    """The way down works: walking from the hall in front of the seal (open) reaches the oasis island's grass; with the
+    seal shut nothing in the hall reaches the tunnel; every cell of the way is wrapped in sacred blocks."""
+    def passable(st, seal_open):
+        if st is None:
+            return False
+        name = _name(st)
+        if name == "avatarbending:oasis_seal":
+            return seal_open
+        return name in (AIR, "avatarbending:spirit_water", "minecraft:lily_of_the_valley", "minecraft:soul_lantern",
+                        "minecraft:light_blue_carpet", "minecraft:white_carpet")
+
+    def ground(st):
+        return st is not None and not passable(st, True) or (st is not None and _name(st).endswith("_carpet"))
+
+    def walk(start, seal_open):
+        seen, todo = {start}, [start]
+        while todo:
+            x, y, z = todo.pop()
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for dy in (0, 1, -1):
+                    n = (x + dx, y + dy, z + dz)
+                    if n in seen or not t.inside(*n):
+                        continue
+                    if not (passable(t.get(*n), seal_open) and passable(t.get(n[0], n[1] + 1, n[2]), seal_open)):
+                        continue
+                    if not ground(t.get(n[0], n[1] - 1, n[2])):
+                        continue
+                    if dy == 1 and not passable(t.get(x, y + 2, z), seal_open):
+                        continue
+                    seen.add(n)
+                    todo.append(n)
+        return seen
+
+    start = (17, P + 1, 14)
+    assert passable(t.get(*start), False), "the hall in front of the seal is not free"
+    grass = {(x, y + 1, z) for (x, y, z), b in t.blocks.items() if _name(b[0]) == "avatarbending:spirit_oasis_grass"}
+    reach = walk(start, True)
+    assert grass & reach, "the oasis cannot be walked to from the hall through the open seal"
+    shut = walk(start, False)
+    assert not any(c in inner for c in shut), "with the seal shut the hall still leads into the tunnel"
+    for (x, y, z) in inner:
+        for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            n = (x + dx, y + dy, z + dz)
+            st = t.get(*n)
+            assert n in inner or (st is not None and (_name(st) in OASIS_SACRED or _name(st).startswith("avatarbending:oasis_seal")
+                                                     or _name(st).startswith("avatarbending:moon_dial"))), f"the way down is open at {n}: {st}"
+    print(f"palace: the oasis is {len(reach)} standing spots of walk from the hall, the way sealed")
 
 
 def nwt_gate() -> Template:
@@ -1122,7 +1300,7 @@ def northern_water_tribe():
         "canal": nwt_canal(33, [(4, 3), (14, 5), (26, 3)]),
     }
     parts = [
-        Part("palace", 0, -18, ground=1, blend=8, max_slope=10),
+        Part("palace", 0, -18, ground=PALACE_GROUND, blend=8, max_slope=10),
         Part("gate", 0, NWT_R - 1, ground=1, max_slope=6),
         Part("canal", 0, 14, ground=2, max_slope=7),
     ]

@@ -88,6 +88,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			FightingInput.tick(mc);
 			PoseLayer.tick();
 			com.avatarbending.client.render.FrozenPoses.tick();
+			com.avatarbending.client.render.ShellGrowth.tick(mc);
 			ClientSounds.tick();
 			ScooterRide.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
@@ -124,6 +125,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.AvatarMovesClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.SummonedMoonRenderer::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryClientFx::tick);
+		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryDoorFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.earth.SeismicClient::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
@@ -214,5 +216,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		SpiritClientFx.register();
 		com.avatarbending.client.fx.ClashFx.register();
 		com.avatarbending.client.fx.SanctuaryClientFx.register();
+		com.avatarbending.client.fx.SanctuaryDoorFx.register();
+		com.avatarbending.client.fx.OasisClientFx.register();
 	}
 }

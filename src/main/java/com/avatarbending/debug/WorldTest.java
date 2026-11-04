@@ -119,6 +119,8 @@ final class WorldTest {
 
 	private static void check(String name, ServerLevel level, BoundingBox box, int pieces, List<String> problems) {
 		int mats = 0, lenses = 0, spiritWater = 0, hamaChests = 0, chests = 0, solid = 0, pedestals = 0, doors = 0, barriers = 0;
+		int dials = 0, seals = 0;
+		BlockPos sealKey = null, doorHinge = null;
 		java.util.Map<String, Integer> statues = new java.util.TreeMap<>();
 		List<BlockPos> lensAt = new java.util.ArrayList<>();
 		for (BlockPos q : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
@@ -133,7 +135,14 @@ final class WorldTest {
 			else if (s.is(ModBlocks.HAMAS_CHEST)) hamaChests++;
 			else if (s.is(Blocks.CHEST)) chests++;
 			else if (s.is(ModBlocks.STATUE_PEDESTAL)) pedestals++;
-			else if (s.is(ModBlocks.SANCTUARY_DOOR)) doors++;
+			else if (s.is(ModBlocks.SANCTUARY_DOOR)) {
+				doors++;
+				if (s.getValue(com.avatarbending.block.SanctuaryDoorBlock.SIDE) == com.avatarbending.block.SanctuaryDoorBlock.Side.LEFT) doorHinge = q.immutable();
+			} else if (s.is(ModBlocks.MOON_DIAL)) dials++;
+			else if (s.is(ModBlocks.OASIS_SEAL)) {
+				seals++;
+				if (s.getValue(com.avatarbending.block.OasisSealBlock.KEY)) sealKey = q.immutable();
+			}
 			else if (s.is(ModBlocks.DOOR_BARRIER)) barriers++;
 			else if (s.is(ModBlocks.STATUE) && level.getBlockEntity(q) instanceof com.avatarbending.block.StatueBlockEntity st) {
 				statues.merge(st.statue(), 1, Integer::sum);
@@ -164,6 +173,10 @@ final class WorldTest {
 				if (spiritWater < 10) problems.add("northern_water_tribe: only " + spiritWater + " spirit water blocks");
 				if (fish != 2) problems.add("northern_water_tribe: " + fish + " spirit fish (expected Tui and La)");
 				if (tribe < 4) problems.add("northern_water_tribe: " + tribe + " water tribe benders (expected 6)");
+				if (dials != 4) problems.add("northern_water_tribe: " + dials + " moon dials (expected 4)");
+				if (seals != 9) problems.add("northern_water_tribe: " + seals + " moon seal blocks (expected 9)");
+				if (sealKey == null) problems.add("northern_water_tribe: the moon seal has no key block");
+				else oasisRiddle(level, sealKey, problems);
 			}
 			case "hamas_village" -> {
 				if (hamaChests != 1) problems.add("hamas_village: " + hamaChests + " locked chests (expected 1)");
@@ -191,6 +204,7 @@ final class WorldTest {
 				if (nomads < 6) problems.add("air_temple: " + nomads + " Air Nomads (expected 6)");
 				if (chests < 3) problems.add("air_temple: " + chests + " chests (expected 3)");
 				airTrial(level, box, problems);
+				if (doorHinge != null) doorCutscene(level, doorHinge, problems);
 			}
 			case "kyoshi_island" -> {
 				if (statues.getOrDefault("kyoshi_island", 0) != 1) problems.add("kyoshi_island: Kyoshi's statue missing (" + statues + ")");
@@ -233,6 +247,57 @@ final class WorldTest {
 		AvatarBending.LOGGER.info("World test: air trial woke {} statues", lit);
 		if (lit < 4) problems.add("air_temple: reading every air plaque woke " + lit + " statues (expected the 4 air Avatars)");
 		com.avatarbending.world.sanctuary.Sanctuary.forget(avatar.getUUID());
+	}
+
+	/**
+	 * The oasis riddle (decision 118): wrong faces keep the seal shut; the moon's waking on the dials, left to right,
+	 * opens every block of it; closing shuts it again and turns the dials away from the answer.
+	 */
+	private static void oasisRiddle(ServerLevel level, BlockPos key, List<String> problems) {
+		Direction facing = level.getBlockState(key).getValue(com.avatarbending.block.OasisSealBlock.FACING);
+		List<BlockPos> dials = com.avatarbending.world.oasis.OasisSeals.dials(level, key, facing);
+		List<BlockPos> seal = com.avatarbending.world.oasis.OasisSeals.sealBlocks(level, key);
+		if (dials.size() != 4 || seal.size() != 9) {
+			problems.add("northern_water_tribe: the seal finds " + dials.size() + " dials and " + seal.size() + " seal blocks (expected 4 and 9)");
+			return;
+		}
+		if (com.avatarbending.world.oasis.OasisSeals.dialTurned(level, dials.getFirst())) problems.add("northern_water_tribe: the seal opened for the built (wrong) faces");
+		int[] want = com.avatarbending.config.BendingConfig.get().ints("world.oasis.solution");
+		for (int i = 0; i < dials.size(); i++) {
+			BlockState d = level.getBlockState(dials.get(i));
+			level.setBlock(dials.get(i), d.setValue(com.avatarbending.block.MoonDialBlock.PHASE, want[i]), 3);
+		}
+		boolean opened = com.avatarbending.world.oasis.OasisSeals.dialTurned(level, dials.getLast());
+		long open = seal.stream().filter(p -> level.getBlockState(p).getValue(com.avatarbending.block.OasisSealBlock.OPEN)).count();
+		AvatarBending.LOGGER.info("World test: the oasis riddle opened {} of {} seal blocks", open, seal.size());
+		if (!opened || open != seal.size()) problems.add("northern_water_tribe: the right moon faces opened " + open + " of " + seal.size() + " seal blocks");
+		com.avatarbending.world.oasis.OasisSeals.close(level, key);
+		if (level.getBlockState(key).getValue(com.avatarbending.block.OasisSealBlock.OPEN)) problems.add("northern_water_tribe: the seal did not close");
+		if (com.avatarbending.world.oasis.OasisSeals.solved(level, dials)) problems.add("northern_water_tribe: closing left the dials on the answer");
+	}
+
+	/**
+	 * The sanctuary doors' cutscene (decision 118): an airbending player starts it (and cannot be hurt in it); a second
+	 * one cannot while it runs.
+	 */
+	private static void doorCutscene(ServerLevel level, BlockPos hinge, List<String> problems) {
+		FakePlayer first = player(level, "BendingTestDoorA");
+		FakePlayer second = player(level, "BendingTestDoorB");
+		BlockState door = level.getBlockState(hinge);
+		Direction out = door.getValue(com.avatarbending.block.SanctuaryDoorBlock.FACING);
+		Vec3 front = com.avatarbending.block.SanctuaryDoorBlock.doorwayFloorCentre(hinge, door).add(out.getStepX() * 3.0, 0, out.getStepZ() * 3.0);
+		first.snapTo(front.x, front.y, front.z, 0f, 0f);
+		second.snapTo(front.x + 1, front.y, front.z, 0f, 0f);
+		boolean started = com.avatarbending.world.sanctuary.DoorCutscene.start(first, level, hinge);
+		boolean guarded = com.avatarbending.combat.CutsceneGuard.isProtected(first);
+		boolean again = com.avatarbending.world.sanctuary.DoorCutscene.start(second, level, hinge);
+		AvatarBending.LOGGER.info("World test: door cutscene started {}, protected {}, a second one started {}", started, guarded, again);
+		if (!started) problems.add("air_temple: the door cutscene did not start");
+		if (!guarded) problems.add("air_temple: the player in the door cutscene can be hurt");
+		if (again) problems.add("air_temple: a second door cutscene started at the same door");
+		com.avatarbending.world.sanctuary.DoorCutscene.forget(first);
+		com.avatarbending.world.sanctuary.DoorCutscene.forget(second);
+		com.avatarbending.combat.CutsceneGuard.forget(first.getUUID());
 	}
 
 	/** The sun shaft: only air and glass above a lens up to the sky, only air below it down to the mat. */

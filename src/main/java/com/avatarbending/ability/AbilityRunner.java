@@ -316,6 +316,8 @@ public final class AbilityRunner {
 		s.active.put(def.id(), active);
 		active.start(fullMoon, noon);
 		cleanup(s);
+		// air bent at the sanctuary's doors opens them through their cutscene (decision 118)
+		if (b.player() != null && def.element() == Element.AIR) com.avatarbending.world.sanctuary.DoorCutscene.onAirBend(b.player(), def);
 		return active;
 	}
 

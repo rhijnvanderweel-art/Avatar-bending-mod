@@ -652,7 +652,7 @@ for key, text in [
         ("kyoshi_warrior.greet_3", "Our fans are not for cooling off, if that is what you were thinking."),
         ("tribe.greet_0", "The moon watches over our city. Welcome, traveller."),
         ("tribe.greet_1", "Mind the ice by the canal, it gets slippery at night."),
-        ("tribe.greet_2", "Have you seen the oasis in the palace? Tui and La swim there, always circling."),
+        ("tribe.greet_2", "The oasis lies far beneath the palace. Look down through the moon ice in the great hall and you can see Tui and La circling."),
         ("tribe.greet_3", "Push and pull, like the tide. That is all waterbending is, really."),
 ]:
     L["npc.avatarbending." + key] = text
@@ -706,6 +706,15 @@ for bid, name in [("sanctuary_stone", "Sanctuary Stone"), ("sanctuary_bricks", "
                   ("sanctuary_pillar", "Sanctuary Pillar"), ("statue", "Avatar Statue"), ("statue_barrier", "Statue Body"),
                   ("statue_pedestal", "Statue Pedestal"), ("sanctuary_door", "Sanctuary Door"), ("door_barrier", "Sanctuary Doorway")]:
     L["block.avatarbending." + bid] = name
+# the way down to the spirit oasis (decision 118)
+for bid, name in [("moon_ice", "Moon Ice"), ("oasis_seal", "Moon Seal"), ("moon_dial", "Moon Dial")]:
+    L["block.avatarbending." + bid] = name
+for key, text in [
+        ("oasis_seal.title", "The Seal of the Moon"),
+        ("oasis_seal.riddle", "\"Below lies the oasis of the Moon and the Ocean. Show me the Moon as she wakes, from her first light to her full face, and the ice will let you pass.\""),
+        ("oasis_seal.hint", "Turn the four moon dials beside the seal with a right click (sneak to turn one back). They are read from left to right; the Moon's light is born on her right side."),
+]:
+    L["message.avatarbending." + key] = text
 L["entity.avatarbending.avatar_spirit"] = "Spirit of a Past Avatar"
 L["entity.avatarbending.avatar_spirit.roku"] = "Avatar Roku"
 L["entity.avatarbending.avatar_spirit.kyoshi"] = "Avatar Kyoshi"

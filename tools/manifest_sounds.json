@@ -726,6 +726,24 @@
   "seconds": 0.76
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/oasis/dial_turn.ogg",
+  "category": "World",
+  "description": "A moon dial of the oasis seal turned by hand: a short stone grind, a click and a soft chime (decision 118)",
+  "seconds": 1.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/oasis/seal_close.ogg",
+  "category": "World",
+  "description": "Ice grows back over the shrine's doorway: a rising crystal shimmer and a soft thud",
+  "seconds": 4.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/oasis/seal_open.ogg",
+  "category": "World",
+  "description": "The moon seal melts away: ice cracking, a rush of meltwater and a rising chord of bells (decision 118)",
+  "seconds": 6.1
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/raid/horn.ogg",
   "category": "World",
   "description": "A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath",
@@ -744,16 +762,34 @@
   "seconds": 4.3
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_blast.ogg",
+  "category": "World",
+  "description": "Two beams of air blasted at the sanctuary doors (decision 118): a rising double roar that holds",
+  "seconds": 3.3
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_close.ogg",
   "category": "World",
   "description": "The sanctuary doors swing shut and boom closed",
   "seconds": 3.6
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_horns.ogg",
+  "category": "World",
+  "description": "The wind runs up through the great bronze horns of the doors: a deep hollow horn call over rushing air",
+  "seconds": 4.15
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_open.ogg",
   "category": "World",
   "description": "The sanctuary's great wooden doors grind open: a deep creak over a stone rumble",
   "seconds": 3.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_unlock.ogg",
+  "category": "World",
+  "description": "The iron clasp at the top of the doors springs open: a ratchet, a heavy clank and a burst of air",
+  "seconds": 2.54
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/spirit/ambience.ogg",

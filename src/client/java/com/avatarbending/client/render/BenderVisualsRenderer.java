@@ -64,6 +64,7 @@ public final class BenderVisualsRenderer {
 			WaterVisualsRenderer.clear();
 			AvatarVisuals.clear();
 			AvatarMovesRenderer.clear();
+			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
@@ -97,6 +98,7 @@ public final class BenderVisualsRenderer {
 		WaterVisualsRenderer.transients(pose, collector, now, cam, level);
 		AvatarVisuals.transients(pose, collector, now, cam);
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
+		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);
 		ClashRenderer.render(pose, collector, cam, pt, level);
 	}

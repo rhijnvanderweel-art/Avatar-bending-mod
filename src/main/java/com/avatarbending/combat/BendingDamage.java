@@ -149,6 +149,7 @@ public final class BendingDamage {
 	 * lava so it travels the same distance there.
 	 */
 	public static void knockback(Bender attacker, LivingEntity target, Vec3 direction, double strength, double lift) {
+		if (CutsceneGuard.isProtected(target)) return; // decision 118: nothing moves someone in a cutscene
 		for (var guard : KNOCKBACK_GUARDS) {
 			if (guard.test(target)) return;
 		}

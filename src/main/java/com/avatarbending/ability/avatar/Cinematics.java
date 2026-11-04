@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.combat.CutsceneGuard;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 
@@ -12,15 +13,23 @@ import com.avatarbending.net.ServerNet;
  * work: a cutscene on one player's screen ({@code cutscene.<id>}; the camera flies a scripted path around them while
  * nobody else sees anything special), a screen shake for everyone around a point ({@code avatar.shake}) and impact
  * frames ({@code avatar.impact_frame}: a few frames of stark black and white, as in anime when a huge blow lands).
+ * Whoever watches a cutscene cannot be hurt until it ends (decision 118).
  */
 public final class Cinematics {
 	private Cinematics() {
 	}
 
-	/** A cutscene of {@code ticks} on {@code player}'s screen, around where they stand and look now. */
+	/**
+	 * A cutscene of {@code ticks} on {@code player}'s screen, around where they stand and look now. They cannot be hurt
+	 * until it ends ({@link CutsceneGuard}, decision 118).
+	 */
 	public static void cutscene(ServerPlayer player, String id, int ticks) {
-		Vec3 at = player.position();
-		Vec3 look = player.getLookAngle();
+		cutscene(player, id, ticks, player.position(), player.getLookAngle());
+	}
+
+	/** A cutscene of {@code ticks} on {@code player}'s screen, shot around {@code at} facing {@code look}. */
+	public static void cutscene(ServerPlayer player, String id, int ticks, Vec3 at, Vec3 look) {
+		CutsceneGuard.protect(player, ticks);
 		ServerNet.send(player, new Payloads.Fx("cutscene." + id, at.x, at.y, at.z, (float) look.x, (float) look.y, (float) look.z,
 				ticks, 0, player.getRandom().nextInt()));
 	}

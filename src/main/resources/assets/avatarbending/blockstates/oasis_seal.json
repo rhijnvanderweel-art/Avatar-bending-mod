@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,key=false,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=north,key=false,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=north,key=true,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=north,key=true,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=east,key=false,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=east,key=false,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=east,key=true,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=east,key=true,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=south,key=false,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=south,key=false,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=south,key=true,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=south,key=true,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=west,key=false,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=west,key=false,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    },
+    "facing=west,key=true,open=false": {
+      "model": "avatarbending:block/oasis_seal"
+    },
+    "facing=west,key=true,open=true": {
+      "model": "avatarbending:block/oasis_seal_open"
+    }
+  }
+}

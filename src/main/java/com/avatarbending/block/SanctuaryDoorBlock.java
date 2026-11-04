@@ -37,8 +37,8 @@ import com.avatarbending.registry.ModBlocks;
  * The hinge of one leaf of the sanctuary's great doors (decision 115). The doorway is 8 blocks wide and 12 high: two
  * leaves of 4, each drawn as a Blender mesh by its hinge block's renderer, the rest of the opening filled with
  * invisible {@link DoorBarrierBlock}s. {@code facing} points out of the sanctuary; {@code side} says which leaf it is
- * for a visitor facing the doors. The doors open for wind only (see {@link SanctuaryDoorBlockEntity}), but from inside
- * a right click opens them. Indestructible.
+ * for a visitor facing the doors. From outside only an airbending player opens them, through a cutscene (decision
+ * 118, {@link com.avatarbending.world.sanctuary.DoorCutscene}); from inside a right click opens them. Indestructible.
  */
 public class SanctuaryDoorBlock extends HorizontalDirectionalBlock implements EntityBlock {
 	public enum Side implements StringRepresentable {
@@ -118,6 +118,27 @@ public class SanctuaryDoorBlock extends HorizontalDirectionalBlock implements En
 		BlockPos a = leftHinge(pos, door);
 		BlockPos b = a.relative(right(door), WIDTH - 1).above(HEIGHT - 1);
 		return AABB.encapsulatingFullBlocks(a, b);
+	}
+
+	/** The whole opening, as one box (for the door cutscene, decision 118). */
+	public static AABB doorway(BlockPos pos, BlockState door) {
+		return doorwayBox(pos, door);
+	}
+
+	/** The middle of the doorway's floor, on the line of the hinges. */
+	public static Vec3 doorwayFloorCentre(BlockPos pos, BlockState door) {
+		Direction right = right(door);
+		return Vec3.atBottomCenterOf(leftHinge(pos, door)).add(right.getStepX() * (WIDTH - 1) / 2.0, 0, right.getStepZ() * (WIDTH - 1) / 2.0);
+	}
+
+	/** Opens both leaves and the barriers (the door cutscene's last step). */
+	public static void openDoorway(ServerLevel level, BlockPos pos, BlockState door) {
+		setDoorway(level, pos, door, true);
+	}
+
+	/** True when {@code at} is on the sanctuary's side of the doors. */
+	public static boolean isInside(BlockPos pos, BlockState door, Vec3 at) {
+		return inside(pos, door, at);
 	}
 
 	static boolean doorwayOccupied(ServerLevel level, BlockPos pos, BlockState door) {
