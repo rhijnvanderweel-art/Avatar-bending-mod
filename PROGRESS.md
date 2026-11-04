@@ -885,3 +885,47 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Starting the Fair Duel ends elite mode for the bender (the owner: "the user will get his original hotbar back"), so its 10-minute wait starts then.
 - Tide Bubble falls apart quietly when another ability is used (no burst): the burst is the reward for letting go of it on purpose.
 - Tempest Wall's 80 x 50 blocks is a box in front of the bender, 20 blocks high.
+
+## Requests round 12 ("Fixes 5": elite mode bigger, the duel, block spikes, cinematic air cutscenes, sounds)
+
+**Done** (decision 120)
+
+- **Fair Duel, smooth**: the fighters no longer bob up and down while the platform rises or sinks. The server used to steer a player by velocity from where it last heard they were, a moment late, which overshot every tick; now each fighter's own client is sent the path and carries them along it smoothly (anyone else is moved by the server along the same path), and the server only puts them exactly in place at the top.
+- **Fair Duel platform**: one material all the way: it is drawn, block by block on the arena's grid, out of the very duel stone the real platform is built of, and the duel stone now looks like the grey-brown rock the rising platform was before. The drawn platform stays a moment at the top so it meets the real one without a flicker.
+- **Elite mode comes back after the duel**: starting a Fair Duel pauses the earthbender's elite mode (normal hotbar for the fight, no cooldown, its time left kept); when the duel is over and they are back on the ground it comes back with that time (a flash, a sound, "Elite Earth!"). Losing the duel (dying) starts the cooldown instead. V during the duel says elite mode waits for it.
+- **Minecraft-style spikes**: Earth Spikes, the earth entry's spikes and the Glacier Path's ice are built of real blocks on the world's grid (the ground's own blocks: dirt and stone out of grass, sandstone out of sand, and so on; packed and blue ice for Glacier Path), in six families: square, diamond and rough round spires, a leaning shard, twin peaks, and a spire with little spires round it; every spike gets its own height, taper, tip and turn from its seed, so a field of them never repeats. They shoot up past their height, settle, stand and sink back, throwing up the ground's own block particles.
+- **Earth entry**: the spikes now lean in and close over the bender's head, walling them in; then boulders of the same blocks crash down onto that cone until a mound covers it; it trembles; then every spike and boulder is flung away, spinning, with a burst of block debris.
+- **Fire entry**: the flames spread out of the feet: fourteen tongues of fire curling up and out in a widening spiral and a ring of fire running out over the ground, until they wrap the bender five blocks high; the arm sweep flings them all outwards.
+- **Tempest Wall**: the blast now leaves the joined fists as a knot of wind and fans out, its lanes of wind spreading and climbing until they are a wall 80 wide 18 blocks out; its front races out to 50 blocks in half a second. Only what the wind has reached hurts and carries.
+- **Hand Cannon cutscene** (96 ticks, was 50): wide as the bender lands behind the target out of the gust; over the shoulder as the palm is slowly laid on the back; slow motion, close from the side, while the wind is crushed into a knot under the palm (a deep slowed whoom and a heartbeat); the blast into the back with the first impact frames; cut to the front of the target as the wind bursts out of the chest, slowly, with the second impact frames (the blow lands then); then the target thrown away, the camera following it.
+- **Undertow Strike cutscene** (90 ticks, was 44): the hand reaches out; the wind races out and seizes the far target; it is ripped in; slow motion as it crawls the last stretch while the fist draws back with wind coiling round it; the punch with impact frames; the target thrown away.
+- **Elite moves feel like a last resort**, especially water:
+  - Tide Bubble: a bigger, wobbling ball of sea with currents racing round it; letting go throws out a dome of water, a column of spray and a ring wave over the ground: up to 14 damage within 10 blocks (half at the edge), a strong shake and impact frames.
+  - Ring Tide: a towering wall of sea, 6 to 7 blocks high where it rises, rolls out to 24 blocks with spray off its crest; 11 damage; the ground shakes as it rolls.
+  - Glacier Path: spikes of ice blocks growing to 5 blocks along the line; at the target a colossal 12-block spire with a crown of six smaller ones, a frost burst, a shake and impact frames; 17 damage and frozen.
+  - Hailstorm: a storm cloud wheeling in dark spiral arms, lit by lightning, thunder rolling; a harder rain of ice; every second or so a giant ice spear falls out of the cloud near someone under it and shatters (7 damage round it, slowness), leaving a stump of ice standing in the ground.
+  - Sky Lance: the clouds wheel open over the spot and the wind whirls on the ground for a moment, then a thicker beam slams down with dust, a shock ring and the ground's own debris (11 damage, still only a little shake, no impact frames).
+  - Fire Geyser: glowing cracks run out over the ground while it rumbles; then a column of fire 14 blocks high, wide at the foot, with a ring of flame round it, throwing lava bombs that arc out and splash down in fire.
+  - Crushing Walls: two walls of the ground's own blocks, 7 long and 5 high with broken tops, rise along the nearest compass direction and slam together with a burst of their own blocks, flying rock, a shock ring and the impact frames (22 damage).
+  - Boulder Storm's boulders are bigger (2.2); Earth Spikes' spikes are 8 blocks high with seven more round them (13 damage).
+  - Everyone sees an elite bender's **eyes blaze in their element's colours** (like the Avatar State's), with motes of their element circling them at three heights; on the bender's own screen the edges glow in the element's colour with a slow double pulse, like a heartbeat.
+- **Sounds**: every elite sound was rebuilt to hit hard: each blow is a stack of a sharp transient, a crack, a body thump and a sub-bass drop, with debris or spray, in a big room, pushed loud with soft clipping (about 6 dB louder than before, with as much low end); risers lead into the blows. The big ones are now cues with real vanilla impacts layered under them: the warden's sonic boom under the Hand Cannon and Undertow Strike, thunder under the Sky Lance and the Hailstorm, heavy splashes under the water moves, explosions and the heavy mace smash under the earth and fire moves, the ravager's roar under Tempest Wall, a heartbeat under the slow motion.
+
+**Animations**: `elite/air_hand_cannon` (96 ticks: lands low, the palm laid on slowly at 26, held trembling, the blast at 52, the wind out of the chest at 58) and `elite/air_undertow` (90 ticks: reach and grab at 12, rip at 24, the fist drawn back through the slow motion, the punch at 60) were rewritten; two Blender cutscenes reshot. Implemented, not visually verified.
+
+**Sounds**: all 36 elite sounds rebuilt; new: elite mode returning after a duel, thunder in the storm, a giant ice spear crashing, the sky opening before the Sky Lance, the wind crushed under the palm, the slow motion, the wind bursting out of the chest, the Undertow's grab; 29 layered cues with vanilla impacts. Implemented, not heard.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen or heard in the game yet: implemented, not visually verified / not heard. The cutscenes were checked in Blender's storyboards, the spike shapes in an offline voxel preview, the poses in `tools/pose_preview.py`, the sounds only by their loudness and spectrograms.
+- The duel lift moves a player through their own client: if that message is lost, they stay below and are put on their spot at the top when the countdown starts.
+- The "slow motion" is acted out (slow poses, slow wind, a crawling target, slowed effects): the game itself does not slow down, so other players' moves nearby run at normal speed.
+- The block spikes are drawn as blocks, not placed: they can stand inside walls and trees, and light is taken at their foot.
+- Lava bombs are only drawn (they do not set fire to anything where they land); the column of fire does the damage, as before.
+- The Undertow Strike's camera still assumes how far the target flies after the punch.
+
+**Deviations**
+
+- Starting a Fair Duel no longer starts elite mode's 10-minute wait (round 11 did): the owner asked for elite mode back when the duel ends, so it is paused and resumed instead; dying in the duel still ends it.
+- Crushing Walls now rise along the nearest compass direction (not exactly where the bender looks), so the walls sit on the block grid.
+- Glacier Path's ice and the earth spikes no longer use round 11's Blender spike meshes (removed); they are built of blocks.

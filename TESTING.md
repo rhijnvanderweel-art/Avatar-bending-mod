@@ -799,3 +799,40 @@ Setup: `/element @s water` (then air, fire, earth), `/max @s`, fighting mode on 
 - [ ] `elite/air_lance` (the right arm points at the sky, then sweeps down at the target on 9); `air_hand_cannon` (the palm flat on the target's back, the left hand bracing the wrist, the blast jolting the arm on 24); `air_tempest_charge` (hands pressed together and pushed forward, legs apart, held steady) and `air_tempest_release` (the thrust, pushed back by it); `air_undertow` (the left hand rips back on 6, the right fist drives forward on 19).
 - [ ] `elite/fire_geyser` (the palm presses down to the ground, then sweeps up on 9); `earth_boulders` (a stamp on 8, both arms heave up); `earth_spikes` (a quick stamp on 6, a fist punching up); `earth_duel` (a point at the opponent, a stamp on 8, both arms rise); `earth_walls` (arms swing out wide on 6, a clap in front on 22).
 - [ ] The six cutscenes' framing: water and air circle the bender, fire starts at the feet and pulls back, earth goes high and wide for the burial; Hand Cannon and Undertow keep both the bender and the target in frame.
+
+## Requests round 12 ("Fixes 5": elite mode bigger, the duel, block spikes, cinematic air cutscenes, sounds)
+
+Setup: `/element @s <element>`, `/max @s`, fighting mode on, `/bending creative elite true` (endless elite mode). Summon zombies or a dummy bender to hit (`/bending debug spawnnpc <variant>`). Turn the sound up: every elite sound is new.
+
+- [ ] **Duel rise**: earth, Fair Duel on a zombie (or player B): you glide up with the platform smoothly, no bobbing up and down; at the top you stand on it at once. **Sinking**: after the fight, you glide down with it, smoothly, and land on the ground.
+- [ ] **Duel platform**: while rising it is grey-brown rock made of blocks; at the top it is the same blocks (no change of look, no flicker when the real platform takes over); sinking, the same.
+- [ ] **Elite back after the duel**: during the duel your normal hotbar is up and V says elite mode waits; after the platform is back on the ground your elite hotbar comes back (a flash, a sound, "Elite Earth!") with the time it had left. Lose the duel (let the zombie kill you): no elite mode, the 10-minute wait runs.
+- [ ] **Earth Spikes**: cast it several times on flat grass, on sand, on stone: each spike is made of blocks (dirt, coarse dirt and stone out of grass; sandstone out of sand; stone out of stone), on the block grid, and they differ: square spires, diamond ones, rough round ones, leaning shards, twin peaks, spires with small spires round them. They burst up past their height and settle, then sink back.
+- [ ] **Earth entry**: spikes of blocks rise round you leaning in until their tips close over your head; boulders of blocks rain down onto them and cover the cone; it shakes; then everything is flung away spinning, with block debris and a shock ring.
+- [ ] **Fire entry**: flames start at your feet and spread outwards and upwards in a spiral, a ring of fire running out over the ground, until they cover you five blocks high; the arm sweep flings them outwards.
+- [ ] **Tempest Wall**: release: the wind leaves your fists narrow and fans out quickly (in about half a second it is a wall 80 wide, 50 long); a zombie a block in front of you but 6 blocks to the side is not caught (the fan is still narrow there), one 30 blocks ahead and 30 to the side is.
+- [ ] **Hand Cannon** (on a zombie, then on player B): the cutscene is longer: wide view as you land behind it; over the shoulder as the palm goes slowly onto its back; slow-motion side close-up with wind gathering under the palm (a deep whoom and a heartbeat); the blast into the back with black-and-white impact frames; cut to the front of the target as the wind bursts slowly out of its chest, impact frames again; then it is thrown far and the camera follows. The damage lands when the wind leaves the chest.
+- [ ] **Undertow Strike**: reach; the camera goes to the far target as the wind seizes it; it is ripped in; slow motion as it crawls the last stretch to your fist while wind coils round your fist; the punch with impact frames; it is thrown away.
+- [ ] **Tide Bubble**: a big wobbling ball of water with rings of current round it. Let go: a dome of water, a column of spray, a ring wave over the ground; zombies within 10 blocks are thrown hard (harder near you), the screen shakes and flashes.
+- [ ] **Ring Tide**: a wall of water 6-7 blocks high rises round you and rolls out to about 24 blocks, spray off its crest, the ground shaking.
+- [ ] **Glacier Path**: ice spikes of packed and blue ice blocks grow along the line to 5 blocks; at the first zombie a colossal spire 12 blocks high with six smaller ones round it, a frost burst, a shake and a flash; the zombie is frozen.
+- [ ] **Hailstorm**: a dark storm cloud turning in spiral arms, lightning flashing in it with thunder; ice rains hard; about every second a giant ice spear falls near a zombie under it and shatters, leaving a stump of ice; zombies near it are hurt and slowed.
+- [ ] **Sky Lance**: the clouds swirl open over the spot and the wind whirls on the ground for a moment, then a thick beam slams down with dust and flying bits of the ground; a little shake, no black frames.
+- [ ] **Fire Geyser**: glowing cracks run out over the ground, then a column of fire about 14 high with a ring of flame round it; lava bombs fly out in arcs and splash down in fire.
+- [ ] **Crushing Walls**: two walls of the ground's own blocks, 7 long and 5 high with broken tops, rise along the nearest compass direction and slam together with a burst of blocks and dust, the screen black and white for a moment.
+- [ ] **Elite eyes and aura**: in elite mode your eyes glow in your element's colours (air pale white-blue, water blue, fire orange-red, earth green), motes of your element circle you, and the edges of your screen glow in its colour with a slow double pulse.
+- [ ] **Sounds**: every elite move sounds heavy: deep booms you can feel, sharp cracks, debris, splashes, thunder; the Hand Cannon's chest burst and the Undertow's punch the heaviest of the air moves.
+
+**2 players**
+
+- [ ] B watches A's duel rise and sink from the ground: A and the platform move together smoothly, the platform looks the same all the way up and at the top.
+- [ ] Duel against B: B (the target) also rises and sinks smoothly on B's own screen.
+- [ ] B sees A's elite eyes and aura, A's block spikes, walls, entry mound and its blast, the fire entry's spreading flames, the Tempest Wall fanning out, the storm and its ice spears, the geyser and its lava bombs.
+- [ ] Hand Cannon and Undertow on B: B sees the same longer cutscene with the slow motion and both impact-frame beats; C cannot hurt either of them meanwhile.
+- [ ] B hears every new sound from where they stand (thunder and the big impacts from far off).
+
+**Animation review**
+
+- [ ] `elite/air_hand_cannon` (`/bending debug animtest elite/air_hand_cannon`): lands low (0), the right palm rises slowly and is laid flat in front at 26 with the left hand bracing the wrist, held with a small tremble, the body leaning in; at 52 the arm jolts back and the body recoils; the arm stays out, then lowers by 96.
+- [ ] `elite/air_undertow`: the left hand reaches far forward, fingers out (10-22), rips back at 24; the right fist cocks at the hip and draws back further and further, the body twisting (40-58); at 60 the fist drives straight forward and the body untwists; held, then let go.
+- [ ] The two cutscenes' framing: Hand Cannon's slow-motion shot shows the palm on the back, the chest shot shows the wind leaving the chest, the launch shot keeps the target in view; Undertow's slow-motion shot shows both the fist and the target.

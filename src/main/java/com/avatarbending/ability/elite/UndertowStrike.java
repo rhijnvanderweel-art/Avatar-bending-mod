@@ -78,20 +78,20 @@ final class UndertowStrike extends EliteAbility {
 		if (pullFrom >= 0 && !punched && !harmless()) {
 			// rushed in along the line, faster and faster, to just short of the bender; then the slow motion: it crawls the
 			// last stretch onto the fist (decision 120)
-			int tp = age - pullFrom, pullTicks = Math.max(1, c.i("pullTicks"));
+			int since = age - pullFrom, pullTicks = Math.max(1, c.i("pullTicks"));
 			Vec3 front = entity().position().add(lookFlat().scale(c.d("strikeDistance")));
 			Vec3 near = entity().position().add(lookFlat().scale(c.d("strikeDistance") + c.d("slowGap")));
 			Vec3 at;
-			if (tp <= pullTicks) {
-				float f = tp / (float) pullTicks;
+			if (since <= pullTicks) {
+				float f = since / (float) pullTicks;
 				f = f * f;
 				at = start.add(near.subtract(start).scale(f)).add(0, Math.sin(f * Math.PI) * 0.8, 0);
 			} else {
-				if (tp == pullTicks + 1) {
+				if (since == pullTicks + 1) {
 					Fx.sendSeeded(level(), "elite.fist_charge", entity().position(), lookFlat(), c.i("slowTicks"), 0xFFFFFF, entity().getId(), 96);
 					BendingSounds.play(level(), entity().position(), "elite.slowmo", 1.6f);
 				}
-				float g = Math.min(1f, (tp - pullTicks) / (float) Math.max(1, c.i("slowTicks")));
+				float g = Math.min(1f, (since - pullTicks) / (float) Math.max(1, c.i("slowTicks")));
 				at = near.add(front.subtract(near).scale(g)).add(0, 0.25 * (1 - g), 0);
 			}
 			if (target instanceof ServerPlayer tp) tp.teleportTo(at.x, at.y, at.z);
