@@ -722,3 +722,36 @@ Setup: `/element @s avatar`, `/max @s`, fighting mode on, `/bending creative ava
 **Animation review**
 
 - None changed; check the Earthen Moon cutscene's framing (the avatar's raise pose seen from the cutscene cameras).
+
+## Requests round 10 ("Fixes 3": oasis riddle, sanctuary door cutscene, cutscene invulnerability, rock armour and ice)
+
+Setup: `/locate structure avatarbending:northern_water_tribe` and `/locate structure avatarbending:air_temple`, or `/place structure ...` in a fresh world (the old palaces from before this version keep their old oasis). For the armour and ice: `/element @s earth` / `water`, `/max @s`, fighting mode on.
+
+- [ ] **The oasis window**: in the palace hall, the middle of the floor is a round window of clear ice; looking down you see the oasis glowing far below, with Tui and La circling in the pond.
+- [ ] **The shrine**: by the hall's west wall stands a white shrine with a doorway of carved ice and four moon dials beside it. A right click on the ice shows the riddle in chat. The ice cannot be broken, nor can the shrine.
+- [ ] **The dials**: a right click turns a dial to the next face of the moon (a grind, a click and a chime), sneak + right click turns it back. Every face is easy to tell apart (new, thin crescent on the right, half lit on the right, nearly full with a dark sliver on the left, full, nearly full with a dark sliver on the right, half lit on the left, thin crescent on the left).
+- [ ] **Solving it**: set the dials, from left to right as you face the shrine, to the thin crescent on the right, the right half, the nearly full moon and the full moon. The ice melts with mist, water drops, ice shards and a rising chord. Any other order keeps it shut.
+- [ ] **The tunnel**: behind the seal a stair goes down west, turns south and goes on down, then a level tunnel runs east into the cavern; lit by soul lanterns, nowhere too low to walk. The cavern: a dome over the island and pond, the window high above.
+- [ ] **No way round it**: digging down through the hall floor, the platform or the ground towards the tunnel or cavern hits unbreakable stone.
+- [ ] **Closing**: about 30 seconds after it opened, once nobody stands in or right by the doorway, frost gathers and the ice grows back, and the dials are turned to other faces. From inside (on the stair) a right click on the ice opens it again.
+- [ ] **The oasis still works**: an Avatar meditating on the island gets the Spirit World mini-game; looking at the oasis for 30 s gives the moon blessing; returning from the Spirit World puts you back on the island.
+- [ ] **The sanctuary doors**: stand in front of the closed doors outside, look at them and use any air ability (Gust, Air Scooter, Tailwind ...). The camera takes over: low behind you as you sink into a stance; high behind as two beams of air leave your hands for the dark mouths low on the two bronze horns; the whole emblem as the wind races up both horns; close on the iron clasp as it springs (a clank, a burst, a small shake, the swirls flash); behind you as the doors swing open; then back to your own view. Your bend ends when it starts.
+- [ ] **During the door cutscene** you cannot move or jump and nothing hurts you (have a zombie hit you, or `/damage @s 5` — it does nothing). A second airbender's wind at the same doors does nothing until it is over. A projectile of yours that reaches the doors from further away also starts it.
+- [ ] **Air Nomads** fighting near the doors no longer open them.
+- [ ] **Cutscene invulnerability**: during Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall and Earthen Moon cutscenes (`/bending creative avatarstate true`), mobs, arrows, lava (step in it before) and other players' bending do not hurt you, push you, freeze or possess you. Right after the cutscene ends you can be hurt again. `/kill` still works.
+- [ ] **The sanctuary blackout** (read every air plaque as an avatar): nobody in the room takes damage while the screen is black.
+- [ ] **Stone Armor**: toggle it on: rough rock climbs up from your feet to your head in under a second; it is a suit of broken plates, chips and pebbles with a pauldron stone, knee boulders, boots and a helmet with an eye slit, not a smooth shell. It moves with every animation (punch, walk, crouch). Take hits: it darkens and shows cracks. Off: the rock falls off as before.
+- [ ] **Deep Freeze**: freeze a wet zombie or player: a faceted block of ice with crystals on top and frost on the ground grows up round them in a fraction of a second; it looks right from every side (no faces vanishing as you walk round it). Freeze a cow or pig: a squarer block, crystals not stretched. Full moon group freeze: one big block.
+
+**2 players**
+
+- [ ] B watches A's door cutscene from the vestibule: B sees A step in front of the doors, the stance and the arms, both beams, the wind up the horns, the clasp burst and the doors opening; B's own camera stays theirs. B cannot start the doors while A's cutscene runs; B can right after.
+- [ ] B tries to hurt, knock back, freeze or Puppet-Master A while A is in a cutscene: nothing lands, and Deep Freeze / Puppet Master do not even pick A as a target.
+- [ ] A solves the moon riddle; B, standing in the hall, sees the seal melt and the dials as A left them; when the seal closes B sees the dials turn to new faces.
+- [ ] B sees A's Stone Armor climb up and B's Deep Freeze ice on A.
+
+**Animation review**
+
+- [ ] `air/door_blast` (new; also `/bending debug animtest air/door_blast`): a sink into a wide stance with the hands drawn back past the hips, both arms thrust out forward, up and apart at the horns' mouths (the beams start on that frame), held there with a slight tremble while leaning into the push, then lowered while looking up at the doors.
+- [ ] The door cutscene's framing: the beams meet the horns' mouths, the emblem is in frame while the wind runs up, the clasp shot sees the clasp.
+- [ ] Stone Armor and the freeze ice are not animations, but check their growth: the rock climbs from the feet to the crown, the ice grows from the ground up.

@@ -818,3 +818,32 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - Phoenix Dive's crater is about ten times its old *area* (radius 13 → 45), not ten times its width: ten times the width would carve millions of blocks at once and freeze the server (decision 116).
+
+## Requests round 10 ("Fixes 3": oasis riddle, sanctuary door cutscene, cutscene invulnerability, rock armour and ice)
+
+**Done** (decision 118)
+
+- **Spirit oasis**: it is no longer right there in the palace hall. It lies in a domed cavern deep under the palace, seen through a round window of moon ice in the hall's floor. The way down starts at a shrine by the hall's west wall: a riddle carved over its ice doorway asks for the moon waking from her first light to her full face, and four moon dials beside it must be turned (right click, sneak to turn back) to waxing crescent, first quarter, waxing gibbous and full, read left to right. Then the moon seal melts, and a stair and tunnel lead down (west, south, east) to the oasis. The seal grows back after about 30 seconds and the dials are turned to other faces; from inside a click opens it. The shrine, tunnel and cavern cannot be mined into.
+- **The Avatars' sanctuary doors**: bending air at them (any air ability while looking at the doors, or your airbending reaching them) plays a cutscene: you step up in front of the doors and blast a beam of air from each hand into the two great horns on the doors, the wind runs up through both horns round the emblem to the clasp, which springs, and the doors swing open. One person at a time; you cannot be hurt during it. Air Nomads no longer open the doors.
+- **Cutscene invulnerability**: during every cutscene (the Avatar State moves, the door cutscene, the sanctuary blackout) you cannot be hurt, knocked back, frozen, bloodbent or possessed (only the void and `/kill` still count).
+- **Stone Armor** remodelled in Blender: hewn rock instead of a smooth shell, broken plates with chips and pebbles, a jutting stone on the shoulders, knee boulders, boots and a helmet with an eye slit; it climbs up the body from the feet when it forms, and darkens and cracks as it wears.
+- **Deep Freeze** remodelled in Blender: a faceted block of ice with lumps frozen onto it, crystal clusters growing out of the top and frost shards on the ground; it grows up out of the ground, and has a taller shape for people and a squarer one for animals.
+
+**Animations**: new: `air/door_blast` (the door cutscene's stance, double thrust and hold). The door cutscene's camera track was shot in Blender (`cutscene/sanctuary_door.json`). Implemented, not visually verified.
+
+**Sounds**: new: the twin air beams, the horns sounding, the clasp springing, a moon dial turning, the moon seal melting and the ice growing back. Implemented, not heard.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen or heard in the game yet: implemented, not visually verified / not heard. The Blender meshes were only checked in Blender's renders (`tools/blender/previews/shells.jpg`, `cutscene_sanctuary_door.jpg`), the palace in the offline structure previews and the generator's walk check.
+- Palaces generated before this version keep their old oasis in the hall (structures are placed once); only new ones have the riddle and the cavern.
+- The door cutscene's camera was shot for a vestibule with room in front of the doors; the player is put 5 blocks out (or the nearest free spot 3 to 7 out, or left where they stand), so a crowded vestibule can frame it a little off.
+- The hands' beams start from where the arms of the animation point, worked out from the body (not read from the drawn model), so with odd skins or scaled players they can start a little beside the hands.
+- The armour's rock climbs from the moment the client first sees the armour; someone who comes into view already armoured shows the climb once.
+- The see-through ice sorts its own triangles; another see-through thing inside it (a Water Spout) can still draw in the wrong order.
+
+**Deviations**
+
+- From outside, only a player's air opens the sanctuary doors now: a non-player bender cannot be in a cutscene, so Air Nomads fighting nearby no longer open them.
+- The beam clash's side view is not counted as a cutscene (it is a fight: being invulnerable would break it).
+- The puzzle is a riddle of the moon's faces (decided, decision 118); the owner said "a puzzle or something".

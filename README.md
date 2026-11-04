@@ -80,7 +80,7 @@ Slot 1 is your element's permanent base slot: a tap and a hold of right click ar
 | Water Spout | Double jump in a big body of water: a column of water rises out of it and carries you |
 | Tide Shield | Slot 1, hold: a wall of water that blocks hits and projectiles |
 | Water Whip | Toggle: a whip of water from your hand (left click lashes); under the full moon two tentacles with a four-hit combo |
-| Deep Freeze | Tap: freeze a wet target solid |
+| Deep Freeze | Tap: freeze a wet target solid (a block of hacked ice with crystals grows up round them) |
 | Crashing Wave | Charge: a wave that you can ride |
 | Icefall | Tap: water rises, freezes into spikes and smashes down in front of you |
 | Frost Barrage | Toggle: fire ice spikes with right click |
@@ -115,7 +115,7 @@ About one in ten firebenders is born with **blue fire** (a notice tells you; you
 | Stone Wall | Slot 1, hold: raise a wall of earth; left click while it stands to push it forward into anyone in its way |
 | Boulder Throw | Slot 1, tap to raise a boulder, left click to throw it |
 | Rising Pillar | Look down and hold: rise on a pillar of earth (also in mid-air). Look ahead: a flat stone bridge forms from the point you look at back to you |
-| Stone Armor | Toggle: armour of stone (much less damage, slower) |
+| Stone Armor | Toggle: a rough suit of rock climbs up your body (much less damage, slower) |
 | Stone Fists | Toggle: stone fists (left click combo, hold left click to block) |
 | Dust Veil | Toggle: a huge cloud of dust; inside, nobody but you (players and creatures alike) sees further than 2 blocks, and name tags vanish |
 | Sky Crash | Tap: drop a boulder from the sky on your target |
@@ -153,7 +153,7 @@ The Avatar builds a path through all four elements in the skill tree: slot 1 dec
 
 A giant move needs its element's **full potential**, learned once per element: **air** in the sanctuary under an air temple (read the plaque of every air Avatar's statue), **fire** from Avatar Roku's spirit in a Fire Temple's upper floor at sunset, **earth** from Avatar Kyoshi's spirit by her statue on Kyoshi Island at midnight, **water** from Tui and La in the Spirit World. Only avatars see the spirits. The skill tree shows these moves on their own pages.
 
-Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall) are shot in Blender and only you see your own.
+Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall, Earthen Moon) are shot in Blender and only you see your own. **Nobody can hurt you while you are in a cutscene** (also not knock you back, freeze, bloodbend or possess you).
 
 ---
 
@@ -172,10 +172,10 @@ Each Avatar State has power for three moves (pips above the medallion); once it 
 | Structure | Where | What is there |
 |---|---|---|
 | **Fire Temple** | Badlands, savanna plateaus, deserts | A pagoda at the foot of a volcano, both sitting naturally on the land. At noon a beam of sunlight falls through a hidden shaft in the roof onto the meditation mat. An Avatar who chose Fire 8 and meditates there at noon for 20 seconds receives the **firebending scroll** (the sun advantage). Fire Nation soldiers guard it. |
-| **Northern Water Tribe** | Snowy plains, ice spikes, snowy taiga | An ice town whose walls follow the hills, with ice houses, a canal and the great tiered ice palace around the **spirit oasis**, where Tui and La circle in the pond. Peaceful **Water Tribe benders** live there (they fight back if you attack one). An Avatar who looks at the oasis for 30 seconds without moving learns the **moon advantage**. |
+| **Northern Water Tribe** | Snowy plains, ice spikes, snowy taiga | An ice town whose walls follow the hills, with ice houses, a canal and the great tiered ice palace. The **spirit oasis**, where Tui and La circle in the pond, lies in a cavern deep under the palace; you can see it through the round window of moon ice in the hall's floor. To get down, solve the **riddle of the moon seal** at the shrine by the hall's west wall: turn the four moon dials (right click, sneak to turn back) so that, from left to right, they show the moon waking from her first light to her full face. The ice melts and a stair and tunnel lead down to the oasis (it closes again after a while; from inside a click opens it). Peaceful **Water Tribe benders** live there (they fight back if you attack one). An Avatar who looks at the oasis for 30 seconds without moving learns the **moon advantage**. |
 | **Hama's village** | Swamps, plains, taiga | Small houses and, set apart, Hama's house. **Hama** herself lives there: she waterbends and bloodbends (at any time of night or day) and attacks whoever comes. Defeat her with bending for **Hama's Key** (kill her with a weapon and the key is lost), which opens her **locked chest** with the **bloodbending scroll**. Break the chest instead and everything in it is lost. |
 | **Iroh's tea camp** | Cherry groves | A tent and a tea table, and **Iroh**. Right click him to talk: he offers tea, and gives his **lightning scroll** to a calm fire bender who mastered fire — once; after that he has none to give, whoever asks. If your **evil meter** is high (you killed villagers, peaceful benders, pets, players...), he attacks you instead, with fire and lightning, and you only get the scroll by defeating him. |
-| **Air temple** | Mountains (windswept hills, peaks, meadows, groves) | A temple on a peak with an **Air Nomad** village (peaceful airbenders who stand together if attacked). In the mountainside a holy cave leads down to two great wooden doors that only **airbending** opens (they shut after 10 seconds; from inside a click opens them). Behind them, the **sanctuary**: a huge room with sixteen statues of past Avatars in air, water, fire and earth sections, each with a plaque to read. Its walls cannot be mined. |
+| **Air temple** | Mountains (windswept hills, peaks, meadows, groves) | A temple on a peak with an **Air Nomad** village (peaceful airbenders who stand together if attacked). In the mountainside a holy cave leads down to two great wooden doors that only **airbending** opens: bend air at them and a cutscene plays in which you blast a beam of air from each hand into the two great horns on the doors, the wind runs up through the horns to the clasp at the top, and the doors swing open (one person at a time; you cannot be hurt meanwhile). They shut after 10 seconds; from inside a click opens them. Behind them, the **sanctuary**: a huge room with sixteen statues of past Avatars in air, water, fire and earth sections, each with a plaque to read. Its walls cannot be mined. |
 | **Fire Temple (upper floor)** | Like the Fire Temple, 3 in 10 temples | An upper floor with a stone statue of **Avatar Roku** with a red gem on his brow. |
 | **Kyoshi Island** | Oceans | An island village with a dojo, a harbour, **Kyoshi Warriors** (neutral; they fight with blades, not bending) and a statue of **Avatar Kyoshi** about ten blocks high on a pedestal. |
 | **Fire Nation wreck** | Oceans and beaches, rare | A broken black-metal warship on the sea floor or a beach: chests in its cabins and a treasure room whose two chests hold treasure maps to the mod's places. |

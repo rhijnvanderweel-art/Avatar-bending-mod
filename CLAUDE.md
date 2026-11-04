@@ -5,12 +5,13 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (116 so far).
+`PLAN.md` §18 has the numbered design decisions (118 so far).
 
 ## The project
 
 A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `rhijnvanderweel-art`, repository
-`rhijnvanderweel-art/avatar-mod-pictures`).
+`rhijnvanderweel-art/Avatar-bending-mod`; it was called `avatar-mod-pictures` until round 10, and the old name's API
+URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main` only holds the owner's pictures.
 
 - Elements: air, water, fire and earth, plus the Avatar.
 - Sub-bending: lightning and bloodbending (a player's Puppet Master possesses the target, `ability/blood/Possession`). Full-moon and noon variants. The Avatar State, with its own ten giant moves (`ability/avatar/AvatarMoves`).
@@ -30,14 +31,16 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 
 All 12 planned phases and nine request rounds after them are finished.
 
-**Current state**: requests round 9 is done (decision 116): Comet Fall and Earthen Moon craters three times the rock,
-a much bigger Phoenix Dive crater, fissures and earthquakes with aftershocks, the Earthen Moon cutscene really
-registered on the client, the phoenix drawn for its flyer, a possessed mob hidden from its bloodbender in first person,
-and Moon Call sweeping the clock to midnight. Round 8 (decision 115) was the big update (structures, statues, spirits,
-NPCs, raids, seismic sense and more; see PROGRESS.md). The last code commit is `61895e4`; CI run #260 passed on it
-(build, smoke test, world test with all eight structures and the air trial, gameplay test). The jar is the
-`avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/41251697225/artifacts/13061014151
+**Current state**: requests round 10 ("Fixes 3", decision 118) is done: the spirit oasis moved into a cavern under the
+Northern Water Tribe palace (a moon-ice window in the hall's floor), reached through a shrine whose moon seal opens
+when four moon dials show the moon waking (`world/oasis/OasisSeals`); the sanctuary doors open through a Blender
+cutscene of twin air beams into their horns (`world/sanctuary/DoorCutscene`); nobody can be hurt in any cutscene
+(`combat/CutsceneGuard`); Stone Armor and the Deep Freeze ice are faceted Blender meshes with growth frames
+(`tools/blender/build_shells.py`). See NOTES.md §4.21. The last code commit is `d14422b`; CI run #280 passed on it
+(build, smoke test, world test with all eight structures, the air trial, the oasis riddle and the door cutscene,
+gameplay test). The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/41829141685/artifacts/13322885515
+Round 9 (decision 116) made the big impacts bigger; round 8 (decision 115) was the big update (see PROGRESS.md).
 
 **The trailer** (decision 117): `trailer/` holds a scripted Blender trailer for the mod (see `trailer/README.md` and
 NOTES.md §4.16c). EEVEE does render headless here once `libegl1 libegl-mesa0` are installed (software OpenGL).
@@ -55,7 +58,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **118**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **119**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -121,14 +124,14 @@ builds run on **GitHub Actions**:
   Plain curl of the log URL is blocked by the proxy. Fix every failure at its root cause. Never disable or skip a
   test.
 - **Download link** for the owner: `actions_list` with method `list_workflow_run_artifacts` (run id) gives the
-  artifact id. The link is `https://github.com/rhijnvanderweel-art/avatar-mod-pictures/actions/runs/<run id>/artifacts/<artifact id>`.
+  artifact id. The link is `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts/<artifact id>`.
 
 ## Checking the real 26.3 API (the inspect workflow)
 
 Write code against the real API, not from memory: 26.x changed many signatures.
 
-1. Make a separate worktree with a detached head so the main checkout stays clean:
-   `git worktree add --detach <scratchpad>/inspect-wt HEAD`.
+1. Make a separate worktree on top of the inspect branch so the main checkout stays clean:
+   `git fetch origin ci-inspect && git worktree add --detach <scratchpad>/inspect-wt origin/ci-inspect`.
 2. Write the questions into `tools/ci/inspect.txt`, one per line. Commands:
    - `javap <class>`: member signatures.
    - `javapg <class> <regex>`: only matching members.
@@ -139,7 +142,8 @@ Write code against the real API, not from memory: 26.x changed many signatures.
    - `assets <regex>`: vanilla sound and texture asset names.
 
    The header of `tools/ci/inspect.sh` lists all of them.
-3. Commit, then `git push -f origin HEAD:ci-inspect`. `.github/workflows/inspect.yml` runs.
+3. Commit, then `git push origin HEAD:ci-inspect` (a plain fast-forward push: the session's safety checks refuse a
+   force push). `.github/workflows/inspect.yml` runs.
 4. Wait with `tools/ci/waitci.sh <sha> inspect`, then read the log as above. The output is folded 30 lines per log
    line with separator U+2424; `unfold_log.py` splits them again.
 5. Never merge `ci-inspect` into the main branch.
