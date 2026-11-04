@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (119 so far).
+`PLAN.md` §18 has the numbered design decisions (120 so far).
 
 ## The project
 
@@ -31,17 +31,19 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - Meditation and a small Spirit World with Tui and La.
 - 27 achievements.
 
-All 12 planned phases and eleven request rounds after them are finished.
+All 12 planned phases and twelve request rounds after them are finished.
 
-**Current state**: requests round 11 ("Fixes 4", decision 119) is done: elite mode for air, water, fire and earth
-(`ability/elite/EliteMode`): 60 bending damage in 30 s fills a meter, V enters it (an entry cutscene per element with
-typed phrases), the bending bar becomes the elite hotbar (`client/hud/EliteHud`) for 2 minutes, then a 10-minute wait;
-13 elite moves (water 4, air 4, fire 1, earth 4), two-person cutscenes (Hand Cannon, Undertow Strike), silhouette
-impact frames (`client/fx/Silhouette`, `SilhouetteLayer`) and the Fair Duel sky arena (`world/arena/DuelArenas`);
-`/bending creative elite true|false|ready`. See NOTES.md §4.22. The last code commit is `101cdec`; CI run #288 passed
-on it (build, smoke test, world test, gameplay test with all 13 elite moves cast). The jar is the `avatarbending-jar`
-artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/41874633792/artifacts/13346840721
+**Current state**: requests round 12 ("Fixes 5", decision 120) is done: the Fair Duel lifts players smoothly (their
+own client follows the server's path, `elite.duel_lift`), its platform is drawn and built of one block, and elite
+mode pauses for a duel and comes back after it (`EliteMode.suspend` / `resume`); earth spikes, walls, the entry mound
+and Glacier Path's ice are drawn as real blocks (`client/render/BlockCubes`, `BlockShapes`, six spike families); the
+earth entry's spikes lean in, the fire entry's flames spread out of the feet, Tempest Wall fans out of the fists;
+Hand Cannon (96 ticks) and Undertow Strike (90) have slow-motion close-ups and two impact-frame beats; every elite
+move is bigger, elite benders' eyes glow in their element's colours, and all elite sounds were rebuilt with vanilla
+impact cues. See NOTES.md §4.23. The last code commit is `dd180b1`; CI run #296 passed on it (build, smoke test,
+world test, gameplay test with all 13 elite moves). The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/41892906012/artifacts/13354657567
+Round 11 (decision 119) added elite mode (NOTES.md §4.22).
 Round 10 (decision 118) put the oasis behind the moon riddle, gave the sanctuary doors a cutscene, made every
 cutscene invulnerable and remodelled Stone Armor and the ice in Blender (NOTES.md §4.21).
 Round 9 (decision 116) made the big impacts bigger; round 8 (decision 115) was the big update (see PROGRESS.md).
@@ -62,7 +64,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **120**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **121**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
