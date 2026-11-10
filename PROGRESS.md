@@ -1030,3 +1030,26 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - The chaos comes from the wave's own torn blocks and trees (none are made up), so a wave rolling over bare stone carries little.
+
+## Requests round 16 (Ocean's Wrath's wave vanishing)
+
+**Done** (decision 124)
+
+- **The wave no longer vanishes at random.** Two causes, both fixed:
+  - **It froze far away.** Minecraft only runs entities near players (the simulation distance, about 10-12 chunks). The wave's middle rises some 230 blocks in front of the avatar and rolls away, so depending on the direction you faced it stopped moving the moment it was cast or soon after, stopped being sent to the clients and disappeared, and was later unloaded. The wave now keeps the chunks round its middle loaded and running wherever it rolls (a chunk ticket, the way a thrown ender pearl does), so it lives its full 30 s.
+  - **The move took it down with it.** Ocean's Wrath stayed running for the wave's whole life, and if the move was cut short in that time (fighting mode switched off, stunned, burned out, ...) it threw the wave away. Now the move ends as soon as the avatar has thrown the wave (the release animation, about a second), and a risen wave always rolls on by itself.
+- A client that misses the wave's updates for a moment (a lag spike) keeps showing it for 3 s instead of 1 before forgetting it; the server still says when it is really gone.
+
+**Animations**: none new.
+
+**Sounds**: none new.
+
+**Not done / known issues**
+
+- Not tested in the game yet: implemented, not visually verified.
+- While it rolls, the wave keeps a 7 x 7 chunk area round its middle loaded and running, and rolling into land nobody has visited makes the server generate it (as an ender pearl or elytra flight would).
+- The wave still ends early when every part of it has run into cliffs 40 blocks above its level (as designed: it sinks there).
+
+**Deviations**
+
+- None.

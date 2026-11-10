@@ -914,3 +914,20 @@ Setup: a world with a forest on grass or sand, `/bending creative avatarstate tr
 **Animation review**
 
 - [ ] The debris: single blocks spin fast, trees roll slowly; pieces flying up the face and over the lip move smoothly, not jumping.
+
+## Requests round 16 (Ocean's Wrath's wave vanishing)
+
+Setup: `/element @s avatar`, `/bending creative avatarstate true`, fighting mode on. A big open area.
+
+- [ ] Cast Ocean's Wrath facing north, east, south, west and diagonally: every time the wave rises, rolls away for about 30 s and then sinks back; it never just vanishes, even when it is far away.
+- [ ] Cast it, then right after it rises switch fighting mode off, or get stunned (Stomp Burst from a second player): the wave rolls on.
+- [ ] Cast it and walk the other way: the wave still lives its full time (visible from far away).
+- [ ] Right after the wave rises you can move and bend again (the move ends with its release animation).
+
+**2 players**
+
+- [ ] B stands 300 blocks in front of A: A's wave reaches B, catches B and rolls on past, while A stays where they cast it.
+
+**Animation review**
+
+- [ ] The release animation plays to its end before you move again; nothing of the call pose stays stuck.

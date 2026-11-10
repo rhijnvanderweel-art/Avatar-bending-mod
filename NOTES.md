@@ -964,6 +964,13 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
   player in `carry`. `addDebris` and `liftTree` call `makeRoom` first, which breaks up the oldest pieces of that kind
   (escorts last) once `maxDebris` / `maxTrees` ride.
 
+### 4.26 Round 16: the wave that vanished (decision 124)
+
+- `TsunamiEntity.keepTicking` renews a chunk ticket (`ModEntities.TSUNAMI_TICKET`, registered in
+  `BuiltInRegistries.TICKET_TYPE`) round the wave's centre, so it keeps ticking beyond the simulation distance;
+  `OceansWrath` and `/bending debug tsunami` call it right after spawning. `OceansWrath` ends `releaseAnimTicks` after
+  the wave rises and never discards it.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -1038,6 +1045,7 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
 | Requests round 12 | "Fixes 5": the smooth duel lift and one platform material, elite back after a duel, block-built spikes and walls, the inward earth entry, the spreading fire entry, the fanning Tempest Wall, cinematic Hand Cannon and Undertow cutscenes, bigger elite moves, elite eyes and aura, heavy sounds (decision 120) |
 | Requests round 14 | The Fire Bow in both hands in first person and a heavier release; gliding in vanilla third person with the glider drawn on the body; Stomp Burst's cracks following steps and its dust bursting out after half a second, thick and jetting; the tsunami sent to clients by packet, longer, thinner, wider, finer, tearing up ground and whole trees; `/bending debug tsunami` (decision 122) |
 | Requests round 15 | The tsunami full of debris: far more torn and carried, churning at the foot of the face, rolling over the lip and swirling round whoever is caught; the oldest pieces recycled (decision 123) |
+| Requests round 16 | Ocean's Wrath's wave vanished at random: it now keeps its own chunks loaded and ticking, and outlives the move (decision 124) |
 
 ---
 
@@ -1068,6 +1076,8 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
   connection can make it jump); trees bigger than `treeMaxBlocks`, log builds and protected blocks are torn block by
   block; torn blocks go through the block budget and can lag a little behind the wave.
 - Round 15 (decision 123): up to 48 trees and 320 blocks of debris at once cost frame rate and network traffic.
+- Round 16 (decision 124): a rolling tsunami keeps a 7 x 7 chunk area round its centre loaded and generates unvisited
+  land in its path.
 - Deviations:
   - The glider opens with vanilla's glide start (jump, then jump again); the tsunami's thickness is its back slope.
   - From outside, only a player's airbending opens the sanctuary doors (through the cutscene); Air Nomads do not.
@@ -2008,7 +2018,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `icefall`: cooldown=240; staminaCost=16.0; riseHeight=6.0; forward=5.0; riseTicks=10; hangTicks=10; spikes=6; spread=2.2; spikeSize=1.0; fallSpeed=1.8; damage=5.0; hitRadius=1.2; knockback=0.35; fullMoon{spikes=1, spread=0.0, spikeSize=3.2, damage=14.0, hitRadius=3.2, knockback=0.9, cooldown=320}
 - `frost_barrage`: cooldown=300; staminaCost=14.0; staminaPerSecond=0.25; spikes=7; spikeSize=1.0; fireCooldownTicks=20; speed=2.6; range=40.0; damage=4.5; knockback=0.35; wetSeconds=0.0; groundTicks=100; maxTicks=1200; fullMoon{spikes=3, spikeSize=1.9, damage=9.0, knockback=0.7, wetSeconds=16.0}
 - `water_cannon`: cooldown=260; staminaCost=24.0; maxChargeTicks=40; beamTicksMin=16; beamTicksMax=40; range=14.0; radius=0.55; damage=3.0; hitInterval=4; knockback=0.45; knockbackUp=0.08; wetSeconds=15.0; fullMoon{range=24.0, radius=1.1, damage=4.5, knockback=0.7, beamTicksMax=56}
-- `oceans_wrath`: power=1; cooldown=1800; staminaCost=25.0; callTicks=60; spawnAhead=10.0; width=720.0; height=130.0; riseTicks=40; speed=1.1; durationTicks=600; backReach=1.5; frontReach=0.32; wallHeight=40.0; sinkTicks=50; slamHeight=4.0; swirlRadius=5.0; swirlSpeed=0.22; holdTicks=120; releaseTicks=60; hitInterval=20; damage=3.0; collideDamage=2.0; debrisDamage=3.0; collideCooldown=15; breakHardness=0.3; debrisHardness=2.5; breakHeight=24; debrisChance=0.85; maxDebris=320; shakeRadius=260.0; fadeTicks=50; syncRadius=1000.0; groundChance=0.14; groundDepth=2; groundHardness=0.8; groundDebrisChance=0.7; maxTrees=48; treeMaxBlocks=320; testDistance=40.0; treeSearchesPerTick=16; rollShare=0.35; escortDebris=12; escortMinRadius=2.6; escortMaxRadius=6.0; insideSight=9.0
+- `oceans_wrath`: power=1; cooldown=1800; staminaCost=25.0; callTicks=60; spawnAhead=10.0; width=720.0; height=130.0; riseTicks=40; speed=1.1; durationTicks=600; backReach=1.5; frontReach=0.32; wallHeight=40.0; sinkTicks=50; slamHeight=4.0; swirlRadius=5.0; swirlSpeed=0.22; holdTicks=120; releaseTicks=60; hitInterval=20; damage=3.0; collideDamage=2.0; debrisDamage=3.0; collideCooldown=15; breakHardness=0.3; debrisHardness=2.5; breakHeight=24; debrisChance=0.85; maxDebris=320; shakeRadius=260.0; fadeTicks=50; syncRadius=1000.0; groundChance=0.14; groundDepth=2; groundHardness=0.8; groundDebrisChance=0.7; maxTrees=48; treeMaxBlocks=320; testDistance=40.0; treeSearchesPerTick=16; rollShare=0.35; escortDebris=12; escortMinRadius=2.6; escortMaxRadius=6.0; insideSight=9.0; releaseAnimTicks=24; keepLoadedRadius=3; clientForgetTicks=60
 
 #### `abilities.blood`
 
