@@ -42,9 +42,9 @@ creatures and debris and is murky inside (`TsunamiEntity`, `TsunamiDebris`, `cli
 sprays opaque dust from cracks; Vortex Beam takes the mouse wheel; the waterskin supplies everything in dry places;
 Gale Cannon gathers the air and fires itself; the Avatar State has neon eyes, a faint element aura and a cinematic
 entrance; the Spirit World is rebuilt of its own blocks; Hama and Iroh are real bosses (`npc/BossMoves`). See
-NOTES.md §4.23. The last code commit is `b19a9ac`; CI run #314 passed on it (build, smoke test, world test, gameplay
+NOTES.md §4.23. The last code commit is `f174b72`; CI run #318 passed on it (build, smoke test, world test, gameplay
 test with the Fire Bow hitting its target). The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42828012543/artifacts/13768364653
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42828800049/artifacts/13770905463
 Rounds 11 and 12 (decisions 119-120) added and grew elite mode; it is gone now (NOTES.md §4.22).
 Round 10 (decision 118) put the oasis behind the moon riddle, gave the sanctuary doors a cutscene, made every
 cutscene invulnerable and remodelled Stone Armor and the ice in Blender (NOTES.md §4.21).
