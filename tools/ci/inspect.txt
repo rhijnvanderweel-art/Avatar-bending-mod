@@ -1,5 +1,4 @@
-javapg net.minecraft.tags.BlockTags (FLOWERS|SAPLINGS|FENCE_GATES|CROPS|FENCES|SMALL_FLOWERS)
-javapg net.minecraft.world.entity.Entity (getViewYRot|getViewXRot|void remove\(|getEyePosition)
-javapg net.minecraft.server.level.ServerLevel (getEntity\()
-javapg net.minecraft.client.CameraType (THIRD_PERSON_BACK)
-javapg net.minecraft.world.phys.AABB (clip\()
+javapg net.minecraft.network.syncher.EntityDataSerializers STRING|COMPOUND|LIST|ARRAY
+javapg net.minecraft.world.phys.shapes.VoxelShape max
+javapg net.minecraft.world.level.block.Block getId|stateById
+javapg net.minecraft.world.entity.Entity makeBoundingBox|setBoundingBox|getBoundingBoxForCulling
