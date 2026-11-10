@@ -421,8 +421,11 @@ L["message.avatarbending.staff.not_air"] = "Only air benders can use the wind st
 # ------------------------------------------------------------------ structures and the Spirit World (phase 11)
 for bid, name in [("spirit_oasis_stone", "Spirit Oasis Stone"), ("spirit_oasis_grass", "Spirit Oasis Grass"),
                   ("spirit_water", "Spirit Water"), ("spirit_grass", "Spirit Grass"), ("spirit_stone", "Spirit Stone"),
-                  ("meditation_mat", "Meditation Mat")]:
+                  ("meditation_mat", "Meditation Mat"), ("spirit_log", "Spirit Wood"), ("spirit_leaves", "Spirit Leaves"),
+                  ("spirit_bloom", "Spirit Bloom"), ("spirit_vine", "Spirit Vine"), ("spirit_lantern", "Spirit Lantern"),
+                  ("spirit_bricks", "Spirit Bricks")]:
     L["block.avatarbending." + bid] = name
+L["message.avatarbending.spirit.pond_hint"] = "Right-click Tui, La or their pond to speak with them."
 L["entity.avatarbending.spirit_fish"] = "Spirit Fish"
 L["entity.avatarbending.spirit_fish.tui"] = "Tui"
 L["entity.avatarbending.spirit_fish.la"] = "La"

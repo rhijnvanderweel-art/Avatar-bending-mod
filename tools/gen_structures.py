@@ -2255,51 +2255,170 @@ def irohs_tea_camp():
 # =============================================================================================== spirit island
 
 def spirit_island() -> Template:
+    """The Spirit World (decision 121: rebuilt with its own blocks, nothing from the overworld). A big floating island of
+    spirit grass over a long pointed underside of spirit stone hung with glowing vines; in its middle the deep pond of
+    Tui and La, whose water runs off in a channel and falls over the island's edge; a giant glowing spirit tree with
+    lanterns hanging from its branches and two smaller ones; a carved gate the arrivals look through; bell flowers and
+    crystal lanterns in the grass; and floating islets all round at different heights."""
     rnd = random.Random(17)
-    S = 31
-    t = Template(S, 22, S)
+    S, H = 61, 58
+    t = Template(S, H, S)
     c = S // 2
-    top = 14
-    # a floating island: grass on top, stone underneath tapering into points
-    for x in range(S):
-        for z in range(S):
-            d = math.hypot(x - c, z - c) + rnd.uniform(-0.8, 0.8)
-            if d > 13:
-                continue
-            depth = int((13 - d) * 0.9 + rnd.uniform(0, 3))
-            for y in range(top - depth, top):
-                t.set(x, y, z, "avatarbending:spirit_stone")
-            t.set(x, top, z, "avatarbending:spirit_grass")
-    # the pond with the spirit Tui and La
-    for x in range(c - 4, c + 5):
-        for z in range(c - 3, c + 4):
-            if ((x - c) / 4.6) ** 2 + ((z - c) / 3.6) ** 2 <= 1:
-                t.set(x, top - 1, z, "avatarbending:spirit_stone")
-                t.set(x, top, z, "avatarbending:spirit_water")
+    top = 30
+    ns = "avatarbending:"
+    GRASS, STONE, BRICKS = ns + "spirit_grass", ns + "spirit_stone", ns + "spirit_bricks"
+    LOG, LEAVES, BLOOM = ns + "spirit_log[axis=y]", ns + "spirit_leaves", ns + "spirit_bloom"
+    VINE, LAMP, WATER = ns + "spirit_vine", ns + "spirit_lantern", ns + "spirit_water"
+
+    def islet(cx, cy, cz, r, depth_k, seed):
+        """A floating rock: grass on top, an irregular rim, a long pointed underside with vines hanging off it."""
+        rr = random.Random(seed)
+        for x in range(cx - r - 2, cx + r + 3):
+            for z in range(cz - r - 2, cz + r + 3):
+                ang = math.atan2(z - cz, x - cx)
+                d = math.hypot(x - cx, z - cz) + rr.uniform(-0.7, 0.7) + 0.8 * math.sin(ang * 3 + seed)
+                if d > r:
+                    continue
+                depth = int((r - d) * depth_k + rr.uniform(1, 3))
+                for y in range(cy - depth, cy):
+                    t.set(x, y, z, STONE)
+                t.set(x, cy, z, GRASS)
+                if d > r - 1.6 and rr.random() < 0.3:
+                    for k in range(1, rr.randint(2, 6)):
+                        t.set(x, cy - depth - k, z, VINE)
+
+    def blob(cx, cy, cz, rx, ry, rz, state, keep=0.82, seed=0):
+        rr = random.Random(seed)
+        for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
+            for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
+                for z in range(int(cz - rz) - 1, int(cz + rz) + 2):
+                    e = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2
+                    if e <= 1 and (e < keep or rr.random() < 0.55) and t.get(x, y, z) is None:
+                        t.set(x, y, z, state)
+
+    def spirit_tree(tx, tz, h, crown, seed, thick=False):
+        """A pale glowing tree: a trunk (2 x 2 when thick), branches reaching up and out, crowns of leaves, vines and
+        lanterns hanging under them."""
+        rr = random.Random(seed)
+        base = top + 1
+        cells = [(0, 0), (1, 0), (0, 1), (1, 1)] if thick else [(0, 0)]
+        for (dx, dz) in cells:
+            for y in range(base, base + h):
+                t.set(tx + dx, y, tz + dz, LOG)
+        if thick:  # roots spreading over the grass
+            for (dx, dz, ax) in ((-1, 0, "x"), (2, 1, "x"), (1, -1, "z"), (0, 2, "z")):
+                t.set(tx + dx, base, tz + dz, f"{ns}spirit_log[axis={ax}]")
+        ends = []
+        n = 4 if thick else 2
+        for k in range(n):
+            a = k * 2 * math.pi / n + rr.uniform(-0.4, 0.4)
+            length = rr.randint(3, 5) if thick else 2
+            y0 = base + h - rr.randint(2, 5)
+            x, z, y = tx + 0.5, tz + 0.5, y0
+            for s in range(length):
+                x += math.cos(a)
+                z += math.sin(a)
+                y += 0.6
+                ax = "x" if abs(math.cos(a)) > abs(math.sin(a)) else "z"
+                t.set(int(round(x)), int(round(y)), int(round(z)), f"{ns}spirit_log[axis={ax}]")
+            ends.append((x, y, z))
+        ends.append((tx + 0.5, base + h, tz + 0.5))
+        for (x, y, z) in ends:
+            blob(x, y + 1, z, crown, crown * 0.6, crown, LEAVES, seed=rr.randint(0, 999))
+        # vines and lanterns hanging from under the crowns
+        for (x, y, z) in ends:
+            for _ in range(int(crown * 2)):
+                vx, vz = int(round(x + rr.uniform(-crown, crown))), int(round(z + rr.uniform(-crown, crown)))
+                vy = int(round(y + 1 - crown * 0.6))
+                while vy > base and t.get(vx, vy, vz) == LEAVES:
+                    vy -= 1
+                if t.get(vx, vy + 1, vz) == LEAVES and t.get(vx, vy, vz) is None:
+                    for k in range(rr.randint(1, 4)):
+                        if t.get(vx, vy - k, vz) is None and vy - k > top:
+                            t.set(vx, vy - k, vz, VINE)
+            lx, lz = int(round(x)), int(round(z))
+            ly = int(round(y - crown * 0.6))
+            if t.get(lx, ly, lz) is None and ly > top + 2:
+                t.set(lx, ly, lz, LAMP)
+
+    # the main island
+    islet(c, top, c, 20, 0.95, 1)
+    # the pond of Tui and La: two deep
+    for x in range(c - 7, c + 8):
+        for z in range(c - 6, c + 7):
+            if ((x - c) / 6.6) ** 2 + ((z - c) / 5.2) ** 2 <= 1:
+                t.set(x, top - 2, z, STONE)
+                t.set(x, top - 1, z, WATER)
+                t.set(x, top, z, WATER)
     t.entity(c - 1.5 + 0.5, top + 0.4, c + 0.5, fish(0, True))
     t.entity(c + 1.5 + 0.5, top + 0.4, c + 0.5, fish(1, True))
-    # pale glowing trees
-    def tree(tx, tz, h):
-        for y in range(top + 1, top + 1 + h):
-            t.set(tx, y, tz, "minecraft:birch_log[axis=y]")
-        for x in range(tx - 2, tx + 3):
-            for z in range(tz - 2, tz + 3):
-                for y in range(top + h - 1, top + h + 2):
-                    if abs(x - tx) + abs(z - tz) + abs(y - (top + h)) <= 3 and not (x == tx and z == tz and y < top + h + 1):
-                        t.set(x, y, z, "minecraft:cherry_leaves[distance=1,persistent=true,waterlogged=false]")
-        t.set(tx, top + h + 1, tz, "minecraft:cherry_leaves[distance=1,persistent=true,waterlogged=false]")
-        t.set(tx + 1, top + h - 2, tz, "minecraft:shroomlight")
-
-    tree(c - 8, c - 6, 5)
-    tree(c + 8, c + 5, 6)
-    tree(c + 6, c - 8, 4)
-    # glowing stones and flowers in the grass
-    for _ in range(14):
-        x, z = c + rnd.randint(-11, 11), c + rnd.randint(-11, 11)
-        if math.hypot(x - c, z - c) < 11 and t.get(x, top, z) == "avatarbending:spirit_grass" and t.get(x, top + 1, z) is None:
-            t.set(x, top + 1, z, rnd.choice(["minecraft:lily_of_the_valley", "minecraft:azure_bluet", "minecraft:white_tulip"]))
-    for (x, z) in ((c - 10, c + 3), (c + 3, c + 10), (c + 10, c - 2), (c - 3, c - 10)):
-        t.set(x, top, z, "minecraft:sea_lantern")
+    # its water runs east in a channel and falls over the edge
+    edge = c + 7
+    while t.get(edge, top, c) is not None:
+        edge += 1
+    for x in range(c + 6, edge):
+        for z in (c, c + 1):
+            t.set(x, top - 1, z, STONE)
+            t.set(x, top, z, WATER)
+    for y in range(top - 18, top + 1):
+        for z in (c, c + 1):
+            t.set(edge, y, z, WATER)
+    # a ring of carved stone round the pond, broken where the channel leaves it
+    for a in range(0, 360, 8):
+        x = int(round(c + 7.6 * math.cos(math.radians(a))))
+        z = int(round(c + 6.2 * math.sin(math.radians(a))))
+        if t.get(x, top, z) == GRASS and not (x > c and z in (c, c + 1)):
+            t.set(x, top, z, BRICKS)
+    # crystal lanterns standing round it
+    for k in range(6):
+        a = math.radians(k * 60 + 30)
+        x, z = int(round(c + 10.5 * math.cos(a))), int(round(c + 9 * math.sin(a)))
+        if t.get(x, top, z) == GRASS and not (abs(x - c) <= 1 and z > c):
+            t.set(x, top + 1, z, LAMP)
+            t.set(x, top + 2, z, LAMP)
+    # a carved path from where arrivals stand to the gate, and the gate
+    for z in range(c + 8, c + 17):
+        for x in (c - 1, c, c + 1):
+            if t.get(x, top, z) == GRASS:
+                t.set(x, top, z, BRICKS)
+    gz = c + 14
+    for px_ in (c - 4, c + 4):
+        for y in range(top + 1, top + 8):
+            t.set(px_, y, gz, BRICKS)
+        t.set(px_, top + 8, gz, LAMP)
+    for x in range(c - 6, c + 7):
+        t.set(x, top + 9, gz, BRICKS)
+    t.set(c - 7, top + 10, gz, BRICKS)
+    t.set(c + 7, top + 10, gz, BRICKS)
+    for x in range(c - 3, c + 4):
+        t.set(x, top + 6, gz, BRICKS)
+    t.set(c, top + 10, gz, LAMP)
+    # the trees
+    spirit_tree(c - 12, c - 10, 15, 5.5, 3, thick=True)
+    spirit_tree(c + 12, c - 11, 8, 3.5, 4)
+    spirit_tree(c - 14, c + 9, 7, 3.2, 5)
+    # bell flowers in the grass
+    for _ in range(70):
+        x, z = c + rnd.randint(-18, 18), c + rnd.randint(-18, 18)
+        if t.get(x, top, z) == GRASS and t.get(x, top + 1, z) is None and not (abs(x - c) <= 1 and z == c + 7):
+            t.set(x, top + 1, z, BLOOM)
+    # floating islets all round
+    for (dx, dy, dz, r, seed, what) in ((24, 4, 8, 4, 11, "tree"), (-25, -3, -5, 5, 12, "lamp"), (8, 10, -24, 3, 13, "bloom"),
+                                        (-10, -6, 25, 4, 14, "bloom"), (20, -8, -18, 3, 15, "lamp"), (-22, 6, 18, 3, 16, "tree"),
+                                        (2, -10, 26, 2, 17, "bloom")):
+        cx, cy, cz = c + dx, top + dy, c + dz
+        islet(cx, cy, cz, r, 1.1, seed)
+        if what == "tree":
+            ttop = top
+            top = cy  # spirit_tree stands on 'top'
+            spirit_tree(cx, cz, 5, 2.6, seed)
+            top = ttop
+        elif what == "lamp":
+            t.set(cx, cy + 1, cz, LAMP)
+        else:
+            for (ax, az) in ((0, 0), (1, 1), (-1, 1)):
+                if t.get(cx + ax, cy, cz + az) == GRASS:
+                    t.set(cx + ax, cy + 1, cz + az, BLOOM)
     return t
 
 
@@ -4403,6 +4522,12 @@ BLOCKS = {
         "bottom": "avatarbending:block/spirit_stone"}},
     "spirit_stone": {"parent": "minecraft:block/cube_all", "textures": {"all": "avatarbending:block/spirit_stone"}},
     "meditation_mat": {"parent": "minecraft:block/carpet", "textures": {"wool": "avatarbending:block/meditation_mat"}},
+    # decision 121: the Spirit World's own blocks
+    "spirit_leaves": {"parent": "minecraft:block/cube_all", "textures": {"all": "avatarbending:block/spirit_leaves"}},
+    "spirit_lantern": {"parent": "minecraft:block/cube_all", "textures": {"all": "avatarbending:block/spirit_lantern"}},
+    "spirit_bricks": {"parent": "minecraft:block/cube_all", "textures": {"all": "avatarbending:block/spirit_bricks"}},
+    "spirit_bloom": {"parent": "minecraft:block/cross", "textures": {"cross": "avatarbending:block/spirit_bloom"}},
+    "spirit_vine": {"parent": "minecraft:block/cross", "textures": {"cross": "avatarbending:block/spirit_vine"}},
     # a still-water look: 14 high, faces culled against neighbours, translucent animated texture
     "spirit_water": {
         "textures": {"water": {"force_translucent": True, "sprite": "avatarbending:block/spirit_water"},
@@ -4423,6 +4548,19 @@ def block_assets():
         write_json(ASSETS / f"blockstates/{name}.json", {"variants": {"": {"model": f"avatarbending:block/{name}"}}})
         write_json(ASSETS / f"models/block/{name}.json", model)
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:block/{name}"}})
+    # the plants are flat pictures in the hand
+    for name in ("spirit_bloom", "spirit_vine"):
+        write_json(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"avatarbending:block/{name}"}})
+        write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:item/{name}"}})
+    # the spirit wood stands any way round, like a log
+    log = {"end": "avatarbending:block/spirit_log_top", "side": "avatarbending:block/spirit_log_side"}
+    write_json(ASSETS / "models/block/spirit_log.json", {"parent": "minecraft:block/cube_column", "textures": log})
+    write_json(ASSETS / "models/block/spirit_log_horizontal.json", {"parent": "minecraft:block/cube_column_horizontal", "textures": log})
+    write_json(ASSETS / "blockstates/spirit_log.json", {"variants": {
+        "axis=y": {"model": "avatarbending:block/spirit_log"},
+        "axis=z": {"model": "avatarbending:block/spirit_log_horizontal", "x": 90},
+        "axis=x": {"model": "avatarbending:block/spirit_log_horizontal", "x": 90, "y": 90}}})
+    write_json(ASSETS / "items/spirit_log.json", {"model": {"type": "minecraft:model", "model": "avatarbending:block/spirit_log"}})
 
 
 def main():

@@ -70,6 +70,33 @@ public final class SpiritTrade {
 		ServerNet.send(p, new Payloads.OpenScreen("spirit_dialogue", args));
 	}
 
+	/**
+	 * The fish swimming in the pond at {@code pos} (decision 121: right clicking the pond speaks with them too, since a
+	 * fish swimming its circle is a small, moving target), or null if none is within reach.
+	 */
+	public static SpiritFish fishAt(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+		SpiritFish best = null;
+		double bestD = 10 * 10;
+		for (SpiritFish f : level.getEntitiesOfClass(SpiritFish.class, new net.minecraft.world.phys.AABB(pos).inflate(10))) {
+			double d = f.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos));
+			if (d < bestD) {
+				bestD = d;
+				best = f;
+			}
+		}
+		return best;
+	}
+
+	/** A right click on a spirit pond: the nearest fish answers (the spirits speak, the oasis fish are named). */
+	public static boolean atPond(ServerPlayer p, net.minecraft.core.BlockPos pos) {
+		SpiritFish fish = fishAt(p.level(), pos);
+		if (fish == null) return false;
+		if (fish.spirit()) open(p, fish);
+		else p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
+				"message.avatarbending.spirit.fish_" + (fish.variant() == SpiritFish.LA ? "la" : "tui")));
+		return true;
+	}
+
 	public static void choose(ServerPlayer p, String choice) {
 		Integer fishId = TALKING.get(p.getUUID());
 		if (fishId == null || !SpiritWorld.in(p)) return;

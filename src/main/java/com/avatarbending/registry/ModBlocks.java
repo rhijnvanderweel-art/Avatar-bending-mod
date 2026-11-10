@@ -27,6 +27,7 @@ import com.avatarbending.block.OasisSealBlock;
 import com.avatarbending.block.OasisSealBlockEntity;
 import com.avatarbending.block.SanctuaryDoorBlock;
 import com.avatarbending.block.SanctuaryDoorBlockEntity;
+import com.avatarbending.block.SpiritPlantBlock;
 import com.avatarbending.block.SpiritWaterBlock;
 import com.avatarbending.block.StatueBlock;
 import com.avatarbending.block.StatueBlockEntity;
@@ -54,6 +55,20 @@ public final class ModBlocks {
 			sacred().mapColor(MapColor.COLOR_CYAN).sound(SoundType.MOSS).lightLevel(s -> 4));
 	public static final Block SPIRIT_STONE = register("spirit_stone", Block::new,
 			sacred().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST));
+	// decision 121: the Spirit World's own trees, plants, lights and carved stone (it used overworld blocks before)
+	public static final Block SPIRIT_LOG = register("spirit_log", RotatedPillarBlock::new,
+			sacred().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.CHERRY_WOOD).lightLevel(s -> 3));
+	public static final Block SPIRIT_LEAVES = register("spirit_leaves", Block::new,
+			sacred().mapColor(MapColor.COLOR_CYAN).sound(SoundType.CHERRY_LEAVES).noOcclusion().lightLevel(s -> 7)
+					.isValidSpawn((s, l, p, t) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	public static final Block SPIRIT_BLOOM = register("spirit_bloom", SpiritPlantBlock::new,
+			sacred().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.AZALEA).noCollision().noOcclusion().lightLevel(s -> 11));
+	public static final Block SPIRIT_VINE = register("spirit_vine", SpiritPlantBlock::new,
+			sacred().mapColor(MapColor.COLOR_CYAN).sound(SoundType.CAVE_VINES).noCollision().noOcclusion().lightLevel(s -> 6));
+	public static final Block SPIRIT_LANTERN = register("spirit_lantern", Block::new,
+			sacred().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.AMETHYST).lightLevel(s -> 15));
+	public static final Block SPIRIT_BRICKS = register("spirit_bricks", Block::new,
+			sacred().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.DEEPSLATE_BRICKS));
 	public static final Block MEDITATION_MAT = register("meditation_mat", MeditationMatBlock::new,
 			sacred().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).noOcclusion());
 	/** Golden glass over the Fire Temple's mat; draws the noon sunbeam (sacred like the mat). */

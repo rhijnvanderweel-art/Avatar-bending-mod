@@ -48,7 +48,7 @@ import com.avatarbending.world.Scheduler;
 
 /**
  * The Spirit World: a small void dimension ({@code avatarbending:spirit_world}) holding one floating island with the
- * spirit pond of Tui and La. The island is placed from the {@code spirit_island} template the first time anyone
+ * spirit pond of Tui and La, built of the Spirit World's own blocks with floating islets round it (decision 121). The island is placed from the {@code spirit_island} template the first time anyone
  * enters, at a fixed spot (the pond's middle at x 0.5, z 0.5), and recorded in the world's saved data.
  * <p>
  * Safety rules: entering saves a return point (where the avatar meditated at the oasis); leaving goes back there (or
@@ -59,9 +59,13 @@ import com.avatarbending.world.Scheduler;
 public final class SpiritWorld {
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, AvatarBending.id("spirit_world"));
 	private static final Identifier ISLAND = AvatarBending.id("spirit_island");
-	/** The template is 31 x 22 x 31 with its grass top at template height 14 and the pond in the middle. */
-	private static final int ISLAND_SIZE = 31;
-	private static final int ISLAND_TOP = 14;
+	/** The template is 61 x 58 x 61 with its grass top at template height 30 and the pond in the middle (decision 121). */
+	private static final int ISLAND_SIZE = 61;
+	private static final int ISLAND_TOP = 30;
+	/** The island's version: an older one in a saved world is cleared and built again. */
+	private static final int ISLAND_VERSION = 2;
+	/** When each player last got the hint about speaking with Tui and La. */
+	private static final java.util.Map<java.util.UUID, Long> HINTED = new java.util.HashMap<>();
 
 	/** Where to go back to when leaving: the dimension, position and facing at the moment of entering. */
 	public record Return(Identifier dimension, Vec3 pos, float yaw) {
@@ -157,7 +161,14 @@ public final class SpiritWorld {
 	public static boolean ensureIsland(ServerLevel spirit) {
 		Saved saved = saved(spirit.getServer());
 		BlockPos pond = new BlockPos(0, islandY(), 0);
-		if (saved.placed && spirit.getBlockState(pond).is(ModBlocks.SPIRIT_WATER)) return true;
+		if (saved.placed && saved.version >= ISLAND_VERSION && spirit.getBlockState(pond).is(ModBlocks.SPIRIT_WATER)) return true;
+		if (saved.placed && saved.version < ISLAND_VERSION) {
+			// decision 121: the island was rebuilt; clear the old one (31 x 22 x 31, its grass at 14) before the new one goes in
+			BlockPos from = new BlockPos(-15, islandY() - 14, -15);
+			for (BlockPos q : BlockPos.betweenClosed(from, from.offset(30, 21, 30))) {
+				if (!spirit.getBlockState(q).isAir()) spirit.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			}
+		}
 		Optional<StructureTemplate> template = spirit.getServer().getStructureTemplateManager().get(ISLAND);
 		if (template.isEmpty()) {
 			AvatarBending.LOGGER.error("Structure template {} is missing; cannot build the Spirit World island", ISLAND);
@@ -169,13 +180,20 @@ public final class SpiritWorld {
 		template.get().placeInWorld(spirit, origin, origin, settings, spirit.getRandom(), Block.UPDATE_CLIENTS);
 		AvatarBending.LOGGER.info("{} the Spirit World island at {}", saved.placed ? "Repaired" : "Placed", origin);
 		saved.placed = true;
+		saved.version = ISLAND_VERSION;
 		saved.setDirty();
 		return true;
 	}
 
-	/** Every tick: catch players who fall off the island. */
+	/** Every tick: catch players who fall off the island, and tell newcomers at the pond how to speak with the spirits. */
 	public static void tick(ServerPlayer p) {
 		if (!in(p) || p.isSpectator()) return;
+		// decision 121: near the pond, say how to talk to Tui and La (at most every 30 seconds)
+		long now = p.level().getGameTime();
+		if (p.position().distanceToSqr(0.5, islandY(), 0.5) < 10 * 10 && now - HINTED.getOrDefault(p.getUUID(), -10000L) > 600) {
+			HINTED.put(p.getUUID(), now);
+			p.sendOverlayMessage(Component.translatable("message.avatarbending.spirit.pond_hint"));
+		}
 		if (p.getY() < islandY() - BendingConfig.get().d("spirit.fallCatchDepth")) {
 			ensureIsland((ServerLevel) p.level());
 			Vec3 at = arrival();
@@ -222,18 +240,22 @@ public final class SpiritWorld {
 	/** Whether the island has been placed. */
 	static final class Saved extends SavedData {
 		static final Codec<Saved> CODEC = RecordCodecBuilder.create(i -> i.group(
-				Codec.BOOL.optionalFieldOf("island_placed", false).forGetter(s -> s.placed)
+				Codec.BOOL.optionalFieldOf("island_placed", false).forGetter(s -> s.placed),
+				Codec.INT.optionalFieldOf("island_version", 1).forGetter(s -> s.version)
 		).apply(i, Saved::new));
 		static final SavedDataType<Saved> TYPE = new SavedDataType<>(AvatarBending.id("spirit_world"), Saved::new, CODEC, null);
 
 		boolean placed;
+		/** Which island is there (1: the first, 2: the rebuilt one of decision 121). */
+		int version;
 
 		Saved() {
-			this(false);
+			this(false, ISLAND_VERSION);
 		}
 
-		Saved(boolean placed) {
+		Saved(boolean placed, int version) {
 			this.placed = placed;
+			this.version = version;
 		}
 	}
 }

@@ -131,6 +131,127 @@ def spirit_grass_side() -> Image.Image:
     return img
 
 
+# ---- decision 121: the Spirit World's own trees, plants, lights and carved stone (no overworld blocks any more)
+
+def spirit_log_side() -> Image.Image:
+    """Pale silver-lilac bark in long vertical ridges, with faint glowing cyan veins running up it."""
+    img = Image.new("RGBA", (16, 16))
+    rnd = random.Random(121)
+    for x in range(16):
+        base = ["#c8c2dc", "#b9b2d0", "#d6d1e8", "#a9a1c4"][(x * 7 + 3) % 4 if x % 3 else 3]
+        for y in range(16):
+            c = base if rnd.random() > 0.18 else rnd.choice(["#a49cbf", "#dcd8ec"])
+            px(img, x, y, c)
+    for vx in (4, 11):  # the glowing veins wander up the trunk
+        x = vx
+        for y in range(16):
+            px(img, x, y, "#8ff0ff" if y % 5 else "#e4fdff")
+            if rnd.random() < 0.3:
+                x = max(1, min(14, x + rnd.choice((-1, 1))))
+    return img
+
+
+def spirit_log_top() -> Image.Image:
+    """Rings in pale violet round a softly glowing heart."""
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d > 7.2:
+                c = "#a9a1c4"
+            elif d < 1.6:
+                c = "#e4fdff"
+            elif d < 2.6:
+                c = "#8ff0ff"
+            else:
+                c = "#d6d1e8" if int(d) % 2 else "#bdb6d4"
+            px(img, x, y, c)
+    return img
+
+
+def spirit_leaves() -> Image.Image:
+    """Translucent-looking teal and white leaves (cut out: holes show the sky) sprinkled with glowing specks."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    rnd = random.Random(1210)
+    for y in range(16):
+        for x in range(16):
+            if rnd.random() < 0.2:
+                continue  # a hole
+            px(img, x, y, rnd.choices(["#8fe8d8", "#b6f4e8", "#6fd2c4", "#d9fff6"], weights=[5, 4, 3, 1])[0])
+    for _ in range(6):
+        px(img, rnd.randint(0, 15), rnd.randint(0, 15), "#ffffff")
+    return img
+
+
+def spirit_bloom() -> Image.Image:
+    """A glowing bell flower on a thin curved stem, petals white at the rim and cyan inside (a cross plant)."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, x in ((15, 8), (14, 8), (13, 8), (12, 7), (11, 7), (10, 7), (9, 7), (8, 8)):
+        px(img, x, y, "#4fa88f")
+    for (x, y) in ((6, 12), (5, 11), (9, 13), (10, 12)):  # two small leaves
+        px(img, x, y, "#6fd2a8")
+    # the bell, hanging open downwards
+    for (x, y, c) in ((7, 3, "#f2fffd"), (8, 3, "#f2fffd"), (6, 4, "#f2fffd"), (7, 4, "#c4f8ff"), (8, 4, "#c4f8ff"), (9, 4, "#f2fffd"),
+                      (5, 5, "#f2fffd"), (6, 5, "#8ff0ff"), (7, 5, "#5fe6ff"), (8, 5, "#5fe6ff"), (9, 5, "#8ff0ff"), (10, 5, "#f2fffd"),
+                      (5, 6, "#dcfbff"), (6, 6, "#8ff0ff"), (7, 6, "#ffffff"), (8, 6, "#ffffff"), (9, 6, "#8ff0ff"), (10, 6, "#dcfbff"),
+                      (4, 7, "#f2fffd"), (6, 7, "#c4f8ff"), (9, 7, "#c4f8ff"), (11, 7, "#f2fffd")):
+        px(img, x, y, c)
+    return img
+
+
+def spirit_vine() -> Image.Image:
+    """Hanging tendrils with small glowing bulbs (a cross plant, hangs under islands and branches)."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    rnd = random.Random(1212)
+    for x0 in (3, 8, 12):
+        x = x0
+        for y in range(16):
+            if y > 12 + (x0 % 3):
+                break
+            px(img, x, y, "#5fbfa8" if y % 4 else "#7fd6bd")
+            if rnd.random() < 0.25:
+                x = max(1, min(14, x + rnd.choice((-1, 1))))
+        px(img, x, min(15, 13 + (x0 % 3)), "#dcfbff")
+        px(img, x, min(15, 14 + (x0 % 3)), "#8ff0ff")
+    return img
+
+
+def spirit_lantern() -> Image.Image:
+    """A block of pale crystal lit from within: facets in cyan and white round a bright heart."""
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            d = max(abs(x - 7.5), abs(y - 7.5))
+            facet = (x + y) % 6 < 3
+            if d > 6.5:
+                c = "#9fd8f0" if facet else "#86c4e4"
+            elif d > 4:
+                c = "#c4f0ff" if facet else "#aee4fa"
+            elif d > 2:
+                c = "#e8fbff"
+            else:
+                c = "#ffffff"
+            px(img, x, y, c)
+    for (x, y) in ((2, 2), (13, 3), (3, 12), (12, 13)):
+        px(img, x, y, "#ffffff")
+    return img
+
+
+def spirit_bricks() -> Image.Image:
+    """Carved bricks of spirit stone, each with a small spiral cut into it."""
+    img = spirit_stone()
+    for y in (0, 8):
+        for x in range(16):
+            px(img, x, y, "#6a6088")
+    for y in range(16):
+        x = 0 if y < 8 else 8
+        px(img, x, y, "#6a6088")
+    for (ox, oy) in ((3, 2), (11, 10)):
+        for (dx, dy) in ((0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1)):
+            px(img, ox + dx, oy + dy, "#d9d2f2" if (dx, dy) != (1, 1) else "#8ff0ff")
+    return img
+
+
 def meditation_mat() -> Image.Image:
     """A woven red mat with a gold border and a gold sun in the middle."""
     img = Image.new("RGBA", (16, 16))
@@ -370,6 +491,13 @@ BLOCK_TEXTURES = {
     "spirit_grass_top": (spirit_grass_top, "Spirit World grass, top"),
     "spirit_grass_side": (spirit_grass_side, "Spirit World grass, side"),
     "spirit_stone": (spirit_stone, "Spirit World stone"),
+    "spirit_log_side": (spirit_log_side, "Spirit World tree bark (decision 121)"),
+    "spirit_log_top": (spirit_log_top, "Spirit World tree rings (decision 121)"),
+    "spirit_leaves": (spirit_leaves, "Spirit World leaves, cut out (decision 121)"),
+    "spirit_bloom": (spirit_bloom, "Spirit World glowing bell flower, cross plant (decision 121)"),
+    "spirit_vine": (spirit_vine, "Spirit World hanging glowing vine, cross plant (decision 121)"),
+    "spirit_lantern": (spirit_lantern, "Spirit World crystal lantern block (decision 121)"),
+    "spirit_bricks": (spirit_bricks, "Spirit World carved stone bricks (decision 121)"),
     "meditation_mat": (meditation_mat, "Meditation mat in the Fire Temple"),
 }
 

@@ -52,6 +52,7 @@ import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.sound.SoundCueLoader;
+import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.Meditation;
 import com.avatarbending.spirit.Minigame;
 import com.avatarbending.npc.IrohDialogue;
@@ -117,7 +118,15 @@ public final class ServerEvents {
 				!(level instanceof ServerLevel sl && TempBlocks.isTemp(sl, pos)));
 		// nothing is built or broken in the Spirit World (creative excepted)
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> SpiritWorld.mayEdit(player));
-		UseBlockCallback.EVENT.register((player, level, hand, hit) -> SpiritWorld.guardUseOnBlock(player));
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			// decision 121: a right click on a spirit pond speaks with Tui and La (the fish themselves are small and moving)
+			if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && level.getBlockState(hit.getBlockPos()).is(ModBlocks.SPIRIT_WATER)
+					&& SpiritTrade.fishAt(level, hit.getBlockPos()) != null) {
+				if (player instanceof net.minecraft.server.level.ServerPlayer sp) SpiritTrade.atPond(sp, hit.getBlockPos());
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			return SpiritWorld.guardUseOnBlock(player);
+		});
 		UseItemCallback.EVENT.register((player, level, hand) -> SpiritWorld.guardUse(player, player.getItemInHand(hand)));
 
 		ServerPlayerEvents.JOIN.register(player -> {

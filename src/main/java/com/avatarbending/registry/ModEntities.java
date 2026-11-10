@@ -98,7 +98,7 @@ public final class ModEntities {
 
 	/** Tui and La: saved with the structure they live in (the oasis, the Spirit World island). */
 	public static final EntityType<SpiritFish> SPIRIT_FISH = register("spirit_fish",
-			EntityType.Builder.<SpiritFish>of(SpiritFish::new, MobCategory.MISC).sized(0.9f, 0.45f).clientTrackingRange(8)
+			EntityType.Builder.<SpiritFish>of(SpiritFish::new, MobCategory.MISC).sized(1.4f, 0.8f).clientTrackingRange(8)
 					.updateInterval(20).fireImmune());
 
 	private ModEntities() {

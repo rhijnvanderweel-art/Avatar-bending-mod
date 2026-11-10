@@ -110,6 +110,16 @@
   "description": "16x16 sanctuary floor tiles with carved wind swirls"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World glowing bell flower, cross plant (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_bricks.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World carved stone bricks (decision 121)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png",
   "category": "Blocks",
   "description": "16x16 Spirit World grass, side"
@@ -118,6 +128,26 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png",
   "category": "Blocks",
   "description": "16x16 Spirit World grass, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_lantern.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World crystal lantern block (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_leaves.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World leaves, cut out (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World tree bark (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World tree rings (decision 121)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png",
@@ -140,6 +170,11 @@
   "description": "16x16 Spirit World stone"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_vine.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World hanging glowing vine, cross plant (decision 121)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_water.png",
   "category": "Blocks",
   "description": "16x256 spirit oasis water, 16 animated frames (translucent)"
@@ -158,11 +193,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
   "category": "Blocks",
   "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/air/glider.png",
-  "category": "Items",
-  "description": "Open wind staff glider (128x64, GliderVisuals model)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/wind.png",

@@ -375,8 +375,9 @@
     "oasisLookRange": 24.0,
     "islandY": 64,
     "fallCatchDepth": 40.0,
-    "talkRange": 6.0,
-    "fishOrbitRadius": 1.6,
+    "talkRange": 11.0,
+    "_comment_talk": "Tui and La answer from talkRange (plus their orbit) of their pond's middle; right clicking them or their pond speaks with them (decision 121: the rebuilt pond is bigger).",
+    "fishOrbitRadius": 2.2,
     "fishOrbitTicks": 240,
     "minigame": {
       "hits": 3,
