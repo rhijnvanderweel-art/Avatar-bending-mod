@@ -37,6 +37,9 @@ public final class AvatarClientFx {
 
 	public static void register() {
 		FxPlayer.register("avatar.state_start", AvatarClientFx::start);
+		// decision 121: the entrance (the eyes ignite and light gathers; seed and colour: who) and its column of light
+		FxPlayer.register("avatar.state_ignite", (level, fx, q) -> AvatarVisuals.ignite(fx.color(), fx.scale()));
+		FxPlayer.register("avatar.state_pillar", (level, fx, q) -> AvatarVisuals.pillar(new Vec3(fx.x(), fx.y(), fx.z()), fx.color(), fx.scale()));
 		FxPlayer.register("avatar.state_end", AvatarClientFx::end);
 		FxPlayer.register("avatar.boost", AvatarClientFx::boost);
 	}
@@ -128,18 +131,8 @@ public final class AvatarClientFx {
 		liveLoops.addAll(wanted);
 	}
 
+	/** The Avatar State's hum; the sparks that used to crackle round the avatar are gone (decision 121: a faint glow instead). */
 	private static void aura(ClientLevel level, LivingEntity e, float q, Set<String> loops) {
-		Minecraft mc = Minecraft.getInstance();
-		boolean self = e == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
-		for (int k = 0; k < Math.max(1, (int) (3 * q)); k++) {
-			double a = RANDOM.nextDouble() * Math.PI * 2;
-			double r = (self ? 0.75 : 0.45) + RANDOM.nextDouble() * 0.2;
-			spawn(level, ModParticles.SPARK_BLUE, e.getX() + Math.cos(a) * r, e.getY() + RANDOM.nextDouble() * e.getBbHeight(),
-					e.getZ() + Math.sin(a) * r, 0, 0.04 + RANDOM.nextDouble() * 0.04, 0);
-		}
-		if (RANDOM.nextFloat() < 0.25f * q) {
-			spawn(level, ModParticles.AIR_PUFF, e.getX() + rnd(0.3), e.getY() + 0.05, e.getZ() + rnd(0.3), rnd(0.08), 0.01, rnd(0.08));
-		}
 		String key = "avatar_state:" + e.getId();
 		loops.add(key);
 		ClientSounds.loop(key, e, "avatar.state_loop", 1f, 1f);

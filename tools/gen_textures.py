@@ -850,7 +850,25 @@ def gen_avatar_textures() -> None:
             glow.putpixel((x, y), (c, c, c, c))
     gpath = TEX / "entity/avatar/eye_glow.png"
     save(glow, gpath)
-    register(gpath, "Effects", "32x32 soft white bloom (premultiplied gaussian), tinted blue in code around each glowing eye")
+    register(gpath, "Effects", "32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body")
+    # decision 121: the eyes' neon. Three glows shaped like the eye itself (a 2 x 1 pixel bar), not ovals: each falls
+    # off with the distance from the bar's edge, so the light hugs the pixels like a neon tube seen through bloom.
+    # 8 texels per skin pixel; the margins (in skin pixels) are 0.5, 1.5 and 3.5.
+    for name, margin, k in (("eye_neon_core", 0.5, 2.2), ("eye_neon_mid", 1.5, 3.0), ("eye_neon_wide", 3.5, 3.6)):
+        w, h = int((2 + 2 * margin) * 8), int((1 + 2 * margin) * 8)
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        floor = math.exp(-k)
+        for y in range(h):
+            for x in range(w):
+                px, py = (x + 0.5) / 8 - (1 + margin), (y + 0.5) / 8 - (0.5 + margin)
+                dx, dy = max(0.0, abs(px) - 1.0), max(0.0, abs(py) - 0.5)
+                d = math.hypot(dx, dy) / margin
+                v = max(0.0, (math.exp(-k * d * d) - floor) / (1 - floor))
+                c = int(round(255 * v))
+                img.putpixel((x, y), (c, c, c, c))
+        npath = TEX / f"entity/avatar/{name}.png"
+        save(img, npath)
+        register(npath, "Effects", f"{w}x{h} neon glow round one 2 x 1 pixel Avatar State eye ({margin} skin pixels out; premultiplied white)")
 
 
 def gen_particles() -> None:

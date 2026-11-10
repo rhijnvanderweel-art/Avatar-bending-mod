@@ -287,6 +287,24 @@ def air_stomp():
     return s.fade(s.mix((thump, 1.0, 0), (blast, 0.6, 0.01), (w, 0.5, 0.03)))
 
 
+@sound("air/gale_gather", "Air", "Gale Cannon (decision 121): all the air around is dragged into the hands, a rising, rushing roar")
+def air_gale_gather():
+    dur = 4.6
+    rush = s.sweep_bandpass(s.pink(dur), 150, 3200, q=1.4) * s.env_swell(dur, 0.92, 1.3)
+    howl = s.osc(dur, 180, 620, "sine") * s.env_swell(dur, 0.9, 2.0) * 0.18
+    rumble = s.lowpass(s.brown(dur), 120, order=4) * s.env_swell(dur, 0.8, 1.2) * 0.8
+    return s.fade(s.reverb(s.mix((rush, 1.0, 0), (howl, 0.8, 0), (rumble, 0.9, 0)), wet=0.35, tail=0.6))
+
+
+@sound("air/gale_ready", "Air", "Gale Cannon (decision 121): the gathered air strains to break loose, a whine climbing to the blast")
+def air_gale_ready():
+    dur = 2.1
+    whine = s.osc(dur, 300, 1400, "saw") * s.env_swell(dur, 0.97, 1.6) * 0.12
+    press = s.sweep_bandpass(s.white(dur), 400, 6000, q=2.5) * s.env_swell(dur, 0.97, 1.5)
+    sub = s.osc(dur, 40, 70, "sine") * s.env_swell(dur, 0.97, 1.2) * 0.8
+    return s.fade(s.mix((s.lowpass(whine, 4000), 1.0, 0), (press, 0.8, 0), (sub, 1.0, 0)))
+
+
 @sound("air/stomp_crack", "Air", "Stomp Burst (decision 121): the ground cracks open with a deep crunch")
 def air_stomp_crack():
     crunch = s.bandpass(s.crackle(0.9, 260, 0.005), 200, 3000) * s.env_exp(0.9, 0.003, 0.25)
@@ -1231,6 +1249,17 @@ def avatar_state_start():
     shimmer = s.highpass(s.white(1.6), 6000) * s.env_swell(1.6, 0.2, 2.0) * 0.25
     return s.fade(s.reverb(s.mix((rush, 0.6, 0.0), (boom, 1.0, 0.9), (thud, 0.8, 0.9), (chord, 0.55, 0.85),
                                  (shimmer, 0.6, 0.9)), wet=0.35, tail=1.0), fout=0.3)[: int(dur * s.SR)]
+
+
+@sound("avatar/state_ignite", "Avatar", "Avatar State entrance (decision 121): the build-up before the burst, a deep drone, two heartbeats and air rushing in")
+def avatar_state_ignite():
+    dur = 1.5
+    drone = s.lowpass(s.osc(dur, 48, 96, "saw"), 500) * s.env_swell(dur, 0.95, 1.5) * 0.6
+    beat = lambda: s.lowpass(s.osc(0.35, 70, 40, "sine"), 300) * s.env_exp(0.35, 0.003, 0.09)
+    rush = s.sweep_bandpass(s.pink(dur), 200, 4200, q=1.6) * s.env_swell(dur, 0.96, 1.8)
+    chord = pad(dur, [110.0, 164.81, 220.0, 329.63]) * s.env_swell(dur, 0.9, 2.2) * 0.7
+    return s.fade(s.reverb(s.mix((drone, 0.9, 0), (beat(), 1.0, 0.05), (beat(), 1.0, 0.6), (rush, 0.7, 0),
+                                 (chord, 0.4, 0.2)), wet=0.3, tail=0.3), fin=0.02, fout=0.05)[: int(dur * s.SR)]
 
 
 @sound("avatar/state_end", "Avatar", "Avatar State fades: the chord sinks away with a long breath")

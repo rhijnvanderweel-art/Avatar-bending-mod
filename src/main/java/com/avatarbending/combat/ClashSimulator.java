@@ -111,10 +111,7 @@ public final class ClashSimulator {
 			var bender = dummy.bender();
 			AbilityRunner.forceStart(bender, beam, false, fullMoon, noon);
 			if (beam == Abilities.WATER_CANNON) Scheduler.later(2, () -> AbilityRunner.npcInput(bender, beam, InputAction.RIGHT_RELEASE));
-			if (beam == Abilities.GALE_CANNON) {
-				int charge = BendingConfig.get().i("abilities.air.gale_cannon.chargeTicks");
-				Scheduler.later(charge + 2, () -> AbilityRunner.npcInput(bender, beam, InputAction.RIGHT_PRESS));
-			}
+			// Gale Cannon fires by itself after its aim time (decision 121)
 		}
 		boolean clashing = BeamClash.inClash(dummy);
 		if (clashing) SHIELDED.remove(dummy.getUUID());

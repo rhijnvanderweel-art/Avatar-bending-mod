@@ -97,7 +97,14 @@
       "earthWallUpTo": 3
     },
     "_comment_intro": "The first introTicks of the Avatar State (decisions 110, 112): a bubble of air, rings of water and fire and circling rocks around the avatar, who keeps moving and bending freely (no lift, no hover).",
-    "introTicks": 400
+    "introTicks": 400,
+    "entranceTicks": 50,
+    "entranceBurstTick": 26,
+    "entranceShake": 1.6,
+    "entranceShakeRadius": 60.0,
+    "entranceImpactFrames": 3,
+    "auraStrength": 0.12,
+    "_comment_entrance": "Decision 121: the Avatar State's entrance: the avatar watches a cutscene of entranceTicks; the shaking grows for everyone within entranceShakeRadius until entranceBurstTick, when the shockwave, a column of light, a shake of entranceShake and entranceImpactFrames impact frames go off. auraStrength: how bright the faint glow in the main element's colour round an avatar in the state is."
   },
   "passives": {
     "lightStepFallDamageMultiplier": 0.3,
@@ -561,13 +568,13 @@
         "shakeRadius": 140.0
       },
       "gale_cannon": {
-        "_comment": "Avatar State, air 7-9: a cutscene while the air gathers in the avatar's hands (chargeTicks), then aim and press again (or it fires itself after aimTicks): a near-instant beam range blocks long in any direction, through every shield and block. Creatures within beamRadius take damage and are thrown (knockback); blocks within blockRadius of the beam up to maxHardness are torn out. Everyone within shakeRadius feels it. The beam stays in the air for beamTicks, where it can clash with another beam (decision 115).",
+        "_comment": "Avatar State, air 7-9: a cutscene while all the air around is dragged into the avatar's hands (chargeTicks), then aimTicks (two seconds) to aim while the shaking grows from nothing to aimShake, and it fires by itself (decision 121): a near-instant beam range blocks long in any direction, through every shield and block. Creatures within beamRadius take damage and are thrown (knockback); blocks within blockRadius of the beam up to maxHardness are torn out. Everyone within shakeRadius feels it. The beam stays in the air for beamTicks, where it can clash with another beam (decision 115).",
         "power": 1,
         "cooldown": 900,
         "staminaCost": 15.0,
         "staminaPerSecond": 0.0,
-        "chargeTicks": 60,
-        "aimTicks": 200,
+        "chargeTicks": 90,
+        "aimTicks": 40,
         "range": 100.0,
         "beamRadius": 2.5,
         "damage": 40.0,
@@ -575,7 +582,8 @@
         "blockRadius": 1.6,
         "maxHardness": 60.0,
         "shakeRadius": 120.0,
-        "beamTicks": 30
+        "beamTicks": 30,
+        "aimShake": 1.6
       }
     },
     "water": {

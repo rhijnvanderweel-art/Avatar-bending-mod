@@ -172,7 +172,22 @@
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png",
   "category": "Effects",
-  "description": "32x32 soft white bloom (premultiplied gaussian), tinted blue in code around each glowing eye"
+  "description": "32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_core.png",
+  "category": "Effects",
+  "description": "24x16 neon glow round one 2 x 1 pixel Avatar State eye (0.5 skin pixels out; premultiplied white)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_mid.png",
+  "category": "Effects",
+  "description": "40x32 neon glow round one 2 x 1 pixel Avatar State eye (1.5 skin pixels out; premultiplied white)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_wide.png",
+  "category": "Effects",
+  "description": "72x64 neon glow round one 2 x 1 pixel Avatar State eye (3.5 skin pixels out; premultiplied white)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png",
@@ -458,11 +473,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/tailwind.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of air.tailwind (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png",

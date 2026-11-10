@@ -1,5 +1,17 @@
 [
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gale_gather.ogg",
+  "category": "Air",
+  "description": "Gale Cannon (decision 121): all the air around is dragged into the hands, a rising, rushing roar",
+  "seconds": 5.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gale_ready.ogg",
+  "category": "Air",
+  "description": "Gale Cannon (decision 121): the gathered air strains to break loose, a whine climbing to the blast",
+  "seconds": 2.1
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/air/gust.ogg",
   "category": "Air",
   "description": "Gust release: short sharp wind wave",
@@ -136,6 +148,12 @@
   "category": "Avatar",
   "description": "Avatar State fades: the chord sinks away with a long breath",
   "seconds": 2.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_ignite.ogg",
+  "category": "Avatar",
+  "description": "Avatar State entrance (decision 121): the build-up before the burst, a deep drone, two heartbeats and air rushing in",
+  "seconds": 1.5
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg",

@@ -505,6 +505,22 @@
     ],
     "subtitle": "subtitles.avatarbending.air.stomp"
   },
+  "air.gale_gather": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gale_gather"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gale_gather"
+  },
+  "air.gale_ready": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gale_ready"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gale_ready"
+  },
   "air.stomp_crack": {
     "sounds": [
       {
@@ -2428,6 +2444,14 @@
       }
     ],
     "subtitle": "subtitles.avatarbending.avatar.state_start"
+  },
+  "avatar.state_ignite": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_ignite"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_ignite"
   },
   "avatar.state_end": {
     "sounds": [

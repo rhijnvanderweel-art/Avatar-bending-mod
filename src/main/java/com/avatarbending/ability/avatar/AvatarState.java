@@ -33,6 +33,7 @@ import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.sound.BendingSounds;
+import com.avatarbending.world.Scheduler;
 
 /**
  * The Avatar State. When an avatar in fighting mode takes a blow that would kill them and the state is ready (once
@@ -52,6 +53,8 @@ public final class AvatarState {
 	public static final int COLOR = 0x7FD4FF;
 	/** Public visual flag while the avatar floats in the elements at the start of the state (decision 110). */
 	public static final String INTRO_VISUAL = "avatar.intro";
+	/** The avatar's main element (its number + 1) for the faint glow round them in the state (decision 121). */
+	public static final String MAIN_VISUAL = "avatar.main";
 	private static final Map<UUID, Long> INTRO_UNTIL = new HashMap<>();
 
 	private AvatarState() {
@@ -108,15 +111,48 @@ public final class AvatarState {
 		Benders.refreshPublic(p);
 		ServerNetworking.syncRuntime(p, true);
 
-		Vec3 center = p.position().add(0, p.getBbHeight() * 0.5, 0);
-		BendingSounds.play(p, "avatar.state_start");
-		AnimationSync.play(p, "avatar/state_start");
-		Fx.send(level, "avatar.state_start", center, Vec3.ZERO, (float) c.d("avatar.shockwaveRadius"), COLOR);
-		shockwave(p, c);
-		p.sendOverlayMessage(Component.translatable("message.avatarbending.avatar_state_start"));
+		// the main element's faint glow round the body, for everyone (decision 121): which element it is
+		var main = Benders.data(p).mainElement();
+		Benders.setPublic(p, Benders.publicState(p).withVisual(MAIN_VISUAL, main == null ? 0 : main.ordinal() + 1));
 		AvatarMoves.reset(p); // all the state's power is there again (decision 109)
-		startIntro(p, c);
 		if (!debug) Achievements.fire(p, Achievements.AVATAR_STATE); // Glowing Eyes: survived certain death
+		entrance(p, c);
+	}
+
+	/**
+	 * The entrance (decision 121): the avatar watches a short cutscene (and cannot be hurt meanwhile): the eyes ignite
+	 * and the light gathers round them while the ground shakes harder and harder for everyone near, then at
+	 * {@code avatar.entranceBurstTick} it bursts: the shockwave throws everyone back, a column of light shoots into
+	 * the sky, impact frames flash for all who see it, and the four elements of the opening start circling.
+	 */
+	private static void entrance(ServerPlayer p, ConfigTree c) {
+		ServerLevel level = p.level();
+		Vec3 center = p.position().add(0, p.getBbHeight() * 0.5, 0);
+		int burst = c.i("avatar.entranceBurstTick");
+		Cinematics.cutscene(p, "avatar_state", c.i("avatar.entranceTicks"));
+		AnimationSync.play(p, "avatar/state_start");
+		BendingSounds.play(p, "avatar.state_ignite");
+		Fx.send(level, "avatar.state_ignite", center, Vec3.ZERO, burst, p.getId());
+		float shake = c.f("avatar.entranceShake");
+		double reach = c.d("avatar.entranceShakeRadius");
+		for (int t = 0; t < burst; t += 4) {
+			float f = (t + 4) / (float) burst;
+			Scheduler.later(t, () -> Cinematics.shake(level, center, reach, shake * 0.5f * f * f, 6));
+		}
+		UUID id = p.getUUID();
+		Scheduler.later(burst, () -> {
+			ServerPlayer q = level.getServer().getPlayerList().getPlayer(id);
+			if (q == null || !q.isAlive() || Benders.runtime(q).avatarStateUntil() == 0) return;
+			Vec3 at = q.position().add(0, q.getBbHeight() * 0.5, 0);
+			BendingSounds.play(q, "avatar.state_start");
+			Fx.send(level, "avatar.state_start", at, Vec3.ZERO, (float) c.d("avatar.shockwaveRadius"), COLOR);
+			Fx.send(level, "avatar.state_pillar", q.position(), Vec3.ZERO, 60, Benders.publicState(q).visual(MAIN_VISUAL));
+			shockwave(q, c);
+			Cinematics.shake(level, at, reach, shake, 24);
+			Cinematics.impactFrame(level, at, reach * 0.6, c.i("avatar.entranceImpactFrames"));
+			q.sendOverlayMessage(Component.translatable("message.avatarbending.avatar_state_start"));
+			startIntro(q, c);
+		});
 	}
 
 	/** Everyone around is thrown back, harder the closer they stand. No damage: the state answers a blow, it doesn't strike. */
@@ -153,6 +189,7 @@ public final class AvatarState {
 	public static void end(ServerPlayer p, boolean silent) {
 		RuntimeState r = Benders.runtime(p);
 		endIntro(p);
+		if (Benders.publicState(p).visual(MAIN_VISUAL) != 0) Benders.setPublic(p, Benders.publicState(p).withVisual(MAIN_VISUAL, 0));
 		if (r.avatarStateUntil() == 0) return;
 		r.setAvatarStateUntil(0);
 		// leaving the state lifts any burn-out it left (decision 115)

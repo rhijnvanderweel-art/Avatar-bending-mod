@@ -36,6 +36,9 @@ public final class AvatarMovesClientFx {
 
 	public static void register() {
 		FxPlayer.register("air.gale_cannon_gather", AvatarMovesClientFx::gather);
+		// decision 121: the whole gathering, following the avatar's hands (seed: who, colour: charge ticks, scale: aim ticks)
+		FxPlayer.register("air.gale_cannon_vortex", (level, fx, q) -> AvatarMovesRenderer.gather(new Vec3(fx.x(), fx.y(), fx.z()), fx.seed(),
+				fx.color(), fx.scale()));
 		FxPlayer.register("air.gale_cannon_beam", AvatarMovesClientFx::cannon);
 		FxPlayer.register("air.maelstrom_dust", AvatarMovesClientFx::maelstromDust);
 		FxPlayer.register("air.maelstrom_rise", AvatarMovesClientFx::maelstromRise);
@@ -126,6 +129,19 @@ public final class AvatarMovesClientFx {
 			spawn(level, k % 3 == 0 ? ModParticles.AIR_PUFF : ModParticles.WIND_STREAK, from.x, from.y, from.z, v.x, v.y, v.z);
 		}
 		if (RANDOM.nextFloat() < 0.6f) spawn(level, ModParticles.AIR_RING, c.x, c.y, c.z, 0, 0, 0);
+		// decision 121: dust, grass and leaves torn off the ground all round and dragged in too
+		for (int k = 0; k < Math.max(2, (int) (10 * q * fx.scale())); k++) {
+			double ang = RANDOM.nextDouble() * Math.PI * 2, d = 8 + RANDOM.nextDouble() * 16;
+			double x = c.x + Math.cos(ang) * d, z = c.z + Math.sin(ang) * d;
+			net.minecraft.core.BlockPos ground = net.minecraft.core.BlockPos.containing(x, c.y - 1.5, z);
+			for (int up = 0; up < 6 && level.getBlockState(ground).isAir(); up++) ground = ground.below();
+			var state = level.getBlockState(ground);
+			Vec3 from = new Vec3(x, ground.getY() + 1.1, z);
+			Vec3 v = c.subtract(from).scale(0.06).add(0, 0.12, 0);
+			spawn(level, state.isAir() ? ModParticles.DUST : new net.minecraft.core.particles.BlockParticleOption(
+					net.minecraft.core.particles.ParticleTypes.BLOCK, state), from.x, from.y, from.z, v.x, v.y, v.z);
+			if (k % 2 == 0) spawn(level, ModParticles.DUST, from.x, from.y, from.z, v.x * 1.2, v.y, v.z * 1.2);
+		}
 	}
 
 	private static void cannon(ClientLevel level, Payloads.Fx fx, float q) {

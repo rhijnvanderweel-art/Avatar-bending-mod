@@ -16,9 +16,11 @@ import com.avatarbending.config.ConfigTree;
 import com.avatarbending.world.BlockJobs;
 
 /**
- * Gale Cannon (Avatar State, air 7-9; decision 109). Pressed once, a cutscene on the avatar's screen pulls back while
- * every stream of air around rushes into their hands ({@code chargeTicks}); then they aim freely and press again to
- * fire (or it fires by itself after {@code aimTicks}). The beam is almost instant: {@code range} blocks in any
+ * Gale Cannon (Avatar State, air 7-9; decisions 109, 121). Pressed once, a cutscene on the avatar's screen shows all the
+ * air around being dragged into their hands ({@code chargeTicks}): streams spiralling in from far off, rings of wind
+ * collapsing on them, a knot of air growing in the hands, seen by everyone near. Then they have {@code aimTicks} (two
+ * seconds) to turn where they want it while the ground shakes harder and harder ({@code aimShake}), and it fires by
+ * itself. The beam is almost instant: {@code range} blocks in any
  * direction, straight through shields, guards and blocks, tearing out everything but the hardest blocks along its
  * {@code blockRadius} and slamming whatever stands in its {@code beamRadius}. The whole area shakes.
  * <p>
@@ -38,10 +40,14 @@ final class GaleCannon extends AvatarMove {
 
 	@Override
 	protected void begin() {
-		cutscene("gale_cannon", cfg().i("chargeTicks"));
+		ConfigTree.Section c = cfg();
+		cutscene("gale_cannon", c.i("chargeTicks"));
 		holdStill(true);
 		playAnim("avatar/gale_cannon_charge");
 		setVisual(1);
+		// the gathering everyone sees, following the avatar's hands (seed: who; colour: the charge, scale: the aim)
+		farFx(level(), "air.gale_cannon_vortex", handPos(0.6), Vec3.ZERO, c.i("aimTicks"), c.i("chargeTicks"), 96, entity().getId());
+		cue("air.gale_cannon_gather");
 	}
 
 	@Override
@@ -75,19 +81,22 @@ final class GaleCannon extends AvatarMove {
 			}
 		} else if (age >= c.i("chargeTicks") + c.i("aimTicks")) {
 			fire();
+		} else if ((age - c.i("chargeTicks")) % 4 == 0) {
+			// the shaking builds from nothing to the moment it fires (decision 121)
+			float f = (age - c.i("chargeTicks")) / (float) Math.max(1, c.i("aimTicks"));
+			if (!harmless()) Cinematics.shake(level(), entity().position(), c.d("shakeRadius") * 0.5, c.f("aimShake") * f * f, 6);
+			if (age - c.i("chargeTicks") == 0) cue("air.gale_cannon_ready");
 		}
 	}
 
 	@Override
 	protected void onInput(InputAction action) {
-		if (action == InputAction.RIGHT_PRESS && aiming && !firing) fire();
+		// it fires by itself once the aim time is up (decision 121): a press changes nothing
 	}
 
 	@Override
 	protected void onToggleOff() {
-		if (firing) return;
-		if (aiming) fire();
-		else finish(EndReason.TOGGLED_OFF);
+		// pressing again changes nothing either: the gathered air goes off at the end of the aim time
 	}
 
 	private void fire() {

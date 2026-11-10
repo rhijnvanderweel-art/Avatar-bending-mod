@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class AvatarMovesRenderer {
 	private enum Kind {
-		BEAM, PILLAR, SPLITTER, CRATER_GLOW
+		BEAM, PILLAR, SPLITTER, CRATER_GLOW, GATHER
 	}
 
 	private record Transient(Kind kind, Vec3 a, Vec3 dir, float size, float life, long start, int seed, int color) {
@@ -54,6 +54,14 @@ public final class AvatarMovesRenderer {
 
 	public static void splitter(Vec3 ground, float radius, int seed) {
 		add(new Transient(Kind.SPLITTER, ground, Vec3.ZERO, radius, 16, now(), seed, 0xBFE8FF));
+	}
+
+	/**
+	 * Gale Cannon's gathering (decision 121) round the hands of entity {@code entityId} (starting at {@code hands}):
+	 * {@code charge} ticks of air dragged in from all round, then {@code aim} ticks of the knot straining.
+	 */
+	public static void gather(Vec3 hands, int entityId, float charge, float aim) {
+		add(new Transient(Kind.GATHER, hands, new Vec3(charge, aim, 0), 30f, charge + aim + 4, now(), entityId, 0xE8F4FF));
 	}
 
 	public static void craterGlow(Vec3 ground, float radius, int color, float life) {
@@ -111,8 +119,84 @@ public final class AvatarMovesRenderer {
 					glowBall(pose, c, ground, t.size * (0.5f + f), 0xBFE8FF, 0.9f * (1f - f), age);
 				}
 				case CRATER_GLOW -> glowBall(pose, c, t.a.subtract(cam), t.size, t.color, 0.7f * (1f - f), age);
+				case GATHER -> gather(pose, c, t, (float) (now - t.start), age, cam);
 			}
 		}
+	}
+
+	/** Where the gathering's hands are now: the avatar's, if it is in view, else where it started. */
+	private static Vec3 gatherHands(Transient t) {
+		var level = Minecraft.getInstance().level;
+		var e = level == null ? null : level.getEntity(t.seed);
+		if (e == null) return t.a;
+		float pt = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		return e.getEyePosition(pt).add(e.getViewVector(pt).scale(0.6)).add(0, -0.25, 0);
+	}
+
+	/**
+	 * Gale Cannon's gathering (decision 121): all the air round the avatar dragged into their hands. Sixteen streams
+	 * of wind spiral in from {@code size} blocks away, pieces of wind flowing along them all the time, thicker and
+	 * brighter as the charge grows; rings of wind keep collapsing onto the hands; in the hands a knot of air grows,
+	 * and through the aim it strains, pulsing brighter and brighter, with tight rings whipping round it.
+	 */
+	private static void gather(PoseStack pose, SubmitNodeCollector c, Transient t, float ticks, float age, Vec3 cam) {
+		float charge = (float) t.dir.x, aim = (float) t.dir.y;
+		boolean aiming = ticks >= charge;
+		float f = Math.min(1f, ticks / Math.max(1f, charge));
+		float a = aiming ? Math.min(1f, (ticks - charge) / Math.max(1f, aim)) : 0f;
+		Vec3 hands = gatherHands(t).subtract(cam);
+		EntityRenderState st = state(age);
+		float streams = aiming ? 0.35f : Math.min(1f, f * 2.5f);
+		int lanes = 16, pieces = 14;
+		for (int i = 0; i < lanes; i++) {
+			double a0 = i * Math.PI * 2 / lanes;
+			double h = ((i * 7 % 5) - 1.5) * 2.2 + 3;
+			for (int k = 0; k < pieces; k++) {
+				// u: 0 far out, 1 in the hands; the pieces flow inward faster as the charge grows
+				float u = ((k / (float) pieces) + ticks * (0.012f + 0.02f * f) + i * 0.031f) % 1f;
+				float u2 = Math.min(1f, u + 0.035f);
+				Vec3 p = spiral(hands, t.size, a0, h, u);
+				Vec3 q = spiral(hands, t.size, a0, h, u2);
+				Vec3 d = q.subtract(p);
+				double len = d.length();
+				if (len < 1e-3) continue;
+				float thick = (0.5f - 0.38f * u) * (0.5f + 0.5f * f);
+				pose.pushPose();
+				pose.translate(p.x, p.y, p.z);
+				float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+				float pitch = (float) Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, d.y / len))));
+				WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
+				WindModels.rotate(pose, Axis.XP.rotationDegrees(-pitch));
+				pose.translate(0, 0, (float) len * 0.5f);
+				pose.scale(thick, thick, (float) len * 1.6f);
+				FireModels.glow(c, WindModels.ball(), st, pose, WindModels.WIND_TEXTURE, 0xE8F4FF, 0.75f * streams * (0.4f + 0.6f * u));
+				pose.popPose();
+			}
+		}
+		// rings of wind collapsing onto the hands
+		for (int j = 0; j < 3; j++) {
+			float u = (ticks * (0.02f + 0.02f * f) + j / 3f) % 1f;
+			float r = aiming ? 0.6f + 0.8f * (1 - u) : 24f * (1 - u) + 0.5f;
+			pose.pushPose();
+			pose.translate(hands.x, hands.y, hands.z);
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(aiming ? j * 60f + age * 25f : 0f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(age * (aiming ? 40f : 12f) + j * 120f));
+			float sc = r / 0.5f;
+			pose.scale(sc, aiming ? 0.5f : 1.2f, sc);
+			WindModels.submit(c, WindModels.ring(), st, pose, (int) (Math.min(1f, f * 1.5f) * (aiming ? 230 : 60 + 170 * u)) << 24 | 0xFFFFFF);
+			pose.popPose();
+		}
+		// the knot of air in the hands
+		float core = aiming ? 0.8f + 0.25f * (float) Math.sin(age * (1.2f + a * 2f)) * a + 0.3f * a : 0.15f + 0.65f * f;
+		glowBall(pose, c, hands, core, 0xFFFFFF, 0.6f + 0.4f * Math.max(f, a), age);
+		glowBall(pose, c, hands, core * 1.8f, 0x9FE0FF, 0.35f + 0.4f * a, age);
+	}
+
+	/** A point on gathering stream {@code a0} (height {@code h} at its far end), {@code u} of the way into the hands. */
+	private static Vec3 spiral(Vec3 hands, float radius, double a0, double h, float u) {
+		double r = radius * (1 - u) * (1 - u * 0.15);
+		double ang = a0 + u * 2.6;
+		return hands.add(Math.cos(ang) * r, h * (1 - u) * (1 - u), Math.sin(ang) * r);
 	}
 
 	/** The cannon: a straight shaft of wind, thick and white at first, thinning as it fades, with rings spinning along it. */

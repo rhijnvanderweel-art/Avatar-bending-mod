@@ -101,6 +101,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:air.charge` | Gale Slash / Stomp Burst starts charging | 0.55 | 1 ± 0.05 | synth `air/slash_charge` | implemented, not heard |
 | `avatarbending:air.slash` | Gale Slash released | 0.8 | 1 ± 0.05 | synth `air/slash` | implemented, not heard |
 | `avatarbending:air.stomp` | Stomp Burst lands | 0.9 | 1 ± 0.05 | synth `air/stomp` | implemented, not heard |
+| `avatarbending:air.gale_gather` | Gale Cannon: the air is dragged into the hands (decision 121) | 1 | 1 ± 0.05 | synth `air/gale_gather` | implemented, not heard |
+| `avatarbending:air.gale_ready` | Gale Cannon: the gathered air strains before the blast (decision 121) | 1 | 1 ± 0.05 | synth `air/gale_ready` | implemented, not heard |
 | `avatarbending:air.stomp_crack` | Stomp Burst cracks the ground open (decision 121) | 1 | 1 ± 0.05 | synth `air/stomp_crack` | implemented, not heard |
 | `avatarbending:air.stomp_dust` | Stomp Burst's dust sprays out of the cracks (client loop on the cloud, decision 121) | 0.8 | 1 ± 0.05 | synth `air/stomp_dust` | implemented, not heard |
 | `avatarbending:air.twister_start` | Twister forms | 0.8 | 1 ± 0.05 | synth `air/twister_start` | implemented, not heard |
@@ -298,6 +300,7 @@ and the subtitle strings). One line per sound event and per cue.
 | Id | Trigger | Volume | Pitch | Source | Status |
 |---|---|---|---|---|---|
 | `avatarbending:avatar.state_start` | The Avatar State begins (heard by everyone nearby) | 1 | 1 ± 0.05 | synth `avatar/state_start` | implemented, not heard |
+| `avatarbending:avatar.state_ignite` | The Avatar State's entrance builds up before the burst (decision 121) | 1 | 1 ± 0.05 | synth `avatar/state_ignite` | implemented, not heard |
 | `avatarbending:avatar.state_end` | The Avatar State ends by itself | 0.8 | 1 ± 0.05 | synth `avatar/state_end` | implemented, not heard |
 | `avatarbending:avatar.state_loop` | Avatar State held (client loop on the avatar, heard nearby) | 0.35 | 1 ± 0.05 | synth `avatar/state_loop` | implemented, not heard |
 | `avatarbending:avatar.v_beacon` | Vanilla layer: beacon activates | 0.8 | 1 ± 0.05 | vanilla `block/beacon/activate` | implemented, not heard |
@@ -512,6 +515,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `water.spike_hit` | An ice spike hits | `water.spike_hit` × 1, 1, +0; `water.v_glass` × 0.4, 1.3, +0; `impact.water` × 0.5, 1.3, +0 | implemented, not heard |
 | `water.spike_drop` | Leftover spikes fall | `water.spike_drop` × 1, 1, +0; `water.v_crystal` × 0.3, 1.5, +3 | implemented, not heard |
 | `avatar.state_start` | The Avatar State begins | `avatar.state_start` × 1, 1, +0; `avatar.v_beacon` × 0.8, 0.8, +0; `avatar.v_conduit` × 0.6, 1.2, +4; `avatar.v_thunder` × 0.5, 1.3, +16 | implemented, not heard |
+| `avatar.state_ignite` | The Avatar State's entrance builds up | `avatar.state_ignite` × 1, 1, +0; `avatar.v_conduit` × 0.7, 0.7, +0; `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
 | `avatar.state_end` | The Avatar State fades | `avatar.state_end` × 1, 1, +0; `avatar.v_beacon_off` × 0.7, 0.9, +0; `avatar.v_anchor` × 0.4, 1.4, +6 | implemented, not heard |
 | `item.waterskin_fill` | Waterskin refilled | `item.waterskin_fill` × 1, 1, +0; `item.v_bottle_fill` × 0.7, 0.8, +0 | implemented, not heard |
 | `item.waterskin_draw` | Water from the waterskin | `item.waterskin_draw` × 1, 1, +0; `item.v_bundle` × 0.4, 1.3, +0 | implemented, not heard |
@@ -526,6 +530,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `blood.disarm` | Disarm | `blood.disarm` × 1, 1, +0; `blood.v_heartbeat` × 0.6, 1.1, +0 | implemented, not heard |
 | `air.sky_maelstrom_rise` | Sky Maelstrom: the avatar spins up through the forming tornado | `air.v_whirl` × 1, 0.6, +0; `air.v_elytra` × 1, 0.7, +0; `air.v_charge` × 0.8, 0.6, +0; `air.v_whirl` × 0.9, 0.8, +30; `air.v_whirl` × 1, 1, +60; `avatar.v_roar` × 0.6, 0.7, +80 | implemented, not heard |
 | `air.sky_maelstrom_roar` | Sky Maelstrom: the tornado complete, roaring | `avatar.v_roar` × 1, 0.55, +0; `air.v_breeze_burst` × 1, 0.5, +0; `lightning.v_thunder` × 0.6, 0.6, +0 | implemented, not heard |
+| `air.gale_cannon_gather` | Gale Cannon: the gathering starts (decision 121) | `air.gale_gather` × 1, 1, +0; `air.v_inhale` × 0.8, 0.6, +0; `avatar.v_conduit` × 0.6, 0.8, +20 | implemented, not heard |
+| `air.gale_cannon_ready` | Gale Cannon: the two seconds before it fires (decision 121) | `air.gale_ready` × 1, 1, +0; `air.v_charge` × 0.8, 0.8, +0 | implemented, not heard |
 | `air.gale_cannon_fire` | Gale Cannon fires | `avatar.v_sonic` × 1, 0.8, +0; `air.v_wind_charge` × 1, 0.6, +0; `air.v_breeze_burst` × 1, 0.7, +0; `fire.v_explode` × 0.7, 1.2, +0 | implemented, not heard |
 | `water.oceans_wrath_call` | Ocean's Wrath: the storm breaks and the sea is called | `avatar.v_trident_thunder` × 1, 0.8, +0; `lightning.v_thunder` × 1, 0.7, +10; `water.v_whirl` × 1, 0.6, +20 | implemented, not heard |
 | `water.oceans_wrath_rise` | Ocean's Wrath: the tsunami rises and rolls | `avatar.v_splash` × 1, 0.5, +0; `water.v_heavy_splash` × 1, 0.4, +0; `avatar.v_roar` × 0.9, 0.5, +0; `water.v_heavy_splash` × 1, 0.45, +40; `avatar.v_splash` × 0.9, 0.5, +90 | implemented, not heard |

@@ -341,51 +341,54 @@ def sky_maelstrom() -> None:
 
 
 def gale_cannon() -> None:
-    """Air 7-9: the air of the whole world streams into the avatar's cupped hands (60 ticks), then they aim."""
-    c = Cutscene("gale_cannon", 60, 8)
+    """Air 7-9 (decision 121): all the air around is dragged into the avatar's cupped hands (90 ticks): streams spiralling
+    in over the land from 30 blocks out, past the ground, round the avatar, into a knot of air in the hands; then the
+    camera swings behind them to aim (two seconds, then it fires by itself)."""
+    c = Cutscene("gale_cannon", 90, 8)
     av = c.avatar
     av.pose(0, (45, 0, -20), (55, 0, -35))
-    av.pose(60, (40, 0, -25), (50, 0, -40))
+    av.pose(90, (40, 0, -25), (50, 0, -40))
     hands = Vector((0.45, 0.1, 0.9))
     air = abx.material("streams", (0.85, 0.93, 1.0), emission=3.0, alpha=0.6)
     rng = random.Random(7)
-    for i in range(16):
-        a = i / 16 * 2 * math.pi + rng.uniform(-0.15, 0.15)
-        start = Vector((math.cos(a) * 22, math.sin(a) * 22, rng.uniform(1, 9)))
-        mid = hands + (start - hands) * 0.45 + Vector((math.sin(a) * 4, -math.cos(a) * 4, 1.5))
+    for i in range(24):
+        a = i / 24 * 2 * math.pi + rng.uniform(-0.12, 0.12)
+        h = rng.uniform(0.5, 9)
         curve = bpy.data.curves.new(f"stream{i}", "CURVE")
         curve.dimensions = "3D"
-        curve.bevel_depth = 0.05
-        spline = curve.splines.new("BEZIER")
-        spline.bezier_points.add(2)
-        for bp, p in zip(spline.bezier_points, (start, mid, hands)):
-            bp.co = p
-            bp.handle_left_type = bp.handle_right_type = "AUTO"
+        curve.bevel_depth = 0.07
+        spline = curve.splines.new("POLY")
+        pts = []
+        for k in range(13):
+            u = k / 12
+            r = 30 * (1 - u) * (1 - u * 0.15)
+            ang = a + u * 2.6
+            pts.append(hands + Vector((math.cos(ang) * r, math.sin(ang) * r, h * (1 - u) * (1 - u))))
+        spline.points.add(len(pts) - 1)
+        for sp, p in zip(spline.points, pts):
+            sp.co = (p.x, p.y, p.z, 1.0)
         obj = abx.link(bpy.data.objects.new(f"stream{i}", curve))
         curve.materials.append(air)
         curve.bevel_factor_end = 0.0
-        curve.keyframe_insert("bevel_factor_end", frame=i % 5)
+        curve.keyframe_insert("bevel_factor_end", frame=(i % 6) * 3)
         curve.bevel_factor_end = 1.0
-        curve.keyframe_insert("bevel_factor_end", frame=18 + i % 7)
+        curve.keyframe_insert("bevel_factor_end", frame=30 + (i % 7) * 3)
     glow = abx.material("charge", (0.75, 0.9, 1.0), emission=8.0)
     core = ball("charge", 0.5, hands, glow)
-    for f, s in ((0, 0.15), (30, 0.55), (60, 1.0)):
-        core.scale = (s, s, s)
+    for f, sc in ((0, 0.1), (45, 0.3), (78, 0.55), (90, 0.6)):
+        core.scale = (sc, sc, sc)
         core.keyframe_insert("scale", frame=f)
-    # 1: right beside the cupped hands as the first streams arrive
-    c.shot("hands", 0, 18, [
-        (0, (2.3, 1.9, 1.05), (0.45, 0.1, 0.95), 35, -6, 0.1),
-        (18, (1.9, 1.5, 1.0), (0.45, 0.1, 0.92), 40, -3, 0.2)])
-    # 2: low in front, wide, the streams converging on them from every side
-    c.shot("gather", 18, 40, [
-        (18, (-3.2, 5.2, 0.35), (0, 0, 1.3), 18, 0, 0.2),
-        (40, (-1.0, 6.0, 0.5), (0, 0, 1.4), 18, 4, 0.35)])
-    # 3: close on the blazing eyes, then round behind their head to where the player looks from
-    c.shot("eyes", 40, 60, [
-        (40, (0.35, 1.35, 1.72), (0, 0, 1.7), 40, 0, 0.3),
-        (48, (0.3, 1.05, 1.74), (0, 0, 1.72), 46, 0, 0.35),
-        (53, (1.25, 0.4, 1.85), (0, 3, 1.6), 34, 0, 0.3),
-        (60, (0.75, -1.9, 2.05), (0, 18, 1.2), 26, 0, 0.1)])
+    # 1: high and far, the streams of wind spiralling in over the land
+    c.shot("sky", 0, 22, [(0, (20, -28, 24), (0, 0, 2), 22, 0, 0.05), (22, (15, -22, 17), (0, 0, 1.6), 24, 0, 0.1)])
+    # 2: down at the ground, debris and dust dragged past towards the avatar
+    c.shot("ground", 22, 42, [(22, (5.5, -3.6, 0.3), (0, 0, 1.0), 24, 0, 0.15), (42, (4.2, -2.8, 0.35), (0, 0, 1.1), 26, 2, 0.2)])
+    # 3: round the avatar as the streams close in from every side
+    c.shot("orbit", 42, 66, [(42, (4.6, 0.8, 1.6), (0, 0, 1.3), 26, 0, 0.2), (50, (2.3, 4.0, 1.7), (0, 0, 1.3), 27, 0, 0.25),
+                             (58, (-2.6, 3.8, 1.8), (0, 0, 1.3), 28, 0, 0.3), (66, (-4.3, 0.6, 1.8), (0, 0, 1.3), 30, 0, 0.3)])
+    # 4: right on the hands, the knot of air growing and straining
+    c.shot("hands", 66, 80, [(66, (2.6, 2.3, 1.35), (0.45, 0.1, 0.92), 42, -6, 0.3), (80, (2.1, 1.85, 1.25), (0.45, 0.1, 0.92), 50, -3, 0.45)])
+    # 5: round behind the head to where the player looks from: two seconds to aim
+    c.shot("behind", 80, 90, [(80, (1.25, 0.4, 1.85), (0, 3, 1.6), 34, 0, 0.3), (90, (0.75, -1.9, 2.05), (0, 18, 1.2), 26, 0, 0.1)])
     c.finish()
 
 
@@ -619,7 +622,40 @@ def sanctuary_door() -> None:
     c.finish()
 
 
-SCENES = (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon, sanctuary_door)
+def avatar_state() -> None:
+    """The Avatar State's entrance (decision 121, 50 ticks): close on the face as the eyes ignite, low and looking up as
+    the light gathers round the avatar, then at 26 the burst: the camera is flung back and up as the shockwave races
+    out and a column of light shoots into the sky."""
+    c = Cutscene("avatar_state", 50, 10)
+    av = c.avatar
+    av.pose(0, (10, 0, -10), (10, 0, -10))
+    av.pose(24, (-20, 0, -40), (-20, 0, -40))
+    av.pose(28, (-10, 0, -70), (-10, 0, -70))
+    av.pose(50, (0, 0, -45), (0, 0, -45))
+    light = abx.material("state_light", (0.75, 0.9, 1.0), emission=9.0, alpha=0.7)
+    aura = ball("state_aura", 1.0, Vector((0, 0, 1.0)), light)
+    for f, sc in ((0, 0.05), (24, 0.9), (26, 1.6), (30, 0.01)):
+        aura.scale = (sc, sc, sc)
+        aura.keyframe_insert("scale", frame=f)
+    pillar = abx.box("state_pillar", (1.2, 1.2, 120), (0, 0, 60), light)
+    for f, sc in ((0, 0.0), (26, 0.0), (29, 1.0), (50, 0.6)):
+        pillar.scale = (max(0.01, sc), max(0.01, sc), max(0.01, sc))
+        pillar.keyframe_insert("scale", frame=f)
+    ring = abx.box("state_ring", (1.0, 1.0, 0.1), (0, 0, 0.1), light)
+    for f, sc in ((0, 0.01), (26, 0.01), (40, 30.0), (50, 40.0)):
+        ring.scale = (sc, sc, 1)
+        ring.keyframe_insert("scale", frame=f)
+    # 1: right on the face as the eyes ignite
+    c.shot("eyes", 0, 14, [(0, (0.3, 1.9, 1.75), (0, 0, 1.7), 40, 0, 0.05), (14, (0.22, 1.35, 1.73), (0, 0, 1.71), 44, 0, 0.15)])
+    # 2: low, looking up as the light gathers and the ground starts to shake
+    c.shot("gather", 14, 26, [(14, (1.6, 2.4, 0.4), (0, 0, 1.6), 24, -4, 0.15), (26, (1.3, 2.0, 0.5), (0, 0, 1.7), 26, -2, 0.5)])
+    # 3: the burst: flung back and up as the shockwave races out and the light shoots into the sky
+    c.shot("burst", 26, 50, [(26, (2.0, 3.4, 1.6), (0, 0, 1.6), 26, 0, 1.4), (34, (5.5, 9, 4.5), (0, 0, 4), 24, 0, 0.6),
+                             (50, (7, 11.5, 5.5), (0, 0, 7), 22, 0, 0.1)])
+    c.finish()
+
+
+SCENES = (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon, sanctuary_door, avatar_state)
 
 
 def build(only=()) -> None:
