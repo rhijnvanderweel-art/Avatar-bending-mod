@@ -109,6 +109,9 @@ public class TsunamiEntity extends BendingEffectEntity {
 	private int slamColumn;
 	/** A test wave (debug command): it catches and tumbles its own caller too. */
 	private boolean hitsOwner;
+	/** Where the wave last renewed its chunk ticket, and how many ticks ago. */
+	private net.minecraft.world.level.ChunkPos ticketAt;
+	private int ticketAge;
 
 	public TsunamiEntity(EntityType<? extends TsunamiEntity> type, Level level) {
 		super(type, level);
@@ -257,8 +260,23 @@ public class TsunamiEntity extends BendingEffectEntity {
 		super.clientTick();
 	}
 
+	/**
+	 * Keeps the wave's own chunks loaded and ticking wherever it rolls (decision 124): its centre runs hundreds of blocks
+	 * out, beyond the simulation distance, where vanilla would stop ticking it (it froze, stopped being sent and vanished)
+	 * and soon unload it. Renewed every few ticks and whenever it enters another chunk; called once right after it is
+	 * spawned too, since a wave that never ticks could never renew it.
+	 */
+	public void keepTicking(ServerLevel level) {
+		net.minecraft.world.level.ChunkPos here = chunkPosition();
+		if (here.equals(ticketAt) && ticketAge++ < 10) return;
+		level.getChunkSource().addTicketWithRadius(com.avatarbending.registry.ModEntities.TSUNAMI_TICKET, here, cfg().i("keepLoadedRadius"));
+		ticketAt = here;
+		ticketAge = 0;
+	}
+
 	@Override
 	protected void serverTick(ServerLevel level) {
+		keepTicking(level);
 		ConfigTree.Section c = cfg();
 		float grow = Math.min(1f, life / (float) riseTicks);
 		// it sinks back into the sea over its last fadeTicks

@@ -144,8 +144,9 @@ public final class TsunamiClient {
 	}
 
 	/**
-	 * Once per client tick: waves not heard of for a second are gone; the rest roll on from where the last message put
-	 * them (it moves straight on at a steady speed, so the step between messages is smooth) and measure the ground.
+	 * Once per client tick: waves not heard of for {@code clientForgetTicks} are gone; the rest roll on from where the
+	 * last message put them (it moves straight on at a steady speed, so the step between messages is smooth) and measure
+	 * the ground.
 	 */
 	public static void tick(Minecraft mc) {
 		ClientLevel level = mc.level;
@@ -158,7 +159,8 @@ public final class TsunamiClient {
 		Iterator<Wave> it = WAVES.values().iterator();
 		while (it.hasNext()) {
 			Wave w = it.next();
-			if (level.getGameTime() - w.heard > 20) {
+			// the server says when a wave is gone; this only clears one it stopped hearing of (left its range, a long lag)
+			if (level.getGameTime() - w.heard > cfg().i("clientForgetTicks")) {
 				it.remove();
 				continue;
 			}

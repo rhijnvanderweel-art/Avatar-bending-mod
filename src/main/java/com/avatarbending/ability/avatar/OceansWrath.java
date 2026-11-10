@@ -17,6 +17,10 @@ import com.avatarbending.registry.ModEntities;
  * {@code spawnAhead} blocks in front of them a tsunami {@code height} high and {@code width} wide rises out of the ground
  * and rolls away from them for {@code durationTicks}, at the level it rose at ({@link TsunamiEntity}). No storm any
  * more (decision 121): the sky stays as it was. The avatar is never hit by their own wave.
+ *
+ * <p>Decision 124: once the wave has risen it is on its own. The move ends when the release animation is done
+ * ({@code releaseAnimTicks}); before, it stayed running for the wave's whole life and threw the wave away whenever it
+ * was cut short (fighting mode off, a stun, a burn-out, ...), which made the wave vanish at random.
  */
 final class OceansWrath extends AvatarMove {
 	private TsunamiEntity wave;
@@ -42,11 +46,8 @@ final class OceansWrath extends AvatarMove {
 			raise(c);
 			return;
 		}
-		// on its own clock too: a wave that rolled into ground nobody keeps loaded stops ticking and would never end
-		if (wave.isRemoved() || age > call + c.i("durationTicks") + 5) {
-			if (!wave.isRemoved()) wave.discard();
-			finish(EndReason.FINISHED);
-		}
+		// the wave rolls on by itself: the move is over once the avatar has thrown it
+		if (age >= call + c.i("releaseAnimTicks")) finish(EndReason.FINISHED);
 	}
 
 	private void raise(ConfigTree.Section c) {
@@ -64,6 +65,7 @@ final class OceansWrath extends AvatarMove {
 		wave.setPos(at.x, ground, at.z);
 		wave.setup(dir, c.f("width"), c.f("height"), c.i("durationTicks"), c.i("riseTicks"));
 		level.addFreshEntity(wave);
+		wave.keepTicking(level);
 		holdStill(false);
 		playAnim("avatar/oceans_wrath_release");
 		cue("water.oceans_wrath_rise");
@@ -77,6 +79,6 @@ final class OceansWrath extends AvatarMove {
 
 	@Override
 	protected void end(EndReason reason) {
-		if (wave != null && !wave.isRemoved() && reason != EndReason.FINISHED) wave.discard();
+		// cut short while calling the sea: no wave rises; a wave that already rose keeps rolling (decision 124)
 	}
 }

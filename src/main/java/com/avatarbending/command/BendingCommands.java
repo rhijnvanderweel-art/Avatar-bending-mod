@@ -396,6 +396,7 @@ public final class BendingCommands {
 		wave.setPos(at.x, Math.min(ground, Math.floor(p.getY())), at.z);
 		wave.setup(look.scale(-1), cfg.f("width"), (float) height, cfg.i("durationTicks"), cfg.i("riseTicks"));
 		level.addFreshEntity(wave);
+		wave.keepTicking(level);
 		com.avatarbending.sound.BendingSounds.play(level, at, "water.oceans_wrath_rise", 1f);
 		c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.tsunami", (int) Math.round(distance)), false);
 		return 1;

@@ -79,6 +79,15 @@ public final class ModEntities {
 	public static final EntityType<TsunamiEntity> TSUNAMI = register("tsunami",
 			EntityType.Builder.<TsunamiEntity>of(TsunamiEntity::new, MobCategory.MISC).sized(4.0f, 4.0f).clientTrackingRange(40)
 					.updateInterval(1).noSave().fireImmune());
+	/**
+	 * Keeps Ocean's Wrath's tsunami loaded and ticking wherever it rolls (decision 124), like an ender pearl's ticket: the
+	 * wave's centre is hundreds of blocks out, beyond the simulation distance, where entities stop ticking. It loads and
+	 * simulates, and runs out 40 ticks after the wave stops renewing it.
+	 */
+	public static final net.minecraft.server.level.TicketType TSUNAMI_TICKET = Registry.register(BuiltInRegistries.TICKET_TYPE,
+			AvatarBending.id("tsunami"),
+			new net.minecraft.server.level.TicketType(40L, net.minecraft.server.level.TicketType.FLAG_LOADING
+					| net.minecraft.server.level.TicketType.FLAG_SIMULATION));
 	/** A block the tsunami tore away and carries (decision 121). */
 	public static final EntityType<TsunamiDebris> TSUNAMI_DEBRIS = register("tsunami_debris",
 			EntityType.Builder.<TsunamiDebris>of(TsunamiDebris::new, MobCategory.MISC).sized(0.9f, 0.9f).clientTrackingRange(16)
