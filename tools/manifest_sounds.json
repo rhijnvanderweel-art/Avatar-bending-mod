@@ -84,6 +84,18 @@
   "seconds": 0.63
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp_crack.ogg",
+  "category": "Air",
+  "description": "Stomp Burst (decision 121): the ground cracks open with a deep crunch",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp_dust.ogg",
+  "category": "Air",
+  "description": "Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops)",
+  "seconds": 1.85
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg",
   "category": "Air",
   "description": "Tailwind: long sweeping gale",

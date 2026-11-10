@@ -212,6 +212,20 @@ public final class EarthClientFx {
 				spawn(level, debris(Blocks.STONE.defaultBlockState()), b.getX() + rnd(0.5), b.getY(), b.getZ() + rnd(0.5), rnd(0.05), 0.1, rnd(0.05));
 			}
 			if (s == EarthBoulder.FALLING) ClientSounds.loop("skycrash:" + b.getId(), b, "earth.boulder_fall", 1.2f, 1f);
+		} else if (entity instanceof DustCloud c && c.stomp()) {
+			// Stomp Burst (decision 121): white dust jetting up out of the cracks without a break, then settling
+			if (c.dispersing() >= 0) {
+				ClientSounds.stopLoop("dust:" + c.getId());
+				return;
+			}
+			java.util.List<Vec3> cracks = com.avatarbending.client.render.GroundCracks.points(c.position(), 2);
+			int n = Math.max(2, (int) (14 * q));
+			for (int k = 0; k < n; k++) {
+				Vec3 p = cracks.isEmpty() ? c.position().add(rnd(c.size()), 0, rnd(c.size())) : cracks.get(RANDOM.nextInt(cracks.size()));
+				spawn(level, k % 3 == 0 ? ModParticles.AIR_RING : ModParticles.AIR_PUFF, p.x + rnd(0.2), p.y + 0.1, p.z + rnd(0.2), rnd(0.04),
+						0.35 + RANDOM.nextDouble() * 0.35, rnd(0.04));
+			}
+			ClientSounds.loop("dust:" + c.getId(), c, "air.stomp_dust", 1f, 1f);
 		} else if (entity instanceof DustCloud c) {
 			float r = c.size();
 			int n = c.dispersing() >= 0 ? (int) (8 * q) : (int) (3 * q);

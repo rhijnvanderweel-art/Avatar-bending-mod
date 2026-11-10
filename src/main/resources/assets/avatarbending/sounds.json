@@ -505,6 +505,23 @@
     ],
     "subtitle": "subtitles.avatarbending.air.stomp"
   },
+  "air.stomp_crack": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp_crack"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp_crack"
+  },
+  "air.stomp_dust": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp_dust",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp_dust"
+  },
   "air.twister_start": {
     "sounds": [
       {

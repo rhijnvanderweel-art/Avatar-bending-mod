@@ -8,6 +8,13 @@
       "delay": 0
     },
     {
+      "sound": "air.stomp_crack",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 1
+    },
+    {
       "sound": "air.v_smash",
       "volume": 0.7,
       "pitch": 1.2,
@@ -15,11 +22,11 @@
       "delay": 0
     },
     {
-      "sound": "air.v_breeze_burst",
+      "sound": "earth.v_basalt",
       "volume": 0.6,
       "pitch": 0.8,
-      "pitch_jitter": 0.05,
-      "delay": 1
+      "pitch_jitter": 0.1,
+      "delay": 2
     },
     {
       "sound": "impact.air",

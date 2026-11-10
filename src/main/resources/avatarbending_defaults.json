@@ -466,16 +466,19 @@
         "knockback": 0.8
       },
       "stomp_burst": {
-        "_comment": "Air 5: charge. Stamp the ground: everything around is blasted away; charge scales radius and damage.",
-        "cooldown": 60,
-        "staminaCost": 26.0,
+        "_comment": "Air 5: charge (decision 121). Stamp the ground: it cracks open and white dust sprays out of the cracks for dustTicks, a cloud minRadius..maxRadius wide (with the charge) and dustHeight high that nobody but the bender sees through (sight visibility blocks). Everyone in it is stunned (stunTicks at a time: no moving, attacking or bending) and takes minDamage..maxDamage (with the charge) every hitEvery ticks (10 is the fastest that lands, vanilla's hurt pause).",
+        "cooldown": 160,
+        "staminaCost": 30.0,
         "maxChargeTicks": 40,
-        "minRadius": 2.5,
-        "maxRadius": 7.0,
-        "minDamage": 2.0,
-        "maxDamage": 7.0,
-        "knockback": 1.8,
-        "knockbackUp": 0.45
+        "minRadius": 4.0,
+        "maxRadius": 11.0,
+        "minDamage": 1.0,
+        "maxDamage": 2.2,
+        "dustTicks": 70,
+        "dustHeight": 5.0,
+        "visibility": 1.2,
+        "hitEvery": 10,
+        "stunTicks": 6
       },
       "twister": {
         "_comment": "Air 6: tap. A tornado that pulls entities in and hurts them; escaping gets easier over time. Walk into your own to be launched.",

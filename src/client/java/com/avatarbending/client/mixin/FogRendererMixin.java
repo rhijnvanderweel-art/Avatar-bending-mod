@@ -44,8 +44,10 @@ public abstract class FogRendererMixin {
 		DustCloud cloud = DustClouds.veiling(camera.entity(), camera.position());
 		if (cloud == null) return;
 		float k = 0.85f * cloud.density();
-		color.x += (0.62f - color.x) * k;
-		color.y += (0.55f - color.y) * k;
-		color.z += (0.42f - color.z) * k;
+		// Stomp Burst's dust is white (decision 121), Dust Veil's sandy
+		float r = cloud.stomp() ? 0.93f : 0.62f, g = cloud.stomp() ? 0.93f : 0.55f, b = cloud.stomp() ? 0.91f : 0.42f;
+		color.x += (r - color.x) * k;
+		color.y += (g - color.y) * k;
+		color.z += (b - color.z) * k;
 	}
 }

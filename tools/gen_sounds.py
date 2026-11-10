@@ -287,6 +287,23 @@ def air_stomp():
     return s.fade(s.mix((thump, 1.0, 0), (blast, 0.6, 0.01), (w, 0.5, 0.03)))
 
 
+@sound("air/stomp_crack", "Air", "Stomp Burst (decision 121): the ground cracks open with a deep crunch")
+def air_stomp_crack():
+    crunch = s.bandpass(s.crackle(0.9, 260, 0.005), 200, 3000) * s.env_exp(0.9, 0.003, 0.25)
+    boom = s.osc(0.9, 70, 32, "sine") * s.env_exp(0.9, 0.003, 0.3)
+    rub = s.lowpass(s.brown(0.9), 300, order=4) * s.env_exp(0.9, 0.01, 0.35)
+    return s.fade(s.reverb(s.mix((crunch, 0.9, 0), (boom, 1.0, 0), (rub, 0.7, 0)), wet=0.3, tail=0.6))
+
+
+@sound("air/stomp_dust", "Air", "Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops)")
+def air_stomp_dust():
+    dur = 2.0
+    hiss = s.bandpass(s.white(dur), 1500, 7000) * 0.45
+    roar = s.lowpass(s.pink(dur), 600) * 0.7
+    grit = s.bandpass(s.crackle(dur, 140, 0.003), 800, 5000) * 0.35
+    return s.loopable(s.mix((hiss, 1.0, 0), (roar, 1.0, 0), (grit, 1.0, 0)))
+
+
 @sound("air/twister_start", "Air", "Twister forms: swirling rise")
 def air_twister_start():
     w = s.sweep_bandpass(s.pink(1.0), 200, 1500, q=1.6) * s.env_swell(1.0, 0.75, 1.3)

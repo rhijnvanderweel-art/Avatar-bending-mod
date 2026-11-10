@@ -266,6 +266,8 @@ public final class AirClientFx {
 		Vec3 c = new Vec3(fx.x(), fx.y() + 0.15, fx.z());
 		spawn(level, ModParticles.AIR_RING, c.x, c.y, c.z, 0, 0, 0);
 		BenderVisualsRenderer.shockwave(c, (float) r, 10f);
+		// decision 121: the ground cracks open all round, for as long as the dust sprays out of it (dx: its ticks)
+		com.avatarbending.client.render.GroundCracks.add(level, new Vec3(fx.x(), fx.y(), fx.z()), (float) r, fx.dx() + 25, fx.seed());
 		int n = Math.max(6, (int) (24 * q));
 		BlockState below = level.getBlockState(BlockPos.containing(c.x, c.y - 0.5, c.z));
 		for (int k = 0; k < n; k++) {

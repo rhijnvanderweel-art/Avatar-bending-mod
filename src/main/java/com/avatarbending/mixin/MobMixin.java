@@ -29,13 +29,13 @@ public abstract class MobMixin {
 	@Inject(method = "serverAiStep", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$held(CallbackInfo ci) {
 		Restraints.Kind kind = Restraints.kind((LivingEntity) (Object) this);
-		if (kind == Restraints.Kind.FROZEN || kind == Restraints.Kind.PUPPETED) ci.cancel();
+		if (kind != null) ci.cancel(); // frozen, puppeted or stunned (decision 121: Stomp Burst's dust)
 	}
 
 	@Inject(method = "updateControlFlags", at = @At("TAIL"))
 	private void avatarbending$restrained(CallbackInfo ci) {
 		Restraints.Kind kind = Restraints.kind((LivingEntity) (Object) this);
-		if (kind != Restraints.Kind.FROZEN && kind != Restraints.Kind.PUPPETED) return;
+		if (kind == null) return;
 		goalSelector.setControlFlag(Goal.Flag.MOVE, false);
 		goalSelector.setControlFlag(Goal.Flag.JUMP, false);
 		goalSelector.setControlFlag(Goal.Flag.LOOK, false);

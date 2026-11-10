@@ -101,6 +101,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:air.charge` | Gale Slash / Stomp Burst starts charging | 0.55 | 1 ± 0.05 | synth `air/slash_charge` | implemented, not heard |
 | `avatarbending:air.slash` | Gale Slash released | 0.8 | 1 ± 0.05 | synth `air/slash` | implemented, not heard |
 | `avatarbending:air.stomp` | Stomp Burst lands | 0.9 | 1 ± 0.05 | synth `air/stomp` | implemented, not heard |
+| `avatarbending:air.stomp_crack` | Stomp Burst cracks the ground open (decision 121) | 1 | 1 ± 0.05 | synth `air/stomp_crack` | implemented, not heard |
+| `avatarbending:air.stomp_dust` | Stomp Burst's dust sprays out of the cracks (client loop on the cloud, decision 121) | 0.8 | 1 ± 0.05 | synth `air/stomp_dust` | implemented, not heard |
 | `avatarbending:air.twister_start` | Twister forms | 0.8 | 1 ± 0.05 | synth `air/twister_start` | implemented, not heard |
 | `avatarbending:air.twister_loop` | Twister spinning (client loop on the twister) | 0.6 | 1 ± 0.05 | synth `air/twister_loop` | implemented, not heard |
 | `avatarbending:air.sphere_start` | Wind Sphere forms | 0.7 | 1 ± 0.05 | synth `air/sphere_start` | implemented, not heard |
@@ -412,7 +414,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `air.scooter_end` | Air Scooter ends (toggle off, hit, out of stamina, sneak + jump) | `air.puff_end` × 1, 1, +0; `air.v_slide` × 0.5, 1.2, +0 | implemented, not heard |
 | `air.charge` | Gale Slash / Stomp Burst charge starts | `air.charge` × 1, 1, +0; `air.v_charge` × 0.5, 1.1, +0 | implemented, not heard |
 | `air.gale_slash` | Gale Slash release frame | `air.slash` × 1, 1, +0; `air.v_wind_charge` × 0.5, 1.8, +0 | implemented, not heard |
-| `air.stomp` | Stomp Burst release frame (foot lands) | `air.stomp` × 1, 1, +0; `air.v_smash` × 0.7, 1.2, +0; `air.v_breeze_burst` × 0.6, 0.8, +1; `impact.air` × 0.9, 0.85, +0 | implemented, not heard |
+| `air.stomp` | Stomp Burst release frame (foot lands) | `air.stomp` × 1, 1, +0; `air.stomp_crack` × 1, 1, +1; `air.v_smash` × 0.7, 1.2, +0; `earth.v_basalt` × 0.6, 0.8, +2; `impact.air` × 0.9, 0.85, +0 | implemented, not heard |
 | `air.twister_start` | Twister release frame | `air.twister_start` × 1, 1, +0; `air.v_whirl` × 0.8, 0.9, +0 | implemented, not heard |
 | `air.twister_launch` | The bender walks into their own Twister and is launched | `air.v_jump` × 1, 1, +0; `air.gust` × 0.7, 0.8, +1 | implemented, not heard |
 | `air.twister_end` | Twister fades | `air.puff_end` × 0.8, 0.7, +0 | implemented, not heard |

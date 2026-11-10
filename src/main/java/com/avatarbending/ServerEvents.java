@@ -234,7 +234,7 @@ public final class ServerEvents {
 	private static InteractionResult restrained(Player player) {
 		if (!player.level().isClientSide()) {
 			Restraints.Kind kind = Restraints.kind(player);
-			if (kind == Restraints.Kind.FROZEN || kind == Restraints.Kind.PUPPETED) return InteractionResult.FAIL;
+			if (kind != null) return InteractionResult.FAIL; // frozen, puppeted or stunned (decision 121)
 		}
 		return InteractionResult.PASS;
 	}

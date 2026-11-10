@@ -9,9 +9,16 @@ import com.avatarbending.ability.ChargedAbility;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.ConfigTree;
+import com.avatarbending.entity.DustCloud;
 import com.avatarbending.net.Fx;
 
-/** Air 5 (charge): stamp the ground; everything within the (charge-scaled) radius is blasted away and hurt. */
+/**
+ * Air 5 (charge), revamped in decision 121: stamp the ground and it cracks open all round; out of the cracks white
+ * dust sprays without a break for {@code dustTicks}, a thick cloud nobody can see through (but the bender). Everyone
+ * caught in it is stunned (cannot move, attack or bend) and takes {@code minDamage}..{@code maxDamage} every
+ * {@code hitEvery} ticks. Charge scales the radius ({@code minRadius}..{@code maxRadius}) and the damage. The cloud is a
+ * {@link DustCloud} ({@link DustCloud#spawnStomp}), so mobs lose sight in it like in Dust Veil.
+ */
 final class StompBurst extends ChargedAbility {
 	StompBurst(Bender bender) {
 		super(bender, Abilities.STOMP_BURST);
@@ -36,22 +43,18 @@ final class StompBurst extends ChargedAbility {
 	protected void unleash() {
 		ConfigTree.Section c = cfg();
 		LivingEntity user = entity();
-		double radius = c.d("minRadius") + (c.d("maxRadius") - c.d("minRadius")) * power;
+		float radius = (float) (c.d("minRadius") + (c.d("maxRadius") - c.d("minRadius")) * power);
 		float damage = (float) (c.d("minDamage") + (c.d("maxDamage") - c.d("minDamage")) * power);
 		Vec3 center = user.position();
-		Fx.send(level(), "air.stomp", center, Vec3.ZERO, (float) radius, 0xFFFFFF);
+		int ticks = c.i("dustTicks");
+		Fx.send(level(), "air.stomp", center, new Vec3(ticks, 0, 0), radius, 0xFFFFFF);
+		DustCloud.spawnStomp(bender, def, center, radius, (float) c.d("dustHeight"), (float) c.d("visibility"), ticks, damage, c.i("hitEvery"),
+				c.i("stunTicks"), harmless());
 		if (harmless()) return;
-		boolean hit = false;
-		for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(radius, 2.5, radius),
-				e -> e != user && e.isAlive() && !e.isSpectator() && e.distanceToSqr(center) <= radius * radius
-						&& !BendingDamage.sameRide(user, e))) {
-			Vec3 away = e.position().subtract(center);
-			double falloff = 1.0 - Math.min(1.0, away.length() / radius) * 0.5;
-			// a hit that was refused (no pvp, a team mate, a shield, creative) pushes nobody either
-			if (BendingDamage.hurt(bender, e, def, BendingDamage.Kind.AIR, (float) (damage * falloff)) <= 0) continue;
-			hit = true;
-			BendingDamage.knockback(bender, e, away, c.d("knockback") * falloff, c.d("knockbackUp"));
-		}
-		if (hit && bender.player() != null) com.avatarbending.bender.Progression.awardHit(bender.player(), def);
+		// whoever stands in it when the ground cracks counts as hit (the dust does the rest)
+		hitSomething = !level().getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(radius, 2.5, radius),
+				e -> e != user && e.isAlive() && !e.isSpectator() && e.distanceToSqr(center) <= radius * radius && !BendingDamage.sameRide(user, e))
+				.isEmpty();
+		if (hitSomething && bender.player() != null) com.avatarbending.bender.Progression.awardHit(bender.player(), def);
 	}
 }

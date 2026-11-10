@@ -22,13 +22,19 @@ import com.avatarbending.registry.ModEntities;
  * every client except the owner's gets a thick dust fog (sight {@link #visibility()} blocks) and name tags of everyone
  * inside are hidden; creatures lose sight of whoever the dust hides (see {@link #blindMobs}); the owner sees the cloud
  * but also an outline around everyone in it. On release it is pulled apart over
- * {@link #DISPERSE_TICKS} ticks, then removed.
+ * {@link #DISPERSE_TICKS} ticks, then removed. Stomp Burst raises a white one ({@link #spawnStomp}, decision 121) that also
+ * stuns and hurts everyone in it.
  */
 public class DustCloud extends BendingEffectEntity {
 	public static final int DISPERSE_TICKS = 20;
 	private static final EntityDataAccessor<Float> HEIGHT = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Float> VISIBILITY = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Integer> DISPERSING = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.INT);
+	/** Stomp Burst's dust (decision 121): white, sprays out of the cracks, stuns and hurts everyone in it. */
+	private static final EntityDataAccessor<Boolean> STOMP = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.BOOLEAN);
+	/** Server: the stomp dust's numbers (damage per hit, ticks between hits, how long a stun lasts, ticks it sprays). */
+	private float stompDamage;
+	private int stompEvery = 10, stompStun = 6, stompTicks;
 
 	public DustCloud(EntityType<? extends DustCloud> type, Level level) {
 		super(type, level);
@@ -40,6 +46,7 @@ public class DustCloud extends BendingEffectEntity {
 		builder.define(HEIGHT, 6f);
 		builder.define(VISIBILITY, 3f);
 		builder.define(DISPERSING, -1);
+		builder.define(STOMP, false);
 	}
 
 	public static DustCloud spawn(Bender owner, AbilityDef def, Vec3 at, float radius, float height, float visibility, int maxTicks) {
@@ -53,6 +60,28 @@ public class DustCloud extends BendingEffectEntity {
 		c.setPos(at.x, at.y, at.z);
 		level.addFreshEntity(c);
 		return c;
+	}
+
+	/**
+	 * Stomp Burst's dust (decision 121): white and opaque, it sprays out of the cracks for {@code ticks}, then settles.
+	 * Everyone in it but the bender is stunned (cannot move, attack or bend) and takes {@code damage} every
+	 * {@code every} ticks.
+	 */
+	public static DustCloud spawnStomp(Bender owner, AbilityDef def, Vec3 at, float radius, float height, float visibility, int ticks, float damage,
+			int every, int stun, boolean harmless) {
+		DustCloud c = spawn(owner, def, at, radius, height, visibility, ticks);
+		c.harmless = harmless;
+		c.entityData.set(STOMP, true);
+		c.stompDamage = damage;
+		c.stompEvery = Math.max(1, every);
+		c.stompStun = Math.max(1, stun);
+		c.stompTicks = ticks;
+		return c;
+	}
+
+	/** True for Stomp Burst's white dust. */
+	public boolean stomp() {
+		return this.entityData.get(STOMP);
 	}
 
 	public float height() {
@@ -111,6 +140,26 @@ public class DustCloud extends BendingEffectEntity {
 			return;
 		}
 		if (life % 2 == 0) blindMobs(level);
+		if (stomp()) stompTick(level);
+	}
+
+	/** The stomp dust: stuns and hurts everyone in it while it sprays, then settles and is pulled apart. */
+	private void stompTick(ServerLevel level) {
+		if (dispersing() >= 0) return;
+		if (life >= stompTicks) {
+			disperse();
+			return;
+		}
+		if (harmless || owner == null) return;
+		AABB area = new AABB(getX() - size(), getY() - 1.5, getZ() - size(), getX() + size(), getY() + height(), getZ() + size());
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, e -> canAffect(e) && contains(e))) {
+			com.avatarbending.ability.Restraints.restrain(e, com.avatarbending.ability.Restraints.Kind.STUNNED, stompStun);
+			e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, stompStun, 9, false, false, false));
+			e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0);
+			if (life % stompEvery == 0) {
+				com.avatarbending.combat.BendingDamage.hurt(owner, e, ability, com.avatarbending.combat.BendingDamage.Kind.AIR, stompDamage);
+			}
+		}
 	}
 
 	/**
