@@ -871,3 +871,30 @@ Setup: `/element @s <element>`, `/max @s`, fighting mode on. For the Avatar Stat
 - [ ] The Avatar State's entrance cutscene (`avatar_state`) and the new Gale Cannon cutscene: framing, the glide back into your own view.
 - [ ] The glider's unfold and flutter, the hanging pose under it (`air/staff_glide`).
 - [ ] Hama's and Iroh's attacks: the reused animations fit the attacks (breath, lightning, slam, puppet hold, icefall, wave).
+
+## Requests round 14 (Fire Bow in first person, gliding in third person, Stomp Burst, the tsunami up close)
+
+Setup: `/element @s <element>`, `/max @s`, fighting mode on. For Ocean's Wrath `/bending creative avatarstate true`. Use a world with hills, steps, a forest and a beach.
+
+- [ ] **Fire Bow, first person** (fire slot 5): the bow is big, in front of you, held in both hands (left arm out to the grip, right hand on the string), and it points where the beam goes. Drawing pulls the string back towards your eye; the new arrow forms on the string. It looks about as big as in F5.
+- [ ] **Fire Bow release**: the loose sounds heavy: a crack, a deep boom and a roar of fire.
+- [ ] **Glider, camera**: in first person, open the glider (jump, jump again): the view switches to third person behind you; land: back to first person. Press F5 during a glide to pick another view: landing then leaves it alone. With `client.gliderThirdPerson` false nothing switches.
+- [ ] **Glider on the body**: the glider is over your back, both fists on its staff; turn hard left and right, dive and climb: it stays exactly over you, never drifting off to the side.
+- [ ] **Stomp Burst cracks**: stamp on uneven ground (steps, a hillside, a slab): the cracks lie flat on each block and run down and up the faces of steps, never through blocks or hanging in the air; they stop at walls more than two blocks high, at drops and at water.
+- [ ] **Stomp Burst dust**: for half a second only the cracks (and a little grit); then a blast, and dust jets up out of every crack, thin at the ground and billowing as it rises; the cloud thickens into a white mass you can barely see through, from outside and inside. Zombies in it are stunned and hurt only once the dust is out.
+- [ ] **`/bending debug tsunami`**: a huge wave rises 40 blocks in front of you and rolls at you; you are pulled in and tumbled round, not hurt; the view is murky, dark and lurching, the roar muffled. `/bending debug tsunami 100`: it rises farther away.
+- [ ] **Ocean's Wrath**: the wave rolls for about 30 s, then sinks back into the sea; it stays in view the whole time, even far away (no sudden vanishing). It is less deep front to back than before and very wide, at full height over most of its width. Close up the water has fine flow lines and foam lace on the crest, a dark blue body and turquoise light through the lip.
+- [ ] **Tsunami tearing**: in a forest whole trees are torn out with a creak and a crack and roll slowly along in the wave, logs and leaves together; patches of grass, dirt and sand vanish along its path and clods tumble in the water; a tree that rolls into a zombie in the water hurts it.
+
+**2 players**
+
+- [ ] B sees A's Fire Bow in third person as before while A sees it in first person (A's view switch to both hands does not change what B sees).
+- [ ] B watches A glide: the glider is on A's back with A's hands on it, also in turns.
+- [ ] B sees A's Stomp Burst: the cracks follow the steps, the dust bursts out after half a second, jets out of the cracks, and is thick; B hears the burst.
+- [ ] B stands far to one end of A's tsunami (several hundred blocks from its middle): B still sees it until it sinks, and when it reaches B, B is caught (murky view, tumbling).
+- [ ] B uses `/bending debug tsunami` near A: A is caught and hurt by B's test wave; B is caught but not hurt.
+
+**Animation review**
+
+- [ ] `air/staff_glide`: both arms reach up from the back and the fists meet on the glider's staff; the sway does not pull them off it.
+- [ ] Fire Bow in first person: the left fist sits on the bow's grip, the right fist on the string through form, draw, release, reload and nock; no shoulder or arm stump shows at the screen's edge.

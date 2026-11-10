@@ -509,7 +509,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 				for (int dy = -1; dy <= 1; dy++) {
 					for (int dz = -1; dz <= 1; dz++) {
 						BlockPos q = p.offset(dx, dy, dz);
-						if (logs.contains(q) || taken(q) || !level.getBlockState(q).is(BlockTags.LOGS)) continue;
+						if (logs.contains(q) || taken(q) || !level.isLoaded(q) || !level.getBlockState(q).is(BlockTags.LOGS)) continue;
 						if (Math.abs(q.getX() - log.getX()) > 8 || Math.abs(q.getZ() - log.getZ()) > 8 || Math.abs(q.getY() - log.getY()) > 32) continue;
 						logs.add(q);
 						if (logs.size() > maxLogs) { // a log pile or a huge build: not a tree
@@ -530,7 +530,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 			for (BlockPos p : front) {
 				for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
 					BlockPos q = p.relative(dir);
-					if (logs.contains(q) || leaves.contains(q) || taken(q) || !level.getBlockState(q).is(BlockTags.LEAVES)) continue;
+					if (logs.contains(q) || leaves.contains(q) || taken(q) || !level.isLoaded(q) || !level.getBlockState(q).is(BlockTags.LEAVES)) continue;
 					leaves.add(q);
 					next.add(q);
 					if (logs.size() + leaves.size() >= max) break;
@@ -597,7 +597,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 			for (BlockPos p : front) {
 				for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
 					BlockPos q = p.relative(dir);
-					if (!seen.add(q)) continue;
+					if (!seen.add(q) || !level.isLoaded(q)) continue;
 					BlockState st = level.getBlockState(q);
 					if (st.is(BlockTags.LOGS)) return taken(q) ? null : q;
 					if (st.is(BlockTags.LEAVES)) next.add(q);

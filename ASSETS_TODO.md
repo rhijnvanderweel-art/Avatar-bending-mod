@@ -133,6 +133,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/stomp.ogg` | Stomp Burst: deep foot thump and blast of air |
 | `src/main/resources/assets/avatarbending/sounds/air/stomp_crack.ogg` | Stomp Burst (decision 121): the ground cracks open with a deep crunch |
 | `src/main/resources/assets/avatarbending/sounds/air/stomp_dust.ogg` | Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops) |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp_spray.ogg` | Stomp Burst (decision 122): half a second after the stamp the dust bursts out of the cracks, a pressurised blast |
 | `src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg` | Tailwind: long sweeping gale |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg` | Sky Tempest launch: big upward whoosh |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg` | Sky Tempest fires an air slice |
@@ -248,6 +249,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png` | 64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122) |
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
 | `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body |
 | `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_core.png` | 24x16 neon glow round one 2 x 1 pixel Avatar State eye (0.5 skin pixels out; premultiplied white) |
@@ -265,6 +267,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png` | 128x128 red glowing cracks over the summoned moon (emissive, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png` | 128x128 full moon disc with seas, craters and rays (Moon Call) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png` | 128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
 | `src/main/resources/assets/avatarbending/textures/misc/sun_beam.png` | 16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically) |
 
@@ -312,7 +315,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/fire/bow_hit.ogg` | Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle |
 | `src/main/resources/assets/avatarbending/sounds/fire/bow_nock.ogg` | Fire Bow: the new arrow is set on the string, a bright flick of flame and a click |
 | `src/main/resources/assets/avatarbending/sounds/fire/bow_off.ogg` | Fire Bow put away: the bow scatters into sparks and gutters out |
-| `src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg` | Fire Bow: the string snaps and the beam tears away, a sharp crack, a searing streak and a booming tail |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg` | Fire Bow: the string snaps and the beam tears away (decision 122: heavier): a sharp crack, a deep body blow with a sub drop, a searing streak and a long booming roar |
 | `src/main/resources/assets/avatarbending/sounds/fire/bow_reload.ogg` | Fire Bow reload: fire gathers in the palm and is kneaded into an arrow, a swelling, crackling breath |
 | `src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg` | Fire dagger swing: short flaming swish |
 | `src/main/resources/assets/avatarbending/sounds/fire/daggers_loop.ogg` | Fire Daggers loop: soft crackling hum (loops) |
@@ -677,6 +680,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/water/tentacle_slap.ogg` | A tentacle slaps down: a huge wet smack with a thud |
 | `src/main/resources/assets/avatarbending/sounds/water/tentacle_sweep.ogg` | The tentacles sweep a full circle: a long swirling rush ending in splashes |
 | `src/main/resources/assets/avatarbending/sounds/water/tentacle_swing.ogg` | Full-moon tentacles swing: a heavy, wet whoosh |
+| `src/main/resources/assets/avatarbending/sounds/water/tree_torn.ogg` | Ocean's Wrath (decision 122): a whole tree torn out by the wave, trunk creaking and splitting, roots ripping |
 | `src/main/resources/assets/avatarbending/sounds/water/tsunami_call.ogg` | Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell |
 | `src/main/resources/assets/avatarbending/sounds/water/tsunami_catch.ogg` | Ocean's Wrath (decision 121): dragged into the wave, a crash and then everything muffled |
 | `src/main/resources/assets/avatarbending/sounds/water/tsunami_slam.ogg` | Ocean's Wrath (decision 121): a wall of water slams into a cliff, a deep boom and a long crashing spray |

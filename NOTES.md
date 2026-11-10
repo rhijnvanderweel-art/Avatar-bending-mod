@@ -79,7 +79,7 @@ src/main/java/com/avatarbending/       common code (both sides), 205 classes
   ability/ (+ air/ water/ fire/ earth/ lightning/ blood/ avatar/)   ability framework and every ability
   advancement/  anim/  bender/  block/  combat/  command/  config/  debug/  effect/  entity/  item/  mixin/
   net/  npc/  registry/  sound/  spirit/  util/  water/  world/ (+ structure/)
-src/client/java/com/avatarbending/client/   client-only code, 100 classes
+src/client/java/com/avatarbending/client/   client-only code, 102 classes
   air/ anim/ fx/ gui/ hud/ input/ mixin/ net/ render/ (+ model/) screen/ sound/ water/  AvatarBendingClient.java  ClientState.java
 src/main/resources/
   fabric.mod.json  avatarbending.mixins.json  avatarbending_defaults.json (the config defaults)
@@ -895,7 +895,7 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
   looping flame meshes from `tools/blender/build_fire_bow.py`, drawn twice (see-through emissive, then additive glow;
   `MeshAsset.submitLoop`, which wraps frames and can premultiply by vertex alpha). `FireBowLayer` puts the bow across
   the left fist and pulls the string to the right fist (both found with `translateToHand` in their own pose stacks);
-  first person draws it in a fresh camera-space frame at the fist (`AvatarRendererMixin`, `CombatArms` bow stance).
+  first person is drawn by `CombatArms` (both hands, round 14: §4.24).
   The animations use the pose layer's new `aim_arms` (arms add the head's pitch and turn). The beam: a block clip from
   the eye, every creature whose box the ray crosses (inflated by `beamRadius`) hurt once; the client draws it
   (`FireBowVisuals.render`: core, sheath, wide glow, two helix wisps; reaches its end in 2 ticks, lingers
@@ -903,9 +903,10 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
 - **Wind staff worn** (`item/WindStaffItem`): chest equippable with the glider component and no asset;
   `WindStaffGlideMixin` checks the chest slot. Boosts come by `Payloads.GlideBoost` (charge < 0: tap), checked
   against two runtime cooldowns (`item.glider_boost`, `item.glider_charged_boost`). Client: `client/air/GliderFlight`
-  (right click while gliding, the meter HUD, the view's bank and FOV via `GameRendererMixin`/`CameraMixin`, the chase
-  camera in `CameraMixin.alignWithEntity`), `GliderVisuals` (unfold then the flutter loop, from
-  `tools/blender/build_glider.py`), `GliderClientFx` (contrails, speed streaks, the charged-boost ring).
+  (right click while gliding, the meter HUD, the view's bank and FOV via `GameRendererMixin`/`CameraMixin`; the chase
+  camera was replaced by vanilla third person in round 14), `GliderVisuals` (unfold then the flutter loop, from
+  `tools/blender/build_glider.py`; drawn on the body by `GliderLayer` since round 14), `GliderClientFx` (contrails,
+  speed streaks, the charged-boost ring).
 - **Tsunami** (`entity/TsunamiEntity`): keeps its spawn height; `measure()` runs on both sides every tick and fills
   per-column `power` (sinking below cliffs `wallHeight` up), `gap` (depth below its level under the crest) and `rise`
   (for the slam spray). `inside(p)` is the water's shape (front face full height, back slope falling); the server
@@ -928,6 +929,33 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
 - **Bosses** (`npc/BossMoves`, driven from `BenderNpc.boss`): a move state machine (choose when the gap and the move's
   cooldown allow; telegraph marks `npc.boss_mark`; land; stop), party-scaled max health (transient modifier
   `boss_party`), old saved bosses brought to the new base health; `BenderCombatGoal` waits while `bossBusy()`.
+
+### 4.24 Round 14 systems (decision 122)
+
+- **Fire Bow, first person** (`client/render/CombatArms.bow`): the bow frame is a fixed camera-space matrix (`FP_GRIP`,
+  turned to face forward, `FP_CANT`, `FP_SCALE`); each arm is drawn from its fist back along `ARM_REACH` towards a
+  fixed shoulder direction, so the fists land on the grip and on the string (`FP_DRAWN` at full draw) and the
+  shoulders stay off screen. `FireBowVisuals.drawBow` takes the drawing hand in bow space.
+- **Glider on the body** (`client/render/GliderLayer`, registered for players in `AvatarBendingClient`): the render
+  state carries `GliderVisuals.Sample` (age since it opened, speed, time; set in `LivingEntityRendererMixin`); the layer
+  goes to the model root, then to the fists of `air/staff_glide` (0, 0.26, 9 px) and turns glider space onto the body
+  (`Axis.XP` 90°). `GliderVisuals.update` forgets closed gliders (from `BenderVisualsRenderer`); `wingTips` follows the
+  body's yaw for the contrails. `GliderFlight.camera` switches to vanilla third person and back
+  (`client.gliderThirdPerson`).
+- **Stomp Burst** (`GroundCracks.walk/surface`, `DustCloud` `SPRAY_DELAY`/`sprayAge`, `DustCloudRenderer.stomp/puff`):
+  cracks step block by block with vertical segments on step faces (a segment's side vector with y = 1 marks a face);
+  the cloud's density ramps up from the delay; the renderer's jets come from `GroundCracks.points` near the cloud; all
+  puffs are billboards of `textures/entity/air/stomp_dust.png` in `entityTranslucent`.
+- **Tsunami over the network** (`Payloads.Tsunami`, `client/water/TsunamiClient`): the server sends every tick to
+  players within `syncRadius`, and once more with `alive` false when it is removed. The client keeps a `Wave` per id,
+  places it at the last message's position moved on by `speed` per tick since, measures `gap` itself, draws it with
+  `TsunamiRenderer.draw` from `BenderVisualsRenderer`, and answers `TsunamiView.around`. The entity renderer draws
+  nothing. Both sides use `aheadAt` (the crest's forward bow in the middle) in `surface`, `measure`, `tearFront`, slams.
+- **Tearing** (`TsunamiEntity.tearFront/liftTree`): every tick; `taken` remembers queued blocks, `rejected` logs that
+  are no movable tree; a tree becomes one `TsunamiDebris` whose `TREE` string (12 hex digits a block: offset + state
+  id) is decoded on both sides; its bounding box covers the crown (`makeBoundingBox`); `TsunamiDebrisRenderer.tree`
+  draws it with `BlockCubes`, inner faces hidden. Loose ground: `looseGround`, `groundChance`, `groundDepth`.
+- **Test wave**: `/bending debug tsunami [distance]` (`BendingCommands.testTsunami`), `TsunamiEntity.hitsOwner`.
 
 ## 5. Recipes: how to change things
 
@@ -1001,6 +1029,7 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
 | Requests round 11 | "Fixes 4": elite mode for air, water, fire and earth: the meter, V, the elite hotbar, entry cutscenes with phrases, 13 elite moves (two-person cutscenes, silhouette impact frames, the Fair Duel sky arena), test commands (decision 119) |
 | Requests round 13 | "Fixes 5", second list: elite mode and Tailwind removed; Fire Bow; the worn wind-staff glider with boosts and a chase camera; the real tsunami (keeps its level, fills gaps, sinks at cliffs, drags creatures and trees, murky inside); Stomp Burst's dust; Vortex Beam's wheel; the waterskin in dry places; Gale Cannon's gathering; the Avatar State's neon eyes, aura and entrance; the rebuilt Spirit World; real bosses (decision 121) |
 | Requests round 12 | "Fixes 5": the smooth duel lift and one platform material, elite back after a duel, block-built spikes and walls, the inward earth entry, the spreading fire entry, the fanning Tempest Wall, cinematic Hand Cannon and Undertow cutscenes, bigger elite moves, elite eyes and aura, heavy sounds (decision 120) |
+| Requests round 14 | The Fire Bow in both hands in first person and a heavier release; gliding in vanilla third person with the glider drawn on the body; Stomp Burst's cracks following steps and its dust bursting out after half a second, thick and jetting; the tsunami sent to clients by packet, longer, thinner, wider, finer, tearing up ground and whole trees; `/bending debug tsunami` (decision 122) |
 
 ---
 
@@ -1025,8 +1054,11 @@ animations, cutscenes and textures are gone, and the code it had touched went ba
   assumes room in front of the doors; the beams start from where the animation's arms point, not from the drawn hands.
 - Round 13 (decision 121): the tsunami's columns are measured from the ground each side can see (unloaded far chunks
   count as level); its gap filling is drawn water reaching down, not water blocks; its debris breaks up when let go;
-  the Fire Bow's first-person placement and the glider's chase camera are untested; the bosses' attacks reuse existing
-  animations.
+  the bosses' attacks reuse existing animations.
+- Round 14 (decision 122): the Fire Bow's first-person placement and the glider's grip are worked out offline and
+  unseen; the finer tsunami costs more to draw; between messages a client moves the tsunami on itself (a lagging
+  connection can make it jump); trees bigger than `treeMaxBlocks`, log builds and protected blocks are torn block by
+  block; torn blocks go through the block budget and can lag a little behind the wave.
 - Deviations:
   - The glider opens with vanilla's glide start (jump, then jump again); the tsunami's thickness is its back slope.
   - From outside, only a player's airbending opens the sanctuary doors (through the cutscene); Air Nomads do not.
@@ -1150,7 +1182,7 @@ Every file under `data/avatarbending/bending_animation/<group>/<name>.json` (id 
 | `air/sky_tempest_slice_l` | 8 | upper |  | release@3 | release->air.tempest_slice | left_arm, body | Sky Tempest slice (left hand): mirror of the right-hand slice. |
 | `air/sky_tempest_slice_r` | 8 | upper |  | release@3 | release->air.tempest_slice | right_arm, body (+first_person) | Sky Tempest slice (right hand): a fast cut from the spread pose ('release' = the slice flies), back to the spread pose. |
 | `air/staff_boost` | 12 | upper |  |  |  | right_arm, left_arm (+first_person) | Wind staff glide boost: the staff is swept down and back to blow a gust behind, then comes forward again. |
-| `air/staff_glide` | 40 | upper | yes |  |  | right_arm, left_arm, head | Gliding on the wind staff: lying along the view (vanilla glide pose), both arms reach up from the back to hold the open glider, swaying a little. Positive x swings an arm backwards, which points up while the body lies face down. Loops. |
+| `air/staff_glide` | 40 | upper | yes |  |  | right_arm, left_arm, head | Gliding on the wind staff: lying along the flight (vanilla glide pose), both arms reach up from the back and swing in to meet at the staff over it (decision 122: the hands hold the glider's grips), swaying a little. Positive x swings an arm backwards, which points up while the body lies face down; y swings the raised arms in. Loops. |
 | `air/staff_slash_l` | 12 | upper |  | release@4 | release->air.staff_slash | right_arm, left_arm, body, head (+first_person) [attach_arms] | Wind staff weapon mode: a wide horizontal sweep of the staff, back from left to right; the blade of air leaves at 'release'. Arms stay attached to the shoulders while the torso twists. |
 | `air/staff_slash_r` | 12 | upper |  | release@4 | release->air.staff_slash | right_arm, left_arm, body, head (+first_person) [attach_arms] | Wind staff weapon mode: a wide horizontal sweep of the staff, right to left; the blade of air leaves at 'release'. Arms stay attached to the shoulders while the torso twists. |
 | `air/stomp_burst_charge` | 20 | lower |  |  | start->air.charge | right_leg, left_leg, body, right_arm, left_arm | Stomp Burst charge: right knee lifts high, arms rise to the sides for balance, body leans back a little. |
@@ -1333,6 +1365,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `air.sphere_start`: air.sphere_start, air.v_inhale
 - `air.staff_slash`: air.staff_slash, air.v_wind_charge
 - `air.stomp`: air.stomp, air.stomp_crack +1t, air.v_smash, earth.v_basalt +2t, impact.air
+- `air.stomp_spray`: air.stomp_spray, air.v_wind_charge, earth.v_basalt +1t
 - `air.tempest_end`: air.puff_end
 - `air.tempest_launch`: air.tempest_launch, air.v_jump, air.v_breeze_burst +2t
 - `air.tempest_slice`: air.tempest_slice, air.v_wind_charge
@@ -1391,7 +1424,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `fire.bow_hit`: fire.bow_hit, fire.v_blaze_hit, fire.v_fizz +2t
 - `fire.bow_nock`: fire.bow_nock, fire.v_ignite
 - `fire.bow_off`: fire.bow_off, fire.v_fizz
-- `fire.bow_release`: fire.bow_release, fire.v_fireball, fire.v_sweep, impact.fire +1t
+- `fire.bow_release`: fire.bow_release, impact.fire, fire.v_fireball, fire.v_explode, avatar.v_sonic, fire.v_sweep
 - `fire.bow_reload`: fire.bow_reload, fire.v_fire +10t, fire.v_blaze +30t
 - `fire.comet_fall_call`: fire.v_fire, fire.v_crackle, avatar.v_roar +40t, lightning.v_thunder +60t
 - `fire.comet_fall_impact`: fire.v_explode, avatar.v_sonic, earth.v_smash_heavy, lightning.v_thunder, fire.v_explode +8t, earth.v_deepslate +14t
@@ -1461,6 +1494,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `water.steam`: water.steam, fire.v_fizz
 - `water.tentacle_slap`: water.tentacle_slap, earth.v_stone, impact.water
 - `water.tentacle_sweep`: water.tentacle_sweep, water.tentacle_slap +6t
+- `water.tree_torn`: water.tree_torn, earth.v_basalt +6t, water.v_heavy_splash +8t
 - `water.tsunami_catch`: water.tsunami_catch, blood.v_underwater
 - `water.tsunami_slam`: water.tsunami_slam, water.v_heavy_splash, impact.water
 - `water.wave_charge`: water.wave_charge, water.v_whirl
@@ -1473,7 +1507,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `water.whip_off`: water.whip_off, water.v_empty
 - `water.whip_on`: water.whip_on, water.v_fill
 
-156 cues.
+158 cues.
 
 ## D. Config defaults
 
@@ -1494,6 +1528,8 @@ fxCullDistance = 48.0
 hud.showSlotNumbers = true
 hud.showCooldownSeconds = true
 animation.firstPersonArmScale = 0.75
+_comment_glider = "gliderThirdPerson: opening the wind-staff glider in first person switches to vanilla third person behind you, and closing it switches back (decision 122)."
+gliderThirdPerson = true
 ```
 
 ### `input`
@@ -1755,12 +1791,6 @@ windStaff.chargedCooldownTicks = 140
 windStaff.airDamageMultiplier = 1.25
 windStaff.airRangeMultiplier = 1.4
 windStaff.unfoldTicks = 8
-windStaff.gliderForward = 1.45
-windStaff.gliderUp = 0.95
-windStaff.cameraDistance = 5.0
-windStaff.cameraDistancePerSpeed = 1.8
-windStaff.cameraMaxDistance = 9.0
-windStaff.cameraLag = 0.35
 windStaff.bankDegrees = 22.0
 windStaff.fovPerSpeed = 9.0
 windStaff.fovMax = 20.0
@@ -1951,7 +1981,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `vortex_beam`: cooldown=40; staminaCost=6.0; staminaPerTick=0.45; range=12.0; radius=1.3; pullSpeed=0.45; holdDistance=2.5; maxTargets=3; maxTicks=160; needsEmptyHand=true; scrollStep=1.5
 - `air_scooter`: cooldown=100; staminaCost=12.0; staminaPerSecond=3.0; maxTicks=400; speedBonus=1.1; jumpBonus=0.35; stepHeight=0.6; ballRadius=0.42; maxSpeed=0.62; acceleration=0.022; boostMultiplier=1.45; boostAcceleration=1.6; braking=0.05; reverseSpeed=0.18; coastFriction=0.982; turnRateSlow=14.0; turnRateFast=3.2; airControl=0.35; carveRate=4.5; wallRideMinSpeed=0.35; wallRideClimb=0.38; wallRideTicks=14; bumpKeep=0.35; waterSkim=0.14; fovKick=0.12
 - `gale_slash`: cooldown=30; staminaCost=22.0; maxChargeTicks=40; minDamage=3.0; maxDamage=9.0; minWidth=1.2; maxWidth=3.6; minSpeed=1.2; maxSpeed=2.4; range=24.0; knockback=0.8
-- `stomp_burst`: cooldown=160; staminaCost=30.0; maxChargeTicks=40; minRadius=4.0; maxRadius=11.0; minDamage=1.0; maxDamage=2.2; dustTicks=70; dustHeight=5.0; visibility=1.2; hitEvery=10; stunTicks=6
+- `stomp_burst`: cooldown=160; staminaCost=30.0; maxChargeTicks=40; minRadius=4.0; maxRadius=11.0; minDamage=1.0; maxDamage=2.2; dustTicks=70; dustHeight=5.0; visibility=1.2; hitEvery=10; stunTicks=6; sprayDelayTicks=10
 - `twister`: cooldown=300; staminaCost=35.0; durationTicks=200; distance=5.0; driftSpeed=0.04; pullRadius=6.0; innerRadius=1.6; height=7.0; pullStrength=0.12; damagePerSecond=2.0; immuneAfterTicks=130; launchVelocity=1.5
 - `wind_sphere`: cooldown=200; staminaCost=20.0; staminaPerSecond=2.5; maxTicks=600; radius=1.7; minRadius=1.05; shrinkPerDamage=0.06; earthDamageMultiplier=2.0; giveRange=7.0; pushStrength=0.6
 - `sky_tempest`: cooldown=900; staminaCost=45.0; riseBlocks=14.0; hoverTicks=100; sliceIntervalTicks=8; sliceDamage=4.0; sliceSpeed=2.2; sliceWidth=1.6; sliceRange=32.0; fallImmunityTicks=200
@@ -1969,7 +1999,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `icefall`: cooldown=240; staminaCost=16.0; riseHeight=6.0; forward=5.0; riseTicks=10; hangTicks=10; spikes=6; spread=2.2; spikeSize=1.0; fallSpeed=1.8; damage=5.0; hitRadius=1.2; knockback=0.35; fullMoon{spikes=1, spread=0.0, spikeSize=3.2, damage=14.0, hitRadius=3.2, knockback=0.9, cooldown=320}
 - `frost_barrage`: cooldown=300; staminaCost=14.0; staminaPerSecond=0.25; spikes=7; spikeSize=1.0; fireCooldownTicks=20; speed=2.6; range=40.0; damage=4.5; knockback=0.35; wetSeconds=0.0; groundTicks=100; maxTicks=1200; fullMoon{spikes=3, spikeSize=1.9, damage=9.0, knockback=0.7, wetSeconds=16.0}
 - `water_cannon`: cooldown=260; staminaCost=24.0; maxChargeTicks=40; beamTicksMin=16; beamTicksMax=40; range=14.0; radius=0.55; damage=3.0; hitInterval=4; knockback=0.45; knockbackUp=0.08; wetSeconds=15.0; fullMoon{range=24.0, radius=1.1, damage=4.5, knockback=0.7, beamTicksMax=56}
-- `oceans_wrath`: power=1; cooldown=1800; staminaCost=25.0; callTicks=60; spawnAhead=10.0; width=520.0; height=130.0; riseTicks=40; speed=1.1; durationTicks=320; backReach=2.8; frontReach=0.32; wallHeight=40.0; sinkTicks=50; slamHeight=4.0; swirlRadius=5.0; swirlSpeed=0.22; holdTicks=120; releaseTicks=60; hitInterval=20; damage=3.0; collideDamage=2.0; debrisDamage=3.0; collideCooldown=15; breakHardness=0.3; debrisHardness=2.5; breakHeight=24; debrisChance=0.25; maxDebris=60; shakeRadius=260.0
+- `oceans_wrath`: power=1; cooldown=1800; staminaCost=25.0; callTicks=60; spawnAhead=10.0; width=720.0; height=130.0; riseTicks=40; speed=1.1; durationTicks=600; backReach=1.5; frontReach=0.32; wallHeight=40.0; sinkTicks=50; slamHeight=4.0; swirlRadius=5.0; swirlSpeed=0.22; holdTicks=120; releaseTicks=60; hitInterval=20; damage=3.0; collideDamage=2.0; debrisDamage=3.0; collideCooldown=15; breakHardness=0.3; debrisHardness=2.5; breakHeight=24; debrisChance=0.45; maxDebris=160; shakeRadius=260.0; fadeTicks=50; syncRadius=1000.0; groundChance=0.06; groundDepth=2; groundHardness=0.8; groundDebrisChance=0.35; maxTrees=24; treeMaxBlocks=320; testDistance=40.0
 
 #### `abilities.blood`
 
@@ -2048,6 +2078,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `Puppet(boolean active, float yaw, int keys)`: Puppet Master: the bloodbender's movement keys for the player they control, sent every tick while it lasts. `keys` packs forward/back/left/right/jump bits; `yaw` is where the controller looks.
 - `Fx(String fxId, double x, double y, double z, float dx, float dy, float dz, float scale, int color, int seed)`: A visual effect burst for every nearby client: particles and short-lived visuals that are not entities. Each client scales it by its own effect-quality setting.
 - `Clash(int id, int userA, int userB, String kindA, String kindB, float progress, boolean active, int winner)`: A beam clash for the clients around it (decision 115): the two benders, the look of each beam (`air`, `fire`, `blue_fire`, `water`, "+" when empowered), the meter (-1 = b wins .. +1 = a wins), and once it ends `active` false with the winner (1 = a, 2 = b, 0...
+- `Tsunami(int id, double x, double y, double z, float yaw, float width, float size, int life, int age, byte[] power, boolean alive)`: Ocean's Wrath's tsunami for every client within the wave's sync radius (decision 122), sent every tick: the wave is hundreds of blocks across, far more than vanilla tracks an entity, so the clients draw it from these instead of from the entity (which would ...
 - `MeditationProgress(int kind, float progress)`: Progress of a meditation (kind: Meditation.TEMPLE, OASIS, MOON, WAKE; NONE hides the ring).
 - `FightingMode(boolean on)`
 - `Stamina(float stamina, float max)`
@@ -2064,8 +2095,8 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `function/` (1): `achievement_sound.mcfunction`
 - `recipe/` (2): `waterskin.json`, `wind_staff.json`
 - `advancement/` (27): bending/a_fair_trade, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/duel, bending/elemental_master, bending/fighting_stance, bending/first_bend, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/high_noon, bending/lightning_obeys, bending/moonlit, bending/outnumbered, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/strings_attached, bending/the_avatar_whole, bending/true_blue, bending/ungrateful_with_a_blessing, bending/wind_at_your_back
-- `assets/avatarbending/textures/` (332 png): block/ (38), entity/air/ (1), entity/avatar/ (5), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (3), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
-- `assets/avatarbending/sounds/` (236 ogg, own synthesized placeholders; others point at vanilla files)
+- `assets/avatarbending/textures/` (334 png): block/ (38), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (4), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
+- `assets/avatarbending/sounds/` (238 ogg, own synthesized placeholders; others point at vanilla files)
 
 
 ## F. Tools (`tools/`)
@@ -2151,7 +2182,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **Gust**: Air 1 (tap, empty hand): a quick wave of wind that leaves the palm on the animation's release frame.
 - **SkyTempest**: Air 8 (tap): launches the bender about `riseBlocks` up, then they hang in the air, unable to move, firing air slices (horizontal, vertical and diagonal) wherever they look, for `hoverTicks`. Players hover through temporary flight with zero flying speed (restored on every end, and on the next join if the server stopped mid-hover); other entities through no-gravity.
 - **StaffSlash**: Wind staff, weapon mode (right click on the base slot while holding the staff in fighting mode, instead of Gust): a sweep of the staff throws a long, wide blade of air. Strong, so it has its own short cooldown.
-- **StompBurst**: Air 5 (charge), revamped in decision 121: stamp the ground and it cracks open all round; out of the cracks white dust sprays without a break for `dustTicks`, a thick cloud nobody can see through (but the bender). Everyone caught in it is stunned (cannot move, attack or bend) and takes `minDamage`..`maxDamage` every `hitEvery` ticks.
+- **StompBurst**: Air 5 (charge), revamped in decision 121: stamp the ground and it cracks open all round, following every step of the ground; `sprayDelayTicks` later (decision 122) white dust bursts out of the cracks and sprays without a break for `dustTicks`, a thick cloud nobody can see through (but the bender). Everyone caught in it is stunned (cannot move, attack or bend) and takes `minDamage`..`maxDamage` every `hitEvery` ticks.
 - **Twister**: Air 6 (tap): arms circle and a tornado forms a few blocks ahead on the release frame, drifting the way you faced.
 - **VortexBeam**: Air 2 (hold, empty hand): a horizontal vortex along the bender's aim. Creatures and items it catches are held on the beam where they were caught and swing along with it when the bender looks elsewhere.
 - **WindSphere**: Air 7 (toggle): a ball of air around the bender, or (sneak + right click while looking at an entity within `giveRange`) around that entity instead. It stops projectiles and anyone trying to walk in, lets its holder breathe underwater, shrinks when it absorbs damage (see `WindSpheres`) and bursts in lava.
@@ -2335,7 +2366,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **SpiritFish**: Tui (variant 0, the white koi) and La (variant 1, the black koi). They circle the middle of their pond forever, opposite each other, and cannot be hurt, pushed, burned or killed (not even with `/kill`).
 - **StandingRide**: A bending ride its rider stands on (water spout, waves): the rider is drawn standing, not sitting.
 - **TitanWallEntity**: Titan Wall's wall (decision 109): a slab of rock `width` wide and `fullHeight` tall that the ability raises out of the ground (size = how far it is up) and then tips forward until it lies flat (tilt, 0-90 degrees), hinged on its front foot. Only a picture: the ability decides who is trapped and who is crushed.
-- **TsunamiDebris**: A block torn away by Ocean's Wrath's tsunami (decision 121): a log, a clump of leaves, a fence post, a flower ... tumbling along inside the wave, which moves it every tick (`#carry`).
+- **TsunamiDebris**: A block torn away by Ocean's Wrath's tsunami (decision 121): a log, a clump of leaves, a fence post, a clod of earth ... tumbling along inside the wave, which moves it every tick (`#carry`).
 - **TsunamiEntity**: Ocean's Wrath's tsunami (decisions 109, 115, 121): a mountain of water `height` high and `width` wide that rises in front of the avatar and rolls away. Decision 121 made it behave like water: It keeps its level.
 - **TwisterEntity**: Air 6: a tornado that drifts slowly forward along the ground. It pulls entities in and spins them up; inside it hurts every second.
 - **WaterBlob**: Icefall's water: a wobbling mass pulled from the source up to a point high in front of the bender, where it hangs for a moment, freezes into spikes and drops them onto the spot below.
@@ -2551,7 +2582,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **BlockCubes**: Real Minecraft blocks drawn as loose cubes (decision 120): each face wears the sprite and tint of that face of a block state's own model, so a piece made of these looks like the very block it was torn from: the debris the tsunami carries (decision 121). Faces are drawn with the block atlas in an entity render type (cut out, back faces culled), lit by the light at the effect.
 - **BoulderRenderer**: A lumpy boulder: turns slowly while it floats, tumbles while it flies or falls. Lit by the world.
 - **ClashRenderer**: Beam clashes on the client (decision 115). Everyone near a clash sees both beams running from their benders' hands to the clash point, drawn live from the meter the server sends (so the winning side's beam fills most of the line), and a churning burst of both colours where they meet.
-- **CombatArms**: First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (the bow hand out to the left of centre, the drawing hand coming in as the string is pulled; decision 121). Vanilla only draws the main hand and swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has its own first-person motion (straight punch, hook, uppercut, s...
+- **CombatArms**: First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (decision 122: the left fist on the grip of a full-size bow pointing where it shoots, the right fist on the string, coming back to the jaw as it is drawn). Vanilla only draws the main hand and swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has its own first-...
 - **CometRenderer**: Comet Fall's meteor (decisions 109, 115): the rock modelled in Blender (`models/mesh/comet.abm`, dark basalt with molten cracks), tumbling, its cracks and a ragged mantle of flame glowing on top (`comet_glow.abm`, drawn emissive), and a tail of the same flame stretched out behind it, fading. No rings any more: the fire shell made of the shared wind ball read as rings around the rock.
 - **DaggerLayer**: Fire Daggers: a blade of fire in each fist, drawn for every viewer from the bender's public visual flag (and on the player's own arm in first person). Works for any humanoid model, so NPC firebenders get the same daggers.
 - **DustCloudRenderer**: The dust cloud seen from outside (and as haze from inside): big, slowly churning blobs of dust filling the cylinder. When the bender pulls it apart, the blobs fly outwards and thin out.
@@ -2566,8 +2597,9 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **FireProjectileRenderer**: Fireball: a churning ball of flame with a glow and a tapering comet tail. Crescent Kick: a horizontal crescent of fire.
 - **FireVisualsRenderer**: Fire and lightning drawn in world space (so they also show in first person): the flowing cones of Flame Stream and Inferno Blast (enormous at noon), the Flame Guard disc, the fireball gathered for Fire Slam, the arcs around the fingers while Lightning Strike charges, and short-lived shapes started by server bursts: explosion fireballs and rings, and the lightning bolts themselves (jagged, forked, flickering).
 - **FrozenPoses**: A frozen creature stops mid-motion: the first frame after the ice closes in is remembered (walk cycle, body and head turn, swing, idle sway, crouch, the bending animation's time) and every later frame shows exactly that, until it thaws.
-- **GliderVisuals**: The wind staff opened into a glider while its owner glides (decisions 115, 121), drawn for everyone in world space above the gliding bender's back: the body lies along the view while gliding, the arms reach up to the staff (animation `air/staff_glide`), so the glider follows the view's pitch and yaw, and banks a little into turns. When the glide starts it unfolds out of the bare staff (`models/mesh/glider_unfold.a...
-- **GroundCracks**: Cracks torn into the ground (decision 121: Stomp Burst): jagged dark lines running out from a point in every direction, forking, narrowing towards their ends, laid on the ground's surface. They race out in a few ticks, stay, then fade.
+- **GliderLayer**: The open wind-staff glider on a gliding bender's model (decision 122): attached to the body, so it follows every turn, pitch and bank of the vanilla glide pose exactly instead of being placed from the view in world space (which let the body drift out from under it in turns). The staff runs along the body over its back, where the fists of `air/staff_glide` meet; the wings spread over it.
+- **GliderVisuals**: The wind staff opened into a glider while its owner glides (decisions 115, 121, 122). It is drawn by GliderLayer on the gliding bender's own model, held in both fists over the back (animation `air/staff_glide`), so it turns, pitches and banks exactly with the body and can never drift off it in a turn.
+- **GroundCracks**: Cracks torn into the ground (decisions 121, 122: Stomp Burst): jagged dark lines running out from a point in every direction, forking, narrowing towards their ends. They lie on the top of the ground block by block and, where the ground steps up or down, run down or up the step's face, so they follow uneven ground; a step too high, a drop or water ends a crack.
 - **IceSpikeRenderer**: An ice spike, point first along its flight; a dropped one lies on the ground and shrinks as it melts.
 - **MaelstromRenderer**: Sky Maelstrom's tornado (decision 109): dozens of stacked rings of wind, a funnel that widens towards the top, each tier spinning fast in alternating directions and swaying, with a dark band of dust and debris at its foot and a wide churning cloud cap at the top. Grows from the ground up as the entity's size (current height) grows.
 - **NpcRenderer**: NPC benders: the player model (with its outer skin layer; slim arms for Hama) and the skins of their variant. As humanoid models they get the same bending pose layer as players, and the same fire dagger, stone armour / fists and water layers.
@@ -2580,7 +2612,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **SummonedMoonRenderer**: The moon Moon Call drags into the sky (decision 115), drawn the same for everyone in that world. It is meant to look wrong: it appears small and then swells over `swellTicks` until it looms enormous over the horizon, it slowly turns (the real moon never does), and it beats like a heart (`beatTicks`: a double throb, with a low heartbeat everyone in the world hears) while red cracks spread over it and its glow bleed...
 - **SunLensRenderer**: The Fire Temple's noon sunbeam: from each sun lens a column of warm light falls straight down to the first thing below (the meditation mat), fading in and out around noon (`SunLensBlock#beamStrength`). Neighbouring lenses form one wide beam: only the outer faces of the group are drawn.
 - **TitanWallRenderer**: Titan Wall (decision 109): a colossal slab of layered rock built from great blocks (so it looks quarried out of the mountain, not smooth), rising out of the ground and then hinging forward on its foot until it lies flat. Once down it cracks apart and sinks into the ground.
-- **TsunamiDebrisRenderer**: A block the tsunami carries (decision 121), drawn as the real block it was torn from (BlockCubes), tumbling over and over about its own slanted axis, a little smaller than a full block.
+- **TsunamiDebrisRenderer**: A block the tsunami carries (decision 121), drawn as the real block it was torn from (BlockCubes), tumbling over and over about its own slanted axis, a little smaller than a full block. A whole tree (decision 122) is drawn block by block, its logs and leaves as they stood (the faces between two of its blocks left out), rolling over slowly about its middle.
 - **TsunamiRenderer**: Ocean's Wrath's tsunami (decisions 109, 113, 121), modelled in Blender (`tools/blender/build_tsunami.py`, `models/mesh/tsunami.abm`): a mountain of water, scaled to the wave's width and current height, that swells, steepens, pitches its crest forward, curls into an open barrel and plunges over its life (nine frames, blended). The crest and lip carry foam, foam streaks run down the face and whitewater rolls along i...
 - **TwisterRenderer**: The tornado: stacked spinning rings of wind, narrow at the ground and wide at the top, each tier turning at its own speed and swaying a little, so the funnel looks alive. Dust and streak particles come from AirClientFx.
 - **WaterBlobRenderer**: Icefall's water: a wobbling ball of water that squashes and stretches, frosting over while it hangs.
@@ -2622,6 +2654,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.client.water` (client)
 
 - **LocalRestraint**: The local player's own body when someone else holds it. Frozen by Deep Freeze: no movement, no turning, no attacking or using items (the server enforces the same).
+- **TsunamiClient**: Ocean's Wrath's tsunamis as this client knows them (decision 122), from the server's `Payloads.Tsunami` messages rather than from the entity: the wave is hundreds of blocks across, and vanilla stops tracking an entity once its centre leaves the player's view distance, so a wave drawn from its entity vanished long before it was gone. Each wave is moved on between messages, measures the ground under its columns itse...
 - **TsunamiView**: Inside Ocean's Wrath's tsunami (decision 121), on the local client: the water is thick with churned-up silt, so the fog closes in to a few blocks and turns a murky green-blue, the screen darkens towards its edges, sediment and bubbles swirl past, the view lurches and rolls with the turbulence, and the roar of the wave is heard the way it sounds underwater: muffled, deep and chaotic, with things knocking in it. Eve...
 
 <!-- generated:end -->

@@ -4,8 +4,8 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (121 so far).
+one-line description of all 307 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the numbered design decisions (122 so far).
 
 ## The project
 
@@ -33,18 +33,16 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 
 All 12 planned phases and thirteen request rounds after them are finished.
 
-**Current state**: requests round 13 ("Fixes 5" second list, decision 121) is done: elite mode and Tailwind are
-removed entirely; Fire Bow replaces Rising Slash (Blender flame meshes, held draw, straight piercing beam, 4 s
-reload; `ability/fire/FireBow`, `client/render/FireBowLayer`/`FireBowVisuals`); the wind staff is worn in the chest
-slot and opens into a new Blender glider with tap and charged boosts and a chase camera (`client/air/GliderFlight`,
-packet `GlideBoost`); Ocean's Wrath's tsunami keeps its level, fills gaps, sinks at cliffs, sprays over hills, drags
-creatures and debris and is murky inside (`TsunamiEntity`, `TsunamiDebris`, `client/water/TsunamiView`); Stomp Burst
-sprays opaque dust from cracks; Vortex Beam takes the mouse wheel; the waterskin supplies everything in dry places;
-Gale Cannon gathers the air and fires itself; the Avatar State has neon eyes, a faint element aura and a cinematic
-entrance; the Spirit World is rebuilt of its own blocks; Hama and Iroh are real bosses (`npc/BossMoves`). See
-NOTES.md §4.23. The last code commit is `f174b72`; CI run #318 passed on it (build, smoke test, world test, gameplay
-test with the Fire Bow hitting its target). The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42828800049/artifacts/13770905463
+**Current state**: requests round 14 (decision 122) is done: the Fire Bow is held in both hands in first person
+(`CombatArms.bow`) with a heavier release sound; gliding switches to vanilla third person and the glider is a layer on
+the player model (`client/render/GliderLayer`; the chase camera is gone); Stomp Burst's cracks follow the ground's
+steps and its dust bursts out after `sprayDelayTicks`, jetting out of the cracks as thick puffs; Ocean's Wrath's
+tsunami is sent to clients by `Payloads.Tsunami` and drawn by `client/water/TsunamiClient` (vanilla tracking made it
+vanish), lasts 30 s, is thinner and 720 wide with a finer model and its own texture, tears up loose ground and whole
+trees; `/bending debug tsunami [distance]` raises a test wave at the caller. See NOTES.md §4.24.
+CI: see the last commit of the round below (updated once its run is green).
+Round 13 (decision 121) removed elite mode and Tailwind and added the Fire Bow, the worn glider, the real tsunami,
+the rebuilt Spirit World and real bosses (NOTES.md §4.23).
 Rounds 11 and 12 (decisions 119-120) added and grew elite mode; it is gone now (NOTES.md §4.22).
 Round 10 (decision 118) put the oasis behind the moon riddle, gave the sanctuary doors a cutscene, made every
 cutscene invulnerable and remodelled Stone Armor and the ice in Blender (NOTES.md §4.21).
@@ -66,7 +64,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **122**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **123**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

@@ -969,3 +969,40 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The tsunami's depth (three times as thick) is its long back slope: the front face stays steep so it still reads as a breaking wave. Its crest therefore rises far ahead of the avatar (its back reaches to just in front of them), and the wave is tracked from farther away so it can be seen.
 - Rising Slash's id `fire.rising_slash` is now `fire.fire_bow` (saved layouts and unlocks move over); its wall-of-fire projectile is removed.
 - Elite mode's leftovers that other code had reused (the block-drawing helper) stay, used now for the tsunami's debris.
+
+## Requests round 14 (Fire Bow in first person, gliding in third person, Stomp Burst's cracks and dust, the tsunami up close)
+
+**Done** (decision 122)
+
+- **Fire Bow in first person**: as big as others see it, held in both hands. The left arm reaches forward to the grip, the bow stands in front of you facing the way the beam flies, and the right hand draws the string back towards your eye (the new arrow forms on the string). The arms are placed so the shoulders stay out of view.
+- **Fire Bow release sound**: much heavier: a sharp snap and crack, a deep boom dropping away and a roar of fire, layered with a fireball, a blast, a sonic crack and a sweep of flame.
+- **Wind staff glider**: opening it in first person switches to vanilla's third person behind you, and landing switches back (unless you picked another view meanwhile; `client.gliderThirdPerson` turns it off). Round 13's chase camera is gone; the view still banks into turns and widens with speed. The glider is now drawn on your own body, held in both fists over your back (the glide pose's arms reach up and meet at the staff), so it turns, pitches and banks exactly with you and can no longer drift away from you in turns.
+- **Stomp Burst cracks** follow the ground block by block: across each block's top, and down or up the face of a step; a step higher than two blocks, a drop or water ends a crack. Leaves and plants are looked through; a snow layer counts as ground.
+- **Stomp Burst dust** bursts out half a second (10 ticks) after the stamp, with a blast of its own; until then only grit trickles out of the cracks. Then it jets out of every crack, narrow and fast where it leaves the ground and billowing as it climbs and slows, while the body of the cloud thickens behind the jets into a white mass you can barely see through: soft round puffs lit by the world instead of the see-through wind swirls. Particles shoot up out of the cracks when it bursts. The stun, the damage and the fog start with the dust.
+- **Ocean's Wrath tsunami**:
+  - It **lasts 30 s** instead of 16 and sinks back into the sea over its last 2.5 s.
+  - It **stays visible as long as it exists**: the server now sends the wave to every player within 1000 blocks every tick and clients draw it from that. Before, it vanished as soon as its centre (hundreds of blocks out in front) left your view distance, which is most likely why it seemed to disappear too soon.
+  - **Thinner, wider**: its back slope is about half as long (1.5 wave heights instead of 2.8); it is 720 wide instead of 520 and keeps its full height over more of its width; it bows forward in the middle as the model does (the water you can be caught in now matches what you see).
+  - **Better looking**: a much finer model (96 x 180 instead of 64 x 110), its own water texture (flow lines up the face, swells, a faint net of light, glints), deeper colours (a dark blue body, turquoise where the light comes through the lip, lace foam on the crest, foam streaks down the face); the faint mist pass round it is subtler.
+  - **Tears up more**: patches of the loose ground along its front (soil, sand, gravel, clay, snow; 6 % of the columns, two blocks deep), a third of it carried along; more of what it tears off is carried (45 %, up to 160 pieces). **Whole trees** go: the logs and the leaves within four blocks of them are torn out together (with a creak, a split and roots ripping) and tumble slowly along inside the wave as one tree, hitting whoever they roll into; up to 24 trees a wave.
+- **`/bending debug tsunami [distance]`**: a full-size test wave rises with its front 40 (or `distance`) blocks in front of you and rolls at you. It catches and tumbles you too (without hurting you, it is your own) so you can see what being inside it is like; everything else it does as a real one.
+
+**Animations**: `air/staff_glide` reworked: the raised arms swing inward and meet at the staff over the back. The Fire Bow's first-person arms are placed in code (`CombatArms`), shoulder to fist. Implemented, not visually verified.
+
+**Sounds**: new `air.stomp_spray` (the dust bursting out of the cracks: a thump and a pressurised blast settling into a roar) and `water.tree_torn` (a tree torn out: creaking, splitting, roots ripping, with a splash); `fire.bow_release` remade (see above). Implemented, not heard.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen or heard in the game yet: implemented, not visually verified / not heard. The tsunami model was checked in Blender previews, the stomp dust's puff texture and the tsunami texture as images, the glide pose in `tools/pose_preview.py`.
+- The finer tsunami (about 35,000 triangles, drawn twice) costs more to draw; on a weak machine the frame rate may drop while a wave is in view.
+- Between the server's messages the tsunami is moved on at its steady speed; on a lagging connection it can jump by a block.
+- Each client still measures the gaps under the tsunami from its own loaded chunks; far away, unloaded ground counts as level.
+- Whole trees: at most 8 tree searches a tick; a tree bigger than 320 blocks (or 80 logs: giant jungle and dark oak trees), a log build without leaves, or a protected block in it is torn block by block as before. In a dense forest the leaves of a neighbour within four blocks may go with the tree. Torn blocks never come back (with mobGriefing off nothing is torn, as before).
+- Torn blocks are removed through the block budget (256 changes a tick); in a big forest that queue can lag a little behind the wave, so a block can linger a moment after its debris was lifted.
+- The glider's grip position is worked out from the glide pose; another mod that changes the player model could move the hands off it.
+
+**Deviations**
+
+- "Too thick, but it should be wider": thinner front to back (the back slope half as long) and wider, at full height over more of its width; the height stays 130.
+- The test tsunami does not hurt its caller (it only catches and tumbles them), so the inside can be watched without dying; it hurts every other creature as a real one does.
+- "Use the vanilla third person": the glide switches to vanilla's third-person back view and the chase camera is removed; the view's bank into turns and its widening with speed stay.

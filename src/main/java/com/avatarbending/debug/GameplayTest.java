@@ -62,7 +62,11 @@ import com.avatarbending.world.TimeConditions;
 final class GameplayTest {
 	private static final int ARENA_Y = 120;
 	private static final int ARENA_Z = 6000;
-	private static final int ABILITY_TIMEOUT = 20 * 30;
+	/**
+	 * How long an ability may run before it counts as stuck: longer than the longest one that ends by itself (Ocean's
+	 * Wrath: a 3 s call and a 30 s wave since decision 122).
+	 */
+	private static final int ABILITY_TIMEOUT = 20 * 45;
 	/** Ticks between two runs of a lane (long enough for Sky Crash's boulder and Icefall's spikes to come down). */
 	private static final int RUN_GAP = 70;
 	/** Attacks that must hurt a motionless target 10 blocks straight ahead (the others are close range, defences or utility). */
