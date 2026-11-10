@@ -1,16 +1,5 @@
-javap net.minecraft.client.renderer.state.LightmapRenderState
-javapg net.minecraft.client.renderer.entity.LivingEntityRenderer (Overlay|overlay|addLayer|getModel)
-fgrep LivingEntityFeature
-fgrep EntityRendererRegistry
-javapg net.minecraft.client.renderer.rendertype.RenderTypes (eyes|Emissive|energySwirl|breeze|lightning|Glint)
-javapg net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket (ClientboundSetTitleTextPacket\()
-javapg net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket (ClientboundSetTitlesAnimationPacket\()
-javapg net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket (ClientboundSetSubtitleTextPacket\()
-grep (EnderpearlItem|ThrownEnderpearl|ChorusFruit)
-javapg net.minecraft.client.renderer.entity.state.EntityRenderState (lightCoords|public [a-z].*;)
-javapg net.minecraft.client.renderer.entity.state.LivingEntityRenderState (public [a-z].*;)
-javapg net.minecraft.world.phys.shapes.EntityCollisionContext (getEntity|public)
-fgrep (Teleport|EntitySleep)
-javapg net.minecraft.client.renderer.SkyRenderer (render|extract)
-javapg net.minecraft.client.renderer.entity.EntityRenderer (getPackedLightCoords|getBlockLightLevel|extractRenderState)
-javapg net.minecraft.world.entity.LivingEntity (swing|knockback|hurtMarked|setSprinting|addEffect)
+javapg net.minecraft.tags.BlockTags (FLOWERS|SAPLINGS|FENCE_GATES|CROPS|FENCES|SMALL_FLOWERS)
+javapg net.minecraft.world.entity.Entity (getViewYRot|getViewXRot|void remove\(|getEyePosition)
+javapg net.minecraft.server.level.ServerLevel (getEntity\()
+javapg net.minecraft.client.CameraType (THIRD_PERSON_BACK)
+javapg net.minecraft.world.phys.AABB (clip\()
