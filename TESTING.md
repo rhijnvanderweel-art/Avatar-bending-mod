@@ -898,3 +898,19 @@ Setup: `/element @s <element>`, `/max @s`, fighting mode on. For Ocean's Wrath `
 
 - [ ] `air/staff_glide`: both arms reach up from the back and the fists meet on the glider's staff; the sway does not pull them off it.
 - [ ] Fire Bow in first person: the left fist sits on the bow's grip, the right fist on the string through form, draw, release, reload and nock; no shoulder or arm stump shows at the screen's edge.
+
+## Requests round 15 (the tsunami full of debris)
+
+Setup: a world with a forest on grass or sand, `/bending creative avatarstate true`, mobGriefing on.
+
+- [ ] **Watching it come**: stand in a forest and `/bending debug tsunami 120`: as the wave approaches, whole trees and lots of blocks (dirt, sand, logs, leaves, flowers) tumble over and over at its foot in front of the face, and some are carried up the face and thrown over the lip; it never runs out of debris.
+- [ ] **Inside it**: `/bending debug tsunami`: once caught, about a dozen blocks and a tree swirl round you, close enough to see through the murk (about 9 blocks of sight).
+- [ ] **Ocean's Wrath**: through a forest, trees are torn out whole one after another (no tree left half standing); after a while old pieces break apart into particles while new ones keep coming.
+
+**2 players**
+
+- [ ] B stands in front of A's Ocean's Wrath: B sees the trees and blocks tumbling at the foot coming at them; once caught, B sees blocks swirling round, and A sees the debris round B.
+
+**Animation review**
+
+- [ ] The debris: single blocks spin fast, trees roll slowly; pieces flying up the face and over the lip move smoothly, not jumping.

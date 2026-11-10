@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 307 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (122 so far).
+`PLAN.md` §18 has the numbered design decisions (123 so far).
 
 ## The project
 
@@ -31,18 +31,18 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - Meditation and a Spirit World (its own blocks, floating islets) with Tui and La.
 - 27 achievements.
 
-All 12 planned phases and thirteen request rounds after them are finished.
+All 12 planned phases and fifteen request rounds after them are finished.
 
-**Current state**: requests round 14 (decision 122) is done: the Fire Bow is held in both hands in first person
-(`CombatArms.bow`) with a heavier release sound; gliding switches to vanilla third person and the glider is a layer on
-the player model (`client/render/GliderLayer`; the chase camera is gone); Stomp Burst's cracks follow the ground's
-steps and its dust bursts out after `sprayDelayTicks`, jetting out of the cracks as thick puffs; Ocean's Wrath's
-tsunami is sent to clients by `Payloads.Tsunami` and drawn by `client/water/TsunamiClient` (vanilla tracking made it
-vanish), lasts 30 s, is thinner and 720 wide with a finer model and its own texture, tears up loose ground and whole
-trees; `/bending debug tsunami [distance]` raises a test wave at the caller. See NOTES.md §4.24.
-The last code commit is `8b98369`; CI run #328 passed on it (build, smoke test, world test, gameplay test). The jar
-is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42878117880/artifacts/13792013210
+**Current state**: requests round 15 (decision 123) is done: the tsunami carries far more debris where it can be
+seen: every piece has a `Ride` in `TsunamiEntity` (churning at the foot of the face, rolling over the lip, swirling
+round a caught player), and the oldest pieces break up to make room (`maxDebris` 320, `maxTrees` 48). See NOTES.md
+§4.25. The last code commit is `c352139`; CI run #332 passed on it (build, smoke test, world test, gameplay
+test). The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42881354172/artifacts/13795085703
+Round 14 (decision 122): the Fire Bow in both hands in first person, gliding in vanilla third person with the glider
+on the body (`GliderLayer`), Stomp Burst's stepped cracks and delayed thick dust, the tsunami sent to clients by
+`Payloads.Tsunami` (`TsunamiClient`), longer, thinner, wider, finer, tearing ground and whole trees, and
+`/bending debug tsunami` (NOTES.md §4.24).
 Round 13 (decision 121) removed elite mode and Tailwind and added the Fire Bow, the worn glider, the real tsunami,
 the rebuilt Spirit World and real bosses (NOTES.md §4.23).
 Rounds 11 and 12 (decisions 119-120) added and grew elite mode; it is gone now (NOTES.md §4.22).
@@ -66,7 +66,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **123**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **124**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

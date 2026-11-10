@@ -1006,3 +1006,27 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - "Too thick, but it should be wider": thinner front to back (the back slope half as long) and wider, at full height over more of its width; the height stays 130.
 - The test tsunami does not hurt its caller (it only catches and tumbles them), so the inside can be watched without dying; it hurts every other creature as a real one does.
 - "Use the vanilla third person": the glide switches to vanilla's third-person back view and the chase camera is removed; the view's bank into turns and its widening with speed stay.
+
+## Requests round 15 (the tsunami full of debris)
+
+**Done** (decision 123)
+
+- **Far more is carried**: 85 % of what the tsunami tears off (was 45 %), torn ground in 14 % of the columns along its front (was 6 %), 70 % of that ground carried (was 35 %); twice as many tree searches a tick (16), so it gets through a forest without skipping trees. Up to 320 blocks and 48 whole trees ride in the wave at once; when it is full, the oldest pieces break up to make room, so there is always fresh debris and the wave keeps tearing new things away.
+- **Where you can see it**: the debris no longer hides inside the body of the wave. Most of it churns at the foot of the face, rolling over and over just in front of it, so whoever the wave rolls at sees trees and blocks tumbling towards them; about a third is carried up the face, over the lip and down in front again in big loops, trees too.
+- **Inside it**: whoever is caught gets twelve pieces swirling round them, 2.6-6 blocks away, one of them a tree when there is one: the nearest pieces from the foot come over, and if there are too few the ground under them is torn up for more. You can see 9 blocks inside it (was 6), enough to see them go round you.
+- Torn blocks can be seen from farther away (tracked up to 16 chunks, was 10).
+
+**Animations**: none new (the debris turns as before: single blocks spin fast, trees roll slowly).
+
+**Sounds**: none new (trees torn out, debris thuds and the underwater roar as before). Implemented, not heard.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen in the game yet: implemented, not visually verified.
+- Many trees in the wave at once (up to 48) cost frame rate to draw, and hundreds of moving pieces cost some network traffic; lower `maxTrees` and `maxDebris` if it stutters.
+- A piece swirling round someone inside can bump into them now and then (hurting them, as before).
+- With mobGriefing off nothing is torn, so there is no debris at all (as before).
+
+**Deviations**
+
+- The chaos comes from the wave's own torn blocks and trees (none are made up), so a wave rolling over bare stone carries little.
