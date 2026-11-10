@@ -38,7 +38,7 @@ L["element.avatarbending.water.desc"] = (
 # effect entity names (shown by commands and the debug screen)
 L["entity.avatarbending.air_projectile"] = "Wind Blast"
 L["entity.avatarbending.twister"] = "Twister"
-for ent, name in [("maelstrom", "Sky Maelstrom"), ("tsunami", "Tsunami"), ("phoenix", "Phoenix"), ("comet", "Comet"),
+for ent, name in [("maelstrom", "Sky Maelstrom"), ("tsunami", "Tsunami"), ("tsunami_debris", "Tsunami Debris"), ("phoenix", "Phoenix"), ("comet", "Comet"),
                   ("titan_wall", "Titan Wall"), ("earthen_moon", "Earthen Moon")]:
     L["entity.avatarbending." + ent] = name
 L["entity.avatarbending.fire_projectile"] = "Fire Blast"

@@ -126,6 +126,40 @@ public final class MeshAsset {
 		}
 	}
 
+	/** Moves one vertex (model space, x y z in {@code v[0..2]}) before it is drawn. */
+	@FunctionalInterface
+	public interface Warp {
+		void apply(float[] v);
+	}
+
+	/**
+	 * Like {@link #submit}, but every vertex is first moved by {@code warp} (decision 121: the tsunami sinks where it hit
+	 * a cliff and its foot reaches down into gaps). Normals stay as modelled.
+	 */
+	public void submitWarped(PoseStack.Pose p, VertexConsumer buffer, float frame, float du, float dv, int tint, float alpha, int light,
+			Warp warp) {
+		float f = Math.max(0f, Math.min(frames - 1, frame));
+		int a = Math.min(frames - 1, (int) f), b = Math.min(frames - 1, a + 1);
+		float t = f - a;
+		int baseA = a * vertices * 3, baseB = b * vertices * 3;
+		float[] v = new float[3];
+		for (int i = 0; i < vertices; i++) {
+			int ka = baseA + i * 3, kb = baseB + i * 3, s = i * 6;
+			for (int c = 0; c < 3; c++) {
+				v[c] = (pos[ka + c] + (pos[kb + c] - pos[ka + c]) * t) / 8192f;
+				scratch[s + 3 + c] = (nrm[ka + c] + (nrm[kb + c] - nrm[ka + c]) * t) / 127f;
+			}
+			warp.apply(v);
+			scratch[s] = v[0];
+			scratch[s + 1] = v[1];
+			scratch[s + 2] = v[2];
+		}
+		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb = (tint & 0xFF) / 255f;
+		for (int i = 0; i < tris.length; i += 3) {
+			for (int k : QUAD_CORNERS) vertex(p, buffer, tris[i + k], du, dv, tr, tg, tb, alpha, light);
+		}
+	}
+
 	/**
 	 * Draws a looping animation (decision 121: the Fire Bow's flames): {@code frame} wraps round, and the last frame
 	 * blends into the first. With {@code premultiply} each vertex's colour is also scaled by its alpha, for additive

@@ -44,6 +44,18 @@ public final class AvatarMovesClientFx {
 		FxPlayer.register("air.maelstrom_rise", AvatarMovesClientFx::maelstromRise);
 		FxPlayer.register("water.tsunami_spray", AvatarMovesClientFx::tsunamiSpray);
 		FxPlayer.register("water.tsunami_rise", AvatarMovesClientFx::tsunamiRise);
+		// decision 121: the tsunami slamming into rising ground and spraying over it, and its debris breaking up
+		FxPlayer.register("water.tsunami_slam", AvatarMovesClientFx::tsunamiSlam);
+		FxPlayer.register("water.debris_break", (level, fx, q) -> {
+			var state = com.avatarbending.client.render.BlockCubes.state(fx.color(), net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState());
+			for (int k = 0; k < Math.max(4, (int) (14 * q)); k++) {
+				spawn(level, new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, state),
+						fx.x() + rnd1(0.4), fx.y() + rnd1(0.4), fx.z() + rnd1(0.4), rnd1(0.15), RANDOM.nextDouble() * 0.15, rnd1(0.15));
+			}
+			for (int k = 0; k < Math.max(2, (int) (6 * q)); k++) {
+				spawn(level, ModParticles.SPRAY, fx.x() + rnd1(0.5), fx.y() + rnd1(0.5), fx.z() + rnd1(0.5), rnd1(0.1), 0.1, rnd1(0.1));
+			}
+		});
 		FxPlayer.register("blood.frenzy", AvatarMovesClientFx::frenzy);
 		FxPlayer.register("blood.moon_call", (level, fx, q) -> moonBurst(level, fx, q, true));
 		FxPlayer.register("blood.moon_dismiss", (level, fx, q) -> moonBurst(level, fx, q, false));
@@ -190,6 +202,28 @@ public final class AvatarMovesClientFx {
 			Vec3 p = c.add(right.scale(s));
 			spawn(level, k % 3 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.x, p.y + RANDOM.nextDouble() * 4, p.z,
 					dir.x * 0.6 + rnd1(0.2), 0.4 + RANDOM.nextDouble() * 0.5, dir.z * 0.6 + rnd1(0.2));
+		}
+	}
+
+	/**
+	 * The tsunami slams into rising ground (decision 121): a sheet of spray shoots up the face of it and over the top, as
+	 * high as the water that was still above the ground there ({@code scale}), with white mist and falling drops.
+	 */
+	private static void tsunamiSlam(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), 0, fx.dz());
+		Vec3 right = new Vec3(-dir.z, 0, dir.x);
+		float high = fx.scale();
+		double up = Math.sqrt(2 * 0.04 * Math.min(60f, high)) * 1.1;
+		for (int k = 0; k < Math.max(8, (int) (36 * q)); k++) {
+			Vec3 p = c.add(right.scale(rnd1(8.0))).add(0, RANDOM.nextDouble() * 2, 0);
+			double vy = up * (0.5 + RANDOM.nextDouble() * 0.6);
+			spawn(level, k % 4 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.x, p.y, p.z,
+					dir.x * (0.3 + RANDOM.nextDouble() * 0.4) + rnd1(0.15), vy, dir.z * (0.3 + RANDOM.nextDouble() * 0.4) + rnd1(0.15));
+		}
+		for (int k = 0; k < Math.max(3, (int) (10 * q)); k++) {
+			Vec3 p = c.add(right.scale(rnd1(10.0))).add(dir.scale(RANDOM.nextDouble() * 3)).add(0, RANDOM.nextDouble() * Math.min(high, 20f), 0);
+			spawn(level, ModParticles.AIR_PUFF, p.x, p.y, p.z, dir.x * 0.1, 0.05, dir.z * 0.1);
 		}
 	}
 

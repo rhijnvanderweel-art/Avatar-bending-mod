@@ -1281,6 +1281,53 @@ def item_glider_charged_boost():
     return s.fade(s.reverb(s.mix((snap, 0.8, 0), (boom, 1.0, 0), (blast, 1.0, 0.01), (roar, 0.8, 0.05)), wet=0.3, tail=0.8))
 
 
+@sound("water/tsunami_call", "Water", "Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell")
+def water_tsunami_call():
+    dur = 3.0
+    t = s.t_axis(dur)
+    suck = s.sweep_bandpass(s.pink(dur), 1800, 160, q=1.4) * s.env_swell(dur, 0.55, 1.4)
+    swell = s.lowpass(s.brown(dur), 140, order=4) * np.minimum(1.0, t / 2.6)
+    gurgle = s.bandpass(s.crackle(dur, 30, 0.01), 300, 1200) * 0.3
+    return s.fade(s.reverb(s.mix((suck, 0.8, 0), (swell, 1.0, 0), (gurgle, 0.6, 0.2)), wet=0.35, tail=0.8), fin=0.1)
+
+
+@sound("water/tsunami_catch", "Water", "Ocean's Wrath (decision 121): dragged into the wave, a crash and then everything muffled")
+def water_tsunami_catch():
+    dur = 1.2
+    crash = s.bandpass(s.white(0.3), 500, 6000) * s.env_exp(0.3, 0.002, 0.06)
+    plunge = s.lowpass(s.brown(dur), 500) * s.env_exp(dur, 0.005, 0.35)
+    bubbles = s.bandpass(s.crackle(dur, 70, 0.006), 300, 1500) * s.env_exp(dur, 0.05, 0.4) * 0.6
+    return s.fade(s.mix((crash, 0.7, 0), (plunge, 1.0, 0.03), (bubbles, 0.8, 0.08)))
+
+
+@sound("water/tsunami_slam", "Water", "Ocean's Wrath (decision 121): a wall of water slams into a cliff, a deep boom and a long crashing spray")
+def water_tsunami_slam():
+    dur = 2.4
+    boom = s.lowpass(s.brown(1.0), 120, order=4) * s.env_exp(1.0, 0.003, 0.25)
+    crash = s.bandpass(s.white(dur), 400, 7000) * s.env_exp(dur, 0.01, 0.5) * 0.7
+    rain = s.highpass(s.crackle(dur, 260, 0.003), 1500) * s.env_swell(dur, 0.35, 1.2) * 0.4
+    return s.fade(s.reverb(s.mix((boom, 1.0, 0), (crash, 0.8, 0.02), (rain, 0.8, 0.3)), wet=0.4, tail=0.9))
+
+
+@sound("water/tsunami_underwater", "Water", "Inside the tsunami (decision 121, loop): a muffled, heaving roar, turbulent bubbles and knocks, like being underwater in a storm")
+def water_tsunami_underwater():
+    dur = 4.0
+    t = s.t_axis(dur)
+    roar = s.lowpass(s.brown(dur), 220, order=4) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.5 * t))
+    churn = s.lowpass(s.bandpass(s.pink(dur), 120, 900), 700) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.75 * t + 1.0)) * 0.6
+    bubbles = s.lowpass(s.bandpass(s.crackle(dur, 90, 0.008), 200, 1400), 1200) * 0.7
+    knocks = s.lowpass(s.crackle(dur, 3, 0.03), 260) * 1.4
+    return s.loopable(s.normalize(s.mix((roar, 1.0, 0), (churn, 1.0, 0), (bubbles, 1.0, 0), (knocks, 1.0, 0))), 0.4)
+
+
+@sound("water/debris_hit", "Water", "Ocean's Wrath (decision 121): a log or a body hits you underwater, a dull, heavy thud")
+def water_debris_hit():
+    dur = 0.5
+    thud = s.lowpass(s.brown(dur), 200, order=4) * s.env_exp(dur, 0.001, 0.08)
+    knock = s.lowpass(s.osc(0.2, 140, 70, "sine"), 400) * s.env_exp(0.2, 0.001, 0.04)
+    return s.fade(s.mix((thud, 1.0, 0), (knock, 0.8, 0)))
+
+
 @sound("air/staff_slash", "Air", "Wind staff slash: a fast, wide cut of air")
 def air_staff_slash():
     cut = whoosh(0.4, 600, 5000, q=2.6, peak=0.55)

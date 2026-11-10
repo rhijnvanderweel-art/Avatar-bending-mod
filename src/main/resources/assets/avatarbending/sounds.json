@@ -2336,6 +2336,48 @@
     ],
     "subtitle": "subtitles.avatarbending.water.v_bubbles"
   },
+  "water.tsunami_call": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_call"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_call"
+  },
+  "water.tsunami_catch": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_catch"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_catch"
+  },
+  "water.tsunami_slam": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_slam"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_slam"
+  },
+  "water.tsunami_underwater": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_underwater",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_underwater"
+  },
+  "water.debris_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/debris_hit",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.debris_hit"
+  },
   "water.v_whirl": {
     "sounds": [
       {

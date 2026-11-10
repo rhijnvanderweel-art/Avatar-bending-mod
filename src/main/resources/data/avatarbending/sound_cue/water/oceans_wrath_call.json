@@ -1,18 +1,11 @@
 {
   "layers": [
     {
-      "sound": "avatar.v_trident_thunder",
+      "sound": "water.tsunami_call",
       "volume": 1.0,
-      "pitch": 0.8,
+      "pitch": 1.0,
       "pitch_jitter": 0.05,
       "delay": 0
-    },
-    {
-      "sound": "lightning.v_thunder",
-      "volume": 1.0,
-      "pitch": 0.7,
-      "pitch_jitter": 0.05,
-      "delay": 10
     },
     {
       "sound": "water.v_whirl",
@@ -20,6 +13,13 @@
       "pitch": 0.6,
       "pitch_jitter": 0.05,
       "delay": 20
+    },
+    {
+      "sound": "water.v_heavy_splash",
+      "volume": 0.6,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 30
     }
   ]
 }

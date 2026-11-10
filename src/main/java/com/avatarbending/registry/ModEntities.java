@@ -17,6 +17,7 @@ import com.avatarbending.entity.EarthenMoonEntity;
 import com.avatarbending.entity.MaelstromEntity;
 import com.avatarbending.entity.PhoenixEntity;
 import com.avatarbending.entity.TitanWallEntity;
+import com.avatarbending.entity.TsunamiDebris;
 import com.avatarbending.entity.TsunamiEntity;
 import com.avatarbending.entity.DustCloud;
 import com.avatarbending.entity.EarthBoulder;
@@ -76,7 +77,11 @@ public final class ModEntities {
 			EntityType.Builder.<MaelstromEntity>of(MaelstromEntity::new, MobCategory.MISC).sized(6.0f, 8.0f).clientTrackingRange(20)
 					.updateInterval(2).noSave().fireImmune());
 	public static final EntityType<TsunamiEntity> TSUNAMI = register("tsunami",
-			EntityType.Builder.<TsunamiEntity>of(TsunamiEntity::new, MobCategory.MISC).sized(4.0f, 4.0f).clientTrackingRange(20)
+			EntityType.Builder.<TsunamiEntity>of(TsunamiEntity::new, MobCategory.MISC).sized(4.0f, 4.0f).clientTrackingRange(40)
+					.updateInterval(1).noSave().fireImmune());
+	/** A block the tsunami tore away and carries (decision 121). */
+	public static final EntityType<TsunamiDebris> TSUNAMI_DEBRIS = register("tsunami_debris",
+			EntityType.Builder.<TsunamiDebris>of(TsunamiDebris::new, MobCategory.MISC).sized(0.9f, 0.9f).clientTrackingRange(10)
 					.updateInterval(1).noSave().fireImmune());
 	public static final EntityType<PhoenixEntity> PHOENIX = register("phoenix",
 			EntityType.Builder.<PhoenixEntity>of(PhoenixEntity::new, MobCategory.MISC).sized(1.2f, 1.2f).clientTrackingRange(16)

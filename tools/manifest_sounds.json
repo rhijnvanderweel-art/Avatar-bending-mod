@@ -1140,6 +1140,12 @@
   "seconds": 0.48
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/debris_hit.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): a log or a body hits you underwater, a dull, heavy thud",
+  "seconds": 0.5
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/water/draw.ogg",
   "category": "Water",
   "description": "Water pulled from its source: a gurgling stream rushing upwards",
@@ -1288,6 +1294,30 @@
   "category": "Water",
   "description": "Full-moon tentacles swing: a heavy, wet whoosh",
   "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_call.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell",
+  "seconds": 4.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_catch.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): dragged into the wave, a crash and then everything muffled",
+  "seconds": 1.28
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_slam.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): a wall of water slams into a cliff, a deep boom and a long crashing spray",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_underwater.ogg",
+  "category": "Water",
+  "description": "Inside the tsunami (decision 121, loop): a muffled, heaving roar, turbulent bubbles and knocks, like being underwater in a storm",
+  "seconds": 3.6
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg",

@@ -9,7 +9,8 @@ hold the water's depth, the foam on the crest and lip, foam streaks down the fac
 own water texture on top and scrolls it up the face.
 
 Model units: height 1 (the wave's full height), width 1, depth in height units; the renderer scales it by the
-entity's width and current height. Writes models/mesh/tsunami.abm, tools/blender/blend/tsunami.blend and preview
+entity's width and current height. Decision 121: the water behind the crest reaches three times as far back
+(BACK_STRETCH), so the wave is a thick mountain of water rather than a wall, and the mesh is finer. Writes models/mesh/tsunami.abm, tools/blender/blend/tsunami.blend and preview
 pictures.
 """
 from __future__ import annotations
@@ -44,9 +45,11 @@ KEYS = [
      (0.15, 0.20), (0.22, 0.00)],
 ]
 FRAMES = 9
-ROWS = 52
-COLS = 72
+ROWS = 64
+COLS = 110
 DEPTH = 0.55
+# decision 121: the body behind the crest runs three times as far back (a far thicker mass of water, the face as steep)
+BACK_STRETCH = 3.0
 TUBE_COLS = 40
 TUBE_SEG = 8
 U_TILES = 20.0
@@ -100,6 +103,8 @@ def sheet_point(x: float, e: float, u: float, phase: float) -> Vector:
     lip = math.exp(-((u - 10.5) / 1.6) ** 2)
     fwd += 0.03 * math.sin(8 * math.pi * x + 2.0) * lip * phase
     ahead = 0.22 * (1 - e * e)  # the middle runs ahead: a crescent seen from above
+    if fwd < 0:
+        fwd *= BACK_STRETCH
     return Vector((x, fwd * DEPTH * zf + ahead, up * hf))
 
 
@@ -243,8 +248,8 @@ def build() -> None:
     abx.write_abm(abx.ASSETS / "models/mesh/tsunami.abm", uvs, [argb(c, a) for c, a in colors], frames_pos, frames_nrm, tris)
     print(f"tsunami: {len(uvs)} vertices, {len(tris)} triangles, {FRAMES} frames")
 
-    # the scene for looking at it: full size (300 wide, 200 high), on a beach, with trees for scale
-    obj.scale = (300, 200, 200)
+    # the scene for looking at it: full size (520 wide, 130 high), on a beach, with trees for scale
+    obj.scale = (520, 130, 130)
     abx.setup_render(scene, 480, 270, 20)
     abx.sky(scene)
     abx.sun(rotation=(0.8, 0.25, 2.4), energy=3.5)
@@ -256,9 +261,9 @@ def build() -> None:
     previews = []
     labels = []
     views = {
-        "front": ((40, 470, 30), (0, 0, 95)),
-        "side": ((420, 90, 60), (0, -20, 90)),
-        "behind": ((-300, -470, 90), (0, 0, 90)),
+        "front": ((60, 520, 25), (0, 0, 60)),
+        "side": ((560, 40, 50), (0, -120, 60)),
+        "behind": ((-380, -700, 120), (0, 0, 60)),
     }
     for name, (cam_at, target) in views.items():
         cam_data = bpy.data.cameras.new(name)

@@ -284,6 +284,11 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:water.v_fill` | Vanilla layer: bucket fill | 0.6 | 1 ± 0.05 | vanilla `item/bucket/fill1`, vanilla `item/bucket/fill2`, vanilla `item/bucket/fill3` | implemented, not heard |
 | `avatarbending:water.v_empty` | Vanilla layer: bucket empty | 0.6 | 1 ± 0.05 | vanilla `item/bucket/empty1`, vanilla `item/bucket/empty2`, vanilla `item/bucket/empty3` | implemented, not heard |
 | `avatarbending:water.v_bubbles` | Vanilla layer: bubble column | 0.6 | 1 ± 0.05 | vanilla `block/bubble_column/upwards_ambient1`, vanilla `block/bubble_column/upwards_ambient2`, vanilla `block/bubble_column/upwards_ambient3` | implemented, not heard |
+| `avatarbending:water.tsunami_call` | Ocean's Wrath: the sea draws back and gathers (decision 121) | 1 | 1 ± 0.05 | synth `water/tsunami_call` | implemented, not heard |
+| `avatarbending:water.tsunami_catch` | Ocean's Wrath: pulled into the tsunami, a muffled plunge (decision 121) | 1 | 1 ± 0.05 | synth `water/tsunami_catch` | implemented, not heard |
+| `avatarbending:water.tsunami_slam` | Ocean's Wrath: the tsunami slams into a cliff and sprays over (decision 121) | 1 | 1 ± 0.05 | synth `water/tsunami_slam` | implemented, not heard |
+| `avatarbending:water.tsunami_underwater` | Inside the tsunami (client loop): the roar heard underwater, chaotic, with knocks (decision 121) | 0.9 | 1 ± 0.05 | synth `water/tsunami_underwater` | implemented, not heard |
+| `avatarbending:water.debris_hit` | Something carried in the tsunami hits someone, a dull thud underwater (decision 121) | 0.9 | 1 ± 0.05 | synth `water/debris_hit` | implemented, not heard |
 | `avatarbending:water.v_whirl` | Vanilla layer: whirlpool | 0.6 | 1 ± 0.05 | vanilla `block/bubble_column/whirlpool_ambient1`, vanilla `block/bubble_column/whirlpool_ambient2`, vanilla `block/bubble_column/whirlpool_ambient3` | implemented, not heard |
 | `avatarbending:water.v_dolphin` | Vanilla layer: dolphin splash | 0.6 | 1 ± 0.05 | vanilla `mob/dolphin/splash1`, vanilla `mob/dolphin/splash2`, vanilla `mob/dolphin/splash3` | implemented, not heard |
 | `avatarbending:water.v_glass` | Vanilla layer: glass break | 0.6 | 1 ± 0.05 | vanilla `random/glass1`, vanilla `random/glass2`, vanilla `random/glass3` | implemented, not heard |
@@ -552,7 +557,10 @@ and the subtitle strings). One line per sound event and per cue.
 | `air.gale_cannon_gather` | Gale Cannon: the gathering starts (decision 121) | `air.gale_gather` × 1, 1, +0; `air.v_inhale` × 0.8, 0.6, +0; `avatar.v_conduit` × 0.6, 0.8, +20 | implemented, not heard |
 | `air.gale_cannon_ready` | Gale Cannon: the two seconds before it fires (decision 121) | `air.gale_ready` × 1, 1, +0; `air.v_charge` × 0.8, 0.8, +0 | implemented, not heard |
 | `air.gale_cannon_fire` | Gale Cannon fires | `avatar.v_sonic` × 1, 0.8, +0; `air.v_wind_charge` × 1, 0.6, +0; `air.v_breeze_burst` × 1, 0.7, +0; `fire.v_explode` × 0.7, 1.2, +0 | implemented, not heard |
-| `water.oceans_wrath_call` | Ocean's Wrath: the storm breaks and the sea is called | `avatar.v_trident_thunder` × 1, 0.8, +0; `lightning.v_thunder` × 1, 0.7, +10; `water.v_whirl` × 1, 0.6, +20 | implemented, not heard |
+| `water.oceans_wrath_call` | Ocean's Wrath: the sea is called (no storm, decision 121) | `water.tsunami_call` × 1, 1, +0; `water.v_whirl` × 1, 0.6, +20; `water.v_heavy_splash` × 0.6, 0.5, +30 | implemented, not heard |
+| `water.tsunami_catch` | Ocean's Wrath: someone is pulled into the tsunami (decision 121) | `water.tsunami_catch` × 1, 1, +0; `blood.v_underwater` × 0.8, 0.7, +0 | implemented, not heard |
+| `water.tsunami_slam` | Ocean's Wrath: the tsunami slams into a cliff (decision 121) | `water.tsunami_slam` × 1, 1, +0; `water.v_heavy_splash` × 1, 0.45, +0; `impact.water` × 0.8, 0.7, +0 | implemented, not heard |
+| `water.debris_hit` | Ocean's Wrath: something carried in the tsunami hits someone (decision 121) | `water.debris_hit` × 1, 1, +0; `earth.v_stone` × 0.3, 0.6, +0 | implemented, not heard |
 | `water.oceans_wrath_rise` | Ocean's Wrath: the tsunami rises and rolls | `avatar.v_splash` × 1, 0.5, +0; `water.v_heavy_splash` × 1, 0.4, +0; `avatar.v_roar` × 0.9, 0.5, +0; `water.v_heavy_splash` × 1, 0.45, +40; `avatar.v_splash` × 0.9, 0.5, +90 | implemented, not heard |
 | `blood.frenzy` | Blood Frenzy seizes every creature around the victim | `blood.seize` × 1, 0.7, +0; `blood.v_heartbeat` × 1, 0.6, +0; `avatar.v_roar` × 0.5, 1.2, +0 | implemented, not heard |
 | `blood.moon_call` | Moon Call: the full moon rises | `avatar.v_beacon` × 1, 0.6, +0; `avatar.v_conduit` × 0.8, 0.7, +0; `blood.v_heartbeat` × 0.6, 0.8, +10 | implemented, not heard |

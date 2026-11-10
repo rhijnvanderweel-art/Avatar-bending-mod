@@ -92,6 +92,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			ClientSounds.tick();
 			ScooterRide.tick(mc);
 			com.avatarbending.client.air.GliderFlight.tick(mc);
+			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
 		});
@@ -103,6 +104,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("stamina"), StaminaHud::extract);
 		// Avatar State flash and edge glow, under the rest of the HUD
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
+		// inside the tsunami: the murk over the view (decision 121)
+		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("tsunami"), com.avatarbending.client.water.TsunamiView::hud);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("spirit"), SpiritHud::extract);
 		// cutscene bars and impact frames go over everything (decision 109)
 		HudElementRegistry.addLast(AvatarBending.id("cinema"), com.avatarbending.client.fx.Cinema::hud);
@@ -169,6 +172,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// the Avatar State's giant moves (decision 109)
 		EntityRendererRegistry.register(ModEntities.MAELSTROM, com.avatarbending.client.render.MaelstromRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TSUNAMI, com.avatarbending.client.render.TsunamiRenderer::new);
+		EntityRendererRegistry.register(ModEntities.TSUNAMI_DEBRIS, com.avatarbending.client.render.TsunamiDebrisRenderer::new);
 		EntityRendererRegistry.register(ModEntities.PHOENIX, com.avatarbending.client.render.PhoenixRenderer::new);
 		EntityRendererRegistry.register(ModEntities.COMET, com.avatarbending.client.render.CometRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TITAN_WALL, com.avatarbending.client.render.TitanWallRenderer::new);

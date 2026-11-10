@@ -34,5 +34,7 @@ public abstract class GameRendererMixin {
 		ScooterRide.applyView(poseStack, pt);
 		// the wind staff's glider banks into turns (decision 121)
 		com.avatarbending.client.air.GliderFlight.applyView(poseStack, pt);
+		// tumbling inside Ocean's Wrath's tsunami (decision 121)
+		com.avatarbending.client.water.TsunamiView.applyView(poseStack, pt);
 	}
 }

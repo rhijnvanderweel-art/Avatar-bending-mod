@@ -22,14 +22,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Real Minecraft blocks drawn as loose cubes (decision 120): each face wears the sprite and tint of that face of a block
- * state's own model, so a spike, a wall or a boulder made of these looks like the very blocks it was torn from. The
- * elite earth and ice moves (spikes, walls, boulders, the entry mound, the duel platform) are built of them. Faces are
- * drawn with the block atlas in an entity render type (cut out, back faces culled), lit by the light at the effect.
+ * state's own model, so a piece made of these looks like the very block it was torn from: the debris the tsunami
+ * carries (decision 121). Faces are drawn with the block atlas in an entity render type (cut out, back faces culled),
+ * lit by the light at the effect.
  */
 public final class BlockCubes {
 	/** Face order: down, up, north, south, west, east; normals and corners (counter-clockwise seen from outside). */
@@ -102,39 +101,6 @@ public final class BlockCubes {
 		BlockTintSource source = mc.getBlockColors().getTintSource(state, index);
 		if (source == null) return 0xFFFFFF;
 		return (mc.level != null ? source.colorInWorld(state, mc.level, at) : source.color(state)) & 0xFFFFFF;
-	}
-
-	/**
-	 * The three blocks a torn-up piece of {@code ground} is made of, from its foot to its tip: grass gives dirt and
-	 * stone (no grass on the sides of a spike), sand sandstone, snow and ice packed ice, anything else itself.
-	 */
-	public static BlockState[] layers(BlockState ground) {
-		Block b = ground.getBlock();
-		if (b == Blocks.GRASS_BLOCK || b == Blocks.PODZOL || b == Blocks.MYCELIUM || b == Blocks.DIRT_PATH || b == Blocks.FARMLAND
-				|| b == Blocks.DIRT || b == Blocks.COARSE_DIRT || b == Blocks.ROOTED_DIRT || b == Blocks.MUD) {
-			return new BlockState[] {Blocks.DIRT.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(), Blocks.STONE.defaultBlockState()};
-		}
-		if (b == Blocks.SAND || b == Blocks.SANDSTONE) {
-			return new BlockState[] {Blocks.SAND.defaultBlockState(), Blocks.SANDSTONE.defaultBlockState(), Blocks.SANDSTONE.defaultBlockState()};
-		}
-		if (b == Blocks.RED_SAND || b == Blocks.RED_SANDSTONE) {
-			return new BlockState[] {Blocks.RED_SAND.defaultBlockState(), Blocks.RED_SANDSTONE.defaultBlockState(), Blocks.RED_SANDSTONE.defaultBlockState()};
-		}
-		if (b == Blocks.SNOW_BLOCK || b == Blocks.SNOW || b == Blocks.ICE || b == Blocks.PACKED_ICE || b == Blocks.POWDER_SNOW) {
-			return new BlockState[] {Blocks.SNOW_BLOCK.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState()};
-		}
-		if (b == Blocks.GRAVEL) {
-			return new BlockState[] {Blocks.GRAVEL.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(), Blocks.STONE.defaultBlockState()};
-		}
-		if (!ground.isSolid() || ground.isAir() || ground.liquid()) {
-			return new BlockState[] {Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState()};
-		}
-		return new BlockState[] {ground, ground, ground};
-	}
-
-	/** The blocks of the elite ice moves: packed ice at the foot, blue ice in the heart, ice-white at the tips. */
-	public static BlockState[] iceLayers() {
-		return new BlockState[] {Blocks.PACKED_ICE.defaultBlockState(), Blocks.BLUE_ICE.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState()};
 	}
 
 	/** Submits the cubes under the current pose, all at one light level. */

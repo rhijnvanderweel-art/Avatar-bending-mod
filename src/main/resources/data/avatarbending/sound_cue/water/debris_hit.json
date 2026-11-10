@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.debris_hit",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_stone",
+      "volume": 0.3,
+      "pitch": 0.6,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}
