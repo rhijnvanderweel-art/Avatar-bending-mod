@@ -20,14 +20,14 @@ public final class WaterDraw {
 
 	/**
 	 * Where the water for {@code def} comes from: the surface of the nearest source in range; else, in a dry place
-	 * without rain or cold, the worn waterskin (which Icefall and Frost Barrage empty); else it condenses out of the
+	 * without rain or cold, the waterskin (which never runs dry, decision 121); else it condenses out of the
 	 * air just in front of the bender (decision 115).
 	 */
 	public static Vec3 source(Bender b, AbilityDef def) {
 		BlockPos src = WaterSources.findSource(b);
 		if (src != null) return Vec3.atCenterOf(src).add(0, 0.45, 0);
 		if (!b.ignoresWaterSource() && WaterSources.dryPlace(b) && !WaterSources.hasWaterBondExemption(b)
-				&& def.waterskin() != AbilityDef.WaterskinUse.NONE && !WaterskinItem.worn(b.entity()).isEmpty()) {
+				&& !WaterskinItem.worn(b.entity()).isEmpty()) {
 			return WaterskinItem.draw(b.entity(), def);
 		}
 		Vec3 look = b.entity().getLookAngle();

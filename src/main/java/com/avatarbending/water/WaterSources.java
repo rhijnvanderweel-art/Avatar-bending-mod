@@ -33,8 +33,8 @@ import com.avatarbending.config.BendingConfig;
  * The water-source rule (decision 115, replacing PLAN.md §9's line-of-sight rule): waterbenders pull water out of the
  * air almost anywhere, so most of the world needs no source at all. Only in dry places (desert biomes and the Nether)
  * a still water block within {@code water.sourceRange} is needed, and there walls do not matter: any source block in
- * range counts. Rain and cold biomes still supply water benders and water-main avatars there (Water Bond), and a worn,
- * filled waterskin counts for the abilities that allow it.
+ * range counts. Rain and cold biomes still supply water benders and water-main avatars there (Water Bond), and a full
+ * waterskin (worn or held) supplies every water ability there without running dry (decision 121).
  */
 public final class WaterSources {
 	/** Blocks that look like water but never count as a source (the spirit oasis). */
@@ -60,7 +60,7 @@ public final class WaterSources {
 		if (b.ignoresWaterSource()) return true;
 		if (!dryPlace(b)) return true;
 		if (hasWaterBondExemption(b)) return true;
-		if (def.waterskin() != AbilityDef.WaterskinUse.NONE && waterskin.provides(b, def)) return true;
+		if (waterskin.provides(b, def)) return true; // decision 121: the waterskin supplies every water ability
 		return findSource(b) != null;
 	}
 

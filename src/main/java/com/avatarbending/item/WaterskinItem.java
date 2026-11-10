@@ -26,10 +26,10 @@ import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.water.WaterSources;
 
 /**
- * The waterskin, worn in the chest slot. Full, it is a water source for Tide Shield and Water Whip (it stays full) and
- * for Icefall and Frost Barrage (they empty it), used when no lake, river or rain is in reach. Refill it by holding it
- * and right-clicking water; right click elsewhere puts it on. Full or empty is the {@code avatarbending:water}
- * component (the item model shows it).
+ * The waterskin, worn in the chest slot (or held). Full, it is the water source in the dry places where water benders
+ * need one (deserts and the Nether): since decision 121 it supplies every water ability there, without limit, and
+ * bending never empties it. Refill it by holding it and right-clicking water; right click elsewhere puts it on. Full
+ * or empty is the {@code avatarbending:water} component (the item model shows it).
  */
 public class WaterskinItem extends Item {
 	public WaterskinItem(Properties properties) {
@@ -40,30 +40,28 @@ public class WaterskinItem extends Item {
 		return stack.getItem() instanceof WaterskinItem && stack.has(ModItems.WATER);
 	}
 
-	/** The full waterskin a creature wears, or EMPTY. */
+	/** The full waterskin a creature wears, or else holds in either hand, or EMPTY. */
 	public static ItemStack worn(LivingEntity e) {
-		ItemStack s = e.getItemBySlot(EquipmentSlot.CHEST);
-		return full(s) ? s : ItemStack.EMPTY;
+		for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.CHEST, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND}) {
+			ItemStack s = e.getItemBySlot(slot);
+			if (full(s)) return s;
+		}
+		return ItemStack.EMPTY;
 	}
 
-	/** Lets the water rules use the worn waterskin (abilities 2, 3, 6 and 7 of water). */
+	/** Lets the water rules use the waterskin: in a dry place it is the source for every water ability (decision 121). */
 	public static void install() {
-		WaterSources.setWaterskinCheck((b, def) -> def.waterskin() != AbilityDef.WaterskinUse.NONE && !worn(b.entity()).isEmpty());
+		WaterSources.setWaterskinCheck((b, def) -> !worn(b.entity()).isEmpty());
 	}
 
 	/**
-	 * The water comes out of the worn waterskin: the hand goes to the bag at the hip (an overlay animation, so the
-	 * ability's own animation keeps playing) and abilities that use all of it empty it. Returns where the water leaves
-	 * the skin.
+	 * The water comes out of the waterskin: the hand goes to the bag at the hip (an overlay animation, so the ability's
+	 * own animation keeps playing). It never runs dry (decision 121: bending in a desert or the Nether is unlimited with
+	 * it). Returns where the water leaves the skin.
 	 */
 	public static Vec3 draw(LivingEntity e, AbilityDef def) {
-		ItemStack skin = worn(e);
 		AnimationSync.play(e, "water/waterskin_draw");
 		BendingSounds.play(e, "item.waterskin_draw");
-		if (def.waterskin() == AbilityDef.WaterskinUse.EMPTIES && !skin.isEmpty()) {
-			skin.remove(ModItems.WATER);
-			BendingSounds.play(e, "item.waterskin_empty");
-		}
 		double yaw = Math.toRadians(e.getYRot());
 		// the bag hangs at the left hip
 		Vec3 left = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));

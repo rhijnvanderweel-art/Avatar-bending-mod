@@ -410,6 +410,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `air.impact` | Gust / Gale Slash / air slice hits an entity | `air.gust_impact` × 1, 1, +0; `air.v_breeze_burst` × 0.5, 1.6, +0; `impact.air` × 0.8, 1, +0 | implemented, not heard |
 | `air.vortex_start` | Vortex Beam starts | `air.v_inhale` × 0.8, 1.2, +0; `air.charge` × 0.5, 1.4, +0 | implemented, not heard |
 | `air.vortex_end` | Vortex Beam ends | `air.puff_end` × 1, 1, +0 | implemented, not heard |
+| `air.vortex_push` | Vortex Beam: the wheel pushes the catch further out (decision 121) | `air.v_whirl` × 0.6, 1.4, +0; `air.v_wind_charge` × 0.35, 1.6, +0 | implemented, not heard |
+| `air.vortex_pull` | Vortex Beam: the wheel draws the catch closer (decision 121) | `air.v_inhale` × 0.6, 1.3, +0; `air.v_whirl` × 0.4, 1.1, +0 | implemented, not heard |
 | `air.scooter_start` | Air Scooter forms | `air.scooter_start` × 1, 1, +0; `air.v_jump` × 0.5, 1.3, +1 | implemented, not heard |
 | `air.scooter_end` | Air Scooter ends (toggle off, hit, out of stamina, sneak + jump) | `air.puff_end` × 1, 1, +0; `air.v_slide` × 0.5, 1.2, +0 | implemented, not heard |
 | `air.charge` | Gale Slash / Stomp Burst charge starts | `air.charge` × 1, 1, +0; `air.v_charge` × 0.5, 1.1, +0 | implemented, not heard |

@@ -249,7 +249,15 @@ public final class FightingInput {
 	 * in the keys scheme it is vanilla's again, the item hotbar.
 	 */
 	public static boolean onScroll(int direction) {
-		if (!ClientState.fighting || keysScheme() || isDown("key.keyboard.left.alt") || isDown("key.keyboard.right.alt")) return false;
+		if (!ClientState.fighting || isDown("key.keyboard.left.alt") || isDown("key.keyboard.right.alt")) return false;
+		// a running Vortex Beam takes the wheel in either scheme (decision 121): the wheel moves its catch along the beam
+		if (ClientState.publicState().visual("air.vortex_beam") != 0) {
+			Minecraft mc = Minecraft.getInstance();
+			// vanilla's wheel steps one slot to the right for "down"; away from you is the wheel rolled up
+			send(direction < 0 ? InputAction.SCROLL_UP : InputAction.SCROLL_DOWN, mc.player != null && mc.player.isShiftKeyDown());
+			return true;
+		}
+		if (keysScheme()) return false;
 		if (ClientState.subActive) {
 			setSub(true, ClientState.subSlot == 0 ? 1 : 0);
 		} else {

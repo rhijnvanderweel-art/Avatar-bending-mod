@@ -411,17 +411,18 @@
         "needsEmptyHand": true
       },
       "vortex_beam": {
-        "_comment": "Air 2: hold right click (empty hand). Pulls entities in the beam to you; caught ones follow your aim.",
+        "_comment": "Air 2: hold right click (empty hand). Catches up to maxTargets creatures and items in the beam (range long, radius wide) and holds them where they were caught; they follow your aim (moving at most pullSpeed x 1.6 a tick). The mouse wheel moves them along the beam (decision 121): up further away, down closer, scrollStep blocks a notch, between holdDistance and range.",
         "cooldown": 40,
         "staminaCost": 6.0,
         "staminaPerTick": 0.45,
         "range": 12.0,
         "radius": 1.3,
-        "pullSpeed": 0.32,
+        "pullSpeed": 0.45,
         "holdDistance": 2.5,
         "maxTargets": 3,
         "maxTicks": 160,
-        "needsEmptyHand": true
+        "needsEmptyHand": true,
+        "scrollStep": 1.5
       },
       "air_scooter": {
         "_comment": "Air 3: toggle. Ride a ball of air, standing on top of it (ballRadius): higher jumps, no fall damage. Sneak + jump to get off. Driving (decision 115, blocks per tick): forward accelerates by acceleration up to maxSpeed (sprint: boostMultiplier, boostAcceleration), back brakes (braking) down to -reverseSpeed, letting go coasts (speed x coastFriction per tick). The ball turns towards the view at turnRateSlow degrees per tick when slow down to turnRateFast at top speed (airControl of that in the air); strafe keys carve at carveRate. Above wallRideMinSpeed it climbs walls (wallRideClimb up, for wallRideTicks); otherwise a wall keeps bumpKeep of the speed. In water it rises at waterSkim. The view widens by fovKick at top speed. speedBonus only matters for non-player riders.",

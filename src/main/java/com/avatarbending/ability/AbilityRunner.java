@@ -130,7 +130,7 @@ public final class AbilityRunner {
 	private static void input(Bender b, InputAction action, boolean sub, int slot, boolean sneaking) {
 		Session s = session(b);
 		switch (action) {
-			case SNEAK, JUMP -> forwardToAll(s, action);
+			case SNEAK, JUMP, SCROLL_UP, SCROLL_DOWN -> forwardToAll(s, action);
 			case DOUBLE_JUMP -> {
 				forwardToAll(s, action);
 				if (b.fighting()) startTriggers(b, s);

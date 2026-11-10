@@ -53,7 +53,8 @@ final class AbilityInfo {
 		if (def.isBase()) keys.add("base");
 		if (def.permanent() && !def.isPassive()) keys.add("permanent");
 		if (def.needsWater()) keys.add("water");
-		if (def.waterskin() != AbilityDef.WaterskinUse.NONE) keys.add("waterskin");
+		// decision 121: the waterskin supplies every ability that needs water
+		if (def.needsWater()) keys.add("waterskin");
 		if (def.isSub()) keys.add("sub");
 		if (hasFullMoonVariant(def)) keys.add("full_moon");
 		if (hasNoonVariant(def)) keys.add("noon");
