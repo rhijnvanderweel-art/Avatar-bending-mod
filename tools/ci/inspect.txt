@@ -1,5 +1,3 @@
-javap net.minecraft.server.level.TicketType
-javapg net.minecraft.server.level.ServerChunkCache Ticket|ticket
-javapg net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl ticket|Ticket|register
-grep TicketType.ENDER_PEARL
-javapg net.minecraft.server.level.ServerLevel isPositionEntityTicking|shouldTickBlocksAt|EntityTicking
+src net.minecraft.server.level.TicketType
+javapg net.minecraft.core.registries.BuiltInRegistries TICKET
+src net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl
