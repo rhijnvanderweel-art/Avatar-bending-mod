@@ -40,7 +40,9 @@ steps and its dust bursts out after `sprayDelayTicks`, jetting out of the cracks
 tsunami is sent to clients by `Payloads.Tsunami` and drawn by `client/water/TsunamiClient` (vanilla tracking made it
 vanish), lasts 30 s, is thinner and 720 wide with a finer model and its own texture, tears up loose ground and whole
 trees; `/bending debug tsunami [distance]` raises a test wave at the caller. See NOTES.md §4.24.
-CI: see the last commit of the round below (updated once its run is green).
+The last code commit is `8b98369`; CI run #328 passed on it (build, smoke test, world test, gameplay test). The jar
+is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42878117880/artifacts/13792013210
 Round 13 (decision 121) removed elite mode and Tailwind and added the Fire Bow, the worn glider, the real tsunami,
 the rebuilt Spirit World and real bosses (NOTES.md §4.23).
 Rounds 11 and 12 (decisions 119-120) added and grew elite mode; it is gone now (NOTES.md §4.22).
