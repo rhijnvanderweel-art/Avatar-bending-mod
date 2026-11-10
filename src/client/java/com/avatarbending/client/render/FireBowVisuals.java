@@ -80,8 +80,9 @@ public final class FireBowVisuals {
 		BEAMS.clear();
 	}
 
+	/** The server's numbers while connected (the bow's timing must match the server's). */
 	private static ConfigTree cfg() {
-		return BendingConfig.local();
+		return BendingConfig.get();
 	}
 
 	private static float num(String key) {

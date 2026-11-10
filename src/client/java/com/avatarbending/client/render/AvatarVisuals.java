@@ -76,7 +76,7 @@ public final class AvatarVisuals {
 	 * first-person view.
 	 */
 	private static void aura(SubmitNodeCollector collector, PoseStack pose, LivingEntity e, Vec3 at, int main, float age) {
-		float strength = com.avatarbending.config.BendingConfig.local().f("avatar.auraStrength") * (0.85f + 0.15f * Mth.sin(age * 0.08f));
+		float strength = com.avatarbending.config.BendingConfig.get().f("avatar.auraStrength") * (0.85f + 0.15f * Mth.sin(age * 0.08f));
 		int rgb = auraColor(main);
 		float h = e.getBbHeight();
 		float[][] blobs = {{0.12f, 0.7f, 0.55f}, {0.42f, 0.85f, 0.8f}, {0.72f, 0.8f, 0.8f}, {0.95f, 0.6f, 0.55f}, {0.5f, 1.35f, 1.6f}};
