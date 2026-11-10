@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "fire.bow_hit",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_blaze_hit",
+      "volume": 0.4,
+      "pitch": 1.2,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fizz",
+      "volume": 0.3,
+      "pitch": 1.0,
+      "pitch_jitter": 0.1,
+      "delay": 2
+    }
+  ]
+}

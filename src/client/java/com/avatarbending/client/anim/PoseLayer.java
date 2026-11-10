@@ -69,6 +69,8 @@ public final class PoseLayer {
 		final float[] fpWeight = new float[2];
 		/** Weight of the animations that attach the shoulders to the torso (see AnimationDef.attachArms). */
 		float attach;
+		/** Weight of the animations whose arms follow the head (see AnimationDef.aimArms). */
+		float aim;
 
 		public boolean isEmpty() {
 			for (float w : weight) if (w > 0) return false;
@@ -219,6 +221,8 @@ public final class PoseLayer {
 		}
 		float aw = successor != null && !successor.attachArms ? w * (1 - successorWeight) : w;
 		if (inst.def.attachArms) pose.attach = Math.max(pose.attach, aw);
+		float aimW = successor != null && !successor.aimArms ? w * (1 - successorWeight) : w;
+		if (inst.def.aimArms) pose.aim = Math.max(pose.aim, aimW);
 		sampleFirstPerson(inst, t, successor != null ? w * (1 - successorWeight) : w, pose, r, p);
 	}
 
@@ -282,6 +286,14 @@ public final class PoseLayer {
 		if (a > 0) {
 			model.rightArm.yRot += by * a;
 			model.leftArm.yRot += by * a;
+		}
+		// aimed arms: they follow the look up, down and aside (the head's own angles, relative to the body)
+		float aim = pose.aim;
+		if (aim > 0) {
+			model.rightArm.xRot += model.head.xRot * aim;
+			model.leftArm.xRot += model.head.xRot * aim;
+			model.rightArm.yRot += model.head.yRot * aim;
+			model.leftArm.yRot += model.head.yRot * aim;
 		}
 		applyPart(model.rightLeg, pose, Bone.RIGHT_LEG);
 		applyPart(model.leftLeg, pose, Bone.LEFT_LEG);

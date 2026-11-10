@@ -13,8 +13,7 @@ import com.avatarbending.entity.FireProjectile;
 
 /**
  * Fireball: a churning ball of flame with a glow and a tapering comet tail. Crescent Kick: a horizontal crescent of
- * fire. Rising Slash: a tall, thin crescent standing upright along its path, leaning to one side. Fire Slam: a big
- * ball of fire. All in orange, or blue for blue-fire benders; particles from FireClientFx trail behind.
+ * fire. Fire Slam: a big ball of fire. All in orange, or blue for blue-fire benders; particles from FireClientFx trail behind.
  */
 public class FireProjectileRenderer extends EntityRenderer<FireProjectile, FireProjectileRenderer.State> {
 	public static class State extends EntityRenderState {
@@ -47,11 +46,6 @@ public class FireProjectileRenderer extends EntityRenderer<FireProjectile, FireP
 	}
 
 	@Override
-	protected boolean affectedByCulling(FireProjectile entity) {
-		return entity.kind() != FireProjectile.RISING; // the wall is much taller than the entity's box
-	}
-
-	@Override
 	public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		int glow = FireModels.glowColor(s.blue);
 		pose.pushPose();
@@ -65,16 +59,6 @@ public class FireProjectileRenderer extends EntityRenderer<FireProjectile, FireP
 				FireModels.fire(collector, WindModels.blade(), s, pose, s.blue, 0xF0FFFFFF);
 				pose.scale(1.15f, 1.6f, 1.2f);
 				FireModels.glow(collector, WindModels.blade(), s, pose, s.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, glow, 0.55f);
-			}
-			case FireProjectile.RISING -> {
-				// an upright crescent: the blade's width becomes the height, leaning sideways
-				WindModels.rotate(pose, Axis.ZP.rotationDegrees(90f + s.lean));
-				pose.translate(s.size * 0.5f, 0f, 0f); // stand on the ground: the rotated x axis points up
-				float k = s.size / 1.08f;
-				pose.scale(k, 2.6f, k * 0.6f);
-				FireModels.fire(collector, WindModels.blade(), s, pose, s.blue, 0xF2FFFFFF);
-				pose.scale(1.08f, 1.8f, 1.3f);
-				FireModels.glow(collector, WindModels.blade(), s, pose, s.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, glow, 0.5f);
 			}
 			default -> ball(s, pose, collector, glow, s.kind == FireProjectile.SLAM ? 1.25f : 1f);
 		}

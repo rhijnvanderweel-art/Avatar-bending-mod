@@ -545,7 +545,15 @@ public final class BendingCommands {
 						});
 					}
 				}
-				if (a.wantsRightPress(false)) {
+				if (a.pressHoldTicks() > 0) {
+					// toggles that take a held right click (Fire Bow): draw, hold, loose
+					Scheduler.later(20, () -> {
+						if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_PRESS);
+					});
+					Scheduler.later(20 + a.pressHoldTicks(), () -> {
+						if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
+					});
+				} else if (a.wantsRightPress(false)) {
 					// toggles that fire with right click (Frost Barrage): show the shots
 					for (int t = 20; t < toggleTicks - 8; t += 22) {
 						Scheduler.later(t, () -> {

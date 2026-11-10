@@ -19,7 +19,7 @@ public final class FireAbilities {
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FLAME_STREAM, FlameStream::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.CRESCENT_KICK, CrescentKick::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FLAME_GUARD, FlameGuard::new));
-		AbilityRegistry.register(AbilityImpl.of(Abilities.RISING_SLASH, RisingSlash::new));
+		AbilityRegistry.register(AbilityImpl.of(Abilities.FIRE_BOW, FireBow::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FIRE_SLAM, FireSlam::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.FIRE_DAGGERS, FireDaggers::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.INFERNO_BLAST, InfernoBlast::new));

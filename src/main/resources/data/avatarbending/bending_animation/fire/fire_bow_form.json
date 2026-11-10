@@ -1,0 +1,176 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow forms: the palms meet in front of the chest round a flame, the left hand pushes it forward while the right hand sweeps up the length of the bow to its top tip and down to the bottom one, drawing the limbs out of the fire; the torso turns side-on and the right hand pinches the new arrow onto the string.",
+  "length": 16,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "attach_arms": true,
+  "aim_arms": true,
+  "cues": {
+    "start": "fire.bow_form"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          0.0,
+          8,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          0.0,
+          18,
+          0
+        ],
+        "ease": "ease_out_cubic"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0.0,
+          30,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 13,
+        "rot": [
+          0.0,
+          38,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0.0,
+          40,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -52,
+          26,
+          -6
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -78,
+          -8,
+          0
+        ],
+        "ease": "ease_out_cubic"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -76,
+          -22,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -72,
+          -32,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -72,
+          -34,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -52,
+          -42,
+          6
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -128,
+          -24,
+          10
+        ],
+        "ease": "ease_out_cubic"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -46,
+          -32,
+          6
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -66,
+          -60,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -64,
+          -66,
+          0
+        ]
+      }
+    ]
+  }
+}

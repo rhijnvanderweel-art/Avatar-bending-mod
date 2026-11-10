@@ -65,6 +65,11 @@ public final class AnimationDef {
 	 * punches that turn the body keep the arms on the shoulders.
 	 */
 	public final boolean attachArms;
+	/**
+	 * The arms follow where the head looks, like vanilla's bow pose (Fire Bow, decision 121): the head's pitch and its
+	 * turn from the body are added to both arms, so a pose authored looking straight ahead aims up, down and aside.
+	 */
+	public final boolean aimArms;
 
 	private AnimationDef(String id, String rawJson, JsonObject o) {
 		this.id = id;
@@ -76,6 +81,7 @@ public final class AnimationDef {
 		this.loop = o.has("loop") && o.get("loop").getAsBoolean();
 		this.hold = o.has("hold") && o.get("hold").getAsBoolean();
 		this.attachArms = o.has("attach_arms") && o.get("attach_arms").getAsBoolean();
+		this.aimArms = o.has("aim_arms") && o.get("aim_arms").getAsBoolean();
 
 		Map<String, Float> ev = new HashMap<>();
 		if (o.has("events")) {

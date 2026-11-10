@@ -34,7 +34,7 @@ final class CrescentKick extends ActiveAbility {
 		float roll = (level().getRandom().nextFloat() - 0.5f) * 14f;
 		FireProjectile p = FireProjectile.spawn(bender, def, harmless(), FireProjectile.CRESCENT, pos, dir, c.d("speed"), c.f("width"),
 				c.f("damage"), c.f("igniteSeconds"), c.f("knockback"), c.f("knockbackUp"), c.d("range"), roll);
-		if (c.b("cutsBlocks")) p.cutting(c.i("maxBlocksCut"), 0, FireCombat.hardnessLimit(c));
+		if (c.b("cutsBlocks")) p.cutting(c.i("maxBlocksCut"), FireCombat.hardnessLimit(c));
 		fired(false);
 		startCooldown();
 		finish(EndReason.FINISHED);

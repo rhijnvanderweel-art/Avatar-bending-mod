@@ -138,7 +138,15 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:fire.kick` | Crescent Kick: the crescent leaves the foot | 0.85 | 1 ± 0.05 | synth `fire/kick` | implemented, not heard |
 | `avatarbending:fire.guard` | Flame Guard flares up | 0.8 | 1 ± 0.05 | synth `fire/guard` | implemented, not heard |
 | `avatarbending:fire.guard_block` | Flame Guard swallows a fire attack | 0.8 | 1 ± 0.05 | synth `fire/guard_block` | implemented, not heard |
-| `avatarbending:fire.rising_slash` | Rising Slash: the wall of fire leaves | 0.85 | 1 ± 0.05 | synth `fire/rising_slash` | implemented, not heard |
+| `avatarbending:fire.bow_form` | Fire Bow: the bow is pulled out of a flame (decision 121) | 0.9 | 1 ± 0.05 | synth `fire/bow_form` | implemented, not heard |
+| `avatarbending:fire.bow_draw` | Fire Bow: the string of fire is drawn | 0.75 | 1 ± 0.05 | synth `fire/bow_draw` | implemented, not heard |
+| `avatarbending:fire.bow_full` | Fire Bow: full draw | 0.6 | 1 ± 0.05 | synth `fire/bow_full` | implemented, not heard |
+| `avatarbending:fire.bow_release` | Fire Bow: the beam is loosed | 1 | 1 ± 0.05 | synth `fire/bow_release` | implemented, not heard |
+| `avatarbending:fire.bow_hit` | Fire Bow: the beam strikes a wall | 0.8 | 1 ± 0.05 | synth `fire/bow_hit` | implemented, not heard |
+| `avatarbending:fire.bow_reload` | Fire Bow: a new arrow forms in the palm | 0.7 | 1 ± 0.05 | synth `fire/bow_reload` | implemented, not heard |
+| `avatarbending:fire.bow_nock` | Fire Bow: the new arrow is set on the string | 0.7 | 1 ± 0.05 | synth `fire/bow_nock` | implemented, not heard |
+| `avatarbending:fire.bow_off` | Fire Bow: put away | 0.7 | 1 ± 0.05 | synth `fire/bow_off` | implemented, not heard |
+| `avatarbending:fire.bow_fizzle` | Fire Bow: too tired to loose the arrow | 0.6 | 1 ± 0.05 | synth `fire/bow_fizzle` | implemented, not heard |
 | `avatarbending:fire.slam_gather` | Fire Slam: fireball gathers overhead | 0.75 | 1 ± 0.05 | synth `fire/slam_gather` | implemented, not heard |
 | `avatarbending:fire.slam_throw` | Fire Slam: the fireball is slammed down | 0.7 | 1 ± 0.05 | synth `fire/slam_throw` | implemented, not heard |
 | `avatarbending:fire.explosion` | Fire Slam explodes | 1 | 1 ± 0.05 | synth `fire/explosion` | implemented, not heard |
@@ -438,7 +446,15 @@ and the subtitle strings). One line per sound event and per cue.
 | `fire.kick` | Crescent Kick release frame | `fire.kick` × 1, 1, +0; `fire.v_fireball` × 0.4, 0.9, +0; `fire.v_sweep` × 0.5, 0.7, +0 | implemented, not heard |
 | `fire.guard` | Flame Guard raised | `fire.guard` × 1, 1, +0; `fire.v_blaze` × 0.4, 1, +0 | implemented, not heard |
 | `fire.guard_block` | Flame Guard blocks a fire attack | `fire.guard_block` × 1, 1, +0; `fire.v_fizz` × 0.6, 1, +0; `fire.v_blaze_hit` × 0.4, 1.3, +0 | implemented, not heard |
-| `fire.rising_slash` | Rising Slash release frame | `fire.rising_slash` × 1, 1, +0; `fire.v_sweep` × 0.6, 0.9, +0 | implemented, not heard |
+| `fire.bow_form` | Fire Bow forms (decision 121) | `fire.bow_form` × 1, 1, +0; `fire.v_ignite` × 0.7, 0.8, +0; `fire.v_blaze` × 0.35, 1.2, +6 | implemented, not heard |
+| `fire.bow_draw` | Fire Bow: drawing the string | `fire.bow_draw` × 1, 1, +0; `fire.v_crackle` × 0.4, 1.1, +0 | implemented, not heard |
+| `fire.bow_full` | Fire Bow: full draw | `fire.bow_full` × 1, 1, +0; `fire.v_ignite` × 0.4, 1.4, +0 | implemented, not heard |
+| `fire.bow_release` | Fire Bow: the beam is loosed | `fire.bow_release` × 1, 1, +0; `fire.v_fireball` × 0.7, 1.15, +0; `fire.v_sweep` × 0.5, 0.7, +0; `impact.fire` × 0.5, 1.2, +1 | implemented, not heard |
+| `fire.bow_hit` | Fire Bow: the beam strikes a wall | `fire.bow_hit` × 1, 1, +0; `fire.v_blaze_hit` × 0.4, 1.2, +0; `fire.v_fizz` × 0.3, 1, +2 | implemented, not heard |
+| `fire.bow_reload` | Fire Bow: a new arrow forms | `fire.bow_reload` × 1, 1, +0; `fire.v_fire` × 0.5, 1.1, +10; `fire.v_blaze` × 0.25, 1.3, +30 | implemented, not heard |
+| `fire.bow_nock` | Fire Bow: the arrow is set on the string | `fire.bow_nock` × 1, 1, +0; `fire.v_ignite` × 0.5, 1.5, +0 | implemented, not heard |
+| `fire.bow_off` | Fire Bow put away | `fire.bow_off` × 1, 1, +0; `fire.v_fizz` × 0.5, 1.2, +0 | implemented, not heard |
+| `fire.bow_fizzle` | Fire Bow: too tired to loose | `fire.bow_fizzle` × 1, 1, +0; `fire.v_fizz` × 0.5, 0.9, +0 | implemented, not heard |
 | `fire.slam_gather` | Fire Slam gather frame | `fire.slam_gather` × 1, 1, +0; `fire.v_blaze` × 0.5, 0.7, +0 | implemented, not heard |
 | `fire.slam_throw` | Fire Slam release frame (slammed down) | `fire.slam_throw` × 1, 1, +0 | implemented, not heard |
 | `fire.slam` | Fire Slam explosion | `fire.explosion` × 1, 1, +0; `fire.v_explode` × 0.8, 1.1, +0; `fire.v_fire` × 0.6, 1, +4; `impact.fire` × 1, 0.85, +0 | implemented, not heard |

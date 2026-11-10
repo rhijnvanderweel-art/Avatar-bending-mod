@@ -20,7 +20,8 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
 
 /**
- * First-person arms for the close-combat toggles (Stone Fists, Fire Daggers). Vanilla only draws the main hand and
+ * First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (the bow hand out to
+ * the left of centre, the drawing hand coming in as the string is pulled; decision 121). Vanilla only draws the main hand and
  * swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has
  * its own first-person motion (straight punch, hook, uppercut, slash, thrust, block) timed by the same strike animation
  * the server plays, so the hit lands on the animation's "hit" frame. The arm itself is drawn by the player renderer
@@ -37,10 +38,10 @@ public final class CombatArms {
 	private CombatArms() {
 	}
 
-	/** True while the local player holds up Stone Fists or Fire Daggers. */
+	/** True while the local player holds up Stone Fists, Fire Daggers or the Fire Bow. */
 	public static boolean active(LocalPlayer p) {
 		PublicBenderState pub = Benders.publicState(p);
-		return pub.visual("earth.stone_fists") != 0 || pub.visual("fire.fire_daggers") != 0;
+		return pub.visual("earth.stone_fists") != 0 || pub.visual("fire.fire_daggers") != 0 || pub.visual(FireBowVisuals.ID) != 0;
 	}
 
 	/**
@@ -59,6 +60,14 @@ public final class CombatArms {
 		// the guard: both fists up and a little in, a slow bob (the two arms out of step)
 		float[] o = {-0.10f, 0.06f + 0.015f * Mth.sin(t * 0.2f + s), 0f, 6f, 0f, 0f}; // dx, dy, dz, yaw, roll, pitch
 		PoseLayer.Playing strike = PoseLayer.playing(p, Channel.OVERLAY, partialTick);
+		PublicBenderState pub = Benders.publicState(p);
+		if (pub.visual(FireBowVisuals.ID) != 0) {
+			// Fire Bow (decision 121): the bow hand held out left of centre, the drawing hand coming in and back
+			FireBowVisuals.Sample bow = FireBowVisuals.sample(p, pub, partialTick);
+			if (arm == HumanoidArm.LEFT) add(o, 1f, -0.24f, 0.1f, -0.12f, 8f, 0f, -12f);
+			else if (bow != null) add(o, FireBowVisuals.pull(bow), -0.26f, -0.06f, 0.28f, 22f, 0f, 6f);
+			strike = null;
+		}
 		if (strike != null) {
 			Shape shape = shapeOf(strike.def().id);
 			HumanoidArm striking = armOf(strike.def().id);

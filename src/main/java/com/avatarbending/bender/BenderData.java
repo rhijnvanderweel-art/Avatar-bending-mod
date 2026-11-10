@@ -56,9 +56,10 @@ public final class BenderData {
 		this.element = element.orElse(null);
 		this.blueFire = blueFire;
 		this.exp = exp;
-		this.unlocked.addAll(unlocked);
-		this.avatarChoices.putAll(avatarChoices);
-		this.layout.addAll(layout);
+		// ids of replaced abilities move over to their successors (decision 121)
+		for (String id : unlocked) this.unlocked.add(com.avatarbending.ability.Abilities.current(id));
+		avatarChoices.forEach((k, v) -> this.avatarChoices.put(k, com.avatarbending.ability.Abilities.current(v)));
+		for (String id : layout) this.layout.add(com.avatarbending.ability.Abilities.current(id));
 		this.keys.putAll(keys);
 		this.learnedAdvantages.addAll(learned);
 		this.subElements.addAll(subs);

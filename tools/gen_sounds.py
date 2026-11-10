@@ -456,11 +456,88 @@ def fire_guard_block():
     return s.fade(s.mix((burst, 1.0, 0), (crack, 0.8, 0.01)))
 
 
-@sound("fire/rising_slash", "Fire", "Rising Slash: tearing upward whoosh of fire")
-def fire_rising_slash():
-    w = s.sweep_bandpass(s.pink(0.55), 300, 3000, q=2.2) * s.env_exp(0.55, 0.02, 0.2)
-    flame = flame_bed(0.55, 250, 1200, 70) * s.env_exp(0.55, 0.02, 0.2) * 0.6
-    return s.fade(s.mix((w, 1.0, 0), (flame, 1.0, 0.02)))
+@sound("fire/bow_form", "Fire", "Fire Bow (decision 121): a flame catches in the hand and is pulled out into a bow, a rising roar with a hiss along the limbs")
+def fire_bow_form():
+    dur = 0.95
+    catch = s.lowpass(s.brown(0.3), 260, order=4) * s.env_exp(0.3, 0.002, 0.08)
+    roar = flame_bed(dur, 140, 1100, 70) * s.env_swell(dur, 0.55, 1.4)
+    hiss = s.sweep_bandpass(s.white(dur), 900, 5200, q=2.6) * s.env_swell(dur, 0.6, 2.0) * 0.5
+    snap = s.highpass(s.crackle(0.25, 160, 0.002), 1800) * s.env_exp(0.25, 0.002, 0.07)
+    return s.fade(s.reverb(s.mix((catch, 0.9, 0), (roar, 0.8, 0.04), (hiss, 0.7, 0.12), (snap, 0.6, 0.72)), wet=0.18, tail=0.3))
+
+
+@sound("fire/bow_draw", "Fire", "Fire Bow: the string of fire is drawn back, a tightening hiss that climbs and a low strain under it")
+def fire_bow_draw():
+    dur = 0.9
+    t = s.t_axis(dur)
+    hiss = s.sweep_bandpass(s.pink(dur), 500, 2600, q=3.0) * np.minimum(1.0, t / 0.4) * 0.8
+    strain = s.lowpass(s.osc(dur, 70, 110, "saw"), 400) * np.minimum(1.0, t / 0.6) * 0.35
+    crack = s.highpass(s.crackle(dur, 35, 0.002), 1800) * 0.35
+    return s.fade(s.mix((hiss, 1.0, 0), (strain, 1.0, 0), (crack, 1.0, 0)), fout=0.15)
+
+
+@sound("fire/bow_full", "Fire", "Fire Bow: full draw, the arrow's flame flares and hums at its highest")
+def fire_bow_full():
+    dur = 0.7
+    flare = s.bandpass(s.white(dur), 700, 4200) * s.env_exp(dur, 0.005, 0.18) * 0.6
+    hum = s.osc(dur, 220, 236, "tri") * s.env_exp(dur, 0.01, 0.35) * 0.25
+    ring = bell(dur, 880, 0.25) * 0.18
+    return s.fade(s.reverb(s.mix((flare, 1.0, 0), (hum, 1.0, 0), (ring, 1.0, 0)), wet=0.25, tail=0.3))
+
+
+@sound("fire/bow_release", "Fire", "Fire Bow: the string snaps and the beam tears away, a sharp crack, a searing streak and a booming tail")
+def fire_bow_release():
+    dur = 1.1
+    snap = s.highpass(s.white(0.04), 2500) * s.env_exp(0.04, 0.0005, 0.008)
+    thump = s.lowpass(s.brown(0.4), 220, order=4) * s.env_exp(0.4, 0.001, 0.07)
+    streak = s.sweep_bandpass(s.white(0.7), 5200, 600, q=2.4) * s.env_exp(0.7, 0.002, 0.22)
+    sear = flame_bed(dur, 300, 2400, 140) * s.env_exp(dur, 0.004, 0.25) * 0.6
+    tail = s.lowpass(s.brown(dur), 120, order=4) * s.env_exp(dur, 0.01, 0.35) * 0.6
+    return s.fade(s.reverb(s.mix((snap, 1.0, 0), (thump, 1.0, 0), (streak, 0.9, 0.005), (sear, 0.8, 0.01), (tail, 0.8, 0.02)),
+                           wet=0.3, tail=0.6))
+
+
+@sound("fire/bow_hit", "Fire", "Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle")
+def fire_bow_hit():
+    dur = 0.7
+    hit = s.lowpass(s.brown(0.3), 300) * s.env_exp(0.3, 0.001, 0.06)
+    splash = s.bandpass(s.white(dur), 900, 6000) * s.env_exp(dur, 0.002, 0.12) * 0.6
+    crack = s.highpass(s.crackle(dur, 140, 0.002), 1500) * s.env_exp(dur, 0.01, 0.2) * 0.6
+    return s.fade(s.mix((hit, 1.0, 0), (splash, 0.9, 0), (crack, 0.8, 0.02)))
+
+
+@sound("fire/bow_reload", "Fire", "Fire Bow reload: fire gathers in the palm and is kneaded into an arrow, a swelling, crackling breath")
+def fire_bow_reload():
+    dur = 2.9
+    t = s.t_axis(dur)
+    bed = flame_bed(dur, 160, 1000, 55) * (0.25 + 0.75 * np.minimum(1.0, t / 2.4))
+    breath = s.sweep_bandpass(s.pink(dur), 300, 1600, q=1.5) * s.env_swell(dur, 0.75, 1.3) * 0.5
+    swirl = s.bandpass(s.white(dur), 1200, 4000) * (0.5 + 0.5 * np.sin(2 * np.pi * 1.6 * t)) * np.minimum(1.0, t / 2.0) * 0.18
+    return s.fade(s.mix((bed, 0.8, 0), (breath, 1.0, 0), (swirl, 1.0, 0)), fin=0.08, fout=0.2)
+
+
+@sound("fire/bow_nock", "Fire", "Fire Bow: the new arrow is set on the string, a bright flick of flame and a click")
+def fire_bow_nock():
+    dur = 0.35
+    flick = s.sweep_bandpass(s.white(dur), 1200, 4000, q=2.0) * s.env_exp(dur, 0.003, 0.06) * 0.7
+    click = s.highpass(s.crackle(0.08, 300, 0.001), 2500) * s.env_exp(0.08, 0.0005, 0.02)
+    return s.fade(s.mix((flick, 1.0, 0), (click, 0.9, 0.02)))
+
+
+@sound("fire/bow_off", "Fire", "Fire Bow put away: the bow scatters into sparks and gutters out")
+def fire_bow_off():
+    dur = 0.7
+    puff = whoosh(0.5, 1800, 300, q=1.2, peak=0.15)
+    sparks = s.highpass(s.crackle(dur, 90, 0.002), 2000) * s.env_exp(dur, 0.005, 0.2) * 0.6
+    return s.fade(s.mix((puff, 1.0, 0), (sparks, 0.8, 0.03)))
+
+
+@sound("fire/bow_fizzle", "Fire", "Fire Bow: too tired to loose the arrow, it sputters on the string")
+def fire_bow_fizzle():
+    dur = 0.5
+    sputter = s.highpass(s.crackle(dur, 40, 0.004), 900) * s.env_exp(dur, 0.01, 0.15)
+    hiss = s.bandpass(s.white(dur), 2000, 6000) * s.env_exp(dur, 0.005, 0.1) * 0.3
+    return s.fade(s.mix((sputter, 1.0, 0), (hiss, 1.0, 0)))
 
 
 @sound("fire/slam_gather", "Fire", "Fire Slam: flames swell into a ball overhead")

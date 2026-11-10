@@ -1301,18 +1301,31 @@ def _(ic):
     sparkle(ic, 19, 16, "gold", big=True)
 
 
-@glyph("fire.rising_slash")
+@glyph("fire.fire_bow")
 def _(ic):
-    # a tall crooked fin of fire rising out of a glowing cut in the ground
-    with ic.obj() as o:
-        o.paint(m_rect(3, 25, 28, 28), "char", sh_lin(16, 29, 16, 25), 0, -1)
-        o.paint(m_line([(4, 26.5), (9, 25.5), (14, 26.5)], 1.2), "gold", 0.9, 1, -1)
-    fin = m_poly([(8, 25.5), (9.5, 17), (13, 10), (18, 5), (24, 2.5), (20.5, 7), (18.5, 12), (17.5, 18.5), (17.0, 25.5)])
-    with ic.obj(glow=("#ff8a30", 2.0, 0.45)) as o:
-        o.paint(fin, "flame", 1 - sh_lin(16, 4, 12, 25), 0, -1)
-        o.paint(fin & m_poly([(10.5, 25.5), (12, 18), (15, 12), (16, 18), (15, 25.5)]), "flame", 1.0, 3, -1)
-    dots(ic, [(22, 10), (25, 17), (5, 18), (24, 22), (6, 11)], "flame", 3)
-    sparkle(ic, 13, 25, "gold")
+    # decision 121: a recurve bow of flame, drawn, its string pulled back to a fiery arrow that points out to the right
+    top = bez((6.5, 16), (5.6, 10.5), (7.6, 5.4), (12.6, 3.8)) + [(14.4, 4.4)]
+    bot = bez((6.5, 16), (5.6, 21.5), (7.6, 26.6), (12.6, 28.2)) + [(14.4, 27.6)]
+    # flame tongues licking off the back of the limbs
+    tongues = [[(6.4, 9.0), (2.6, 6.6), (5.0, 11.6)], [(5.6, 14.0), (2.0, 15.0), (5.6, 17.6)], [(6.4, 22.4), (2.6, 25.2), (6.8, 24.8)]]
+    with ic.obj(glow=("#ff8a30", 1.2, 0.3)) as o:
+        for poly in tongues:
+            o.paint(m_poly(poly), "flame", 0.6, 1, 3)
+    with ic.obj(glow=("#ff9a40", 1.2, 0.35)) as o:
+        for limb in (top, bot):
+            m, s = stroke(limb, 3.2, 1.2)
+            o.paint(m, "flame", 1 - 0.5 * s, 1, -1)
+        o.paint(m_disc(6.4, 16, 2.0), "gold", 1.0, 2, -1)
+    # the string, drawn back to the nock
+    with ic.obj(outline=False, bevel=False) as o:
+        o.paint(m_line([(14.0, 4.6), (17.6, 16.0)], 1.0) | m_line([(17.6, 16.0), (14.0, 27.4)], 1.0), "white", 0.9, 1, -1)
+    # the arrow: a white-hot shaft, a leaf of fire for a head, flame vanes at the nock
+    with ic.obj(glow=("#ffc040", 1.4, 0.4)) as o:
+        o.paint(m_line([(16.4, 16), (23.5, 16)], 1.4), "gold", 1.0, 2, -1)
+        o.paint(m_poly([(22.4, 12.8), (28.4, 16), (22.4, 19.2), (23.8, 16)]), "flame", sh_lin(22, 16, 28, 16), 2, -1)
+        o.paint(m_poly([(15.6, 16), (18.6, 12.4), (19.2, 15.2)]) | m_poly([(15.6, 16), (18.6, 19.6), (19.2, 16.8)]), "flame", 0.7, 1, 3)
+    sparkle(ic, 27, 16, "gold")
+    dots(ic, [(24, 8), (26, 24), (3, 4), (3, 28)], "flame", 3)
 
 
 @glyph("fire.fire_slam")

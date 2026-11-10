@@ -1,0 +1,97 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow put away: both hands flick out and down, scattering the bow into sparks, and the torso turns back.",
+  "length": 10,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "attach_arms": true,
+  "cues": {
+    "start": "fire.bow_off"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          40,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          0.0,
+          20,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0.0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -72,
+          -34,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -40,
+          -46,
+          -18
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -64,
+          -66,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -36,
+          6,
+          18
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

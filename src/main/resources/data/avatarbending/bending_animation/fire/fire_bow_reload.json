@@ -1,0 +1,180 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow reload (held): the right hand goes to the hip and turns palm up, a flame gathers in it and is kneaded into a new arrow in front of the stomach, the hand turning slowly as the arrow forms; it holds there until it is set on the string.",
+  "length": 56,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "hold": true,
+  "attach_arms": true,
+  "aim_arms": true,
+  "cues": {
+    "start": "fire.bow_reload"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          42,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          0.0,
+          36,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0.0,
+          34,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 28,
+        "rot": [
+          0.0,
+          36,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          0.0,
+          34,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 56,
+        "rot": [
+          0.0,
+          35,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -76,
+          -37,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -72,
+          -30,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -72,
+          -28,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 28,
+        "rot": [
+          -73,
+          -30,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          -72,
+          -28,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 56,
+        "rot": [
+          -72,
+          -29,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -22,
+          -48,
+          -8
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          8,
+          -40,
+          -22
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -38,
+          -66,
+          -4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 28,
+        "rot": [
+          -42,
+          -66,
+          12
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          -40,
+          -68,
+          -10
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 56,
+        "rot": [
+          -44,
+          -65,
+          2
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

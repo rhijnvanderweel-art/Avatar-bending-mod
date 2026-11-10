@@ -595,6 +595,11 @@
   "description": "32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.fire_bow (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast)"
@@ -628,11 +633,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png",

@@ -1,0 +1,126 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow draw (held): the torso turns fully side-on as the bow arm comes up level at the target and the right hand pulls the string back past the chin; it holds there, aimed wherever the bender looks.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "hold": true,
+  "attach_arms": true,
+  "aim_arms": true,
+  "cues": {
+    "start": "fire.bow_draw"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          40,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          0.0,
+          56,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0.0,
+          70,
+          0
+        ],
+        "ease": "ease_out_cubic"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0.0,
+          68,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -72,
+          -34,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -86,
+          -54,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -90,
+          -70,
+          0
+        ],
+        "ease": "ease_out_cubic"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -90,
+          -67,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -64,
+          -66,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -80,
+          -82,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -90,
+          -90,
+          0
+        ],
+        "ease": "ease_out_cubic"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -88,
+          -90,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

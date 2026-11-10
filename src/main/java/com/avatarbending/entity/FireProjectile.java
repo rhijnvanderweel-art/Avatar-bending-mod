@@ -37,18 +37,17 @@ import com.avatarbending.world.TempLights;
 
 /**
  * Flying fire: Fireball (stops at the first hit), Crescent Kick (a horizontal crescent that cuts a slot through soft
- * blocks), Rising Slash (a tall, slightly crooked wall of fire that runs along the ground and carves a thin, wavy cut
- * into it, like a knife) and the Fire Slam fireball (explodes where it lands). Moves in a straight line at constant
- * speed on both sides (the Rising Slash follows the ground height); hits and block changes are decided on the server.
+ * blocks) and the Fire Slam fireball (explodes where it lands). Moves in a straight line at constant speed on both
+ * sides; hits and block changes are decided on the server. (Kind 2 was Rising Slash's wall of fire, replaced by the
+ * Fire Bow in decision 121.)
  * Every fire projectile lights its surroundings with temporary light blocks.
  */
 public class FireProjectile extends BendingEffectEntity {
 	public static final int FIREBALL = 0;
 	public static final int CRESCENT = 1;
-	public static final int RISING = 2;
 	public static final int SLAM = 3;
 	private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FireProjectile.class, EntityDataSerializers.INT);
-	/** Crescent: roll around the flight axis; Rising Slash: sideways lean of the wall (degrees). */
+	/** Crescent: roll around the flight axis (degrees). */
 	private static final EntityDataAccessor<Float> LEAN = SynchedEntityData.defineId(FireProjectile.class, EntityDataSerializers.FLOAT);
 
 	private float damage;
@@ -59,10 +58,8 @@ public class FireProjectile extends BendingEffectEntity {
 	private double travelled;
 	private final Set<UUID> hit = new HashSet<>();
 	private int maxCuts;
-	private int cutDepth;
 	private float hardness;
 	private int cutsDone;
-	private double wobble;
 	private Consumer<Vec3> impact;
 
 	public FireProjectile(EntityType<? extends FireProjectile> type, Level level) {
@@ -102,7 +99,6 @@ public class FireProjectile extends BendingEffectEntity {
 		p.knockback = knockback;
 		p.knockbackUp = knockbackUp;
 		p.range = range;
-		p.wobble = level.getRandom().nextDouble() * Math.PI * 2;
 		p.maxLife = (int) Math.ceil(range / Math.max(0.1, speed)) + 5;
 		p.setPos(pos.x, pos.y, pos.z);
 		Vec3 v = dir.normalize().scale(speed);
@@ -113,10 +109,9 @@ public class FireProjectile extends BendingEffectEntity {
 		return p;
 	}
 
-	/** Lets the slash cut blocks: at most {@code maxCuts}, up to {@code depth} into the ground, no harder than {@code hardness}. */
-	public FireProjectile cutting(int maxCuts, int depth, float hardness) {
+	/** Lets the crescent cut blocks: at most {@code maxCuts}, no harder than {@code hardness}. */
+	public FireProjectile cutting(int maxCuts, float hardness) {
 		this.maxCuts = maxCuts;
-		this.cutDepth = depth;
 		this.hardness = hardness;
 		return this;
 	}
@@ -141,11 +136,10 @@ public class FireProjectile extends BendingEffectEntity {
 		Vec3 from = position();
 		Vec3 to = from.add(v);
 		if (life % Math.max(1, BendingConfig.get().i("world.lightsPerSourceTicks")) == 0) {
-			TempLights.light(level, kind() == RISING ? from.add(0, 1.5, 0) : from, FireCombat.lightLevel());
+			TempLights.light(level, from, FireCombat.lightLevel());
 		}
 		switch (kind()) {
 			case CRESCENT -> crescentTick(level, from, to, v);
-			case RISING -> risingTick(level, from, to, v);
 			default -> ballTick(level, from, to, v);
 		}
 		if (isRemoved()) return;
@@ -235,43 +229,6 @@ public class FireProjectile extends BendingEffectEntity {
 			cutAt(level, BlockPos.containing(to.add(side.scale(t)).add(dir.scale(bulge))), true);
 		}
 		setPos(to.x, to.y, to.z);
-	}
-
-	// ------------------------------------------------------------------ rising slash (vertical wall along the ground)
-
-	private void risingTick(ServerLevel level, Vec3 from, Vec3 to, Vec3 v) {
-		Vec3 dir = new Vec3(v.x, 0, v.z).normalize();
-		Vec3 side = side(dir);
-		double height = size();
-		double ground = groundY(level, to);
-		if (Double.isNaN(ground)) {
-			Fx.send(level, "fire.fade", from.add(0, height * 0.5, 0), dir, 1.5f, color());
-			discard();
-			return;
-		}
-		Vec3 base = new Vec3(to.x, ground, to.z);
-		AABB wall = new AABB(from.x, ground, from.z, to.x, ground + height, to.z).inflate(0.7, 0, 0.7);
-		for (LivingEntity target : candidates(level, from, base.add(0, height, 0), 1.5)) {
-			if (target.getBoundingBox().intersects(wall)) hitEntity(level, target, v);
-		}
-		// a thin, wavy, slightly leaning cut: into the ground and through whatever stands in the wall's way
-		double lean = Math.tan(Math.toRadians(lean()));
-		double sway = Math.sin(travelled * 0.55 + wobble) * 0.45;
-		for (int h = -cutDepth; h < (int) Math.ceil(height); h++) {
-			Vec3 p = base.add(side.scale(sway + lean * Math.max(0, h))).add(0, h + 0.5, 0);
-			cutAt(level, BlockPos.containing(p), h >= 0);
-		}
-		setPos(base.x, base.y, base.z);
-	}
-
-	/** Top of the ground under (or just above) a point, or NaN over a drop deeper than 4 blocks. */
-	private static double groundY(ServerLevel level, Vec3 at) {
-		BlockPos start = BlockPos.containing(at.x, at.y + 1.5, at.z);
-		for (int dy = 0; dy <= 6; dy++) {
-			BlockPos p = start.below(dy);
-			if (level.getBlockState(p).isSolid() && !level.getBlockState(p.above()).isSolid()) return p.getY() + 1.0;
-		}
-		return Double.NaN;
 	}
 
 	// ------------------------------------------------------------------ shared

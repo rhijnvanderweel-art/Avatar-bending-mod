@@ -1,17 +1,17 @@
 {
   "layers": [
     {
-      "sound": "fire.rising_slash",
+      "sound": "fire.bow_fizzle",
       "volume": 1.0,
       "pitch": 1.0,
       "pitch_jitter": 0.05,
       "delay": 0
     },
     {
-      "sound": "fire.v_sweep",
-      "volume": 0.6,
+      "sound": "fire.v_fizz",
+      "volume": 0.5,
       "pitch": 0.9,
-      "pitch_jitter": 0.08,
+      "pitch_jitter": 0.05,
       "delay": 0
     }
   ]

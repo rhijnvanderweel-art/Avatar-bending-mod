@@ -1,0 +1,96 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow at rest (loop): side-on, the bow held low and forward with an arrow on the string and the right hand at the nock, breathing slowly.",
+  "length": 40,
+  "layer": "upper",
+  "blend_in": 4,
+  "blend_out": 4,
+  "loop": true,
+  "attach_arms": true,
+  "aim_arms": true,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          40,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0.0,
+          43,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          0.0,
+          40,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -72,
+          -34,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -74,
+          -38,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          -72,
+          -34,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -64,
+          -66,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -66,
+          -67,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          -64,
+          -66,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

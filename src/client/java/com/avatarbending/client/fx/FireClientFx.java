@@ -11,7 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.ability.fire.FireBow;
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.render.FireBowVisuals;
 import com.avatarbending.client.render.FireModels;
 import com.avatarbending.client.render.FireVisualsRenderer;
 import com.avatarbending.client.sound.ClientSounds;
@@ -24,7 +26,7 @@ import com.avatarbending.registry.ModParticles;
 /**
  * Fire and lightning particles and loop sounds on the client (the 3D flames are drawn by the renderers in
  * {@code client.render}). Like the air effects, everything comes from synced state that every client sees: benders'
- * public visual flags (Flame Stream, Inferno Blast, Flame Guard, Fire Daggers, the Fire Slam fireball, a charging
+ * public visual flags (Flame Stream, Inferno Blast, Flame Guard, Fire Daggers, the Fire Bow, the Fire Slam fireball, a charging
  * Lightning Strike, an open Redirect), fire projectiles, and server bursts. Blue-fire benders get the blue palette.
  */
 public final class FireClientFx {
@@ -55,6 +57,25 @@ public final class FireClientFx {
 			}
 		});
 		FxPlayer.register("fire.dagger_swing", FireClientFx::daggerSwing);
+		// Fire Bow (decision 121): the shot, where it stopped, the bow forming and being put away
+		FxPlayer.register("fire.bow_beam", FireClientFx::bowBeam);
+		FxPlayer.register("fire.bow_impact", FireClientFx::bowImpact);
+		FxPlayer.register("fire.bow_form", (level, fx, q) -> {
+			boolean blue = FireModels.isBlue(fx.color());
+			Vec3 c = new Vec3(fx.x(), fx.y() + 1.2, fx.z());
+			for (int k = 0; k < Math.max(6, (int) (16 * q)); k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2;
+				Vec3 p = c.add(Math.cos(a) * 0.7, rnd(0.6), Math.sin(a) * 0.7);
+				spawn(level, k % 3 == 0 ? ember(blue) : flame(blue), p.x, p.y, p.z, (c.x - p.x) * 0.12, 0.02, (c.z - p.z) * 0.12);
+			}
+		});
+		FxPlayer.register("fire.bow_off", (level, fx, q) -> {
+			boolean blue = FireModels.isBlue(fx.color());
+			for (int k = 0; k < Math.max(5, (int) (14 * q)); k++) {
+				spawn(level, k % 3 == 0 ? ModParticles.SMOKE : spark(blue), fx.x() + rnd(0.5), fx.y() + 1.0 + rnd(0.5), fx.z() + rnd(0.5),
+						rnd(0.12), 0.05 + RANDOM.nextDouble() * 0.06, rnd(0.12));
+			}
+		});
 		FxPlayer.register("lightning.bolt", FireClientFx::bolt);
 		FxPlayer.register("lightning.redirect", (level, fx, q) -> {
 			boolean blue = isBlueLightning(fx.color());
@@ -91,10 +112,12 @@ public final class FireClientFx {
 			for (Entity e : level.entitiesForRendering()) {
 				if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 				PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
+				if (pub != null) FireBowVisuals.track(le, pub);
 				if (pub == null || pub.visuals().isEmpty()) continue;
 				benderVisuals(level, le, pub, q, wanted);
 			}
 		}
+		if (level != null && level.getGameTime() % 20 == 0) FireBowVisuals.prune(level);
 		for (String key : liveLoops) {
 			if (!wanted.contains(key)) ClientSounds.stopLoop(key);
 		}
@@ -120,6 +143,27 @@ public final class FireClientFx {
 				double a = RANDOM.nextDouble() * Math.PI * 2;
 				Vec3 p = c.add(perp(e.getLookAngle(), a).scale(0.75));
 				spawn(level, flame(blue), p.x, p.y, p.z, rnd(0.02), 0.03, rnd(0.02));
+			}
+		}
+		int bow = pub.visual(FireBowVisuals.ID);
+		if (bow != 0) {
+			// embers drift off the bow; while a new arrow forms, flames spiral into the right palm
+			if (RANDOM.nextFloat() < 0.6f * q) {
+				Vec3 h = hand(e, -1);
+				spawn(level, RANDOM.nextFloat() < 0.5f ? ember(blue) : flame(blue), h.x + rnd(0.1), h.y + rnd(0.6), h.z + rnd(0.1), 0, 0.02, 0);
+			}
+			if (bow == FireBow.RELOADING) {
+				Vec3 palm = hand(e, 1).add(0, -0.3, 0);
+				for (int k = 0; k < Math.max(1, (int) (3 * q)); k++) {
+					double a = RANDOM.nextDouble() * Math.PI * 2;
+					Vec3 p = palm.add(Math.cos(a) * 0.45, rnd(0.25), Math.sin(a) * 0.45);
+					Vec3 in = palm.subtract(p).scale(0.16);
+					spawn(level, k % 2 == 0 ? flame(blue) : ember(blue), p.x, p.y, p.z, in.x - in.z * 0.6, in.y + 0.01, in.z + in.x * 0.6);
+				}
+			}
+			if (bow == FireBow.DRAWING && RANDOM.nextFloat() < 0.5f * q) {
+				Vec3 h = hand(e, 1);
+				spawn(level, spark(blue), h.x + rnd(0.1), h.y + rnd(0.1), h.z + rnd(0.1), rnd(0.02), 0.03, rnd(0.02));
 			}
 		}
 		if (pub.visual("fire.fire_daggers") != 0) {
@@ -205,15 +249,6 @@ public final class FireClientFx {
 					Vec3 pos = p.position().add(side.scale(t * half)).add(dir.scale(-(1 - t * t) * 0.3));
 					spawn(level, k % 4 == 0 ? ember(blue) : flame(blue), pos.x, pos.y, pos.z, back.x, back.y + 0.02, back.z);
 				}
-			}
-			case FireProjectile.RISING -> {
-				double h = p.size();
-				for (int k = 0; k < Math.max(3, (int) (10 * q)); k++) {
-					double y = RANDOM.nextDouble() * h;
-					spawn(level, k % 4 == 0 ? ember(blue) : flame(blue), p.getX() + rnd(0.2), p.getY() + y, p.getZ() + rnd(0.2),
-							back.x, 0.03, back.z);
-				}
-				if (RANDOM.nextFloat() < 0.4f * q) spawn(level, ModParticles.SMOKE, p.getX(), p.getY() + 0.2, p.getZ(), 0, 0.02, 0);
 			}
 			default -> {
 				double r = p.size() * (p.kind() == FireProjectile.SLAM ? 0.7 : 0.5);
@@ -307,6 +342,40 @@ public final class FireClientFx {
 			spawn(level, spark(blue), p.x, p.y, p.z, rnd(0.1), rnd(0.1), rnd(0.1));
 		}
 		spawn(level, ModParticles.SMOKE, end.x, end.y, end.z, 0, 0.03, 0);
+	}
+
+	/** The Fire Bow's shot: the beam (drawn by FireBowVisuals), flames and embers along it, sparks off the bow. */
+	private static void bowBeam(ClientLevel level, Payloads.Fx fx, float q) {
+		boolean blue = FireModels.isBlue(fx.color());
+		Vec3 from = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 span = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		FireBowVisuals.beam(from, span, fx.scale(), blue);
+		double len = span.length();
+		if (len < 1e-3) return;
+		Vec3 dir = span.scale(1 / len);
+		int n = (int) Math.max(4, len * 1.4 * q);
+		for (int k = 0; k < n; k++) {
+			Vec3 p = from.add(span.scale(RANDOM.nextDouble()));
+			spawn(level, k % 3 == 0 ? ember(blue) : flame(blue), p.x + rnd(0.1), p.y + rnd(0.1), p.z + rnd(0.1), rnd(0.012),
+					0.015 + RANDOM.nextDouble() * 0.03, rnd(0.012));
+		}
+		for (int k = 0; k < Math.max(4, (int) (10 * q)); k++) {
+			spawn(level, spark(blue), from.x, from.y, from.z, dir.x * 0.35 + rnd(0.12), dir.y * 0.35 + rnd(0.12), dir.z * 0.35 + rnd(0.12));
+		}
+	}
+
+	/** Where the beam met a block: a splash of sparks and flame thrown back off the surface, and smoke. */
+	private static void bowImpact(ClientLevel level, Payloads.Fx fx, float q) {
+		boolean blue = FireModels.isBlue(fx.color());
+		Vec3 back = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		int n = Math.max(6, (int) (20 * q * fx.scale()));
+		for (int k = 0; k < n; k++) {
+			Vec3 v = back.scale(0.12 + RANDOM.nextDouble() * 0.2).add(rnd(0.18), rnd(0.18) + 0.05, rnd(0.18));
+			spawn(level, k % 3 == 0 ? spark(blue) : k % 3 == 1 ? flame(blue) : ember(blue), fx.x(), fx.y(), fx.z(), v.x, v.y, v.z);
+		}
+		for (int k = 0; k < Math.max(2, (int) (5 * q)); k++) {
+			spawn(level, ModParticles.SMOKE, fx.x() + rnd(0.3), fx.y() + rnd(0.3), fx.z() + rnd(0.3), back.x * 0.03, 0.05, back.z * 0.03);
+		}
 	}
 
 	// ================================================================== helpers

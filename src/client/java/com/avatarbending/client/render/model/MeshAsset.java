@@ -25,6 +25,8 @@ import com.avatarbending.AvatarBending;
  */
 public final class MeshAsset {
 	private static final Map<Identifier, MeshAsset> CACHE = new HashMap<>();
+	/** A triangle sent as a quad: its last corner twice. */
+	private static final int[] QUAD_CORNERS = {0, 1, 2, 2};
 
 	public final int frames;
 	public final int vertices;
@@ -121,6 +123,38 @@ public final class MeshAsset {
 			vertex(p, buffer, tris[i + 1], du, dv, tr, tg, tb, alpha, light);
 			vertex(p, buffer, tris[i + 2], du, dv, tr, tg, tb, alpha, light);
 			vertex(p, buffer, tris[i + 2], du, dv, tr, tg, tb, alpha, light);
+		}
+	}
+
+	/**
+	 * Draws a looping animation (decision 121: the Fire Bow's flames): {@code frame} wraps round, and the last frame
+	 * blends into the first. With {@code premultiply} each vertex's colour is also scaled by its alpha, for additive
+	 * render types that ignore alpha (a tongue of flame that fades out to its tip then also fades in the glow).
+	 */
+	public void submitLoop(PoseStack.Pose p, VertexConsumer buffer, float frame, float du, float dv, int tint, float alpha, int light,
+			boolean premultiply) {
+		float f = ((frame % frames) + frames) % frames;
+		int a = (int) f, b = (a + 1) % frames;
+		float t = f - a;
+		int baseA = a * vertices * 3, baseB = b * vertices * 3;
+		for (int i = 0; i < vertices; i++) {
+			int ka = baseA + i * 3, kb = baseB + i * 3, s = i * 6;
+			for (int c = 0; c < 3; c++) {
+				scratch[s + c] = (pos[ka + c] + (pos[kb + c] - pos[ka + c]) * t) / 8192f;
+				scratch[s + 3 + c] = (nrm[ka + c] + (nrm[kb + c] - nrm[ka + c]) * t) / 127f;
+			}
+		}
+		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb = (tint & 0xFF) / 255f;
+		for (int i = 0; i < tris.length; i += 3) {
+			for (int k : QUAD_CORNERS) {
+				int v = tris[i + k];
+				if (!premultiply) {
+					vertex(p, buffer, v, du, dv, tr, tg, tb, alpha, light);
+					continue;
+				}
+				float va = ((color[v] >>> 24) & 0xFF) / 255f * alpha;
+				vertex(p, buffer, v, du, dv, tr * va, tg * va, tb * va, alpha, light);
+			}
 		}
 	}
 

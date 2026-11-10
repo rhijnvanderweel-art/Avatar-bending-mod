@@ -41,6 +41,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 	public NpcRenderer(EntityRendererProvider.Context context, boolean slim) {
 		super(context, new HumanoidModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER)), 0.5f);
 		addLayer(new DaggerLayer<>(this));
+		addLayer(new FireBowLayer<>(this));
 		addLayer(new EarthLayers<>(this));
 		addLayer(new WaterLayers<>(this));
 		addLayer(new BlessingLayer(this));

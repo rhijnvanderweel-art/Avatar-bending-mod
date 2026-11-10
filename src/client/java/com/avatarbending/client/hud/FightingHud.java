@@ -215,6 +215,19 @@ public final class FightingHud {
 				g.fill(cx + 2, y0 + 17, cx + 2 + Math.round(16 * f), y0 + 19, color);
 			}
 		}
+		// Fire Bow (decision 121): the draw's charge while drawing, the next arrow forming while reloading
+		if (main == Abilities.FIRE_BOW && pub.visual(main.id()) != 0 && Minecraft.getInstance().player != null) {
+			var bow = com.avatarbending.client.render.FireBowVisuals.sample(Minecraft.getInstance().player, pub, pt);
+			boolean drawing = bow != null && bow.phase() == com.avatarbending.ability.fire.FireBow.DRAWING;
+			boolean reloading = bow != null && bow.phase() == com.avatarbending.ability.fire.FireBow.RELOADING;
+			if (drawing || reloading) {
+				float f = drawing ? com.avatarbending.client.render.FireBowVisuals.charge(bow) : com.avatarbending.client.render.FireBowVisuals.reload(bow);
+				Ui.sprite(g, Sprites.CHARGE_FRAME, cx + 1, y0 + 16, 18, 4);
+				int color = drawing ? (f >= 1f ? Ui.lerp(Ui.opaque(accent), Ui.WHITE, Ui.pulse(300)) : Ui.opaque(Ui.shade(accent, 0.25f)))
+						: Ui.opaque(Ui.shade(accent, -0.35f));
+				g.fill(cx + 2, y0 + 17, cx + 2 + Math.round(16 * f), y0 + 19, color);
+			}
+		}
 	}
 
 	/**

@@ -174,6 +174,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
 				helper.register(new DaggerLayer<>(avatar));
+				helper.register(new com.avatarbending.client.render.FireBowLayer<>(avatar));
 				helper.register(new EarthLayers<>(avatar));
 				helper.register(new WaterLayers<>(avatar));
 				helper.register(new AvatarEyesLayer<>(avatar));

@@ -124,8 +124,10 @@ ABILITIES = [
      "sets wood alight."),
     ("fire.flame_guard", "Flame Guard", "Time it right and any attack that hits you (bending, arrows, blades, even "
      "a mace) is blocked completely and the attacker takes the damage instead. Lightning cannot be blocked this way."),
-    ("fire.rising_slash", "Rising Slash", "Slash upwards to send a tall, slightly crooked wall of fire that carves a "
-     "clean cut into the terrain and sets things alight. Short cooldown."),
+    ("fire.fire_bow", "Fire Bow", "Toggle to pull a bow of living fire out of a flame, an arrow already on the "
+     "string. Hold right click to draw (longer draws hit harder and reach farther), let go to loose a thin, straight "
+     "beam of fire that runs through every creature in its way and sets them alight, but stops at blocks and never "
+     "lights them. A new arrow takes about four seconds to form. Sneak + right click puts the bow away."),
     ("fire.fire_slam", "Fire Slam", "Gather a fireball and slam it down: it explodes where it hits the ground or "
      "someone, breaking and burning blocks."),
     ("fire.fire_daggers", "Fire Daggers", "Toggle to form a blade of fire in each hand. Left click to strike in a "

@@ -1,0 +1,129 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow release: the string slips, the beam leaves on 'release'; the right hand flies back and out, the bow arm kicks up with the recoil, then both settle and the right hand drops towards the hip for the next arrow ('recover').",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "attach_arms": true,
+  "aim_arms": true,
+  "events": {
+    "release": 1,
+    "recover": 12
+  },
+  "cues": {
+    "release": "fire.bow_release"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          68,
+          0
+        ]
+      },
+      {
+        "t": 1,
+        "rot": [
+          0.0,
+          74,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 4,
+        "rot": [
+          0.0,
+          66,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0.0,
+          42,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          -67,
+          0
+        ]
+      },
+      {
+        "t": 1,
+        "rot": [
+          -97,
+          -74,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -88,
+          -64,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -76,
+          -37,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -88,
+          -90,
+          0
+        ]
+      },
+      {
+        "t": 1,
+        "rot": [
+          -96,
+          -122,
+          -10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -74,
+          -110,
+          -6
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -22,
+          -48,
+          -8
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

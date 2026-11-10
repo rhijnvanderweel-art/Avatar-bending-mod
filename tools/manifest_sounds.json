@@ -462,6 +462,60 @@
   "seconds": 0.23
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_draw.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the string of fire is drawn back, a tightening hiss that climbs and a low strain under it",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_fizzle.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: too tired to loose the arrow, it sputters on the string",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_form.ogg",
+  "category": "Fire",
+  "description": "Fire Bow (decision 121): a flame catches in the hand and is pulled out into a bow, a rising roar with a hiss along the limbs",
+  "seconds": 1.37
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_full.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: full draw, the arrow's flame flares and hums at its highest",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_hit.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle",
+  "seconds": 0.72
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_nock.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the new arrow is set on the string, a bright flick of flame and a click",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_off.ogg",
+  "category": "Fire",
+  "description": "Fire Bow put away: the bow scatters into sparks and gutters out",
+  "seconds": 0.73
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the string snaps and the beam tears away, a sharp crack, a searing streak and a booming tail",
+  "seconds": 1.72
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_reload.ogg",
+  "category": "Fire",
+  "description": "Fire Bow reload: fire gathers in the palm and is kneaded into an arrow, a swelling, crackling breath",
+  "seconds": 2.9
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg",
   "category": "Fire",
   "description": "Fire dagger swing: short flaming swish",
@@ -544,12 +598,6 @@
   "category": "Fire",
   "description": "Fire in flight: fluttering flame (loops, follows the projectile)",
   "seconds": 1.05
- },
- {
-  "path": "src/main/resources/assets/avatarbending/sounds/fire/rising_slash.ogg",
-  "category": "Fire",
-  "description": "Rising Slash: tearing upward whoosh of fire",
-  "seconds": 0.57
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/fire/slam_gather.ogg",

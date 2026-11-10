@@ -1,0 +1,128 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow nock: the right hand lifts the new arrow from the stomach to the string and sets it ('nock').",
+  "length": 8,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "attach_arms": true,
+  "aim_arms": true,
+  "events": {
+    "nock": 6
+  },
+  "cues": {
+    "nock": "fire.bow_nock"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          35,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          0.0,
+          38,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          0.0,
+          40,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0.0,
+          40,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -72,
+          -29,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -72,
+          -32,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -72,
+          -34,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -72,
+          -34,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -44,
+          -65,
+          2
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -60,
+          -58,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -66,
+          -67,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -64,
+          -66,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

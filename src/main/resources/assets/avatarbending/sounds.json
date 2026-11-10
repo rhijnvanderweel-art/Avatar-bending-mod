@@ -845,14 +845,85 @@
     ],
     "subtitle": "subtitles.avatarbending.fire.guard_block"
   },
-  "fire.rising_slash": {
+  "fire.bow_form": {
     "sounds": [
       {
-        "name": "avatarbending:fire/rising_slash",
-        "volume": 0.85
+        "name": "avatarbending:fire/bow_form",
+        "volume": 0.9
       }
     ],
-    "subtitle": "subtitles.avatarbending.fire.rising_slash"
+    "subtitle": "subtitles.avatarbending.fire.bow_form"
+  },
+  "fire.bow_draw": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_draw",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_draw"
+  },
+  "fire.bow_full": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_full",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_full"
+  },
+  "fire.bow_release": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_release"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_release"
+  },
+  "fire.bow_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_hit",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_hit"
+  },
+  "fire.bow_reload": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_reload",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_reload"
+  },
+  "fire.bow_nock": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_nock",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_nock"
+  },
+  "fire.bow_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_off"
+  },
+  "fire.bow_fizzle": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_fizzle",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_fizzle"
   },
   "fire.slam_gather": {
     "sounds": [

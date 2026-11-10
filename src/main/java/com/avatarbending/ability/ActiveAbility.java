@@ -112,6 +112,14 @@ public abstract class ActiveAbility {
 		return false;
 	}
 
+	/**
+	 * Toggles that take a held right click (Fire Bow draws its string while it is down): how long the gameplay test and
+	 * animtest hold it before letting go. 0: a press is a click.
+	 */
+	public int pressHoldTicks() {
+		return 0;
+	}
+
 	// ------------------------------------------------------------------ helpers
 
 	public AbilityDef def() {
