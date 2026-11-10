@@ -20,7 +20,6 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.config.BendingConfig;
-import com.avatarbending.item.WindStaffItem;
 import com.avatarbending.registry.ModAttachments;
 
 /**
@@ -79,7 +78,7 @@ public final class BenderVisualsRenderer {
 			if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 			PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
 			// a glider that closed unfolds again next time (decision 121)
-			if (pub == null || pub.visual(WindStaffItem.GLIDE_VISUAL) == 0 || !le.isFallFlying()) GliderVisuals.closed(le);
+			GliderVisuals.update(le, pub);
 			if (pub == null || (pub.visuals().isEmpty() && !pub.avatarState())) continue;
 			boolean self = firstPerson && e == viewer;
 			Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
@@ -94,7 +93,6 @@ public final class BenderVisualsRenderer {
 			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			AvatarVisuals.bender(pose, collector, le, pub, cam, pt, self);
-			if (pub.visual(WindStaffItem.GLIDE_VISUAL) != 0 && le.isFallFlying()) GliderVisuals.render(pose, collector, le, cam, pt);
 		}
 		double now = level.getGameTime() + (double) pt;
 		shockwaves(pose, collector, now, cam);

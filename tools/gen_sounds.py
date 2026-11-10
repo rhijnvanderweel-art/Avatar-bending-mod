@@ -485,16 +485,19 @@ def fire_bow_full():
     return s.fade(s.reverb(s.mix((flare, 1.0, 0), (hum, 1.0, 0), (ring, 1.0, 0)), wet=0.25, tail=0.3))
 
 
-@sound("fire/bow_release", "Fire", "Fire Bow: the string snaps and the beam tears away, a sharp crack, a searing streak and a booming tail")
+@sound("fire/bow_release", "Fire", "Fire Bow: the string snaps and the beam tears away (decision 122: heavier): a sharp crack, a deep body blow with a sub drop, a searing streak and a long booming roar")
 def fire_bow_release():
-    dur = 1.1
-    snap = s.highpass(s.white(0.04), 2500) * s.env_exp(0.04, 0.0005, 0.008)
-    thump = s.lowpass(s.brown(0.4), 220, order=4) * s.env_exp(0.4, 0.001, 0.07)
-    streak = s.sweep_bandpass(s.white(0.7), 5200, 600, q=2.4) * s.env_exp(0.7, 0.002, 0.22)
-    sear = flame_bed(dur, 300, 2400, 140) * s.env_exp(dur, 0.004, 0.25) * 0.6
-    tail = s.lowpass(s.brown(dur), 120, order=4) * s.env_exp(dur, 0.01, 0.35) * 0.6
-    return s.fade(s.reverb(s.mix((snap, 1.0, 0), (thump, 1.0, 0), (streak, 0.9, 0.005), (sear, 0.8, 0.01), (tail, 0.8, 0.02)),
-                           wet=0.3, tail=0.6))
+    dur = 1.8
+    snap = s.highpass(s.white(0.05), 2200) * s.env_exp(0.05, 0.0005, 0.01) * 1.3
+    crack = s.bandpass(s.crackle(0.25, 400, 0.0015), 1500, 9000) * s.env_exp(0.25, 0.001, 0.04)
+    body = s.lowpass(s.brown(0.7), 260, order=4) * s.env_exp(0.7, 0.001, 0.12) * 1.6
+    sub = s.osc(1.1, 85, 32, "sine") * s.env_exp(1.1, 0.002, 0.35) * 1.2
+    streak = s.sweep_bandpass(s.white(0.9), 6500, 450, q=2.0) * s.env_exp(0.9, 0.002, 0.28)
+    roar = flame_bed(dur, 160, 2600, 160) * s.env_exp(dur, 0.006, 0.55) * 0.9
+    mix = s.mix((snap, 1.0, 0), (crack, 0.8, 0), (body, 1.0, 0), (sub, 1.0, 0), (streak, 0.9, 0.004), (roar, 0.9, 0.01))
+    # glued and pushed loud (a soft clip), in a big room
+    mix = np.tanh(mix * 2.2) / np.tanh(2.2)
+    return s.fade(s.reverb(mix, room=0.6, wet=0.3, tail=0.9))
 
 
 @sound("fire/bow_hit", "Fire", "Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle")

@@ -1,5 +1,9 @@
 package com.avatarbending.client.render;
 
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -20,8 +24,9 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
 
 /**
- * First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (the bow hand out to
- * the left of centre, the drawing hand coming in as the string is pulled; decision 121). Vanilla only draws the main hand and
+ * First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (decision 122: the left
+ * fist on the grip of a full-size bow pointing where it shoots, the right fist on the string, coming back to the jaw
+ * as it is drawn). Vanilla only draws the main hand and
  * swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has
  * its own first-person motion (straight punch, hook, uppercut, slash, thrust, block) timed by the same strike animation
  * the server plays, so the hit lands on the animation's "hit" frame. The arm itself is drawn by the player renderer
@@ -52,22 +57,18 @@ public final class CombatArms {
 			ItemStack stack, float inverseArmHeight, float partialTick) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer p = mc.player;
-		if (p == null || avatar == null || avatar.isInvisible || !stack.isEmpty() || !active(p)) return false;
+		if (p == null || avatar == null || avatar.isInvisible || !active(p)) return false;
 		HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? p.getMainArm() : p.getMainArm().getOpposite();
+		PublicBenderState pub = Benders.publicState(p);
+		// the Fire Bow takes both hands, whatever they hold (decision 122)
+		if (pub.visual(FireBowVisuals.ID) != 0) return bow(pose, collector, light, avatar, arm, partialTick, p, pub);
+		if (!stack.isEmpty()) return false;
 		float s = arm == HumanoidArm.RIGHT ? 1f : -1f;
 		float t = p.tickCount + partialTick;
 
 		// the guard: both fists up and a little in, a slow bob (the two arms out of step)
 		float[] o = {-0.10f, 0.06f + 0.015f * Mth.sin(t * 0.2f + s), 0f, 6f, 0f, 0f}; // dx, dy, dz, yaw, roll, pitch
 		PoseLayer.Playing strike = PoseLayer.playing(p, Channel.OVERLAY, partialTick);
-		PublicBenderState pub = Benders.publicState(p);
-		if (pub.visual(FireBowVisuals.ID) != 0) {
-			// Fire Bow (decision 121): the bow hand held out left of centre, the drawing hand coming in and back
-			FireBowVisuals.Sample bow = FireBowVisuals.sample(p, pub, partialTick);
-			if (arm == HumanoidArm.LEFT) add(o, 1f, -0.24f, 0.1f, -0.12f, 8f, 0f, -12f);
-			else if (bow != null) add(o, FireBowVisuals.pull(bow), -0.26f, -0.06f, 0.28f, 22f, 0f, 6f);
-			strike = null;
-		}
 		if (strike != null) {
 			Shape shape = shapeOf(strike.def().id);
 			HumanoidArm striking = armOf(strike.def().id);
@@ -95,6 +96,76 @@ public final class CombatArms {
 			drawing = false;
 		}
 		pose.popPose();
+		return true;
+	}
+
+	// ------------------------------------------------------------------ the Fire Bow (decision 122)
+
+	/**
+	 * Where things are in first person with the Fire Bow, in camera space (x right, y up, the camera looking down -z, in
+	 * blocks): the left fist on the grip, a little left of and below the crosshair; the bow at full size (its tips leave
+	 * the top and bottom of the picture, as big as others see it), canted a little, pointing where the shot goes; the
+	 * nock at rest, and drawn back under the eye. Each arm is placed so it reaches up from below the picture to its fist.
+	 */
+	private static final Vector3f FP_GRIP = new Vector3f(-0.13f, -0.17f, -0.80f);
+	private static final Vector3f FP_DRAWN = new Vector3f(-0.10f, -0.23f, -0.28f);
+	private static final Vector3f FP_LEFT_REACH = new Vector3f(0.32f, 0.82f, -0.48f).normalize();
+	private static final Vector3f FP_RIGHT_SHOULDER = new Vector3f(0.34f, -0.78f, -0.30f);
+	private static final float FP_SCALE = 0.95f, FP_CANT = 12f, ARM_REACH = 10f / 16f;
+
+	/** The bow's own frame in first person: at the grip, its forward the camera's forward, canted. */
+	private static Matrix4f bowFrame() {
+		return new Matrix4f().translation(FP_GRIP).rotateY((float) Math.PI).rotateZ((float) Math.toRadians(FP_CANT)).scale(FP_SCALE);
+	}
+
+	/** Both hands on the Fire Bow: the left on the grip (with the bow), the right on the string. */
+	private static boolean bow(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState avatar, HumanoidArm arm, float pt,
+			LocalPlayer p, PublicBenderState pub) {
+		FireBowVisuals.Sample s = FireBowVisuals.sample(p, pub, pt);
+		if (s == null) return false;
+		Matrix4f frame = bowFrame();
+		Vector3f rest = frame.transformPosition(new Vector3f(0f, 0f, FireBowVisuals.TIP_Z));
+		Vector3f fist, reach;
+		if (arm == HumanoidArm.LEFT) {
+			fist = new Vector3f(FP_GRIP);
+			reach = new Vector3f(FP_LEFT_REACH);
+		} else {
+			fist = new Vector3f(rest).lerp(FP_DRAWN, FireBowVisuals.pull(s));
+			reach = new Vector3f(fist).sub(FP_RIGHT_SHOULDER).normalize();
+		}
+		// the arm's pivot (its shoulder end) sits one arm's reach back from the fist, below the picture
+		Vector3f shoulder = new Vector3f(fist).sub(new Vector3f(reach).mul(ARM_REACH));
+		float side = arm == HumanoidArm.RIGHT ? -1f : 1f;
+		pose.pushPose();
+		pose.translate(shoulder.x, shoulder.y, shoulder.z);
+		pose.mulPose(new Matrix4f().rotation(new Quaternionf().rotationTo(0f, 1f, 0f, reach.x, reach.y, reach.z)));
+		// undo the arm's own pivot offset (5, 2, 0 pixels to its side), so the pivot lands on the shoulder point
+		pose.translate(-side * 5f / 16f, -2f / 16f, 0f);
+		Minecraft mc = Minecraft.getInstance();
+		AvatarRenderer<?> renderer = mc.getEntityRenderDispatcher().getRenderer(avatar);
+		Identifier skin = avatar.skin.body().texturePath();
+		drawing = true;
+		try {
+			if (arm == HumanoidArm.RIGHT) renderer.renderRightHand(pose, collector, light, skin, avatar.showRightSleeve);
+			else renderer.renderLeftHand(pose, collector, light, skin, avatar.showLeftSleeve);
+		} finally {
+			drawing = false;
+		}
+		pose.popPose();
+		if (arm == HumanoidArm.LEFT) {
+			pose.pushPose();
+			pose.mulPose(frame);
+			// the string comes back to where the drawing fist goes
+			Vector3f drawn = new Matrix4f(frame).invert().transformPosition(new Vector3f(FP_DRAWN));
+			FireBowVisuals.drawBow(pose, collector, s, drawn, 0f);
+			float forming = FireBowVisuals.arrowInHand(s);
+			if (forming > 0f) {
+				// the new arrow forms right on the string
+				pose.translate(0.03f, 0f, FireBowVisuals.TIP_Z);
+				FireBowVisuals.arrow(pose, collector, s, Math.min(1f, forming * 3f), forming, 0f);
+			}
+			pose.popPose();
+		}
 		return true;
 	}
 

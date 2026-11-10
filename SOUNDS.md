@@ -462,7 +462,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `fire.bow_form` | Fire Bow forms (decision 121) | `fire.bow_form` × 1, 1, +0; `fire.v_ignite` × 0.7, 0.8, +0; `fire.v_blaze` × 0.35, 1.2, +6 | implemented, not heard |
 | `fire.bow_draw` | Fire Bow: drawing the string | `fire.bow_draw` × 1, 1, +0; `fire.v_crackle` × 0.4, 1.1, +0 | implemented, not heard |
 | `fire.bow_full` | Fire Bow: full draw | `fire.bow_full` × 1, 1, +0; `fire.v_ignite` × 0.4, 1.4, +0 | implemented, not heard |
-| `fire.bow_release` | Fire Bow: the beam is loosed | `fire.bow_release` × 1, 1, +0; `fire.v_fireball` × 0.7, 1.15, +0; `fire.v_sweep` × 0.5, 0.7, +0; `impact.fire` × 0.5, 1.2, +1 | implemented, not heard |
+| `fire.bow_release` | Fire Bow: the beam is loosed (decision 122: heavier) | `fire.bow_release` × 1, 1, +0; `impact.fire` × 1, 0.9, +0; `fire.v_fireball` × 0.9, 0.85, +0; `fire.v_explode` × 0.45, 1.5, +0; `avatar.v_sonic` × 0.3, 1.7, +0; `fire.v_sweep` × 0.6, 0.6, +0 | implemented, not heard |
 | `fire.bow_hit` | Fire Bow: the beam strikes a wall | `fire.bow_hit` × 1, 1, +0; `fire.v_blaze_hit` × 0.4, 1.2, +0; `fire.v_fizz` × 0.3, 1, +2 | implemented, not heard |
 | `fire.bow_reload` | Fire Bow: a new arrow forms | `fire.bow_reload` × 1, 1, +0; `fire.v_fire` × 0.5, 1.1, +10; `fire.v_blaze` × 0.25, 1.3, +30 | implemented, not heard |
 | `fire.bow_nock` | Fire Bow: the arrow is set on the string | `fire.bow_nock` × 1, 1, +0; `fire.v_ignite` × 0.5, 1.5, +0 | implemented, not heard |

@@ -9,9 +9,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -30,21 +27,16 @@ import com.avatarbending.net.Payloads;
  * quick click asks the server for a boost, holding it fills a meter (drawn under the crosshair) and letting go asks for
  * the charged boost; the server checks the glide and both cooldowns and moves you. A firework in either hand still
  * works the vanilla way. Then the feel: the view banks into turns and widens with speed, a charged boost kicks it wider
- * and shakes it, and in third person the camera is a chase camera, trailing behind on a soft spring that pulls back the
- * faster you fly and swings round after you when you turn.
+ * and shakes it. Opening the glider in first person switches to vanilla's third person behind you, and closing it
+ * switches back, unless you picked another view in between (decision 122, replacing round 13's chase camera).
  */
 public final class GliderFlight {
-	/** The cinematic third-person camera this frame: where it is and where it looks. */
-	public record Chase(Vec3 pos, float yaw, float pitch) {
-	}
-
 	private static boolean down;
 	private static long downSince = -1;
 	private static boolean chargeCued;
 	private static float roll, rollO, fovAdd, fovAddO, kick, kickO;
-	private static boolean camActive;
-	private static float camYaw, camPitch, camDist;
-	private static long lastFrame;
+	/** Whether gliding switched the view to third person (and so switches it back when the glide ends). */
+	private static boolean autoThirdPerson, wasGliding;
 
 	private GliderFlight() {
 	}
@@ -81,6 +73,7 @@ public final class GliderFlight {
 		LocalPlayer p = mc.player;
 		boolean g = gliding(p);
 		ConfigTree.Section c = cfg();
+		camera(mc, g);
 		long now = mc.level == null ? 0 : mc.level.getGameTime();
 		boolean use = g && mc.gui.screen() == null && !rocketInHand(p) && mc.options.keyUse.isDown();
 		if (use && !down) {
@@ -114,6 +107,20 @@ public final class GliderFlight {
 		kick *= 0.9f;
 	}
 
+	/** Into vanilla third person when the glide starts in first person, and back when it ends. */
+	private static void camera(Minecraft mc, boolean g) {
+		if (g && !wasGliding && BendingConfig.local().b("client.gliderThirdPerson") && mc.options.getCameraType().isFirstPerson()) {
+			mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+			autoThirdPerson = true;
+		} else if (g && autoThirdPerson && mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) {
+			autoThirdPerson = false; // the player picked another view themselves: leave it be
+		} else if (!g && wasGliding && autoThirdPerson) {
+			if (mc.options.getCameraType() == CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.FIRST_PERSON);
+			autoThirdPerson = false;
+		}
+		wasGliding = g;
+	}
+
 	/** 0..1 while the charged boost's meter fills (right button held past a tap, the boost ready), else -1. */
 	public static float meter(float pt) {
 		Minecraft mc = Minecraft.getInstance();
@@ -133,51 +140,6 @@ public final class GliderFlight {
 	public static void applyView(PoseStack pose, float pt) {
 		float r = Mth.lerp(pt, rollO, roll);
 		if (Math.abs(r) > 0.01f) pose.rotateDegrees(Axis.ZP, r);
-	}
-
-	/** Third person behind the glider: the chase camera, or null to leave vanilla's. */
-	public static Chase chase(float pt) {
-		Minecraft mc = Minecraft.getInstance();
-		LocalPlayer p = mc.player;
-		if (!gliding(p) || mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK || mc.level == null) {
-			camActive = false;
-			return null;
-		}
-		ConfigTree.Section c = cfg();
-		long t = System.nanoTime();
-		float dt = camActive ? Math.min(0.1f, (t - lastFrame) / 1e9f) : 0f;
-		lastFrame = t;
-		float yaw = p.getViewYRot(pt), pitch = p.getViewXRot(pt);
-		Vec3 eye = p.getEyePosition(pt);
-		double speed = p.getDeltaMovement().length();
-		float want = (float) Math.min(c.d("cameraMaxDistance"), c.d("cameraDistance") + speed * c.d("cameraDistancePerSpeed"))
-				+ Mth.lerp(pt, kickO, kick) * 2f;
-		if (!camActive) {
-			camYaw = yaw;
-			camPitch = pitch;
-			camDist = want;
-			camActive = true;
-		}
-		// the camera swings round after the flyer on a soft spring, and eases in and out with speed
-		float lag = c.f("cameraLag");
-		float a = lag <= 0 ? 1f : 1f - (float) Math.exp(-dt / lag);
-		camYaw += Mth.wrapDegrees(yaw - camYaw) * a;
-		camPitch += (pitch - camPitch) * a;
-		camDist += (want - camDist) * (1f - (float) Math.exp(-dt * 2.5f));
-		Vec3 back = look(camYaw, camPitch);
-		Vec3 wanted = eye.subtract(back.scale(camDist)).add(0, 0.5 + camDist * 0.06, 0);
-		// never through a wall: stop short of it
-		HitResult hit = mc.level.clip(new ClipContext(eye, wanted, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, p));
-		Vec3 pos = hit.getType() == HitResult.Type.MISS ? wanted : hit.getLocation().add(back.scale(0.35));
-		// look at a point a little ahead of the flyer, so the flight fills the frame
-		Vec3 aim = eye.add(look(yaw, pitch).scale(3.0)).subtract(pos);
-		double len = Math.max(1e-4, aim.length());
-		return new Chase(pos, (float) Math.toDegrees(Math.atan2(-aim.x, aim.z)), (float) Math.toDegrees(-Math.asin(aim.y / len)));
-	}
-
-	private static Vec3 look(float yaw, float pitch) {
-		double y = Math.toRadians(yaw), x = Math.toRadians(pitch);
-		return new Vec3(-Math.sin(y) * Math.cos(x), -Math.sin(x), Math.cos(y) * Math.cos(x));
 	}
 
 	/** Under the crosshair while gliding: the charged boost's meter while it fills, and both boosts' cooldowns. */

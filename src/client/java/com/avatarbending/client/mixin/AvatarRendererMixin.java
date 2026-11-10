@@ -72,10 +72,6 @@ public abstract class AvatarRendererMixin {
 			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, pub.blueFire());
 		}
 		if (pub.visual("earth.stone_fists") != 0) EarthLayers.firstPersonFist(poseStack, collector, arm, arm == model.rightArm, light);
-		if (arm == model.leftArm && pub.visual(com.avatarbending.client.render.FireBowVisuals.ID) != 0) {
-			var bow = com.avatarbending.client.render.FireBowVisuals.sample(mc.player, pub, pt);
-			if (bow != null) com.avatarbending.client.render.FireBowLayer.firstPerson(poseStack, collector, arm, bow);
-		}
 		int whip = pub.visual("water.water_whip");
 		if (whip != 0 && (arm == model.rightArm || whip >= 2)) {
 			WaterLayers.firstPersonSleeve(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, light);

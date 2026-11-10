@@ -506,8 +506,8 @@
  {
   "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg",
   "category": "Fire",
-  "description": "Fire Bow: the string snaps and the beam tears away, a sharp crack, a searing streak and a booming tail",
-  "seconds": 1.72
+  "description": "Fire Bow: the string snaps and the beam tears away (decision 122: heavier): a sharp crack, a deep body blow with a sub drop, a searing streak and a long booming roar",
+  "seconds": 2.71
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_reload.ogg",

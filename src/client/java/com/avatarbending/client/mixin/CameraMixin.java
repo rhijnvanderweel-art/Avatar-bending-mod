@@ -22,8 +22,8 @@ import com.avatarbending.client.render.ClashRenderer;
  * The Avatar State's camera work (decisions 109, 113, 114): after vanilla placed the camera, a running cutscene moves
  * it along its Blender track (detaching it, so the player's body is drawn), rolls it and sets its field of view; while
  * the player flies a phoenix it sits on the bird with the player's own look; in a beam clash it shows the clash from
- * the side (decision 115); screen shakes jolt it. On the Air Scooter the view widens with speed. Gliding on the wind
- * staff in third person, a chase camera trails behind and the view widens with speed (decision 121).
+ * the side (decision 115); screen shakes jolt it. On the Air Scooter the view widens with speed, and so it does gliding
+ * on the wind staff (decision 121; the glide itself uses vanilla's third-person camera since decision 122).
  */
 @Mixin(Camera.class)
 public abstract class CameraMixin {
@@ -99,12 +99,6 @@ public abstract class CameraMixin {
 			setRotation((float) Math.toDegrees(Math.atan2(-d.x, d.z)), (float) Math.toDegrees(-Math.asin(d.y / len)));
 			setPosition(clash[0]);
 			detached = true;
-		}
-		// gliding on the wind staff in third person: the chase camera (decision 121)
-		var chase = scene == null && ride == null && clash == null ? com.avatarbending.client.air.GliderFlight.chase(partialTicks) : null;
-		if (chase != null) {
-			setRotation(chase.yaw(), chase.pitch());
-			setPosition(chase.pos());
 		}
 		float[] shake = Cinema.shake(position(), partialTicks);
 		if (shake != null) {
