@@ -780,6 +780,42 @@
   "seconds": 0.8
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_breath.ogg",
+  "category": "NPC",
+  "description": "Iroh's Dragon's Breath (decision 121): a long drawn breath, then a roaring sweep of fire",
+  "seconds": 3.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_frost.ogg",
+  "category": "NPC",
+  "description": "Hama's Ice Field (decision 121): frost creaking and crackling across the ground",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_grab.ogg",
+  "category": "NPC",
+  "description": "Hama's Blood Slam (decision 121): a heartbeat swelling under a strained, rising whine",
+  "seconds": 1.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_ring.ogg",
+  "category": "NPC",
+  "description": "Iroh's Ring of Fire (decision 121): a stamp, then fire bursting outwards all round",
+  "seconds": 2.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_slam.ogg",
+  "category": "NPC",
+  "description": "Hama's Blood Slam lands (decision 121): a body hitting the ground hard",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_whirlpool.ogg",
+  "category": "NPC",
+  "description": "Hama's Whirlpool (decision 121): water churning round and round, sucking inwards",
+  "seconds": 4.0
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/npc/hama_voice.ogg",
   "category": "NPC",
   "description": "Hama speaks: a dry, creaky murmur of an old woman, falling at the end",

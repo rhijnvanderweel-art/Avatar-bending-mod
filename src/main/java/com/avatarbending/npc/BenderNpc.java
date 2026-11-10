@@ -280,6 +280,18 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 
 	private net.minecraft.server.level.ServerBossEvent bossBar;
 	private boolean enraged;
+	/** Decision 121: their own telegraphed attacks, and how many players they last fought (their health scales). */
+	private BossMoves bossMoves;
+	private int lastParty;
+
+	/** True while a boss attack runs: the ordinary combat waits. */
+	public boolean bossBusy() {
+		return bossMoves != null && bossMoves.busy();
+	}
+
+	boolean enraged() {
+		return enraged;
+	}
 
 	/**
 	 * Hama and Iroh fight like bosses: a boss bar for the players near them while they fight, and below
@@ -295,6 +307,34 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		bossBar.setProgress(Math.max(0f, Math.min(1f, getHealth() / getMaxHealth())));
 		boolean fighting = getTarget() instanceof Player;
 		double r = c.d("barRange");
+		// decision 121: the more players fight them, the more health they have (the share they had is kept)
+		java.util.List<ServerPlayer> foes = new java.util.ArrayList<>();
+		if (fighting) {
+			for (ServerPlayer p : level.players()) {
+				if (p.isAlive() && !p.isSpectator() && !p.isCreative() && p.distanceToSqr(this) < r * r) foes.add(p);
+			}
+			int party = Math.max(1, foes.size());
+			if (party != lastParty) {
+				float share = getHealth() / getMaxHealth();
+				com.avatarbending.util.Attr.set(this, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH,
+						com.avatarbending.AvatarBending.id("boss_party"), c.d("healthPerExtraPlayer") * (party - 1),
+						net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+				setHealth(share * getMaxHealth());
+				lastParty = party;
+			}
+		}
+		if (bossMoves == null) {
+			bossMoves = new BossMoves(this);
+			// a boss saved before decision 121 keeps the health it was made with: give it its current base health
+			var maxHealth = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+			double base = BendingConfig.get().d("npc.characters." + variant.id() + ".health");
+			if (maxHealth != null && maxHealth.getBaseValue() != base) {
+				float share = getHealth() / getMaxHealth();
+				maxHealth.setBaseValue(base);
+				setHealth(share * getMaxHealth());
+			}
+		}
+		bossMoves.tick(level, foes, enraged);
 		for (ServerPlayer p : level.players()) {
 			boolean show = fighting && p.distanceToSqr(this) < r * r;
 			boolean shown = bossBar.getPlayers().contains(p);

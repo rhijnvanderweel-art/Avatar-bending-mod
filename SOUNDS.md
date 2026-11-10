@@ -339,6 +339,12 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:npc.hama.voice` | Hama says something (a chat line): a dry, low old woman's murmur | 0.9 | 1 ± 0.05 | synth `npc/hama_voice` | implemented, not heard |
 | `avatarbending:npc.iroh.voice` | Iroh says something (a chat line or dialogue): a warm low 'hm-hm' | 0.9 | 1 ± 0.05 | synth `npc/iroh_voice` | implemented, not heard |
 | `avatarbending:npc.boss_enrage` | Hama or Iroh gets a second wind halfway through the fight | 0.9 | 1 ± 0.05 | vanilla `mob/warden/sonic_charge1`, vanilla `mob/warden/sonic_charge2` | implemented, not heard |
+| `avatarbending:npc.boss_breath` | Iroh draws breath for Dragon's Breath, then roars fire (decision 121) | 1 | 1 ± 0.05 | synth `npc/boss_breath` | implemented, not heard |
+| `avatarbending:npc.boss_ring` | Iroh's Ring of Fire bursts out (decision 121) | 1 | 1 ± 0.05 | synth `npc/boss_ring` | implemented, not heard |
+| `avatarbending:npc.boss_grab` | Hama reaches for her victims' blood (decision 121) | 1 | 1 ± 0.05 | synth `npc/boss_grab` | implemented, not heard |
+| `avatarbending:npc.boss_slam` | A bloodbent victim is slammed down (decision 121) | 1 | 1 ± 0.05 | synth `npc/boss_slam` | implemented, not heard |
+| `avatarbending:npc.boss_frost` | Frost spreads under Hama's foes before the ice erupts (decision 121) | 1 | 1 ± 0.05 | synth `npc/boss_frost` | implemented, not heard |
+| `avatarbending:npc.boss_whirlpool` | Hama's whirlpool churns round her (decision 121) | 1 | 1 ± 0.05 | synth `npc/boss_whirlpool` | implemented, not heard |
 | `avatarbending:npc.air_nomad.voice` | An Air Nomad says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |
 | `avatarbending:npc.kyoshi_warrior.voice` | A Kyoshi Warrior says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |
 | `avatarbending:npc.tribe.voice` | A Water Tribe bender says something (a chat line) | 0.8 | 1 ± 0.05 | synth `npc/tribe_voice` | implemented, not heard |

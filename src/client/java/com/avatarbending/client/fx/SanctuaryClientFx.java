@@ -44,6 +44,85 @@ public final class SanctuaryClientFx {
 		FxPlayer.register("spirit.avatar_appear", (level, fx, q) -> glow(level, fx, q, true));
 		FxPlayer.register("spirit.avatar_fade", (level, fx, q) -> glow(level, fx, q, false));
 		FxPlayer.register("npc.boss_enrage", SanctuaryClientFx::enrage);
+		// decision 121: the bosses' own attacks and the marks that warn of them
+		FxPlayer.register("npc.boss_mark", SanctuaryClientFx::bossMark);
+		FxPlayer.register("npc.boss_ring", SanctuaryClientFx::bossRing);
+		FxPlayer.register("npc.boss_glow", (level, fx, q) -> {
+			for (int k = 0; k < Math.max(3, (int) (8 * q)); k++) {
+				AirClientFx.spawn(level, ModParticles.FLAME, fx.x() + r1(0.5), fx.y() - 0.3 + r1(0.3), fx.z() + r1(0.5), r1(0.03), 0.04, r1(0.03));
+			}
+		});
+		FxPlayer.register("npc.boss_breath", SanctuaryClientFx::bossBreath);
+		FxPlayer.register("npc.boss_ice", SanctuaryClientFx::bossIce);
+		FxPlayer.register("npc.boss_whirlpool", SanctuaryClientFx::bossWhirlpool);
+	}
+
+	/** Particles for a boss attack's colour: fire, lightning, blood or ice/water. */
+	private static net.minecraft.core.particles.ParticleOptions bossParticle(int rgb) {
+		return switch (rgb & 0xFFFFFF) {
+			case 0xFF7A1E -> ModParticles.FLAME;
+			case 0xB8D8FF -> ModParticles.SPARK_BLUE;
+			case 0x8A1A3A -> ModParticles.BLOOD_MOTE;
+			default -> ModParticles.SPRAY;
+		};
+	}
+
+	/** A warning circle on the ground where a boss attack will land. */
+	private static void bossMark(ClientLevel level, Payloads.Fx fx, float q) {
+		float r = Math.max(0.6f, fx.scale());
+		int n = Math.max(10, (int) (r * 10 * q));
+		var particle = bossParticle(fx.color());
+		for (int k = 0; k < n; k++) {
+			double a = k / (double) n * Math.PI * 2 + RANDOM.nextDouble() * 0.2;
+			AirClientFx.spawn(level, particle, fx.x() + Math.cos(a) * r, fx.y() + 0.15, fx.z() + Math.sin(a) * r, 0, 0.02, 0);
+		}
+	}
+
+	/** A ring bursting outwards along the ground (Iroh's Ring of Fire, Hama's slam). */
+	private static void bossRing(ClientLevel level, Payloads.Fx fx, float q) {
+		float r = Math.max(0.5f, fx.scale());
+		int n = Math.max(12, (int) (r * 9 * q));
+		var particle = bossParticle(fx.color());
+		for (int k = 0; k < n; k++) {
+			double a = k / (double) n * Math.PI * 2;
+			double x = fx.x() + Math.cos(a) * r, z = fx.z() + Math.sin(a) * r;
+			AirClientFx.spawn(level, particle, x, fx.y() + RANDOM.nextDouble() * 0.8, z, Math.cos(a) * 0.12, 0.08, Math.sin(a) * 0.12);
+			if (k % 4 == 0) AirClientFx.spawn(level, ModParticles.SMOKE, x, fx.y() + 0.3, z, Math.cos(a) * 0.05, 0.04, Math.sin(a) * 0.05);
+		}
+	}
+
+	/** Iroh's Dragon's Breath: a roaring cone of flame. */
+	private static void bossBreath(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 from = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz()).normalize();
+		double range = fx.scale();
+		for (int k = 0; k < Math.max(6, (int) (22 * q)); k++) {
+			double s = 0.4 + RANDOM.nextDouble() * 0.6;
+			Vec3 v = dir.scale(range * 0.06 * s).add(r1(0.12), r1(0.12), r1(0.12));
+			AirClientFx.spawn(level, k % 5 == 0 ? ModParticles.EMBER : ModParticles.FLAME, from.x, from.y, from.z, v.x, v.y, v.z);
+		}
+		if (RANDOM.nextFloat() < 0.4f * q) AirClientFx.spawn(level, ModParticles.SMOKE, from.x, from.y, from.z, dir.x * 0.3, 0.05, dir.z * 0.3);
+	}
+
+	/** Hama's Ice Field erupting: shards and spray burst up out of the frost. */
+	private static void bossIce(ClientLevel level, Payloads.Fx fx, float q) {
+		float r = Math.max(1f, fx.scale());
+		for (int k = 0; k < Math.max(10, (int) (34 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2, d = RANDOM.nextDouble() * r;
+			AirClientFx.spawn(level, k % 3 == 0 ? ModParticles.SPRAY : ModParticles.ICE_SHARD, fx.x() + Math.cos(a) * d, fx.y() + 0.1,
+					fx.z() + Math.sin(a) * d, r1(0.08), 0.35 + RANDOM.nextDouble() * 0.3, r1(0.08));
+		}
+	}
+
+	/** Hama's Whirlpool: water circling round her and drawing inwards. */
+	private static void bossWhirlpool(ClientLevel level, Payloads.Fx fx, float q) {
+		float r = Math.max(2f, fx.scale());
+		for (int k = 0; k < Math.max(8, (int) (26 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2, d = 1 + RANDOM.nextDouble() * (r - 1);
+			double x = fx.x() + Math.cos(a) * d, z = fx.z() + Math.sin(a) * d;
+			double vx = -Math.sin(a) * 0.35 - Math.cos(a) * 0.08, vz = Math.cos(a) * 0.35 - Math.sin(a) * 0.08;
+			AirClientFx.spawn(level, k % 3 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, x, fx.y() + RANDOM.nextDouble() * 0.6, z, vx, 0.02, vz);
+		}
 	}
 
 	/** Hama or Iroh gets a second wind: a ring of sparks and smoke bursting out round them. */

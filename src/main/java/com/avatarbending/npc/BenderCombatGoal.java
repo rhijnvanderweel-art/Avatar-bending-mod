@@ -122,6 +122,11 @@ public class BenderCombatGoal extends Goal {
 		targetVelocity = lastTargetPos == null ? Vec3.ZERO : pos.subtract(lastTargetPos);
 		lastTargetPos = pos;
 		npc.getLookControl().setLookAt(target, 30f, 30f);
+		// a boss attack of Hama's or Iroh's runs: it does the fighting for now (decision 121)
+		if (npc.bossBusy()) {
+			npc.getNavigation().stop();
+			return;
+		}
 
 		if (current != null) runCurrent(target, d, see);
 		if (toggle != null) runToggle(target, d, see);

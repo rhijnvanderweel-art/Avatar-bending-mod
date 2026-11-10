@@ -2914,6 +2914,54 @@
     ],
     "subtitle": "subtitles.avatarbending.npc.boss_enrage"
   },
+  "npc.boss_breath": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_breath"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_breath"
+  },
+  "npc.boss_ring": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_ring"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_ring"
+  },
+  "npc.boss_grab": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_grab"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_grab"
+  },
+  "npc.boss_slam": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_slam"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_slam"
+  },
+  "npc.boss_frost": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_frost"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_frost"
+  },
+  "npc.boss_whirlpool": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_whirlpool"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_whirlpool"
+  },
   "npc.air_nomad.voice": {
     "sounds": [
       {

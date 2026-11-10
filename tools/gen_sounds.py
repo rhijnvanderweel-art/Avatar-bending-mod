@@ -1328,6 +1328,54 @@ def water_debris_hit():
     return s.fade(s.mix((thud, 1.0, 0), (knock, 0.8, 0)))
 
 
+@sound("npc/boss_breath", "NPC", "Iroh's Dragon's Breath (decision 121): a long drawn breath, then a roaring sweep of fire")
+def npc_boss_breath():
+    dur = 3.2
+    breath = whoosh(0.8, 300, 1400, q=1.3, peak=0.9) * 0.7
+    roar = flame_bed(2.4, 120, 1300, 90) * s.env_swell(2.4, 0.2, 1.2)
+    return s.fade(s.reverb(s.mix((breath, 1.0, 0), (roar, 1.0, 0.75)), wet=0.25, tail=0.5))[: int(dur * s.SR)]
+
+
+@sound("npc/boss_ring", "NPC", "Iroh's Ring of Fire (decision 121): a stamp, then fire bursting outwards all round")
+def npc_boss_ring():
+    stamp = s.lowpass(s.brown(0.4), 200, order=4) * s.env_exp(0.4, 0.001, 0.08)
+    burst = flame_bed(1.2, 200, 1800, 120) * s.env_exp(1.2, 0.005, 0.3)
+    sweep = whoosh(0.9, 600, 2600, q=1.8, peak=0.1) * 0.6
+    return s.fade(s.reverb(s.mix((stamp, 1.0, 0), (burst, 0.9, 0.35), (sweep, 0.8, 0.35)), wet=0.3, tail=0.5))
+
+
+@sound("npc/boss_grab", "NPC", "Hama's Blood Slam (decision 121): a heartbeat swelling under a strained, rising whine")
+def npc_boss_grab():
+    dur = 1.4
+    beat = lambda: s.lowpass(s.osc(0.3, 60, 40, "sine"), 200) * s.env_exp(0.3, 0.003, 0.08)
+    whine = s.osc(dur, 220, 520, "saw") * s.env_swell(dur, 0.9, 1.6) * 0.08
+    return s.fade(s.mix((beat(), 1.0, 0), (beat(), 1.0, 0.45), (beat(), 1.1, 0.85), (s.lowpass(whine, 1800), 1.0, 0)))
+
+
+@sound("npc/boss_slam", "NPC", "Hama's Blood Slam lands (decision 121): a body hitting the ground hard")
+def npc_boss_slam():
+    thud = s.lowpass(s.brown(0.6), 160, order=4) * s.env_exp(0.6, 0.001, 0.12)
+    crack = s.highpass(s.crackle(0.3, 160, 0.002), 1500) * s.env_exp(0.3, 0.002, 0.05)
+    return s.fade(s.reverb(s.mix((thud, 1.0, 0), (crack, 0.7, 0)), wet=0.2, tail=0.3))
+
+
+@sound("npc/boss_frost", "NPC", "Hama's Ice Field (decision 121): frost creaking and crackling across the ground")
+def npc_boss_frost():
+    dur = 1.2
+    creak = s.bandpass(s.crackle(dur, 60, 0.004), 1500, 6000) * s.env_swell(dur, 0.8, 1.4)
+    hiss = s.bandpass(s.white(dur), 4000, 9000) * s.env_swell(dur, 0.85, 1.6) * 0.3
+    return s.fade(s.mix((creak, 1.0, 0), (hiss, 1.0, 0)))
+
+
+@sound("npc/boss_whirlpool", "NPC", "Hama's Whirlpool (decision 121): water churning round and round, sucking inwards")
+def npc_boss_whirlpool():
+    dur = 3.5
+    t = s.t_axis(dur)
+    churn = s.bandpass(s.pink(dur), 200, 1500) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.2 * t)) * s.env_swell(dur, 0.3, 1.0)
+    suck = s.sweep_bandpass(s.pink(dur), 1200, 250, q=1.4) * 0.5
+    return s.fade(s.reverb(s.mix((churn, 1.0, 0), (suck, 1.0, 0)), wet=0.3, tail=0.5), fin=0.1)
+
+
 @sound("air/staff_slash", "Air", "Wind staff slash: a fast, wide cut of air")
 def air_staff_slash():
     cut = whoosh(0.4, 600, 5000, q=2.6, peak=0.55)
