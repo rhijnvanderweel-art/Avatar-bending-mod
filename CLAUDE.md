@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 305 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (120 so far).
+`PLAN.md` §18 has the numbered design decisions (121 so far).
 
 ## The project
 
@@ -14,36 +14,38 @@ A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `
 URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main` only holds the owner's pictures.
 
 - Elements: air, water, fire and earth, plus the Avatar.
-- Elite mode for air, water, fire and earth (`ability/elite/`): a damage meter, the V key, an elite hotbar of 13 new
-  moves in all, entry cutscenes, the Fair Duel sky arena (`world/arena/DuelArenas`).
 - Sub-bending: lightning and bloodbending (a player's Puppet Master possesses the target, `ability/blood/Possession`). Full-moon and noon variants. The Avatar State, with its own ten giant moves (`ability/avatar/AvatarMoves`).
 - NPCs:
   - Hostile benders.
   - Hama: she waterbends and bloodbends (the old Puppet Master hold), and drops the key to her locked chest when
     defeated by bending (NPCs killed without bending drop nothing).
-  - Iroh: tea, one lightning scroll per Iroh, the evil meter. Hama and Iroh fight as bosses (boss bar, second wind).
+  - Iroh: tea, one lightning scroll per Iroh, the evil meter. Hama and Iroh fight as real bosses (boss bar, second
+    wind, telegraphed attacks of their own in `npc/BossMoves`, health scaled by the number of players).
   - Peaceful Water Tribe benders, Air Nomads and (non-bending) Kyoshi Warriors.
   - Every NPC bender has the benders' blessing (blocks most non-bending player damage); Fire Nation raids.
   - Roku's and Kyoshi's spirits (seen only by avatars) teach full potential.
-- Items: the waterskin, the wind staff, three scrolls, the benders' blessing and the Fire Nation revenge potion.
+- Items: the waterskin, the wind staff (worn in the chest slot; a glider with boosts), three scrolls, the benders'
+  blessing and the Fire Nation revenge potion.
 - Eight terrain-fitting structures: the Fire Temple (and its Roku variant), the Northern Water Tribe, Hama's village,
   Iroh's tea camp, the air temple with the sanctuary of the Avatars, Kyoshi Island and the Fire Nation wreck.
-- Meditation and a small Spirit World with Tui and La.
+- Meditation and a Spirit World (its own blocks, floating islets) with Tui and La.
 - 27 achievements.
 
-All 12 planned phases and twelve request rounds after them are finished.
+All 12 planned phases and thirteen request rounds after them are finished.
 
-**Current state**: requests round 12 ("Fixes 5", decision 120) is done: the Fair Duel lifts players smoothly (their
-own client follows the server's path, `elite.duel_lift`), its platform is drawn and built of one block, and elite
-mode pauses for a duel and comes back after it (`EliteMode.suspend` / `resume`); earth spikes, walls, the entry mound
-and Glacier Path's ice are drawn as real blocks (`client/render/BlockCubes`, `BlockShapes`, six spike families); the
-earth entry's spikes lean in, the fire entry's flames spread out of the feet, Tempest Wall fans out of the fists;
-Hand Cannon (96 ticks) and Undertow Strike (90) have slow-motion close-ups and two impact-frame beats; every elite
-move is bigger, elite benders' eyes glow in their element's colours, and all elite sounds were rebuilt with vanilla
-impact cues. See NOTES.md §4.23. The last code commit is `dd180b1`; CI run #296 passed on it (build, smoke test,
-world test, gameplay test with all 13 elite moves). The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/41892906012/artifacts/13354657567
-Round 11 (decision 119) added elite mode (NOTES.md §4.22).
+**Current state**: requests round 13 ("Fixes 5" second list, decision 121) is done: elite mode and Tailwind are
+removed entirely; Fire Bow replaces Rising Slash (Blender flame meshes, held draw, straight piercing beam, 4 s
+reload; `ability/fire/FireBow`, `client/render/FireBowLayer`/`FireBowVisuals`); the wind staff is worn in the chest
+slot and opens into a new Blender glider with tap and charged boosts and a chase camera (`client/air/GliderFlight`,
+packet `GlideBoost`); Ocean's Wrath's tsunami keeps its level, fills gaps, sinks at cliffs, sprays over hills, drags
+creatures and debris and is murky inside (`TsunamiEntity`, `TsunamiDebris`, `client/water/TsunamiView`); Stomp Burst
+sprays opaque dust from cracks; Vortex Beam takes the mouse wheel; the waterskin supplies everything in dry places;
+Gale Cannon gathers the air and fires itself; the Avatar State has neon eyes, a faint element aura and a cinematic
+entrance; the Spirit World is rebuilt of its own blocks; Hama and Iroh are real bosses (`npc/BossMoves`). See
+NOTES.md §4.23. The last code commit is `b19a9ac`; CI run #314 passed on it (build, smoke test, world test, gameplay
+test with the Fire Bow hitting its target). The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42828012543/artifacts/13768364653
+Rounds 11 and 12 (decisions 119-120) added and grew elite mode; it is gone now (NOTES.md §4.22).
 Round 10 (decision 118) put the oasis behind the moon riddle, gave the sanctuary doors a cutscene, made every
 cutscene invulnerable and remodelled Stone Armor and the ice in Blender (NOTES.md §4.21).
 Round 9 (decision 116) made the big impacts bigger; round 8 (decision 115) was the big update (see PROGRESS.md).
@@ -64,7 +66,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **121**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **122**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

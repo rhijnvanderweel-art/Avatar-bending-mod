@@ -23,7 +23,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 32x32 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png` | 32x32 symbol of air.staff_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 32x32 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/tailwind.png` | 32x32 symbol of air.tailwind (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png` | 32x32 symbol of air.twister (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png` | 32x32 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png` | 32x32 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast) |
@@ -48,6 +47,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png` | 32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png` | 32x32 symbol of fire.fire_bow (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png` | 32x32 symbol of fire.fireball (hotbar, skill tree, info panel, toast) |
@@ -55,7 +55,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 32x32 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 32x32 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png` | 32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/rising_slash.png` | 32x32 symbol of fire.rising_slash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast) |
@@ -116,6 +115,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/air/gale_gather.ogg` | Gale Cannon (decision 121): all the air around is dragged into the hands, a rising, rushing roar |
+| `src/main/resources/assets/avatarbending/sounds/air/gale_ready.ogg` | Gale Cannon (decision 121): the gathered air strains to break loose, a whine climbing to the blast |
 | `src/main/resources/assets/avatarbending/sounds/air/gust.ogg` | Gust release: short sharp wind wave |
 | `src/main/resources/assets/avatarbending/sounds/air/gust_impact.ogg` | A gust or air blade hits something: soft burst of air |
 | `src/main/resources/assets/avatarbending/sounds/air/light_step.ogg` | Light Step softens a landing: soft cushion of air |
@@ -130,6 +131,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/sphere_start.ogg` | Wind Sphere forms: airy bubble whoosh with shimmer |
 | `src/main/resources/assets/avatarbending/sounds/air/staff_slash.ogg` | Wind staff slash: a fast, wide cut of air |
 | `src/main/resources/assets/avatarbending/sounds/air/stomp.ogg` | Stomp Burst: deep foot thump and blast of air |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp_crack.ogg` | Stomp Burst (decision 121): the ground cracks open with a deep crunch |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp_dust.ogg` | Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops) |
 | `src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg` | Tailwind: long sweeping gale |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg` | Sky Tempest launch: big upward whoosh |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg` | Sky Tempest fires an air slice |
@@ -142,6 +145,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/sounds/avatar/state_end.ogg` | Avatar State fades: the chord sinks away with a long breath |
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_ignite.ogg` | Avatar State entrance (decision 121): the build-up before the burst, a deep drone, two heartbeats and air rushing in |
 | `src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg` | Avatar State held (client loop on the avatar): a low hum with a faint sung chord |
 | `src/main/resources/assets/avatarbending/sounds/avatar/state_start.ogg` | Avatar State begins: rising rush, a deep boom and a swelling sung chord |
 
@@ -173,12 +177,19 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png` | 16x16 sanctuary pillar, top |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_stone.png` | 16x16 sanctuary stone (indestructible pale stone) |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png` | 16x16 sanctuary floor tiles with carved wind swirls |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png` | 16x16 Spirit World glowing bell flower, cross plant (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_bricks.png` | 16x16 Spirit World carved stone bricks (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png` | 16x16 Spirit World grass, side |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png` | 16x16 Spirit World grass, top |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_lantern.png` | 16x16 Spirit World crystal lantern block (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_leaves.png` | 16x16 Spirit World leaves, cut out (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png` | 16x16 Spirit World tree bark (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png` | 16x16 Spirit World tree rings (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png` | 16x16 Spirit oasis grass, side |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png` | 16x16 Spirit oasis grass, top |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png` | 16x16 Spirit oasis stone (indestructible moon-white stone) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_stone.png` | 16x16 Spirit World stone |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_vine.png` | 16x16 Spirit World hanging glowing vine, cross plant (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_water.png` | 16x256 spirit oasis water, 16 animated frames (translucent) |
 | `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png` | 16x16 statue pedestal front with its bronze plaque |
 | `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_side.png` | 16x16 statue pedestal, carved side |
@@ -238,7 +249,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
-| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft white bloom (premultiplied gaussian), tinted blue in code around each glowing eye |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_core.png` | 24x16 neon glow round one 2 x 1 pixel Avatar State eye (0.5 skin pixels out; premultiplied white) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_mid.png` | 40x32 neon glow round one 2 x 1 pixel Avatar State eye (1.5 skin pixels out; premultiplied white) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_wide.png` | 72x64 neon glow round one 2 x 1 pixel Avatar State eye (3.5 skin pixels out; premultiplied white) |
 | `src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png` | 64x64 Avatar State eye glow on the player skin layout (emissive layer, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
@@ -291,6 +305,15 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_draw.ogg` | Fire Bow: the string of fire is drawn back, a tightening hiss that climbs and a low strain under it |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_fizzle.ogg` | Fire Bow: too tired to loose the arrow, it sputters on the string |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_form.ogg` | Fire Bow (decision 121): a flame catches in the hand and is pulled out into a bow, a rising roar with a hiss along the limbs |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_full.ogg` | Fire Bow: full draw, the arrow's flame flares and hums at its highest |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_hit.ogg` | Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_nock.ogg` | Fire Bow: the new arrow is set on the string, a bright flick of flame and a click |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_off.ogg` | Fire Bow put away: the bow scatters into sparks and gutters out |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg` | Fire Bow: the string snaps and the beam tears away, a sharp crack, a searing streak and a booming tail |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_reload.ogg` | Fire Bow reload: fire gathers in the palm and is kneaded into an arrow, a swelling, crackling breath |
 | `src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg` | Fire dagger swing: short flaming swish |
 | `src/main/resources/assets/avatarbending/sounds/fire/daggers_loop.ogg` | Fire Daggers loop: soft crackling hum (loops) |
 | `src/main/resources/assets/avatarbending/sounds/fire/daggers_off.ogg` | Fire Daggers go out: a snap and fizz |
@@ -305,7 +328,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/fire/inferno_start.ogg` | Inferno Blast erupts: huge ignition boom into a roar |
 | `src/main/resources/assets/avatarbending/sounds/fire/kick.ogg` | Crescent Kick: heavy swoosh with a trailing arc of flame |
 | `src/main/resources/assets/avatarbending/sounds/fire/projectile_loop.ogg` | Fire in flight: fluttering flame (loops, follows the projectile) |
-| `src/main/resources/assets/avatarbending/sounds/fire/rising_slash.ogg` | Rising Slash: tearing upward whoosh of fire |
 | `src/main/resources/assets/avatarbending/sounds/fire/slam_gather.ogg` | Fire Slam: flames swell into a ball overhead |
 | `src/main/resources/assets/avatarbending/sounds/fire/slam_throw.ogg` | Fire Slam: the fireball is hurled down |
 | `src/main/resources/assets/avatarbending/sounds/fire/stream_end.ogg` | Flames die down: falling whoosh and sputter |
@@ -342,6 +364,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/item/glider_charge.ogg` | Glider charged boost (decision 121): the meter fills, air gathering under the wings in a rising, tightening rush |
+| `src/main/resources/assets/avatarbending/sounds/item/glider_charged_boost.ogg` | Glider charged boost (decision 121): a huge blast of air throws the glider forward, a boom and a long roaring wake |
 | `src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg` | The scroll refuses: a dull low tone and paper rustle |
 | `src/main/resources/assets/avatarbending/sounds/item/scroll_learn.ogg` | A technique learned: a warm rising chime with a breath |
 | `src/main/resources/assets/avatarbending/sounds/item/scroll_open.ogg` | A scroll unrolled: dry paper rustle |
@@ -352,7 +376,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/item/waterskin_draw.ogg` | Waterskin uncorked: a soft pop and a slosh |
 | `src/main/resources/assets/avatarbending/sounds/item/waterskin_empty.ogg` | Waterskin empties: a last gurgle and a hollow flap |
 | `src/main/resources/assets/avatarbending/sounds/item/waterskin_fill.ogg` | Waterskin refilled: water gurgling into a leather bag |
-| `src/main/resources/assets/avatarbending/textures/entity/air/glider.png` | Open wind staff glider (128x64, GliderVisuals model) |
 | `src/main/resources/assets/avatarbending/textures/entity/equipment/humanoid/waterskin.png` | Waterskin worn in the chest slot (strap and bag, humanoid armour layout) |
 | `src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png` | Spawn egg of the air bender |
 | `src/main/resources/assets/avatarbending/textures/item/air_nomad_spawn_egg.png` | Spawn egg of the air nomad |
@@ -410,6 +433,12 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_breath.ogg` | Iroh's Dragon's Breath (decision 121): a long drawn breath, then a roaring sweep of fire |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_frost.ogg` | Hama's Ice Field (decision 121): frost creaking and crackling across the ground |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_grab.ogg` | Hama's Blood Slam (decision 121): a heartbeat swelling under a strained, rising whine |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_ring.ogg` | Iroh's Ring of Fire (decision 121): a stamp, then fire bursting outwards all round |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_slam.ogg` | Hama's Blood Slam lands (decision 121): a body hitting the ground hard |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_whirlpool.ogg` | Hama's Whirlpool (decision 121): water churning round and round, sucking inwards |
 | `src/main/resources/assets/avatarbending/sounds/npc/hama_voice.ogg` | Hama speaks: a dry, creaky murmur of an old woman, falling at the end |
 | `src/main/resources/assets/avatarbending/sounds/npc/iroh_voice.ogg` | Iroh speaks: a warm, low, amused 'hm-hm' |
 | `src/main/resources/assets/avatarbending/sounds/npc/notice.ogg` | A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance |
@@ -622,6 +651,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/water/cannon_charge.ogg` | Water Cannon charging: water swirls in and is squeezed into a ball, the pressure rising |
 | `src/main/resources/assets/avatarbending/sounds/water/cannon_fire.ogg` | Water Cannon fires: a hard pressure burst into a roaring jet |
 | `src/main/resources/assets/avatarbending/sounds/water/cannon_hit.ogg` | The jet slams into someone: a heavy, wet impact |
+| `src/main/resources/assets/avatarbending/sounds/water/debris_hit.ogg` | Ocean's Wrath (decision 121): a log or a body hits you underwater, a dull, heavy thud |
 | `src/main/resources/assets/avatarbending/sounds/water/draw.ogg` | Water pulled from its source: a gurgling stream rushing upwards |
 | `src/main/resources/assets/avatarbending/sounds/water/freeze.ogg` | Something freezes solid: crackling ice closing in, and a creak |
 | `src/main/resources/assets/avatarbending/sounds/water/freeze_cast.ogg` | Deep Freeze cast: an icy shimmer |
@@ -647,6 +677,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/water/tentacle_slap.ogg` | A tentacle slaps down: a huge wet smack with a thud |
 | `src/main/resources/assets/avatarbending/sounds/water/tentacle_sweep.ogg` | The tentacles sweep a full circle: a long swirling rush ending in splashes |
 | `src/main/resources/assets/avatarbending/sounds/water/tentacle_swing.ogg` | Full-moon tentacles swing: a heavy, wet whoosh |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_call.ogg` | Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_catch.ogg` | Ocean's Wrath (decision 121): dragged into the wave, a crash and then everything muffled |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_slam.ogg` | Ocean's Wrath (decision 121): a wall of water slams into a cliff, a deep boom and a long crashing spray |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_underwater.ogg` | Inside the tsunami (decision 121, loop): a muffled, heaving roar, turbulent bubbles and knocks, like being underwater in a storm |
 | `src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg` | Crashing Wave charging: water gathering and swirling around the bender |
 | `src/main/resources/assets/avatarbending/sounds/water/wave_crash.ogg` | The wave smashes against a wall: a crashing boom and spray |
 | `src/main/resources/assets/avatarbending/sounds/water/wave_full.ogg` | Crashing Wave (Full Moon) fully charged: a shimmering surge |

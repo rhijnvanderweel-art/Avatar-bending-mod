@@ -38,9 +38,8 @@ The jar of every commit is on the repository's **Actions** page: open the latest
 | Fighting mode | `R` | Bending bar on / off |
 | Skill tree | `K` | Skill tree, fighting hotbar layout, your keys, settings |
 | Choose element | `G` | Element selection (only while you have none) |
-| Ability slots | `1`–`7`, mouse wheel | *Keys* scheme: cast the ability (click abilities need an empty hand); the wheel moves through the item hotbar on the left. *Scroll* scheme: select a slot, right click casts |
+| Ability slots | `1`–`7`, mouse wheel | *Keys* scheme: cast the ability (click abilities need an empty hand); the wheel moves through the item hotbar on the left. *Scroll* scheme: select a slot, right click casts; bending comes first, whatever is in your hands (food, a shield, a bow) |
 | Seismic menu | crouch + `↑` | Earth: choose whom seismic sense shows |
-| Elite mode | `V` | Enter elite mode once its meter is full (air, water, fire and earth), or leave it |
 | Sub-element bar | `↑` / `↓` | Switch to your 2-slot lightning / bloodbending bar and back |
 | Sub-element slots | `←` / `→` | Pick sub-slot 1 or 2 |
 | Right click | | Bend with the selected slot (tap, hold, charge or toggle) |
@@ -64,14 +63,13 @@ Slot 1 is your element's permanent base slot: a tap and a hold of right click ar
 |---|---|
 | Light Step (passive) | You take only 3/10 of normal fall damage |
 | Gust | Slot 1, tap: a blast of air that throws targets back |
-| Vortex Beam | Slot 1, hold (empty hand): a vortex that drags what it catches to you |
+| Vortex Beam | Slot 1, hold (empty hand): a vortex that catches what you aim at; the mouse wheel pushes it away or pulls it closer, as far as the vortex reaches |
 | Air Scooter | Toggle: drive a spinning ball of air: it gathers speed (sprint boosts), brakes and reverses, carves turns, rides up walls and skims water (sneak + jump to get off) |
 | Gale Slash | Charge: a blade of air |
-| Stomp Burst | Charge: stamp the ground and blast everything around you away |
+| Stomp Burst | Charge: stamp the ground: it cracks open and a thick white dust sprays out of the cracks for about 3.5 seconds, hiding everyone in range (you cannot see through it), stunning them and hurting them as long as they are in it; the longer the charge, the wider |
 | Twister | Tap: a tornado that drags enemies in; walk into your own to be launched into the sky |
-| Wind Sphere | Toggle: a protective bubble (sneak + right click a nearby creature to give it to them) |
+| Wind Sphere | Toggle: a protective bubble you can see through (sneak + right click a nearby creature to give it to them) |
 | Sky Tempest | Tap: launch high into the air, hang there and fire blades of air where you look |
-| Tailwind | Tap: a strong wind; those moving with it run faster, against it slower |
 
 ### Water
 
@@ -100,12 +98,12 @@ Waterbenders pull water out of the air almost anywhere, through walls. Only in d
 | Flame Stream | Slot 1, hold: a stream of fire |
 | Crescent Kick | Tap: an arc of fire that cuts through blocks and lights wood |
 | Flame Guard | Tap at the right moment: a brief shield of fire that blocks any attack (not Lightning Strike) and turns its damage back on the attacker |
-| Rising Slash | Tap: a tall wall of fire that cuts into the terrain |
+| Fire Bow | Toggle: pull a bow of living fire out of a flame. Hold right click to draw (the longer, the stronger and farther), let go to loose a thin straight beam of fire that goes through every creature in its way and sets them alight, but stops at blocks and never lights them; it hangs in the air a moment. A new arrow forms in your hand in about four seconds. Sneak + right click puts the bow away. Blue-fire benders draw a blue bow |
 | Fire Slam | Tap: gather a fireball and slam it down; it explodes where it hits the ground or someone |
 | Fire Daggers | Toggle: two daggers of fire (left click combo) |
-| Inferno Blast | Hold: a huge stream of fire; at **noon** with the sun advantage it becomes Inferno Blast (Noon): it starts small and spreads into a huge blast, drains your whole stamina bar at once but lasts its full 10 seconds while held, and carves through terrain |
+| Inferno Blast | Hold: a huge stream of fire; at **noon** with the sun advantage it becomes Inferno Blast (Noon): it starts small and spreads into a huge blast, lasts its full 10 seconds while held and drains your whole stamina bar when you let go, and carves through terrain |
 
-About one in ten firebenders is born with **blue fire** (a notice tells you; you can refuse it for good in the settings). Animals killed by fire bending drop cooked meat.
+Fire bending sets targets alight only briefly (far shorter than lava or a fire block), so it cannot stack up burn damage. About one in ten firebenders is born with **blue fire** (a notice tells you; you can refuse it for good in the settings). Animals killed by fire bending drop cooked meat.
 
 ### Earth
 
@@ -135,18 +133,18 @@ Earth raised by bending is temporary: it goes back when you let go, and it canno
 
 The Avatar builds a path through all four elements in the skill tree: slot 1 decides the **main element** (its abilities deal more damage and only its passive applies), and slots 2–7 are permanent choices between abilities of the other elements. The Avatar owns the advantage of its main element (the moon for water, the sun for fire) and, once the main element is chosen, can learn **one** extra advantage.
 
-**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: full health, blazing blue eyes, a shockwave, stronger and brighter bending for three minutes. For the first 20 seconds a bubble of air, rings of water and fire and circling rocks surround the Avatar, who can move and bend freely meanwhile (in your own first-person view only the rings and rocks show, low around you, so you can see). It then needs five Minecraft days to recover.
+**Avatar State**: when an Avatar in fighting mode would die, the Avatar State saves them: a short cutscene (you cannot be hurt during it) in which their eyes ignite and light gathers round them while the ground shakes harder and harder for everyone near, then it bursts: a shockwave, a column of light into the sky and impact frames. Full health, eyes whose four pixels glow like neon, a faint glow round the body in their main element's colour (air gold, water blue, fire red, earth green), stronger and brighter bending for three minutes. For the first 20 seconds a bubble of air, rings of water and fire and circling rocks surround the Avatar, who can move and bend freely meanwhile (in your own first-person view only the rings and rocks show, low around you, so you can see). It then needs five Minecraft days to recover.
 
 **Avatar State moves**: while the state lasts, every hotbar slot turns into a giant move, decided by the number of the ability in it:
 
 | Slot's ability | Becomes | What it does |
 |---|---|---|
 | Air 1-6 | **Sky Maelstrom** | You spin up into the sky (a cutscene) while a tornado 100 blocks high forms; it roams, sucks in creatures and loose blocks, hurts them every moment and flings them from the top. It never touches you. |
-| Air 7-9 | **Gale Cannon** | The air streams into your hands (a cutscene); aim anywhere and press again: an instant 100-block beam through every shield and block. |
-| Water | **Ocean's Wrath** | A thunderstorm breaks, then a tsunami 200 blocks high and 130 wide rises about ten blocks in front of you and rolls forward over everything, curling over into a barrel as it comes. |
-| Fire 1-4 | **Phoenix Dive** | Fly a phoenix of fire through its own eyes; it explodes where it strikes, with a pillar of fire from the sky. Your body takes 80 % less damage meanwhile. |
+| Air 7-9 | **Gale Cannon** | All the air around is dragged into your hands (a cutscene); then you have two seconds to turn where you want it while the ground shakes harder and harder, and it fires itself: an instant 100-block beam through every shield and block. |
+| Water | **Ocean's Wrath** | A tsunami 130 blocks high, 520 wide and a deep mountain of water rises in front of you and rolls forward, curling over into a barrel as it comes. It keeps its height: it fills gaps instead of floating over them, runs into hills instead of riding up them, slams into cliffs that stand 40 blocks over it and sinks there, and sprays over lower ones. Whoever it reaches is dragged in and tumbled round inside (murky water, a few blocks of sight, the roar heard underwater), hurt now and then and by whatever is carried with them (trees, plants, fences it tore away, other creatures), then thrown out. |
+| Fire 1-4 | **Phoenix Dive** | Fly a phoenix of fire through its own eyes; it explodes where it strikes in a huge blast (fireballs, shock rings, a glowing crater, flying chunks and a pillar of fire from the sky), and the view lingers a moment to watch it. Your body takes 80 % less damage meanwhile. |
 | Fire 5-8 | **Comet Fall** | Drag a burning meteor 50 blocks across down from the sky (a cutscene) onto where you looked: a crater three times its size, cracks in the ground and an earthquake, and for five minutes every firebender burns as at noon. |
-| Earth 1-3 | **Titan Wall** | A wall 40 wide and 200 high rises (a cutscene; you cannot be hurt meanwhile) and topples onto everything in front; nobody in its path can get out. |
+| Earth 1-3 | **Titan Wall** | A wall 80 wide and 130 high rises (a cutscene; you cannot be hurt meanwhile) and topples onto everything in front; nobody in its path can get out. |
 | Earth 4-8 | **Earthen Moon** | For 10 seconds (a cutscene) you tear the ground up into a ball 50 blocks across above you, built block by block from the very blocks you tore out (creatures get swept up into it), then hurl it where you look: crushing damage, ruined armour, a giant crater. |
 | Bloodbending 1 | **Blood Frenzy** | Every creature around the player you look at turns on them for 30 seconds. |
 | Bloodbending 2 | **Moon Call** | Drags a swollen, throbbing, red-cracked moon into the sky: called by day the sun races down and it turns night; the full moon for every waterbender and a much brighter night; use again to send it away. |
@@ -156,41 +154,12 @@ A giant move needs its element's **full potential**, learned once per element: *
 
 Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall, Earthen Moon) are shot in Blender and only you see your own. **Nobody can hurt you while you are in a cutscene** (also not knock you back, freeze, bloodbend or possess you).
 
-### Elite mode
-
-Airbenders, waterbenders, firebenders and earthbenders (not the Avatar) have an **elite mode**. Deal **60 bending damage within 30 seconds** and the small meter beside your bending bar fills; when it is full a banner says elite mode is ready, and for one minute you can press **V** (in fighting mode) to enter it. A cutscene of your element plays (you cannot be hurt during it) while words of how strong you feel appear above the hotbar, different every time:
-
-- **Water**: drops of water gather and float up round you, then you stamp and they all shatter.
-- **Air**: a beam of wind strikes down on you from the sky and roars for a few seconds, until you stamp and it stops dead.
-- **Fire**: fire catches at your feet and spreads out of them in a widening spiral until flames five blocks high cover you, then you sweep your arms and it is gone.
-- **Earth**: spikes of the ground's own blocks rise and lean in until they close over your head, boulders rain down on them until you are buried, then you blast it all away.
-
-Then your bending bar becomes the **elite hotbar** (a frame of running light in your element's colours) for **two minutes**. Everyone can tell: your eyes blaze in your element's colours, motes of your element circle you, and the edges of your own screen glow with a slow pulse. The new moves:
-
-| Element | Slot | Move | What it does |
-|---|---|---|---|
-| Water | 1 | **Tide Bubble** (toggle) | A great ball of sea water covers you completely and takes every blow until it is worn through. Using another ability makes it fall apart; switch it off and it explodes outwards: a dome of water and a ring wave throwing everyone within 10 blocks. |
-| Water | 2 | **Ring Tide** | A wall of sea 6-7 blocks high rises in a ring round you and rolls out to 24 blocks. |
-| Water | 3 | **Glacier Path** | Stamp towards where you look: spikes of ice blocks burst up in a line, growing as it runs; at the first creature it reaches a colossal spire of ice erupts with smaller ones round it: heavy damage, and frozen. |
-| Water | 4 | **Hailstorm** | A storm cloud wheels over where you look, thunder in it; ice rains down for eight seconds and giant ice spears crash down near anyone under it. |
-| Air | 1 | **Sky Lance** | The clouds open over where you look and a beam of wind slams down (5 s cooldown). |
-| Air | 2 | **Hand Cannon** | Look at someone: you are behind them, palm on their back; in slow motion the wind is crushed under your palm, then the blast goes into their back and bursts out of their chest (a cutscene both of you see, nobody can hurt either of you meanwhile; two beats of impact frames). Then you are burned out and slowed. |
-| Air | 3 | **Tempest Wall** (charge) | Hands together, stand steady, let go: the wind leaves your fists and fans out in a moment into a wall 80 wide and 50 long; everyone in it is hurt every moment and can hardly get out. |
-| Air | 4 | **Undertow Strike** | Look at someone: the wind seizes them and rips them towards you; in slow motion they reach your fist, and you punch them with their own speed (a cutscene for both; impact frames). Then a shorter burn-out. |
-| Fire | 1 | **Fire Geyser** | The ground where you point cracks and glows, and a geyser of fire 14 blocks high roars out of it, throwing lava bombs (5.5 s cooldown). |
-| Earth | 1 | **Boulder Storm** | Four big boulders instead of one: left click throws the one nearest your crosshair, hold left click and all of them fly. |
-| Earth | 2 | **Earth Spikes** | Great spikes of the ground's own blocks burst up under whoever (or wherever) you look, each a different shape (2.5 s cooldown). |
-| Earth | 3 | **Fair Duel** | You and whoever you look at rise into the sky on a 40 x 40 stone platform only you two can stand on. A countdown (neither can move, but you can eat, scroll and open your inventory), then you fight with your normal hotbar. Nobody else can hurt you, nobody can leave (no ender pearls, chorus fruit, jumping off or flying away). When one of you loses, the platform sinks back down, and your elite mode comes back with the time it had left. |
-| Earth | 4 | **Crushing Walls** | Two walls of the ground's own blocks rise in front of you and you clap them together on whoever is between them (impact frames). |
-
-The **impact frames** of Hand Cannon, Undertow Strike and Crushing Walls turn the whole picture black for a moment, with only the bender, the blast and the target in white. Press **V** again to leave elite mode early. After leaving it (or when the two minutes are up, or you die) elite mode needs **10 minutes** before its meter fills again; the meter shows the minutes left. A Fair Duel only pauses it. Everyone sees your elite aura, the entry and every move.
-
 ---
 
 ## Items
 
-- **Waterskin** (bundle + lead + string): wear it on your chest, fill it at any water. It is a water source in deserts and the Nether when nothing else is in reach.
-- **Wind staff** (sticks, orange wool, a feather): for air benders and the Avatar. Jump twice to glide on it like elytra, holding the open glider over your head; right click while gliding to boost. On the ground in fighting mode, right click on slot 1 swings a long blade of air. Held in the main hand it makes air bending stronger.
+- **Waterskin** (bundle + lead + string): wear it on your chest or hold it, fill it at any water. In deserts, badlands and the Nether it supplies every water ability, without ever running dry.
+- **Wind staff** (sticks, orange wool, a feather): for air benders and the Avatar. Right click to wear it in your chest-plate slot (nobody sees it there). Jump, then jump again in the air, and it opens on your back into a glider; you hang under it. While gliding, a quick right click boosts you (every 2 seconds); hold right click to fill a meter and let go for a huge boost (every 7 seconds); the two recover separately. In third person a chase camera trails behind you; the view banks into turns and widens with speed. In the main hand, on the ground in fighting mode, right click on slot 1 swings a long blade of air. Worn or held it makes air bending stronger.
 - **Scrolls** (bloodbending, firebending, lightning): right click to read; if you are fit for the technique you learn it and the scroll is used up.
 - **Fire Nation revenge potion** (sometimes dropped by Fire Nation soldiers defeated with bending): drink it among the Air Nomads or on Kyoshi Island to call a **Fire Nation raid** (three waves; the villagers fight back). Beat it for a lot of bending exp and maps to Hama's village, Iroh's tea camp and the other sanctuary.
 - **Benders' blessing** (only by command): a necklace that turns aside 80 % of other players' non-bending damage while you carry it.
@@ -218,7 +187,7 @@ Visiting the first four earns *Grand Tour*. Operators can use `/locate structure
 
 **Meditate** by sneaking while standing still (outside fighting mode) for a second: you sit down cross-legged. A ring under the crosshair shows progress at special places.
 
-An Avatar who meditates on the oasis island for 10 seconds is offered a way into the **Spirit World**: a short timing game (press Space when the moonlight is inside the glow, three times in a row). The Spirit World is a floating island in a glowing haze, with the spirit forms of **Tui and La**. Right click one to talk: if you carry an extra advantage (the moon's blessing or the sun's fire), they offer **bloodbending** in exchange for it. The trade is final: the extra advantage can never be learned again. Your main element's own advantage and your passives are never taken.
+An Avatar who meditates on the oasis island for 10 seconds is offered a way into the **Spirit World**: a short timing game (press Space when the moonlight is inside the glow, three times in a row). The Spirit World is a big floating island of its own glowing trees, flowers and crystal lanterns, with a waterfall off its edge and islets drifting round it, in a glowing haze, with the spirit forms of **Tui and La** in its pond. Right click one of them, or their pond, to talk (fall in and you float, and can climb out over the bank): if you carry an extra advantage (the moon's blessing or the sun's fire), they offer **bloodbending** in exchange for it. The trade is final: the extra advantage can never be learned again. Your main element's own advantage and your passives are never taken.
 
 To leave, choose "Return to the oasis" in the dialogue or meditate for 10 seconds anywhere on the island. Falling off the island, logging out or dying never leaves you stuck: you are caught, brought back out on your next join, or respawn normally.
 
@@ -226,7 +195,7 @@ To leave, choose "Return to the oasis" in the dialogue or meditate for 10 second
 
 ## Hostile benders
 
-Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). Every NPC bender wears the **benders' blessing**: other players' non-bending hits (swords, arrows, maces, spears) do only a fifth of their damage, against the bosses Hama and Iroh even less; bending always hits fully. **Hama and Iroh** fight as bosses: a boss bar, and a second wind below half health. They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. Their bending hits deal 60 % of a player's (`npc.damageMultiplier`). Benders only count as defeated by **bending**: one killed with a sword, mace, arrows or the like drops nothing at all (no exp, and Hama no key, Iroh no scroll). Knocking one off a cliff or into lava with bending still counts. They target players only and keep looking for one who hides for 20 seconds. Spawn eggs are in the creative menu.
+Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (day and night, never on Peaceful). Every NPC bender wears the **benders' blessing**: other players' non-bending hits (swords, arrows, maces, spears) do only a fifth of their damage, against the bosses Hama and Iroh even less; bending always hits fully. **Hama and Iroh** fight as real bosses: a boss bar, far more health (more again for every extra player fighting them), a second wind below half health, and attacks of their own, each warned of by marks on the ground: Iroh breathes a sweeping cone of fire, calls lightning down on everyone's spot and bursts a ring of fire when crowded (jump it); Hama seizes players' blood and slams them down (get out of her sight), freezes the ground under everyone into erupting ice, and drags everyone in with a whirlpool. They fight with the same abilities players use, keep their distance or close in depending on their moves, and defend themselves with Tide Shield or Stone Wall. Their bending hits deal 60 % of a player's (`npc.damageMultiplier`). Benders only count as defeated by **bending**: one killed with a sword, mace, arrows or the like drops nothing at all (no exp, and Hama no key, Iroh no scroll). Knocking one off a cliff or into lava with bending still counts. They target players only and keep looking for one who hides for 20 seconds. Spawn eggs are in the creative menu.
 
 ---
 
@@ -246,7 +215,6 @@ Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (
 | `/bending creative nostamina true\|false [players]` · `nocooldowns true\|false [players]` · `avatarstate true\|false [players]` | Testing: bend without using stamina, or without cooldowns, or (Avatars only) stay in the Avatar State for good with unlimited power and no cooldowns, stamina or burn-out (each stays on until switched off) |
 | `/bending creative sub <lightning\|blood> true\|false [players]` · `xp <amount> [players]` · `fullpotential <air\|water\|fire\|earth\|all> true\|false [players]` | Testing: give or take a sub-element, give bending exp, give or take an element's full potential |
 | `/bending creative clash <air\|fire\|water> [normal\|full] [normal\|full]` | Practise a beam clash against a dummy bender (your power, its power) |
-| `/bending creative elite true\|false\|ready [players]` | Testing: endless elite mode (`true`: entered at once, no meter, no time limit, no cooldown; V still goes in and out), back to normal (`false`), or fill the meter now (`ready`) |
 | `/bending blessing <targets> true\|false` | Show or hide the benders' blessing necklace on NPC benders |
 | `/bending debug cooldowns reset` · `stamina refill` · `unlockall` | Testing helpers |
 | `/bending debug moon force\|auto` · `noon force\|auto` | Force the full moon / noon |
