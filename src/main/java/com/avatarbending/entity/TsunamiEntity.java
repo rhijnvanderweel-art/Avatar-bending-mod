@@ -62,6 +62,10 @@ import com.avatarbending.world.BlockJobs;
  * ground along its front ({@code groundChance}, {@code groundDepth} deep) and whole trees, logs and leaves together,
  * carried along as one piece ({@link #liftTree}). A test wave ({@code /bending debug tsunami}) also catches its own
  * caller, so they can see what being inside it is like.
+ *
+ * <p>Decision 123: far more of what it tears is carried, and where it can be seen ({@link Ride}): churning at the foot
+ * of the face, rolling up the face and over the lip, and swirling round whoever is caught inside; when the wave holds
+ * {@code maxDebris} blocks or {@code maxTrees} trees, the oldest break up to make room, so there is always fresh debris.
  */
 public class TsunamiEntity extends BendingEffectEntity {
 	/** Columns across the width that each keep their own strength. */
@@ -74,6 +78,18 @@ public class TsunamiEntity extends BendingEffectEntity {
 	private record Carry(int since, double along, double across, double up, double phase, double radius, double spin) {
 	}
 
+	/**
+	 * How a piece of debris rides the wave (decision 123): {@link #FOOT} churning round and round at the foot of the face,
+	 * {@link #ROLL} carried up the face, over the lip and down in front again, or {@link #ESCORT} swirling round someone
+	 * caught inside. {@code along} and {@code up} are shares of the wave's height (FOOT: from the front edge), {@code radius}
+	 * is in blocks (FOOT, ESCORT), {@code speed} in radians a tick.
+	 */
+	private record Ride(int mode, int since, double along, double across, double up, double phase, double radius, double speed,
+			UUID escort) {
+	}
+
+	private static final int FOOT = 0, ROLL = 1, ESCORT = 2;
+
 	private final float[] power = new float[COLUMNS];
 	private final float[] gap = new float[COLUMNS];
 	private final float[] rise = new float[COLUMNS];
@@ -82,7 +98,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 	private final Map<Long, Integer> bumped = new HashMap<>();
 	private final Map<UUID, Integer> lastHit = new HashMap<>();
 	private final List<TsunamiDebris> debris = new ArrayList<>();
-	private final Map<UUID, Carry> debrisCarry = new HashMap<>();
+	private final Map<UUID, Ride> rides = new HashMap<>();
 	/** Blocks already torn away (a block job applies later; they must not be taken twice), with when. */
 	private final Map<Long, Integer> taken = new HashMap<>();
 	/** Logs found not to be a tree that can go whole (too big, no leaves, protected), so they are not searched again. */
@@ -91,7 +107,6 @@ public class TsunamiEntity extends BendingEffectEntity {
 	private int liftTries;
 	private int riseTicks = 30;
 	private int slamColumn;
-	private int trees;
 	/** A test wave (debug command): it catches and tumbles its own caller too. */
 	private boolean hitsOwner;
 
@@ -346,6 +361,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 				BendingDamage.pierce(owner, e, ability, BendingDamage.Kind.WATER, c.f("damage"));
 			}
 			inWave.add(e);
+			if (e instanceof net.minecraft.world.entity.player.Player) escort(level, e, c);
 		}
 		// carried into each other: both are hurt
 		for (int i = 0; i < inWave.size(); i++) {
@@ -449,9 +465,9 @@ public class TsunamiEntity extends BendingEffectEntity {
 				BlockPos pos = new BlockPos(x, y, z);
 				BlockState st = level.getBlockState(pos);
 				if (st.isAir() || taken(pos)) continue;
-				if ((st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES)) && trees < c.i("maxTrees") && !rejected.containsKey(pos.asLong())) {
+				if ((st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES)) && !rejected.containsKey(pos.asLong())) {
 					// a tree goes whole; with no search left this tick, it waits for the next
-					if (liftTries >= 8 || liftTree(level, pos, c)) continue;
+					if (liftTries >= c.i("treeSearchesPerTick") || liftTree(level, pos, c)) continue;
 				}
 				boolean out = sticksOut(st);
 				float hardness = st.getDestroySpeed(level, pos);
@@ -465,7 +481,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 				}
 				BlockJobs.blast(level, pos, out ? tough : soft);
 				take(pos);
-				if (out && !st.canBeReplaced() && debris.size() < c.i("maxDebris") && rnd.nextFloat() < c.f("debrisChance")) addDebris(level, pos, st);
+				if (out && !st.canBeReplaced() && rnd.nextFloat() < c.f("debrisChance")) addDebris(level, pos, st);
 			}
 			// the loose ground under the water, torn up in patches
 			if (ground == Integer.MIN_VALUE || ground > water - 1 || rnd.nextFloat() >= groundChance) continue;
@@ -475,7 +491,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 				if (taken(pos) || !looseGround(st) || !BlockJobs.breakable(level, pos, st, loose)) break;
 				BlockJobs.blast(level, pos, loose);
 				take(pos);
-				if (debris.size() < c.i("maxDebris") && rnd.nextFloat() < groundDebris) addDebris(level, pos, st);
+				if (rnd.nextFloat() < groundDebris) addDebris(level, pos, st);
 			}
 		}
 	}
@@ -484,7 +500,8 @@ public class TsunamiEntity extends BendingEffectEntity {
 	 * A tree in front of the wave goes as a whole (decision 122): from a log or a leaf block, the connected logs (the
 	 * trunk and branches, diagonals too) and the leaves within a few blocks of them are torn out together and carried
 	 * along as one piece. Only something with logs and leaves counts (a log cabin is not a tree), at most
-	 * {@code treeMaxBlocks} blocks and {@code maxTrees} trees a wave. False if it is no tree, too big, or protected.
+	 * {@code treeMaxBlocks} blocks; with {@code maxTrees} already in the wave the oldest breaks up. False if it is no tree,
+	 * too big, or protected.
 	 */
 	private boolean liftTree(ServerLevel level, BlockPos start, ConfigTree.Section c) {
 		liftTries++;
@@ -571,13 +588,10 @@ public class TsunamiEntity extends BendingEffectEntity {
 			BlockJobs.blast(level, p, tough);
 			take(p);
 		}
-		trees++;
-		RandomSource rnd = level.getRandom();
-		Vec3 rel = centre.subtract(position());
+		// room for it: the oldest tree in the wave breaks up
+		makeRoom(c.i("maxTrees"), true);
 		debris.add(tree);
-		debrisCarry.put(tree.getUUID(), new Carry(life, Mth.clamp(rel.dot(dir()), -10, c.d("frontReach") * size()), rel.dot(right()),
-				Math.max(tree.radius() + 1.0, rel.y), rnd.nextDouble() * Math.PI * 2, c.d("swirlRadius") * (0.3 + rnd.nextDouble() * 0.4),
-				rnd.nextBoolean() ? 0.5 : -0.5));
+		rides.put(tree.getUUID(), newRide(level, tree, c));
 		BendingSounds.play(level, centre, "water.tree_torn", 1f);
 		return true;
 	}
@@ -608,30 +622,169 @@ public class TsunamiEntity extends BendingEffectEntity {
 		return null;
 	}
 
-	private void addDebris(ServerLevel level, BlockPos pos, BlockState st) {
-		TsunamiDebris piece = TsunamiDebris.spawn(level, owner, ability, st, Vec3.atCenterOf(pos));
-		if (piece == null) return;
-		RandomSource rnd = level.getRandom();
-		Vec3 rel = piece.position().subtract(position());
+	/** A torn block joins the wave's debris (the oldest piece breaks up when the wave already carries {@code maxDebris}). */
+	private TsunamiDebris addDebris(ServerLevel level, BlockPos pos, BlockState st) {
 		ConfigTree.Section c = cfg();
+		makeRoom(c.i("maxDebris"), false);
+		TsunamiDebris piece = TsunamiDebris.spawn(level, owner, ability, st, Vec3.atCenterOf(pos));
+		if (piece == null) return null;
 		debris.add(piece);
-		debrisCarry.put(piece.getUUID(), new Carry(life, Mth.clamp(rel.dot(dir()), -10, c.d("frontReach") * size()), rel.dot(right()),
-				Math.max(1.0, rel.y), rnd.nextDouble() * Math.PI * 2, c.d("swirlRadius") * (0.4 + rnd.nextDouble()), rnd.nextBoolean() ? 1 : -1));
+		rides.put(piece.getUUID(), newRide(level, piece, c));
+		return piece;
 	}
 
-	/** The debris tumbles along inside the wave like everything else it carries. */
+	/**
+	 * Breaks up the oldest pieces (trees, or single blocks) until there is room for one more under {@code max}, so the
+	 * wave keeps tearing new things away and its debris never runs dry. Pieces swirling round someone go last.
+	 */
+	private void makeRoom(int max, boolean tree) {
+		int count = 0;
+		for (TsunamiDebris piece : debris) {
+			if (!piece.isRemoved() && (piece.radius() > 0f) == tree) count++;
+		}
+		for (int pass = 0; pass < 2 && count >= max; pass++) {
+			Iterator<TsunamiDebris> it = debris.iterator();
+			while (it.hasNext() && count >= max) {
+				TsunamiDebris piece = it.next();
+				if (piece.isRemoved() || (piece.radius() > 0f) != tree) continue;
+				Ride ride = rides.get(piece.getUUID());
+				if (pass == 0 && ride != null && ride.mode == ESCORT) continue;
+				piece.breakUp();
+				rides.remove(piece.getUUID());
+				it.remove();
+				count--;
+			}
+		}
+	}
+
+	/**
+	 * Where a new piece rides (decision 123): most churn at the foot of the face, just in front of it, where whoever the
+	 * wave rolls at sees them tumbling; {@code rollShare} of them are carried up the face and over the lip.
+	 */
+	private Ride newRide(ServerLevel level, TsunamiDebris piece, ConfigTree.Section c) {
+		RandomSource rnd = level.getRandom();
+		Vec3 rel = piece.position().subtract(position());
+		double across = rel.dot(right());
+		boolean tree = piece.radius() > 0f;
+		double phase = rnd.nextDouble() * Math.PI * 2;
+		if (rnd.nextFloat() < c.f("rollShare")) {
+			return new Ride(ROLL, life, -0.04 + rnd.nextDouble() * 0.04, across, 0.38 + rnd.nextDouble() * 0.12, phase, 0,
+					0.022 + rnd.nextDouble() * 0.02, null);
+		}
+		double radius = tree ? 3 + rnd.nextDouble() * 4 : 1.5 + rnd.nextDouble() * 5;
+		return new Ride(FOOT, life, -0.08 + rnd.nextDouble() * 0.1, across, rnd.nextDouble() * 0.16, phase, radius,
+				(tree ? 0.05 : 0.12) + rnd.nextDouble() * (tree ? 0.07 : 0.2), null);
+	}
+
+	/**
+	 * Someone caught inside (a player) gets {@code escortDebris} pieces swirling round them, so the murk is full of
+	 * tumbling blocks and a tree: the nearest pieces of the foot leave it for them, and if there are too few, the loose
+	 * ground under them is torn up for more (two a tick).
+	 */
+	private void escort(ServerLevel level, LivingEntity e, ConfigTree.Section c) {
+		int want = c.i("escortDebris");
+		int have = 0;
+		boolean tree = false;
+		for (TsunamiDebris piece : debris) {
+			Ride ride = rides.get(piece.getUUID());
+			if (ride == null || ride.mode != ESCORT || !e.getUUID().equals(ride.escort)) continue;
+			have++;
+			tree |= piece.radius() > 0f;
+		}
+		if (have >= want) return;
+		RandomSource rnd = level.getRandom();
+		double min = c.d("escortMinRadius"), max = c.d("escortMaxRadius");
+		// the nearest pieces churning at the foot come over
+		List<TsunamiDebris> free = new ArrayList<>();
+		for (TsunamiDebris piece : debris) {
+			Ride ride = rides.get(piece.getUUID());
+			if (!piece.isRemoved() && ride != null && ride.mode != ESCORT) free.add(piece);
+		}
+		free.sort(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(e)));
+		for (TsunamiDebris piece : free) {
+			if (have >= want) break;
+			boolean isTree = piece.radius() > 0f;
+			if (isTree && tree) continue;
+			tree |= isTree;
+			double r = isTree ? max + piece.radius() * 0.5 : min + rnd.nextDouble() * (max - min);
+			rides.put(piece.getUUID(), new Ride(ESCORT, life, 0, 0, rnd.nextDouble() * 2 - 1, rnd.nextDouble() * Math.PI * 2, r,
+					(0.08 + rnd.nextDouble() * 0.12) * (rnd.nextBoolean() ? 1 : -1), e.getUUID()));
+			have++;
+		}
+		// too few: the ground under them is churned up
+		if (!BlockJobs.griefing(level)) return;
+		float loose = (float) c.d("groundHardness");
+		for (int n = 0; n < 2 && have < want; n++) {
+			int x = Mth.floor(e.getX() + (rnd.nextDouble() - 0.5) * 8), z = Mth.floor(e.getZ() + (rnd.nextDouble() - 0.5) * 8);
+			if (!level.isLoaded(new BlockPos(x, Mth.floor(getY()), z))) continue;
+			BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+			BlockState st = level.getBlockState(pos);
+			if (taken(pos) || pos.getY() > getY() + size() || !looseGround(st) || !BlockJobs.breakable(level, pos, st, loose)) continue;
+			BlockJobs.blast(level, pos, loose);
+			take(pos);
+			TsunamiDebris piece = addDebris(level, pos, st);
+			if (piece == null) continue;
+			rides.put(piece.getUUID(), new Ride(ESCORT, life, 0, 0, rnd.nextDouble() * 2 - 1, rnd.nextDouble() * Math.PI * 2,
+					min + rnd.nextDouble() * (max - min), (0.08 + rnd.nextDouble() * 0.12) * (rnd.nextBoolean() ? 1 : -1), e.getUUID()));
+			have++;
+		}
+	}
+
+	/** Where a piece of debris should be this tick, by how it rides; null when the wave lets go of it. */
+	private Vec3 rideTarget(ServerLevel level, Ride k, Vec3 d, Vec3 r, ConfigTree.Section c) {
+		double t = life - k.since;
+		if (k.mode == ESCORT) {
+			Entity e = level.getEntity(k.escort);
+			if (!(e instanceof LivingEntity le) || !le.isAlive() || !carried.containsKey(k.escort)) return null;
+			double a = k.phase + t * k.speed;
+			Vec3 centre = le.position().add(0, le.getBbHeight() * 0.5, 0);
+			// round them in the plane of the tumble, wobbling across it
+			return centre.add(d.scale(Math.cos(a) * k.radius)).add(0, Math.sin(a) * k.radius * 0.8, 0)
+					.add(r.scale(Math.sin(a * 0.5 + k.up * 3) * k.radius * 0.5 + k.up * 1.5));
+		}
+		if (powerAt(k.across) < 0.15f) return null;
+		double h = Math.max(4.0, size() * powerAt(k.across));
+		double edge = c.d("frontReach") * size() + aheadAt(k.across);
+		double along, up, across = k.across;
+		if (k.mode == ROLL) {
+			// a big loop: up the face, forward over the lip, down in front and back in at the foot
+			double a = k.phase - t * k.speed;
+			along = edge + k.along * h + Math.cos(a) * 0.13 * h;
+			up = k.up * h + Math.sin(a) * 0.38 * h;
+		} else {
+			// rolling over and over at the foot, forward at the top
+			double a = k.phase - t * k.speed;
+			along = edge + k.along * h + Math.cos(a) * k.radius;
+			up = k.up * h + k.radius + Math.sin(a) * k.radius * 0.8;
+			across += Math.sin(a * 0.31 + k.phase) * 2.0;
+		}
+		return position().add(d.scale(along)).add(r.scale(across)).add(0, Math.max(0.5, up), 0);
+	}
+
+	/** The debris rides along with the wave: churning at its foot, rolling over its lip, swirling round the caught. */
 	private void moveDebris(ServerLevel level, ConfigTree.Section c) {
 		Vec3 d = dir(), r = right();
 		Iterator<TsunamiDebris> it = debris.iterator();
 		while (it.hasNext()) {
 			TsunamiDebris piece = it.next();
-			Carry k = debrisCarry.get(piece.getUUID());
-			if (piece.isRemoved() || k == null || powerAt(k.across) < 0.15f) {
+			Ride k = rides.get(piece.getUUID());
+			if (piece.isRemoved() || k == null) {
 				it.remove();
-				if (k != null) debrisCarry.remove(piece.getUUID());
+				rides.remove(piece.getUUID());
 				continue;
 			}
-			Vec3 target = tumble(k, d, r, c);
+			Vec3 target = rideTarget(level, k, d, r, c);
+			if (target == null && k.mode == ESCORT) {
+				// the one it swirled round is out: back to the foot
+				k = newRide(level, piece, c);
+				rides.put(piece.getUUID(), k);
+				target = rideTarget(level, k, d, r, c);
+			}
+			if (target == null) {
+				it.remove();
+				rides.remove(piece.getUUID());
+				continue;
+			}
 			piece.carry(target);
 		}
 	}

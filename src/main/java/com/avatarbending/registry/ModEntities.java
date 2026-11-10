@@ -81,7 +81,7 @@ public final class ModEntities {
 					.updateInterval(1).noSave().fireImmune());
 	/** A block the tsunami tore away and carries (decision 121). */
 	public static final EntityType<TsunamiDebris> TSUNAMI_DEBRIS = register("tsunami_debris",
-			EntityType.Builder.<TsunamiDebris>of(TsunamiDebris::new, MobCategory.MISC).sized(0.9f, 0.9f).clientTrackingRange(10)
+			EntityType.Builder.<TsunamiDebris>of(TsunamiDebris::new, MobCategory.MISC).sized(0.9f, 0.9f).clientTrackingRange(16)
 					.updateInterval(1).noSave().fireImmune());
 	public static final EntityType<PhoenixEntity> PHOENIX = register("phoenix",
 			EntityType.Builder.<PhoenixEntity>of(PhoenixEntity::new, MobCategory.MISC).sized(1.2f, 1.2f).clientTrackingRange(16)

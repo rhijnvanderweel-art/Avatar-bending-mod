@@ -20,11 +20,12 @@ import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.registry.ModParticles;
 
 /**
- * Inside Ocean's Wrath's tsunami (decision 121), on the local client: the water is thick with churned-up silt, so the
- * fog closes in to a few blocks and turns a murky green-blue, the screen darkens towards its edges, sediment and
- * bubbles swirl past, the view lurches and rolls with the turbulence, and the roar of the wave is heard the way it
- * sounds underwater: muffled, deep and chaotic, with things knocking in it. Everything eases in and out over a few
- * ticks. Only what is really close can be seen, including the creatures and debris tumbling along with you.
+ * Inside Ocean's Wrath's tsunami (decisions 121, 123), on the local client: the water is thick with churned-up silt, so
+ * the fog closes in to {@code insideSight} blocks (enough to see the blocks and trees tumbling round you) and turns a
+ * murky green-blue, the screen darkens towards its edges, sediment and bubbles swirl past, the view lurches and rolls
+ * with the turbulence, and the roar of the wave is heard the way it sounds underwater: muffled, deep and chaotic, with
+ * things knocking in it. Everything eases in and out over a few ticks. Only what is really close can be seen, including
+ * the creatures and debris tumbling along with you.
  */
 public final class TsunamiView {
 	private static final RandomSource RANDOM = RandomSource.create();
@@ -65,11 +66,12 @@ public final class TsunamiView {
 		return Mth.lerp(pt, murkO, murk);
 	}
 
-	/** The fog closes in to a few blocks. */
+	/** The fog closes in to {@code insideSight} blocks (decision 123: far enough to see the debris swirling round you). */
 	public static void fog(FogData fog, float pt) {
 		float m = murk(pt);
 		if (m < 0.01f) return;
-		float end = Mth.lerp(m, fog.environmentalEnd, 6f);
+		float sight = com.avatarbending.config.BendingConfig.get().f("abilities.water.oceans_wrath.insideSight");
+		float end = Mth.lerp(m, fog.environmentalEnd, sight);
 		fog.environmentalStart = Math.min(fog.environmentalStart, Mth.lerp(m, fog.environmentalStart, -2f));
 		fog.environmentalEnd = Math.min(fog.environmentalEnd, end);
 		fog.skyEnd = Math.min(fog.skyEnd, end);
