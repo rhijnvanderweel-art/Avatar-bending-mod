@@ -142,11 +142,6 @@ public final class AbilityRunner {
 					WindStaffItem.boost(b.player());
 					return;
 				}
-				// elite mode (decision 119): the fighting slots are the elite moves
-				if (!sub && com.avatarbending.ability.elite.EliteMode.hotbarActive(b)) {
-					pressSlot(b, s, com.avatarbending.ability.elite.EliteMode.slotAbility(b, slot), sneaking);
-					return;
-				}
 				if (!sub && slot == 0 && b.player() != null && WindStaffItem.weaponMode(b.player())) {
 					tryStart(b, Abilities.STAFF_SLASH);
 					return;
@@ -321,8 +316,6 @@ public final class AbilityRunner {
 		s.active.put(def.id(), active);
 		active.start(fullMoon, noon);
 		cleanup(s);
-		// any other ability makes a Tide Bubble fall apart (decision 119)
-		com.avatarbending.ability.elite.EliteAbilities.onStarted(b, def);
 		// air bent at the sanctuary's doors opens them through their cutscene (decision 118)
 		if (b.player() != null && def.element() == Element.AIR) com.avatarbending.world.sanctuary.DoorCutscene.onAirBend(b.player(), def);
 		return active;

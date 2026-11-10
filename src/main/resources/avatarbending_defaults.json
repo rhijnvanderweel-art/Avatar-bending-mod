@@ -58,7 +58,7 @@
     "defaultDurationTicks": 900
   },
   "fire": {
-    "_comment": "Fire bending in general. Ember Skin = fire benders (and fire-main avatars) never burn; enemy fire bending still hurts them.",
+    "_comment": "Fire bending in general. Ember Skin = fire benders (and fire-main avatars) never burn; enemy fire bending still hurts them. Bending fire burns shorter than vanilla fire (decision 121): every ignite lasts its seconds times igniteScale, at most igniteMaxSeconds.",
     "blueFireChance": 0.1,
     "blueFireForAvatars": false,
     "blueFireDamageMultiplier": 1.0,
@@ -66,7 +66,9 @@
     "blockHardnessLimit": 3.0,
     "meltsSnowAndIce": true,
     "lightLevel": 13,
-    "emberSkinSoundIntervalTicks": 40
+    "emberSkinSoundIntervalTicks": 40,
+    "igniteScale": 0.35,
+    "igniteMaxSeconds": 3.0
   },
   "air": {
     "_comment": "Air in general. Air feeds fire: a burning target hit by an air ability burns this many ticks longer.",
@@ -96,45 +98,6 @@
     },
     "_comment_intro": "The first introTicks of the Avatar State (decisions 110, 112): a bubble of air, rings of water and fire and circling rocks around the avatar, who keeps moving and bending freely (no lift, no hover).",
     "introTicks": 400
-  },
-  "elite": {
-    "_comment": "Elite mode (decision 119), for the four elements (not the Avatar). Dealing damageThreshold bending damage within windowTicks makes it ready for readyTicks; the elite key (V) then plays the element's entry cutscene (entry.<element>: ticks long, the climax at climax, when creatures within pushRadius are pushed back by push and the screen shakes by shake) and the hotbar becomes the elite hotbar for durationTicks. Leaving it (the key, time running out, death, logout, the Fair Duel) starts a wait of cooldownTicks (10 minutes). fxRange: how far away the entry is seen. The entry cutscenes were shot in Blender for these lengths.",
-    "damageThreshold": 60.0,
-    "windowTicks": 600,
-    "readyTicks": 1200,
-    "durationTicks": 2400,
-    "cooldownTicks": 12000,
-    "fxRange": 96.0,
-    "entry": {
-      "water": {
-        "ticks": 70,
-        "climax": 50,
-        "pushRadius": 5.0,
-        "push": 0.9,
-        "shake": 0.4
-      },
-      "air": {
-        "ticks": 70,
-        "climax": 52,
-        "pushRadius": 6.0,
-        "push": 1.2,
-        "shake": 0.5
-      },
-      "fire": {
-        "ticks": 80,
-        "climax": 58,
-        "pushRadius": 5.0,
-        "push": 0.9,
-        "shake": 0.4
-      },
-      "earth": {
-        "ticks": 100,
-        "climax": 80,
-        "pushRadius": 7.0,
-        "push": 1.4,
-        "shake": 0.8
-      }
-    }
   },
   "passives": {
     "lightStepFallDamageMultiplier": 0.3,
@@ -555,15 +518,6 @@
         "sliceRange": 32.0,
         "fallImmunityTicks": 200
       },
-      "tailwind": {
-        "_comment": "Air 9: tap. A strong wind in the direction you face: others moving with it are faster, against it slower. You are not affected.",
-        "cooldown": 600,
-        "staminaCost": 30.0,
-        "durationTicks": 400,
-        "radius": 24.0,
-        "withBonus": 0.8,
-        "againstPenalty": 0.55
-      },
       "staff_slash": {
         "_comment": "Wind staff, weapon mode: right click on the base slot with the staff in hand (fighting mode) throws a long blade of air instead of Gust. Short cooldown, long range, good knockback. Range is before the staff's air range bonus.",
         "cooldown": 24,
@@ -618,72 +572,6 @@
         "maxHardness": 60.0,
         "shakeRadius": 120.0,
         "beamTicks": 30
-      },
-      "elite_sky_lance": {
-        "_comment": "Elite air 1 (tap, short cooldown): the clouds open over the spot looked at (range) for strikeDelay ticks (decision 120), then a beam of wind strikes it: damage and knockback to everyone within radius; a shake of shake within shakeRadius, no impact frames.",
-        "cooldown": 100,
-        "staminaCost": 12.0,
-        "range": 40.0,
-        "radius": 3.5,
-        "damage": 11.0,
-        "knockback": 1.6,
-        "shake": 0.45,
-        "shakeRadius": 24.0,
-        "strikeDelay": 8
-      },
-      "elite_hand_cannon": {
-        "_comment": "Elite air 2 (tap): look at a creature within range; the bender appears behind it (behind blocks) and both are held still in a cutscene of cutsceneTicks (both invulnerable to everyone else; decision 120: the animation's palm, blast and exit beats). The wind gathers under the palm for chargeTicks (palm to blast); the blast into the back flashes impactFrames silhouette frames; when the wind bursts out of the chest (blastLength long) it flashes exitFrames more and the blow lands: damage through every defense, knockback and knockbackUp, a shake. Afterwards the bender is burned out for burnOutTicks and slowed (slowLevel) for slowTicks.",
-        "cooldown": 900,
-        "staminaCost": 30.0,
-        "range": 24.0,
-        "behind": 0.9,
-        "cutsceneTicks": 96,
-        "damage": 24.0,
-        "knockback": 2.6,
-        "knockbackUp": 0.5,
-        "shake": 1.4,
-        "impactFrames": 3,
-        "blastLength": 9.0,
-        "burnOutTicks": 300,
-        "slowTicks": 300,
-        "slowLevel": 2,
-        "chargeTicks": 26,
-        "exitFrames": 4
-      },
-      "elite_tempest_wall": {
-        "_comment": "Elite air 3 (charge): the bender is held still while charging (maxChargeTicks; needs at least minCharge of it). Let go: the wind leaves the fists startWidth wide, fans out to width wide within spreadDistance and its front races out to length over growTicks (decision 120); it is height high (lower near the fists) and blows for blastTicks. Everyone it has reached takes damagePerTick every tick, is carried along at drift and pulled towards the middle at pullIn, and slowed.",
-        "cooldown": 700,
-        "staminaCost": 30.0,
-        "maxChargeTicks": 40,
-        "minCharge": 0.5,
-        "width": 80.0,
-        "length": 50.0,
-        "height": 20.0,
-        "blastTicks": 60,
-        "damagePerTick": 0.5,
-        "drift": 0.35,
-        "pullIn": 0.12,
-        "growTicks": 10,
-        "spreadDistance": 18.0,
-        "startWidth": 3.0
-      },
-      "elite_undertow_strike": {
-        "_comment": "Elite air 4 (tap): look at a creature within range; both see a cutscene of cutsceneTicks (both invulnerable to everyone else). From the animation's pull it is dragged in over pullTicks to slowGap short of strikeDistance in front of the bender, then in slow motion crawls the rest over slowTicks (decision 120), then the punch: damage through every defense, knockback, knockbackUp, a shake and impactFrames silhouette frames. Afterwards burned out for burnOutTicks and slowed for slowTicks.",
-        "cooldown": 600,
-        "staminaCost": 24.0,
-        "range": 30.0,
-        "cutsceneTicks": 90,
-        "pullTicks": 16,
-        "strikeDistance": 1.3,
-        "damage": 18.0,
-        "knockback": 3.0,
-        "knockbackUp": 0.7,
-        "shake": 1.3,
-        "impactFrames": 4,
-        "burnOutTicks": 160,
-        "slowTicks": 20,
-        "slowLevel": 1,
-        "slowGap": 1.5
       }
     },
     "water": {
@@ -923,68 +811,6 @@
         "breakHardness": 0.3,
         "breakHeight": 6,
         "shakeRadius": 200.0
-      },
-      "elite_tide_bubble": {
-        "_comment": "Elite water 1 (toggle, decision 119): a bubble of water that takes every hit until durability is used up (bending or not; no knockback gets through). Any other ability makes it fall apart; letting go (the toggle again) bursts it: up to burstDamage and burstKnockback (half at the edge) to everyone within burstRadius, soaked for wetSeconds, a shake of burstShake and burstFlash impact frames (decision 120). maxTicks: it falls apart by itself after this.",
-        "cooldown": 300,
-        "staminaCost": 12.0,
-        "staminaPerSecond": 1.5,
-        "durability": 60.0,
-        "maxTicks": 1200,
-        "burstRadius": 10.0,
-        "burstDamage": 14.0,
-        "burstKnockback": 2.4,
-        "wetSeconds": 8.0,
-        "burstShake": 0.7,
-        "burstFlash": 2
-      },
-      "elite_ring_tide": {
-        "_comment": "Elite water 2 (tap): a towering ring of wave rises round the bender and rolls out to radius over expandTicks (decision 120: bigger); everyone the front passes takes damage once, is carried outwards (knockback, knockbackUp) and soaked for wetSeconds; the ground shakes (shake) while it rolls.",
-        "cooldown": 160,
-        "staminaCost": 18.0,
-        "radius": 24.0,
-        "expandTicks": 32,
-        "damage": 11.0,
-        "knockback": 2.6,
-        "knockbackUp": 0.6,
-        "wetSeconds": 8.0,
-        "shake": 0.5
-      },
-      "elite_glacier_path": {
-        "_comment": "Elite water 3 (tap): a line of spikes of ice blocks runs along the ground where the bender looks, step blocks every stepTicks up to range, growing from startSize to endSize blocks high. The first creature within hitRadius (plus a little for bigger spikes) of the line gets a colossal spike (finalSize) with a crown of crownSpikes smaller ones crownRadius round it (decision 120): damage, launch upwards, frozen for freezeTicks, a shake and flash impact frames.",
-        "cooldown": 200,
-        "staminaCost": 20.0,
-        "range": 24.0,
-        "step": 1.6,
-        "stepTicks": 1,
-        "startSize": 1.5,
-        "endSize": 5.0,
-        "finalSize": 12.0,
-        "hitRadius": 1.6,
-        "damage": 17.0,
-        "launch": 0.6,
-        "freezeTicks": 80,
-        "crownSpikes": 6,
-        "crownRadius": 3.5,
-        "shake": 0.8,
-        "flash": 2
-      },
-      "elite_hailstorm": {
-        "_comment": "Elite water 4 (tap): over the spot looked at (range) a storm cloud cloudHeight up rains ice spikes for durationTicks over a circle of radius. Every creature under open sky in it is struck with chance hitChance per tick for damage each, soaked for wetSeconds. Decision 120: thunder in the cloud every thunderEvery ticks, and every spearEvery ticks a giant ice spear falls (spearFallTicks) near someone under it: spearDamage within spearRadius and slowness.",
-        "cooldown": 600,
-        "staminaCost": 30.0,
-        "range": 40.0,
-        "radius": 14.0,
-        "cloudHeight": 20.0,
-        "durationTicks": 160,
-        "hitChance": 0.12,
-        "damage": 3.0,
-        "wetSeconds": 6.0,
-        "thunderEvery": 35,
-        "spearEvery": 18,
-        "spearFallTicks": 10,
-        "spearRadius": 3.0,
-        "spearDamage": 7.0
       }
     },
     "blood": {
@@ -1164,7 +990,7 @@
         "flare": 1.0,
         "drainAllStamina": false,
         "noon": {
-          "_comment": "Inferno Blast (Noon, decision 115): with the sun's advantage at noon (6000 +- world.noonWindow). Starts as a narrow jet and flares out (width grows as (distance/range)^flare) into an enormous blast range long and 2 x coneRadius wide at the far end that burns and destroys terrain (spread over several ticks). Needs staminaCost to start, then takes all stamina (drainAllStamina) and burns up to maxTicks without any more.",
+          "_comment": "Inferno Blast (Noon, decision 115): with the sun's advantage at noon (6000 +- world.noonWindow). Starts as a narrow jet and flares out (width grows as (distance/range)^flare) into an enormous blast range long and 2 x coneRadius wide at the far end that burns and destroys terrain (spread over several ticks). Needs staminaCost to start and burns up to maxTicks without any more; when it ends (let go or maxTicks) it takes all stamina that is left (drainAllStamina, decision 121).",
           "cooldown": 1200,
           "staminaCost": 30.0,
           "staminaPerTick": 0.0,
@@ -1185,7 +1011,7 @@
         }
       },
       "phoenix_dive": {
-        "_comment": "Avatar State, fire 1-4: fly a phoenix of fire from its own eyes (speed, turnRate towards where you look) while your body stands still and takes damageReduction less damage. It explodes on a block or creature, when pressed again, beyond maxDistance or after maxTicks: damage within radius (through shields), a fire beam from the sky that stabs into the ground for beamTicks, a crater (craterRadius, craterDepth, up to maxHardness; carved at once, see world.craters) with fire. Its flyer always watches from behind the bird, cameraDistance back (decision 115). fissures cracks run out of the crater. After the impact an earthquake: a shake of quakeStrength for quakeTicks, then aftershocks more shakes aftershockGap ticks apart, each weaker, with a deep rumble (decision 115).",
+        "_comment": "Avatar State, fire 1-4: fly a phoenix of fire from its own eyes (speed, turnRate towards where you look) while your body stands still and takes damageReduction less damage. It explodes on a block or creature, when pressed again, beyond maxDistance or after maxTicks: damage within radius (through shields), a fire beam from the sky that stabs into the ground for beamTicks, a crater (craterRadius, craterDepth, up to maxHardness; carved at once, see world.craters) with fire. Its flyer always watches from behind the bird, cameraDistance back (decision 115). fissures cracks run out of the crater. After the impact an earthquake: a shake of quakeStrength for quakeTicks, then aftershocks more shakes aftershockGap ticks apart, each weaker, with a deep rumble (decision 115). After the explosion the flyer's camera stays on the blast for lingerTicks, lingerDistance back (decision 121).",
         "power": 1,
         "cooldown": 900,
         "staminaCost": 15.0,
@@ -1207,7 +1033,9 @@
         "quakeStrength": 2.6,
         "quakeTicks": 80,
         "aftershocks": 4,
-        "aftershockGap": 25
+        "aftershockGap": 25,
+        "lingerTicks": 50,
+        "lingerDistance": 34.0
       },
       "comet_fall": {
         "_comment": "Avatar State, fire 5-8: the target is where you look when you use it (range). A cutscene while you drag the comet down (castTicks), then a meteor size blocks across falls over fallTicks from where the cutscene's star hung: spawnHeight above where you stood, spawnAhead ahead and spawnSide to the right (decision 113; tools/blender/build_cutscenes.py COMET_AT holds the same numbers). Everything within damageRadius takes damage (full within the rock's size), a crater craterRadius wide (craterDepth, up to maxHardness) ringed with fire, and for boostTicks every fire bender in that world bends as at noon with boostDamageMultiplier. The crater is craterScale times as wide as the meteor (its size), with fissures cracks running out of it. After the impact an earthquake: a shake of quakeStrength for quakeTicks, then aftershocks more shakes aftershockGap ticks apart, each weaker, with a deep rumble (decision 115).",
@@ -1234,21 +1062,6 @@
         "quakeTicks": 100,
         "aftershocks": 6,
         "aftershockGap": 25
-      },
-      "elite_fire_geyser": {
-        "_comment": "Elite fire 1 (tap, short cooldown): the ground looked at (range) cracks and glows for rumbleTicks, then a geyser of fire height high erupts for eruptTicks, throwing lava bombs (decision 120): every hitEvery ticks everyone within radius takes damage, is set alight for igniteSeconds and (the first time) thrown up by launch; the ground shakes (shake).",
-        "cooldown": 110,
-        "staminaCost": 14.0,
-        "range": 36.0,
-        "rumbleTicks": 14,
-        "eruptTicks": 40,
-        "height": 14.0,
-        "radius": 2.4,
-        "hitEvery": 5,
-        "damage": 4.0,
-        "launch": 1.1,
-        "igniteSeconds": 4.0,
-        "shake": 0.5
       }
     },
     "lightning": {
@@ -1420,8 +1233,8 @@
         "cooldown": 1800,
         "staminaCost": 20.0,
         "distance": 3.0,
-        "width": 40.0,
-        "height": 200.0,
+        "width": 80.0,
+        "height": 130.0,
         "riseTicks": 80,
         "holdTicks": 20,
         "fallTicks": 40,
@@ -1463,60 +1276,6 @@
         "quakeTicks": 100,
         "aftershocks": 6,
         "aftershockGap": 25
-      },
-      "elite_boulder_storm": {
-        "_comment": "Elite earth 1 (tap): four boulders (size) rise round the bender and float for floatTicks. Left click throws the one nearest the crosshair at speed up to range; holding left click for volleyHoldTicks throws all that are left. A direct hit does damage, knockback and knockbackUp; others within 1.8 of the landing take 40 %.",
-        "cooldown": 240,
-        "staminaCost": 22.0,
-        "size": 2.2,
-        "floatTicks": 200,
-        "speed": 1.6,
-        "range": 40.0,
-        "damage": 11.0,
-        "knockback": 1.2,
-        "knockbackUp": 0.35,
-        "volleyHoldTicks": 8
-      },
-      "elite_spike_field": {
-        "_comment": "Elite earth 2 (tap, low cooldown): a spike of the ground's own blocks height high bursts out of the ground under the creature looked at (or the ground, range), with smallSpikes smaller ones ringRadius round it, each a different shape (decision 120); everyone within radius takes damage and is launched up.",
-        "cooldown": 50,
-        "staminaCost": 12.0,
-        "range": 32.0,
-        "height": 8.0,
-        "smallSpikes": 7,
-        "ringRadius": 3.2,
-        "radius": 2.8,
-        "damage": 13.0,
-        "launch": 1.0
-      },
-      "elite_fair_duel": {
-        "_comment": "Elite earth 3 (tap): look at a creature within range: both are raised over riseTicks onto a size x size platform, height above the bender (and clearance over the highest ground under it), at spotOffset either side of the middle. A countdown of countdownTicks (no moving), then the fight; leaving the platform (more than 1.5 below it or ceiling above it, or off its edge) puts a fighter back. It ends when one is defeated, or after maxTicks (npcMaxTicks for a bender without a player); the platform sinks back over lowerTicks.",
-        "cooldown": 1200,
-        "staminaCost": 25.0,
-        "range": 24.0,
-        "size": 40,
-        "height": 30,
-        "clearance": 10,
-        "spotOffset": 8.0,
-        "riseTicks": 60,
-        "countdownTicks": 80,
-        "ceiling": 30.0,
-        "maxTicks": 6000,
-        "npcMaxTicks": 200,
-        "lowerTicks": 60
-      },
-      "elite_crushing_walls": {
-        "_comment": "Elite earth 4 (tap): two walls of the ground's own blocks (wallLength long, wallHeight high; decision 120) rise distance blocks ahead along the nearest compass direction, gap either side of the line, and slam together slamAfter ticks after they rise (the animation's rise and release): damage to everyone between them, a shake and impactFrames silhouette frames.",
-        "cooldown": 400,
-        "staminaCost": 24.0,
-        "distance": 6.0,
-        "gap": 5.0,
-        "wallLength": 7.0,
-        "wallHeight": 5.0,
-        "slamAfter": 16,
-        "damage": 22.0,
-        "shake": 1.0,
-        "impactFrames": 4
       }
     }
   }

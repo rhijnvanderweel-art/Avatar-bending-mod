@@ -28,7 +28,7 @@ import com.avatarbending.sound.BendingSounds;
  * One leaf of the sanctuary's doors (decision 115), kept by the block at its hinge. It knows whether it stands open
  * and since when (clients swing the Blender mesh from that), opens the whole doorway (both leaves and the invisible
  * barrier blocks) and shuts it again after {@code world.sanctuary.doorOpenTicks}. Only wind opens it from outside:
- * every few ticks it looks for an airbending effect (a blast, a tailwind, a twister) in front of it, and its player
+ * every few ticks it looks for an airbending effect (a blast, a blade, a twister) in front of it, and its player
  * bender opens the doors through the door cutscene (decision 118, {@link com.avatarbending.world.sanctuary.DoorCutscene}).
  * From inside a plain right click opens it.
  */

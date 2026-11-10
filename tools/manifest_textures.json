@@ -5,11 +5,6 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/block/arena_stone.png",
-  "category": "Blocks",
-  "description": "16x16 duel stone: the Fair Duel's platform, dark carved stone with a ring"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png",
   "category": "Blocks",
   "description": "16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element)"
@@ -415,11 +410,6 @@
   "description": "64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/white.png",
-  "category": "Effects",
-  "description": "16x16 plain white: the bender and target in silhouette impact frames"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png",
   "category": "Achievement icons",
   "description": "16x16 tiled background of the Bending advancement tab"
@@ -428,26 +418,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of air.air_scooter (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_hand_cannon.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of air.elite_hand_cannon (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_sky_lance.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of air.elite_sky_lance (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_tempest_wall.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of air.elite_tempest_wall (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/elite_undertow_strike.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of air.elite_undertow_strike (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png",
@@ -565,26 +535,6 @@
   "description": "32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_boulder_storm.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of earth.elite_boulder_storm (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_crushing_walls.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of earth.elite_crushing_walls (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_fair_duel.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of earth.elite_fair_duel (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/elite_spike_field.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of earth.elite_spike_field (hotbar, skill tree, info panel, toast)"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast)"
@@ -628,11 +578,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/elite_fire_geyser.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of fire.elite_fire_geyser (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png",
@@ -713,26 +658,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png",
   "category": "Ability symbols",
   "description": "32x32 night-blue full-moon symbol of water.deep_freeze"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_glacier_path.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of water.elite_glacier_path (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_hailstorm.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of water.elite_hailstorm (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_ring_tide.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of water.elite_ring_tide (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/elite_tide_bubble.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of water.elite_tide_bubble (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png",

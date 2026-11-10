@@ -24,7 +24,6 @@ import com.avatarbending.entity.EarthWaveMount;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.entity.IceSpike;
 import com.avatarbending.entity.SpiritFish;
-import com.avatarbending.entity.TailwindEntity;
 import com.avatarbending.entity.TwisterEntity;
 import com.avatarbending.entity.WaterBlob;
 import com.avatarbending.entity.WaterSpout;
@@ -51,9 +50,6 @@ public final class ModEntities {
 	public static final EntityType<DustCloud> DUST_CLOUD = register("dust_cloud",
 			EntityType.Builder.<DustCloud>of(DustCloud::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
 					.updateInterval(2).noSave().fireImmune());
-	public static final EntityType<TailwindEntity> TAILWIND = register("tailwind",
-			EntityType.Builder.<TailwindEntity>of(TailwindEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10)
-					.updateInterval(20).noSave().fireImmune());
 
 	// Players can ride these (and the earth wave below). Minecraft refuses to let a player ride an entity type that cannot be saved, so they
 	// are not marked noSave(); they still never end up in a save (BendingEffectEntity.shouldBeSaved).

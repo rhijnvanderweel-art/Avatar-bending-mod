@@ -21,7 +21,6 @@ import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.entity.BendingEffectEntity;
-import com.avatarbending.entity.TailwindEntity;
 import com.avatarbending.entity.TwisterEntity;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.registry.ModAttachments;
@@ -30,7 +29,7 @@ import com.avatarbending.registry.ModParticles;
 /**
  * Every air particle and loop sound on the client (the 3D wind shapes are drawn by the renderers in
  * {@code client.render}; particles add detail around them). Three sources, all of them the same for every player who
- * can see it: effect entities (gusts, blades, twisters, tailwind) tick here; benders' public visual flags (Vortex Beam,
+ * can see it: effect entities (gusts, blades, twisters) tick here; benders' public visual flags (Vortex Beam,
  * Air Scooter, Wind Sphere, Sky Tempest) are drawn around them each tick; and server bursts arrive as {@link Payloads.Fx}.
  * Particle counts scale with the effect quality setting and stop at a per-tick budget; nothing is drawn beyond
  * {@code client.fxCullDistance}. Loop sounds follow their entity and stop with the visual.
@@ -185,7 +184,6 @@ public final class AirClientFx {
 		float q = FxPlayer.quality();
 		if (entity instanceof AirProjectile p) projectileTrail(level, p, q);
 		else if (entity instanceof TwisterEntity t) twister(level, t, q);
-		else if (entity instanceof TailwindEntity w) tailwind(level, w, q);
 	}
 
 	private static void projectileTrail(ClientLevel level, AirProjectile p, float q) {
@@ -241,21 +239,6 @@ public final class AirClientFx {
 			}
 		}
 		ClientSounds.loop("twister:" + t.getId(), t, "air.twister_loop", 1f, 1f);
-	}
-
-	private static void tailwind(ClientLevel level, TailwindEntity w, float q) {
-		Vec3 dir = w.windDirection();
-		double r = w.size();
-		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
-		int n = Math.max(1, (int) (6 * q));
-		for (int k = 0; k < n; k++) {
-			// streaks near the viewer inside the zone, so the wind is visible without filling the whole area
-			double a = RANDOM.nextDouble() * Math.PI * 2, d = RANDOM.nextDouble() * Math.min(r, 12);
-			Vec3 p = new Vec3(cam.x + Math.cos(a) * d, cam.y - 1 + RANDOM.nextDouble() * 3, cam.z + Math.sin(a) * d);
-			if (p.distanceToSqr(w.position().x, p.y, w.position().z) > r * r) continue;
-			spawn(level, ModParticles.WIND_STREAK, p.x, p.y, p.z, dir.x * 0.8, 0, dir.z * 0.8);
-		}
-		ClientSounds.loop("tailwind:" + w.getId(), w, "air.v_elytra", 0.8f, 0.7f);
 	}
 
 	// ================================================================== bursts from the server

@@ -31,8 +31,6 @@ public abstract class LivingEntityRendererMixin {
 		// a creature possessed by Puppet Master is drawn where its bloodbender is, with no delay (decision 115)
 		com.avatarbending.client.render.PossessedBodies.pin(entity, state, partialTick);
 		long frozenAt = FrozenPoses.frozenAt(entity);
-		// decision 119: drawn white in silhouette impact frames
-		state.setData(com.avatarbending.client.render.SilhouetteLayer.SHOWN, com.avatarbending.client.fx.Silhouette.shows(entity));
 		if (state instanceof HumanoidRenderState humanoid) {
 			state.setData(PoseLayer.POSE, frozenAt >= 0 ? PoseLayer.sampleAt(entity, frozenAt, 0f) : PoseLayer.sample(entity, partialTick));
 			state.setData(DaggerLayer.PUBLIC, Benders.publicState(entity));

@@ -89,7 +89,6 @@ public final class BendingDamage {
 		cookIfFire(target, kind);
 		if (!target.hurtServer(level, source, amount)) return 0;
 		if (hadArmor) Achievements.fire(attacker.player(), Achievements.ARMOR_HIT);
-		com.avatarbending.ability.elite.EliteMode.onDealt(attacker, amount);
 		return amount;
 	}
 
@@ -104,9 +103,7 @@ public final class BendingDamage {
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
 		cookIfFire(target, kind);
-		if (!target.hurtServer(level, source, amount)) return 0;
-		com.avatarbending.ability.elite.EliteMode.onDealt(attacker, amount);
-		return amount;
+		return target.hurtServer(level, source, amount) ? amount : 0;
 	}
 
 	/**
@@ -144,7 +141,11 @@ public final class BendingDamage {
 	public static void ignite(LivingEntity target, float seconds) {
 		Bender b = Benders.of(target);
 		if (b != null && b.hasPassive(Element.FIRE)) return;
-		target.igniteForSeconds(seconds);
+		// decision 121: bending fire burns far shorter than lava or a fire block, so spamming Fireball cannot stack up
+		// burn damage; it still burns a little (fire.igniteScale, at most fire.igniteMaxSeconds)
+		var c = com.avatarbending.config.BendingConfig.get();
+		float burn = Math.min(seconds * c.f("fire.igniteScale"), c.f("fire.igniteMaxSeconds"));
+		if (burn > 0) target.igniteForSeconds(burn);
 	}
 
 	/**

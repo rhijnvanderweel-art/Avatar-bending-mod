@@ -27,7 +27,6 @@ import quest_textures  # noqa: E402
 import sky_textures  # noqa: E402
 import sanctuary_textures  # noqa: E402
 import oasis_textures  # noqa: E402
-import elite_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -896,7 +895,6 @@ def main() -> None:
     sky_textures.generate(TEX, register)
     sanctuary_textures.generate(TEX, register)
     oasis_textures.generate(TEX, register)
-    elite_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"

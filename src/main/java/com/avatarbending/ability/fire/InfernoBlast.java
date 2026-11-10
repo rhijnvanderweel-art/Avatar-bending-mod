@@ -54,8 +54,6 @@ final class InfernoBlast extends ActiveAbility {
 		Attr.set(e, Attributes.MOVEMENT_SPEED, ROOT_SPEED, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		Attr.set(e, Attributes.JUMP_STRENGTH, ROOT_JUMP, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		playAnim(noon ? "fire/inferno_blast_noon_start" : "fire/inferno_blast_start");
-		// noon: the sun's full power costs everything the bender has left, and then nothing more while it lasts
-		if (noon && cfg().b("drainAllStamina") && !harmless()) Stamina.drain(bender, bender.runtime().stamina());
 	}
 
 	@Override
@@ -147,6 +145,9 @@ final class InfernoBlast extends ActiveAbility {
 		Attr.clear(e, Attributes.JUMP_STRENGTH, ROOT_JUMP);
 		stopAnim("full");
 		playAnim("fire/inferno_blast_end");
+		// noon: the sun's full power costs everything the bender has left, paid when they let go (decision 121), so
+		// it blazes for as long as they hold it and they are spent only afterwards
+		if (noon && blasting && cfg().b("drainAllStamina") && !harmless()) Stamina.drain(bender, bender.runtime().stamina());
 		if (blasting) {
 			cue("fire.stream_end");
 			fired(hitAny);

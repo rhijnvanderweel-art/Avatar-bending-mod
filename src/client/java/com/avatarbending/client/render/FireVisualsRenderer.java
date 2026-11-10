@@ -246,9 +246,11 @@ public final class FireVisualsRenderer {
 		pose.translate(rel.x, rel.y + s * 0.25f, rel.z);
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 11f));
 		pose.scale(s, s * 0.8f, s);
-		FireModels.fire(c, WindModels.ball(), st, pose, t.blue, (int) ((1f - f) * 235) << 24 | 0xFFFFFF);
+		// it fades slowly at first, then quickly, so a big blast stays on screen
+		float fade = 1f - f * f;
+		FireModels.fire(c, WindModels.ball(), st, pose, t.blue, (int) (fade * 235) << 24 | 0xFFFFFF);
 		pose.scale(1.2f, 1.2f, 1.2f);
-		FireModels.glow(c, WindModels.ball(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.8f * (1f - f));
+		FireModels.glow(c, WindModels.ball(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.8f * fade);
 		pose.popPose();
 	}
 

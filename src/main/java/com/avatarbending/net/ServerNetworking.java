@@ -176,7 +176,6 @@ public final class ServerNetworking {
 			if (r.avatarStateUntil() > now) {
 				map.put(AVATAR_STATE_TIMER, new long[] {r.avatarStateUntil() - BendingConfig.get().i("avatar.stateDurationTicks"), r.avatarStateUntil()});
 			}
-			com.avatarbending.ability.elite.EliteMode.putTimers(player, map);
 			ServerNet.send(player, new Payloads.Cooldowns(now, map));
 		}
 		if (force || r.dirtyMode) {

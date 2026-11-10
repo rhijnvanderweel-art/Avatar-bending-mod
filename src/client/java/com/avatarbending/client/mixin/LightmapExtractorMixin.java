@@ -17,7 +17,5 @@ public abstract class LightmapExtractorMixin {
 	private void avatarbending$moonlight(LightmapRenderState state, float partialTicks, CallbackInfo ci) {
 		// the values are only worked out afresh on ticks that rebuild the lightmap, so only then is it safe to add to them
 		if (state.needsUpdate && state.skyLightColor != null) SummonedMoonRenderer.light(state);
-		// decision 119: the silhouette impact frames turn every light off
-		com.avatarbending.client.fx.Silhouette.lightmap(state);
 	}
 }

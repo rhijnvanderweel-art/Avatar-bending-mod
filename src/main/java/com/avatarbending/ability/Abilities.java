@@ -32,7 +32,6 @@ public final class Abilities {
 	public static final AbilityDef TWISTER = slot("air.twister", Element.AIR, 6, ActivationType.TAP, false, WaterskinUse.NONE);
 	public static final AbilityDef WIND_SPHERE = slot("air.wind_sphere", Element.AIR, 7, ActivationType.TOGGLE, false, WaterskinUse.NONE);
 	public static final AbilityDef SKY_TEMPEST = slot("air.sky_tempest", Element.AIR, 8, ActivationType.TAP, false, WaterskinUse.NONE);
-	public static final AbilityDef TAILWIND = slot("air.tailwind", Element.AIR, 9, ActivationType.TAP, false, WaterskinUse.NONE);
 	/** Wind staff weapon mode: not in the skill tree or hotbar; used with the staff in hand (see WindStaffItem). */
 	public static final AbilityDef STAFF_SLASH = item("air.staff_slash", Element.AIR);
 
@@ -92,42 +91,7 @@ public final class Abilities {
 	public static final AbilityDef TITAN_WALL = avatarMove("earth.titan_wall", Element.EARTH, ActivationType.TAP);
 	public static final AbilityDef EARTHEN_MOON = avatarMove("earth.earthen_moon", Element.EARTH, ActivationType.TAP);
 
-	// ---------------------------------------------------------------- elite mode (decision 119)
-	// What the fighting hotbar becomes while a bender of the four elements is in elite mode (see elite/EliteMode): in no
-	// skill tree, never unlocked one by one, in this order on the elite hotbar.
-	private static final Map<Element, List<AbilityDef>> ELITE = new EnumMap<>(Element.class);
-	public static final AbilityDef ELITE_TIDE_BUBBLE = elite("water.elite_tide_bubble", Element.WATER, ActivationType.TOGGLE);
-	public static final AbilityDef ELITE_RING_TIDE = elite("water.elite_ring_tide", Element.WATER, ActivationType.TAP);
-	public static final AbilityDef ELITE_GLACIER_PATH = elite("water.elite_glacier_path", Element.WATER, ActivationType.TAP);
-	public static final AbilityDef ELITE_HAILSTORM = elite("water.elite_hailstorm", Element.WATER, ActivationType.TAP);
-	public static final AbilityDef ELITE_SKY_LANCE = elite("air.elite_sky_lance", Element.AIR, ActivationType.TAP);
-	public static final AbilityDef ELITE_HAND_CANNON = elite("air.elite_hand_cannon", Element.AIR, ActivationType.TAP);
-	public static final AbilityDef ELITE_TEMPEST_WALL = elite("air.elite_tempest_wall", Element.AIR, ActivationType.CHARGE);
-	public static final AbilityDef ELITE_UNDERTOW_STRIKE = elite("air.elite_undertow_strike", Element.AIR, ActivationType.TAP);
-	public static final AbilityDef ELITE_FIRE_GEYSER = elite("fire.elite_fire_geyser", Element.FIRE, ActivationType.TAP);
-	public static final AbilityDef ELITE_BOULDER_STORM = elite("earth.elite_boulder_storm", Element.EARTH, ActivationType.TAP);
-	public static final AbilityDef ELITE_SPIKE_FIELD = elite("earth.elite_spike_field", Element.EARTH, ActivationType.TAP);
-	public static final AbilityDef ELITE_FAIR_DUEL = elite("earth.elite_fair_duel", Element.EARTH, ActivationType.TAP);
-	public static final AbilityDef ELITE_CRUSHING_WALLS = elite("earth.elite_crushing_walls", Element.EARTH, ActivationType.TAP);
-
 	private Abilities() {
-	}
-
-	/** An elite ability: number 0 like an item ability (always "unlocked"), in no element's list, on its element's elite hotbar. */
-	private static AbilityDef elite(String id, Element element, ActivationType activation) {
-		AbilityDef def = new AbilityDef(id, element, null, 0, activation, BaseInput.NONE, false, false, WaterskinUse.NONE);
-		BY_ID.put(def.id(), def);
-		ELITE.computeIfAbsent(element, e -> new ArrayList<>()).add(def);
-		return def;
-	}
-
-	/** The elite hotbar of an element, in slot order (empty for the avatar). */
-	public static List<AbilityDef> eliteOf(Element element) {
-		return element == null ? List.of() : Collections.unmodifiableList(ELITE.getOrDefault(element, List.of()));
-	}
-
-	public static boolean isElite(AbilityDef def) {
-		return def != null && def.element() != null && ELITE.getOrDefault(def.element(), List.of()).contains(def);
 	}
 
 	private static AbilityDef passive(String id, Element element) {
@@ -233,7 +197,8 @@ public final class Abilities {
 
 	/**
 	 * Avatar slot choices. Slot 1 is the main element (its base abilities); slots 2-7 map to ability numbers 3-8 of
-	 * each element, and slot 7 additionally offers Air 9 (Tailwind). Since decision 115 water has an ability 8 (Water Cannon) too.
+	 * each element. Since decision 115 water has an ability 8 (Water Cannon) too. (Air 9, Tailwind, was removed in
+	 * decision 121.)
 	 */
 	public static List<AbilityDef> avatarOptions(int slot) {
 		List<AbilityDef> out = new ArrayList<>();
@@ -242,7 +207,6 @@ public final class Abilities {
 		for (Element e : Element.CLASSIC) {
 			AbilityDef def = number(e, number);
 			if (def != null) out.add(def);
-			if (slot == 7 && e == Element.AIR) out.add(number(Element.AIR, 9));
 		}
 		return out;
 	}

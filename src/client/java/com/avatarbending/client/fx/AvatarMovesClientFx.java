@@ -64,14 +64,28 @@ public final class AvatarMovesClientFx {
 	/** The phoenix the local player flies right now, or null. */
 	private static PhoenixEntity riddenBird;
 
+	/** After the phoenix explodes, the camera stays on the blast a while (decision 121): where, and until when. */
+	private static Vec3 lingerAt;
+	private static long lingerUntil = -1;
+
 	public static void tick(Minecraft mc) {
 		if (mc.player == null || mc.level == null) {
 			riddenBird = null;
+			lingerUntil = -1;
 			return;
 		}
 		PublicBenderState pub = mc.player.getAttached(ModAttachments.PUBLIC);
 		int id = pub == null ? 0 : pub.visual(Abilities.PHOENIX_DIVE.id());
+		PhoenixEntity was = riddenBird;
 		riddenBird = id > 0 && mc.level.getEntity(id) instanceof PhoenixEntity bird ? bird : null;
+		if (was != null && riddenBird == null) {
+			// the bird is gone (it exploded): pull back and up from where it was and watch the blast before going home
+			double back = com.avatarbending.config.BendingConfig.get().d("abilities.fire.phoenix_dive.lingerDistance");
+			Vec3 look = mc.player.getLookAngle();
+			lingerAt = was.position().subtract(look.scale(back)).add(0, back * 0.45, 0);
+			lingerUntil = mc.level.getGameTime() + com.avatarbending.config.BendingConfig.get().i("abilities.fire.phoenix_dive.lingerTicks");
+		}
+		if (lingerUntil >= 0 && mc.level.getGameTime() >= lingerUntil) lingerUntil = -1;
 		// the camera entity must stay the player (only then does the client send where they look)
 		if (mc.getCameraEntity() instanceof PhoenixEntity) mc.setCameraEntity(mc.player);
 	}
@@ -83,7 +97,7 @@ public final class AvatarMovesClientFx {
 
 	/** True while the local player flies a phoenix. */
 	public static boolean ridingPhoenix() {
-		return riddenBird != null && !riddenBird.isRemoved();
+		return riddenBird != null && !riddenBird.isRemoved() || lingerUntil >= 0;
 	}
 
 	/**
@@ -92,6 +106,7 @@ public final class AvatarMovesClientFx {
 	 */
 	public static Vec3 phoenixCamera(float pt, Vec3 look) {
 		PhoenixEntity bird = riddenBird;
+		if ((bird == null || bird.isRemoved()) && lingerUntil >= 0 && lingerAt != null) return lingerAt;
 		if (bird == null || bird.isRemoved()) return null;
 		Vec3 at = new Vec3(Mth.lerp(pt, bird.xo, bird.getX()), Mth.lerp(pt, bird.yo, bird.getY()) + 0.6, Mth.lerp(pt, bird.zo, bird.getZ()));
 		// always behind the bird, a little further back than vanilla's third person, so the flyer sees all round it
@@ -211,20 +226,45 @@ public final class AvatarMovesClientFx {
 		flashNear(c, 120, 1f);
 	}
 
+	/**
+	 * The phoenix's explosion (decision 121: it was over too fast and seen from too far): a fireball half again the
+	 * blast's radius that fades slowly, a white-hot core that lingers, a column of fire and smoke boiling up into a
+	 * cloud, three shock rings racing out, dust and flying rock, embers raining down and the crater glowing.
+	 */
 	private static void phoenixImpact(ClientLevel level, Payloads.Fx fx, float q) {
 		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
 		boolean blue = com.avatarbending.client.render.FireModels.isBlue(fx.color());
-		FireVisualsRenderer.fireball(c, fx.scale(), 26, blue);
-		FireVisualsRenderer.fireShockwave(c, fx.scale() * 1.8f, 22, blue);
+		float r = fx.scale();
+		FireVisualsRenderer.fireball(c, r * 1.5f, 60, blue);
+		FireVisualsRenderer.fireball(c.add(0, r * 0.2, 0), r * 0.7f, 90, blue);
+		FireVisualsRenderer.fireball(c.add(0, r * 1.1, 0), r * 0.9f, 110, blue);
+		FireVisualsRenderer.fireShockwave(c, r * 2f, 26, blue);
+		FireVisualsRenderer.fireShockwave(c, r * 3.2f, 40, blue);
+		BenderVisualsRenderer.shockwave(c.add(0, 0.3, 0), r * 4.5f, 50);
+		EarthVisualsRenderer.dustRing(c, r * 2.2f, 90);
+		AvatarMovesRenderer.craterGlow(c, r * 1.1f, blue ? 0x4F9CFF : 0xFF6A20, 220);
 		// the beam from the sky lingers, stabbing into the ground (seed: its life in ticks)
-		AvatarMovesRenderer.pillar(c, fx.scale() * 0.6f, fx.color(), Math.max(30, fx.seed()));
-		FireVisualsRenderer.fireShockwave(c, fx.scale() * 3f, 34, blue);
-		for (int k = 0; k < Math.max(20, (int) (100 * q)); k++) {
-			Vec3 v = rnd(1).normalize().scale(0.3 + RANDOM.nextDouble() * 0.9);
-			spawn(level, blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME, c.x, c.y, c.z, v.x, Math.abs(v.y) * 0.8, v.z);
-			if (k % 3 == 0) spawn(level, ModParticles.SMOKE, c.x, c.y + 1, c.z, v.x * 0.4, 0.2 + Math.abs(v.y) * 0.3, v.z * 0.4);
+		AvatarMovesRenderer.pillar(c, r * 0.6f, fx.color(), Math.max(30, fx.seed()));
+		for (int k = 0; k < Math.max(14, (int) (40 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.8 + RANDOM.nextDouble() * 1.2);
+			EarthVisualsRenderer.chunk(c.add(0, 2, 0), new Vec3(v.x, Math.abs(v.y) + 0.8, v.z), 0.6f + RANDOM.nextFloat() * 1.4f, 70, RANDOM.nextInt());
 		}
-		flashNear(c, 80, 0.9f);
+		for (int k = 0; k < Math.max(60, (int) (260 * q)); k++) {
+			Vec3 v = rnd(1).normalize().scale(0.5 + RANDOM.nextDouble() * 1.6);
+			spawn(level, blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME, c.x, c.y + 1, c.z, v.x, Math.abs(v.y) * 0.9, v.z);
+			if (k % 2 == 0) spawn(level, ModParticles.SMOKE, c.x + rnd1(r * 0.3), c.y + 2, c.z + rnd1(r * 0.3), v.x * 0.3, 0.5 + Math.abs(v.y) * 0.5, v.z * 0.3);
+		}
+		// the boiling column: fire and smoke climbing far above the blast
+		for (int k = 0; k < Math.max(60, (int) (220 * q)); k++) {
+			double up = 0.8 + RANDOM.nextDouble() * 2.2;
+			spawn(level, k % 3 == 0 ? (blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME) : ModParticles.SMOKE, c.x + rnd1(r * 0.25), c.y + 1,
+					c.z + rnd1(r * 0.25), rnd1(0.2), up, rnd1(0.2));
+		}
+		for (int k = 0; k < Math.max(40, (int) (160 * q)); k++) {
+			spawn(level, blue ? ModParticles.EMBER_BLUE : ModParticles.EMBER, c.x + rnd1(r * 1.6), c.y + r * (0.6 + RANDOM.nextDouble()), c.z + rnd1(r * 1.6),
+					rnd1(0.1), -0.15, rnd1(0.1));
+		}
+		flashNear(c, 160, 1f);
 	}
 
 	private static void cometTrail(ClientLevel level, Payloads.Fx fx, float q) {

@@ -41,7 +41,6 @@ public abstract class FogRendererMixin {
 	private void avatarbending$dustColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkness,
 			Vector4f color, CallbackInfo ci) {
 		SummonedMoonRenderer.fog(color);
-		com.avatarbending.client.fx.Silhouette.fog(color);
 		DustCloud cloud = DustClouds.veiling(camera.entity(), camera.position());
 		if (cloud == null) return;
 		float k = 0.85f * cloud.density();

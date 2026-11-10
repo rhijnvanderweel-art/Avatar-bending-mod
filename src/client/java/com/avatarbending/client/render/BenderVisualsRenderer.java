@@ -65,7 +65,6 @@ public final class BenderVisualsRenderer {
 			AvatarVisuals.clear();
 			AvatarMovesRenderer.clear();
 			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
-			EliteRenderer.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
@@ -90,7 +89,6 @@ public final class BenderVisualsRenderer {
 			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			AvatarVisuals.bender(pose, collector, le, pub, cam, pt, self);
-			EliteRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			if (pub.visual(WindStaffItem.GLIDE_VISUAL) != 0 && le.isFallFlying()) GliderVisuals.render(pose, collector, le, cam, pt);
 		}
 		double now = level.getGameTime() + (double) pt;
@@ -101,7 +99,6 @@ public final class BenderVisualsRenderer {
 		AvatarVisuals.transients(pose, collector, now, cam);
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
-		EliteRenderer.render(pose, collector, now, cam, level);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);
 		ClashRenderer.render(pose, collector, cam, pt, level);
 	}
@@ -128,12 +125,29 @@ public final class BenderVisualsRenderer {
 	}
 
 	/** A wide, faint wind shell around the bender (fainter in first person, so it doesn't hide the view). */
+	/**
+	 * Wind Sphere (decision 121: easier to see through): the ball of air itself is only a faint haze, and three thin
+	 * rings of wind wheel round its surface on tilted paths, so its edge is plain while the world shows through it.
+	 */
 	private static void sphere(PoseStack pose, SubmitNodeCollector collector, EntityRenderState state, Vec3 rel, float radius, boolean self) {
+		float age = state.ageInTicks;
 		pose.pushPose();
 		pose.translate(rel.x, rel.y, rel.z);
+		pose.pushPose();
 		float s = radius * 2f;
 		pose.scale(s, s, s);
-		WindModels.submit(collector, WindModels.ball(), state, pose, self ? 0x40FFFFFF : 0x90FFFFFF);
+		WindModels.submit(collector, WindModels.ball(), state, pose, self ? 0x14FFFFFF : 0x38FFFFFF);
+		pose.popPose();
+		for (int k = 0; k < 3; k++) {
+			pose.pushPose();
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(k * 60f + age * (5f + k * 2f)));
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(35f + k * 45f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(age * (14f + k * 4f) * (k % 2 == 0 ? 1 : -1)));
+			float r = radius / 0.5f;
+			pose.scale(r, 0.35f, r);
+			WindModels.submit(collector, WindModels.ring(), state, pose, (self ? 0x70 : 0xB0) << 24 | 0xFFFFFF);
+			pose.popPose();
+		}
 		pose.popPose();
 	}
 

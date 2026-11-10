@@ -12,7 +12,7 @@ import com.avatarbending.AvatarBending;
 public final class ModParticles {
 	/** Soft swirl of air that grows and fades (gusts, impacts, the scooter ball, the sphere shell). */
 	public static final SimpleParticleType AIR_PUFF = register("air_puff");
-	/** Thin fast streak that flies along its velocity (wind lines, blades, tailwind). */
+	/** Thin fast streak that flies along its velocity (wind lines, blades). */
 	public static final SimpleParticleType WIND_STREAK = register("wind_streak");
 	/** Flat ring that expands (stomp burst shock ring, sphere pop). */
 	public static final SimpleParticleType AIR_RING = register("air_ring");

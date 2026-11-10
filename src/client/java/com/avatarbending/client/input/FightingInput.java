@@ -70,12 +70,6 @@ public final class FightingInput {
 		while (Keys.FIGHTING_MODE.consumeClick()) toggleFighting();
 		while (Keys.SKILL_TREE.consumeClick()) ScreenOpener.openSkillTree();
 		while (Keys.CHOOSE_ELEMENT.consumeClick()) ScreenOpener.openElementSelect(false);
-		// elite mode (decision 119): the server decides whether it is ready
-		while (Keys.ELITE.consumeClick()) {
-			if (ClientState.fighting && mc.gui.screen() == null) {
-				net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new Payloads.PlayerSetting("elite", "toggle"));
-			}
-		}
 
 		BenderData data = ClientState.data();
 		// right after the first element choice: how should the fighting hotbar work? (asked once, decision 115)
@@ -97,7 +91,7 @@ public final class FightingInput {
 		if (keysScheme) {
 			abilityKeys(mc, player, data);
 		} else {
-			for (int i = 0; i < com.avatarbending.client.hud.EliteHud.slotCount(); i++) {
+			for (int i = 0; i < BenderData.SLOTS; i++) {
 				if (pressed(Keys.keyName(KeyBindings.SLOT_BINDINGS.get(i)))) selectSlot(i);
 			}
 			for (int k = 0; k < 2; k++) {
@@ -111,7 +105,8 @@ public final class FightingInput {
 
 		// keys scheme: the mouse only bends with an empty hand, so items in hand work as usual
 		boolean mouseBends = !keysScheme || player.getMainHandItem().isEmpty();
-		boolean use = mouseBends && mc.options.keyUse.isDown() && !hasOwnUse(player.getMainHandItem());
+		// scroll scheme (decision 121): bending comes first, whatever is in either hand (food, a shield, a bow...)
+		boolean use = mouseBends && mc.options.keyUse.isDown() && (!keysScheme || !hasOwnUse(player.getMainHandItem()));
 		if (use != useDown) {
 			useDown = use;
 			useDownSince = use ? mc.level.getGameTime() : -1;
@@ -152,7 +147,6 @@ public final class FightingInput {
 			}
 			if (!pressed(Keys.keyName(binding)) && !clicked) continue;
 			if (binding.equals(heldKey)) continue;
-			if (KeyBindings.SLOT_BINDINGS.indexOf(binding) >= com.avatarbending.client.hud.EliteHud.slotCount()) continue;
 			releaseKey();
 			selectSlot(KeyBindings.SLOT_BINDINGS.indexOf(binding));
 			pressKey(mc, player, binding);
@@ -223,10 +217,14 @@ public final class FightingInput {
 		KEY_STATE.clear();
 	}
 
-	/** True while vanilla right-click use should be suppressed (keys scheme: only with an empty hand). */
+	/**
+	 * True while vanilla right-click use should be suppressed: always in the scroll scheme (right click bends, held
+	 * items wait until fighting mode is off; decision 121), in the keys scheme only with an empty hand.
+	 */
 	public static boolean blocksUse(Minecraft mc) {
 		if (!ClientState.fighting || mc.player == null || mc.gui.screen() != null) return false;
-		if (keysScheme() && !mc.player.getMainHandItem().isEmpty()) return false;
+		if (!keysScheme()) return true;
+		if (!mc.player.getMainHandItem().isEmpty()) return false;
 		return !hasOwnUse(mc.player.getMainHandItem());
 	}
 
@@ -255,7 +253,7 @@ public final class FightingInput {
 		if (ClientState.subActive) {
 			setSub(true, ClientState.subSlot == 0 ? 1 : 0);
 		} else {
-			selectSlot(Math.floorMod(ClientState.slot + direction, com.avatarbending.client.hud.EliteHud.slotCount()));
+			selectSlot(Math.floorMod(ClientState.slot + direction, BenderData.SLOTS));
 		}
 		return true;
 	}
