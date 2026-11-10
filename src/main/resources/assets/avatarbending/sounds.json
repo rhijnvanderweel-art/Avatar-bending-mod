@@ -529,6 +529,14 @@
     ],
     "subtitle": "subtitles.avatarbending.air.stomp_crack"
   },
+  "air.stomp_spray": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp_spray"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp_spray"
+  },
   "air.stomp_dust": {
     "sounds": [
       {

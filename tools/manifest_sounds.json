@@ -108,6 +108,12 @@
   "seconds": 1.85
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp_spray.ogg",
+  "category": "Air",
+  "description": "Stomp Burst (decision 122): half a second after the stamp the dust bursts out of the cracks, a pressurised blast",
+  "seconds": 2.4
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg",
   "category": "Air",
   "description": "Tailwind: long sweeping gale",

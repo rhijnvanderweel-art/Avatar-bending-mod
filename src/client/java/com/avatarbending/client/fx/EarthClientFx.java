@@ -213,17 +213,28 @@ public final class EarthClientFx {
 			}
 			if (s == EarthBoulder.FALLING) ClientSounds.loop("skycrash:" + b.getId(), b, "earth.boulder_fall", 1.2f, 1f);
 		} else if (entity instanceof DustCloud c && c.stomp()) {
-			// Stomp Burst (decision 121): white dust jetting up out of the cracks without a break, then settling
+			// Stomp Burst (decisions 121, 122): half a second of grit trickling from the cracks, then white dust bursts out of
+			// them and keeps jetting up without a break, then settles
 			if (c.dispersing() >= 0) {
 				ClientSounds.stopLoop("dust:" + c.getId());
 				return;
 			}
 			java.util.List<Vec3> cracks = com.avatarbending.client.render.GroundCracks.points(c.position(), 2);
-			int n = Math.max(2, (int) (14 * q));
+			float spray = c.sprayAge(0f);
+			if (spray < 0f) {
+				for (int k = 0; k < Math.max(1, (int) (4 * q)) && !cracks.isEmpty(); k++) {
+					Vec3 p = cracks.get(RANDOM.nextInt(cracks.size()));
+					spawn(level, ModParticles.DUST, p.x + rnd(0.2), p.y + 0.05, p.z + rnd(0.2), rnd(0.02), 0.04 + RANDOM.nextDouble() * 0.05, rnd(0.02));
+				}
+				return;
+			}
+			boolean burst = spray < 3f;
+			int n = Math.max(2, (int) ((burst ? 40 : 16) * q));
 			for (int k = 0; k < n; k++) {
 				Vec3 p = cracks.isEmpty() ? c.position().add(rnd(c.size()), 0, rnd(c.size())) : cracks.get(RANDOM.nextInt(cracks.size()));
-				spawn(level, k % 3 == 0 ? ModParticles.AIR_RING : ModParticles.AIR_PUFF, p.x + rnd(0.2), p.y + 0.1, p.z + rnd(0.2), rnd(0.04),
-						0.35 + RANDOM.nextDouble() * 0.35, rnd(0.04));
+				double up = (burst ? 0.8 : 0.4) + RANDOM.nextDouble() * (burst ? 0.6 : 0.35);
+				spawn(level, k % 3 == 0 ? ModParticles.AIR_RING : ModParticles.AIR_PUFF, p.x + rnd(0.2), p.y + 0.1, p.z + rnd(0.2), rnd(0.05),
+						up, rnd(0.05));
 			}
 			ClientSounds.loop("dust:" + c.getId(), c, "air.stomp_dust", 1f, 1f);
 		} else if (entity instanceof DustCloud c) {

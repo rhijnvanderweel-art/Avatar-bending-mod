@@ -195,6 +195,11 @@
   "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png",
+  "category": "Effects",
+  "description": "64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/wind.png",
   "category": "Effects",
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"

@@ -322,6 +322,19 @@ def air_stomp_dust():
     return s.loopable(s.mix((hiss, 1.0, 0), (roar, 1.0, 0), (grit, 1.0, 0)))
 
 
+@sound("air/stomp_spray", "Air", "Stomp Burst (decision 122): half a second after the stamp the dust bursts out of the cracks, a pressurised blast")
+def air_stomp_spray():
+    dur = 1.6
+    # the cracks blow: a hard thump, a rushing pressure blast that opens up bright and settles into a roar
+    thump = s.osc(dur, 90, 34, "sine") * s.env_exp(dur, 0.002, 0.22)
+    blast = s.sweep_bandpass(s.white(dur), 500, 5200, q=1.4) * s.env_exp(dur, 0.01, 0.55)
+    roar = s.lowpass(s.pink(dur), 900) * s.env_exp(dur, 0.04, 0.8)
+    grit = s.bandpass(s.crackle(dur, 320, 0.004), 900, 6000) * s.env_exp(dur, 0.005, 0.45)
+    mix = s.mix((thump, 1.0, 0), (blast, 0.9, 0), (roar, 0.8, 0), (grit, 0.5, 0))
+    mix = np.tanh(mix * 1.8) / np.tanh(1.8)
+    return s.fade(s.reverb(mix, room=0.55, wet=0.25, tail=0.8))
+
+
 @sound("air/twister_start", "Air", "Twister forms: swirling rise")
 def air_twister_start():
     w = s.sweep_bandpass(s.pink(1.0), 200, 1500, q=1.6) * s.env_swell(1.0, 0.75, 1.3)

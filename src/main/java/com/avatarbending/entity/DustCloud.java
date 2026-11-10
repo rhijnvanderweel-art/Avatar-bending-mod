@@ -32,9 +32,14 @@ public class DustCloud extends BendingEffectEntity {
 	private static final EntityDataAccessor<Integer> DISPERSING = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.INT);
 	/** Stomp Burst's dust (decision 121): white, sprays out of the cracks, stuns and hurts everyone in it. */
 	private static final EntityDataAccessor<Boolean> STOMP = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.BOOLEAN);
+	/** Stomp Burst's dust: ticks after the stamp before it bursts out of the cracks (decision 122). */
+	private static final EntityDataAccessor<Integer> SPRAY_DELAY = SynchedEntityData.defineId(DustCloud.class, EntityDataSerializers.INT);
+	/** Ticks the stomp dust takes to thicken once it bursts out. */
+	private static final float SPRAY_RAMP_TICKS = 8f;
 	/** Server: the stomp dust's numbers (damage per hit, ticks between hits, how long a stun lasts, ticks it sprays). */
 	private float stompDamage;
 	private int stompEvery = 10, stompStun = 6, stompTicks;
+	private boolean sprayHeard;
 
 	public DustCloud(EntityType<? extends DustCloud> type, Level level) {
 		super(type, level);
@@ -47,6 +52,7 @@ public class DustCloud extends BendingEffectEntity {
 		builder.define(VISIBILITY, 3f);
 		builder.define(DISPERSING, -1);
 		builder.define(STOMP, false);
+		builder.define(SPRAY_DELAY, 0);
 	}
 
 	public static DustCloud spawn(Bender owner, AbilityDef def, Vec3 at, float radius, float height, float visibility, int maxTicks) {
@@ -63,15 +69,16 @@ public class DustCloud extends BendingEffectEntity {
 	}
 
 	/**
-	 * Stomp Burst's dust (decision 121): white and opaque, it sprays out of the cracks for {@code ticks}, then settles.
-	 * Everyone in it but the bender is stunned (cannot move, attack or bend) and takes {@code damage} every
-	 * {@code every} ticks.
+	 * Stomp Burst's dust (decisions 121, 122): {@code delay} ticks after the stamp it bursts out of the cracks, white and
+	 * opaque, and keeps spraying for {@code ticks}, then settles. Everyone in it but the bender is stunned (cannot move,
+	 * attack or bend) and takes {@code damage} every {@code every} ticks.
 	 */
-	public static DustCloud spawnStomp(Bender owner, AbilityDef def, Vec3 at, float radius, float height, float visibility, int ticks, float damage,
-			int every, int stun, boolean harmless) {
-		DustCloud c = spawn(owner, def, at, radius, height, visibility, ticks);
+	public static DustCloud spawnStomp(Bender owner, AbilityDef def, Vec3 at, float radius, float height, float visibility, int delay, int ticks,
+			float damage, int every, int stun, boolean harmless) {
+		DustCloud c = spawn(owner, def, at, radius, height, visibility, delay + ticks);
 		c.harmless = harmless;
 		c.entityData.set(STOMP, true);
+		c.entityData.set(SPRAY_DELAY, Math.max(0, delay));
 		c.stompDamage = damage;
 		c.stompEvery = Math.max(1, every);
 		c.stompStun = Math.max(1, stun);
@@ -82,6 +89,11 @@ public class DustCloud extends BendingEffectEntity {
 	/** True for Stomp Burst's white dust. */
 	public boolean stomp() {
 		return this.entityData.get(STOMP);
+	}
+
+	/** Ticks since the stomp dust burst out of the cracks (negative before it does). */
+	public float sprayAge(float pt) {
+		return tickCount + pt - this.entityData.get(SPRAY_DELAY);
 	}
 
 	public float height() {
@@ -109,10 +121,15 @@ public class DustCloud extends BendingEffectEntity {
 		return start < 0 ? -1 : tickCount - start;
 	}
 
-	/** 1 while the cloud stands, falling to 0 while it is pulled apart. */
+	/**
+	 * 1 while the cloud stands, falling to 0 while it is pulled apart. The stomp dust is 0 until it bursts out of the
+	 * cracks and thickens over a few ticks.
+	 */
 	public float density() {
 		int d = dispersing();
-		return d < 0 ? 1f : Math.max(0f, 1f - d / (float) DISPERSE_TICKS);
+		float k = d < 0 ? 1f : Math.max(0f, 1f - d / (float) DISPERSE_TICKS);
+		if (stomp()) k *= Math.max(0f, Math.min(1f, sprayAge(0f) / SPRAY_RAMP_TICKS));
+		return k;
 	}
 
 	public void disperse() {
@@ -143,10 +160,19 @@ public class DustCloud extends BendingEffectEntity {
 		if (stomp()) stompTick(level);
 	}
 
-	/** The stomp dust: stuns and hurts everyone in it while it sprays, then settles and is pulled apart. */
+	/**
+	 * The stomp dust: bursts out of the cracks after its delay (with its sound, heard by everyone), then stuns and hurts
+	 * everyone in it while it sprays, then settles and is pulled apart.
+	 */
 	private void stompTick(ServerLevel level) {
 		if (dispersing() >= 0) return;
-		if (life >= stompTicks) {
+		float age = sprayAge(0f);
+		if (age < 0f) return;
+		if (!sprayHeard) {
+			sprayHeard = true;
+			com.avatarbending.sound.BendingSounds.play(this, "air.stomp_spray");
+		}
+		if (age >= stompTicks) {
 			disperse();
 			return;
 		}
