@@ -1,8 +1,9 @@
-"""Three textured props modelled in Blender: the sanctuary doors, Comet Fall's comet and the open wind-staff glider.
+"""Two textured props modelled in Blender: the sanctuary doors and Comet Fall's comet. (The wind-staff glider moved to
+build_glider.py in decision 121.)
 
-The doors and the glider are in Minecraft's own style, as the owner asked: only axis-aligned boxes, like vanilla
+The doors are in Minecraft's own style, as the owner asked: only axis-aligned boxes, like vanilla
 entity and item models, measured in texels (1/16 block), with pixel-art textures at 16 texels per block. Curves (the
-arch, the horns, the swirls, the fan's edge) are pixel steps. Each box face gets its own spot in the atlas and is
+arch, the horns, the swirls) are pixel steps. Each box face gets its own spot in the atlas and is
 painted texel by texel from where it sits in the model, from small palettes, with sides and undersides a little
 darker. The relief on the door is cut from pixel-art height maps into boxes.
 
@@ -22,12 +23,9 @@ original.
   fissure, modelled at 80k triangles and decimated to the export budget. Its texture comes from the detailed version.
   `comet_glow` is the additive shell drawn over it: the faces over the lava cracks, lifted slightly, plus a ragged
   flame mantle about 1.15 across. Its texture glows on black, so black adds nothing.
-- **Glider**: the wind staff opened. A 2 x 2 texel staff 36 texels long with metal caps and leather grips at
-  z = +-0.25, red-orange fan wings of 1-texel cloth on 1-texel ribs (stepped outline, a texel of dihedral, span about
-  3.3), a dark hem, a pale stripe following the edge, and a small tail fan.
 
-Writes models/mesh/sanctuary_door_left.abm, sanctuary_door_right.abm, comet.abm, comet_glow.abm and glider.abm, the
-textures textures/entity/sanctuary/door.png, comet/rock.png, comet/glow.png and glider/glider.png,
+Writes models/mesh/sanctuary_door_left.abm, sanctuary_door_right.abm, comet.abm and comet_glow.abm, the textures
+textures/entity/sanctuary/door.png, comet/rock.png and comet/glow.png,
 tools/blender/blend/props.blend, and tools/blender/previews/props.jpg (each prop from two angles).
 """
 from __future__ import annotations
@@ -451,7 +449,7 @@ def select_only(obj: bpy.types.Object) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Minecraft-style models (the doors and the glider): only axis-aligned boxes, measured in texels (1/16 block), every
+# Minecraft-style models (the doors): only axis-aligned boxes, measured in texels (1/16 block), every
 # face textured at 16 texels per block. Each face gets its own spot in the atlas and is painted texel by texel from
 # where that texel sits in the model, so patterns run on across neighbouring faces. Faces wholly hidden against other
 # boxes are left out.
@@ -1120,128 +1118,8 @@ def make_comet():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The open glider, in boxes. Texels: the staff along z (forward +z, 36 long, 2 x 2 thick), the wings along x, up +y.
-# Each wing is a stepped fan of 1-texel cloth over 1-texel ribs, rising a texel past x = 12 (the dihedral).
-
-STAFF_HALF = 18
-WING_RIBS = ((14, 10), (8, 19), (2, 26), (-4, 23), (-10, 13))  # (z row, half span) from front to back
-TAIL_RIBS = ((-14, 4), (-17, 7), (-20, 5))
-DIHEDRAL_X = 12
-CLOTH = hexes("8a2410", "b23a16", "d2521e", "e56f2b", "f4d48e")  # hem, seam, cloth, light cloth, pale stripe
-GLIDER_WOOD = hexes("5c3a1d", "7a4f28", "936233", "ad7a44")
-LEATHER = hexes("2e1a0e", "472a17", "5e3a21")
-METAL = hexes("5f5f6b", "8d8d99", "babac4", "dcdce4")
-GLIDER_SHADE = {"+y": 1.0, "-y": 0.72, "+x": 0.86, "-x": 0.86, "+z": 0.92, "-z": 0.92}
-
-
-def fan_rows(ribs, scallop: float) -> dict:
-    """Half span of each z row of a fan: straight out to each rib, dipping between them."""
-    rows = {}
-    for (za, la), (zb, lb) in zip(ribs, ribs[1:]):
-        for z in range(zb, za + 1):
-            t = (za - z) / (za - zb)
-            rows[z] = int(round(la + (lb - la) * t - scallop * math.sin(math.pi * t)))
-    return rows
-
-
-GLIDER_X0, GLIDER_Z0 = -28, -22  # the cloth canvas: x -28 .. 27, z -22 .. 15
-
-
-def cloth_canvas():
-    """The cloth seen from above, (z, x): dark hem at the edge, a pale stripe two texels in following it, panels
-    alternating in shade between the ribs, darker seams over the ribs."""
-    mask = np.zeros((38, 56), dtype=bool)
-    panel = np.zeros((38, 56), dtype=int)
-    seam = np.zeros((38, 56), dtype=bool)
-    for ribs, scallop in ((WING_RIBS, 2.0), (TAIL_RIBS, 1.0)):
-        rows = fan_rows(ribs, scallop)
-        for z, half in rows.items():
-            mask[z - GLIDER_Z0, -half - GLIDER_X0:half - GLIDER_X0] = True
-            panel[z - GLIDER_Z0] = sum(1 for rz, _ in ribs if rz > z)
-        for rz, _ in ribs:
-            seam[rz - GLIDER_Z0] = True
-    depth = np.zeros(mask.shape, dtype=int)
-    inner = mask.copy()
-    for k in range(1, 6):
-        depth[inner] = k
-        shrunk = inner.copy()
-        shrunk[1:] &= inner[:-1]
-        shrunk[:-1] &= inner[1:]
-        shrunk[:, 1:] &= inner[:, :-1]
-        shrunk[:, :-1] &= inner[:, 1:]
-        inner = shrunk
-    top = np.where((panel % 2 == 0)[..., None], CLOTH[2], CLOTH[3])
-    top[seam] = CLOTH[1]
-    top[(depth == 3) | (depth == 4)] = CLOTH[4]
-    top[depth == 1] = CLOTH[0]
-    top[~mask] = 0
-    return mask, top
-
-
-def glider_model(mask) -> BoxModel:
-    m = BoxModel("glider")
-    m.box((-1, -1, -STAFF_HALF), (1, 1, STAFF_HALF), "staff")
-    xs = np.arange(mask.shape[1]) + GLIDER_X0
-    tail = (np.arange(mask.shape[0]) + GLIDER_Z0 < -12)[:, None]
-    near = (np.abs(xs + 0.5) < DIHEDRAL_X)[None, :]
-    for region, y0 in ((mask & (near | tail), 1), (mask & ~near & ~tail, 2)):
-        for r0, c0, r1, c1 in rectangles(region):
-            m.box((xs[c0], y0, r0 + GLIDER_Z0), (xs[c1 - 1] + 1, y0 + 1, r1 + GLIDER_Z0), "cloth")
-    for ribs in (WING_RIBS, TAIL_RIBS):
-        for z, half in ribs:
-            reach = half + 1
-            m.box((-min(reach, DIHEDRAL_X), 0, z), (min(reach, DIHEDRAL_X), 1, z + 1), "rib")
-            if reach > DIHEDRAL_X and ribs is WING_RIBS:
-                m.box((DIHEDRAL_X, 1, z), (reach, 2, z + 1), "rib")
-                m.box((-reach, 1, z), (-DIHEDRAL_X, 2, z + 1), "rib")
-    return m
-
-
-def glider_painter(top):
-    rng = np.random.RandomState(9)
-    grain = rng.choice([1, 2, 2, 3], size=(4, 40))
-
-    def paint(tag, d, pts, box):
-        n = np.array(NORMALS[d])
-        q = np.floor(pts - n * 0.5).astype(int)
-        x, y, z = q[..., 0], q[..., 1], q[..., 2]
-        if tag == "cloth":
-            canvas = top[np.clip(z - GLIDER_Z0, 0, 37), np.clip(x - GLIDER_X0, 0, 55)]
-            if d == "+y":
-                return canvas
-            if d == "-y":
-                return canvas * 0.82
-            return np.zeros(pts.shape) + CLOTH[0]
-        if tag == "rib":
-            return GLIDER_WOOD[2 + (x // 5) % 2]
-        across = np.where(np.abs(n[0]) > 0, y, x) + 1  # 0 or 1 round the staff
-        out = GLIDER_WOOD[grain[across % 4, (z + 20) % 40]]
-        az = np.abs(z + 0.5)
-        grip = (az > 2) & (az < 6)
-        wrap = (z + across) % 3 == 0
-        out[grip] = LEATHER[2]
-        out[grip & wrap] = LEATHER[0]
-        cap = az > STAFF_HALF - 2.5
-        out[cap] = METAL[2]
-        out[cap & (np.abs(az - (STAFF_HALF - 2)) < 0.6)] = METAL[0]
-        if d in ("+z", "-z"):
-            out[:] = METAL[3]
-        return out
-    return paint
-
-
-def make_glider():
-    mask, top = cloth_canvas()
-    model = glider_model(mask)
-    glider, = realize([model], glider_painter(top), GLIDER_SHADE, TEX / "glider/glider.png")
-    count = export_abm(glider, MESH / "glider.abm") + (len(model.boxes),)
-    use_material(glider, textured_material("glider", TEX / "glider/glider.png"))
-    return glider, count
-
-
-# ---------------------------------------------------------------------------------------------------------------------
-# Previews: each prop with its finished texture (nearest-filtered, so the doors' and the glider's pixels show), from
-# two angles, plus close-ups of the door's emblem and the glider's grips.
+# Previews: each prop with its finished texture (nearest-filtered, so the doors' pixels show), from two angles, plus a
+# close-up of the door's emblem.
 
 def stone_wall() -> bpy.types.Object:
     """A wall of stone blocks round the doorway, for scale in the door previews."""
@@ -1304,17 +1182,15 @@ def build() -> None:
     # the comet first, while the scene is empty: its occlusion bake must not see the other props at the origin
     rock, glow, rock_count, glow_count = make_comet()
     (left, right), door_counts = make_door()
-    glider, glider_count = make_glider()
 
     wall = stone_wall()
     ground = abx.box("ground", (40, 40, 0.4), (0, 0, -0.2), abx.material("paving", (0.2, 0.18, 0.16), roughness=0.95))
     abx.sky(scene, top=(0.04, 0.05, 0.12), bottom=(0.32, 0.2, 0.22), strength=0.7)
     dusk, scene.world = scene.world, day
-    everything = [left, right, wall, ground, rock, glow, glider]
+    everything = [left, right, wall, ground, rock, glow]
     for o in (rock, glow):
         o.location = bl(0, 30, 0)
-    glider.location = bl(0, 60, 0)
-    door_set, comet_set, glider_set = {left, right, wall, ground}, {rock, glow}, {glider}
+    door_set, comet_set = {left, right, wall, ground}, {rock, glow}
 
     shots = [  # (camera, caption, objects, world, door opening in degrees)
         (camera("door_out", (6.5, 6.0, 19.0), (0, 6.0, 0), 38), "sanctuary doors, outside", door_set, day, 0),
@@ -1322,9 +1198,6 @@ def build() -> None:
         (camera("door_emblem", (2.2, 6.8, 7.2), (-0.2, 6.3, 0), 50), "door emblem, close", door_set, day, 0),
         (camera("comet_a", (1.7, 31.0, 2.6), (0, 30, 0), 50), "comet + glow", comet_set, dusk, 0),
         (camera("comet_b", (-2.5, 28.9, -1.7), (0, 30, 0), 50), "comet, other side", comet_set, dusk, 0),
-        (camera("glider_grip", (0.55, 59.5, 0.95), (0, 60.0, 0.22), 50), "glider, staff and grips from below", glider_set, day, 0),
-        (camera("glider_above", (2.4, 63.2, 3.3), (0, 60.1, -0.15), 46), "glider, from above", glider_set, day, 0),
-        (camera("glider_below", (-1.8, 57.6, 2.6), (0, 60.1, 0.0), 46), "glider, from below (the flyer's view)", glider_set, day, 0),
         (camera("door_edge", (1.5, 6.2, -4.5), (-3.0, 5.6, -1.7), 32), "door swung in: the relief from the side", door_set, day, 70),
     ]
     previews, labels = [], []
@@ -1343,7 +1216,7 @@ def build() -> None:
     left.rotation_euler = right.rotation_euler = (0, 0, 0)
     for o in everything:
         o.hide_render = False
-    print("door (triangles, vertices, boxes)", door_counts, "comet", rock_count, "glow", glow_count, "glider", glider_count)
+    print("door (triangles, vertices, boxes)", door_counts, "comet", rock_count, "glow", glow_count)
     abx.save_blend("props")
 
 

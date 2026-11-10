@@ -153,6 +153,15 @@ public final class Cinema {
 		return time < 0 ? 0f : track.sample(time).shake() * frameWeight;
 	}
 
+	/** A shake started on this client alone (the glider's charged boost, decision 121). */
+	public static void localShake(Vec3 pos, float strength, int ticks) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null || strength <= 0f) return;
+		synchronized (SHAKES) {
+			SHAKES.add(new Shake(pos, 8.0, strength, mc.level.getGameTime(), ticks));
+		}
+	}
+
 	/** [yaw, pitch, dx, dy, dz]: the shake to add to the camera this frame. */
 	public static float[] shake(Vec3 camPos, float pt) {
 		Minecraft mc = Minecraft.getInstance();

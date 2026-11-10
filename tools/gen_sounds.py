@@ -1262,6 +1262,25 @@ def item_staff_boost():
     return s.fade(s.mix((whoosh(0.6, 2500, 300, q=1.6, peak=0.15), 1.0, 0), (thump, 0.6, 0)))
 
 
+@sound("item/glider_charge", "Items", "Glider charged boost (decision 121): the meter fills, air gathering under the wings in a rising, tightening rush")
+def item_glider_charge():
+    dur = 1.6
+    t = s.t_axis(dur)
+    rush = s.sweep_bandpass(s.pink(dur), 250, 2600, q=2.2) * np.minimum(1.0, t / 1.3)
+    whistle = s.osc(dur, 420, 1100, "sine") * np.minimum(1.0, t / 1.5) * 0.08
+    return s.fade(s.mix((rush, 0.9, 0), (whistle, 1.0, 0)), fin=0.05, fout=0.08)
+
+
+@sound("item/glider_charged_boost", "Items", "Glider charged boost (decision 121): a huge blast of air throws the glider forward, a boom and a long roaring wake")
+def item_glider_charged_boost():
+    dur = 1.8
+    boom = s.lowpass(s.brown(0.7), 160, order=4) * s.env_exp(0.7, 0.002, 0.16)
+    blast = whoosh(0.9, 4200, 260, q=1.4, peak=0.08)
+    roar = s.bandpass(s.pink(dur), 180, 1400) * s.env_exp(dur, 0.01, 0.55) * 0.6
+    snap = s.highpass(s.white(0.05), 2000) * s.env_exp(0.05, 0.0005, 0.01)
+    return s.fade(s.reverb(s.mix((snap, 0.8, 0), (boom, 1.0, 0), (blast, 1.0, 0.01), (roar, 0.8, 0.05)), wet=0.3, tail=0.8))
+
+
 @sound("air/staff_slash", "Air", "Wind staff slash: a fast, wide cut of air")
 def air_staff_slash():
     cut = whoosh(0.4, 600, 5000, q=2.6, peak=0.55)

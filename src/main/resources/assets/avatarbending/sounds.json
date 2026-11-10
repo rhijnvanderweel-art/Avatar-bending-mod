@@ -3058,6 +3058,23 @@
     ],
     "subtitle": "subtitles.avatarbending.item.staff_boost"
   },
+  "item.glider_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/glider_charge",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.glider_charge"
+  },
+  "item.glider_charged_boost": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/glider_charged_boost"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.glider_charged_boost"
+  },
   "item.v_firework": {
     "sounds": [
       {

@@ -91,6 +91,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			com.avatarbending.client.render.ShellGrowth.tick(mc);
 			ClientSounds.tick();
 			ScooterRide.tick(mc);
+			com.avatarbending.client.air.GliderFlight.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
 		});
@@ -105,6 +106,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("spirit"), SpiritHud::extract);
 		// cutscene bars and impact frames go over everything (decision 109)
 		HudElementRegistry.addLast(AvatarBending.id("cinema"), com.avatarbending.client.fx.Cinema::hud);
+		// the wind staff glider's boost meter and cooldowns (decision 121)
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("glider"), com.avatarbending.client.air.GliderFlight::hud);
 		// the beam clash meter (decision 115)
 		HudElementRegistry.addLast(AvatarBending.id("clash"), com.avatarbending.client.render.ClashRenderer::hud);
 		HudElementRegistry.addLast(AvatarBending.id("blackout"), com.avatarbending.client.fx.SanctuaryClientFx::hud);
@@ -208,6 +211,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			}
 		});
 		AirClientFx.register();
+		com.avatarbending.client.fx.GliderClientFx.register();
 		FireClientFx.register();
 		EarthClientFx.register();
 		WaterClientFx.register();

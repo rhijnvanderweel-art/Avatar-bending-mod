@@ -50,11 +50,14 @@ public final class ModItems {
 			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setAsset(WATERSKIN_ASSET)
 					.setEquipSound(ModSounds.get("item.waterskin_equip")).setDamageOnHurt(false).build()));
 
-	/** Glides from the main hand: the vanilla glider component plus a main-hand equippable (never swapped by right click). */
+	/**
+	 * Worn in the chest-plate slot, where it glides from (decision 121): the vanilla glider component plus a chest
+	 * equippable without an asset, so nothing shows on the body (right click puts it on); it only shows as the glider.
+	 */
 	public static final Item WIND_STAFF = register("wind_staff", WindStaffItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
 			.component(DataComponents.GLIDER, Unit.INSTANCE)
-			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.MAINHAND).setSwappable(false).setDispensable(false)
-					.setDamageOnHurt(false).setEquipSound(ModSounds.get("item.staff_equip")).build()));
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setDamageOnHurt(false)
+					.setEquipSound(ModSounds.get("item.staff_equip")).build()));
 
 	public static final Item BLOODBENDING_SCROLL = scroll("bloodbending_scroll", ScrollItem.Kind.BLOODBENDING);
 	public static final Item FIREBENDING_SCROLL = scroll("firebending_scroll", ScrollItem.Kind.FIREBENDING);

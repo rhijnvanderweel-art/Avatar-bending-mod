@@ -182,27 +182,6 @@ def worn_waterskin() -> Image.Image:
     return img
 
 
-def glider() -> Image.Image:
-    """128x64 texture of the open glider (GliderVisuals): two cloth wings, red tips and the wooden staff."""
-    img = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
-    for y in range(64):
-        for x in range(128):
-            if x < 64 and y < 30:
-                c = "#e8862a" if (x // 4 + y) % 7 else "#cf6f1c"  # cloth with ribs
-                if y % 16 in (12, 13) or x % 30 in (0, 29):
-                    c = "#b8322a"  # a red band along the edge
-                if (x // 3) % 5 == 0 and y % 16 < 12:
-                    c = "#f7b04a"
-            elif x < 32 and 32 <= y < 46:
-                c = "#b8322a" if (x + y) % 5 else "#8e241e"
-            elif 64 <= x < 124 and y < 30:
-                c = "#b8864e" if (x + y) % 6 else "#9c6c38"
-            else:
-                continue
-            img.putpixel((x, y), hexc(c))
-    return img
-
-
 def generate(tex: Path, register) -> None:
     for full in (False, True):
         path = tex / f"item/waterskin{'_full' if full else ''}.png"
@@ -218,9 +197,6 @@ def generate(tex: Path, register) -> None:
         path = tex / f"item/{kind}_scroll.png"
         save(scroll(kind), path)
         register(path, "Items", f"{kind.capitalize()} scroll icon")
-    path = tex / "entity/air/glider.png"
-    save(glider(), path)
-    register(path, "Items", "Open wind staff glider (128x64, GliderVisuals model)")
     path = tex / "entity/equipment/humanoid/waterskin.png"
     save(worn_waterskin(), path)
     register(path, "Items", "Waterskin worn in the chest slot (strap and bag, humanoid armour layout)")

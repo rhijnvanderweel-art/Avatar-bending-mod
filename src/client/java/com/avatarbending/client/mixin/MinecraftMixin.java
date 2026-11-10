@@ -38,7 +38,9 @@ public abstract class MinecraftMixin {
 
 	@Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$blockUse(CallbackInfo ci) {
-		if (FightingInput.blocksUse((Minecraft) (Object) this) || LocalRestraint.restrained()) ci.cancel();
+		// gliding on the wind staff, right click boosts the glider instead (decision 121)
+		if (FightingInput.blocksUse((Minecraft) (Object) this) || LocalRestraint.restrained()
+				|| com.avatarbending.client.air.GliderFlight.blocksUse((Minecraft) (Object) this)) ci.cancel();
 	}
 
 	@Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)

@@ -372,6 +372,8 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:item.staff_glide_start` | Gliding on the wind staff begins | 0.9 | 1 ± 0.05 | synth `item/staff_glide_start` | implemented, not heard |
 | `avatarbending:item.staff_glide_loop` | Gliding on the wind staff (client loop on the glider) | 0.4 | 1 ± 0.05 | synth `item/staff_glide_loop` | implemented, not heard |
 | `avatarbending:item.staff_boost` | Wind staff boost while gliding | 0.9 | 1 ± 0.05 | synth `item/staff_boost` | implemented, not heard |
+| `avatarbending:item.glider_charge` | Glider: the charged boost's meter fills (heard by the flyer, decision 121) | 0.7 | 1 ± 0.05 | synth `item/glider_charge` | implemented, not heard |
+| `avatarbending:item.glider_charged_boost` | Glider: the charged boost goes off (decision 121) | 1 | 1 ± 0.05 | synth `item/glider_charged_boost` | implemented, not heard |
 | `avatarbending:item.v_firework` | Vanilla layer: firework launch | 0.5 | 1 ± 0.05 | vanilla `fireworks/launch1` | implemented, not heard |
 | `avatarbending:item.scroll_open` | A scroll is unrolled | 0.6 | 1 ± 0.05 | synth `item/scroll_open` | implemented, not heard |
 | `avatarbending:item.scroll_learn` | A technique is learned from a scroll | 0.9 | 1 ± 0.05 | synth `item/scroll_learn` | implemented, not heard |
@@ -536,6 +538,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `item.waterskin_fill` | Waterskin refilled | `item.waterskin_fill` × 1, 1, +0; `item.v_bottle_fill` × 0.7, 0.8, +0 | implemented, not heard |
 | `item.waterskin_draw` | Water from the waterskin | `item.waterskin_draw` × 1, 1, +0; `item.v_bundle` × 0.4, 1.3, +0 | implemented, not heard |
 | `item.staff_glide_start` | Wind staff glide starts | `item.staff_glide_start` × 1, 1, +0; `air.v_wind_charge` × 0.5, 1.4, +0 | implemented, not heard |
+| `item.glider_charged_boost` | Glider charged boost (decision 121) | `item.glider_charged_boost` × 1, 1, +0; `air.v_wind_charge` × 0.9, 0.7, +0; `air.v_breeze_burst` × 0.6, 0.8, +2; `item.v_firework` × 0.5, 0.8, +0 | implemented, not heard |
 | `item.staff_boost` | Wind staff boost | `item.staff_boost` × 1, 1, +0; `item.v_firework` × 0.4, 1.3, +0 | implemented, not heard |
 | `air.staff_slash` | Wind staff slash | `air.staff_slash` × 1, 1, +0; `air.v_wind_charge` × 0.6, 1.6, +0 | implemented, not heard |
 | `avatar.full_potential` | An element's full potential is learned | `item.scroll_learn` × 0.9, 0.8, +0; `avatar.v_beacon` × 0.9, 1.3, +0; `avatar.v_conduit` × 0.7, 0.9, +6; `item.v_enchant` × 0.7, 0.8, +10 | implemented, not heard |

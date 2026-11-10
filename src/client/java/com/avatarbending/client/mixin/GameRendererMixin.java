@@ -30,6 +30,9 @@ public abstract class GameRendererMixin {
 
 	@Inject(method = "bobHurt", at = @At("TAIL"))
 	private void avatarbending$scooterView(CameraRenderState cameraState, PoseStack poseStack, CallbackInfo ci) {
-		ScooterRide.applyView(poseStack, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+		float pt = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		ScooterRide.applyView(poseStack, pt);
+		// the wind staff's glider banks into turns (decision 121)
+		com.avatarbending.client.air.GliderFlight.applyView(poseStack, pt);
 	}
 }

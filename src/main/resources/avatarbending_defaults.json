@@ -242,13 +242,28 @@
   },
   "items": {
     "windStaff": {
-      "_comment": "The wind staff: a right click while gliding boosts (boostStrength, every boostCooldownTicks); held in the main hand it multiplies air damage by airDamageMultiplier and air range by airRangeMultiplier. While gliding the open glider is held in the raised hands (decision 115): gliderForward blocks along the body from the feet, gliderUp above it.",
+      "_comment": "The wind staff (decision 121): worn in the chest-plate slot (right click puts it on), it opens into a glider when you jump again in the air. A quick right click while gliding (held at most tapMaxTicks) boosts by boostStrength, every boostCooldownTicks; holding right click fills a meter over chargeTicks and letting go boosts by chargedBoostMin..chargedBoostMax, every chargedCooldownTicks (the two cooldowns are separate). Worn or in the main hand it multiplies air damage by airDamageMultiplier and air range by airRangeMultiplier. The glider unfolds in unfoldTicks and is held above the back, gliderForward blocks along the body from the feet and gliderUp above it. The flight camera (third person): cameraDistance behind, cameraDistancePerSpeed more per block/tick of speed up to cameraMaxDistance, swinging after turns with cameraLag (0 = rigid); the view banks into turns up to bankDegrees and widens by fovPerSpeed per block/tick up to fovMax; a charged boost kicks the view by boostFovKick and shakes it by boostShake.",
       "boostStrength": 0.9,
-      "boostCooldownTicks": 30,
+      "boostCooldownTicks": 40,
+      "tapMaxTicks": 5,
+      "chargeTicks": 30,
+      "chargedBoostMin": 1.5,
+      "chargedBoostMax": 3.6,
+      "chargedCooldownTicks": 140,
       "airDamageMultiplier": 1.25,
       "airRangeMultiplier": 1.4,
-      "gliderForward": 2.2,
-      "gliderUp": 0.3
+      "unfoldTicks": 8,
+      "gliderForward": 1.45,
+      "gliderUp": 0.95,
+      "cameraDistance": 5.0,
+      "cameraDistancePerSpeed": 1.8,
+      "cameraMaxDistance": 9.0,
+      "cameraLag": 0.35,
+      "bankDegrees": 22.0,
+      "fovPerSpeed": 9.0,
+      "fovMax": 20.0,
+      "boostFovKick": 16.0,
+      "boostShake": 0.8
     }
   },
   "npc": {

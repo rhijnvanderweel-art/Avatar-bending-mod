@@ -666,6 +666,18 @@
   "seconds": 1.55
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/glider_charge.ogg",
+  "category": "Items",
+  "description": "Glider charged boost (decision 121): the meter fills, air gathering under the wings in a rising, tightening rush",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/glider_charged_boost.ogg",
+  "category": "Items",
+  "description": "Glider charged boost (decision 121): a huge blast of air throws the glider forward, a boom and a long roaring wake",
+  "seconds": 2.65
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg",
   "category": "Items",
   "description": "The scroll refuses: a dull low tone and paper rustle",

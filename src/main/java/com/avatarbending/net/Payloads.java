@@ -103,6 +103,21 @@ public final class Payloads {
 		}
 	}
 
+	/**
+	 * A boost while gliding on the wind staff (decision 121): {@code charge} below 0 is a tap, 0..1 the charged boost's
+	 * meter. The server checks the glide and the cooldowns.
+	 */
+	public record GlideBoost(float charge) implements CustomPacketPayload {
+		public static final Type<GlideBoost> TYPE = newType("glide_boost");
+		public static final StreamCodec<RegistryFriendlyByteBuf, GlideBoost> CODEC = StreamCodec.of(
+				(buf, p) -> buf.writeFloat(p.charge), buf -> new GlideBoost(buf.readFloat()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Element chosen in the element selection screen. */
 	public record ChooseElement(String element) implements CustomPacketPayload {
 		public static final Type<ChooseElement> TYPE = newType("choose_element");

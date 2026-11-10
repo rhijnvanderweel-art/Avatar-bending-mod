@@ -66,6 +66,7 @@ public final class BenderVisualsRenderer {
 			AvatarMovesRenderer.clear();
 			GroundCracks.clear();
 			FireBowVisuals.clear();
+			GliderVisuals.clear();
 			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -77,6 +78,8 @@ public final class BenderVisualsRenderer {
 		for (Entity e : level.entitiesForRendering()) {
 			if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 			PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
+			// a glider that closed unfolds again next time (decision 121)
+			if (pub == null || pub.visual(WindStaffItem.GLIDE_VISUAL) == 0 || !le.isFallFlying()) GliderVisuals.closed(le);
 			if (pub == null || (pub.visuals().isEmpty() && !pub.avatarState())) continue;
 			boolean self = firstPerson && e == viewer;
 			Vec3 at = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));

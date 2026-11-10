@@ -137,11 +137,9 @@ public final class AbilityRunner {
 			}
 			case RIGHT_PRESS -> {
 				if (!b.fighting()) return;
-				// the wind staff: gliding, right click boosts; on the ground, the base slot slashes instead of Gust
-				if (b.player() != null && WindStaffItem.gliding(b.player())) {
-					WindStaffItem.boost(b.player());
-					return;
-				}
+				// the wind staff: gliding, right click boosts (GliderInput sends its own GlideBoost, decision 121); on the
+				// ground, the base slot slashes instead of Gust
+				if (b.player() != null && WindStaffItem.gliding(b.player())) return;
 				if (!sub && slot == 0 && b.player() != null && WindStaffItem.weaponMode(b.player())) {
 					tryStart(b, Abilities.STAFF_SLASH);
 					return;
