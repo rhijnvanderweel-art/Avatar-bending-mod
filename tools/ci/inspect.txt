@@ -1,4 +1,5 @@
-javapg net.minecraft.network.syncher.EntityDataSerializers STRING|COMPOUND|LIST|ARRAY
-javapg net.minecraft.world.phys.shapes.VoxelShape max
-javapg net.minecraft.world.level.block.Block getId|stateById
-javapg net.minecraft.world.entity.Entity makeBoundingBox|setBoundingBox|getBoundingBoxForCulling
+javap net.minecraft.server.level.TicketType
+javapg net.minecraft.server.level.ServerChunkCache Ticket|ticket
+javapg net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl ticket|Ticket|register
+grep TicketType.ENDER_PEARL
+javapg net.minecraft.server.level.ServerLevel isPositionEntityTicking|shouldTickBlocksAt|EntityTicking
