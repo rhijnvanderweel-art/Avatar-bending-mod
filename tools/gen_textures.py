@@ -803,6 +803,38 @@ def gen_effect_textures() -> None:
     save(water, wpath)
     register(wpath, "Effects", "64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob)")
 
+    # the tsunami's own water (decision 122): nearly white and opaque, so the model's vertex colours give the hue and
+    # the depth; on top, flow lines running up the face, soft swells, a faint net of light and a few glints
+    trnd = random.Random(1220)
+    tw = [trnd.uniform(0, math.tau) for _ in range(6)]
+    tcells = [(trnd.uniform(0, 128), trnd.uniform(0, 128)) for _ in range(16)]
+    tsu = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    for y in range(128):
+        for x in range(128):
+            u, v = x / 128 * math.tau, y / 128 * math.tau
+            flow = math.sin(9 * u + 1.2 * math.sin(2 * v + tw[0]) + tw[1]) * 0.5 + 0.5
+            flow2 = math.sin(17 * u - 1.5 * math.sin(3 * v + tw[2]) + tw[3]) * 0.5 + 0.5
+            swell = math.sin(2 * v + 0.6 * math.sin(3 * u + tw[4])) * 0.5 + 0.5
+            n = 0.42 * flow + 0.2 * flow2 + 0.38 * swell
+            lum = 0.80 + 0.2 * n
+            dx = []
+            for cx, cy in tcells:
+                ddx = min(abs(x - cx), 128 - abs(x - cx))
+                ddy = min(abs(y - cy), 128 - abs(y - cy)) * 1.6
+                dx.append(math.hypot(ddx, ddy))
+            dx.sort()
+            edge = dx[1] - dx[0]
+            if edge < 2.2:
+                lum += 0.12 * (1 - edge / 2.2) ** 1.5
+            g = min(255, int(255 * lum))
+            tsu.putpixel((x, y), (g, g, min(255, g + 3), 252))
+    for _ in range(24):  # glints
+        x, y = trnd.randrange(128), trnd.randrange(128)
+        tsu.putpixel((x, y), (255, 255, 255, 255))
+    tpath = TEX / "entity/water/tsunami.png"
+    save(tsu, tpath)
+    register(tpath, "Effects", "128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122)")
+
     # ice: pale cyan, mostly see-through, with white frost cracks and bright facets
     ice = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     i1, i2 = rnd.uniform(0, math.tau), rnd.uniform(0, math.tau)

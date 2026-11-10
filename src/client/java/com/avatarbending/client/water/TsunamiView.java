@@ -17,7 +17,6 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.client.fx.FxPlayer;
 import com.avatarbending.client.sound.ClientSounds;
-import com.avatarbending.entity.TsunamiEntity;
 import com.avatarbending.registry.ModParticles;
 
 /**
@@ -34,12 +33,9 @@ public final class TsunamiView {
 	private TsunamiView() {
 	}
 
-	/** The tsunami a point is inside, or null. */
-	public static TsunamiEntity around(ClientLevel level, Vec3 p) {
-		for (Entity e : level.entitiesForRendering()) {
-			if (e instanceof TsunamiEntity wave && wave.size() > 2f && wave.inside(p)) return wave;
-		}
-		return null;
+	/** The tsunami a point is inside, or null (from the waves the server tells this client of, decision 122). */
+	public static TsunamiClient.Wave around(ClientLevel level, Vec3 p) {
+		return TsunamiClient.around(p);
 	}
 
 	public static void tick(Minecraft mc) {

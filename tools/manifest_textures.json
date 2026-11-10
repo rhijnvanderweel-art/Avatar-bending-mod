@@ -455,6 +455,11 @@
   "description": "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png",
+  "category": "Effects",
+  "description": "128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/water.png",
   "category": "Effects",
   "description": "64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob)"

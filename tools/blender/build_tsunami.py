@@ -9,9 +9,11 @@ hold the water's depth, the foam on the crest and lip, foam streaks down the fac
 own water texture on top and scrolls it up the face.
 
 Model units: height 1 (the wave's full height), width 1, depth in height units; the renderer scales it by the
-entity's width and current height. Decision 121: the water behind the crest reaches three times as far back
-(BACK_STRETCH), so the wave is a thick mountain of water rather than a wall, and the mesh is finer. Writes models/mesh/tsunami.abm, tools/blender/blend/tsunami.blend and preview
-pictures.
+entity's width and current height. Decision 121 stretched the water behind the crest three times as far back; decision
+122 takes it back to 1.6 times (the owner found it too thick), keeps it at full height over more of its width, makes the
+mesh much finer (96 x 180) and gives it its own water texture (tools/gen_textures.py, textures/entity/water/tsunami.png)
+with deeper, clearer colours: dark blue in the body, turquoise where the light comes through the lip, lace foam on the
+crest. Writes models/mesh/tsunami.abm, tools/blender/blend/tsunami.blend and preview pictures.
 """
 from __future__ import annotations
 
@@ -45,15 +47,18 @@ KEYS = [
      (0.15, 0.20), (0.22, 0.00)],
 ]
 FRAMES = 9
-ROWS = 64
-COLS = 110
+ROWS = 96
+COLS = 180
 DEPTH = 0.55
-# decision 121: the body behind the crest runs three times as far back (a far thicker mass of water, the face as steep)
-BACK_STRETCH = 3.0
-TUBE_COLS = 40
-TUBE_SEG = 8
-U_TILES = 20.0
-V_TILES = 30.0
+# the body behind the crest runs this much further back than the profile (decision 122: 1.6, it was 3 and too thick)
+BACK_STRETCH = 1.6
+TUBE_COLS = 72
+TUBE_SEG = 10
+# the water texture repeats about every 16 blocks at full size (720 wide, 130 high)
+U_TILES = 45.0
+V_TILES = 18.0
+# how fast the height falls away towards the ends (higher: full height over more of the width)
+END_FALL = 8.0
 
 
 def smooth(t: float) -> float:
@@ -109,7 +114,7 @@ def sheet_point(x: float, e: float, u: float, phase: float) -> Vector:
 
 
 def height_factor(e: float) -> float:
-    return max(0.015, 1 - 0.985 * e ** 4.5)
+    return max(0.015, 1 - 0.985 * e ** END_FALL)
 
 
 def tube_point(x: float, e: float, theta: float, phase: float) -> Vector:
@@ -138,23 +143,27 @@ def mix(a, b, t):
 
 
 def sheet_color(x: float, e: float, u: float, height: float):
-    """sRGB + alpha (0-255) for a point of the sheet."""
-    deep, mid, face, low = (18, 62, 140), (44, 128, 200), (36, 118, 192), (24, 84, 165)
-    foam, lipc = (236, 246, 255), (112, 206, 240)
+    """sRGB + alpha (0-255) for a point of the sheet: a deep, nearly opaque body, clearer turquoise where the light
+    shines through the thin water of the lip, darker down the hollow face, lace foam on the crest and the lip, streaks
+    of foam pulled down the face and whitewater at the foot."""
+    deep, mid, face, low = (10, 44, 108), (26, 98, 172), (20, 86, 160), (12, 56, 128)
+    foam, lipc = (238, 247, 255), (70, 196, 222)
     if u <= 6.5:
-        col, a = mix(deep, mid, min(1.0, height)), 226
+        col, a = mix(deep, mid, smooth(min(1.0, height))), 238
     elif u <= 12.5:
-        col, a = mix(mid, lipc, smooth(min(1.0, (u - 6.5) / 3))), 210
+        k = smooth(min(1.0, (u - 6.5) / 3))
+        col, a = mix(mid, lipc, k), int(238 - 34 * k)
     elif u <= 16:
-        col, a = mix(face, low, (u - 12.5) / 3.5), 222
+        col, a = mix(face, low, (u - 12.5) / 3.5), 240
     else:
-        col, a = mix(low, (210, 228, 244), (u - 16) / 1.0), 232
+        col, a = mix(low, (206, 226, 242), (u - 16) / 1.0), 240
     crest = math.exp(-((u - 8.4) / 1.3) ** 2) + 0.8 * math.exp(-((u - 11.0) / 0.7) ** 2)
-    streak = max(0.0, noise.noise(Vector((x * 46, u * 0.45, 3.1))) - 0.25) * 1.6 if 12.5 < u < 16.5 else 0.0
-    fleck = max(0.0, noise.noise(Vector((x * 30, u * 1.7, 7.7))) - 0.3) * 1.2
-    f = min(1.0, crest * (0.75 + 0.5 * fleck) + streak * 0.7 + e ** 4 * 0.35)
+    # lace: foam that breaks up into patches and holes rather than an even band
+    lace = noise.noise(Vector((x * 70, u * 2.4, 1.7))) * 0.5 + noise.noise(Vector((x * 160, u * 5.0, 4.2))) * 0.3
+    streak = max(0.0, noise.noise(Vector((x * 60, u * 0.4, 3.1))) - 0.2) * 1.8 if 12.5 < u < 16.5 else 0.0
+    f = min(1.0, max(0.0, crest * (0.65 + lace) + streak * 0.65 + e ** 4 * 0.3))
     col = mix(col, foam, f)
-    a = int(a + (245 - a) * f)
+    a = int(a + (248 - a) * f)
     return tuple(int(round(v)) for v in col), a
 
 
@@ -248,8 +257,8 @@ def build() -> None:
     abx.write_abm(abx.ASSETS / "models/mesh/tsunami.abm", uvs, [argb(c, a) for c, a in colors], frames_pos, frames_nrm, tris)
     print(f"tsunami: {len(uvs)} vertices, {len(tris)} triangles, {FRAMES} frames")
 
-    # the scene for looking at it: full size (520 wide, 130 high), on a beach, with trees for scale
-    obj.scale = (520, 130, 130)
+    # the scene for looking at it: full size (720 wide, 130 high), on a beach, with trees for scale
+    obj.scale = (720, 130, 130)
     abx.setup_render(scene, 480, 270, 20)
     abx.sky(scene)
     abx.sun(rotation=(0.8, 0.25, 2.4), energy=3.5)
@@ -261,9 +270,9 @@ def build() -> None:
     previews = []
     labels = []
     views = {
-        "front": ((60, 520, 25), (0, 0, 60)),
-        "side": ((560, 40, 50), (0, -120, 60)),
-        "behind": ((-380, -700, 120), (0, 0, 60)),
+        "front": ((60, 660, 25), (0, 0, 60)),
+        "side": ((640, 20, 50), (0, -60, 60)),
+        "behind": ((-420, -520, 120), (0, 0, 60)),
     }
     for name, (cam_at, target) in views.items():
         cam_data = bpy.data.cameras.new(name)

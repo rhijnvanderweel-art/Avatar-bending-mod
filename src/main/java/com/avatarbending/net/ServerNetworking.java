@@ -63,6 +63,7 @@ public final class ServerNetworking {
 		s2c.register(Payloads.Puppet.TYPE, Payloads.Puppet.CODEC);
 		s2c.register(Payloads.MeditationProgress.TYPE, Payloads.MeditationProgress.CODEC);
 		s2c.register(Payloads.Clash.TYPE, Payloads.Clash.CODEC);
+		s2c.register(Payloads.Tsunami.TYPE, Payloads.Tsunami.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.ChooseElement.TYPE, (p, ctx) -> {
 			Element e;

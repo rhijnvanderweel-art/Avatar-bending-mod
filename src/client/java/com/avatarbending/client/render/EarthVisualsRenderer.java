@@ -127,7 +127,7 @@ public final class EarthVisualsRenderer {
 	}
 
 	/** Packed light at a point from the level's block and sky light, so rocks are dark in caves and at night. */
-	static int lightAt(net.minecraft.world.level.Level level, Vec3 p) {
+	public static int lightAt(net.minecraft.world.level.Level level, Vec3 p) {
 		BlockPos bp = BlockPos.containing(p);
 		int block = level.getBrightness(LightLayer.BLOCK, bp);
 		int sky = level.getBrightness(LightLayer.SKY, bp);

@@ -27,9 +27,15 @@ import com.avatarbending.entity.TsunamiEntity;
  * falls away below the wave's level its foot reaches down to fill the gap, so the wave never hangs in the air. A second,
  * slightly larger pass of the same mesh in faint white is the mist and spray hanging round it, which makes it read as
  * real water from far away.
+ *
+ * <p>Decision 122: the wave is drawn by {@link com.avatarbending.client.water.TsunamiClient} from the server's messages
+ * (it stayed visible only while vanilla tracked its centre), with a much finer mesh and its own water texture; this
+ * entity renderer draws nothing.
  */
 public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRenderer.State> {
 	private static final Identifier MODEL = AvatarBending.id("models/mesh/tsunami.abm");
+	/** Its own water (decision 122): near-white detail the model's colours tint. */
+	private static final Identifier TEXTURE = AvatarBending.id("textures/entity/water/tsunami.png");
 	/** Model space: a vertex this low is part of the foot (it is stretched down into gaps). */
 	private static final float FOOT = 0.08f;
 
@@ -70,19 +76,27 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 		return false;
 	}
 
+	/** The wave is drawn from the server's messages by TsunamiClient (decision 122), not from the entity. */
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+		super.submit(state, pose, collector, camera);
+	}
+
+	/**
+	 * Draws a wave {@code size} high and {@code width} wide facing {@code yaw}, at the pose's origin: its shape at
+	 * {@code phase} of its life, each column sunk by its {@code power} and its foot reaching down into its {@code gap}.
+	 */
+	public static void draw(PoseStack pose, SubmitNodeCollector collector, float size, float width, float yaw, float phase, float age, float[] powers,
+			float[] gaps, int light) {
 		MeshAsset mesh = MeshAsset.get(MODEL);
-		if (state.height < 1f || mesh == null) return;
-		float h = state.height;
-		float w = state.width;
-		float t = state.ageInTicks;
-		int light = state.lightCoords;
-		float frame = state.phase * (mesh.frames - 1);
-		float[] power = state.power.clone(), gap = state.gap.clone();
+		if (size < 1f || mesh == null) return;
+		float h = size;
+		float t = age;
+		float frame = phase * (mesh.frames - 1);
+		float[] power = powers.clone(), gap = gaps.clone();
 		pose.pushPose();
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(-state.yaw));
-		pose.scale(w, h, h);
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
+		pose.scale(width, h, h);
 		MeshAsset.Warp warp = v -> {
 			// model x runs -0.5..0.5 across the width; the columns span 96% of it
 			float f = (v[0] / 0.96f + 0.5f) * (TsunamiEntity.COLUMNS - 1);
@@ -96,13 +110,12 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 			v[1] = y;
 			v[2] *= 0.35f + 0.65f * p;
 		};
-		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(WaterModels.WATER),
-				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0f, -t * 0.045f, 0xFFFFFF, 1f, light, warp));
+		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE),
+				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0f, -t * 0.03f, 0xFFFFFF, 1f, light, warp));
 		// mist and spray hanging round it: the same shape a little larger, faint white, drifting the other way
-		pose.scale(1.012f, 1.03f, 1.04f);
-		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(WaterModels.WATER),
-				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0.37f, t * 0.03f, 0xE8F4FF, 0.22f, light, warp));
+		pose.scale(1.01f, 1.025f, 1.035f);
+		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE),
+				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0.37f, t * 0.02f, 0xE8F4FF, 0.16f, light, warp));
 		pose.popPose();
-		super.submit(state, pose, collector, camera);
 	}
 }

@@ -2377,6 +2377,14 @@
     ],
     "subtitle": "subtitles.avatarbending.water.tsunami_underwater"
   },
+  "water.tree_torn": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tree_torn"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tree_torn"
+  },
   "water.debris_hit": {
     "sounds": [
       {

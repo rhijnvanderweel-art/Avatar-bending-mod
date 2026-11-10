@@ -102,6 +102,7 @@ public final class BenderVisualsRenderer {
 		AvatarVisuals.transients(pose, collector, now, cam);
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
 		GroundCracks.render(pose, collector, now, cam, level);
+		com.avatarbending.client.water.TsunamiClient.render(pose, collector, cam, pt);
 		FireBowVisuals.render(pose, collector, now, cam);
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);

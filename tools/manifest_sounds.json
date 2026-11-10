@@ -1338,6 +1338,12 @@
   "seconds": 0.55
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tree_torn.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 122): a whole tree torn out by the wave, trunk creaking and splitting, roots ripping",
+  "seconds": 2.5
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_call.ogg",
   "category": "Water",
   "description": "Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell",

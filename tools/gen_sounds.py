@@ -1344,6 +1344,20 @@ def water_debris_hit():
     return s.fade(s.mix((thud, 1.0, 0), (knock, 0.8, 0)))
 
 
+@sound("water/tree_torn", "Water", "Ocean's Wrath (decision 122): a whole tree torn out by the wave, trunk creaking and splitting, roots ripping")
+def water_tree_torn():
+    dur = 1.8
+    # a long groan of wood bending, then a splitting crack and the roots tearing out of the soil
+    creak = s.bandpass(s.osc(dur, 160, 95, "saw"), 120, 900) * s.env_swell(dur, 0.35, 1.4) * 0.5
+    crack = s.bandpass(s.crackle(dur, 420, 0.006), 600, 5000) * s.env_exp(dur, 0.002, 0.18)
+    crack = np.roll(crack, int(0.35 * s.SR))
+    rip = s.lowpass(s.brown(dur), 500, order=4) * s.env_exp(dur, 0.02, 0.6)
+    rip = np.roll(rip, int(0.4 * s.SR))
+    thump = s.osc(dur, 75, 38, "sine") * s.env_exp(dur, 0.002, 0.25)
+    thump = np.roll(thump, int(0.38 * s.SR))
+    return s.fade(s.reverb(s.mix((creak, 1.0, 0), (crack, 1.0, 0), (rip, 0.8, 0), (thump, 0.8, 0)), wet=0.25, tail=0.7))
+
+
 @sound("npc/boss_breath", "NPC", "Iroh's Dragon's Breath (decision 121): a long drawn breath, then a roaring sweep of fire")
 def npc_boss_breath():
     dur = 3.2

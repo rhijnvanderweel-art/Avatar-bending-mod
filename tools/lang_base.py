@@ -527,6 +527,8 @@ for key, text in [
         ("avatarstate_ready", "Avatar State ready again"),
         ("spawnnpc", "Spawned a %s"),
         ("spawnnpc_failed", "Could not spawn it here"),
+        ("tsunami", "A test tsunami rises %s blocks in front of you and rolls towards you"),
+        ("tsunami_failed", "Could not raise a tsunami here"),
         ("spiritworld_enter", "Entered the Spirit World"),
         ("spiritworld_leave", "Left the Spirit World"),
         ("spiritworld_already", "You are already in the Spirit World"),

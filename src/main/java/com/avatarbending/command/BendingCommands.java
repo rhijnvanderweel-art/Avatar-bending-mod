@@ -24,6 +24,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.sounds.SoundSource;
@@ -167,6 +168,11 @@ public final class BendingCommands {
 								.then(Commands.literal("set").then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
 										.executes(c -> evil(c, DoubleArgumentType.getDouble(c, "amount"))))))
 						.then(Commands.literal("respec").executes(BendingCommands::respec))
+						// decision 122: a test tsunami rolling at you, to see what being caught in one is like
+						.then(Commands.literal("tsunami")
+								.executes(c -> testTsunami(c, BendingConfig.get().d("abilities.water.oceans_wrath.testDistance")))
+								.then(Commands.argument("distance", DoubleArgumentType.doubleArg(5, 400))
+										.executes(c -> testTsunami(c, DoubleArgumentType.getDouble(c, "distance")))))
 						.then(Commands.literal("spawnnpc").then(Commands.argument("variant", StringArgumentType.word())
 								.suggests((c, b) -> SharedSuggestionProvider.suggest(
 										java.util.Arrays.stream(NpcVariant.values()).map(NpcVariant::id).toList(), b))
@@ -364,6 +370,35 @@ public final class BendingCommands {
 					String.format(Locale.ROOT, "%.1f", amount), String.format(Locale.ROOT, "%.1f", now)), true);
 		}
 		return targets.size();
+	}
+
+	/**
+	 * A test tsunami (decision 122): an Ocean's Wrath wave rises with its front {@code distance} blocks in front of the
+	 * player and rolls towards them. It catches and tumbles the player too (it does not hurt them: it is their own),
+	 * and does everything else a real one does.
+	 */
+	private static int testTsunami(CommandContext<CommandSourceStack> c, double distance) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		ServerLevel level = (ServerLevel) p.level();
+		ConfigTree.Section cfg = BendingConfig.get().section("abilities.water.oceans_wrath");
+		double yaw = Math.toRadians(p.getYRot());
+		net.minecraft.world.phys.Vec3 look = new net.minecraft.world.phys.Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+		// its front (in the middle, where it bows forward) stands distance away, facing the player
+		double height = cfg.d("height");
+		net.minecraft.world.phys.Vec3 at = p.position().add(look.scale(distance + (cfg.d("frontReach") + 0.22) * height));
+		int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(at.x),
+				(int) Math.floor(at.z));
+		com.avatarbending.entity.TsunamiEntity wave = com.avatarbending.registry.ModEntities.TSUNAMI.create(level,
+				net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		if (wave == null) return fail(c, "tsunami_failed");
+		wave.init(new PlayerBender(p), Abilities.OCEANS_WRATH, false);
+		wave.hitsOwner(true);
+		wave.setPos(at.x, Math.min(ground, Math.floor(p.getY())), at.z);
+		wave.setup(look.scale(-1), cfg.f("width"), (float) height, cfg.i("durationTicks"), cfg.i("riseTicks"));
+		level.addFreshEntity(wave);
+		com.avatarbending.sound.BendingSounds.play(level, at, "water.oceans_wrath_rise", 1f);
+		c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.tsunami", (int) Math.round(distance)), false);
+		return 1;
 	}
 
 	private static int ok(CommandContext<CommandSourceStack> c, String key) {

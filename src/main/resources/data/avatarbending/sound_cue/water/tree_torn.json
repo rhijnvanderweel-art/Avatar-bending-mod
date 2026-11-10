@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.tree_torn",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_basalt",
+      "volume": 0.7,
+      "pitch": 0.55,
+      "pitch_jitter": 0.1,
+      "delay": 6
+    },
+    {
+      "sound": "water.v_heavy_splash",
+      "volume": 0.7,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 8
+    }
+  ]
+}

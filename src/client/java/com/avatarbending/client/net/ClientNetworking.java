@@ -49,6 +49,7 @@ public final class ClientNetworking {
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenScreen.TYPE, (p, ctx) -> ScreenOpener.open(p.screen(), p.args()));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Puppet.TYPE, (p, ctx) -> LocalRestraint.onPuppet(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Clash.TYPE, (p, ctx) -> com.avatarbending.client.render.ClashRenderer.onPacket(p));
+		ClientPlayNetworking.registerGlobalReceiver(Payloads.Tsunami.TYPE, (p, ctx) -> com.avatarbending.client.water.TsunamiClient.onPacket(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Fx.TYPE, (p, ctx) -> com.avatarbending.client.fx.FxPlayer.play(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.SeismicTargets.TYPE, (p, ctx) -> com.avatarbending.client.earth.SeismicClient.targets(p.ids()));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.MeditationProgress.TYPE, (p, ctx) ->

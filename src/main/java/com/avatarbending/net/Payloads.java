@@ -459,6 +459,36 @@ public final class Payloads {
 		}
 	}
 
+	/**
+	 * Ocean's Wrath's tsunami for every client within the wave's sync radius (decision 122), sent every tick: the wave is
+	 * hundreds of blocks across, far more than vanilla tracks an entity, so the clients draw it from these instead of from
+	 * the entity (which would vanish once its centre left a player's view distance). {@code power} holds each column's
+	 * strength (0-255); {@code alive} false means it is gone.
+	 */
+	public record Tsunami(int id, double x, double y, double z, float yaw, float width, float size, int life, int age, byte[] power,
+			boolean alive) implements CustomPacketPayload {
+		public static final Type<Tsunami> TYPE = newType("tsunami");
+		public static final StreamCodec<RegistryFriendlyByteBuf, Tsunami> CODEC = StreamCodec.of((buf, p) -> {
+			buf.writeVarInt(p.id);
+			buf.writeDouble(p.x);
+			buf.writeDouble(p.y);
+			buf.writeDouble(p.z);
+			buf.writeFloat(p.yaw);
+			buf.writeFloat(p.width);
+			buf.writeFloat(p.size);
+			buf.writeVarInt(p.life);
+			buf.writeVarInt(p.age);
+			buf.writeByteArray(p.power);
+			buf.writeBoolean(p.alive);
+		}, buf -> new Tsunami(buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(),
+				buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(64), buf.readBoolean()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Progress of a meditation (kind: Meditation.TEMPLE, OASIS, MOON, WAKE; NONE hides the ring). */
 	public record MeditationProgress(int kind, float progress) implements CustomPacketPayload {
 		public static final Type<MeditationProgress> TYPE = newType("meditation_progress");
