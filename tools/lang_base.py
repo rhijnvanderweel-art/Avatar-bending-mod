@@ -130,8 +130,9 @@ ABILITIES = [
      "lights them. A new arrow takes about four seconds to form. Sneak + right click puts the bow away."),
     ("fire.fire_slam", "Fire Slam", "Gather a fireball and slam it down: it explodes where it hits the ground or "
      "someone, breaking and burning blocks."),
-    ("fire.fire_daggers", "Fire Daggers", "Toggle to form a blade of fire in each hand. Left click to strike in a "
-     "combo; hits knock back and set targets on fire."),
+    ("fire.fire_daggers", "Fire Daggers", "Toggle to form a blade of fire from each fist. Left click to stab in a "
+     "four-hit combo: a quick stab, a lunge, an overhand plunge, then both blades driven in and torn apart. Hits knock "
+     "back and set targets on fire."),
     ("fire.inferno_blast", "Inferno Blast", "Plant your feet and blast fire from both fists: far stronger than Flame "
      "Stream and it sets blocks on fire, but you cannot move while blasting. Meeting another beam head-on starts a "
      "beam clash: mash jump to win it."),
@@ -173,8 +174,9 @@ ABILITIES = [
     ("air.gale_cannon", "Gale Cannon", "Avatar State (air 7-9). Every stream of air around rushes into your hands; then "
      "aim and press again: a near-instant beam of wind a hundred blocks long, in any direction, through every shield and "
      "block. The beam hangs in the air a moment and can clash with another beam. Uses one of the state's three powers; needs the element's full potential."),
-    ("water.oceans_wrath", "Ocean's Wrath", "Avatar State (water). A thunderstorm breaks, and about ten blocks in front of "
-     "you a tsunami two hundred blocks high and 130 wide rises and rolls forward over everything. Uses one of the state's three powers; needs the element's full potential."),
+    ("water.oceans_wrath", "Ocean's Wrath", "Avatar State (water). About ten blocks in front of you a tsunami rises, a "
+     "hundred and thirty blocks high and a wall of water from one end of the horizon to the other, and rolls forward "
+     "over everything. Uses one of the state's three powers; needs the element's full potential."),
     ("blood.blood_frenzy", "Blood Frenzy", "Avatar State (bloodbending 1). Look at a player: every creature around "
      "them, hostile or not, turns on them for thirty seconds. Costs none of the state's power, but has a long cooldown."),
     ("blood.moon_call", "Moon Call", "Avatar State (bloodbending 2). Call the full moon into the sky, day or night: "
@@ -182,7 +184,8 @@ ABILITIES = [
      "Costs none of the state's power, but has a long cooldown."),
     ("fire.phoenix_dive", "Phoenix Dive", "Avatar State (fire 1-4). Fly a phoenix of fire through its own eyes while "
      "your body stands still and takes 80%% less damage. It explodes where it strikes (or when you press again), with a "
-     "pillar of fire from the sky. Uses one of the state's three powers; needs the element's full potential."),
+     "pillar of fire from the sky, a huge crater, and a blast wave that tears down and burns everything far around it. "
+     "Uses one of the state's three powers; needs the element's full potential."),
     ("fire.comet_fall", "Comet Fall", "Avatar State (fire 5-8). Drag a comet fifty blocks across down from the sky "
      "onto the spot you look at: a giant crater, and for a while every firebender in the world burns as at noon. "
      "Uses one of the state's three powers; needs the element's full potential."),

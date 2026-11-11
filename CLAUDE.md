@@ -4,8 +4,8 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 307 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (124 so far).
+one-line description of all 363 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the numbered design decisions (125 so far).
 
 ## The project
 
@@ -31,14 +31,25 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - Meditation and a Spirit World (its own blocks, floating islets) with Tui and La.
 - 27 achievements.
 
-All 12 planned phases and sixteen request rounds after them are finished.
+All 12 planned phases and seventeen request rounds after them are finished.
 
-**Current state**: requests round 16 (decision 124) is done: Ocean's Wrath's wave no longer vanishes: it renews its
-own chunk ticket (`ModEntities.TSUNAMI_TICKET`, `TsunamiEntity.keepTicking`) so it ticks beyond the simulation
-distance, and `OceansWrath` ends right after the release instead of discarding the wave when cut short (NOTES.md
-§4.26). The last code commit is `3e78b0e`; CI run #336 passed on it (build, smoke test, world test, gameplay test).
-The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/42884033817/artifacts/13793579901
+**Current state**: requests round 17 (decision 125) is done (NOTES.md §4.27): Fire Daggers as Blender blades of
+living fire whose direction the animations key (blade tracks) with a four-stab combo; Phoenix Dive's bird as a real
+phoenix (Blender, wing beat and stoop blended by `PhoenixRenderer`) and an explosion with a blast wave
+(`Craters.blastWave`); beam clashes redrawn (`ClashRenderer`), with struggle poses and a stronger blast that bears
+down by itself; Ocean's Wrath 2400 wide with 129 columns, drawn only within sight; and **the config follows changed
+defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). The last code commit
+is `348a0c9`; CI run #343 passed on it (build, smoke test, world test, gameplay test); the docs commit after it is
+built by the run named in the round's last CLAUDE.md commit (JAR_LINK).
+**Round 17 lives on branch `claude/upbeat-bohr-qtwwwm`** (the branch that session was given), on top of round 16 of
+`claude/avatar-bending-mod`. It has not been brought into `claude/avatar-bending-mod`: ask the owner, or fast-forward
+it if they say so, before building on the older branch.
+**Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
+first written with, so defaults changed in later rounds (tsunami width, crater sizes, ...) did not reach a player
+with an older file. When the owner says a change "did nothing", check whether it was a config default first.
+Round 16 (decision 124): Ocean's Wrath's wave no longer vanishes: it renews its own chunk ticket
+(`ModEntities.TSUNAMI_TICKET`, `TsunamiEntity.keepTicking`) so it ticks beyond the simulation distance, and
+`OceansWrath` ends right after the release instead of discarding the wave when cut short (NOTES.md §4.26).
 Round 15 (decision 123): the tsunami carries far more debris where it can be seen: every piece has a `Ride` in
 `TsunamiEntity` (churning at the foot of the face, rolling over the lip, swirling round a caught player), the oldest
 pieces break up to make room (NOTES.md §4.25).
@@ -69,13 +80,14 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **125**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **126**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
 - **No silent stubs.** Anything not done or done differently goes under *Not done* or *Deviations* in PROGRESS.md.
 - **One config file**: every tunable number goes in `src/main/resources/avatarbending_defaults.json`, with a
-  `_comment`, and is read through `BendingConfig.get()`. Nothing hard-coded.
+  `_comment`, and is read through `BendingConfig.get()`. Nothing hard-coded. After changing a default, run
+  `python3 tools/gen_config_history.py` (decision 125: it lets configs from before round 17 pick the change up).
 - **Art**, verbatim from the owner: *"Images are visual reference only. Do not copy artwork from the show or
   textures and UI assets from other mods."* The official element symbols in `reference/symbols/` are the one
   allowed exception. All art is original pixel art made by the scripts in `tools/`. The owner cares a lot about
@@ -103,7 +115,8 @@ All art and sounds are generated placeholders.
 - Common code is in `src/main/java`, client-only code in `src/client/java` (split source sets). Mixins are listed
   in `src/main/resources/avatarbending.mixins.json` and `src/client/resources/avatarbending.client.mixins.json`.
 - Python 3 tools in `tools/` need Pillow, numpy and scipy (`tools/requirements.txt`). Sounds also need ffmpeg.
-- Blender (decision 113): `tools/blender/` scripts model the tsunami and the Earthen Moon and shoot the cutscenes. They
+- Blender (decision 113): `tools/blender/` scripts model the tsunami, the Earthen Moon, the Fire Bow, the fire dagger
+  and the phoenix (flame meshes share `build_fire_bow.py`'s helpers and textures) and shoot the cutscenes. They
   run with Blender as a Python module (`bpy` 5.2.3 from PyPI, needs Python 3.13, ~400 MB): make a venv in the
   scratchpad, `pip install -r tools/requirements-blender.txt`, then `python tools/blender/build_all.py`. blender.org
   is blocked; PyPI works (resume a stalled wheel download with `curl -C -`). Only Cycles renders headless. Look at
@@ -224,8 +237,9 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   `gen_textures.py`), `SOUNDS.md`, `ASSETS_TODO.md`, or the NOTES.md appendix (`gen_notes_index.py`), or the
   Blender outputs (`models/mesh/*.abm`, `models/voxel/*.abv`, `cutscene/*.json`, `tools/blender/blend/`,
   `tools/blender/previews/`; from `tools/blender/*.py`). Change the generator and rerun it.
-- Animations are hand-edited JSON in `data/avatarbending/bending_animation/<group>/`, except Stone Fists and Fire
-  Daggers (`tools/gen_combat_anims.py`) and Air Scooter (`tools/gen_scooter_anims.py`). Check poses offline with
+- Animations are hand-edited JSON in `data/avatarbending/bending_animation/<group>/`, except Stone Fists, Fire
+  Daggers and the beam clash's `common/clash_*` (`tools/gen_combat_anims.py`) and Air Scooter
+  (`tools/gen_scooter_anims.py`). Check poses offline with
   `tools/pose_preview.py`.
 - NPC AI only presses keys the way a player would. A toggle that fires on a *right* press won't work for NPCs (they
   strike with left clicks).

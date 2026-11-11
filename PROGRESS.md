@@ -1053,3 +1053,58 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - None.
+
+## Requests round 17 (fire daggers, the phoenix, beam clashes, the tsunami's width, a config that follows the defaults)
+
+**Done** (decision 125)
+
+- **Why earlier changes may not have shown in your game.** Your `config/avatarbending.json` kept every number it was first written with. Later versions changed many defaults (the tsunami's width three times, the phoenix's crater three times), but a file from an older version kept its old numbers: a file written when you first played would still say a tsunami 300 wide and 200 high and a phoenix crater of 5 blocks, whatever the newer versions shipped (I could not see your file, but that is what those versions wrote, and it fits what you kept asking for). From this version on, every value you never changed follows its new default, and values you set yourself stay. Nothing to do: it happens by itself the first time this version starts (the log says how many values were brought up to date).
+- **Fire Daggers**
+  - A new blade, modelled in Blender after your picture 9: a thin curved blade of fire with a white-hot core in an orange glow (blue for blue fire), slightly wavy, ending in a wisp, with a small cross-guard of flame at the fist.
+  - It never sits still: a wave runs down the blade, flames flow along its back and die away, the wisps at the point whip about, its length breathes and its glow flickers. It grows out of the fist when you light the daggers and shrinks back in when you put them out.
+  - In the guard the blades lie back along the outside of your forearms, like in the picture. When you stab, the blade whips round to point at the target.
+  - The combo is now four stabs instead of two slashes and a thrust: (1) a quick stab with the front hand, (2) a deep lunge with the rear hand that carries you a step forward, (3) an overhand plunge, the blade flipped into a reverse grip and brought down point first, (4) the finisher: both blades drawn back to the hips, driven in side by side, then torn apart sideways. The finisher hits twice: the thrust, then the rip that throws the target off.
+  - Stabs only reach what is nearly straight in front of you (80 degrees); the rip catches everything in front (130 degrees).
+  - First person: each of the four has its own motion, and the blades sweep outwards from your fists at rest and whip to the crosshair when you stab.
+- **Phoenix Dive**
+  - A real phoenix, modelled in Blender: a hooked beak, a long curved neck, a crest of plumes, big wings with separate flame feathers (long splayed ones at the tips), tucked talons, and a train of nine long tail plumes.
+  - It flies like a bird: a full wing beat (down quicker than up, the wing tips trailing, every feather bending), it beats faster when it climbs, banks into its turns, and folds its wings back into a stoop when it dives. When you shape it, it swells out of your hands and opens its wings. It leaves a trail of flames and embers.
+  - The view sits further behind it (13 blocks) so you see the whole bird.
+  - The explosion destroys far more: the crater is 64 blocks across (was 45) and now breaks nearly everything, obsidian included. From the crater a blast wave rolls out to 130 blocks in under two seconds: trees and plants are gone, walls and buildings are torn down from the side facing the blast, slopes facing it are scoured, the ground is left burnt and burning, and creatures out there are burnt and thrown. A wall of fire races out with it, with more fireballs, more flying rock and burning debris raining down.
+- **Beam clashes**
+  - The beams are streams of their element now (they were rows of balls): a rushing sheath, a bright core, a glow and wisps twisting round them.
+  - A beam is as thick as its blast is strong and as much of the line as it holds: the side that is winning swells, the other thins and starts to waver. Each push sends a surge of light down your beam.
+  - The clash point: a white-hot core, a disc of light, shock rings, spray thrown back at both benders and crackling arcs; it flares with every surge.
+  - A stronger blast (noon, full moon, the Avatar State) shows and matters more: the meter says who has it, and it pushes the clash point by itself, so the weaker side has to out-mash it just to hold.
+  - The benders play the struggle: braced when even, leaning in and driving forward when ahead, bent backwards with shaking arms when behind. When it is decided, the winner thrusts once more and the loser is blown off their feet.
+  - The finish stays on screen for a second and a half: the loser's beam collapses, the winner's swells and drives through them and on, with a burst where they stood, a flash and the ground shaking. The meter then says how it went.
+- **Ocean's Wrath**: the wave is 2400 blocks wide (was 720). From the front it is a wall of water from one end of the horizon to the other: you cannot see its ends. Its in-game description is corrected too (it still said 200 high, 130 wide and a thunderstorm).
+- Fixed: the tsunami's sunken parts were drawn mirrored (a cliff on its left made the water drop on its right).
+
+**Animations** (implemented, not visually verified; poses checked offline with `tools/pose_preview.py`, models in Blender's renders: `tools/blender/previews/fire_dagger.jpg`, `phoenix.jpg`, `tsunami.jpg`)
+
+- `fire/fire_daggers_combo_1..4` (new: lead stab, lunge, plunge, finisher), `fire_daggers_loop`, `_start`, `_end` (reworked, with blade tracks).
+- `common/clash_hold`, `clash_drive`, `clash_buckle` (loops), `clash_win`, `clash_lose`.
+- The dagger blade's 16-frame loop; the phoenix's 24-frame wing beat and 12-frame stoop.
+
+**Sounds** (implemented, not heard)
+
+- New cues made of the existing dagger and fire sounds: `fire.dagger_stab` (stabs 1 and 2: short and sharp), `fire.dagger_plunge` (heavier), `fire.dagger_rip` (the tearing apart). No new sound files.
+- The clash and the phoenix use their existing sounds.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen in the game: the blades' angles in the hands (third and first person), the phoenix's banking direction and the clash's new look are worked out offline.
+- Minecraft arms cannot bend, so a stab is the whole arm swinging up from the hip with the blade held on the target; in the guard the blades trail past the shoulders.
+- The blast wave is heavy: about 40,000 columns are checked over 36 ticks and tens of thousands of blocks can change. Lower `scorchRadius` if a server struggles. It only touches loaded chunks, and nothing at all with mobGriefing off.
+- The blast wave cannot tell a house from a hill: it tears away what faces it, so a cliff facing the blast is scoured too (up to 10 blocks deep at the crater, less further out).
+- The clash's struggle poses follow where each bender looks; a player looking away from the other bender pushes in that direction.
+- A config value you had deliberately set to exactly one of its old default values is treated as unchanged the first time this version starts (it could not be told apart); set it again if that happens.
+- The tsunami is drawn only within your view distance plus 96 blocks, so from very far off (beyond that) you would not see its far parts even if nothing else hid them.
+
+**Deviations**
+
+- The daggers' combo has four strikes, not three, and its finisher hits twice.
+- The stronger blast pushing by itself is a rule change, not only a look: an empowered beam now wins a clash in which nobody mashes.
+- The phoenix's blast wave also hurts and throws creatures beyond the fireball (up to 130 blocks), which the old explosion did not.
+

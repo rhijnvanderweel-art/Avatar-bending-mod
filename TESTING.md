@@ -931,3 +931,38 @@ Setup: `/element @s avatar`, `/bending creative avatarstate true`, fighting mode
 **Animation review**
 
 - [ ] The release animation plays to its end before you move again; nothing of the call pose stays stuck.
+
+## Requests round 17 (fire daggers, the phoenix, beam clashes, the tsunami's width, the config)
+
+Setup: keep your old `config/avatarbending.json` (do not delete it: that is the test).
+
+- [ ] **Config**: start the game once. The log has a line like "Config: N values you had not changed were brought up to date". In `config/avatarbending.json`, `abilities.water.oceans_wrath.width` is 2400 and `abilities.fire.phoenix_dive.craterRadius` is 64; a value you changed yourself is still yours. `config/avatarbending.defaults.json` exists next to it.
+- [ ] **Fire Daggers** (`/element @s fire`, `/max @s`, fighting mode, slot with Fire Daggers): toggle on: the hands flick down, the blades shoot out and swing back along the forearms. Third person (F5): thin curved blades of fire lie along the outside of both forearms, rippling and flickering, never still. Blue fire (`/bending debug bluefire true`): blue blades.
+- [ ] Left click four times quickly: a quick stab with the front hand, a lunge with the rear hand (you move a step forward), an overhand plunge, then both blades thrust forward and torn apart. In each stab the blade whips round and points at the target. Holding the left button keeps the combo going.
+- [ ] A mob straight ahead is hit by every stab; a mob 60 degrees to the side is missed by the stabs but hit by the finisher's rip and thrown back. The finisher hurts twice.
+- [ ] First person: the blades sweep out sideways from your fists and whip to the crosshair with each stab; the plunge comes down from above; the finisher's arms tear apart.
+- [ ] Toggle off: the blades shrink back into the fists (not gone at once).
+- [ ] **Phoenix Dive** (`/element @s avatar`, `/bending creative avatarstate true`, fire as main element): the bird swells out of your hands and opens its wings. It is clearly a bird: beak, neck, crest, feathered wings, long tail plumes. It beats its wings, banks when you turn the mouse, and folds its wings back when you dive steeply. You see the whole bird from behind.
+- [ ] Fly it into a forest or a village (mobGriefing on): a crater about 64 blocks across, then a wall of fire rolls out and for about 130 blocks around the trees are gone, walls facing the blast are torn down, the ground is burnt and burning. Mobs 100 blocks away are set alight and thrown.
+- [ ] With `/gamerule mobGriefing false`: the same show, no blocks changed.
+- [ ] **Beam clash**: `/bending creative clash fire normal normal`: both beams are streams (not rows of balls), meeting in a bright splashing point with rings and arcs. Mash Space: surges of light run down your beam, your beam swells and the dummy's thins and wavers as you gain; your body leans in and drives forward when you are ahead, and bends back when you are behind.
+- [ ] `/bending creative clash fire full normal`: your beam is thicker from the start, the meter says your blast is the stronger one, and the clash point moves towards the dummy even if you do not press anything. `... normal full`: the reverse: it bears down on you unless you mash.
+- [ ] Win one: your beam swells and drives through the dummy and on, a burst where it stood, a flash, the ground shakes, "YOUR BLAST BREAKS THROUGH!"; the side view stays until it is over. Lose one: "OVERPOWERED!" and you are thrown back.
+- [ ] Air and water clashes (`/bending creative clash air`, `water`) look like their own element.
+- [ ] **Ocean's Wrath**: `/bending debug tsunami 300`: the wave fills the whole horizon; you cannot see either end of it. Walk 500 blocks along it: still wave. A hill on its left makes the water drop on its left (not on the right).
+
+**2 players**
+
+- [ ] A fights B with Fire Daggers: B sees A's blades along the forearms, the four different stabs and the blades whipping forward; the lunge moves A forward on B's screen too.
+- [ ] A (fire, noon forced: `/bending debug noon force`) and B (water) fire Inferno Blast and Water Cannon at each other: both see the same streams, the same clash point and each other's struggle poses; A's beam is thicker and the meter tells each of them who is stronger; a third player watching from the side sees it all without the meter.
+- [ ] B watches A's phoenix from the ground: the bird beats, banks and stoops for B as well; the blast wave reaches B at the same moment the wall of fire does.
+- [ ] A and B stand 800 blocks apart along the same tsunami front: both are caught.
+
+**Animation review**
+
+- [ ] Fire Daggers guard: fists up, left side forward, a light bounce, blades swaying a little on the forearms.
+- [ ] Stab 1: the front shoulder dips back, then drives through; the blade goes straight in and out. Stab 2: the rear hand drops to the hip with the blade level, then a deep lunge. Stab 3: the hand goes up over the head, the blade flips, and comes down point first as the body drops. Stab 4: both hands at the hips, a long lunge with both blades, then the arms tear apart. No arm or blade passes through the head or chest.
+- [ ] (`/bending debug slowmo 0.25` helps.) The blades never pop from one direction to another: they swing.
+- [ ] Phoenix: the wing tips trail the beat, the feathers bend, the tail plumes wave; the stoop blends in and out smoothly; the roll into a turn is smooth and to the right side (right wing down in a right turn).
+- [ ] Clash: braced (trembling), driving (a shove every half second), buckling (bent back, head ducked, arms shaking); the change between them is a blend, not a snap; the winner's thrust and the loser's fall play to the end.
+
