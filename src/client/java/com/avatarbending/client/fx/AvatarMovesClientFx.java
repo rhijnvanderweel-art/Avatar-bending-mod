@@ -103,6 +103,33 @@ public final class AvatarMovesClientFx {
 		if (lingerUntil >= 0 && mc.level.getGameTime() >= lingerUntil) lingerUntil = -1;
 		// the camera entity must stay the player (only then does the client send where they look)
 		if (mc.getCameraEntity() instanceof PhoenixEntity) mc.setCameraEntity(mc.player);
+		if (!mc.isPaused()) phoenixTrail(mc.level);
+	}
+
+	/**
+	 * Every phoenix in sight sheds fire as it flies (decision 125): flames off the whole spread of its wings and embers
+	 * and smoke along its train, left hanging in the air behind it, so its path stays written in the sky for a moment.
+	 */
+	private static void phoenixTrail(ClientLevel level) {
+		float q = FxPlayer.quality();
+		float scale = com.avatarbending.config.BendingConfig.get().f("abilities.fire.phoenix_dive.birdScale");
+		for (Entity e : level.entitiesForRendering()) {
+			if (!(e instanceof PhoenixEntity bird)) continue;
+			boolean blue = com.avatarbending.client.render.FireModels.isBlue(bird.color());
+			double yaw = Math.toRadians(bird.getYRot()), pitch = Math.toRadians(bird.getXRot());
+			Vec3 fwd = new Vec3(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+			Vec3 side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
+			Vec3 at = bird.position().add(0, 0.6, 0);
+			int n = Math.max(2, (int) (6 * q));
+			for (int k = 0; k < n; k++) {
+				Vec3 wing = at.add(side.scale(rnd1(1.3) * scale)).add(fwd.scale(-RANDOM.nextDouble() * 0.4 * scale)).add(0, rnd1(0.5), 0);
+				spawn(level, k % 3 == 0 ? (blue ? ModParticles.EMBER_BLUE : ModParticles.EMBER) : (blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME),
+						wing.x, wing.y, wing.z, rnd1(0.03), 0.01 + rnd1(0.02), rnd1(0.03));
+				Vec3 train = at.add(fwd.scale(-(0.5 + 1.7 * RANDOM.nextDouble()) * scale)).add(rnd1(0.6), rnd1(0.5), rnd1(0.6));
+				spawn(level, k % 4 == 0 ? ModParticles.SMOKE : (blue ? ModParticles.EMBER_BLUE : ModParticles.EMBER), train.x, train.y, train.z,
+						rnd1(0.02), -0.01 + rnd1(0.02), rnd1(0.02));
+			}
+		}
 	}
 
 	/** True while the local player flies this bird. */
@@ -280,24 +307,39 @@ public final class AvatarMovesClientFx {
 	 * The phoenix's explosion (decision 121: it was over too fast and seen from too far): a fireball half again the
 	 * blast's radius that fades slowly, a white-hot core that lingers, a column of fire and smoke boiling up into a
 	 * cloud, three shock rings racing out, dust and flying rock, embers raining down and the crater glowing.
+	 *
+	 * <p>Decision 125: it wrecks far more, and shows it. The burst's direction carries how far and how long the blast
+	 * wave runs: a wall of fire races out with it, in step with the trees and walls the server tears down, with dust
+	 * rolling out under it; second fireballs burst up round the first; far more rock is thrown, and further; and a
+	 * rain of burning debris comes down over the whole scorched ground.
 	 */
 	private static void phoenixImpact(ClientLevel level, Payloads.Fx fx, float q) {
 		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
 		boolean blue = com.avatarbending.client.render.FireModels.isBlue(fx.color());
 		float r = fx.scale();
-		FireVisualsRenderer.fireball(c, r * 1.5f, 60, blue);
-		FireVisualsRenderer.fireball(c.add(0, r * 0.2, 0), r * 0.7f, 90, blue);
-		FireVisualsRenderer.fireball(c.add(0, r * 1.1, 0), r * 0.9f, 110, blue);
+		float waveRadius = Math.max(r, fx.dx());
+		float waveTicks = Math.max(10f, fx.dy());
+		FireVisualsRenderer.fireball(c, r * 1.5f, 70, blue);
+		FireVisualsRenderer.fireball(c.add(0, r * 0.2, 0), r * 0.7f, 100, blue);
+		FireVisualsRenderer.fireball(c.add(0, r * 1.1, 0), r * 0.9f, 120, blue);
+		// the cloud: fire boiling up and spreading into a cap far above
+		FireVisualsRenderer.fireball(c.add(0, r * 2.0, 0), r * 1.2f, 150, blue);
+		for (int k = 0; k < 5; k++) {
+			double a = k * Math.PI * 2 / 5 + RANDOM.nextDouble();
+			FireVisualsRenderer.fireball(c.add(Math.cos(a) * r * 0.9, r * 0.15, Math.sin(a) * r * 0.9), r * (0.45f + 0.2f * RANDOM.nextFloat()), 60 + k * 8, blue);
+		}
 		FireVisualsRenderer.fireShockwave(c, r * 2f, 26, blue);
 		FireVisualsRenderer.fireShockwave(c, r * 3.2f, 40, blue);
-		BenderVisualsRenderer.shockwave(c.add(0, 0.3, 0), r * 4.5f, 50);
+		FireVisualsRenderer.fireWall(c, waveRadius, waveTicks, blue);
+		BenderVisualsRenderer.shockwave(c.add(0, 0.3, 0), waveRadius * 1.3f, waveTicks * 1.2f);
 		EarthVisualsRenderer.dustRing(c, r * 2.2f, 90);
-		AvatarMovesRenderer.craterGlow(c, r * 1.1f, blue ? 0x4F9CFF : 0xFF6A20, 220);
+		EarthVisualsRenderer.dustRing(c, waveRadius, waveTicks * 1.6f);
+		AvatarMovesRenderer.craterGlow(c, r * 1.4f, blue ? 0x4F9CFF : 0xFF6A20, 320);
 		// the beam from the sky lingers, stabbing into the ground (seed: its life in ticks)
 		AvatarMovesRenderer.pillar(c, r * 0.6f, fx.color(), Math.max(30, fx.seed()));
-		for (int k = 0; k < Math.max(14, (int) (40 * q)); k++) {
-			Vec3 v = rnd(1).normalize().scale(0.8 + RANDOM.nextDouble() * 1.2);
-			EarthVisualsRenderer.chunk(c.add(0, 2, 0), new Vec3(v.x, Math.abs(v.y) + 0.8, v.z), 0.6f + RANDOM.nextFloat() * 1.4f, 70, RANDOM.nextInt());
+		for (int k = 0; k < Math.min(84, Math.max(30, (int) (80 * q))); k++) {
+			Vec3 v = rnd(1).normalize().scale(1.0 + RANDOM.nextDouble() * 2.2);
+			EarthVisualsRenderer.chunk(c.add(0, 2, 0), new Vec3(v.x, Math.abs(v.y) + 0.9, v.z), 0.7f + RANDOM.nextFloat() * 2.2f, 90, RANDOM.nextInt());
 		}
 		for (int k = 0; k < Math.max(60, (int) (260 * q)); k++) {
 			Vec3 v = rnd(1).normalize().scale(0.5 + RANDOM.nextDouble() * 1.6);
@@ -305,16 +347,18 @@ public final class AvatarMovesClientFx {
 			if (k % 2 == 0) spawn(level, ModParticles.SMOKE, c.x + rnd1(r * 0.3), c.y + 2, c.z + rnd1(r * 0.3), v.x * 0.3, 0.5 + Math.abs(v.y) * 0.5, v.z * 0.3);
 		}
 		// the boiling column: fire and smoke climbing far above the blast
-		for (int k = 0; k < Math.max(60, (int) (220 * q)); k++) {
-			double up = 0.8 + RANDOM.nextDouble() * 2.2;
+		for (int k = 0; k < Math.max(60, (int) (240 * q)); k++) {
+			double up = 0.8 + RANDOM.nextDouble() * 2.6;
 			spawn(level, k % 3 == 0 ? (blue ? ModParticles.FLAME_BLUE : ModParticles.FLAME) : ModParticles.SMOKE, c.x + rnd1(r * 0.25), c.y + 1,
 					c.z + rnd1(r * 0.25), rnd1(0.2), up, rnd1(0.2));
 		}
-		for (int k = 0; k < Math.max(40, (int) (160 * q)); k++) {
-			spawn(level, blue ? ModParticles.EMBER_BLUE : ModParticles.EMBER, c.x + rnd1(r * 1.6), c.y + r * (0.6 + RANDOM.nextDouble()), c.z + rnd1(r * 1.6),
+		// burning debris raining down over all the scorched ground
+		for (int k = 0; k < Math.max(60, (int) (260 * q)); k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2, d = Math.sqrt(RANDOM.nextDouble()) * waveRadius;
+			spawn(level, blue ? ModParticles.EMBER_BLUE : ModParticles.EMBER, c.x + Math.cos(a) * d, c.y + r * (0.5 + RANDOM.nextDouble()), c.z + Math.sin(a) * d,
 					rnd1(0.1), -0.15, rnd1(0.1));
 		}
-		flashNear(c, 160, 1f);
+		flashNear(c, waveRadius * 2.0, 1f);
 	}
 
 	private static void cometTrail(ClientLevel level, Payloads.Fx fx, float q) {

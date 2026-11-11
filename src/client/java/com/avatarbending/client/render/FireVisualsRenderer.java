@@ -23,12 +23,13 @@ import com.avatarbending.client.render.WindModels.WindModel;
  * Fire and lightning drawn in world space (so they also show in first person): the flowing cones of Flame Stream and
  * Inferno Blast (enormous at noon), the Flame Guard disc, the fireball gathered for Fire Slam, the arcs around the
  * fingers while Lightning Strike charges, and short-lived shapes started by server bursts: explosion fireballs and
- * rings, and the lightning bolts themselves (jagged, forked, flickering).
+ * rings, the wall of fire of a blast wave, and the lightning bolts themselves (jagged, forked, flickering).
  */
 public final class FireVisualsRenderer {
 	private static final int SHOCK = 0;
 	private static final int BALL = 1;
 	private static final int BOLT = 2;
+	private static final int WALL = 3;
 
 	private record Transient(int kind, Vec3 a, Vec3 b, float size, float life, long start, int seed, int color, boolean blue) {
 	}
@@ -42,6 +43,14 @@ public final class FireVisualsRenderer {
 
 	public static void fireShockwave(Vec3 pos, float radius, float life, boolean blue) {
 		add(new Transient(SHOCK, pos, pos, radius, life, now(), 0, 0, blue));
+	}
+
+	/**
+	 * A wall of fire racing outwards at a steady pace to {@code radius} over {@code life} ticks (decision 125: the front
+	 * of Phoenix Dive's blast wave, in step with the blocks the server tears down).
+	 */
+	public static void fireWall(Vec3 pos, float radius, float life, boolean blue) {
+		add(new Transient(WALL, pos, pos, radius, life, now(), 0, 0, blue));
 	}
 
 	public static void fireball(Vec3 pos, float radius, float life, boolean blue) {
@@ -212,6 +221,7 @@ public final class FireVisualsRenderer {
 			switch (t.kind) {
 				case SHOCK -> shock(pose, c, t, f, age, cam);
 				case BALL -> blast(pose, c, t, f, age, cam);
+				case WALL -> wall(pose, c, t, f, age, cam);
 				case BOLT -> {
 					int flicker = (int) ((now - t.start) / 2); // re-shape every two ticks, like real lightning
 					float fade = 1f - f * f;
@@ -235,6 +245,25 @@ public final class FireVisualsRenderer {
 		FireModels.fire(c, WindModels.ring(), st, pose, t.blue, (int) ((1f - f * f) * 230) << 24 | 0xFFFFFF);
 		FireModels.glow(c, WindModels.ring(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.6f * (1f - f));
 		pose.popPose();
+	}
+
+	/** The blast wave's front: a tall ring of fire growing at a steady pace, a second lower ring just behind it. */
+	private static void wall(PoseStack pose, SubmitNodeCollector c, Transient t, float f, float age, Vec3 cam) {
+		Vec3 rel = t.a.subtract(cam);
+		EntityRenderState st = state(age);
+		// it burns out over the last third of its run
+		float fade = f < 0.66f ? 1f : 1f - (f - 0.66f) / 0.34f;
+		for (int k = 0; k < 2; k++) {
+			float r = Math.max(1f, t.size * f - k * 5f);
+			float s = r / 0.5f;
+			pose.pushPose();
+			pose.translate(rel.x, rel.y + 1.5f, rel.z);
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(age * (k == 0 ? 5f : -4f)));
+			pose.scale(s, (k == 0 ? 20f : 11f) * (0.6f + 0.4f * fade), s);
+			FireModels.fire(c, WindModels.ring(), st, pose, t.blue, (int) (fade * (k == 0 ? 225 : 170)) << 24 | 0xFFFFFF);
+			FireModels.glow(c, WindModels.ring(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.7f * fade);
+			pose.popPose();
+		}
 	}
 
 	private static void blast(PoseStack pose, SubmitNodeCollector c, Transient t, float f, float age, Vec3 cam) {

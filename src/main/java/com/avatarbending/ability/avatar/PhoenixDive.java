@@ -31,6 +31,11 @@ import com.avatarbending.world.Craters;
  * creature, presses the key again, flies too far ({@code maxDistance}) or too long ({@code maxTicks}), it explodes: a
  * big ball of fire ({@code radius}), a beam of fire from the sky that stabs into the impact point and stays there for
  * {@code beamTicks}, a crater blasted out at once with flames around it, impact frames and the screen shaking.
+ *
+ * <p>Decision 125: the explosion wrecks far more. The crater is bigger and breaks nearly everything, and from its rim
+ * a blast wave runs out to {@code scorchRadius} over {@code scorchTicks} ({@link Craters#blastWave}): trees and
+ * plants go, whatever stands up into it is torn down from the side it comes from, the ground is scorched and set
+ * alight, and creatures out there are burnt and thrown when it reaches them.
  */
 final class PhoenixDive extends AvatarMove {
 	/** Benders flying a phoenix right now (their body takes less damage). */
@@ -114,6 +119,8 @@ final class PhoenixDive extends AvatarMove {
 		ConfigTree.Section c = cfg();
 		ServerLevel level = level();
 		double radius = c.d("radius");
+		double scorch = Math.max(radius, c.d("scorchRadius"));
+		int scorchTicks = Math.max(1, c.i("scorchTicks"));
 		boolean hit = false;
 		if (!harmless()) {
 			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(radius),
@@ -126,8 +133,13 @@ final class PhoenixDive extends AvatarMove {
 				BendingDamage.knockback(bender, e, e.position().subtract(at), 1.6, 0.8);
 			}
 			Craters.blast(level, BlockPos.containing(at), c.d("craterRadius"), c.d("craterDepth"), (float) c.d("maxHardness"), true, c.i("fissures"));
+			// decision 125: the blast wave rolls on far beyond the crater, tearing down and burning what stands in its way
+			Craters.blastWave(level, BlockPos.containing(at), c.d("craterRadius") * 0.9, scorch, scorchTicks, c.i("scorchStrip"),
+					(float) c.d("maxHardness"), (float) c.d("scorchHardness"), c.d("scorchFireChance"));
+			scorchCreatures(level, at, radius, scorch, scorchTicks, c.f("scorchDamage"));
 		}
-		farFx(level, "fire.phoenix_impact", at, Vec3.ZERO, (float) radius, bender.blueFire() ? 0x3F8CF0 : 0xFF7A1F, c.d("shakeRadius"),
+		// the direction carries how far and how long the blast wave runs, so every client draws the same wall of fire
+		farFx(level, "fire.phoenix_impact", at, new Vec3(scorch, scorchTicks, 0), (float) radius, bender.blueFire() ? 0x3F8CF0 : 0xFF7A1F, c.d("shakeRadius"),
 				c.i("beamTicks"));
 		cue("fire.phoenix_impact");
 		Cinematics.quake(level, at, c.d("shakeRadius"), c);
@@ -136,6 +148,26 @@ final class PhoenixDive extends AvatarMove {
 		fired(hit);
 		startCooldown();
 		finish(EndReason.FINISHED);
+	}
+
+	/**
+	 * Beyond the fireball the blast wave still burns and throws whoever it reaches, when it reaches them: less the
+	 * further out they stand.
+	 */
+	private void scorchCreatures(ServerLevel level, Vec3 at, double inner, double outer, int ticks, float damage) {
+		LivingEntity user = entity();
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(outer),
+				e -> e != user && e.isAlive() && !e.isSpectator())) {
+			double d = e.position().distanceTo(at);
+			if (d <= inner || d > outer) continue;
+			double f = (d - inner) / Math.max(1.0, outer - inner);
+			com.avatarbending.world.Scheduler.later(Math.max(1, (int) Math.round(ticks * f)), () -> {
+				if (!e.isAlive() || e.level() != level) return;
+				BendingDamage.pierce(bender, e, def, BendingDamage.Kind.FIRE, (float) (damage * (1.0 - 0.8 * f)));
+				BendingDamage.ignite(e, 4f);
+				BendingDamage.knockback(bender, e, e.position().subtract(at), 1.3 * (1.0 - 0.7 * f), 0.5);
+			});
+		}
 	}
 
 	@Override

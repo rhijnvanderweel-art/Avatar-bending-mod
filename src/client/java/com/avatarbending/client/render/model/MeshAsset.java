@@ -193,6 +193,49 @@ public final class MeshAsset {
 	}
 
 	/**
+	 * Draws a mix of two looping stretches of frames of the same mesh (decision 125: the phoenix's wing beat and its
+	 * stoop): frames {@code startA .. startA + countA - 1} at {@code frameA} (wrapping round, as in {@link #submitLoop})
+	 * and likewise for B, blended by {@code mix} (0: all A, 1: all B).
+	 */
+	public void submitLoops(PoseStack.Pose p, VertexConsumer buffer, int startA, int countA, float frameA, int startB, int countB, float frameB,
+			float mix, float du, float dv, int tint, float alpha, int light, boolean premultiply) {
+		countA = Math.max(1, Math.min(countA, frames - startA));
+		countB = Math.max(1, Math.min(countB, frames - startB));
+		float fa = ((frameA % countA) + countA) % countA, fb = ((frameB % countB) + countB) % countB;
+		int ia = (int) fa, ib = (int) fb;
+		float ta = fa - ia, tb = fb - ib;
+		float m = Math.max(0f, Math.min(1f, mix));
+		int[] base = {(startA + ia) * vertices * 3, (startA + (ia + 1) % countA) * vertices * 3, (startB + ib) * vertices * 3,
+				(startB + (ib + 1) % countB) * vertices * 3};
+		float[] w = {(1 - m) * (1 - ta), (1 - m) * ta, m * (1 - tb), m * tb};
+		for (int i = 0; i < vertices; i++) {
+			int s = i * 6;
+			for (int c = 0; c < 3; c++) {
+				float x = 0f, n = 0f;
+				for (int k = 0; k < 4; k++) {
+					if (w[k] == 0f) continue;
+					x += pos[base[k] + i * 3 + c] * w[k];
+					n += nrm[base[k] + i * 3 + c] * w[k];
+				}
+				scratch[s + c] = x / 8192f;
+				scratch[s + 3 + c] = n / 127f;
+			}
+		}
+		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb2 = (tint & 0xFF) / 255f;
+		for (int i = 0; i < tris.length; i += 3) {
+			for (int k : QUAD_CORNERS) {
+				int v = tris[i + k];
+				if (!premultiply) {
+					vertex(p, buffer, v, du, dv, tr, tg, tb2, alpha, light);
+					continue;
+				}
+				float va = ((color[v] >>> 24) & 0xFF) / 255f * alpha;
+				vertex(p, buffer, v, du, dv, tr * va, tg * va, tb2 * va, alpha, light);
+			}
+		}
+	}
+
+	/**
 	 * Like {@link #submit}, but the triangles go out from the farthest to the nearest as seen from the camera (decision
 	 * 118), so a see-through mesh with faces inside it (the freeze ice) blends right from every side. The camera is the
 	 * origin of the pose's space.

@@ -7,7 +7,6 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
@@ -15,7 +14,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,7 +42,6 @@ import com.avatarbending.config.BendingConfig;
 public final class DaggerVisuals {
 	public static final String ID = "fire.fire_daggers";
 	static final Identifier MESH = AvatarBending.id("models/mesh/fire_dagger.abm");
-	private static final Identifier SOFT = AvatarBending.id("textures/entity/avatar/eye_glow.png");
 	/** The blade at rest: trailing back along the outside of the forearm (keep in sync with tools/gen_combat_anims.py). */
 	private static final float[] REST = {152f, 62f, 0f, 0f, 0f};
 	/** The blade at rest in first person: swept outwards and a little forward from the fist (swing, plane). */
@@ -181,10 +178,10 @@ public final class DaggerVisuals {
 		// soft light along the blade, like the glow round it in the picture; brightest at the fist
 		int halo = FireModels.scale(s.blue ? 0x3F7CFF : 0xFF7A20, (0.2f + 0.16f * b.flare) * s.grow);
 		float r = 0.17f + 0.07f * b.flare;
-		collector.order(3).submitCustomGeometry(pose, RenderTypes.eyes(SOFT), (p, buffer) -> {
-			cross(p, buffer, 0.04f * len, len * 0.16f, r, halo);
-			cross(p, buffer, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
-			cross(p, buffer, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
+		collector.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
+			SoftGlow.blob(p, buffer, 0f, 0.04f * len, len * 0.16f, r, halo);
+			SoftGlow.blob(p, buffer, 0f, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
+			SoftGlow.blob(p, buffer, 0f, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
 		});
 		pose.popPose();
 	}
@@ -204,25 +201,5 @@ public final class DaggerVisuals {
 		w = w * w * (3f - 2f * w);
 		pose.translate((o + side.x * 2.3f * w) / 16f, (10f - 0.9f * w) / 16f, side.z * 2.3f * w / 16f);
 		pose.mulPose(new Matrix4f(thin.x, thin.y, thin.z, 0f, back.x, back.y, back.z, 0f, d.x, d.y, d.z, 0f, 0f, 0f, 0f, 1f));
-	}
-
-	/** A soft blob of light on the blade's line, {@code z} along it and {@code y} towards its back: three crossed squares. */
-	private static void cross(PoseStack.Pose p, VertexConsumer buffer, float y, float z, float r, int rgb) {
-		float[][][] planes = {{{r, 0, 0}, {0, r, 0}}, {{r, 0, 0}, {0, 0, r}}, {{0, r, 0}, {0, 0, r}}};
-		int color = 0xFF000000 | rgb;
-		float[][] uv = {{0f, 0f}, {1f, 0f}, {1f, 1f}, {0f, 1f}};
-		float[][] sign = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
-		for (float[][] pl : planes) {
-			for (int pass = 0; pass < 2; pass++) {
-				for (int k = 0; k < 4; k++) {
-					int i = pass == 0 ? k : 3 - k;
-					float vx = pl[0][0] * sign[i][0] + pl[1][0] * sign[i][1];
-					float vy = pl[0][1] * sign[i][0] + pl[1][1] * sign[i][1];
-					float vz = pl[0][2] * sign[i][0] + pl[1][2] * sign[i][1];
-					buffer.addVertex(p, vx, y + vy, z + vz).setColor(color).setUv(uv[i][0], uv[i][1]).setOverlay(OverlayTexture.NO_OVERLAY)
-							.setLight(WindModels.FULL_BRIGHT).setNormal(p, 0f, 1f, 0f);
-				}
-			}
-		}
 	}
 }

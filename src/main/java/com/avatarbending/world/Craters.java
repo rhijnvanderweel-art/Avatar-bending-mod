@@ -26,13 +26,19 @@ import com.avatarbending.config.ConfigTree;
  * piles up round the edge, and chunks of the ground fly out as falling blocks that land around it. The biggest impacts
  * also split the ground: fissures run out from the rim, narrowing and getting shallower as they go
  * ({@code fissureLength}, {@code fissureWidth}, {@code fissureDepth}, as shares of the radius). It obeys mobGriefing,
- * bending-proof blocks and {@code maxHardness} like every other bending block change.
+ * bending-proof blocks and {@code maxHardness} like every other bending block change. Decision 125 adds the blast
+ * wave that rolls on beyond the crater ({@link #blastWave}).
  */
 public final class Craters {
 	private static final BlockState[] RUBBLE = {Blocks.COARSE_DIRT.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(),
 			Blocks.COBBLESTONE.defaultBlockState(), Blocks.TUFF.defaultBlockState(), Blocks.DIRT.defaultBlockState()};
 	private static final BlockState[] SCORCHED = {Blocks.BLACKSTONE.defaultBlockState(), Blocks.BASALT.defaultBlockState(),
 			Blocks.MAGMA_BLOCK.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(), Blocks.COBBLED_DEEPSLATE.defaultBlockState()};
+
+	/** The ground a blast wave leaves behind (decision 125). */
+	private static final BlockState[] BURNT = {Blocks.COARSE_DIRT.defaultBlockState(), Blocks.BLACKSTONE.defaultBlockState(),
+			Blocks.BASALT.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(), Blocks.TUFF.defaultBlockState(),
+			Blocks.COBBLED_DEEPSLATE.defaultBlockState()};
 
 	private Craters() {
 	}
@@ -211,6 +217,100 @@ public final class Craters {
 				}
 			}
 		}
+	}
+
+	/**
+	 * The blast wave of a giant impact (decision 125: Phoenix Dive's explosion wrecks far more than its crater). A ring
+	 * of destruction races outwards from {@code from} blocks to {@code to} blocks over {@code ticks}, and what it does
+	 * to a column fades with the distance:
+	 * <ul>
+	 * <li>plants, leaves and whole trees go (anything fragile, however far down the column it stands);</li>
+	 * <li>whatever stands up into the blast is torn away from the side the blast comes from: a block goes if the
+	 * block next to it towards the centre is open, up to {@code strip} blocks down a column next to the crater and
+	 * fewer further out, and only blocks no harder than {@code nearHardness} at the crater falling to
+	 * {@code farHardness} at the edge. Because the ring moves outwards, a wall is eaten from its near face through to
+	 * its far face and a slope facing the blast is scoured, while flat ground and the lee of a hill stay;</li>
+	 * <li>the ground left is scorched in patches (burnt earth, blackstone, basalt, a little magma) and set alight
+	 * here and there ({@code fireChance}).</li>
+	 * </ul>
+	 * It obeys mobGriefing, bending-proof blocks and protected containers like every other bending block change, and
+	 * only touches loaded chunks.
+	 */
+	public static void blastWave(ServerLevel level, BlockPos center, double from, double to, int ticks, int strip, float nearHardness,
+			float farHardness, double fireChance) {
+		if (!BlockJobs.griefing(level) || to <= from || ticks <= 0) return;
+		int reach = (int) Math.ceil(to);
+		List<long[]> columns = new ArrayList<>();
+		for (int dx = -reach; dx <= reach; dx++) {
+			for (int dz = -reach; dz <= reach; dz++) {
+				double d = Math.sqrt(dx * dx + dz * dz);
+				if (d >= from && d <= to) columns.add(new long[] {dx, dz, Math.round(d * 1000)});
+			}
+		}
+		columns.sort((a, b) -> Long.compare(a[2], b[2]));
+		wave(level, center, columns, 0, 1, from, to, ticks, strip, nearHardness, farHardness, fireChance, RandomSource.create(center.asLong() ^ 0x5DEECE66DL));
+	}
+
+	/** One tick of the blast wave: the columns the ring has reached by now; the rest on the next ticks. */
+	private static void wave(ServerLevel level, BlockPos center, List<long[]> columns, int next, int tick, double from, double to, int ticks,
+			int strip, float nearHardness, float farHardness, double fireChance, RandomSource rnd) {
+		double front = from + (to - from) * tick / ticks;
+		BlockState air = Blocks.AIR.defaultBlockState();
+		int i = next;
+		for (; i < columns.size() && columns.get(i)[2] <= front * 1000; i++) {
+			long[] col = columns.get(i);
+			int dx = (int) col[0], dz = (int) col[1];
+			double dist = col[2] / 1000.0;
+			double f = (dist - from) / (to - from);
+			int x = center.getX() + dx, z = center.getZ() + dz;
+			if (!level.isLoaded(new BlockPos(x, center.getY(), z))) continue;
+			int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+			if (Math.abs(top - center.getY()) > to) continue;
+			float hard = (float) (nearHardness + (farHardness - nearHardness) * Math.pow(f, 0.6));
+			int maxStrip = (int) Math.round(strip * (1 - f) * (1 - f));
+			// the block next door on the side the blast comes from
+			int ix = (int) Math.round(-dx / dist), iz = (int) Math.round(-dz / dist);
+			int torn = 0;
+			int ground = Integer.MIN_VALUE;
+			BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+			for (int y = top; y >= top - 40 && y > level.getMinY(); y--) {
+				p.set(x, y, z);
+				BlockState s = level.getBlockState(p);
+				if (s.isAir()) continue;
+				boolean fragile = !s.isSolid() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
+						|| s.getDestroySpeed(level, p) <= 0.3f && !s.liquid();
+				if (fragile && !s.liquid()) {
+					if (BlockJobs.breakable(level, p, s, Math.max(hard, 2.5f))) level.setBlock(p, air, Block.UPDATE_CLIENTS);
+					continue;
+				}
+				BlockState inward = level.getBlockState(p.offset(ix, 0, iz));
+				boolean open = inward.isAir() || !inward.isSolid() && !inward.liquid();
+				if (!s.liquid() && open && torn < maxStrip && BlockJobs.breakable(level, p, s, hard)) {
+					level.setBlock(p, air, Block.UPDATE_CLIENTS);
+					torn++;
+					continue;
+				}
+				ground = y;
+				break;
+			}
+			if (ground == Integer.MIN_VALUE) continue;
+			p.set(x, ground, z);
+			BlockState g = level.getBlockState(p);
+			if (!g.liquid() && g.isSolid() && rnd.nextDouble() < 0.55 * (1 - f) && BlockJobs.breakable(level, p, g, Math.min(hard, 3f))) {
+				// mostly burnt earth and dark rock; a little magma, only near the crater
+				BlockState burnt = f < 0.5 && rnd.nextDouble() < 0.12 * (1 - f) ? Blocks.MAGMA_BLOCK.defaultBlockState() : BURNT[rnd.nextInt(BURNT.length)];
+				level.setBlock(p, burnt, Block.UPDATE_CLIENTS);
+			}
+			if (rnd.nextDouble() < fireChance * (1.3 - f)) {
+				BlockPos above = p.above();
+				if (level.getBlockState(above).isAir() && BaseFireBlock.canBePlacedAt(level, above, Direction.UP)) {
+					level.setBlock(above, BaseFireBlock.getState(level, above), Block.UPDATE_ALL);
+				}
+			}
+		}
+		if (i >= columns.size() || tick >= ticks) return;
+		int from2 = i;
+		Scheduler.later(1, () -> wave(level, center, columns, from2, tick + 1, from, to, ticks, strip, nearHardness, farHardness, fireChance, rnd));
 	}
 
 	/** Repeatable 0..1 noise per column, so the floor's bumps do not flicker between neighbours. */
