@@ -484,7 +484,7 @@ public final class Payloads {
 			buf.writeByteArray(p.power);
 			buf.writeBoolean(p.alive);
 		}, buf -> new Tsunami(buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(),
-				buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(64), buf.readBoolean()));
+				buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(1024), buf.readBoolean()));
 
 		@Override
 		public Type<? extends CustomPacketPayload> type() {
