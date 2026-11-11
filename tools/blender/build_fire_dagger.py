@@ -148,9 +148,9 @@ def build() -> None:
     cam = abx.link(bpy.data.objects.new("cam", cam_data))
     # blade space (x thin, y back, z along) becomes Blender (-x, z, y): the blade runs along Blender's y
     views = {
-        "broad side": ((1.9, 0.6, 0.08), (0.0, 0.6, 0.08)),
-        "from above (its edge)": ((0.0, 0.6, 1.9), (0.0, 0.6, 0.0)),
-        "down the blade": ((0.8, -0.9, 0.45), (0.0, 0.5, 0.08)),
+        "broad side": ((2.5, 0.6, 0.08), (0.0, 0.6, 0.08)),
+        "from above (its edge)": ((0.0, 0.6, 2.5), (0.0, 0.6, 0.0)),
+        "down the blade": ((0.9, -1.1, 0.5), (0.0, 0.5, 0.08)),
     }
     previews, labels = [], []
     for variant, png in (("orange", TEX / "bow_flame.png"), ("blue", TEX / "bow_flame_blue.png")):

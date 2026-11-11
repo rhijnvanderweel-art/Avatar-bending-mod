@@ -39,8 +39,10 @@ phoenix (Blender, wing beat and stoop blended by `PhoenixRenderer`) and an explo
 (`Craters.blastWave`); beam clashes redrawn (`ClashRenderer`), with struggle poses and a stronger blast that bears
 down by itself; Ocean's Wrath 2400 wide with 129 columns, drawn only within sight; and **the config follows changed
 defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). The last code commit
-is `348a0c9`; CI run #343 passed on it (build, smoke test, world test, gameplay test); the docs commit after it is
-built by the run named in the round's last CLAUDE.md commit (JAR_LINK).
+is `348a0c9` (CI run #343 passed on it: build, smoke test, world test, gameplay test); the commit after it,
+`c39f02e`, only adds the docs and the in-game descriptions, and CI run #344 passed on it. The jar is the
+`avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43056913357/artifacts/13872600129
 **Round 17 lives on branch `claude/upbeat-bohr-qtwwwm`** (the branch that session was given), on top of round 16 of
 `claude/avatar-bending-mod`. It has not been brought into `claude/avatar-bending-mod`: ask the owner, or fast-forward
 it if they say so, before building on the older branch.
