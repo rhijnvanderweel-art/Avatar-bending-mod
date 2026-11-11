@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.EndReason;
+import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.config.BendingConfig;
@@ -36,6 +37,12 @@ import com.avatarbending.util.Attr;
  * beam blasts through: the loser takes {@code obliterateDamage} straight through every guard and is thrown back; both
  * beams end. A side whose beam stops (its bender dies, leaves or is stopped) loses at once. NPC benders press at
  * {@code npcPressesPerSecond}. Both screens switch to a side view and show the meter (sent with {@link Payloads.Clash}).
+ *
+ * <p>Decision 125: a stronger blast shows and tells. It bears down on the weaker one by itself
+ * ({@code strengthDriftPerSecond}), each side's strength goes to the clients (the stronger beam is drawn bigger), and
+ * the benders play the struggle: braced while it is even, leaning in and driving forward when ahead, bent back when
+ * behind, and at the end the winner's follow-through and the loser blown off their feet, with an impact frame and the
+ * ground shaking.
  */
 public final class BeamClash {
 	private static final Identifier ROOT_SPEED = AvatarBending.id("clash_root_speed");
@@ -54,6 +61,9 @@ public final class BeamClash {
 	private int pressesA;
 	private int pressesB;
 	private boolean over;
+	/** How each side stands in the struggle, for its animation: 1 driving the other back, 0 holding, -1 buckling. */
+	private int stanceA;
+	private int stanceB;
 	private final RandomSource random = RandomSource.create();
 
 	private BeamClash(ServerLevel level, Beams.Beam a, Beams.Beam b) {
@@ -76,7 +86,34 @@ public final class BeamClash {
 		Vec3 p = clash.point();
 		BendingSounds.play(level, p, "clash.start", 1.5f);
 		Fx.send(level, "clash.start", p, Vec3.ZERO, 2f, 0);
+		AnimationSync.play(a.user, "common/clash_hold");
+		AnimationSync.play(b.user, "common/clash_hold");
 		clash.broadcast(true, 0);
+	}
+
+	/**
+	 * The struggle shows on the benders themselves (decision 125): the side that is driving the point back leans in
+	 * and walks its beam forward, the side being driven back bends backwards under it, and in between both brace. A
+	 * side changes its stance only once the point is clearly past the line (and back before it), so it does not
+	 * flicker between two.
+	 */
+	private void stances() {
+		ConfigTree.Section c = cfg();
+		double lead = c.d("stanceLead"), back = lead * 0.6;
+		int wantA = stance(stanceA, progress, lead, back);
+		int wantB = stance(stanceB, -progress, lead, back);
+		if (wantA != stanceA) AnimationSync.play(a.user, stanceAnim(stanceA = wantA));
+		if (wantB != stanceB) AnimationSync.play(b.user, stanceAnim(stanceB = wantB));
+	}
+
+	private static int stance(int now, double ahead, double lead, double back) {
+		if (ahead > lead || now == 1 && ahead > back) return 1;
+		if (ahead < -lead || now == -1 && ahead < -back) return -1;
+		return 0;
+	}
+
+	private static String stanceAnim(int stance) {
+		return stance > 0 ? "common/clash_drive" : stance < 0 ? "common/clash_buckle" : "common/clash_hold";
 	}
 
 	private static void root(LivingEntity e, boolean on) {
@@ -159,11 +196,18 @@ public final class BeamClash {
 		if (!(b.user instanceof ServerPlayer) && random.nextDouble() < npcChance) pressesB++;
 		double step = 1.0 / Math.max(1, c.i("pressesToWin"));
 		progress += (pressesA * strength(a) - pressesB * strength(b)) * step;
+		// decision 125: the stronger blast bears down by itself; the weaker side has to out-mash it just to hold
+		progress += (strength(a) - strength(b)) * c.d("strengthDriftPerSecond") / 20.0;
 		pressesA = 0;
 		pressesB = 0;
 		progress = Math.max(-1, Math.min(1, progress));
 		Vec3 p = point();
+		if (age % 5 == 0) stances();
 		if (age % 4 == 0) Fx.send(level, "clash.point", p, Vec3.ZERO, (float) (1.5 + (a.radius + b.radius)), 0);
+		if (age % 10 == 5) {
+			// the ground shakes for everyone near, harder the closer the clash is to being decided
+			com.avatarbending.ability.avatar.Cinematics.shake(level, p, c.d("shakeRadius"), (float) (c.d("shakeStrength") * (0.5 + 0.5 * Math.abs(progress))), 12);
+		}
 		if (age % 10 == 0) BendingSounds.play(level, p, "clash.loop", 1.2f);
 		if (age % 2 == 0) broadcast(true, 0);
 		if (Math.abs(progress) >= 1) end(progress > 0 ? a : b);
@@ -198,6 +242,7 @@ public final class BeamClash {
 				Bender bender = Benders.of(beam == a ? b.user : a.user);
 				if (bender != null && away.lengthSqr() > 1e-4) BendingDamage.knockback(bender, beam.user, away.normalize(), c.d("drawKnockback"), 0.4);
 			}
+			com.avatarbending.ability.avatar.Cinematics.impactFrame(level, p, c.d("shakeRadius"), 3);
 		} else {
 			Beams.Beam loser = winner == a ? b : a;
 			Bender attacker = Benders.of(winner.user);
@@ -209,9 +254,16 @@ public final class BeamClash {
 				BendingDamage.pierce(attacker, loser.user, winner.def, BendingDamage.Kind.of(winner.def.element()), c.f("obliterateDamage"));
 				BendingDamage.knockback(attacker, loser.user, axis, c.d("winKnockback"), 0.6);
 			}
+			// the blast going through: a flash of black and white, and the ground jumping
+			com.avatarbending.ability.avatar.Cinematics.impactFrame(level, loser.user.position(), c.d("shakeRadius"), 4);
+			com.avatarbending.ability.avatar.Cinematics.shake(level, loser.user.position(), c.d("shakeRadius"), (float) (c.d("shakeStrength") * 2.5), 20);
 		}
 		loser(winner).finish(EndReason.INTERRUPTED);
 		if (winner != null) winner.owner.finish(EndReason.FINISHED);
+		// after the beams' own endings, so these play on top: the winner's follow-through, the loser blown away
+		for (Beams.Beam beam : new Beams.Beam[] {a, b}) {
+			if (beam.user.isAlive()) AnimationSync.play(beam.user, beam == winner ? "common/clash_win" : "common/clash_lose");
+		}
 	}
 
 	private com.avatarbending.ability.ActiveAbility loser(Beams.Beam winner) {
@@ -224,7 +276,8 @@ public final class BeamClash {
 
 	/** The clash for everyone around: the two benders, their beams' kinds and the meter. */
 	private void broadcast(boolean active, int winner) {
-		Payloads.Clash msg = new Payloads.Clash(id, a.user.getId(), b.user.getId(), kind(a), kind(b), (float) progress, active, winner);
+		Payloads.Clash msg = new Payloads.Clash(id, a.user.getId(), b.user.getId(), kind(a), kind(b), (float) strength(a), (float) strength(b),
+				(float) progress, active, winner);
 		ServerNet.sendAround(level, point(), cfg().d("broadcastRadius"), msg);
 		for (Beams.Beam beam : new Beams.Beam[] {a, b}) {
 			if (beam.user instanceof ServerPlayer sp && sp.position().distanceTo(point()) > cfg().d("broadcastRadius")) ServerNet.send(sp, msg);

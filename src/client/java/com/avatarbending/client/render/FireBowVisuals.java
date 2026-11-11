@@ -360,7 +360,7 @@ public final class FireBowVisuals {
 	}
 
 	/** A strip from {@code a} to {@code b} that turns about its own line to face the camera (at the origin). */
-	private static void ribbon(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, float width, float u0, float u1, float vLen,
+	static void ribbon(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, float width, float u0, float u1, float vLen,
 			float vOff, int rgb, int alpha) {
 		ribbon(p, buffer, a, b, width, u0, u1, vLen, vOff, rgb, alpha, false);
 	}
@@ -369,7 +369,7 @@ public final class FireBowVisuals {
 	 * Like the other, but with {@code across} the texture's middle row runs across the strip (a soft round blob
 	 * becomes a soft line: bright in the middle, fading to both edges).
 	 */
-	private static void ribbon(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, float width, float u0, float u1, float vLen,
+	static void ribbon(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, float width, float u0, float u1, float vLen,
 			float vOff, int rgb, int alpha, boolean across) {
 		Vec3 d = b.subtract(a);
 		Vec3 mid = a.add(b).scale(0.5);
@@ -391,7 +391,7 @@ public final class FireBowVisuals {
 	}
 
 	/** A wisp of flame spiralling round the beam's line: short camera-facing strips along a helix. */
-	private static void helix(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, Vec3 lift, float radius, float phase, float width, int rgb) {
+	static void helix(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, Vec3 lift, float radius, float phase, float width, int rgb) {
 		Vec3 d = b.subtract(a);
 		double len = d.length();
 		Vec3 dir = d.scale(1 / len);

@@ -227,10 +227,11 @@
   "combat": {
     "fluidKnockbackCompensation": 2.2,
     "beamClash": {
-      "_comment": "Beam clashes (decision 115): Gale Cannon, Inferno Blast and Water Cannon meeting head-on. Each jump press pushes the clash point 1/pressesToWin of the way (times empoweredMultiplier for a noon or full-moon beam, avatarStateMultiplier for Gale Cannon); at most maxPressesPerTick count per tick. NPCs press npcPressesPerSecond. After maxTicks the side ahead wins (a draw throws both back by drawKnockback). The loser takes obliterateDamage through every guard and winKnockback. Clients within broadcastRadius see it; the two benders watch from the side, sideViewDistance times the clash's length away. /bending creative clash puts its dummy simulatorDistance ahead.",
+      "_comment": "Beam clashes (decision 115): Gale Cannon, Inferno Blast and Water Cannon meeting head-on. Each jump press pushes the clash point 1/pressesToWin of the way (times empoweredMultiplier for a noon or full-moon beam, avatarStateMultiplier for Gale Cannon); at most maxPressesPerTick count per tick. NPCs press npcPressesPerSecond. After maxTicks the side ahead wins (a draw throws both back by drawKnockback). The loser takes obliterateDamage through every guard and winKnockback. Clients within broadcastRadius see it; the two benders watch from the side, sideViewDistance times the clash's length away. /bending creative clash puts its dummy simulatorDistance ahead. Decision 125: the stronger blast also pushes by itself, strengthDriftPerSecond of the line a second for each whole point of strength it has over the other. A bender leans in and drives forward once the point is stanceLead past the middle towards the other side, and bends back when it is that far towards them. The ground shakes within shakeRadius (shakeStrength, more as it nears its end). When it is decided the winner's blast is drawn going through for finishTicks, and the two benders keep the side view that long.",
       "pressesToWin": 36,
       "empoweredMultiplier": 1.25,
       "avatarStateMultiplier": 1.2,
+      "strengthDriftPerSecond": 0.22,
       "maxPressesPerTick": 2,
       "npcPressesPerSecond": 6.0,
       "maxTicks": 400,
@@ -239,7 +240,11 @@
       "drawKnockback": 1.4,
       "broadcastRadius": 128.0,
       "sideViewDistance": 0.75,
-      "simulatorDistance": 16.0
+      "simulatorDistance": 16.0,
+      "stanceLead": 0.28,
+      "shakeRadius": 40.0,
+      "shakeStrength": 0.35,
+      "finishTicks": 30
     }
   },
   "items": {

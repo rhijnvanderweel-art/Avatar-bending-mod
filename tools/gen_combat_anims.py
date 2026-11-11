@@ -1,4 +1,4 @@
-"""Generates the Stone Fists and Fire Daggers animations (guard, strikes, block) with attached shoulders."""
+"""Generates the Stone Fists and Fire Daggers animations (guard, strikes, block) with attached shoulders, and the beam clash's struggle."""
 import json, math, sys
 from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "src/main/resources/data/avatarbending/bending_animation"
@@ -216,6 +216,67 @@ def fire_daggers():
                   (13, spent, "ease_in_out_sine"), (17, GUARD, "ease_in_out_quad")]),
         blend_in=1, blend_out=3, additive=D_ADD, events={"lunge": 4, "hit": 7, "rip": 9}, cues={"hit": "fire.dagger_finisher", "rip": "fire.dagger_rip"})
 
+# ---------------------------------------------------------------- beam clash
+# Decision 125: the two benders in a beam clash play the struggle (combat/BeamClash picks the animation from how the
+# clash stands). All of them are overlays over the beam's own animation and pose the whole body; the arms follow the
+# look (aim_arms), so the hands stay on the beam whether the other bender stands higher or lower.
+
+def cpose(body, r, l, rl, ll, root=(0, 0, 0), rp=(0, 0, 0), lp=(0, 0, 0), head=(0, 0, 0)):
+    return {"body": body, "right_arm": r, "left_arm": l, "right_leg": rl, "left_leg": ll, "root": root, "rp": rp, "lp": lp, "head": head}
+
+C_BONES = ("head", "body", "right_arm", "left_arm", "right_leg", "left_leg", "root")
+
+def ctimeline(frames):
+    out = {b: [] for b in C_BONES}
+    for t, ps, ease in frames:
+        for b in C_BONES:
+            if b == "root":
+                rot, pos = [0, 0, 0], list(ps["root"])
+            elif b in ("right_leg", "left_leg"):
+                rot, pos = ps[b], hips(ps["body"])
+            elif b in ("right_arm", "left_arm"):
+                rot, pos = ps[b], list(ps["rp" if b == "right_arm" else "lp"])
+            else:
+                rot, pos = ps[b], None
+            out[b].append(k(t, list(rot), pos if pos and any(pos) else None, ease))
+    return out
+
+def clash():
+    C_ADD = ["head"]
+    # braced: feet apart, leaning into the beam, both palms on it, the whole body trembling with the strain
+    hold_a = cpose([10, 0, 0], [-86, -10, 2], [-86, 10, -2], [22, 6, 3], [-20, -4, -3], root=(0, 1.0, 0))
+    hold_b = cpose([11.5, 1.5, 0], [-88.5, -11, 2], [-83.5, 11, -2], [22, 6, 3], [-20, -4, -3], root=(0.2, 1.15, 0.25))
+    write("common/clash_hold", "Beam clash, even (loop): braced with the feet apart, leaning into the beam with both palms on it, the whole body trembling with the strain.", 6, "overlay",
+        ctimeline([(0, hold_a, None), (3, hold_b, "ease_in_out_sine"), (6, hold_a, "ease_in_out_sine")]),
+        loop=True, blend_in=4, blend_out=4, aim_arms=True, additive=C_ADD)
+    # ahead: leaning far in and walking the beam forward, a shove with every step
+    drive_a = cpose([18, 0, 0], [-90, -7, 0], [-90, 7, 0], [30, 6, 3], [-28, -4, -3], root=(0, 0.8, -1.6), rp=(0, 0, -1.2), lp=(0, 0, -1.2), head=(-6, 0, 0))
+    drive_b = cpose([22, 0, 0], [-91, -6, 0], [-91, 6, 0], [33, 6, 3], [-31, -4, -3], root=(0, 1.05, -2.5), rp=(0, 0, -2.3), lp=(0, 0, -2.3), head=(-9, 0, 0))
+    write("common/clash_drive", "Beam clash, ahead (loop): leaning far in with the arms locked out, driving the beam forward with a shove every half second.", 10, "overlay",
+        ctimeline([(0, drive_a, None), (4, drive_b, "ease_out_quad"), (10, drive_a, "ease_in_out_sine")]),
+        loop=True, blend_in=5, blend_out=4, aim_arms=True, additive=C_ADD)
+    # behind: bent backwards under the other beam, the front leg braced far out, the arms shaking, the head ducked aside
+    buckle_a = cpose([-14, 4, 0], [-100, -16, 6], [-104, 14, -6], [8, 8, 5], [-34, -4, -3], root=(0, 1.9, 1.6), rp=(0, 0, 1.0), lp=(0, 0, 1.0), head=(12, 10, 0))
+    buckle_b = cpose([-17.5, -3, 0], [-95, -12, 9], [-109, 18, -9], [10, 8, 5], [-36, -4, -3], root=(0.35, 2.15, 1.95), rp=(0, 0, 1.3), lp=(0, 0, 0.8), head=(16, 15, 0))
+    write("common/clash_buckle", "Beam clash, behind (loop): bent backwards under the other beam, the front leg braced far out, the arms shaking hard and the head ducked aside.", 5, "overlay",
+        ctimeline([(0, buckle_a, None), (2.5, buckle_b, "ease_in_out_sine"), (5, buckle_a, "ease_in_out_sine")]),
+        loop=True, blend_in=5, blend_out=4, aim_arms=True, additive=C_ADD)
+    # won: one last thrust with the whole body behind it, held while the blast goes through, then straightening up
+    thrust = cpose([26, 0, 0], [-92, -4, 0], [-92, 4, 0], [36, 6, 3], [-34, -4, -3], root=(0, 1.2, -3.4), rp=(0, 0, -3.2), lp=(0, 0, -3.2), head=(-12, 0, 0))
+    thrust_b = cpose([27, 0, 0], [-93, -4, 0], [-93, 4, 0], [36, 6, 3], [-34, -4, -3], root=(0, 1.25, -3.5), rp=(0, 0, -3.2), lp=(0, 0, -3.2), head=(-12, 0, 0))
+    ease_up = cpose([6, 0, 0], [-58, -14, 6], [-58, 14, -6], [12, 4, 2], [-12, -2, -2], root=(0, 0.3, -1.2))
+    rest = cpose([0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0])
+    write("common/clash_win", "Beam clash won: one last thrust with the whole body behind it, held while the blast goes through, then straightening up as the arms come down.", 26, "overlay",
+        ctimeline([(0, drive_a, None), (3, thrust, "ease_out_expo"), (11, thrust_b, "linear"), (19, ease_up, "ease_in_out_sine"), (26, rest, "ease_in_out_quad")]),
+        blend_in=2, blend_out=4, aim_arms=True, additive=C_ADD)
+    # lost: the blast takes them off their feet, arms flung up and out, the body arched back
+    blown = cpose([-32, 0, 0], [-150, 34, 24], [-150, -34, -24], [-30, 8, 6], [-44, -6, -5], root=(0, -1.5, 3.5), head=(-22, 0, 0))
+    flail = cpose([-24, 6, 0], [-70, 50, 30], [-82, -50, -30], [-16, 8, 6], [-28, -6, -5], root=(0, -0.5, 4.5), head=(-12, 6, 0))
+    write("common/clash_lose", "Beam clash lost: the blast takes them off their feet, the arms flung up and out and the body arched back, then flailing as they are thrown.", 20, "overlay",
+        ctimeline([(0, buckle_a, None), (3, blown, "ease_out_expo"), (10, flail, "ease_in_out_sine"), (20, rest, "ease_in_out_quad")]),
+        blend_in=1, blend_out=4, additive=C_ADD)
+
 if __name__ == "__main__":
     stone_fists_on_off()
     fire_daggers()
+    clash()

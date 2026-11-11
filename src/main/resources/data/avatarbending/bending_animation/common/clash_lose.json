@@ -1,0 +1,327 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Beam clash lost: the blast takes them off their feet, the arms flung up and out and the body arched back, then flailing as they are thrown.",
+  "length": 20,
+  "layer": "overlay",
+  "attach_arms": true,
+  "blend_in": 1,
+  "blend_out": 4,
+  "additive": [
+    "head"
+  ],
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          12,
+          10,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -22,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -12,
+          6,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          -14,
+          4,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -32,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -24,
+          6,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -100,
+          -16,
+          6
+        ],
+        "pos": [
+          0,
+          0,
+          1.0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -150,
+          34,
+          24
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -70,
+          50,
+          30
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -104,
+          14,
+          -6
+        ],
+        "pos": [
+          0,
+          0,
+          1.0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -150,
+          -34,
+          -24
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -82,
+          -50,
+          -30
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          8,
+          8,
+          5
+        ],
+        "pos": [
+          -0.2,
+          -0.36,
+          -2.9
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -30,
+          8,
+          6
+        ],
+        "pos": [
+          -0.0,
+          -1.82,
+          -6.36
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -16,
+          8,
+          6
+        ],
+        "pos": [
+          -0.51,
+          -1.04,
+          -4.85
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -34,
+          -4,
+          -3
+        ],
+        "pos": [
+          -0.2,
+          -0.36,
+          -2.9
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -44,
+          -6,
+          -5
+        ],
+        "pos": [
+          -0.0,
+          -1.82,
+          -6.36
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -28,
+          -6,
+          -5
+        ],
+        "pos": [
+          -0.51,
+          -1.04,
+          -4.85
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "root": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          1.9,
+          1.6
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          -1.5,
+          3.5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          -0.5,
+          4.5
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ]
+  }
+}
