@@ -65,6 +65,7 @@ public final class BenderVisualsRenderer {
 			AvatarMovesRenderer.clear();
 			GroundCracks.clear();
 			FireBowVisuals.clear();
+			DaggerVisuals.clear();
 			GliderVisuals.clear();
 			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
 		}

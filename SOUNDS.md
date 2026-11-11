@@ -476,8 +476,10 @@ and the subtitle strings). One line per sound event and per cue.
 | `fire.slam` | Fire Slam explosion | `fire.explosion` × 1, 1, +0; `fire.v_explode` × 0.8, 1.1, +0; `fire.v_fire` × 0.6, 1, +4; `impact.fire` × 1, 0.85, +0 | implemented, not heard |
 | `fire.daggers_on` | Fire Daggers toggled on | `fire.daggers_on` × 1, 1, +0; `fire.v_ignite` × 0.6, 1.3, +0 | implemented, not heard |
 | `fire.daggers_off` | Fire Daggers toggled off | `fire.daggers_off` × 1, 1, +0; `fire.v_fizz` × 0.4, 1.6, +0 | implemented, not heard |
-| `fire.dagger_swing` | Dagger combo strikes 1 and 2 | `fire.dagger_swing` × 1, 1, +0; `fire.v_sweep` × 0.45, 1.2, +0 | implemented, not heard |
-| `fire.dagger_finisher` | Dagger combo finisher (double thrust) | `fire.dagger_swing` × 1, 0.8, +0; `fire.v_strong` × 0.6, 1, +0 | implemented, not heard |
+| `fire.dagger_stab` | Dagger combo strikes 1 and 2 (lead stab, lunge): a short sharp thrust of flame | `fire.dagger_swing` × 0.9, 1.45, +0; `fire.v_fizz` × 0.35, 1.8, +0; `fire.v_sweep` × 0.3, 1.5, +0 | implemented, not heard |
+| `fire.dagger_plunge` | Dagger combo strike 3 (overhand plunge): heavier, coming down | `fire.dagger_swing` × 1, 0.95, +0; `fire.v_sweep` × 0.5, 0.9, +0; `fire.v_fizz` × 0.3, 1.2, +0 | implemented, not heard |
+| `fire.dagger_finisher` | Dagger combo finisher: both blades driven in | `fire.dagger_swing` × 1, 0.8, +0; `fire.v_strong` × 0.6, 1, +0 | implemented, not heard |
+| `fire.dagger_rip` | Dagger combo finisher: the blades torn out sideways | `fire.dagger_swing` × 1, 0.68, +0; `fire.v_strong` × 0.7, 0.85, +0; `fire.v_sweep` × 0.5, 0.75, +0 | implemented, not heard |
 | `fire.dagger_hit` | A dagger strike hits | `fire.impact` × 0.7, 1.3, +0; `fire.v_blaze_hit` × 0.3, 1.5, +0; `impact.fire` × 0.45, 1.25, +0 | implemented, not heard |
 | `fire.inferno_start` | Inferno Blast start | `fire.inferno_start` × 1, 1, +0; `fire.v_fireball` × 0.6, 0.7, +8 | implemented, not heard |
 | `fire.inferno_noon_start` | Inferno Blast (Noon) start | `fire.inferno_start` × 1.2, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +16; `fire.v_fireball` × 0.8, 0.5, +16 | implemented, not heard |

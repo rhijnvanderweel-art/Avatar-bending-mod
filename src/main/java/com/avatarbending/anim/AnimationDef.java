@@ -22,8 +22,15 @@ import com.google.gson.JsonObject;
  * definition to each client, so both sides always use the same timings.
  */
 public final class AnimationDef {
+	/**
+	 * The parts an animation can pose. {@code RIGHT_BLADE} and {@code LEFT_BLADE} are not parts of the body but the
+	 * blade held in that fist (decision 125, Fire Daggers): {@code rot} = [swing, plane, roll] in degrees (swing 0: the
+	 * blade runs on along the arm, 90: straight out of the fist, towards 180: back along the forearm; plane: which side
+	 * of the fist it swings to, 0 the little-finger side, 90 the outside of the arm, 180 the thumb side) and {@code pos}
+	 * = [stretch, flare, 0] (how much longer and how much hotter than at rest).
+	 */
 	public enum Bone {
-		ROOT, HEAD, BODY, RIGHT_ARM, LEFT_ARM, RIGHT_LEG, LEFT_LEG;
+		ROOT, HEAD, BODY, RIGHT_ARM, LEFT_ARM, RIGHT_LEG, LEFT_LEG, RIGHT_BLADE, LEFT_BLADE;
 
 		public static Bone byName(String name) {
 			return valueOf(name.toUpperCase(Locale.ROOT));

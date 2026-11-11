@@ -28,17 +28,24 @@ import com.avatarbending.client.anim.PoseLayer;
  * fist on the grip of a full-size bow pointing where it shoots, the right fist on the string, coming back to the jaw
  * as it is drawn). Vanilla only draws the main hand and
  * swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has
- * its own first-person motion (straight punch, hook, uppercut, slash, thrust, block) timed by the same strike animation
+ * its own first-person motion (straight punch, hook, uppercut, block; the daggers' stab, lunge, plunge and rip) timed by the same strike animation
  * the server plays, so the hit lands on the animation's "hit" frame. The arm itself is drawn by the player renderer
  * (skin, sleeve, and through AvatarRendererMixin the stone gauntlet or the fire blade).
  */
 public final class CombatArms {
 	private enum Shape {
-		STRAIGHT, HOOK, UPPERCUT, SLASH, THRUST, BLOCK
+		STRAIGHT, HOOK, UPPERCUT, STAB, LUNGE, PLUNGE, RIP, BLOCK
 	}
 
 	/** Set while an arm is drawn here: the pose layer's own first-person arm rotation must not apply on top. */
 	public static boolean drawing;
+	/** Fire Daggers (decision 125): how far each arm's strike has whipped its blade forward (0 guard .. 1 driven in); right, left. */
+	private static final float[] THRUST = new float[2];
+
+	/** How far this arm's stab has turned its blade from the guard to point at the target (first person). */
+	public static float thrust(boolean right) {
+		return THRUST[right ? 0 : 1];
+	}
 
 	private CombatArms() {
 	}
@@ -69,11 +76,13 @@ public final class CombatArms {
 		// the guard: both fists up and a little in, a slow bob (the two arms out of step)
 		float[] o = {-0.10f, 0.06f + 0.015f * Mth.sin(t * 0.2f + s), 0f, 6f, 0f, 0f}; // dx, dy, dz, yaw, roll, pitch
 		PoseLayer.Playing strike = PoseLayer.playing(p, Channel.OVERLAY, partialTick);
+		float thrust = 0f;
 		if (strike != null) {
 			Shape shape = shapeOf(strike.def().id);
 			HumanoidArm striking = armOf(strike.def().id);
-			if (shape != null && (striking == null || striking == arm)) addStrike(o, shape, strike, s);
+			if (shape != null && (striking == null || striking == arm)) thrust = addStrike(o, shape, strike, s);
 		}
+		THRUST[arm == HumanoidArm.RIGHT ? 0 : 1] = thrust;
 
 		pose.pushPose();
 		pose.translate(s * (0.64f + o[0]), -0.6f + o[1] + inverseArmHeight * -0.6f, -0.72f + o[2]);
@@ -175,35 +184,42 @@ public final class CombatArms {
 			case "earth/stone_fists_combo_2" -> Shape.HOOK;
 			case "earth/stone_fists_combo_3" -> Shape.UPPERCUT;
 			case "earth/stone_fists_block" -> Shape.BLOCK;
-			case "fire/fire_daggers_combo_1", "fire/fire_daggers_combo_2" -> Shape.SLASH;
-			case "fire/fire_daggers_combo_3" -> Shape.THRUST;
+			case "fire/fire_daggers_combo_1" -> Shape.STAB;
+			case "fire/fire_daggers_combo_2" -> Shape.LUNGE;
+			case "fire/fire_daggers_combo_3" -> Shape.PLUNGE;
+			case "fire/fire_daggers_combo_4" -> Shape.RIP;
 			default -> null;
 		};
 	}
 
-	/** The arm a strike uses, or null for both (block, double thrust). */
+	/** The arm a strike uses, or null for both (block, the daggers' finisher). */
 	private static HumanoidArm armOf(String animId) {
 		return switch (animId) {
-			case "earth/stone_fists_combo_1", "earth/stone_fists_combo_3", "fire/fire_daggers_combo_1" -> HumanoidArm.RIGHT;
-			case "earth/stone_fists_combo_2", "fire/fire_daggers_combo_2" -> HumanoidArm.LEFT;
+			case "earth/stone_fists_combo_1", "earth/stone_fists_combo_3", "fire/fire_daggers_combo_2" -> HumanoidArm.RIGHT;
+			case "earth/stone_fists_combo_2", "fire/fire_daggers_combo_1", "fire/fire_daggers_combo_3" -> HumanoidArm.LEFT;
 			default -> null;
 		};
 	}
 
 	/**
 	 * Adds a strike to the guard offsets. {@code wind} rises during the wind-up and falls back as the strike goes out;
-	 * {@code ext} rises fast to the hit frame, holds for a moment and eases back to the guard.
+	 * {@code ext} rises fast to the hit frame, holds for a moment and eases back to the guard. Returns how far the
+	 * strike has turned a held blade forward (Fire Daggers: the blade whips round in the wind-up and stays on the
+	 * target until the arm is back in the guard).
 	 */
-	private static void addStrike(float[] o, Shape shape, PoseLayer.Playing strike, float s) {
+	private static float addStrike(float[] o, Shape shape, PoseLayer.Playing strike, float s) {
 		float t = strike.time();
 		float w = strike.weight();
 		if (shape == Shape.BLOCK) {
 			float b = w * ease(Math.min(1f, t / 3f));
 			add(o, b, -0.30f, 0.30f, 0.06f, 28f, -18f, -10f);
-			return;
+			return 0f;
 		}
 		float hit = Math.max(1f, strike.def().event("hit"));
 		float len = Math.max(hit + 2f, strike.def().length);
+		// the finisher holds both blades in until its rip, then the arms tear apart
+		float rip = strike.def().event("rip");
+		float held = rip > hit ? rip - hit : 1.5f;
 		float wind;
 		float ext;
 		if (t < hit * 0.5f) {
@@ -213,13 +229,14 @@ public final class CombatArms {
 			float f = (t - hit * 0.5f) / (hit * 0.5f);
 			wind = 1f - ease(f);
 			ext = 1f - (1f - f) * (1f - f) * (1f - f);
-		} else if (t < hit + 1.5f) {
+		} else if (t < hit + held) {
 			wind = 0f;
 			ext = 1f;
 		} else {
 			wind = 0f;
-			ext = 1f - ease(Math.min(1f, (t - hit - 1.5f) / (len - hit - 1.5f)));
+			ext = 1f - ease(Math.min(1f, (t - hit - held) / (len - hit - held)));
 		}
+		float turned = Math.max(Math.min(1f, t / (hit * 0.5f)) * (t < hit ? 1f : 0f), ext) * w;
 		wind *= w;
 		ext *= w;
 		switch (shape) {
@@ -235,17 +252,32 @@ public final class CombatArms {
 				add(o, wind, 0f, -0.18f, 0.02f, 0f, 0f, 18f);
 				add(o, ext, -0.22f, 0.42f, -0.30f, 12f, 0f, -40f);
 			}
-			case SLASH -> {
-				add(o, wind, 0.15f, 0.32f, 0.02f, -25f, 30f, -10f);
-				add(o, ext, -0.48f, -0.12f, -0.30f, 55f, -25f, 10f);
+			case STAB -> {
+				// a fast straight stab with the lead hand: back a little, then the point goes to the crosshair
+				add(o, wind, 0.02f, -0.06f, 0.14f, 0f, 0f, 4f);
+				add(o, ext, -0.20f, 0.12f, -0.62f, 20f, 0f, -6f);
 			}
-			case THRUST -> {
-				add(o, wind, 0f, -0.10f, 0.12f, 0f, 0f, 6f);
-				add(o, ext, -0.14f, 0.04f, -0.58f, 10f, 0f, -6f);
+			case LUNGE -> {
+				// the rear hand drops to the hip, then drives in deep and low
+				add(o, wind, 0.06f, -0.22f, 0.16f, -6f, 0f, 10f);
+				add(o, ext, -0.24f, 0.06f, -0.74f, 22f, 0f, -8f);
+			}
+			case PLUNGE -> {
+				// up over the head, then down point first
+				add(o, wind, -0.06f, 0.40f, 0.06f, -2f, 12f, -24f);
+				add(o, ext, -0.36f, -0.10f, -0.44f, 36f, -14f, 22f);
+			}
+			case RIP -> {
+				// both hands back to the hips, both blades driven in side by side, then torn apart sideways
+				add(o, wind, 0.04f, -0.20f, 0.16f, 0f, 0f, 10f);
+				float torn = rip > hit && t >= rip ? ease((t - rip) / 2.5f) * ext : 0f;
+				add(o, ext - torn, -0.24f, 0.06f, -0.72f, 20f, 0f, -8f);
+				add(o, torn, 0.34f, 0.06f, -0.30f, -34f, 16f, -4f);
 			}
 			default -> {
 			}
 		}
+		return shape == Shape.STAB || shape == Shape.LUNGE || shape == Shape.PLUNGE || shape == Shape.RIP ? turned : 0f;
 	}
 
 	private static void add(float[] o, float k, float dx, float dy, float dz, float yaw, float roll, float pitch) {

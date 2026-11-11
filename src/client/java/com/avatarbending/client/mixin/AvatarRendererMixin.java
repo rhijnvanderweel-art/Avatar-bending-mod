@@ -68,8 +68,11 @@ public abstract class AvatarRendererMixin {
 		// the combat guard places the arm itself (CombatArms); otherwise the bending animation moves it
 		if (pose != null && !CombatArms.drawing) PoseLayer.applyFirstPersonArm(arm, pose, arm == model.rightArm);
 		PublicBenderState pub = Benders.publicState(mc.player);
-		if (pub.visual("fire.fire_daggers") != 0) {
-			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, mc.player.tickCount + pt, pub.blueFire());
+		// the blades burn on, grow and go out by their own clock, so they are asked for whether the flag is on or not
+		com.avatarbending.client.render.DaggerVisuals.Sample daggers = com.avatarbending.client.render.DaggerVisuals.sample(mc.player, pub, pose, pt);
+		if (daggers != null) {
+			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, com.avatarbending.client.render.DaggerVisuals.firstPerson(daggers,
+					CombatArms.drawing ? CombatArms.thrust(true) : 0f, CombatArms.drawing ? CombatArms.thrust(false) : 0f));
 		}
 		if (pub.visual("earth.stone_fists") != 0) EarthLayers.firstPersonFist(poseStack, collector, arm, arm == model.rightArm, light);
 		int whip = pub.visual("water.water_whip");

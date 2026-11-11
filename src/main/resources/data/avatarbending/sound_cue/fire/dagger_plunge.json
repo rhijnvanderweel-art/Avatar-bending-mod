@@ -3,13 +3,20 @@
     {
       "sound": "fire.dagger_swing",
       "volume": 1.0,
-      "pitch": 1.0,
+      "pitch": 0.95,
       "pitch_jitter": 0.05,
       "delay": 0
     },
     {
       "sound": "fire.v_sweep",
-      "volume": 0.45,
+      "volume": 0.5,
+      "pitch": 0.9,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fizz",
+      "volume": 0.3,
       "pitch": 1.2,
       "pitch_jitter": 0.1,
       "delay": 0

@@ -1,5 +1,5 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers off: the arms flick out and down, snuffing the blades.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers off: the arms flick out and down and the blades whip forward and go out.",
   "length": 8,
   "layer": "upper",
   "attach_arms": true,
@@ -18,8 +18,8 @@
       {
         "t": 0,
         "rot": [
-          5,
-          16,
+          6,
+          18,
           0
         ]
       },
@@ -46,8 +46,8 @@
       {
         "t": 0,
         "rot": [
-          -102,
-          -27,
+          -108,
+          -28,
           8
         ]
       },
@@ -74,8 +74,8 @@
       {
         "t": 0,
         "rot": [
-          -100,
-          -3,
+          -98,
+          -4,
           -6
         ]
       },
@@ -107,9 +107,9 @@
           4
         ],
         "pos": [
-          0.29,
-          -0.05,
-          1.01
+          0.39,
+          -0.07,
+          1.19
         ]
       },
       {
@@ -145,9 +145,9 @@
           -3
         ],
         "pos": [
-          0.29,
-          -0.05,
-          1.01
+          0.39,
+          -0.07,
+          1.19
         ]
       },
       {
@@ -197,6 +197,72 @@
         "rot": [
           0,
           0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_blade": [
+      {
+        "t": 0,
+        "rot": [
+          152,
+          62,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          30,
+          90,
+          0
+        ],
+        "pos": [
+          0.2,
+          0.6,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          40,
+          90,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_blade": [
+      {
+        "t": 0,
+        "rot": [
+          152,
+          62,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          30,
+          90,
+          0
+        ],
+        "pos": [
+          0.2,
+          0.6,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          40,
+          90,
           0
         ],
         "ease": "ease_in_out_quad"

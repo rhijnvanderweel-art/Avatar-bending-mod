@@ -34,6 +34,9 @@ public abstract class LivingEntityRendererMixin {
 		if (state instanceof HumanoidRenderState humanoid) {
 			state.setData(PoseLayer.POSE, frozenAt >= 0 ? PoseLayer.sampleAt(entity, frozenAt, 0f) : PoseLayer.sample(entity, partialTick));
 			state.setData(DaggerLayer.PUBLIC, Benders.publicState(entity));
+			// Fire Daggers: how grown the blades are and where the playing animation points them (decision 125)
+			state.setData(com.avatarbending.client.render.DaggerVisuals.SAMPLE,
+					com.avatarbending.client.render.DaggerVisuals.sample(entity, Benders.publicState(entity), state.getData(PoseLayer.POSE), partialTick));
 			// Fire Bow: the bow's phase and how long it has been in it (decision 121)
 			state.setData(com.avatarbending.client.render.FireBowVisuals.SAMPLE,
 					com.avatarbending.client.render.FireBowVisuals.sample(entity, Benders.publicState(entity), partialTick));

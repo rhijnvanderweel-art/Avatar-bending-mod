@@ -117,7 +117,10 @@ public final class FireClientFx {
 				benderVisuals(level, le, pub, q, wanted);
 			}
 		}
-		if (level != null && level.getGameTime() % 20 == 0) FireBowVisuals.prune(level);
+		if (level != null && level.getGameTime() % 20 == 0) {
+			FireBowVisuals.prune(level);
+			com.avatarbending.client.render.DaggerVisuals.prune(level);
+		}
 		for (String key : liveLoops) {
 			if (!wanted.contains(key)) ClientSounds.stopLoop(key);
 		}
@@ -308,23 +311,47 @@ public final class FireClientFx {
 		}
 	}
 
+	/**
+	 * A Fire Daggers strike (decision 125; the scale is the strike: 0 lead stab, 1 lunge, 2 plunge, 3 the finisher's
+	 * double thrust, 4 its rip): fire thrown along the blade's path. Stabs shoot a short spear of flame and sparks
+	 * straight ahead, the plunge a streak from above down into the target, the rip two fans tearing out to the sides.
+	 */
 	private static void daggerSwing(ClientLevel level, Payloads.Fx fx, float q) {
 		boolean blue = FireModels.isBlue(fx.color());
 		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		Vec3 at = new Vec3(fx.x(), fx.y(), fx.z());
 		int index = Math.round(fx.scale());
-		// right slash sweeps right to left, left slash left to right, the finisher thrusts straight ahead
-		// the particle count follows the quality setting; the arc (and the thrust's length) does not
-		int count = Math.max(4, (int) (12 * q));
+		// the particle count follows the quality setting; the reach of the streak does not
+		int count = Math.max(5, (int) (14 * q));
+		if (index == 4) {
+			for (int side = -1; side <= 1; side += 2) {
+				for (int k = 0; k < count; k++) {
+					double t = k / (double) (count - 1);
+					Vec3 out = rotateY(dir, side * (0.25 + 1.15 * t));
+					Vec3 p = at.add(out.scale(1.3));
+					spawn(level, k % 3 == 0 ? spark(blue) : flame(blue), p.x, p.y + rnd(0.1), p.z, out.x * 0.22, 0.03, out.z * 0.22);
+				}
+			}
+			return;
+		}
+		double reach = index == 0 ? 1.7 : index == 2 ? 1.5 : 2.4;
 		for (int k = 0; k < count; k++) {
 			double t = k / (double) (count - 1);
-			Vec3 p;
-			if (index == 2) {
-				p = new Vec3(fx.x(), fx.y(), fx.z()).add(dir.scale(t * 1.6));
-			} else {
-				double a = (index == 0 ? 1 : -1) * (t - 0.5) * 2.0;
-				p = new Vec3(fx.x(), fx.y(), fx.z()).add(rotateY(dir, a).scale(1.1));
+			Vec3 p = at.add(dir.scale(t * reach));
+			// the plunge comes down from over the head
+			if (index == 2) p = p.add(0, (1 - t) * 1.2, 0);
+			double speed = 0.12 + 0.2 * t;
+			spawn(level, k % 3 == 0 ? ember(blue) : k % 3 == 1 ? spark(blue) : flame(blue), p.x + rnd(0.05), p.y + rnd(0.05), p.z + rnd(0.05),
+					dir.x * speed, dir.y * speed - (index == 2 ? 0.1 : 0), dir.z * speed);
+		}
+		if (index == 3) {
+			// both blades: a second spear beside the first
+			Vec3 side = rotateY(dir, Math.PI / 2).scale(0.35);
+			for (int k = 0; k < count; k++) {
+				double t = k / (double) (count - 1);
+				Vec3 p = at.add(dir.scale(t * reach)).add(side.scale(k % 2 == 0 ? 1 : -1));
+				spawn(level, k % 2 == 0 ? spark(blue) : flame(blue), p.x, p.y, p.z, dir.x * 0.3, dir.y * 0.3, dir.z * 0.3);
 			}
-			spawn(level, k % 3 == 0 ? ember(blue) : flame(blue), p.x, p.y, p.z, dir.x * 0.05, 0.02, dir.z * 0.05);
 		}
 	}
 

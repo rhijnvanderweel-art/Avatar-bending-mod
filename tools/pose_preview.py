@@ -15,7 +15,7 @@ game's), standing or in the pose of the given animation; --slim uses the 3-pixel
 Each row is one moment of the animation; the columns show the model from the front, the front-right, its right side
 and from above (--views picks others: front-left, left, back). With --base, the animation is drawn over that (looping)
 animation, like an overlay over a guard. --blade draws the Fire Daggers blades in the fists the way the game's
-DaggerLayer places them (automatic for fire/fire_daggers_* animations).
+DaggerVisuals places them, pointing where the animation's blade tracks say (automatic for fire/fire_daggers_*).
 """
 from __future__ import annotations
 
@@ -39,15 +39,11 @@ PARTS = {
     "left_leg": ((1.9, 12, 0), (-2, 0, -2), (4, 12, 4), (90, 90, 150)),
 }
 
-# Fire Daggers blade: the boxes of FireModels.createDagger (blade along -z from the fist), placed the way DaggerLayer.submit
-# does it (keep in sync): BLADE_FIST pixels down the arm from its pivot, turned BLADE_TILT degrees about the arm's x axis
-# (90 = straight on along the arm), BLADE_ROLL degrees about its own length (90 = broad side facing the arm's sides)
-# and scaled by BLADE_LEN along its length
-BLADE_BOXES = [((-1.3, -0.45, -7), (2.6, 0.9, 5.5)), ((-0.95, -0.35, -10), (1.9, 0.7, 3.2)), ((-0.5, -0.25, -12), (1, 0.5, 2.2))]
-BLADE_FIST = 10.0
-BLADE_TILT = 80.0
-BLADE_ROLL = 90.0
-BLADE_LEN = 0.8
+# Fire Daggers blade (decision 125): placed the way client/render/DaggerVisuals.place does it (keep in sync). Where it
+# points comes from the animation's blade tracks ("right_blade" / "left_blade": rot = [swing, plane, roll] degrees,
+# pos = [stretch, flare, 0]); with no track it rests trailing back along the outside of the forearm.
+BLADE_REST = ([152.0, 62.0, 0.0], [0.0, 0.0, 0.0])
+BLADE_LEN = 0.85 * 16  # abilities.fire.fire_daggers.bladeLength, in pixels
 BLADE_COL = (255, 170, 30)
 
 C1 = 1.70158
@@ -137,23 +133,37 @@ def app(m, v):
     return [sum(m[i][k] * v[k] for k in range(3)) for i in range(3)]
 
 
-def blade_local(right: bool):
-    """Corners of each blade box in the arm's own frame (pixels from the arm's pivot)."""
-    m = mul(rot_zyx(0.0, 0.0, math.radians(BLADE_TILT)), rot_zyx(math.radians(BLADE_ROLL), 0.0, 0.0))
-    hx = -1.0 if right else 1.0
+def blade_local(right: bool, track=None):
+    """Corners of the blade's boxes in the arm's own frame (pixels from the arm's pivot): a tapering, curved strip."""
+    rot, pos = track or BLADE_REST
+    o = -1.0 if right else 1.0
+    phi, psi, roll = (math.radians(a) for a in rot)
+    side = [o * math.sin(psi), 0.0, math.cos(psi)]
+    d = [side[0] * math.sin(phi), math.cos(phi), side[2] * math.sin(phi)]
+    back = [-side[0] * math.cos(phi), math.sin(phi), -side[2] * math.cos(phi)]
+    if roll:
+        # Rodrigues: back turns about d (they are perpendicular)
+        cr = [d[1] * back[2] - d[2] * back[1], d[2] * back[0] - d[0] * back[2], d[0] * back[1] - d[1] * back[0]]
+        back = [back[i] * math.cos(roll) + cr[i] * math.sin(roll) for i in range(3)]
+    thin = [back[1] * d[2] - back[2] * d[1], back[2] * d[0] - back[0] * d[2], back[0] * d[1] - back[1] * d[0]]
+    w = max(0.0, min(1.0, (rot[0] - 30.0) / 80.0))
+    w = w * w * (3 - 2 * w)
+    origin = [o + side[0] * 2.3 * w, 10.0 - 0.9 * w, side[2] * 2.3 * w]
+    length = BLADE_LEN * (1 + pos[0])
     boxes = []
-    for origin, size in BLADE_BOXES:
-        # drawn a little thicker than the real blade so it shows from every side
-        size = (size[0], max(size[1], 1.4), size[2])
-        origin = (origin[0], -size[1] / 2, origin[2])
+    segs = 6
+    for i in range(segs):
         corners = []
-        for dx in (0, 1):
-            for dy in (0, 1):
-                for dz in (0, 1):
-                    v = [origin[0] + dx * size[0], origin[1] + dy * size[1], (origin[2] + dz * size[2]) * BLADE_LEN]
-                    v = app(m, v)
-                    corners.append([v[0] + hx, v[1] + BLADE_FIST, v[2]])
-        boxes.append(corners)
+        for dz in (0, 1):
+            t = (i + dz) / segs
+            half = max(0.25, (0.5 + 2.0 * min(1.0, t * 4)) * (1 - t) ** 0.8)  # half the breadth here, pixels
+            cy = 0.15 * t ** 1.8 * length  # the sabre's curve towards its back
+            for dx in (-0.6, 0.6):
+                for dy in (-half, half):
+                    corners.append([origin[k] + thin[k] * dx + back[k] * (cy + dy) + d[k] * t * length for k in range(3)])
+        # the order model_boxes' faces expect: x, then y, then z varying fastest last
+        c = corners
+        boxes.append([c[0], c[4], c[1], c[5], c[2], c[6], c[3], c[7]])
     return boxes
 
 
@@ -199,7 +209,7 @@ def model_boxes(pose: dict, attach: bool, blade: bool = False):
                     corners.append(place([origin[0] + dx * size[0], origin[1] + dy * size[1], origin[2] + dz * size[2]]))
         out.append((name, corners, col))
         if blade and name in ("right_arm", "left_arm"):
-            for box in blade_local(name == "right_arm"):
+            for box in blade_local(name == "right_arm", pose.get("right_blade" if name == "right_arm" else "left_blade")):
                 out.append((name + "_blade", [place(v) for v in box], BLADE_COL))
     return out
 

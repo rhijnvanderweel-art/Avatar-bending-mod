@@ -72,6 +72,18 @@ public final class PoseLayer {
 		/** Weight of the animations whose arms follow the head (see AnimationDef.aimArms). */
 		float aim;
 
+		/**
+		 * The blade in a fist (decision 125; see {@link Bone#RIGHT_BLADE}): fills {@code out} with swing, plane and roll
+		 * in degrees, then stretch and flare, and returns how strongly the playing animations pose it (0: not at all).
+		 */
+		public float blade(boolean right, float[] out) {
+			int k = (right ? Bone.RIGHT_BLADE : Bone.LEFT_BLADE).ordinal();
+			for (int a = 0; a < 3; a++) out[a] = rot[k][a] / DEG;
+			out[3] = pos[k][0];
+			out[4] = pos[k][1];
+			return weight[k];
+		}
+
 		public boolean isEmpty() {
 			for (float w : weight) if (w > 0) return false;
 			for (float w : fpWeight) if (w > 0) return false;

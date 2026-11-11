@@ -1,5 +1,5 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers guard (loop): a fighter's guard, left side forward, the lead fist out in front and the rear fist under the chin, both fire blades pointing forward at the opponent, bouncing lightly on the balls of the feet.",
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Fire Daggers guard (loop): a knife fighter's guard, left side forward, the lead fist out in front and the rear fist by the chin, a blade of fire trailing back along the outside of each forearm, bouncing lightly on the balls of the feet while the blades sway.",
   "length": 16,
   "layer": "upper",
   "attach_arms": true,
@@ -16,16 +16,16 @@
       {
         "t": 0,
         "rot": [
-          5,
-          16,
+          6,
+          18,
           0
         ]
       },
       {
         "t": 8,
         "rot": [
-          7,
-          14,
+          8,
+          16,
           0
         ],
         "ease": "ease_in_out_sine"
@@ -33,8 +33,8 @@
       {
         "t": 16,
         "rot": [
-          5,
-          16,
+          6,
+          18,
           0
         ],
         "ease": "ease_in_out_sine"
@@ -44,16 +44,16 @@
       {
         "t": 0,
         "rot": [
-          -102,
-          -27,
+          -108,
+          -28,
           8
         ]
       },
       {
         "t": 8,
         "rot": [
-          -99,
-          -25,
+          -105,
+          -26,
           10
         ],
         "ease": "ease_in_out_sine"
@@ -61,8 +61,8 @@
       {
         "t": 16,
         "rot": [
-          -102,
-          -27,
+          -108,
+          -28,
           8
         ],
         "ease": "ease_in_out_sine"
@@ -72,16 +72,16 @@
       {
         "t": 0,
         "rot": [
-          -100,
-          -3,
+          -98,
+          -4,
           -6
         ]
       },
       {
         "t": 8,
         "rot": [
-          -97,
-          -2,
+          -95,
+          -3,
           -8
         ],
         "ease": "ease_in_out_sine"
@@ -89,8 +89,8 @@
       {
         "t": 16,
         "rot": [
-          -100,
-          -3,
+          -98,
+          -4,
           -6
         ],
         "ease": "ease_in_out_sine"
@@ -105,9 +105,9 @@
           4
         ],
         "pos": [
-          0.29,
-          -0.05,
-          1.01
+          0.39,
+          -0.07,
+          1.19
         ]
       },
       {
@@ -118,9 +118,9 @@
           4
         ],
         "pos": [
-          0.35,
-          -0.09,
-          1.42
+          0.46,
+          -0.12,
+          1.61
         ],
         "ease": "ease_in_out_sine"
       },
@@ -132,9 +132,9 @@
           4
         ],
         "pos": [
-          0.29,
-          -0.05,
-          1.01
+          0.39,
+          -0.07,
+          1.19
         ],
         "ease": "ease_in_out_sine"
       }
@@ -148,9 +148,9 @@
           -3
         ],
         "pos": [
-          0.29,
-          -0.05,
-          1.01
+          0.39,
+          -0.07,
+          1.19
         ]
       },
       {
@@ -161,9 +161,9 @@
           -3
         ],
         "pos": [
-          0.35,
-          -0.09,
-          1.42
+          0.46,
+          -0.12,
+          1.61
         ],
         "ease": "ease_in_out_sine"
       },
@@ -175,9 +175,9 @@
           -3
         ],
         "pos": [
-          0.29,
-          -0.05,
-          1.01
+          0.39,
+          -0.07,
+          1.19
         ],
         "ease": "ease_in_out_sine"
       }
@@ -210,6 +210,72 @@
         "rot": [
           0,
           0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_blade": [
+      {
+        "t": 0,
+        "rot": [
+          152,
+          62,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          146,
+          66,
+          0
+        ],
+        "pos": [
+          0.04,
+          0.15,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 16,
+        "rot": [
+          152,
+          62,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_blade": [
+      {
+        "t": 0,
+        "rot": [
+          152,
+          62,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          157,
+          58,
+          0
+        ],
+        "pos": [
+          0.04,
+          0.15,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 16,
+        "rot": [
+          152,
+          62,
           0
         ],
         "ease": "ease_in_out_sine"
