@@ -31,6 +31,9 @@ import com.avatarbending.entity.TsunamiEntity;
  * <p>Decision 122: the wave is drawn by {@link com.avatarbending.client.water.TsunamiClient} from the server's messages
  * (it stayed visible only while vanilla tracked its centre), with a much finer mesh and its own water texture; this
  * entity renderer draws nothing.
+ *
+ * <p>Decision 125: the wave is 2400 wide (it was 720), finer across (96 x 300) with 129 columns; only the stretch of
+ * it within sight of the camera is sent to be drawn.
  */
 public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRenderer.State> {
 	private static final Identifier MODEL = AvatarBending.id("models/mesh/tsunami.abm");
@@ -85,9 +88,11 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 	/**
 	 * Draws a wave {@code size} high and {@code width} wide facing {@code yaw}, at the pose's origin: its shape at
 	 * {@code phase} of its life, each column sunk by its {@code power} and its foot reaching down into its {@code gap}.
+	 * Only the stretch from {@code from} to {@code to} across it is drawn (model x: shares of the width, -0.5 .. 0.5,
+	 * positive to the wave's left).
 	 */
 	public static void draw(PoseStack pose, SubmitNodeCollector collector, float size, float width, float yaw, float phase, float age, float[] powers,
-			float[] gaps, int light) {
+			float[] gaps, int light, float from, float to) {
 		MeshAsset mesh = MeshAsset.get(MODEL);
 		if (size < 1f || mesh == null) return;
 		float h = size;
@@ -98,8 +103,10 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
 		pose.scale(width, h, h);
 		MeshAsset.Warp warp = v -> {
-			// model x runs -0.5..0.5 across the width; the columns span 96% of it
-			float f = (v[0] / 0.96f + 0.5f) * (TsunamiEntity.COLUMNS - 1);
+			// model x runs -0.5..0.5 across the width; the columns span 96% of it. The model's +x is the wave's left (the
+			// turn by -yaw puts it opposite the entity's right()), so the columns count the other way (decision 125: they
+			// were read mirrored, and a cliff on one side sank the water on the other)
+			float f = (-v[0] / 0.96f + 0.5f) * (TsunamiEntity.COLUMNS - 1);
 			int i = Math.max(0, Math.min(TsunamiEntity.COLUMNS - 2, (int) f));
 			float k = Math.max(0f, Math.min(1f, f - i));
 			float p = power[i] + (power[i + 1] - power[i]) * k;
@@ -110,12 +117,14 @@ public class TsunamiRenderer extends EntityRenderer<TsunamiEntity, TsunamiRender
 			v[1] = y;
 			v[2] *= 0.35f + 0.65f * p;
 		};
+		// only the stretch within sight is drawn (decision 125): model x from..to, as shares of the width from its middle
 		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE),
-				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0f, -t * 0.03f, 0xFFFFFF, 1f, light, warp));
-		// mist and spray hanging round it: the same shape a little larger, faint white, drifting the other way
-		pose.scale(1.01f, 1.025f, 1.035f);
+				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0f, -t * 0.03f, 0xFFFFFF, 1f, light, warp, from, to));
+		// mist and spray hanging round it: the same shape a little larger, faint white, drifting the other way (its own
+		// scale about the wave's middle would slide it sideways at the far ends, so it only grows up and forward)
+		pose.scale(1f, 1.025f, 1.035f);
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE),
-				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0.37f, t * 0.02f, 0xE8F4FF, 0.16f, light, warp));
+				(p, buffer) -> mesh.submitWarped(p, buffer, frame, 0.37f, t * 0.02f, 0xE8F4FF, 0.16f, light, warp, from, to));
 		pose.popPose();
 	}
 }

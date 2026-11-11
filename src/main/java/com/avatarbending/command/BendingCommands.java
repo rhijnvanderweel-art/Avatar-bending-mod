@@ -234,7 +234,7 @@ public final class BendingCommands {
 								.then(Commands.argument("factor", FloatArgumentType.floatArg(0.05f, 1f))
 										.executes(c -> slowmo(c, FloatArgumentType.getFloat(c, "factor")))))
 						.then(Commands.literal("config").then(Commands.literal("reload").executes(c -> {
-							BendingConfig.load(FabricLoader.getInstance().getConfigDir(), AvatarBending.LOGGER::error);
+							BendingConfig.load(FabricLoader.getInstance().getConfigDir(), AvatarBending.LOGGER::error, AvatarBending.LOGGER::info);
 							for (ServerPlayer p : c.getSource().getServer().getPlayerList().getPlayers()) {
 								ServerNet.send(p, new Payloads.Config(BendingConfig.serverJson()));
 							}

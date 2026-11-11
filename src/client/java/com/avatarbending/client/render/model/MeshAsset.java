@@ -138,6 +138,16 @@ public final class MeshAsset {
 	 */
 	public void submitWarped(PoseStack.Pose p, VertexConsumer buffer, float frame, float du, float dv, int tint, float alpha, int light,
 			Warp warp) {
+		submitWarped(p, buffer, frame, du, dv, tint, alpha, light, warp, Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY);
+	}
+
+	/**
+	 * Like the other, but only the part of the mesh whose model x lies between {@code xMin} and {@code xMax} is
+	 * drawn (decision 125: the tsunami is thousands of blocks wide and only the stretch within sight is worth sending
+	 * to the graphics card). Vertices outside are not even warped; a triangle with a corner outside is left out.
+	 */
+	public void submitWarped(PoseStack.Pose p, VertexConsumer buffer, float frame, float du, float dv, int tint, float alpha, int light,
+			Warp warp, float xMin, float xMax) {
 		float f = Math.max(0f, Math.min(frames - 1, frame));
 		int a = Math.min(frames - 1, (int) f), b = Math.min(frames - 1, a + 1);
 		float t = f - a;
@@ -145,6 +155,11 @@ public final class MeshAsset {
 		float[] v = new float[3];
 		for (int i = 0; i < vertices; i++) {
 			int ka = baseA + i * 3, kb = baseB + i * 3, s = i * 6;
+			v[0] = (pos[ka] + (pos[kb] - pos[ka]) * t) / 8192f;
+			if (v[0] < xMin || v[0] > xMax) {
+				scratch[s] = Float.NaN;
+				continue;
+			}
 			for (int c = 0; c < 3; c++) {
 				v[c] = (pos[ka + c] + (pos[kb + c] - pos[ka + c]) * t) / 8192f;
 				scratch[s + 3 + c] = (nrm[ka + c] + (nrm[kb + c] - nrm[ka + c]) * t) / 127f;
@@ -156,6 +171,7 @@ public final class MeshAsset {
 		}
 		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb = (tint & 0xFF) / 255f;
 		for (int i = 0; i < tris.length; i += 3) {
+			if (Float.isNaN(scratch[tris[i] * 6]) || Float.isNaN(scratch[tris[i + 1] * 6]) || Float.isNaN(scratch[tris[i + 2] * 6])) continue;
 			for (int k : QUAD_CORNERS) vertex(p, buffer, tris[i + k], du, dv, tr, tg, tb, alpha, light);
 		}
 	}

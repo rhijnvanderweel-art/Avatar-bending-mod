@@ -143,6 +143,74 @@ public final class ConfigTree {
 	}
 
 	/**
+	 * Decision 125: a value the user never changed follows its default when a new version changes that default. For
+	 * every value in {@code now} (the new defaults) that differs from {@code before} (the defaults the user's file was
+	 * last brought up to date with): if the user's value still equals the old default, it becomes the new one. A value
+	 * the user set to something else stays. Returns how many values followed.
+	 */
+	public static int followDefaults(JsonObject user, JsonObject before, JsonObject now) {
+		int changed = 0;
+		for (Map.Entry<String, JsonElement> entry : now.entrySet()) {
+			String key = entry.getKey();
+			JsonElement mine = user.get(key), old = before.get(key), fresh = entry.getValue();
+			if (mine == null || old == null || key.startsWith("_comment")) continue;
+			if (fresh.isJsonObject()) {
+				if (mine.isJsonObject() && old.isJsonObject()) changed += followDefaults(mine.getAsJsonObject(), old.getAsJsonObject(), fresh.getAsJsonObject());
+			} else if (!fresh.equals(old) && mine.equals(old)) {
+				user.add(key, fresh.deepCopy());
+				changed++;
+			}
+		}
+		return changed;
+	}
+
+	/**
+	 * The same for a file from before the mod kept track (it has no record of the defaults it was written from):
+	 * {@code history} lists, by dotted path, every value a default has had in earlier versions. A user's value that is
+	 * one of those, and not today's default, was never changed by them and becomes today's default. Returns how many.
+	 */
+	public static int followHistory(JsonObject user, JsonObject now, JsonObject history, String prefix) {
+		int changed = 0;
+		for (Map.Entry<String, JsonElement> entry : now.entrySet()) {
+			String key = entry.getKey();
+			JsonElement mine = user.get(key), fresh = entry.getValue();
+			if (mine == null || key.startsWith("_comment")) continue;
+			String path = prefix.isEmpty() ? key : prefix + "." + key;
+			if (fresh.isJsonObject()) {
+				if (mine.isJsonObject()) changed += followHistory(mine.getAsJsonObject(), fresh.getAsJsonObject(), history, path);
+				continue;
+			}
+			JsonElement olds = history.get(path);
+			if (olds == null || !olds.isJsonArray() || mine.equals(fresh)) continue;
+			for (JsonElement old : olds.getAsJsonArray()) {
+				if (mine.equals(old)) {
+					user.add(key, fresh.deepCopy());
+					changed++;
+					break;
+				}
+			}
+		}
+		return changed;
+	}
+
+	/** The {@code _comment} texts are the documentation of the values: they always become the current ones. Returns true if any changed. */
+	public static boolean refreshComments(JsonObject user, JsonObject now) {
+		boolean changed = false;
+		for (Map.Entry<String, JsonElement> entry : now.entrySet()) {
+			String key = entry.getKey();
+			JsonElement mine = user.get(key), fresh = entry.getValue();
+			if (mine == null) continue;
+			if (fresh.isJsonObject()) {
+				if (mine.isJsonObject()) changed |= refreshComments(mine.getAsJsonObject(), fresh.getAsJsonObject());
+			} else if (key.startsWith("_comment") && !fresh.equals(mine)) {
+				user.add(key, fresh.deepCopy());
+				changed = true;
+			}
+		}
+		return changed;
+	}
+
+	/**
 	 * Parameters of one ability (or any sub-section). A variant ("fullMoon", "noon", "staff") is a sub-object whose
 	 * values override the base values; anything the variant does not set falls back to the base section.
 	 */

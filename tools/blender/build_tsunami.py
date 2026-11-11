@@ -11,7 +11,8 @@ own water texture on top and scrolls it up the face.
 Model units: height 1 (the wave's full height), width 1, depth in height units; the renderer scales it by the
 entity's width and current height. Decision 121 stretched the water behind the crest three times as far back; decision
 122 takes it back to 1.6 times (the owner found it too thick), keeps it at full height over more of its width, makes the
-mesh much finer (96 x 180) and gives it its own water texture (tools/gen_textures.py, textures/entity/water/tsunami.png)
+mesh much finer (96 x 180; decision 125: 96 x 300, for a wave 2400 wide instead of 720, with the crest's undulations,
+the foam and the whitewater kept the same size in blocks) and gives it its own water texture (tools/gen_textures.py, textures/entity/water/tsunami.png)
 with deeper, clearer colours: dark blue in the body, turquoise where the light comes through the lip, lace foam on the
 crest. Writes models/mesh/tsunami.abm, tools/blender/blend/tsunami.blend and preview pictures.
 """
@@ -48,17 +49,20 @@ KEYS = [
 ]
 FRAMES = 9
 ROWS = 96
-COLS = 180
+COLS = 300
 DEPTH = 0.55
 # the body behind the crest runs this much further back than the profile (decision 122: 1.6, it was 3 and too thick)
 BACK_STRETCH = 1.6
-TUBE_COLS = 72
+TUBE_COLS = 150
 TUBE_SEG = 10
-# the water texture repeats about every 16 blocks at full size (720 wide, 130 high)
-U_TILES = 45.0
+# the water texture repeats about every 16 blocks at full size (2400 wide, 130 high)
+U_TILES = 150.0
 V_TILES = 18.0
 # how fast the height falls away towards the ends (higher: full height over more of the width)
-END_FALL = 8.0
+END_FALL = 14.0
+# full width in blocks, for the sizes that should stay the same in blocks however wide the wave is (decision 125)
+FULL_WIDTH = 2400.0
+WIDER = FULL_WIDTH / 720.0
 
 
 def smooth(t: float) -> float:
@@ -103,10 +107,12 @@ def sheet_point(x: float, e: float, u: float, phase: float) -> Vector:
     fwd, up = catmull(profile_at(local), u)
     hf = height_factor(e)  # full height over most of the width, sinking into the sea at the ends
     zf = 0.35 + 0.65 * hf
-    wobble = 0.03 * math.sin(6 * math.pi * x + 1.3) + 0.015 * math.sin(16 * math.pi * x + 0.4)
+    # the crest undulates along its length: long swells and shorter ones, the same size in blocks as before it was widened
+    wobble = (0.03 * math.sin(6 * WIDER * math.pi * x + 1.3) + 0.015 * math.sin(16 * WIDER * math.pi * x + 0.4)
+              + 0.012 * math.sin(41 * WIDER * math.pi * x + 2.2))
     up *= 1 + wobble * up
     lip = math.exp(-((u - 10.5) / 1.6) ** 2)
-    fwd += 0.03 * math.sin(8 * math.pi * x + 2.0) * lip * phase
+    fwd += 0.03 * math.sin(8 * WIDER * math.pi * x + 2.0) * lip * phase
     ahead = 0.22 * (1 - e * e)  # the middle runs ahead: a crescent seen from above
     if fwd < 0:
         fwd *= BACK_STRETCH
@@ -120,7 +126,7 @@ def height_factor(e: float) -> float:
 def tube_point(x: float, e: float, theta: float, phase: float) -> Vector:
     foot = sheet_point(x, e, len(KEYS[0]) - 1, phase)
     hf = height_factor(e)
-    r = 0.032 * hf * (0.85 + 0.3 * noise.noise(Vector((x * 9, 0.5, 0.2))))
+    r = 0.032 * hf * (0.85 + 0.3 * noise.noise(Vector((x * 9 * WIDER, 0.5, 0.2))))
     return Vector((x, foot.y + 0.012 + math.cos(theta) * r * 1.4, 0.02 * hf + math.sin(theta) * r + r * 0.6))
 
 
@@ -159,8 +165,8 @@ def sheet_color(x: float, e: float, u: float, height: float):
         col, a = mix(low, (206, 226, 242), (u - 16) / 1.0), 240
     crest = math.exp(-((u - 8.4) / 1.3) ** 2) + 0.8 * math.exp(-((u - 11.0) / 0.7) ** 2)
     # lace: foam that breaks up into patches and holes rather than an even band
-    lace = noise.noise(Vector((x * 70, u * 2.4, 1.7))) * 0.5 + noise.noise(Vector((x * 160, u * 5.0, 4.2))) * 0.3
-    streak = max(0.0, noise.noise(Vector((x * 60, u * 0.4, 3.1))) - 0.2) * 1.8 if 12.5 < u < 16.5 else 0.0
+    lace = noise.noise(Vector((x * 70 * WIDER, u * 2.4, 1.7))) * 0.5 + noise.noise(Vector((x * 160 * WIDER, u * 5.0, 4.2))) * 0.3
+    streak = max(0.0, noise.noise(Vector((x * 60 * WIDER, u * 0.4, 3.1))) - 0.2) * 1.8 if 12.5 < u < 16.5 else 0.0
     f = min(1.0, max(0.0, crest * (0.65 + lace) + streak * 0.65 + e ** 4 * 0.3))
     col = mix(col, foam, f)
     a = int(a + (248 - a) * f)
@@ -257,12 +263,12 @@ def build() -> None:
     abx.write_abm(abx.ASSETS / "models/mesh/tsunami.abm", uvs, [argb(c, a) for c, a in colors], frames_pos, frames_nrm, tris)
     print(f"tsunami: {len(uvs)} vertices, {len(tris)} triangles, {FRAMES} frames")
 
-    # the scene for looking at it: full size (720 wide, 130 high), on a beach, with trees for scale
-    obj.scale = (720, 130, 130)
+    # the scene for looking at it: full size (2400 wide, 130 high), on a beach, with trees for scale
+    obj.scale = (FULL_WIDTH, 130, 130)
     abx.setup_render(scene, 480, 270, 20)
     abx.sky(scene)
     abx.sun(rotation=(0.8, 0.25, 2.4), energy=3.5)
-    ground = abx.box("ground", (3000, 3000, 2), (0, 0, -1), abx.material("sand", (0.62, 0.56, 0.38)))
+    ground = abx.box("ground", (9000, 9000, 2), (0, 0, -1), abx.material("sand", (0.62, 0.56, 0.38)))
     leaves = abx.material("leaves", (0.18, 0.42, 0.14))
     for i in range(14):
         x = -200 + i * 30 + (i % 3) * 7
@@ -270,28 +276,29 @@ def build() -> None:
     previews = []
     labels = []
     views = {
-        "front": ((60, 660, 25), (0, 0, 60)),
-        "side": ((640, 20, 50), (0, -60, 60)),
-        "behind": ((-420, -520, 120), (0, 0, 60)),
+        "front, 300 blocks away": ((40, 300, 12), (0, 0, 50)),
+        "front, from far off": ((300, 2100, 260), (0, 0, 40)),
+        "along the face": ((1100, 150, 40), (0, 30, 55)),
+        "behind": ((-520, -620, 150), (0, 0, 60)),
     }
     for name, (cam_at, target) in views.items():
         cam_data = bpy.data.cameras.new(name)
-        cam_data.lens = 24
-        cam_data.clip_end = 5000
+        cam_data.lens = 22
+        cam_data.clip_end = 12000
         cam = abx.link(bpy.data.objects.new("cam_" + name, cam_data))
         cam.location = cam_at
         abx.look_at(cam, Vector(target))
-        for k in (0, 4, 6, 8):
+        for k in (0, 4, 8):
             for i, kb in enumerate(obj.data.shape_keys.key_blocks):
                 if i > 0:
                     kb.value = 1.0 if i == k else 0.0
-            path = abx.render(scene, abx.PREVIEW_DIR / "tsunami" / f"{name}_{k}.png", cam)
+            path = abx.render(scene, abx.PREVIEW_DIR / "tsunami" / f"{name.split(',')[0].replace(' ', '_')}{len(previews)}_{k}.png", cam)
             previews.append(path)
             labels.append(f"{name}, phase {k}/{FRAMES - 1}")
     for i, kb in enumerate(obj.data.shape_keys.key_blocks):
         if i > 0:
             kb.value = 0.0
-    abx.contact_sheet(previews, 4, abx.PREVIEW_DIR / "tsunami.jpg", labels)
+    abx.contact_sheet(previews, 3, abx.PREVIEW_DIR / "tsunami.jpg", labels)
     for p in previews:
         Path(p).unlink()
     (abx.PREVIEW_DIR / "tsunami").rmdir()

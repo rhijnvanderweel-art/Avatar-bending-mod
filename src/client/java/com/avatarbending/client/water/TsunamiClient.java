@@ -201,10 +201,20 @@ public final class TsunamiClient {
 			double x = Mth.lerp(pt, w.xo, w.x), y = Mth.lerp(pt, w.yo, w.y), z = Mth.lerp(pt, w.zo, w.z);
 			float age = w.age + pt;
 			float phase = Math.min(1f, age / (Math.max(20, w.life) * 0.85f));
-			int light = EarthVisualsRenderer.lightAt(mc.level, new Vec3(x, y + Math.min(size, 20), z));
+			// decision 125: the wave is far wider than anyone can see. Only the stretch within sight of the camera is
+			// drawn, lit by the light where the camera's own stretch of it stands (its middle may be a thousand blocks off)
+			Vec3 r = w.right();
+			double across = (cam.x - x) * r.x + (cam.z - z) * r.z;
+			double sight = mc.options.getEffectiveRenderDistance() * 16.0 + cfg().d("drawMargin");
+			double half = w.width * 0.5;
+			if (across - sight > half || across + sight < -half) continue;
+			double near = Mth.clamp(across, -half, half);
+			int light = EarthVisualsRenderer.lightAt(mc.level, new Vec3(x + r.x * near, y + Math.min(size, 20), z + r.z * near));
 			pose.pushPose();
 			pose.translate(x - cam.x, y - cam.y, z - cam.z);
-			TsunamiRenderer.draw(pose, collector, size, w.width, w.yaw, phase, age, w.power, w.gap, light);
+			// the model's x runs the other way from right()
+			TsunamiRenderer.draw(pose, collector, size, w.width, w.yaw, phase, age, w.power, w.gap, light, (float) (-(across + sight) / w.width),
+					(float) (-(across - sight) / w.width));
 			pose.popPose();
 		}
 	}

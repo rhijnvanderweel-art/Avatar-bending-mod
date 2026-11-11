@@ -21,10 +21,22 @@ import com.google.gson.JsonParser;
  * <p>The bundled {@code avatarbending_defaults.json} holds every tunable number. On load, missing keys are added to
  * the user's file (so new versions add their new keys) and unknown keys are kept. The {@code client} section is
  * always the local one; every other section comes from the server while connected to one (see {@link #applyServer}).
+ *
+ * <p>Decision 125: the file follows the defaults. Until then a value written into the file once stayed for ever, so
+ * when a later version changed a default (a wider tsunami, a bigger crater) a player with an older file never saw it.
+ * Now the mod keeps {@code config/avatarbending.defaults.json} next to the file: the defaults the file was last
+ * brought up to date with. On load, every value the player never changed (it still equals that old default) takes its
+ * new default; values they set themselves stay. A file from before this (no such record) is brought up to date once
+ * with the bundled {@code avatarbending_old_defaults.json}, the list of every value each default has had in earlier
+ * versions (made by {@code tools/gen_config_history.py}). The comments in the file are always refreshed.
  */
 public final class BendingConfig {
 	public static final String FILE_NAME = "avatarbending.json";
+	/** The defaults the user's file was last brought up to date with (written by the mod, next to the file). */
+	public static final String SEEN_DEFAULTS_FILE_NAME = "avatarbending.defaults.json";
 	public static final String DEFAULTS_RESOURCE = "/avatarbending_defaults.json";
+	/** Every value each default has had in earlier versions, by dotted path (for files older than decision 125). */
+	public static final String OLD_DEFAULTS_RESOURCE = "/avatarbending_old_defaults.json";
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
 	private static ConfigTree local;
@@ -40,29 +52,77 @@ public final class BendingConfig {
 
 	/** Loads (or creates) the config file. Call once at startup and again for {@code /bending debug config reload}. */
 	public static synchronized void load(Path configDir, Consumer<String> logger) {
+		load(configDir, logger, msg -> { });
+	}
+
+	/** The same, with somewhere to say what was done ({@code info}: not a problem, unlike {@code logger}). */
+	public static synchronized void load(Path configDir, Consumer<String> logger, Consumer<String> info) {
 		log = logger;
 		defaults = readDefaults();
 		file = configDir.resolve(FILE_NAME);
+		Path seenFile = configDir.resolve(SEEN_DEFAULTS_FILE_NAME);
 		JsonObject user = new JsonObject();
-		if (Files.exists(file)) {
+		boolean existed = Files.exists(file);
+		boolean readable = false;
+		if (existed) {
 			try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 				user = JsonParser.parseReader(r).getAsJsonObject();
+				readable = true;
 			} catch (Exception e) {
 				log.accept("Could not read " + file + " (" + e.getMessage() + "), using defaults. Fix or delete the file.");
 				user = defaults.deepCopy();
 			}
 		}
+		int followed = 0;
+		boolean comments = false;
+		if (readable) {
+			// values the player never changed follow their new defaults (decision 125)
+			JsonObject seen = readJson(seenFile);
+			followed = seen != null ? ConfigTree.followDefaults(user, seen, defaults) : ConfigTree.followHistory(user, defaults, readOldDefaults(), "");
+			comments = ConfigTree.refreshComments(user, defaults);
+			if (followed > 0) {
+				info.accept("Config: " + followed + " values you had not changed were brought up to date with this version's defaults"
+						+ " (your own changes in " + FILE_NAME + " are kept).");
+			}
+		}
 		boolean added = ConfigTree.fillMissing(user, defaults);
-		if (added || !Files.exists(file)) {
+		if (readable || !existed) {
 			try {
 				Files.createDirectories(configDir);
-				Files.writeString(file, pretty(user), StandardCharsets.UTF_8);
+				if (added || followed > 0 || comments || !existed) Files.writeString(file, pretty(user), StandardCharsets.UTF_8);
+				JsonObject seenNow = defaults.deepCopy();
+				seenNow.addProperty("_about", "Written by Avatar Bending, do not edit: the default values your " + FILE_NAME
+						+ " was last brought up to date with. It lets a new version update every value you never changed and keep"
+						+ " the ones you did. To reset everything, delete " + FILE_NAME + ".");
+				String text = pretty(seenNow);
+				if (!Files.exists(seenFile) || !Files.readString(seenFile, StandardCharsets.UTF_8).equals(text)) {
+					Files.writeString(seenFile, text, StandardCharsets.UTF_8);
+				}
 			} catch (IOException e) {
 				log.accept("Could not write " + file + ": " + e.getMessage());
 			}
 		}
 		local = new ConfigTree(user, defaults, BendingConfig::reportMissing);
 		active = local;
+	}
+
+	/** A JSON object from a file, or null if there is none or it cannot be read. */
+	private static JsonObject readJson(Path path) {
+		if (!Files.exists(path)) return null;
+		try (Reader r = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+			return JsonParser.parseReader(r).getAsJsonObject();
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	private static JsonObject readOldDefaults() {
+		try (InputStream in = BendingConfig.class.getResourceAsStream(OLD_DEFAULTS_RESOURCE)) {
+			if (in == null) return new JsonObject();
+			return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+		} catch (Exception e) {
+			return new JsonObject();
+		}
 	}
 
 	private static final java.util.regex.Pattern SCALAR_ARRAY = java.util.regex.Pattern.compile(

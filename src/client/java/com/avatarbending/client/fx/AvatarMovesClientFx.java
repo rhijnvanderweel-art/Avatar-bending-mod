@@ -224,8 +224,12 @@ public final class AvatarMovesClientFx {
 		Vec3 dir = new Vec3(fx.dx(), 0, fx.dz());
 		Vec3 right = new Vec3(-dir.z, 0, dir.x);
 		float half = fx.scale();
+		// decision 125: the front is thousands of blocks long; the spray goes up along the stretch nearest the viewer
+		Minecraft mc = Minecraft.getInstance();
+		double near = mc.player == null ? 0 : Mth.clamp(mc.player.position().subtract(c).dot(right), -half, half);
+		double spread = Math.min(half, 90.0);
 		for (int k = 0; k < Math.max(6, (int) (30 * q)); k++) {
-			double s = (RANDOM.nextDouble() * 2 - 1) * half;
+			double s = Mth.clamp(near + (RANDOM.nextDouble() * 2 - 1) * spread, -half, half);
 			Vec3 p = c.add(right.scale(s));
 			spawn(level, k % 3 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.x, p.y + RANDOM.nextDouble() * 4, p.z,
 					dir.x * 0.6 + rnd1(0.2), 0.4 + RANDOM.nextDouble() * 0.5, dir.z * 0.6 + rnd1(0.2));

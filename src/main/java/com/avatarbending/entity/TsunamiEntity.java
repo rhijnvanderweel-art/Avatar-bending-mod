@@ -12,6 +12,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -66,10 +67,13 @@ import com.avatarbending.world.BlockJobs;
  * <p>Decision 123: far more of what it tears is carried, and where it can be seen ({@link Ride}): churning at the foot
  * of the face, rolling up the face and over the lip, and swirling round whoever is caught inside; when the wave holds
  * {@code maxDebris} blocks or {@code maxTrees} trees, the oldest break up to make room, so there is always fresh debris.
+ *
+ * <p>Decision 125: way wider (2400 blocks by default), so that seen from the front it is a wall of water from one end
+ * of the horizon to the other: {@link #COLUMNS} columns, and its messages go to whoever is near any part of its crest.
  */
 public class TsunamiEntity extends BendingEffectEntity {
-	/** Columns across the width that each keep their own strength. */
-	public static final int COLUMNS = 33;
+	/** Columns across the width that each keep their own strength (decision 125: 129, it was 33 when the wave was a third as wide). */
+	public static final int COLUMNS = 129;
 	private static final EntityDataAccessor<Float> WIDTH = SynchedEntityData.defineId(TsunamiEntity.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Float> FULL_HEIGHT = SynchedEntityData.defineId(TsunamiEntity.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(TsunamiEntity.class, EntityDataSerializers.INT);
@@ -316,8 +320,16 @@ public class TsunamiEntity extends BendingEffectEntity {
 	private void sync(ServerLevel level, ConfigTree.Section c, boolean alive) {
 		byte[] p = new byte[COLUMNS];
 		for (int i = 0; i < COLUMNS; i++) p[i] = (byte) Math.round(Mth.clamp(power[i], 0f, 1f) * 255f);
-		ServerNet.sendAround(level, position(), c.d("syncRadius"),
-				new Payloads.Tsunami(getId(), getX(), getY(), getZ(), getYRot(), width(), size(), maxLife, life, p, alive));
+		Payloads.Tsunami msg = new Payloads.Tsunami(getId(), getX(), getY(), getZ(), getYRot(), width(), size(), maxLife, life, p, alive);
+		// decision 125: the wave is far wider than any radius round its centre, so it goes to everyone within syncRadius
+		// of the nearest point of its crest
+		double radius = c.d("syncRadius"), half = width() * 0.5;
+		Vec3 r = right();
+		for (ServerPlayer player : level.players()) {
+			Vec3 rel = player.position().subtract(position());
+			double across = Mth.clamp(rel.dot(r), -half, half);
+			if (rel.subtract(r.scale(across)).lengthSqr() <= radius * radius) ServerNet.send(player, msg);
+		}
 	}
 
 	// ------------------------------------------------------------------ dragging creatures
@@ -811,8 +823,8 @@ public class TsunamiEntity extends BendingEffectEntity {
 	private void slams(ServerLevel level, ConfigTree.Section c) {
 		Vec3 d = dir(), r = right();
 		double front = c.d("frontReach") * size();
-		// a few columns a tick, round the front
-		for (int n = 0; n < 4; n++) {
+		// some of the columns each tick, round the front
+		for (int n = 0; n < COLUMNS / 10; n++) {
 			slamColumn = (slamColumn + 1) % COLUMNS;
 			int i = slamColumn;
 			float h = size() * power[i];

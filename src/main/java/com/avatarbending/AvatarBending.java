@@ -44,7 +44,7 @@ public class AvatarBending implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		BendingConfig.load(FabricLoader.getInstance().getConfigDir(), LOGGER::error);
+		BendingConfig.load(FabricLoader.getInstance().getConfigDir(), LOGGER::error, LOGGER::info);
 		Abilities.bootstrap();
 		ModAttachments.init();
 		ModEffects.init();
