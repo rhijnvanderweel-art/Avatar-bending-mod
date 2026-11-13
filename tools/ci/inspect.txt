@@ -1,11 +1,16 @@
-javapg net.minecraft.world.entity.player.Player wantsToStopRiding|rideTick|stopRiding|removeVehicle|makeBoundingBox|getDefaultDimensions|canUsePortal|touch|isSwimming|updateSwimming
-javapg net.minecraft.world.entity.LivingEntity makeBoundingBox|getDimensions|getDefaultDimensions|rideTick|stopRiding|travel|heal|dismountVehicle|onClimbable
-javapg net.minecraft.world.entity.Entity makeBoundingBox|startRiding|stopRiding|removeVehicle|positionRider|getPassengerAttachmentPoint|getVehicleAttachmentPoint|canRide|couldAcceptPassenger|getPassengerRidingPosition|isLocalInstanceAuthoritative|getControllingPassenger|getDismountLocationForPassenger|setBoundingBox|refreshDimensions|shouldRender|rideTick|teleportTo|checkInsideBlocks|applyEffectsFromBlocks|getBoundingBoxForCulling|onPassengerTurned|canAddPassenger|addPassenger|removePassenger|ejectPassengers|hasControllingPassenger|getRootVehicle
-javapg net.minecraft.server.level.ServerPlayer rideTick|stopRiding|startRiding|teleportTo|wantsToStopRiding|setCamera|removeVehicle|dismountTo
-javapg net.minecraft.client.Options getCameraType|setCameraType|getEffectiveRenderDistance|keyShift|keyJump
-javapg net.minecraft.client.CameraType .
-javapg net.minecraft.world.entity.item.FallingBlockEntity fall|dropItem|setHurtsEntities|disableDrop|cancelDrop
-javapg net.minecraft.world.level.Level getHeight|getSeaLevel|getFluidState|getMinY|getMaxY|isLoaded|hasChunk|clip
-javapg net.minecraft.client.Camera detached|entity|position|setPosition|setRotation|alignWithEntity|getMaxZoom|calculateFov|isDetached
-javapg net.minecraft.world.entity.EntityType\$Builder sized|clientTrackingRange|updateInterval|noSave|fireImmune|eyeHeight|noSummon|passengerAttachments
-src net.minecraft.world.entity.vehicle.VehicleEntity
+javapg net.minecraft.world.entity.LivingEntity knockback|canBeAffected|isPushable|doPush|pushEntities|isAffectedByPotions|hurtServer|aiStep|createLivingAttributes|setHealth|hurtTime|isAttackable|canBeSeenAsEnemy|push|getInterpolation|baseTick
+javapg net.minecraft.world.entity.Entity getInterpolation|moveOrInterpolateTo|isPickable|canBeCollidedWith|canBeHitByProjectile|push|isPushedByFluid|canUsePortal|getPassengers|getFirstPassenger|hasPassenger|ignoreExplosion|setOldPosAndRot|getEyePosition|snapTo|absSnapTo|setYRot|isInvisible|onSyncedDataUpdated|getPickResult|shouldRenderAtSqrDistance|skipAttackInteraction
+javapg net.minecraft.world.entity.Mob createMobAttributes|removeWhenFarAway|setNoAi|requiresCustomPersistence|canBeLeashed|shouldDespawnInPeaceful
+javapg net.minecraft.network.syncher.EntityDataSerializers VECTOR|STRING|LONG|FLOAT|BOOLEAN|INT
+javapg net.minecraft.world.level.levelgen.Heightmap$Types .
+src net.minecraft.world.level.levelgen.Heightmap$Usage
+javapg net.minecraft.world.level.Level getEntities|getEntitiesOfClass|getGameTime|getPartEntities|dragonParts
+javapg net.minecraft.client.renderer.entity.EntityRenderer affectedByCulling|shouldRender|getBoundingBoxForCulling|submit|extractRenderState|createRenderState|getRenderOffset
+javapg net.minecraft.client.renderer.entity.state.EntityRenderState .
+javapg net.minecraft.client.renderer.state.level.CameraRenderState .
+javapg net.minecraft.client.player.LocalPlayer input|isHandsBusy|rideTick|getVehicle|handsBusy
+javapg net.minecraft.world.entity.player.Inventory setSelectedSlot|getSelectedSlot|selected
+javapg net.minecraft.client.Minecraft handleKeybinds|startAttack|startUseItem|continueAttack|pickBlock
+javapg net.minecraft.world.phys.AABB clip|intersects|inflate|deflate|contains|ofSize|getCenter|distanceToSqr
+javapg net.minecraft.server.level.ServerPlayer sendSystemMessage|sendOverlayMessage|teleportTo|setCamera|getAttribute
+javapg net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase isCollisionShapeFullBlock|getCollisionShape|blocksMotion|isSolid|liquid|canBeReplaced|getDestroySpeed|is$
