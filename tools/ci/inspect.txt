@@ -1,3 +1,11 @@
-src net.minecraft.server.level.TicketType
-javapg net.minecraft.core.registries.BuiltInRegistries TICKET
-src net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl
+javapg net.minecraft.world.entity.player.Player wantsToStopRiding|rideTick|stopRiding|removeVehicle|makeBoundingBox|getDefaultDimensions|canUsePortal|touch|isSwimming|updateSwimming
+javapg net.minecraft.world.entity.LivingEntity makeBoundingBox|getDimensions|getDefaultDimensions|rideTick|stopRiding|travel|heal|dismountVehicle|onClimbable
+javapg net.minecraft.world.entity.Entity makeBoundingBox|startRiding|stopRiding|removeVehicle|positionRider|getPassengerAttachmentPoint|getVehicleAttachmentPoint|canRide|couldAcceptPassenger|getPassengerRidingPosition|isLocalInstanceAuthoritative|getControllingPassenger|getDismountLocationForPassenger|setBoundingBox|refreshDimensions|shouldRender|rideTick|teleportTo|checkInsideBlocks|applyEffectsFromBlocks|getBoundingBoxForCulling|onPassengerTurned|canAddPassenger|addPassenger|removePassenger|ejectPassengers|hasControllingPassenger|getRootVehicle
+javapg net.minecraft.server.level.ServerPlayer rideTick|stopRiding|startRiding|teleportTo|wantsToStopRiding|setCamera|removeVehicle|dismountTo
+javapg net.minecraft.client.Options getCameraType|setCameraType|getEffectiveRenderDistance|keyShift|keyJump
+javapg net.minecraft.client.CameraType .
+javapg net.minecraft.world.entity.item.FallingBlockEntity fall|dropItem|setHurtsEntities|disableDrop|cancelDrop
+javapg net.minecraft.world.level.Level getHeight|getSeaLevel|getFluidState|getMinY|getMaxY|isLoaded|hasChunk|clip
+javapg net.minecraft.client.Camera detached|entity|position|setPosition|setRotation|alignWithEntity|getMaxZoom|calculateFov|isDetached
+javapg net.minecraft.world.entity.EntityType\$Builder sized|clientTrackingRange|updateInterval|noSave|fireImmune|eyeHeight|noSummon|passengerAttachments
+src net.minecraft.world.entity.vehicle.VehicleEntity
