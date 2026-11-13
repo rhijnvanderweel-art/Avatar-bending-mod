@@ -492,6 +492,35 @@ public final class Payloads {
 		}
 	}
 
+	/**
+	 * A Koizilla's domain (decision 126), sent to everyone near it when it rises, once a second while it stands and when
+	 * it falls: the ring of water round ({@code x}, {@code y}, {@code z}), {@code radius} out, {@code height} high and
+	 * {@code depth} deep below that point; {@code age} and {@code life} in ticks; {@code closing} the ticks since the
+	 * wall began to fall (-1 while it stands).
+	 */
+	public record KoiDomain(int id, double x, double y, double z, float radius, float height, float depth, int age, int life,
+			int closing) implements CustomPacketPayload {
+		public static final Type<KoiDomain> TYPE = newType("koi_domain");
+		public static final StreamCodec<RegistryFriendlyByteBuf, KoiDomain> CODEC = StreamCodec.of((buf, p) -> {
+			buf.writeVarInt(p.id);
+			buf.writeDouble(p.x);
+			buf.writeDouble(p.y);
+			buf.writeDouble(p.z);
+			buf.writeFloat(p.radius);
+			buf.writeFloat(p.height);
+			buf.writeFloat(p.depth);
+			buf.writeVarInt(p.age);
+			buf.writeVarInt(p.life);
+			buf.writeInt(p.closing);
+		}, buf -> new KoiDomain(buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(),
+				buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readInt()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Progress of a meditation (kind: Meditation.TEMPLE, OASIS, MOON, WAKE; NONE hides the ring). */
 	public record MeditationProgress(int kind, float progress) implements CustomPacketPayload {
 		public static final Type<MeditationProgress> TYPE = newType("meditation_progress");

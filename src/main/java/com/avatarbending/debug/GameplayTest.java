@@ -266,6 +266,7 @@ final class GameplayTest {
 		Map<Element, List<AbilityDef>> byElement = new EnumMap<>(Element.class);
 		for (AbilityDef def : Abilities.all()) {
 			if (def.isPassive() || def.activation() == AbilityDef.ActivationType.TRIGGER || !AbilityRegistry.implemented(def.id())) continue;
+			if (Abilities.isKoizillaMove(def)) continue; // only a player in the Koizilla form can use them (WorldTest tries them)
 			Element e = def.isSub() ? def.sub().parent() : def.element();
 			byElement.computeIfAbsent(e, k -> new ArrayList<>()).add(def);
 		}

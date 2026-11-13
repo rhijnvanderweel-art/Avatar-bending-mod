@@ -25,6 +25,7 @@ public final class Restraints {
 
 	/** Holds {@code e} for at least {@code ticks} more (an existing longer hold of the same kind stays). */
 	public static void restrain(LivingEntity e, Kind kind, int ticks) {
+		if (com.avatarbending.ability.koizilla.Koizilla.unstoppable(e)) return; // nothing holds a Koizilla (decision 126)
 		HOLDS.computeIfAbsent(e.getUUID(), u -> new EnumMap<>(Kind.class))
 				.merge(kind, e.level().getGameTime() + ticks, Math::max);
 	}

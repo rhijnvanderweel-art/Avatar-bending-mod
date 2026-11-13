@@ -83,6 +83,7 @@ public final class ServerEvents {
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			Possession.endAll(); // first: everyone gets their own things back before they are saved
+			com.avatarbending.ability.koizilla.Koizilla.clear(); // nobody is saved as a giant
 			AbilityRunner.shutdown();
 			com.avatarbending.ability.avatar.AvatarAbilities.clear();
 			com.avatarbending.world.CelestialEvents.clear();
@@ -140,6 +141,7 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
 			Possession.onLeave(player);
+			com.avatarbending.ability.koizilla.Koizilla.forget(player);
 			com.avatarbending.ability.avatar.AvatarAbilities.forget(player.getUUID());
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			leaveRide(player);
@@ -182,6 +184,7 @@ public final class ServerEvents {
 			ServerNetworking.sendInitialState(newPlayer);
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayer p) com.avatarbending.ability.koizilla.Koizilla.forget(p);
 			AbilityRunner.endAll(entity, EndReason.DEATH);
 			AnimationSync.stopAll(entity);
 			if (entity instanceof ServerPlayer p) AvatarState.reset(p);
@@ -241,6 +244,8 @@ public final class ServerEvents {
 	}
 
 	private static InteractionResult restrained(Player player) {
+		// a Koizilla has no hands for items: nothing is used, eaten, attacked or broken the ordinary way (decision 126)
+		if (com.avatarbending.ability.koizilla.Koizilla.involved(player)) return InteractionResult.FAIL;
 		if (!player.level().isClientSide()) {
 			Restraints.Kind kind = Restraints.kind(player);
 			if (kind != null) return InteractionResult.FAIL; // frozen, puppeted or stunned (decision 121)
@@ -258,6 +263,7 @@ public final class ServerEvents {
 		AbilityRunner.tick(server);
 		Possession.tickAll();
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
+		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);
 		com.avatarbending.world.raid.FireNationRaid.tick(server);

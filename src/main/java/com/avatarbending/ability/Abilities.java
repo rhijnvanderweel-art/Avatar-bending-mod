@@ -21,6 +21,7 @@ public final class Abilities {
 	private static final Map<SubElement, List<AbilityDef>> BY_SUB = new EnumMap<>(SubElement.class);
 	private static final Map<Element, AbilityDef> PASSIVES = new EnumMap<>(Element.class);
 	private static final List<AbilityDef> AVATAR_MOVES = new ArrayList<>();
+	private static final List<AbilityDef> KOI_MOVES = new ArrayList<>();
 
 	// ---------------------------------------------------------------- air
 	public static final AbilityDef LIGHT_STEP = passive("air.light_step", Element.AIR);
@@ -91,6 +92,13 @@ public final class Abilities {
 	public static final AbilityDef TITAN_WALL = avatarMove("earth.titan_wall", Element.EARTH, ActivationType.TAP);
 	public static final AbilityDef EARTHEN_MOON = avatarMove("earth.earthen_moon", Element.EARTH, ActivationType.TAP);
 
+	// Koizilla (decision 126): the four moves of the ocean spirit's giant form. Like the Avatar State's moves they are in
+	// no element's list and always "unlocked"; only someone in the form can start them (ability/koizilla/Koizilla).
+	public static final AbilityDef KOI_FISTS = koiMove("koizilla.fists", ActivationType.TOGGLE);
+	public static final AbilityDef KOI_WRATH = koiMove("koizilla.oceans_wrath", ActivationType.TAP);
+	public static final AbilityDef KOI_DOMAIN = koiMove("koizilla.domain", ActivationType.TAP);
+	public static final AbilityDef KOI_SPIKES = koiMove("koizilla.ice_spikes", ActivationType.TAP);
+
 	private Abilities() {
 	}
 
@@ -129,6 +137,23 @@ public final class Abilities {
 		BY_ID.put(def.id(), def);
 		AVATAR_MOVES.add(def);
 		return def;
+	}
+
+	/** A move of the Koizilla form (decision 126): number 0 (always "unlocked"), in no element's list. */
+	private static AbilityDef koiMove(String id, ActivationType activation) {
+		AbilityDef def = new AbilityDef(id, Element.WATER, null, 0, activation, BaseInput.NONE, false, false, WaterskinUse.NONE);
+		BY_ID.put(def.id(), def);
+		KOI_MOVES.add(def);
+		return def;
+	}
+
+	/** The Koizilla's moves in slot order: fists, Ocean's Wrath, the domain, ice spikes. */
+	public static List<AbilityDef> koizillaMoves() {
+		return Collections.unmodifiableList(KOI_MOVES);
+	}
+
+	public static boolean isKoizillaMove(AbilityDef def) {
+		return def != null && KOI_MOVES.contains(def);
 	}
 
 	/** Every Avatar State move. */

@@ -97,6 +97,7 @@ public final class Freezes {
 	public static void freeze(LivingEntity e, int ticks, int group, float multiplier) {
 		if (!(e.level() instanceof ServerLevel level) || !e.isAlive()) return;
 		if (com.avatarbending.combat.CutsceneGuard.isProtected(e)) return; // nobody freezes in a cutscene (decision 118)
+		if (com.avatarbending.ability.koizilla.Koizilla.unstoppable(e)) return; // nor does a Koizilla (decision 126)
 		long until = level.getGameTime() + ticks;
 		Frozen old = FROZEN.get(e.getUUID());
 		if (old != null) {

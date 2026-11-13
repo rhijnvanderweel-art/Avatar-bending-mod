@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.avatar.AvatarMoves;
+import com.avatarbending.ability.koizilla.Koizilla;
 import com.avatarbending.bender.Advantage;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.BenderData;
@@ -137,6 +138,11 @@ public final class AbilityRunner {
 			}
 			case RIGHT_PRESS -> {
 				if (!b.fighting()) return;
+				// a Koizilla's slots 1-4 are its own four moves, whatever the layout holds (decision 126)
+				if (Koizilla.involved(b.entity())) {
+					pressKoizilla(b, s, sub, slot, sneaking);
+					return;
+				}
 				// the wind staff: gliding, right click boosts (GliderInput sends its own GlideBoost, decision 121); on the
 				// ground, the base slot slashes instead of Gust
 				if (b.player() != null && WindStaffItem.gliding(b.player())) return;
@@ -160,6 +166,20 @@ public final class AbilityRunner {
 				}
 			}
 		}
+	}
+
+	/** A slot pressed by a Koizilla: slot 1 strikes with the fists (they are always out), 2-4 start the other moves. */
+	private static void pressKoizilla(Bender b, Session s, boolean sub, int slot, boolean sneaking) {
+		List<AbilityDef> moves = Abilities.koizillaMoves();
+		if (sub || slot < 0 || slot >= moves.size() || !Koizilla.inForm(b.entity())) return;
+		AbilityDef def = moves.get(slot);
+		if (def == Abilities.KOI_FISTS) {
+			ActiveAbility fists = s.active.get(def.id());
+			if (fists != null) fists.input(InputAction.RIGHT_PRESS);
+			cleanup(s);
+			return;
+		}
+		pressSlot(b, s, def, sneaking);
 	}
 
 	private static void pressBase(Bender b, Session s) {
@@ -268,10 +288,13 @@ public final class AbilityRunner {
 			else sendFail(b, s, "possessing", def);
 			return null;
 		}
+		// a Koizilla has its four moves and nothing else; nobody else has those (decision 126)
+		boolean koi = Abilities.isKoizillaMove(def);
+		if (koi != Koizilla.inForm(e) || (!koi && Koizilla.involved(e))) return null;
 		if (b.element() == null) return failNull(b, s, FailReason.NO_ELEMENT, def);
 		if (!isUnlocked(b, def)) return failNull(b, s, FailReason.LOCKED, def);
 		if (!b.fighting() && b.player() != null) return failNull(b, s, FailReason.NOT_FIGHTING, def);
-		if (isBurnedOut(e)) return failNull(b, s, FailReason.BURN_OUT, def);
+		if (!koi && isBurnedOut(e)) return failNull(b, s, FailReason.BURN_OUT, def);
 		if (Restraints.isRestrained(e)) return failNull(b, s, FailReason.RESTRAINED, def);
 		for (ActiveAbility a : s.active.values()) {
 			if (a.exclusive() && a.def() != def) return failNull(b, s, FailReason.EXCLUSIVE, def);
@@ -378,6 +401,7 @@ public final class AbilityRunner {
 		if (s.active.isEmpty()) return;
 		EndReason forced = null;
 		if (b.entity().isSpectator()) forced = EndReason.INTERRUPTED;
+		else if (Koizilla.inForm(b.entity())) forced = null; // nothing cuts a Koizilla's moves short but the end of the form
 		else if (isBurnedOut(b.entity())) forced = EndReason.BURN_OUT;
 		else if (Restraints.isRestrained(b.entity())) forced = EndReason.RESTRAINED;
 		else if (!b.fighting() && b.player() != null) forced = EndReason.LEFT_FIGHTING;

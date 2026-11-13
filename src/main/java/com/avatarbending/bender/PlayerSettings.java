@@ -43,6 +43,8 @@ public final class PlayerSettings {
 				int bar = value.lastIndexOf('|');
 				if (bar > 0) com.avatarbending.ability.earth.SeismicSense.toggle(p, value.substring(0, bar), value.endsWith("|1"));
 			}
+			// the Koizilla key (decision 126)
+			case "koizilla" -> com.avatarbending.ability.koizilla.Koizilla.request(p);
 			default -> {
 			}
 		}

@@ -104,6 +104,13 @@ public final class BendingCommands {
 						.then(testModeCommand("nostamina", TestModes.NO_STAMINA))
 						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS))
 						.then(testModeCommand("avatarstate", TestModes.ENDLESS_AVATAR_STATE))
+						// decision 126: the power to become the Koizilla (the Koizilla key transforms); "false" takes it away
+						.then(Commands.literal("koizilla")
+								.executes(c -> koizilla(c, List.of(c.getSource().getPlayerOrException()), true))
+								.then(Commands.argument("targets", EntityArgument.players())
+										.executes(c -> koizilla(c, EntityArgument.getPlayers(c, "targets"), true))
+										.then(Commands.argument("on", BoolArgumentType.bool())
+												.executes(c -> koizilla(c, EntityArgument.getPlayers(c, "targets"), BoolArgumentType.getBool(c, "on"))))))
 						// decision 115: sub-bending without the quests, and bending exp to spend on your own picks
 						.then(Commands.literal("sub").then(Commands.argument("sub", StringArgumentType.word())
 								.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("lightning", "blood"), b))
@@ -240,6 +247,16 @@ public final class BendingCommands {
 							}
 							return ok(c, "config_reload");
 						})))));
+	}
+
+	/** {@code /bending creative koizilla [targets] [true|false]}: gives (or takes) the power to become the Koizilla. */
+	private static int koizilla(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> targets, boolean on) {
+		for (ServerPlayer p : targets) {
+			com.avatarbending.ability.koizilla.Koizilla.grant(p, on);
+			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.koizilla." + on, p.getName()), true);
+			if (on) p.sendSystemMessage(Component.translatable("message.avatarbending.koizilla.granted"));
+		}
+		return targets.size();
 	}
 
 	/** {@code /bending creative <name> <true|false> [targets]}: switches a testing mode for yourself or the targets. */

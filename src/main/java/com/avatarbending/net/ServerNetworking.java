@@ -64,6 +64,7 @@ public final class ServerNetworking {
 		s2c.register(Payloads.MeditationProgress.TYPE, Payloads.MeditationProgress.CODEC);
 		s2c.register(Payloads.Clash.TYPE, Payloads.Clash.CODEC);
 		s2c.register(Payloads.Tsunami.TYPE, Payloads.Tsunami.CODEC);
+		s2c.register(Payloads.KoiDomain.TYPE, Payloads.KoiDomain.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.ChooseElement.TYPE, (p, ctx) -> {
 			Element e;
@@ -148,6 +149,7 @@ public final class ServerNetworking {
 			ServerNet.send(player, new Payloads.Fail("no_element", ""));
 			return;
 		}
+		if (!on && com.avatarbending.ability.koizilla.Koizilla.involved(player)) return; // a Koizilla is always fighting (decision 126)
 		RuntimeState r = Benders.runtime(player);
 		r.setFighting(on);
 		Benders.setPublic(player, Benders.publicState(player).withFighting(on));

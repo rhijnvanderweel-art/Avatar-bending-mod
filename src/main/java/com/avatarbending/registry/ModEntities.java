@@ -24,6 +24,9 @@ import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.EarthWaveMount;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.entity.IceSpike;
+import com.avatarbending.entity.KoiBody;
+import com.avatarbending.entity.KoiChunk;
+import com.avatarbending.entity.KoizillaEntity;
 import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.entity.TwisterEntity;
 import com.avatarbending.entity.WaterBlob;
@@ -103,6 +106,19 @@ public final class ModEntities {
 					.updateInterval(1).noSave().fireImmune());
 	public static final EntityType<EarthenMoonEntity> EARTHEN_MOON = register("earthen_moon",
 			EntityType.Builder.<EarthenMoonEntity>of(EarthenMoonEntity::new, MobCategory.MISC).sized(4.0f, 4.0f).clientTrackingRange(24)
+					.updateInterval(1).noSave().fireImmune());
+
+	// the Koizilla (decision 126): its body is ridden (so it is not noSave, like the spout), seen from as far as chunks load
+	public static final EntityType<KoizillaEntity> KOIZILLA = register("koizilla",
+			EntityType.Builder.<KoizillaEntity>of(KoizillaEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(32)
+					.updateInterval(1).fireImmune());
+	/** A piece of the Koizilla's body that can be hit. */
+	public static final EntityType<KoiBody> KOI_BODY = register("koi_body",
+			FabricEntityType.Builder.<KoiBody>createMob(KoiBody::new, MobCategory.MISC, b -> b.defaultAttributes(KoiBody::createAttributes))
+					.sized(1.0f, 1.0f).clientTrackingRange(32).updateInterval(2).noSave().fireImmune());
+	/** The piece of ground a Koizilla threw. */
+	public static final EntityType<KoiChunk> KOI_CHUNK = register("koi_chunk",
+			EntityType.Builder.<KoiChunk>of(KoiChunk::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(32)
 					.updateInterval(1).noSave().fireImmune());
 
 	/** Tui and La: saved with the structure they live in (the oasis, the Spirit World island). */
