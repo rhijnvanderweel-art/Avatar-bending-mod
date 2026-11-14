@@ -93,7 +93,9 @@ public final class KoizillaClient {
 		if (body == null) return null;
 		ConfigTree.Section c = BendingConfig.get().section("koizilla");
 		float grow = body.grow(pt);
-		double distance = Mth.lerp(grow, 6.0, c.d("cameraDistance")), height = Mth.lerp(grow, 1.0, c.d("cameraHeight"));
+		// never beyond the fog of a short view distance (the giant would fade into it)
+		double far = Math.min(c.d("cameraDistance"), Math.max(30.0, mc.options.getEffectiveRenderDistance() * 16 * 0.55));
+		double distance = Mth.lerp(grow, 6.0, far), height = Mth.lerp(grow, 1.0, c.d("cameraHeight"));
 		// round the body's resting seat, not the rider: the rider follows the pose (decision 127), and the view should not
 		// lurch twenty blocks with every bow
 		double yaw = Math.toRadians(Mth.rotLerp(pt, body.yRotO, body.getYRot())), off = KoizillaEntity.RIDER_Z * body.scale(pt);

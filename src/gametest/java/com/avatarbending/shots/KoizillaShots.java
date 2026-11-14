@@ -31,8 +31,8 @@ public class KoizillaShots implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		// a flat world needs few chunks, and every frame is drawn in software
-		context.runOnClient(mc -> mc.options.renderDistance().set(5));
+		// far enough that the giant, 80 blocks off, is not in the fog (every frame is drawn in software, so no further)
+		context.runOnClient(mc -> mc.options.renderDistance().set(10));
 		step("making the world");
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			step("world made");

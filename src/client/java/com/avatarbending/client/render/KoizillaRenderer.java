@@ -234,9 +234,12 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		}
 	}
 
-	/** Remembers where a striking palm is (dropping what is older than a few ticks). */
+	/** How long a striking palm's trail lasts, in ticks. */
+	private static final float TRAIL_TICKS = 3f;
+
+	/** Remembers where a striking palm is (dropping what is older than {@link #TRAIL_TICKS}). */
 	private static void trail(java.util.ArrayDeque<float[]> t, Vector3f palm, float time, boolean on) {
-		while (!t.isEmpty() && time - t.peekFirst()[3] > 6f) t.pollFirst();
+		while (!t.isEmpty() && time - t.peekFirst()[3] > TRAIL_TICKS) t.pollFirst();
 		if (t.size() > 0 && time < t.peekLast()[3]) t.clear(); // time went back: a new giant with the same id
 		if (!on) return;
 		float[] last = t.peekLast();
@@ -413,15 +416,16 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		Vector3f dir = new Vector3f(), view = new Vector3f(), side = new Vector3f();
 		for (int i = 0; i < pts.length - 1; i++) {
 			float[] a = pts[i], b = pts[i + 1];
-			float fa = Mth.clamp(1f - (st.time - a[3]) / 6f, 0f, 1f), fb = Mth.clamp(1f - (st.time - b[3]) / 6f, 0f, 1f);
+			// a smear of the last moment of the blow: widest and brightest at the fist, thinning to nothing behind it
+			float fa = Mth.clamp(1f - (st.time - a[3]) / TRAIL_TICKS, 0f, 1f), fb = Mth.clamp(1f - (st.time - b[3]) / TRAIL_TICKS, 0f, 1f);
 			if (fa <= 0f && fb <= 0f) continue;
 			dir.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 			view.set(st.cam.x - a[0], st.cam.y - a[1], st.cam.z - a[2]);
 			dir.cross(view, side);
 			if (side.lengthSquared() < 1e-12f) continue;
 			side.normalize();
-			float wa = 0.075f * fa, wb = 0.075f * fb;
-			int ca = 0xFF000000 | scale(0x9FDFFF, fa * fa), cb = 0xFF000000 | scale(0x9FDFFF, fb * fb);
+			float wa = 0.045f * fa, wb = 0.045f * fb;
+			int ca = 0xFF000000 | scale(0x3C8CC8, fa * fa), cb = 0xFF000000 | scale(0x3C8CC8, fb * fb);
 			quad(buffer, p, a[0] - side.x * wa, a[1] - side.y * wa, a[2] - side.z * wa, ca, 0.5f, 0.5f, 0f, 1f, 0f);
 			quad(buffer, p, a[0] + side.x * wa, a[1] + side.y * wa, a[2] + side.z * wa, ca, 0.5f, 0.5f, 0f, 1f, 0f);
 			quad(buffer, p, b[0] + side.x * wb, b[1] + side.y * wb, b[2] + side.z * wb, cb, 0.5f, 0.5f, 0f, 1f, 0f);

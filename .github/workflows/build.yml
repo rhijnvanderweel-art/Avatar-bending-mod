@@ -130,7 +130,7 @@ jobs:
           while read -r f; do
             n=$(basename "$f" .png).jpg
             convert "$f" -resize 800x -quality 82 "shots/$n"
-            echo "SHOT-BEGIN $n"; base64 -w 120 "shots/$n"; echo "SHOT-END $n"
+            echo "SHOT-BEGIN $n"; base64 -w 2000 "shots/$n"; echo "SHOT-END $n"
           done < shots/list.txt
           test -s shots/list.txt
       - name: keep the screenshots and the client log
