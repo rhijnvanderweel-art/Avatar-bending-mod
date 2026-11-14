@@ -1,10 +1,5 @@
-ls com/mojang/renderpearl/backend
-grep renderpearl/backend/[a-z]*/[A-Z][a-z]*Backend.class
-fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection
-fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions
-fjavap net.fabricmc.fabric.api.client.gametest.v1.TestInput
-fjavap net.fabricmc.fabric.impl.client.gametest.TestSystemProperties
-javapg net.minecraft.client.Options CameraType|cameraType
-javapg net.minecraft.client.gui.screens.worldselection.WorldCreationUiState set|WorldType
-grep renderpearl/.*Config
-grep client/renderer/backend|GraphicsBackend|BackendSelect|PreferredGraphics
+src net.minecraft.client.PreferredGraphicsApi
+javapg net.minecraft.client.Options [Gg]raphics|[Aa]pi|preferred
+grep renderpearl/backend/opengl/Gl[A-Z][a-z]*\.class
+grep main/GameConfig|main/Main\.class
+javapg net.minecraft.client.main.GameConfig\$DisplayData .
