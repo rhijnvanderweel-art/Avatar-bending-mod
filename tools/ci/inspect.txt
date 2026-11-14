@@ -1,16 +1,10 @@
-javapg net.minecraft.world.entity.LivingEntity knockback|canBeAffected|isPushable|doPush|pushEntities|isAffectedByPotions|hurtServer|aiStep|createLivingAttributes|setHealth|hurtTime|isAttackable|canBeSeenAsEnemy|push|getInterpolation|baseTick
-javapg net.minecraft.world.entity.Entity getInterpolation|moveOrInterpolateTo|isPickable|canBeCollidedWith|canBeHitByProjectile|push|isPushedByFluid|canUsePortal|getPassengers|getFirstPassenger|hasPassenger|ignoreExplosion|setOldPosAndRot|getEyePosition|snapTo|absSnapTo|setYRot|isInvisible|onSyncedDataUpdated|getPickResult|shouldRenderAtSqrDistance|skipAttackInteraction
-javapg net.minecraft.world.entity.Mob createMobAttributes|removeWhenFarAway|setNoAi|requiresCustomPersistence|canBeLeashed|shouldDespawnInPeaceful
-javapg net.minecraft.network.syncher.EntityDataSerializers VECTOR|STRING|LONG|FLOAT|BOOLEAN|INT
-javapg net.minecraft.world.level.levelgen.Heightmap$Types .
-src net.minecraft.world.level.levelgen.Heightmap$Usage
-javapg net.minecraft.world.level.Level getEntities|getEntitiesOfClass|getGameTime|getPartEntities|dragonParts
-javapg net.minecraft.client.renderer.entity.EntityRenderer affectedByCulling|shouldRender|getBoundingBoxForCulling|submit|extractRenderState|createRenderState|getRenderOffset
-javapg net.minecraft.client.renderer.entity.state.EntityRenderState .
-javapg net.minecraft.client.renderer.state.level.CameraRenderState .
-javapg net.minecraft.client.player.LocalPlayer input|isHandsBusy|rideTick|getVehicle|handsBusy
-javapg net.minecraft.world.entity.player.Inventory setSelectedSlot|getSelectedSlot|selected
-javapg net.minecraft.client.Minecraft handleKeybinds|startAttack|startUseItem|continueAttack|pickBlock
-javapg net.minecraft.world.phys.AABB clip|intersects|inflate|deflate|contains|ofSize|getCenter|distanceToSqr
-javapg net.minecraft.server.level.ServerPlayer sendSystemMessage|sendOverlayMessage|teleportTo|setCamera|getAttribute
-javapg net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase isCollisionShapeFullBlock|getCollisionShape|blocksMotion|isSolid|liquid|canBeReplaced|getDestroySpeed|is$
+javapg net.minecraft.client.renderer.rendertype.RenderTypes entity|eyes|energy|breeze|solid|cutout|translucent|emissive
+src net.minecraft.client.renderer.rendertype.RenderTypes
+grep RenderPipelines
+src net.minecraft.client.renderer.RenderPipelines
+res assets/minecraft/shaders/core/entity.vsh
+res assets/minecraft/shaders/core/entity.fsh
+res assets/minecraft/shaders/include/light.glsl
+javapg com.mojang.blaze3d.platform.Lighting .
+javapg net.minecraft.client.renderer.SubmitNodeCollector .
+javapg net.minecraft.client.renderer.OrderedSubmitNodeCollector .
