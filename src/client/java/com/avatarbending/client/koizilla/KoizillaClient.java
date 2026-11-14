@@ -67,6 +67,7 @@ public final class KoizillaClient {
 			}
 			ClientPlayNetworking.send(new Payloads.PlayerSetting("koizilla", "transform"));
 		}
+		if (mc.level != null) com.avatarbending.client.render.KoizillaVisuals.tick(mc.level, mc.gameRenderer.mainCamera().position());
 		int form = form();
 		if (form == 2 && lastForm != 2) {
 			// a giant is best seen from outside

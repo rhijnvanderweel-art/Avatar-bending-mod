@@ -61,11 +61,13 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 	public static final float MODEL_HEIGHT = 3f;
 	/** Where the rider sits: the glowing core in the chest. */
 	public static final float CHEST = 1.86f;
-	public static final float SHOULDER_X = 0.58f, SHOULDER_Y = 2.12f;
+	public static final float SHOULDER_X = 0.76f, SHOULDER_Y = 2.16f;
 	/** From the wrist to the middle of the palm. */
-	public static final float PALM = 0.2f;
+	public static final float PALM = 0.16f;
+	/** The rider floats in the hollow in the chest, this far in front of the body's axis (decision 127). */
+	public static final float RIDER_Z = 0.29f;
 	/** The pose that holds something: the right wrist in front of the chest, the hand flat, its palm up. */
-	public static final float HOLD_X = -0.30f, HOLD_Y = 1.95f, HOLD_Z = 0.80f;
+	public static final float HOLD_X = -0.24f, HOLD_Y = 1.72f, HOLD_Z = 0.95f;
 	public static final float HOLD_HAND_X = 0.10f, HOLD_HAND_Y = 0.35f, HOLD_HAND_Z = 0.93f;
 
 	/** What the giant is doing ({@link #action()}). */
@@ -294,7 +296,8 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 	@Override
 	protected void positionRider(Entity passenger, Entity.MoveFunction move) {
 		if (passenger == master()) {
-			move.accept(passenger, getX(), getY() - 0.9, getZ());
+			Vec3 seat = riderSeat();
+			move.accept(passenger, seat.x, seat.y, seat.z);
 			return;
 		}
 		Vec3 at = holdPoint();
@@ -303,7 +306,14 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 
 	@Override
 	public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-		return passenger == master() ? position().add(0, -0.9, 0) : holdPoint();
+		return passenger == master() ? riderSeat() : holdPoint();
+	}
+
+	/** Where its rider's feet are: in the hollow of the chest, in front of the body's axis. */
+	public Vec3 riderSeat() {
+		double yaw = Math.toRadians(getYRot());
+		double off = RIDER_Z * scale(1f);
+		return new Vec3(getX() - Math.sin(yaw) * off, getY() - 0.9, getZ() + Math.cos(yaw) * off);
 	}
 
 	/** Its small box says nothing about its size: it is drawn however far away it stands. */
@@ -349,6 +359,20 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 		if (ending()) {
 			if (now() - this.entityData.get(ENDING) >= BendingConfig.get().i(CFG + ".revertTicks")) discard();
 			return;
+		}
+		// the spirit's light falls on the world round it: on the ground at its foot and round its hands (decision 127)
+		int every = BendingConfig.get().i(CFG + ".lightEvery");
+		if (every > 0 && life % every == 0 && !growing()) {
+			int level15 = BendingConfig.get().i(CFG + ".lightLevel"), ticks = every + 6;
+			double foot = baseY(1f);
+			double r = fullHeight() * 0.11;
+			for (int k = 0; k < 4; k++) {
+				double a = k * Math.PI / 2 + Math.toRadians(getYRot());
+				com.avatarbending.world.TempLights.light(level, new Vec3(getX() + Math.cos(a) * r, (swimming() ? waterY() : foot) + 1.5,
+						getZ() + Math.sin(a) * r), level15, ticks);
+			}
+			com.avatarbending.world.TempLights.light(level, world(SHOULDER_X + 0.3f, 0.45f, 0.3f), level15, ticks);
+			com.avatarbending.world.TempLights.light(level, world(-SHOULDER_X - 0.3f, 0.45f, 0.3f), level15, ticks);
 		}
 		// the pieces that can be hit: made once, made again if something removed one
 		for (int i = 0; i < KoiBody.LAYOUT.length; i++) {

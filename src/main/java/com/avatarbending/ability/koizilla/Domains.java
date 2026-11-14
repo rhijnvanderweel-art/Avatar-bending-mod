@@ -1,7 +1,9 @@
 package com.avatarbending.ability.koizilla;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.server.MinecraftServer;
@@ -25,15 +27,17 @@ import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Motion;
 
 /**
- * The Koizilla's domains (decision 126): rings of glowing water, 200 blocks out and 150 high by default, that stand
- * round the place where the giant raised its hands. The wall is far too big to be made of blocks (it would be half a
- * million of them), so it is a thing of its own: this class keeps it on the server and decides what it does, and the
- * clients are sent it ({@link Payloads.KoiDomain}) and draw it.
+ * The Koizilla's domains (decisions 126, 127): rings of glowing water round the place where the giant raised its
+ * hands. The wall is far too big to be made of blocks, so it is a thing of its own: this class keeps it on the server
+ * and decides what it does, and the clients are sent it ({@link Payloads.KoiDomain}) and draw it.
  *
- * <p>Whoever is in the water of the wall (other than the giant that made it) is hurt for every tick they stay and pushed back
- * towards the middle, so nobody swims out through it or climbs it. A domain lasts {@code durationTicks}, or until its
- * maker stops being a Koizilla; then the wall falls. While someone stands in a domain no tsunami can be raised there
- * ({@link #inside}).
+ * <p>Decision 127: the wall is a body of water, not a sheet. Its inside is a sheer wall {@code radius} out and
+ * {@code height} high; from its crest it slopes down outwards, gently at first and then flattening out, until it meets
+ * the ground {@code slopeWidth} further out (a cross-section like a dam of water). Whoever is in that water (other than
+ * the giant that made it) is hurt for every tick they stay and pushed: those who came from inside back in and down,
+ * so nobody swims up the wall and out, and those who came from outside back out and down the slope. A domain lasts
+ * {@code durationTicks}, or until its maker stops being a Koizilla; then the wall slumps outwards and is gone. While
+ * someone stands in a domain no tsunami can be raised there ({@link #inside}).
  */
 public final class Domains {
 	private static final String CFG = "abilities.koizilla.domain";
@@ -43,12 +47,14 @@ public final class Domains {
 		final ServerLevel level;
 		final ServerPlayer owner;
 		final Vec3 center;
-		final float radius, height, depth;
+		final float radius, height, depth, slope;
 		final long born;
 		final int life;
 		long closedAt = -1;
+		/** Who is in the water, and whether they came into it from the inside of the ring. */
+		final Map<UUID, Boolean> fromInside = new HashMap<>();
 
-		Domain(int id, ServerLevel level, ServerPlayer owner, Vec3 center, float radius, float height, float depth, int life) {
+		Domain(int id, ServerLevel level, ServerPlayer owner, Vec3 center, float radius, float height, float depth, float slope, int life) {
 			this.id = id;
 			this.level = level;
 			this.owner = owner;
@@ -56,13 +62,14 @@ public final class Domains {
 			this.radius = radius;
 			this.height = height;
 			this.depth = depth;
+			this.slope = slope;
 			this.born = level.getGameTime();
 			this.life = life;
 		}
 
 		Payloads.KoiDomain packet() {
 			long now = level.getGameTime();
-			return new Payloads.KoiDomain(id, center.x, center.y, center.z, radius, height, depth, (int) (now - born), life,
+			return new Payloads.KoiDomain(id, center.x, center.y, center.z, radius, height, depth, slope, (int) (now - born), life,
 					closedAt < 0 ? -1 : (int) (now - closedAt));
 		}
 	}
@@ -73,20 +80,30 @@ public final class Domains {
 	private Domains() {
 	}
 
+	/**
+	 * How high the water stands above the domain's foot at {@code f} of the slope's width (0 at the crest, 1 at the
+	 * ground): flat at the crest, then sloping down, flattening out at the foot. Shared with the client's drawing.
+	 */
+	public static float profile(float f) {
+		if (f <= 0f) return 1f;
+		if (f >= 1f) return 0f;
+		return 1f - f * f * (3f - 2f * f);
+	}
+
 	/** Raises a domain round {@code center} (the foot of the giant) for {@code owner}; their older domain falls. */
 	public static void open(ServerLevel level, ServerPlayer owner, Vec3 center) {
 		closeOf(owner.getUUID());
 		ConfigTree.Section c = BendingConfig.get().section(CFG);
-		Domain d = new Domain(nextId++, level, owner, center, c.f("radius"), c.f("height"), c.f("depth"), c.i("durationTicks"));
+		Domain d = new Domain(nextId++, level, owner, center, c.f("radius"), c.f("height"), c.f("depth"), c.f("slopeWidth"), c.i("durationTicks"));
 		ALL.add(d);
 		send(d, c);
 	}
 
 	private static void send(Domain d, ConfigTree.Section c) {
-		ServerNet.sendAround(d.level, d.center, d.radius + c.d("syncRadius"), d.packet());
+		ServerNet.sendAround(d.level, d.center, d.radius + d.slope + c.d("syncRadius"), d.packet());
 	}
 
-	/** True if {@code pos} lies within a standing domain of this level. */
+	/** True if {@code pos} lies within a standing domain of this level (inside its ring). */
 	public static boolean inside(Level level, Vec3 pos) {
 		for (Domain d : ALL) {
 			if (d.level != level || d.closedAt >= 0) continue;
@@ -129,36 +146,50 @@ public final class Domains {
 			// late joiners and those who walk into range are told once a second
 			if (age % 20 == 0) send(d, c);
 			float up = Math.min(1f, (age + 1) / (float) Math.max(1, rise));
-			wall(d, c, d.height * up, age);
+			up = 1f - (1f - up) * (1f - up);
+			wall(d, c, d.height * up, d.slope * (0.35f + 0.65f * up), age);
 		}
 	}
 
-	/** The wall's water hurts and pushes back whoever is in it. */
-	private static void wall(Domain d, ConfigTree.Section c, float height, long age) {
+	/** The water hurts and pushes whoever is in it. */
+	private static void wall(Domain d, ConfigTree.Section c, float height, float slope, long age) {
 		double thick = c.d("wallThickness");
-		double inner = d.radius - thick, outer = d.radius + thick * 0.5;
-		AABB box = new AABB(d.center.x - outer, d.center.y - d.depth, d.center.z - outer, d.center.x + outer, d.center.y + height, d.center.z + outer);
+		double inner = d.radius - thick, outer = d.radius + slope;
+		AABB box = new AABB(d.center.x - outer, d.center.y - d.depth, d.center.z - outer, d.center.x + outer, d.center.y + height + 2,
+				d.center.z + outer);
 		PlayerBender maker = new PlayerBender(d.owner);
 		for (LivingEntity e : d.level.getEntitiesOfClass(LivingEntity.class, box,
 				e -> e.isAlive() && !e.isSpectator() && !Koizilla.own(d.owner, e) && !CutsceneGuard.isProtected(e))) {
 			double dx = e.getX() - d.center.x, dz = e.getZ() - d.center.z;
 			double dist = Math.sqrt(dx * dx + dz * dz);
 			if (dist < inner || dist > outer || dist < 1e-3) continue;
-			// back in: towards the middle, harder the further into the wall they are
-			double into = (dist - inner) / (outer - inner);
-			Vec3 back = new Vec3(-dx / dist, 0, -dz / dist);
+			// the surface of the water here: the sheer inner wall, then the slope down outwards
+			double surface = d.center.y + height * profile((float) ((dist - d.radius) / Math.max(1.0, slope)));
+			if (e.getY() > surface + 0.5 || e.getY() < d.center.y - d.depth) {
+				continue;
+			}
+			boolean in = d.fromInside.computeIfAbsent(e.getUUID(), u -> dist < d.radius);
+			Vec3 toCentre = new Vec3(-dx / dist, 0, -dz / dist);
 			if (!Koizilla.unstoppable(e)) {
 				Vec3 v = e.getDeltaMovement();
-				double outward = -(v.x * back.x + v.z * back.z);
-				Vec3 push = back.scale(c.d("wallPush") * (0.5 + into) + Math.max(0, outward));
-				Motion.set(e, new Vec3(v.x * 0.5 + push.x, Math.min(v.y, 0.1) - 0.04, v.z * 0.5 + push.z));
+				if (in) {
+					// back in and down: nobody climbs the wall
+					double outward = -(v.x * toCentre.x + v.z * toCentre.z);
+					double deep = Math.min(1.0, (dist - inner) / thick);
+					Vec3 push = toCentre.scale(c.d("wallPush") * (0.5 + deep) + Math.max(0, outward));
+					Motion.set(e, new Vec3(v.x * 0.5 + push.x, Math.min(v.y, 0.0) - c.d("wallSink"), v.z * 0.5 + push.z));
+				} else {
+					// those outside are kept outside: the water carries them back down the slope
+					Vec3 push = toCentre.scale(-c.d("slopePush"));
+					Motion.set(e, new Vec3(v.x * 0.6 + push.x, Math.min(v.y, 0.05) - 0.02, v.z * 0.6 + push.z));
+				}
 			}
 			// a creature that was just hurt shrugs off the next half second of hits, so a tick's worth each tick would mostly
 			// be lost: the same damage is dealt in one piece every ten ticks
 			if ((age + e.getId()) % 10 == 0) {
 				BendingDamage.pierce(maker, e, Abilities.KOI_DOMAIN, BendingDamage.Kind.WATER, c.f("wallDamagePerTick") * 10);
 				BendingSounds.play(e, "koizilla.domain_burn", 1f);
-				Fx.send(d.level, "koizilla.domain_burn", e.position().add(0, e.getBbHeight() * 0.5, 0), back, 1f, 0);
+				Fx.send(d.level, "koizilla.domain_burn", e.position().add(0, e.getBbHeight() * 0.5, 0), toCentre.scale(in ? 1 : -1), 1f, 0);
 			}
 		}
 	}

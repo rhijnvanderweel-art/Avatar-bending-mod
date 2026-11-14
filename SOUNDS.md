@@ -608,4 +608,5 @@ and the subtitle strings). One line per sound event and per cue.
 | `koizilla.domain_burn` | Koizilla's Domain: the wall's water hurts someone in it | `water.v_bubbles` × 0.9, 0.8, +0; `fire.v_fizz` × 0.5, 0.8, +0 | implemented, not heard |
 | `koizilla.spikes_cast` | Koizilla: its hand sweeps out before the ice | `earth.v_smash_air` × 0.9, 0.5, +0; `water.v_frost_step` × 1, 0.5, +0 | implemented, not heard |
 | `koizilla.spikes` | Koizilla: massive spikes of ice burst out of the ground | `water.v_glass` × 1, 0.45, +0; `earth.v_smash_heavy` × 0.9, 0.6, +0; `water.v_crystal` × 1, 0.5, +2; `water.v_glass` × 1, 0.5, +5; `water.v_glass` × 1, 0.55, +9 | implemented, not heard |
+| `koizilla.spike_grow` | Koizilla: one crystal cluster of ice bursts out of the ground (decision 127) | `water.v_glass` × 0.9, 0.55, +0; `earth.v_basalt` × 0.8, 0.6, +0; `water.v_crystal` × 0.7, 0.7, +2 | implemented, not heard |
 | `koizilla.spike_hit` | Koizilla: someone is struck by a spike of ice | `water.v_glass` × 1, 0.7, +0; `npc.v_hit` × 0.8, 0.8, +0 | implemented, not heard |

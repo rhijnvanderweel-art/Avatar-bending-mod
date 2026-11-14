@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.v_glass",
+      "volume": 0.9,
+      "pitch": 0.55,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_basalt",
+      "volume": 0.8,
+      "pitch": 0.6,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_crystal",
+      "volume": 0.7,
+      "pitch": 0.7,
+      "pitch_jitter": 0.08,
+      "delay": 2
+    }
+  ]
+}

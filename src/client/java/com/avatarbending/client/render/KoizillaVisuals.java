@@ -58,12 +58,13 @@ public final class KoizillaVisuals {
 
 	private static final class Wall {
 		double x, y, z;
-		float radius, height, depth;
+		float radius, height, depth, slope;
 		/** Game time at which it rose, how long it lasts, when it began to fall (-1: standing), when it was last heard of. */
 		long born, closed = -1, heard;
 		int life;
 	}
 
+	private static final net.minecraft.util.RandomSource RANDOM = net.minecraft.util.RandomSource.create();
 	private static final List<Swim> SWIMS = new ArrayList<>();
 	private static final List<Flash> FLASHES = new ArrayList<>();
 	private static final List<Burst> BURSTS = new ArrayList<>();
@@ -111,6 +112,7 @@ public final class KoizillaVisuals {
 		w.radius = p.radius();
 		w.height = p.height();
 		w.depth = p.depth();
+		w.slope = p.slope();
 		w.born = now - p.age();
 		w.life = p.life();
 		w.closed = p.closing() < 0 ? -1 : now - p.closing();
@@ -310,7 +312,7 @@ public final class KoizillaVisuals {
 		if (WALLS.isEmpty()) return;
 		ConfigTree.Section c = BendingConfig.get().section("abilities.koizilla.domain");
 		float rise = Math.max(1f, c.f("riseTicks")), fall = Math.max(1f, c.f("fallTicks"));
-		int segments = Mth.clamp(c.i("segments"), 24, 720), bands = Mth.clamp(c.i("bands"), 2, 40);
+		int segments = Mth.clamp(c.i("segments"), 24, 720);
 		float opacity = c.f("alpha");
 		Iterator<Wall> it = WALLS.values().iterator();
 		while (it.hasNext()) {
@@ -318,10 +320,10 @@ public final class KoizillaVisuals {
 			float age = (float) (now - w.born);
 			float up = Mth.clamp(age / rise, 0f, 1f);
 			up = 1f - (1f - up) * (1f - up);
-			float alive = 1f;
+			float gone = 0f;
 			if (w.closed >= 0) {
-				alive = 1f - Mth.clamp((float) (now - w.closed) / fall, 0f, 1f);
-				if (alive <= 0f) {
+				gone = Mth.clamp((float) (now - w.closed) / fall, 0f, 1f);
+				if (gone >= 1f) {
 					it.remove();
 					continue;
 				}
@@ -330,57 +332,113 @@ public final class KoizillaVisuals {
 				it.remove();
 				continue;
 			}
-			float top = w.height * up * (0.25f + 0.75f * alive);
-			float fade = Math.min(1f, alive * 1.6f);
+			// rising, the water climbs and its slope spreads with it; falling, it slumps outwards and runs away
+			float height = w.height * up * (float) Math.pow(1f - gone, 1.4f);
+			float slope = w.slope * (0.35f + 0.65f * up) * (1f + 0.8f * gone);
+			float fade = Math.min(1f, (1f - gone) * 1.8f);
 			pose.pushPose();
 			pose.translate(w.x - cam.x, w.y - cam.y, w.z - cam.z);
 			float cx = (float) (cam.x - w.x), cz = (float) (cam.z - w.z);
 			float time = (float) now;
-			int glow = scale(0x4FA8FF, 0.5f * fade);
+			float[][] prof = profile(w, height, slope);
 			collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WATER),
-					(p, buffer) -> sheet(p, buffer, w, top, segments, bands, time, cx, cz, 0xCFEAFF, opacity * fade, false));
-			collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(WATER),
-					(p, buffer) -> sheet(p, buffer, w, top, segments, bands, time, cx, cz, glow, 1f, true));
+					(p, buffer) -> body(p, buffer, w, prof, segments, time, cx, cz, opacity * fade));
 			pose.popPose();
 		}
 	}
 
 	/**
-	 * The wall's sheet: {@code segments} columns round the ring, {@code bands} rows from its foot to its crest. The
-	 * columns go out from the farthest to the nearest as the camera sees them. {@code both}: each face twice, for a
-	 * render type that hides faces turned away.
+	 * The wall's cross-section, from the foot of its sheer inside up over its crest and down its slope to the ground and
+	 * a little below it: per point its distance from the middle, its height, its distance along the surface from the
+	 * crest, and which part it is (0 the inside, 1 the crest, 2 the slope).
 	 */
-	private static void sheet(PoseStack.Pose p, VertexConsumer buffer, Wall w, float top, int segments, int bands, float time, float cx, float cz,
-			int rgb, float alpha, boolean both) {
+	private static float[][] profile(Wall w, float height, float slope) {
+		float r = w.radius, cr = Math.max(2f, Math.min(height * 0.08f, 12f));
+		java.util.List<float[]> pts = new java.util.ArrayList<>();
+		pts.add(new float[] {r, -w.depth, 0f, 0f});
+		for (int i = 1; i <= 4; i++) pts.add(new float[] {r, -w.depth + (height - cr + w.depth) * i / 4f, 0f, 0f});
+		for (int i = 1; i <= 5; i++) {
+			double a = Math.PI - i * Math.PI / 2 / 5;
+			pts.add(new float[] {r + cr + (float) Math.cos(a) * cr, height - cr + (float) Math.sin(a) * cr, 0f, 1f});
+		}
+		int n = 12;
+		for (int i = 1; i <= n; i++) {
+			float f = i / (float) n;
+			pts.add(new float[] {r + cr + (slope - cr) * f, height * com.avatarbending.ability.koizilla.Domains.profile(f), 0f, 2f});
+		}
+		pts.add(new float[] {r + slope * 1.06f, -w.depth, 0f, 2f});
+		// distances along the surface, measured from the crest (the water runs away from it both ways)
+		int crestAt = 7;
+		float[][] out = pts.toArray(new float[0][]);
+		float acc = 0f;
+		for (int i = crestAt - 1; i >= 0; i--) {
+			acc += (float) Math.hypot(out[i + 1][0] - out[i][0], out[i + 1][1] - out[i][1]);
+			out[i][2] = acc;
+		}
+		acc = 0f;
+		for (int i = crestAt + 1; i < out.length; i++) {
+			acc += (float) Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]);
+			out[i][2] = acc;
+		}
+		return out;
+	}
+
+	/**
+	 * The wall: the cross-section swept round the ring in {@code segments} columns, the farthest drawn first. Its water
+	 * heaves and its crest is uneven and travels round; the inside is deep blue, the crest white with foam, the slope
+	 * paler as it thins towards the ground; the water runs away from the crest down both faces.
+	 */
+	private static void body(PoseStack.Pose p, VertexConsumer buffer, Wall w, float[][] prof, int segments, float time, float cx, float cz,
+			float alpha) {
 		long[] order = new long[segments];
+		float mid = w.radius + 0.3f * w.slope;
 		for (int s = 0; s < segments; s++) {
 			double a = (s + 0.5) * Math.PI * 2 / segments;
-			float dx = (float) Math.cos(a) * w.radius - cx, dz = (float) Math.sin(a) * w.radius - cz;
+			float dx = (float) Math.cos(a) * mid - cx, dz = (float) Math.sin(a) * mid - cz;
 			order[s] = (long) Float.floatToIntBits(dx * dx + dz * dz) << 32 | s;
 		}
 		java.util.Arrays.sort(order);
 		float around = (float) (Math.PI * 2 * w.radius);
+		int[] inside = {0x2B6FD8, 0x7FD6FF, 0x59BBF5};
 		for (int o = segments - 1; o >= 0; o--) {
 			int s = (int) (order[o] & 0xFFFFFFFFL);
-			for (int b = 0; b < bands; b++) {
-				for (int pass = 0; pass < (both ? 2 : 1); pass++) {
-					for (int k = 0; k < 4; k++) {
-						int q = pass == 0 ? k : 3 - k;
-						int si = s + (q == 1 || q == 2 ? 1 : 0), bi = b + (q >= 2 ? 1 : 0);
-						double a = si * Math.PI * 2 / segments;
-						float f = bi / (float) bands;
-						// the crest is uneven and travels round; the whole sheet heaves in and out
-						float crest = top * (1f + 0.07f * Mth.sin((float) a * 9f + time * 0.05f) + 0.04f * Mth.sin((float) a * 23f - time * 0.08f));
-						float y = -w.depth + (crest + w.depth) * f;
-						float r = w.radius + 1.6f * Mth.sin((float) a * 31f + f * 5f + time * 0.07f) + 0.9f * Mth.sin(f * 13f - time * 0.11f + (float) a * 7f);
-						// see-through at the crest, where it breaks into spray
-						float va = alpha * (f > 0.82f ? (1f - f) / 0.18f : 1f);
-						int color = (int) (255 * Mth.clamp(va, 0f, 1f)) << 24 | (rgb & 0xFFFFFF);
-						buffer.addVertex(p, (float) Math.cos(a) * r, y, (float) Math.sin(a) * r).setColor(color)
-								.setUv(si / (float) segments * around / 24f, -y / 24f + time * 0.012f).setOverlay(OverlayTexture.NO_OVERLAY)
-								.setLight(WindModels.FULL_BRIGHT).setNormal(p, (float) -Math.cos(a), 0f, (float) -Math.sin(a));
-					}
+			for (int i = 0; i < prof.length - 1; i++) {
+				for (int k = 0; k < 4; k++) {
+					int si = s + (k == 1 || k == 2 ? 1 : 0), pi = i + (k >= 2 ? 1 : 0);
+					double a = si * Math.PI * 2 / segments;
+					float[] q = prof[pi];
+					float fa = (float) a;
+					// uneven crest travelling round, a heaving surface
+					float lift = q[3] >= 1f ? (0.06f * Mth.sin(fa * 9f + time * 0.05f) + 0.035f * Mth.sin(fa * 23f - time * 0.08f)) * Math.max(0f, q[1]) : 0f;
+					float r = q[0] + 1.4f * Mth.sin(fa * 31f + q[2] * 0.05f + time * 0.07f) + 0.8f * Mth.sin(q[2] * 0.13f - time * 0.11f + fa * 7f);
+					float y = q[1] + lift;
+					int part = (int) q[3];
+					int rgb = inside[part];
+					float va = alpha * (part == 1 ? 1.05f : part == 2 ? 0.95f - 0.35f * Mth.clamp(q[2] / Math.max(1f, w.slope), 0f, 1f) : 1f);
+					int color = (int) (255 * Mth.clamp(va, 0f, 1f)) << 24 | rgb;
+					buffer.addVertex(p, (float) Math.cos(a) * r, y, (float) Math.sin(a) * r).setColor(color)
+							.setUv(si / (float) segments * around / 24f, q[2] / 24f - time * 0.02f).setOverlay(OverlayTexture.NO_OVERLAY)
+							.setLight(WindModels.FULL_BRIGHT).setNormal(p, 0f, 1f, 0f);
 				}
+			}
+		}
+	}
+
+	/** Spray thrown off a domain's crest near the camera (every client tick). */
+	public static void tick(ClientLevel level, Vec3 cam) {
+		if (WALLS.isEmpty()) return;
+		long now = level.getGameTime();
+		for (Wall w : WALLS.values()) {
+			if (w.closed >= 0 || now - w.born < 20) continue;
+			double dx = cam.x - w.x, dz = cam.z - w.z;
+			double a0 = Math.atan2(dz, dx);
+			for (int k = 0; k < 6; k++) {
+				double a = a0 + (RANDOM.nextDouble() - 0.5) * 0.9;
+				double x = w.x + Math.cos(a) * (w.radius + RANDOM.nextDouble() * 6), z = w.z + Math.sin(a) * (w.radius + RANDOM.nextDouble() * 6);
+				double y = w.y + w.height * 0.97;
+				if ((x - cam.x) * (x - cam.x) + (z - cam.z) * (z - cam.z) > 160 * 160) continue;
+				level.addParticle(com.avatarbending.registry.ModParticles.SPRAY, x, y, z, Math.cos(a) * 0.4, 0.15 + RANDOM.nextDouble() * 0.3,
+						Math.sin(a) * 0.4);
 			}
 		}
 	}

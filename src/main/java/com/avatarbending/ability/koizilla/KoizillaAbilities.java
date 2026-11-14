@@ -35,5 +35,6 @@ public final class KoizillaAbilities {
 	public static void tick(MinecraftServer server) {
 		Koizilla.tick(server);
 		Domains.tick(server);
+		IceSpikes.tick(server);
 	}
 }

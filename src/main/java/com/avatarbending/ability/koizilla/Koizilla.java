@@ -300,6 +300,7 @@ public final class Koizilla {
 		if (f == null) return;
 		AbilityRunner.endAll(new PlayerBender(p), EndReason.INTERRUPTED);
 		Domains.closeOf(p.getUUID());
+		IceSpikes.endOf(p.getUUID());
 		hold(p, false);
 		KoizillaEntity body = f.body;
 		if (body != null) {
@@ -347,6 +348,7 @@ public final class Koizilla {
 		for (Form f : new ArrayList<>(FORMS.values())) end(f.player, false);
 		FORMS.clear();
 		Domains.clear();
+		IceSpikes.clear();
 	}
 
 	// ------------------------------------------------------------------ helpers for the moves

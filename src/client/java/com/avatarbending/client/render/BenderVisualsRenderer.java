@@ -68,6 +68,7 @@ public final class BenderVisualsRenderer {
 			DaggerVisuals.clear();
 			GliderVisuals.clear();
 			KoizillaVisuals.clear();
+			KoizillaRenderer.clear();
 			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);

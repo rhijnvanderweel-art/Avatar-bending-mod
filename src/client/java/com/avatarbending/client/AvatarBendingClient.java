@@ -208,7 +208,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientBridge.install(new ClientBridge() {
 			@Override
 			public void effectTick(BendingEffectEntity entity) {
-				if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
+				if (entity instanceof com.avatarbending.entity.KoizillaEntity || entity instanceof com.avatarbending.entity.KoiChunk) {
+					com.avatarbending.client.fx.KoizillaClientFx.effectTick(entity);
+				} else if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
 				else if (entity instanceof EarthBoulder || entity instanceof DustCloud) EarthClientFx.effectTick(entity);
 				else if (entity instanceof WaterSpout || entity instanceof WaterWave || entity instanceof IceSpike || entity instanceof WaterBlob) {
 					WaterClientFx.effectTick(entity);

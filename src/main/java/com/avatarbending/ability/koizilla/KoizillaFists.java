@@ -227,7 +227,7 @@ final class KoizillaFists extends ActiveAbility {
 		dent(level, aim, dir, c.d("punchDentRadius"), c.f("punchHardness"), c.i("punchDebris"));
 		BendingSounds.play(level, aim, "koizilla.punch_hit", 2.6f);
 		Cinematics.shake(level, aim, r * 10, 0.55f, 10);
-		Koizilla.far(level, "koizilla.punch_hit", aim, dir, (float) r, 0);
+		Koizilla.far(level, "koizilla.punch_hit", aim, dir, (float) r, groundAt(level, aim, dir));
 		fired(hit);
 	}
 
@@ -247,8 +247,18 @@ final class KoizillaFists extends ActiveAbility {
 		}
 		BendingSounds.play(level, aim, "koizilla.smash_hit", 3.2f);
 		Cinematics.shake(level, aim, r * 8, 1f, 24);
-		Koizilla.far(level, "koizilla.smash_hit", aim, facing, (float) r, 0);
+		Koizilla.far(level, "koizilla.smash_hit", aim, facing, (float) r, groundAt(level, aim, new Vec3(0, -1, 0)));
 		fired(hit);
+	}
+
+	/** The block a blow struck (its state id; 0: air), so the clients throw rubble of it. */
+	private static int groundAt(ServerLevel level, Vec3 at, Vec3 dir) {
+		for (double k = 0.3; k <= 2.5; k += 0.7) {
+			BlockPos p = BlockPos.containing(at.add(dir.scale(k)));
+			net.minecraft.world.level.block.state.BlockState s = level.getBlockState(p);
+			if (!s.isAir()) return net.minecraft.world.level.block.Block.getId(s);
+		}
+		return 0;
 	}
 
 	/**

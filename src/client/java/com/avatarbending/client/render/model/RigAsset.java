@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.zip.GZIPInputStream;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -16,14 +17,17 @@ import net.minecraft.resources.Identifier;
 import com.avatarbending.AvatarBending;
 
 /**
- * A rigged mesh modelled in Blender (decision 126): one mesh, a skeleton, and for every vertex the one or two bones
- * that carry it, written by {@code tools/blender/build_koizilla.py} as an {@code .abr} file under
- * {@code assets/avatarbending/models/rig/}. Unlike a {@link MeshAsset} it has no frames: the game poses the bones
- * itself and {@link #skin} moves the vertices with them. Markers are named points that ride on a bone (the eyes, the
- * palms). Loaded once on first use; a file that cannot be read is reported once and {@link #get} returns null.
+ * A rigged mesh modelled in Blender (decisions 126, 127): one mesh, a skeleton, and for every vertex up to four bones
+ * that carry it, written by {@code tools/blender/build_koizilla.py} as a gzipped {@code .abr} file ("ABR2") under
+ * {@code assets/avatarbending/models/rig/}. Unlike a {@link MeshAsset} it has no frames: the game poses the bones itself
+ * and {@link #skin} moves the vertices with them. Markers are named points that ride on a bone (the eyes, the palms).
+ * The triangles come in named groups (the opaque body, the part of it that shines, the translucent skirt and skin over
+ * the chest), each drawn its own way. Loaded once on first use; a file that cannot be read is reported once and
+ * {@link #get} returns null.
  */
 public final class RigAsset {
 	private static final Map<Identifier, RigAsset> CACHE = new HashMap<>();
+	private static final int[] NONE = new int[0];
 
 	public final int bones;
 	public final String[] boneNames;
@@ -38,17 +42,18 @@ public final class RigAsset {
 	public final float[] pos, nrm;
 	public final float[] u, v;
 	public final int[] color;
-	public final int[] bone0, bone1;
-	/** The first bone's share of each vertex (the second has the rest). */
+	/** Four bones per vertex and their weights (summing to 1), the heaviest first. */
+	public final int[] bone;
 	public final float[] weight;
 	/** How much the surface ripples at each vertex (0..1). */
 	public final float[] flow;
-	public final int[] tris;
+	/** Triangles by group name: 3 vertex indices each. */
+	public final Map<String, int[]> groups = new HashMap<>();
 
 	private RigAsset(DataInputStream in) throws IOException {
 		byte[] magic = new byte[4];
 		in.readFully(magic);
-		if (magic[0] != 'A' || magic[1] != 'B' || magic[2] != 'R' || magic[3] != '1') throw new IOException("not an ABR1 rig");
+		if (magic[0] != 'A' || magic[1] != 'B' || magic[2] != 'R' || magic[3] != '2') throw new IOException("not an ABR2 rig");
 		bones = in.readInt();
 		if (bones < 1 || bones > 255) throw new IOException("bad bone count");
 		boneNames = new String[bones];
@@ -72,16 +77,14 @@ public final class RigAsset {
 			for (int c = 0; c < 3; c++) markerPos[i * 3 + c] = in.readFloat();
 		}
 		vertices = in.readInt();
-		int triangles = in.readInt();
-		if (vertices < 3 || vertices > 65535 || triangles < 1) throw new IOException("bad mesh header");
+		if (vertices < 3 || vertices > 1_000_000) throw new IOException("bad vertex count");
 		pos = new float[vertices * 3];
 		nrm = new float[vertices * 3];
 		u = new float[vertices];
 		v = new float[vertices];
 		color = new int[vertices];
-		bone0 = new int[vertices];
-		bone1 = new int[vertices];
-		weight = new float[vertices];
+		bone = new int[vertices * 4];
+		weight = new float[vertices * 4];
 		flow = new float[vertices];
 		for (int i = 0; i < vertices; i++) {
 			for (int c = 0; c < 3; c++) pos[i * 3 + c] = in.readFloat();
@@ -89,16 +92,24 @@ public final class RigAsset {
 			u[i] = in.readFloat();
 			v[i] = in.readFloat();
 			color[i] = in.readInt();
-			bone0[i] = in.readUnsignedByte();
-			bone1[i] = in.readUnsignedByte();
-			weight[i] = in.readUnsignedByte() / 255f;
+			for (int k = 0; k < 4; k++) {
+				bone[i * 4 + k] = in.readUnsignedByte();
+				if (bone[i * 4 + k] >= bones) throw new IOException("vertex on no bone");
+			}
+			for (int k = 0; k < 4; k++) weight[i * 4 + k] = in.readUnsignedByte() / 255f;
 			flow[i] = in.readUnsignedByte() / 255f;
-			if (bone0[i] >= bones || bone1[i] >= bones) throw new IOException("vertex on no bone");
 		}
-		tris = new int[triangles * 3];
-		for (int i = 0; i < tris.length; i++) {
-			tris[i] = in.readUnsignedShort();
-			if (tris[i] >= vertices) throw new IOException("triangle index out of range");
+		int count = in.readInt();
+		for (int g = 0; g < count; g++) {
+			String name = in.readUTF();
+			int n = in.readInt();
+			if (n < 0 || n % 3 != 0 || n > 6_000_000) throw new IOException("bad group " + name);
+			int[] tris = new int[n];
+			for (int i = 0; i < n; i++) {
+				tris[i] = in.readInt();
+				if (tris[i] < 0 || tris[i] >= vertices) throw new IOException("triangle index out of range");
+			}
+			groups.put(name, tris);
 		}
 	}
 
@@ -107,12 +118,17 @@ public final class RigAsset {
 		if (CACHE.containsKey(id)) return CACHE.get(id);
 		RigAsset rig = null;
 		try (InputStream in = Minecraft.getInstance().getResourceManager().open(id)) {
-			rig = new RigAsset(new DataInputStream(new BufferedInputStream(in)));
+			rig = new RigAsset(new DataInputStream(new BufferedInputStream(new GZIPInputStream(in))));
 		} catch (IOException | RuntimeException e) {
 			AvatarBending.LOGGER.warn("Could not read the rig {}: {}", id, e.toString());
 		}
 		CACHE.put(id, rig);
 		return rig;
+	}
+
+	/** Triangles of a group (3 indices each), empty if the rig has no such group. */
+	public int[] group(String name) {
+		return groups.getOrDefault(name, NONE);
 	}
 
 	public int bone(String name) {
@@ -129,6 +145,16 @@ public final class RigAsset {
 		return -1;
 	}
 
+	/** A bone's resting head as a vector. */
+	public Vector3f headOf(int bone) {
+		return new Vector3f(head[bone * 3], head[bone * 3 + 1], head[bone * 3 + 2]);
+	}
+
+	/** A marker's resting place as a vector. */
+	public Vector3f markerRest(int index) {
+		return new Vector3f(markerPos[index * 3], markerPos[index * 3 + 1], markerPos[index * 3 + 2]);
+	}
+
 	/**
 	 * Moves every vertex with its bones. {@code world} holds each bone's matrix in the pose (where its head is and how
 	 * it is turned); the results go into {@code outPos} and {@code outNrm} (3 per vertex).
@@ -136,30 +162,28 @@ public final class RigAsset {
 	public void skin(Matrix4f[] world, float[] outPos, float[] outNrm) {
 		Matrix4f[] sk = new Matrix4f[bones];
 		for (int b = 0; b < bones; b++) sk[b] = new Matrix4f(world[b]).translate(-head[b * 3], -head[b * 3 + 1], -head[b * 3 + 2]);
-		Vector3f a = new Vector3f(), c = new Vector3f();
+		Vector3f a = new Vector3f(), c = new Vector3f(), na = new Vector3f(), nc = new Vector3f();
 		for (int i = 0; i < vertices; i++) {
-			int k = i * 3;
-			float w = weight[i];
-			Matrix4f m0 = sk[bone0[i]];
-			m0.transformPosition(pos[k], pos[k + 1], pos[k + 2], a);
-			if (w < 0.999f) {
-				Matrix4f m1 = sk[bone1[i]];
-				m1.transformPosition(pos[k], pos[k + 1], pos[k + 2], c);
-				a.lerp(c, 1f - w);
+			int k = i * 3, q = i * 4;
+			a.zero();
+			na.zero();
+			for (int j = 0; j < 4; j++) {
+				float w = weight[q + j];
+				if (w <= 0f) continue;
+				Matrix4f m = sk[bone[q + j]];
+				m.transformPosition(pos[k], pos[k + 1], pos[k + 2], c);
+				m.transformDirection(nrm[k], nrm[k + 1], nrm[k + 2], nc);
+				a.fma(w, c);
+				na.fma(w, nc);
 			}
 			outPos[k] = a.x;
 			outPos[k + 1] = a.y;
 			outPos[k + 2] = a.z;
-			m0.transformDirection(nrm[k], nrm[k + 1], nrm[k + 2], a);
-			if (w < 0.999f) {
-				sk[bone1[i]].transformDirection(nrm[k], nrm[k + 1], nrm[k + 2], c);
-				a.lerp(c, 1f - w);
-			}
-			float n = a.length();
-			if (n > 1e-6f) a.div(n);
-			outNrm[k] = a.x;
-			outNrm[k + 1] = a.y;
-			outNrm[k + 2] = a.z;
+			float n = na.length();
+			if (n > 1e-6f) na.div(n);
+			outNrm[k] = na.x;
+			outNrm[k + 1] = na.y;
+			outNrm[k + 2] = na.z;
 		}
 	}
 

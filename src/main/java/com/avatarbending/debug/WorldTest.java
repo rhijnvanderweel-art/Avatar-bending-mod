@@ -138,7 +138,10 @@ final class WorldTest {
 			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_SPIKES.id())) {
 				problems.add("koizilla: the ice spikes did not start (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_SPIKES) + ")");
 			}
-			for (int k = 0; k < 40; k++) com.avatarbending.ability.AbilityRunner.tick(server);
+			for (int k = 0; k < 40; k++) {
+				com.avatarbending.ability.AbilityRunner.tick(server);
+				com.avatarbending.ability.koizilla.IceSpikes.tick(server);
+			}
 			if (com.avatarbending.world.TempBlocks.count() <= tempBefore) {
 				problems.add("koizilla: the ice spikes placed no blocks (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_SPIKES) + ")");
 			}

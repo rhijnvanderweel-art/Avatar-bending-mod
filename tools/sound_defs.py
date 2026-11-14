@@ -778,6 +778,8 @@ CUES: list[Cue] = [
     Cue("koizilla.spikes", "Koizilla: massive spikes of ice burst out of the ground",
         [Layer("water.v_glass", 1.0, 0.45, 0.05), Layer("earth.v_smash_heavy", 0.9, 0.6, 0.05), Layer("water.v_crystal", 1.0, 0.5, 0.05, 2),
          Layer("water.v_glass", 1.0, 0.5, 0.05, 5), Layer("water.v_glass", 1.0, 0.55, 0.05, 9)]),
+    Cue("koizilla.spike_grow", "Koizilla: one crystal cluster of ice bursts out of the ground (decision 127)",
+        [Layer("water.v_glass", 0.9, 0.55, 0.08), Layer("earth.v_basalt", 0.8, 0.6, 0.08), Layer("water.v_crystal", 0.7, 0.7, 0.08, 2)]),
     Cue("koizilla.spike_hit", "Koizilla: someone is struck by a spike of ice", [Layer("water.v_glass", 1.0, 0.7, 0.08), Layer("npc.v_hit", 0.8, 0.8, 0.05)]),
 ]
 
