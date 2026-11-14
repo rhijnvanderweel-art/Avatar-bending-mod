@@ -44,10 +44,15 @@ through it. Now:
   `SoftGlow.haze` stopped every soft glow in the mod darkening;
 - animations with anticipation, follow-through and springs (`KoizillaPoser`); fist trails, rings, cracks, rubble;
 - Glacier Spikes every half second (`IceSpikes` owns the ice: crystal clusters); the domain a sloped body of water
-  (`Domains.profile`, shared by server and client); 1.2 blocks a tick on land.
-The last code commit is `dc7323d` (CI run #353 passed: build, smoke test, world test, gameplay test). The jar:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43633508950/artifacts/14129400268
-Nothing of round 19 has been seen in a client yet.
+  (`Domains.profile`, shared by server and client); 1.2 blocks a tick on land;
+- blows land on their tick (cross-fades, not easing every frame), it crouches into its column to reach the ground, the
+  rider and a held creature follow the drawn pose on clients, smashes are aimed where the fists reach the ground, and
+  the camera stands 86 blocks back and 38 above the eyes (the crosshair just over its crest);
+- two new ways to see the client side without the game: `tools/koizilla_frames/run.sh` (the real poser, offline,
+  rendered in Blender) and the CI's `shots` job (`[shots]` in a commit message: real in-game screenshots, see below).
+The last code commit is `f7b225e` (CI run #363 passed: build, smoke test, world test with a smash, gameplay test). The
+jar: https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43648475373/artifacts/14135355942
+Round 19 has been seen only in the shots job's software-rendered screenshots, not yet by the owner (sounds unheard).
 Round 18 (decision 126, NOTES.md §4.28): **the Koizilla, "the base"**: a 100-block giant of water a player becomes
 with La, ridden in its chest (`KoizillaEntity`, the pose solved by `KoizillaRig`), hit through six `KoiBody` pieces
 found by `LevelMixin`; La's transformation, the far camera, waves round the hotbar; four moves (fists with grab and
