@@ -1,5 +1,24 @@
-src net.minecraft.client.PreferredGraphicsApi
-javapg net.minecraft.client.Options [Gg]raphics|[Aa]pi|preferred
-grep renderpearl/backend/opengl/Gl[A-Z][a-z]*\.class
-grep main/GameConfig|main/Main\.class
-javapg net.minecraft.client.main.GameConfig\$DisplayData .
+javapg net.minecraft.world.entity.EntityType is|Holder
+javapg net.minecraft.core.Registry wrapAsHolder
+fjavap net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
+fjavap net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AllowDamage
+javapg net.minecraft.server.level.ServerPlayer teleport|changeDimension
+javap net.minecraft.world.level.portal.TeleportTransition
+javapg net.minecraft.world.entity.Entity checkBelowWorld|onBelowWorld|teleportTo|fallDistance|resetFallDistance
+javapg net.minecraft.world.entity.LivingEntity eat|finishUsingItem|completeUsingItem
+javapg net.minecraft.client.player.LocalPlayer respawn
+javapg net.minecraft.world.entity.player.Input .
+lsres data/minecraft/worldgen/noise_settings
+res data/minecraft/worldgen/noise_settings/end.json
+res data/minecraft/dimension_type/the_nether.json
+lsres data/minecraft/worldgen/density_function
+res data/minecraft/worldgen/world_preset/normal.json
+javapg net.minecraft.world.level.levelgen.feature.Feature place|FeaturePlaceContext
+javap net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
+javapg net.minecraft.world.entity.Entity isCurrentlyGlowing|setGlowingTag|getTeamColor
+fjavap net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents
+javapg net.minecraft.world.item.ItemStack getComponents|get\(|has\(
+javap net.minecraft.world.item.component.ItemContainerContents
+javap net.minecraft.world.item.component.BundleContents
+javapg net.minecraft.world.item.component.CustomData of|copyTag|contains
+javapg net.minecraft.world.inventory.AbstractContainerMenu getCarried|slots
