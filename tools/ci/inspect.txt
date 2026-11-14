@@ -1,12 +1,10 @@
-version
-fgrep gametest
-ls com/mojang/blaze3d
-grep [Vv]ulkan
-grep blaze3d/opengl/GlDevice
-fjavap net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
-fjavap net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
-fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
-fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
-fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestClientLevelContext
-fjavap net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
-fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions
+ls com/mojang/renderpearl/backend
+grep renderpearl/backend/[a-z]*/[A-Z][a-z]*Backend.class
+fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection
+fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions
+fjavap net.fabricmc.fabric.api.client.gametest.v1.TestInput
+fjavap net.fabricmc.fabric.impl.client.gametest.TestSystemProperties
+javapg net.minecraft.client.Options CameraType|cameraType
+javapg net.minecraft.client.gui.screens.worldselection.WorldCreationUiState set|WorldType
+grep renderpearl/.*Config
+grep client/renderer/backend|GraphicsBackend|BackendSelect|PreferredGraphics
