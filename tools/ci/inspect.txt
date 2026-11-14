@@ -1,10 +1,12 @@
-javapg net.minecraft.client.renderer.rendertype.RenderTypes entity|eyes|energy|breeze|solid|cutout|translucent|emissive
-src net.minecraft.client.renderer.rendertype.RenderTypes
-grep RenderPipelines
-src net.minecraft.client.renderer.RenderPipelines
-res assets/minecraft/shaders/core/entity.vsh
-res assets/minecraft/shaders/core/entity.fsh
-res assets/minecraft/shaders/include/light.glsl
-javapg com.mojang.blaze3d.platform.Lighting .
-javapg net.minecraft.client.renderer.SubmitNodeCollector .
-javapg net.minecraft.client.renderer.OrderedSubmitNodeCollector .
+version
+fgrep gametest
+ls com/mojang/blaze3d
+grep [Vv]ulkan
+grep blaze3d/opengl/GlDevice
+fjavap net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
+fjavap net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+fjavap net.fabricmc.fabric.api.client.gametest.v1.context.TestClientLevelContext
+fjavap net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
+fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions
