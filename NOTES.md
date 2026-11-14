@@ -1101,6 +1101,13 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 - **The rider and a held creature follow the drawn pose** on clients: the renderer calls `KoizillaEntity.posed(core,
   palmR)` every frame and `positionRider` uses it on the client side (stale after 4 ticks: then the server's seat).
   The server keeps the resting seat; `KoizillaClient.camera` focuses on the body's resting seat, not on the rider.
+- **Screenshots from a real client** (decision 127): `[shots]` in a commit message runs the build workflow's `shots`
+  job: `-PclientShots` adds Loom's game-test source set (`src/gametest`, mod `avatarbending-shots`) and
+  `runClientGameTest` runs `KoizillaShots` (a `FabricClientGameTest`: a flat test world, `Koizilla.becomeNow`, moves
+  started with `AbilityRunner.handleInput` on the server, views set with `Options.setCameraType` and the player's
+  pitch, `takeScreenshot`). The job runs it under Xvfb with `SDL_VIDEO_FORCE_EGL=1` (26.3's SDL3 window finds no GLX
+  visual there) and Mesa's llvmpipe; lavapipe is installed for the Vulkan fallback. Pictures go into the log as base64
+  between `SHOT-BEGIN`/`SHOT-END` (`tools/ci/extract_shots.py`). Keep the view distance at 8 or more there.
 - **Checking animations without the game**: `tools/koizilla_frames/run.sh <work dir> [<blender venv>/bin/python]`
   compiles `RigAsset`, `KoizillaRig`, `KoizillaPoser` and the config classes from `src/` with small stand-ins for
   `Mth`, `LivingEntity`, `Minecraft`, `Identifier` and `KoizillaEntity` (`tools/koizilla_frames/stubs`; keep the

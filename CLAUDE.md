@@ -165,6 +165,14 @@ builds run on **GitHub Actions**:
 
   Plain curl of the log URL is blocked by the proxy. Fix every failure at its root cause. Never disable or skip a
   test.
+- **In-game screenshots** (decision 127): a commit whose message contains `[shots]` also runs the build workflow's
+  `shots` job: a real client runs `src/gametest` (`KoizillaShots`, a Fabric client game test, compiled only with
+  `-PclientShots`) under Xvfb with Mesa's software rendering and takes screenshots (a few minutes). 26.3 opens its window
+  with SDL3: under Xvfb only EGL works (`SDL_VIDEO_FORCE_EGL=1`); it tries OpenGL, then Vulkan (lavapipe), and if both
+  fail it waits on an error box for ever (the job's watchdog stops it). The pictures are printed into the job's log as
+  base64 (artifacts cannot be downloaded here): `get_job_logs` (it returns only the last 5,000 lines, saved to a file),
+  `tools/ci/unfold_log.py`, then `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
+  Change what is shown in `KoizillaShots` (a view distance under 8 puts the giant in fog).
 - **Download link** for the owner: `actions_list` with method `list_workflow_run_artifacts` (run id) gives the
   artifact id. The link is `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts/<artifact id>`.
 

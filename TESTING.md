@@ -1021,7 +1021,7 @@ Setup as in round 18: `/element @s water`, `/bending creative koizilla @s`, near
 - [ ] **Solid**: from behind (the normal third-person view) and from every side, no clouds, sky or sea show through the giant's body.
 - [ ] **The glow**: at night its eyes, markings, whiskers, crest edges and claws shine and pulse slowly; a light-blue glow runs round its outline; ripples of light run down its body; the ground round its feet and hands is lit. In daylight it is a bright blue giant, not washed out.
 - [ ] **Other glows in the mod** (Fire Daggers, Phoenix Dive, a beam clash): their soft light brightens what is behind it; there is no dark haze round them any more.
-- [ ] **Camera**: the third-person view is about 80 blocks behind the giant and the giant is never in the fog at view distance 8 or more.
+- [ ] **Camera**: the third-person view is about 80 blocks behind the giant and high above it: you look over its head at what is in front of it. At view distance 6 the camera comes closer and the giant is not lost in the fog.
 - [ ] **Walking** (WASD on land): about twice as fast as before; it heaves with each stride, leans forward, swings its arms; turning, it banks; stopping, it rocks back. Its whiskers swing back when it sets off and swing on when it stops.
 - [ ] **Swimming** (walk into deep sea): it swims with a breaststroke; nothing of it shows under the water.
 - [ ] **Punch**: a wind-up (the trunk turns away, the fist is cocked by the shoulder), a fast blow, a moment held on the impact, a glowing trail of water behind the fist; a ring of force races over the ground, cracks open, rubble of the struck block flies.

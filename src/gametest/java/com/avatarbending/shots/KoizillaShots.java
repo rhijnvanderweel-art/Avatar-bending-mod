@@ -28,17 +28,19 @@ import com.avatarbending.config.BendingConfig;
  */
 public class KoizillaShots implements FabricClientGameTest {
 	private static final int WIDTH = 854, HEIGHT = 480;
+	/** Ticks to wait for the chunks to be drawn: in software that takes minutes, not the minute the test allows. */
+	private static final int CHUNKS = 12000;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		// far enough that the giant, 80 blocks off, is not in the fog (every frame is drawn in software, so no further)
-		context.runOnClient(mc -> mc.options.renderDistance().set(10));
+		// far enough that the giant, 70 blocks off, is not in the fog (every frame is drawn in software, so no further)
+		context.runOnClient(mc -> mc.options.renderDistance().set(8));
 		step("making the world");
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			step("world made");
 			TestServerConnection link = world.getConnection();
 			TestServerContext server = world.getServer();
-			link.waitForChunksRender();
+			link.waitForChunksRender(CHUNKS);
 			server.runCommand("time set 18000");
 			server.runCommand("weather clear");
 			server.runOnServer(s -> {
@@ -57,7 +59,7 @@ public class KoizillaShots implements FabricClientGameTest {
 			step("the giant stands");
 
 			view(context, CameraType.THIRD_PERSON_BACK, 12f);
-			link.waitForChunksRender();
+			link.waitForChunksRender(CHUNKS);
 			context.waitTicks(10);
 			shot(context, "01-night-behind");
 			view(context, CameraType.THIRD_PERSON_FRONT, 8f);

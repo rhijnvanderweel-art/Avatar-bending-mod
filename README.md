@@ -159,7 +159,7 @@ Each Avatar State has power for three moves (pips above the medallion); once it 
 
 The merge of a bender and La, the ocean spirit: a giant of glowing water a hundred blocks tall, with a koi's face (a dark mask round slanted white eyes, a diamond on its forehead, white whiskers hanging like a moustache), a crest of spikes, spotted skin, long dripping arms and clawed hands. For now it is given by command (`/bending creative koizilla @s`); whoever has it sees waves lapping round their ability bar.
 
-Press **`B`** (with an element, under the open sky): La swims twice round you, climbs and dives into your head, a burst of light swells, and out of it the giant rises with you floating in the swirl of light in its chest. It glows: its eyes and markings shine, light runs round its outline and ripples down its body, and it lights the ground round it. The view switches to third person, behind it (F5 still gives first person). **Sneak three times quickly** to end the form.
+Press **`B`** (with an element, under the open sky): La swims twice round you, climbs and dives into your head, a burst of light swells, and out of it the giant rises with you floating in the swirl of light in its chest. It glows: its eyes and markings shine, light runs round its outline and ripples down its body, and it lights the ground round it. The view switches to third person, behind it and high enough to see over its head (F5 still gives first person). **Sneak three times quickly** to end the form.
 
 As the Koizilla you take only 30 percent of every hit, have about 100 hearts and heal slowly, and nothing can freeze, hold, bloodbend or push you; but you have no items (no eating either) and none of your own bending. It can be hit anywhere on its body. Slots 1-4 are its moves:
 
