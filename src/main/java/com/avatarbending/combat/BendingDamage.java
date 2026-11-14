@@ -119,7 +119,8 @@ public final class BendingDamage {
 		if (target instanceof net.minecraft.world.entity.player.Player || target instanceof Benders.BenderProvider
 				|| target instanceof com.avatarbending.npc.BenderNpc) return 1f;
 		com.avatarbending.config.ConfigTree.Section c = com.avatarbending.config.BendingConfig.get().section("combat.mobs");
-		float m = target.getType().is(BIG_GAME) ? c.f("bigGameMultiplier") : c.f("damageMultiplier");
+		float m = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target.getType()).is(BIG_GAME)
+				? c.f("bigGameMultiplier") : c.f("damageMultiplier");
 		float over = target.getMaxHealth() - c.f("healthFrom");
 		if (over > 0) m *= 1f + Math.min(c.f("healthBonusMax"), over / Math.max(1f, c.f("healthPer")));
 		return m;
