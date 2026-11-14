@@ -319,11 +319,13 @@
   0.08
  ],
  "koizilla.cameraDistance": [
-  130.0
+  130.0,
+  80.0
  ],
  "koizilla.cameraHeight": [
   12.0,
-  18.0
+  18.0,
+  46.0
  ],
  "koizilla.walkSpeed": [
   0.55
