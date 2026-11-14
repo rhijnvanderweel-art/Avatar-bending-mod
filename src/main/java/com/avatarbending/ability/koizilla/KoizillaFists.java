@@ -6,6 +6,7 @@ import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -164,6 +165,27 @@ final class KoizillaFists extends ActiveAbility {
 		return hit.getType() == HitResult.Type.MISS ? end : hit.getLocation();
 	}
 
+	/**
+	 * Where a smash lands (decision 127): on the ground the player looks at, brought between {@code smashNear} and
+	 * {@code smashFar} body heights out from the giant's axis, where its fists can reach the ground. Looking at the ground
+	 * further out than the fists reach used to aim the blow at a point in the air.
+	 */
+	private Vec3 smashPoint(ConfigTree.Section c) {
+		LivingEntity e = entity();
+		double h = body.fullHeight();
+		Vec3 axis = body.position();
+		Vec3 looked = lookPoint(reach() * 3.0);
+		Vec3 flat = new Vec3(looked.x - axis.x, 0, looked.z - axis.z);
+		double d = flat.length();
+		Vec3 dir = d < 1e-3 ? lookFlat() : flat.scale(1.0 / d);
+		Vec3 spot = axis.add(dir.scale(Mth.clamp(d, c.d("smashNear") * h, c.d("smashFar") * h)));
+		// down from the height of the chest to the ground there (or the foot of the body if there is none in reach)
+		Vec3 top = new Vec3(spot.x, Math.max(axis.y, looked.y + 1.0), spot.z);
+		HitResult down = level().clip(new ClipContext(top, new Vec3(spot.x, body.baseY(1f) - h * 0.3, spot.z), ClipContext.Block.COLLIDER,
+				ClipContext.Fluid.ANY, e));
+		return down.getType() == HitResult.Type.MISS ? new Vec3(spot.x, body.baseY(1f), spot.z) : down.getLocation();
+	}
+
 	/** The creature under the crosshair that the giant may strike or grab, or null. */
 	private LivingEntity lookedAt(double range, double degrees, boolean grab) {
 		LivingEntity me = entity();
@@ -179,7 +201,7 @@ final class KoizillaFists extends ActiveAbility {
 		LivingEntity me = entity();
 		facing = lookFlat();
 		if (me.getXRot() >= c.f("smashPitch")) {
-			aim = lookPoint(reach());
+			aim = smashPoint(c);
 			arm = KoizillaEntity.BOTH;
 			begin(KoizillaEntity.SMASH, c.i("smashHitTick"), c.i("smashTicks"));
 			BendingSounds.play(me, "koizilla.swing", 1.6f);

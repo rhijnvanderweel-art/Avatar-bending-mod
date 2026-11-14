@@ -17,11 +17,17 @@ import com.avatarbending.client.render.model.RigAsset;
  * shoulder to wrist as a two-bone reach (the elbow lies on the circle the two lengths allow, on the pole's side), which
  * is what lets the giant put a fist on any point it is told to. Every resting place is read from the rig file.
  *
+ * <p>The giant can also crouch into its own water (decision 127): the column it stands on, carried by the root, is
+ * squashed down and the hips come down with it, the two meeting exactly at the hips. A reach that bowing alone cannot
+ * make (the ground right before it) is made with a crouch.
+ *
  * <p>Model space: y up, z forward, +x the giant's left, 3 units tall.
  */
 public final class KoizillaRig {
 	/** From the wrist to the middle of the palm. */
 	public static final float PALM = 0.16f;
+	/** How far the trunk can bow, and how far the giant can sink into its column, to reach something. */
+	private static final float MAX_BOW = (float) Math.toRadians(64.0), MAX_CROUCH = 0.42f;
 	private static final Vector3f REST_POLE = new Vector3f(0f, 0f, -1f);
 
 	private KoizillaRig() {
@@ -72,7 +78,7 @@ public final class KoizillaRig {
 
 	/** Everything that can be posed. Angles in radians. */
 	public static final class Pose {
-		public float sink, bow, twist, side, headYaw, headPitch, headRoll, jaw, crestX, crestZ;
+		public float sink, crouch, bow, twist, side, headYaw, headPitch, headRoll, jaw, crestX, crestZ;
 		/** Each whisker's three joints: [side 0 = left, 1 = right][joint][0 = x, 1 = z]. */
 		public final float[][][] whisker = new float[2][3][2];
 		public final Arm left = new Arm().rest(1), right = new Arm().rest(-1);
@@ -83,6 +89,7 @@ public final class KoizillaRig {
 
 		public Pose set(Pose o) {
 			sink = o.sink;
+			crouch = o.crouch;
 			bow = o.bow;
 			twist = o.twist;
 			side = o.side;
@@ -108,6 +115,7 @@ public final class KoizillaRig {
 			if (t <= 0f) return this;
 			if (t >= 1f) return set(o);
 			sink += (o.sink - sink) * t;
+			crouch += (o.crouch - crouch) * t;
 			bow += (o.bow - bow) * t;
 			twist += (o.twist - twist) * t;
 			side += (o.side - side) * t;
@@ -154,10 +162,18 @@ public final class KoizillaRig {
 		return new Matrix4f().translation(place).mul(new Matrix4f(turn));
 	}
 
-	/** The trunk's chain (root, hips, belly, chest) for a pose; the rest of {@code ms} is left alone. */
-	private static void trunk(RigAsset rig, Matrix4f[] ms, float sink, float bow, float twist, float side) {
-		ms[rig.bone("root")] = new Matrix4f().translation(0f, -sink, 0f);
-		child(rig, ms, rig.bone("hips"), new Matrix4f().rotationX(bow * 0.5f).rotateZ(side * 0.3f));
+	/**
+	 * The trunk's chain (root, hips, belly, chest) for a pose; the rest of {@code ms} is left alone. A crouch squashes the
+	 * root's column (its head is the foot of the body) and lowers the hips by as much, so both meet at the hips.
+	 */
+	private static void trunk(RigAsset rig, Matrix4f[] ms, float sink, float crouch, float bow, float twist, float side) {
+		int root = rig.bone("root"), hips = rig.bone("hips");
+		float ox = rig.head[hips * 3] - rig.head[root * 3], oy = rig.head[hips * 3 + 1] - rig.head[root * 3 + 1],
+				oz = rig.head[hips * 3 + 2] - rig.head[root * 3 + 2];
+		float squash = oy > 0.05f ? Math.max(0.3f, 1f - Math.max(0f, crouch) / oy) : 1f;
+		Matrix4f foot = new Matrix4f().translation(rig.head[root * 3], rig.head[root * 3 + 1] - sink, rig.head[root * 3 + 2]);
+		ms[root] = new Matrix4f(foot).scale(1f, squash, 1f);
+		ms[hips] = new Matrix4f(foot).translate(ox, oy * squash, oz).mul(new Matrix4f().rotationX(bow * 0.5f).rotateZ(side * 0.3f));
 		child(rig, ms, rig.bone("belly"), new Matrix4f().rotationY(twist * 0.4f).rotateX(bow * 0.3f));
 		child(rig, ms, rig.bone("chest"), new Matrix4f().rotationY(twist * 0.6f).rotateX(bow * 0.2f).rotateZ(side));
 	}
@@ -166,7 +182,7 @@ public final class KoizillaRig {
 	public static Matrix4f[] solve(RigAsset rig, Pose pose) {
 		Matrix4f[] ms = new Matrix4f[rig.bones];
 		for (int i = 0; i < ms.length; i++) ms[i] = new Matrix4f();
-		trunk(rig, ms, pose.sink, pose.bow, pose.twist, pose.side);
+		trunk(rig, ms, pose.sink, pose.crouch, pose.bow, pose.twist, pose.side);
 		child(rig, ms, rig.bone("neck"), new Matrix4f().rotationY(pose.headYaw * 0.35f).rotateX(-pose.bow * 0.45f + pose.headPitch * 0.35f));
 		child(rig, ms, rig.bone("head"), new Matrix4f().rotationY(pose.headYaw * 0.65f).rotateX(pose.headPitch * 0.65f).rotateZ(pose.headRoll));
 		child(rig, ms, rig.bone("jaw"), new Matrix4f().rotationX(pose.jaw));
@@ -218,10 +234,10 @@ public final class KoizillaRig {
 		return ms;
 	}
 
-	/** Where the shoulder on side {@code s} is with the trunk bowed and twisted this far. */
-	public static Vector3f shoulder(RigAsset rig, float bow, float twist, int s) {
+	/** Where the shoulder on side {@code s} is with the trunk bowed, twisted and crouched this far. */
+	public static Vector3f shoulder(RigAsset rig, float bow, float twist, float crouch, int s) {
 		Matrix4f[] ms = new Matrix4f[rig.bones];
-		trunk(rig, ms, 0f, bow, twist, 0f);
+		trunk(rig, ms, 0f, crouch, bow, twist, 0f);
 		int chest = rig.bone("chest");
 		return ms[chest].transformPosition(rig.headOf(rig.bone(s > 0 ? "upper_l" : "upper_r")).sub(rig.headOf(chest)));
 	}
@@ -234,20 +250,25 @@ public final class KoizillaRig {
 
 	/**
 	 * Poses the arm on side {@code s} so that its palm lies on {@code target}, striking along {@code strike} (null: along
-	 * the arm): the trunk bows and turns as far as the reach needs, {@code extraTwist} more. Only the trunk and that arm
-	 * of {@code pose} are changed.
+	 * the arm): the trunk bows and turns as far as the reach needs, {@code extraTwist} more, and if bowing is not enough
+	 * the giant crouches into its column as little as it can. Only the trunk and that arm of {@code pose} are changed.
 	 */
 	public static void reach(RigAsset rig, Pose pose, Vector3f target, int s, Vector3f strike, float curl, float extraTwist) {
 		float twist = Math.max(-0.7f, Math.min(0.7f, (float) Math.atan2(target.x, Math.max(0.2f, target.z)) * 0.7f)) + extraTwist;
-		float bow = 0f;
-		Vector3f shoulder = shoulder(rig, 0f, twist, s);
+		float bow = 0f, crouch = 0f;
+		Vector3f shoulder = shoulder(rig, 0f, twist, 0f, s);
 		float max = reachLength(rig) - 0.06f;
-		for (int i = 0; i <= 32; i++) {
-			bow = (float) Math.toRadians(64.0) * i / 32f;
-			shoulder = shoulder(rig, bow, twist, s);
-			if (shoulder.distance(target) <= max) break;
+		search:
+		for (int c = 0; c <= 14; c++) {
+			crouch = MAX_CROUCH * c / 14f;
+			for (int i = 0; i <= 32; i++) {
+				bow = MAX_BOW * i / 32f;
+				shoulder = shoulder(rig, bow, twist, crouch, s);
+				if (shoulder.distance(target) <= max) break search;
+			}
 		}
 		pose.bow = bow;
+		pose.crouch = crouch;
 		pose.twist = twist;
 		Vector3f hand = strike == null ? new Vector3f(target).sub(shoulder) : new Vector3f(strike);
 		if (hand.lengthSquared() < 1e-12f) hand.set(0f, 0f, 1f);

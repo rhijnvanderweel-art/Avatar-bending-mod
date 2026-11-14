@@ -1025,7 +1025,8 @@ Setup as in round 18: `/element @s water`, `/bending creative koizilla @s`, near
 - [ ] **Walking** (WASD on land): about twice as fast as before; it heaves with each stride, leans forward, swings its arms; turning, it banks; stopping, it rocks back. Its whiskers swing back when it sets off and swing on when it stops.
 - [ ] **Swimming** (walk into deep sea): it swims with a breaststroke; nothing of it shows under the water.
 - [ ] **Punch**: a wind-up (the trunk turns away, the fist is cocked by the shoulder), a fast blow, a moment held on the impact, a glowing trail of water behind the fist; a ring of force races over the ground, cracks open, rubble of the struck block flies.
-- [ ] **Smash** (look down and click): both arms go up as it rears back, slam down, the body bounces off the ground; two craters, cracks, rings of force, dust rolling out.
+- [ ] **Smash** (look down and click): both arms go up as it rears back, slam down, the body bounces off the ground; two craters, cracks, rings of force, dust rolling out. The fists really reach the ground (it sinks into its column of water to get there) and land in the two craters, on the same moment as the crash. Look at ground far away (shallowly downwards): the smash still lands on the ground, about 48 blocks out at most.
+- [ ] **You stay in the chest**: F5 to the front view, then smash, grab low and swim: you stay in the swirl of its chest the whole time; the normal view behind it does not lurch with the blow.
 - [ ] **Grab and throw**: the hand opens, closes and lifts; the lump crumbles and drips while held; the throw winds up, whips and follows through across the body; the lump trails debris and water; where it lands: crater, ring of force, cracks, dust. A grabbed cow is held in a swirling bubble of water.
 - [ ] **Koizilla's Domain** (slot 3): the walls rise as a thick body of water: a sheer wall on the inside with a white foaming crest, a long slope down outwards to the ground; spray blows off the crest. Swim up the inner wall: you are hurt and pushed back in and down. Walk into the slope from outside: you are hurt and washed back down it. After 45 seconds it slumps outwards and is gone.
 - [ ] **Glacier Spikes** (slot 4): hold or tap the key: a new cast every half second, each rising beside the last. A line of frost races through the ground to the spot, then crystal clusters burst out (six-sided spikes with smaller crystals round their feet, blue ice inside, packed ice outside, snow round them), with shards, mist, cracks and a ring of frost. A mob hit is hurt, thrown and slowed. Cast it 40 times quickly: older ice crumbles early; when everything has crumbled nothing is left (no ice, no snow, no water).
@@ -1036,7 +1037,8 @@ Setup as in round 18: `/element @s water`, `/bending creative koizilla @s`, near
 - [ ] B watches A from the front: B sees the same new model, solid, with A visible in the swirl in its chest, and the same glow.
 - [ ] B sees A's fist trails, rings of force, cracks and rubble; the domain's slope and crest; the frost lines and crystal clusters.
 - [ ] B stands on the domain's slope (outside): B is washed back down it. B inside: B cannot climb out.
-- [ ] B is grabbed: B sees the bubble of water round themselves.
+- [ ] B is grabbed: B sees the bubble of water round themselves, and is carried with the hand when A winds up to throw.
+- [ ] B watches A smash from the side: A stays in the giant's chest as it bows, and its fists reach the ground.
 
 **Animation review**
 

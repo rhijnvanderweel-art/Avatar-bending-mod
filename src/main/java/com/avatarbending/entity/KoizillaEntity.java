@@ -292,22 +292,39 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 		return getPassengers().size() < 2 && !ending();
 	}
 
-	/** The rider floats in the chest; a held creature lies in the palm. */
+	/**
+	 * The rider floats in the chest; a held creature lies in the palm. The server keeps them where the body rests; a client
+	 * follows the pose it last drew ({@link #posed}), so the rider stays in the hollow of the chest when the giant bows
+	 * deep into a blow and a held creature goes with the hand that winds up to throw it (decision 127).
+	 */
 	@Override
 	protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+		boolean posed = level().isClientSide() && tickCount - posedAt <= 4;
 		if (passenger == master()) {
 			Vec3 seat = riderSeat();
+			if (posed) seat = seat.add(world(posedCore.x, posedCore.y, posedCore.z).subtract(world(0f, CHEST, RIDER_Z)));
 			move.accept(passenger, seat.x, seat.y, seat.z);
 			return;
 		}
-		Vec3 at = holdPoint();
+		Vec3 at = posed && hold() == HOLD_ENTITY ? world(posedPalm.x, posedPalm.y + 0.04f, posedPalm.z) : holdPoint();
 		move.accept(passenger, at.x, at.y, at.z);
+	}
+
+	/** Client side: the renderer tells the body where the pose it drew put the hollow of its chest and its right palm. */
+	public void posed(Vector3fc core, Vector3fc palm) {
+		posedCore.set(core);
+		posedPalm.set(palm);
+		posedAt = tickCount;
 	}
 
 	@Override
 	public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
 		return passenger == master() ? riderSeat() : holdPoint();
 	}
+
+	/** Client side: where the last pose drawn put the chest's hollow and the right palm (model space), and when. */
+	private final Vector3f posedCore = new Vector3f(0f, CHEST, RIDER_Z), posedPalm = new Vector3f();
+	private int posedAt = Integer.MIN_VALUE / 2;
 
 	/** Where its rider's feet are: in the hollow of the chest, in front of the body's axis. */
 	public Vec3 riderSeat() {

@@ -94,7 +94,11 @@ public final class KoizillaClient {
 		ConfigTree.Section c = BendingConfig.get().section("koizilla");
 		float grow = body.grow(pt);
 		double distance = Mth.lerp(grow, 6.0, c.d("cameraDistance")), height = Mth.lerp(grow, 1.0, c.d("cameraHeight"));
-		Vec3 focus = player.getEyePosition(pt).add(0, height, 0);
+		// round the body's resting seat, not the rider: the rider follows the pose (decision 127), and the view should not
+		// lurch twenty blocks with every bow
+		double yaw = Math.toRadians(Mth.rotLerp(pt, body.yRotO, body.getYRot())), off = KoizillaEntity.RIDER_Z * body.scale(pt);
+		Vec3 focus = new Vec3(Mth.lerp(pt, body.xo, body.getX()) - Math.sin(yaw) * off, Mth.lerp(pt, body.yo, body.getY()) - 0.9 + player.getEyeHeight() + height,
+				Mth.lerp(pt, body.zo, body.getZ()) + Math.cos(yaw) * off);
 		Vec3 want = focus.subtract(look.scale(distance));
 		HitResult hit = mc.level.clip(new ClipContext(focus, want, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
 		if (hit.getType() == HitResult.Type.MISS) return want;

@@ -1190,6 +1190,10 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **Swimming:** it pulls itself through the water with a breaststroke.
   - **Every blow:** a wind-up, a fast drive, a moment held on the impact (trembling with it), follow-through and recovery. The smash bounces off the ground, the throw follows through across the body, and in the domain the arms strain and shake as the walls rise.
   - **Reactions:** it flinches when hit, its head follows your view with a little lag, and its whiskers and crest swing and sway with its movements.
+- **Blows land on the tick they hit.** The fists used to arrive about two ticks after the damage, the craters and the sound (every pose was smoothed from frame to frame, which lags a fast blow). Now only changes that would jump are blended: a new move, taking or letting go of something, going into or out of the water.
+- **It reaches the ground.** A smash or a grab at the ground before it used to stop about ten blocks above it. When bowing is not enough, it now sinks into its own column of water (the column squashes, its hips come down) until its fists reach.
+- **A smash lands where you look at the ground**, between 18 and 48 blocks out from its middle, where its fists reach. Looking at ground further out than its fists reach used to aim the blow at a point in the air.
+- **You stay in its chest.** When it bowed deep into a blow you were left hanging where its chest had been, up to 24 blocks away (or inside its back). Now you go with its chest on every player's screen, and a creature in its hand goes with the hand. The camera behind it stays steady.
 - **Faster on land:** 1.2 blocks a tick (was 0.55), and it gathers speed quicker.
 - **The third-person camera is closer** (80 blocks behind instead of 130), so the giant is never in the fog at an ordinary view distance.
 - **Fists of the Ocean:**
@@ -1208,11 +1212,13 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **Crystal clusters:** they burst out instead of cones. Each has a six-sided main crystal turned its own way, with three smaller crystals round its foot.
   - **Materials:** blue ice at the heart, packed ice round it, and neither melts. The ground round them is frosted with snow.
   - **Hits:** whoever is hit is slowed too. Ice shards, cold mist, cracks and a frost ring burst out with each cluster.
+  - **The gesture:** the hand sweeps low towards the spot, then rips upwards beside the body (it used to come up across its face).
   - **Block limit:** all the standing ice together is kept under 14,000 blocks; past that, the oldest casts crumble early.
 
 **Animations** (implemented, not visually verified; the model and the poses checked in Blender's renders: `tools/blender/previews/koizilla.jpg`)
 
 - The giant's motions are all code (`client/render/KoizillaPoser`): standing, walking, swimming, holding, punch, smash, grab, throw, the raised arms and push of Ocean's Wrath, the domain, the spikes. Secondary motion (whiskers, crest, flinch, head lag) runs on springs per giant on each client.
+- **Checked outside the game:** the game's own animation code was run outside Minecraft (`tools/koizilla_frames`) through every move at the real timings, and 24 moments were rendered, from each wind-up to the tick each blow lands. The punch, the grab and the smash now put the fist within two blocks of their target on that tick. This is what found the late fists, the smashes stopping above the ground and the rider left behind. The colours, glow and lighting in the game are still unseen.
 - Damage, sound and broken ground still land on the tick the fist arrives (the server's `*HitTick` numbers).
 
 **Sounds** (implemented, not heard)

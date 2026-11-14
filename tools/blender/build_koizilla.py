@@ -710,7 +710,7 @@ def write_abr(path, V, N, UV, COL, BONEI, WTS, FLOW, groups):
         out += utf(name) + struct.pack(">i", len(tris) * 3)
         out += np.asarray(tris, dtype=">i4").ravel().tobytes()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(bytes(out), 9))
+    path.write_bytes(gzip.compress(bytes(out), 9, mtime=0))  # no time stamp: a rebuild gives the same bytes
     print(f"{path.name}: {len(BONES)} bones, {len(MARKERS)} markers, {len(V)} vertices, "
           + ", ".join(f"{n} {len(t)}" for n, t in groups) + f" triangles, {path.stat().st_size // 1024} KB")
 
@@ -788,20 +788,24 @@ def default_arm(s: int) -> dict:
 
 
 def solve(pose: dict | None = None) -> list:
-    """The matrix of every bone for a pose: sink, bow, twist, side (the trunk), head_yaw, head_pitch, head_roll, jaw,
+    """The matrix of every bone for a pose: sink, crouch, bow, twist, side (the trunk), head_yaw, head_pitch, head_roll, jaw,
     crest_x, crest_z, the whiskers' bends (barbel_l / barbel_r: three (x, z) angles), and per arm (+1 left, -1 right)
     the wrist's target, the elbow's pole, the hand's direction, where its back faces, the fingers' and thumb's curl."""
     pose = pose or {}
     g = lambda k, d=0.0: pose.get(k, d)  # noqa: E731
     bow, twist, side = g("bow"), g("twist"), g("side")
     ms = [None] * len(BONES)
-    ms[B["root"]] = mat(np.eye(3), np.array([0.0, -g("sink"), 0.0]))
+    # a crouch squashes the root's column and lowers the hips as far, so both meet at the hips (decision 127)
+    off = HEAD["hips"] - HEAD["root"]
+    squash = max(0.3, 1.0 - max(0.0, g("crouch")) / off[1]) if off[1] > 0.05 else 1.0
+    foot = mat(np.eye(3), HEAD["root"] - np.array([0.0, g("sink"), 0.0]))
+    ms[B["root"]] = foot @ np.diag([1.0, squash, 1.0, 1.0])
 
     def child(name, rot):
         parent = BONES[B[name]][1]
         ms[B[name]] = ms[parent] @ mat(rot, HEAD[name] - HEAD[BONES[parent][0]])
 
-    child("hips", rot_x(bow * 0.5) @ rot_z(side * 0.3))
+    ms[B["hips"]] = foot @ mat(rot_x(bow * 0.5) @ rot_z(side * 0.3), off * np.array([1.0, squash, 1.0]))
     child("belly", rot_y(twist * 0.4) @ rot_x(bow * 0.3))
     child("chest", rot_y(twist * 0.6) @ rot_x(bow * 0.2) @ rot_z(side))
     child("neck", rot_y(g("head_yaw") * 0.35) @ rot_x(-bow * 0.45 + g("head_pitch") * 0.35))
@@ -853,11 +857,17 @@ def reach_pose(target, s: int, strike=None, pose=None) -> dict:
     pose = dict(pose or {})
     sd = "l" if s > 0 else "r"
     shoulder = None
-    for bow in np.linspace(0.0, math.radians(64), 33):
-        pose["bow"] = float(bow)
-        pose["twist"] = float(np.clip(math.atan2(target[0], max(0.2, target[2])) * 0.7, -0.7, 0.7))
-        shoulder = (solve(pose)[B["chest"]] @ np.append(HEAD["upper_" + sd] - HEAD["chest"], 1.0))[:3]
-        if np.linalg.norm(target - shoulder) <= ks.L_UPPER + ks.L_FORE + ks.PALM - 0.06:
+    pose["twist"] = float(np.clip(math.atan2(target[0], max(0.2, target[2])) * 0.7, -0.7, 0.7))
+    # bow first; if bowing is not enough, crouch into the column as little as possible (as KoizillaRig.reach)
+    done = False
+    for crouch in np.linspace(0.0, 0.42, 15):
+        for bow in np.linspace(0.0, math.radians(64), 33):
+            pose["bow"], pose["crouch"] = float(bow), float(crouch)
+            shoulder = (solve(pose)[B["chest"]] @ np.append(HEAD["upper_" + sd] - HEAD["chest"], 1.0))[:3]
+            if np.linalg.norm(target - shoulder) <= ks.L_UPPER + ks.L_FORE + ks.PALM - 0.06:
+                done = True
+                break
+        if done:
             break
     hand = unit(target - shoulder) if strike is None else unit(strike)
     pose["arm_" + sd] = {"target": target - hand * ks.PALM, "pole": np.array([s * 1.0, 0.3, -0.6]), "hand": hand,
@@ -977,7 +987,8 @@ def build() -> None:
     smash = reach_pose(np.array([0.48, 0.0, 1.5]), 1, np.array([0.0, -1.0, 0.3]))
     other = reach_pose(np.array([-0.48, 0.0, 1.5]), -1, np.array([0.0, -1.0, 0.3]))
     smash["arm_r"] = other["arm_r"]
-    smash.update({"twist": 0.0, "jaw": 0.55, "head_pitch": 0.2})
+    smash.update({"twist": 0.0, "jaw": 0.55, "head_pitch": 0.2, "bow": max(smash["bow"], other["bow"]) + 0.06,
+                  "crouch": max(smash["crouch"], other["crouch"])})
     punch = reach_pose(np.array([-0.35, 1.75, 1.75]), -1, np.array([0.0, 0.0, 1.0]), {"jaw": 0.35})
     punch["arm_l"] = {"target": np.array([0.55, 1.75, 0.55]), "pole": np.array([1.0, -0.3, -0.8]), "hand": np.array([0.0, 0.6, 1.0]),
                       "back": np.array([1.0, 0.3, 0.0]), "curl": 1.5, "thumb": 1.2}

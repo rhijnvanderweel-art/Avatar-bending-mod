@@ -1080,7 +1080,7 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   spots, the water column, fins, drips, mouth, chest swirl, claws, whiskers) and `face_marks` (the mask, the eyes, the
   diamond, the nose stripe, the lips, the moustache lines), in model space; colours are the constants at the top.
   Markers: eye_l/r, core, palm_l/r, fist_l/r, thumb_dir_l/r (the thumb's rest direction, used by the solver), mouth,
-  crown, chest_front.
+  crown, chest_front. The rig is gzipped without a time stamp, so a rebuild that changes nothing gives the same bytes.
 - **ABR2** (`client/render/model/RigAsset`): gzipped; bones, markers, vertices with four bones and weights, then
   named triangle groups: `body` (opaque: body, hands, whiskers; atlas UVs into `koizilla/body.png`), `glow` (the
   part of `body` the glow map lights), `skirt` (the waves at its foot; UVs into the water texture), `membrane` (the
@@ -1092,9 +1092,21 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   striking palms in model space, the camera's position in model space in `State.cam` (for the rim and the shimmer).
   `koizilla.glowDistance` and `koizilla.shimmer` limit the extra passes.
 - **Animations** (`KoizillaPoser`): `base` (standing, walking, swimming, holding), one function per action, then
-  `look`, `flinch`, `secondary` (springs: whiskers `wsk`, crest), then easing from the last frame (`Anim.last`). Spring
-  constants are per tick. `KoizillaRig` reads every rest position from the rig (no copies of the numbers in Java):
-  keep `solve` in step with the build script's `solve`.
+  `look`, `flinch`, `secondary` (springs: whiskers `wsk`, crest), then a cross-fade from the last frame (`Anim.from`,
+  `FADE` ticks) only when the action, its start, the hold or swimming changed. Do not ease every frame: that made the
+  fists arrive two ticks after the server's hit. Spring constants are per tick. `KoizillaRig` reads every rest position
+  from the rig (no copies of the numbers in Java): keep `solve` and `reach` in step with the build script's `solve` and
+  `reach_pose`. `Pose.crouch` squashes the root's column and lowers the hips as far (`trunk`); `reach` bows first (up
+  to 64°), then crouches as little as it can (up to 0.42).
+- **The rider and a held creature follow the drawn pose** on clients: the renderer calls `KoizillaEntity.posed(core,
+  palmR)` every frame and `positionRider` uses it on the client side (stale after 4 ticks: then the server's seat).
+  The server keeps the resting seat; `KoizillaClient.camera` focuses on the body's resting seat, not on the rider.
+- **Checking animations without the game**: `tools/koizilla_frames/run.sh <work dir> [<blender venv>/bin/python]`
+  compiles `RigAsset`, `KoizillaRig`, `KoizillaPoser` and the config classes from `src/` with small stand-ins for
+  `Mth`, `LivingEntity`, `Minecraft`, `Identifier` and `KoizillaEntity` (`tools/koizilla_frames/stubs`; keep the
+  entity's constants in step), drives every action at the config's timings (`PoseFrames.java`: add a moment with
+  `runTo(age)` + `snap(label, view)`), prints how far each palm is from the target and renders a contact sheet. It
+  needs only a JDK (joml and gson are downloaded) and, for the pictures, the Blender venv.
 - **`SoftGlow`**: `eyes` alpha-blends in 26.3; `haze` turns a colour's brightness into alpha. Pass bright colours
   scaled down (as before) and it reads as fainter light, never as darkness.
 - **Glacier Spikes**: `KoizillaIceSpikes` (the cast, ends at `castTicks`) and `IceSpikes` (the ice: `Cast`s of
@@ -2289,7 +2301,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 
 #### `abilities.koizilla`
 
-- `fists`: cooldown=0; staminaCost=0.0; staminaPerSecond=0.0; reach=0.78; aimDegrees=4.0; fistRadius=7.0; punchHitTick=7; punchTicks=15; punchDamage=28.0; punchKnockback=3.0; punchDentRadius=6.0; punchHardness=50.0; punchDebris=26; smashPitch=38.0; smashHitTick=12; smashTicks=26; smashDamage=36.0; smashRadius=18.0; smashKnockback=2.4; smashLift=1.3; smashCraterRadius=8.0; smashCraterDepth=0.55; smashHardness=50.0; smashFissures=5; smashWaveScale=1.6; smashWaveTicks=12; smashWaveStrip=3; smashWaveFarHardness=0.6; grabHoldTicks=7; grabDegrees=6.0; grabTakeTick=11; grabTicks=22; holdMaxTicks=300; chunkRadius=6.0; chunkHardness=50.0; chunkMinBlocks=12; throwRange=260.0; throwReleaseTick=8; throwTicks=18; chunkSpeed=3.2; chunkGravity=0.035; chunkDamage=42.0; chunkBlastRadius=11.0; chunkKnockback=2.6; chunkCraterScale=0.75; chunkCraterDepth=0.5; chunkFissures=4; chunkDebris=30; throwSpeed=3.0; throwDamage=30.0; throwFlightTicks=100; throwCraterRadius=3.5
+- `fists`: cooldown=0; staminaCost=0.0; staminaPerSecond=0.0; reach=0.78; aimDegrees=4.0; fistRadius=7.0; punchHitTick=7; punchTicks=15; punchDamage=28.0; punchKnockback=3.0; punchDentRadius=6.0; punchHardness=50.0; punchDebris=26; smashPitch=38.0; smashNear=0.18; smashFar=0.48; smashHitTick=12; smashTicks=26; smashDamage=36.0; smashRadius=18.0; smashKnockback=2.4; smashLift=1.3; smashCraterRadius=8.0; smashCraterDepth=0.55; smashHardness=50.0; smashFissures=5; smashWaveScale=1.6; smashWaveTicks=12; smashWaveStrip=3; smashWaveFarHardness=0.6; grabHoldTicks=7; grabDegrees=6.0; grabTakeTick=11; grabTicks=22; holdMaxTicks=300; chunkRadius=6.0; chunkHardness=50.0; chunkMinBlocks=12; throwRange=260.0; throwReleaseTick=8; throwTicks=18; chunkSpeed=3.2; chunkGravity=0.035; chunkDamage=42.0; chunkBlastRadius=11.0; chunkKnockback=2.6; chunkCraterScale=0.75; chunkCraterDepth=0.5; chunkFissures=4; chunkDebris=30; throwSpeed=3.0; throwDamage=30.0; throwFlightTicks=100; throwCraterRadius=3.5
 - `oceans_wrath`: cooldown=900; staminaCost=0.0; callTicks=30; releaseTicks=24
 - `domain`: cooldown=1200; staminaCost=0.0; cutsceneTicks=110; castTicks=40; holdTicks=50; riseTicks=60; fallTicks=50; radius=200.0; height=150.0; depth=40.0; durationTicks=900; wallThickness=8.0; wallDamagePerTick=1.0; wallPush=0.9; syncRadius=500.0; segments=160; alpha=0.72; slopeWidth=210.0; wallSink=0.08; slopePush=0.7
 - `ice_spikes`: cooldown=10; staminaCost=0.0; range=140.0; castTicks=9; count=5; stagger=2; spread=15.0; minLength=20.0; maxLength=36.0; baseRadius=3.4; maxTilt=58.0; growTicks=8; damage=34.0; hitRadius=2.5; knockback=2.2; lift=1.2; lingerTicks=150; crumbleTicks=14; satellites=3; satelliteDamage=0.6; frostRadius=2.2; frostChance=0.65; frostLineStep=6.0; frostLineTicks=5; maxBlocks=14000; slowTicks=50
@@ -2390,6 +2402,8 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/gen_structures.py`: Builds the structure templates (.nbt) and their worldgen JSON from code. The world structures are `avatarbending:parts` structures (worldgen/structure/<name>.json): each is laid out as several template PARTS (structure/<name>/<part>.nbt) that the game place...
 - `tools/gen_textures.py`: Generates every placeholder texture of the mod and records it in tools/manifest_textures.json. Run from the repository root: python3 tools/gen_textures.py Every output is original placeholder pixel art (nothing copied from the show or other mods), except th...
 - `tools/item_textures.py`: Item art (all original pixel art, placeholders): the waterskin (empty and full), the wind staff's flat icon and the texture of its 3D in-hand model, the three scrolls, and the waterskin as worn on the body (equipment layer). Called from tools/gen_textures.p...
+- `tools/koizilla_frames/render_frames.py`: Renders the frames the game's own poser made (PoseFrames.java, run by run.sh) with the build script's preview materials, onto a ground, with the action's target (red) and the rider (yellow), into one contact sheet. Run with the Blender venv's python: render...
+- `tools/koizilla_frames/run.sh`: Runs the Koizilla's real animation code (KoizillaPoser, KoizillaRig and RigAsset from src/client) outside the game, through every action, and renders the frames with Blender (decision 127). Gradle cannot run here, so this is the one way to see the animations b
 - `tools/lang_base.py`: English texts of the mod (everything except sound subtitles, which tools/sound_defs.py adds). Run tools/gen_lang.py to write src/main/resources/assets/avatarbending/lang/en_us.json.
 - `tools/nbt.py`: A tiny NBT writer (big endian, gzip) for structure templates. Values are Python types wrapped where the NBT type is not obvious: dict = compound, str = string, Int/Byte/Double/...
 - `tools/npc_skins.py`: NPC skins (player skin layout, 64x64, both layers) and their spawn eggs (16x16). All original pixel art.

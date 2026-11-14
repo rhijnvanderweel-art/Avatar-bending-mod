@@ -132,6 +132,22 @@ final class WorldTest {
 			if (body.action() != com.avatarbending.entity.KoizillaEntity.PUNCH) problems.add("koizilla: a click did not start a punch");
 			for (int k = 0; k < 20; k++) com.avatarbending.ability.AbilityRunner.tick(server);
 
+			// looking down, a click smashes the ground where the fists reach it: between smashNear and smashFar body heights out
+			p.setXRot(70f);
+			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.LEFT_PRESS, false, 0, false);
+			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.LEFT_RELEASE, false, 0, false);
+			if (body.action() != com.avatarbending.entity.KoizillaEntity.SMASH) {
+				problems.add("koizilla: a click looking down did not start a smash");
+			} else {
+				org.joml.Vector3fc aim = body.target();
+				double out = Math.sqrt(aim.x() * aim.x() + aim.z() * aim.z()), h = body.fullHeight();
+				com.avatarbending.config.ConfigTree.Section f = com.avatarbending.config.BendingConfig.get().section("abilities.koizilla.fists");
+				if (out < f.d("smashNear") * h - 1 || out > f.d("smashFar") * h + 1) {
+					problems.add("koizilla: the smash was aimed " + Math.round(out) + " blocks out, not where its fists reach the ground");
+				}
+			}
+			for (int k = 0; k < 30; k++) com.avatarbending.ability.AbilityRunner.tick(server);
+
 			// slot 4: spikes of ice, made of temporary blocks
 			p.setXRot(60f);
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 3, false);

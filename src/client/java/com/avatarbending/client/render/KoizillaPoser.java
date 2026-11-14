@@ -31,8 +31,10 @@ import com.avatarbending.entity.KoizillaEntity;
  *
  * <p>Round 19 (decision 127) added secondary motion, kept per giant on each client: its whiskers and crest are springs
  * that hang under their own weight, swing back when the giant surges forward and sway after a turn of the head; the
- * head follows its rider's eyes with a little lag; a hit makes it flinch; and the final pose is eased from frame to
- * frame, so nothing ever snaps from one action to the next.
+ * head follows its rider's eyes with a little lag; a hit makes it flinch. Every motion is continuous by itself; a
+ * change that is not (a new action, something taken into the hand or let go, going into or out of the water) is
+ * cross-faded from the pose last drawn over {@link #FADE} ticks. (Easing every frame instead made the fists arrive two
+ * ticks after the blow had landed.)
  */
 public final class KoizillaPoser {
 	/** What one giant was doing in the last frame this client drew it. */
@@ -47,11 +49,15 @@ public final class KoizillaPoser {
 		float flinch;
 		int hurtSeen;
 		float flinchSide = 1f;
-		Pose last;
+		Pose last, from;
+		float fade;
+		int key = -1, start;
 	}
 
 	private static final Map<Integer, Anim> ANIMS = new HashMap<>();
 	private static final float DEG = (float) (Math.PI / 180.0);
+	/** Ticks a change of action, of what the hand holds or of walking and swimming is cross-faded over. */
+	private static final float FADE = 4f;
 
 	private KoizillaPoser() {
 	}
@@ -81,14 +87,25 @@ public final class KoizillaPoser {
 		Pose base = base(k, an, time);
 		Pose out = new Pose().set(base);
 		int action = k.action();
-		if (action != KoizillaEntity.IDLE) act(rig, k, action, k.actionAge(pt), base, out, time);
+		float age = action == KoizillaEntity.IDLE ? 0f : k.actionAge(pt);
+		if (action != KoizillaEntity.IDLE) act(rig, k, action, age, base, out, time);
 		look(k, an, out, dt, pt);
 		flinch(k, an, out, dt);
 		secondary(an, out, dt, time);
-		// eased from frame to frame (a time constant well under a tick), so a change of action never snaps
-		if (an.last != null && dt > 0f) {
-			float follow = 1f - (float) Math.exp(-dt * 1.6f);
-			out = new Pose().set(an.last).lerp(out, follow);
+		// a change that jumps is cross-faded from the pose last drawn
+		int key = action * 8 + k.hold() * 2 + (k.swimming() ? 1 : 0);
+		int start = action == KoizillaEntity.IDLE ? 0 : Math.round(time - age);
+		if (an.last != null && (key != an.key || start != an.start)) {
+			an.from = new Pose().set(an.last);
+			an.fade = 0f;
+		}
+		an.key = key;
+		an.start = start;
+		if (an.from != null) {
+			an.fade += dt;
+			float w = smooth(an.fade / FADE);
+			if (w >= 1f) an.from = null;
+			else out = new Pose().set(an.from).lerp(out, w);
 		}
 		an.last = new Pose().set(out);
 		return out;
@@ -300,10 +317,13 @@ public final class KoizillaPoser {
 		for (int s = 1; s >= -1; s -= 2) up.arm(s).set(s * 0.42f, 3.15f, 0.30f, s, -0.4f, -0.6f, 0f, 1f, 0.2f, 0f, 0f, -1f, 1.6f);
 		Pose down = new Pose().set(base);
 		Vector3f strike = new Vector3f(0f, -1f, 0.25f);
-		KoizillaRig.reach(rig, down, new Vector3f(t).add(-0.24f, 0f, 0f), -1, strike, 1.6f, 0f);
-		float bowRight = down.bow;
-		KoizillaRig.reach(rig, down, new Vector3f(t).add(0.24f, 0f, 0f), 1, strike, 1.6f, 0f);
+		// each fist into the middle of its own crater (the server's: smashCraterRadius x 0.75 to either side)
+		float apart = BendingConfig.get().f("abilities.koizilla.fists.smashCraterRadius") * 0.75f / Math.max(0.01f, k.scale(1f));
+		KoizillaRig.reach(rig, down, new Vector3f(t).add(-apart, 0f, 0f), -1, strike, 1.6f, 0f);
+		float bowRight = down.bow, crouchRight = down.crouch;
+		KoizillaRig.reach(rig, down, new Vector3f(t).add(apart, 0f, 0f), 1, strike, 1.6f, 0f);
 		down.bow = Math.max(down.bow, bowRight) + 0.06f;
+		down.crouch = Math.max(down.crouch, crouchRight);
 		down.twist = Mth.clamp((float) Math.atan2(t.x, Math.max(0.2f, t.z)) * 0.7f, -0.7f, 0.7f);
 		down.jaw = 0.85f;
 		down.headPitch = 0.25f;
@@ -422,17 +442,20 @@ public final class KoizillaPoser {
 		line.normalize();
 		// low: the hand sweeps out towards the spot, palm down, fingers clawed
 		Pose low = new Pose().set(base);
-		Vector3f lowLine = new Vector3f(line.x, Math.min(line.y, -0.35f), line.z).normalize();
-		Vector3f lowEnd = new Vector3f(lowLine).mul(1.3f).add(sh);
-		low.bow = 0.26f;
+		Vector3f lowLine = new Vector3f(line.x - 0.2f, Math.min(line.y, -0.6f), line.z).normalize();
+		Vector3f lowEnd = new Vector3f(lowLine).mul(1.42f).add(sh);
+		low.bow = 0.34f;
+		low.crouch = 0.1f;
 		low.headPitch = 0.3f;
 		low.twist = Mth.clamp((float) Math.atan2(t.x, Math.max(0.2f, t.z)) * 0.6f, -0.6f, 0.6f) + 0.2f;
 		low.right.set(lowEnd.x, lowEnd.y, lowEnd.z, -1f, 0.3f, -0.5f, lowLine.x, lowLine.y, lowLine.z, 0f, 1f, 0f, 0.9f);
 		// up: it rips the hand skywards, palm up, and the ice comes with it
 		Pose high = new Pose().set(low);
-		Vector3f highLine = new Vector3f(line.x, 0.75f, line.z).normalize();
+		// up beside the body, not across the face
+		Vector3f highLine = new Vector3f(line.x - 0.45f, 0.8f, line.z * 0.7f).normalize();
 		Vector3f highEnd = new Vector3f(highLine).mul(1.4f).add(sh);
 		high.bow = -0.08f;
+		high.crouch = 0f;
 		high.jaw = 0.7f;
 		high.headPitch = -0.2f;
 		high.right.set(highEnd.x, highEnd.y, highEnd.z, -1f, -0.4f, -0.5f, highLine.x, highLine.y, highLine.z, 0f, -0.3f, -1f, 0.25f);

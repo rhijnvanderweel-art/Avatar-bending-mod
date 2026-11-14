@@ -170,6 +170,8 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		marker(rig, bones, "mouth", state.mouth);
 		marker(rig, bones, "crown", state.crown);
 		marker(rig, bones, "chest_front", state.chestFront);
+		// the rider and a held creature follow the pose on this client
+		entity.posed(state.core, state.palmR);
 		int side = entity.arm();
 		boolean drive = state.strike > 0.15f && age <= hit + 2f;
 		boolean both = side == KoizillaEntity.BOTH;

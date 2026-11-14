@@ -270,7 +270,8 @@ Write code against the real API, not from memory: 26.x changed many signatures.
 - Animations are hand-edited JSON in `data/avatarbending/bending_animation/<group>/`, except Stone Fists, Fire
   Daggers and the beam clash's `common/clash_*` (`tools/gen_combat_anims.py`) and Air Scooter
   (`tools/gen_scooter_anims.py`). Check poses offline with
-  `tools/pose_preview.py`.
+  `tools/pose_preview.py`. The Koizilla's animations are code: run the real poser outside the game with
+  `tools/koizilla_frames/run.sh` (decision 127; it found blows landing late and short) before pushing a change to it.
 - NPC AI only presses keys the way a player would. A toggle that fires on a *right* press won't work for NPCs (they
   strike with left clicks).
 
