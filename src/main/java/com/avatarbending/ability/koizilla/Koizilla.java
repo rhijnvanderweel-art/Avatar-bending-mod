@@ -75,6 +75,7 @@ public final class Koizilla {
 		/** Game times of the last sneak presses (three in a row end the form). */
 		final long[] sneaks = {-1000, -1000, -1000};
 		int unmounted;
+		boolean flashed;
 
 		Form(ServerPlayer player) {
 			this.player = player;
@@ -210,7 +211,8 @@ public final class Koizilla {
 			long t = f.level.getGameTime() - f.start;
 			int swim = c.i("transformTicks"), flash = c.i("flashTicks");
 			if (f.body == null) {
-				if (t == swim) {
+				if (!f.flashed && t >= swim) {
+					f.flashed = true;
 					// La dives into the head: the burst of light
 					Vec3 head = p.getEyePosition();
 					BendingSounds.play(p, "koizilla.flash", 3f);
@@ -328,7 +330,7 @@ public final class Koizilla {
 		Benders.refreshPublic(p);
 	}
 
-	/** The first place to stand at or above {@code from} in a column: the top of the ground there, never under water. */
+	/** Where to stand in a column: on top of whatever is highest there (the ground, or the water's surface); {@code fallback} where it is not loaded. */
 	private static double ground(ServerLevel level, double x, double from, double z, double fallback) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(net.minecraft.util.Mth.floor(x), 0, net.minecraft.util.Mth.floor(z));
 		if (!level.isLoaded(pos)) return fallback;

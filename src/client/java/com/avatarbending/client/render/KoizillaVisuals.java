@@ -155,6 +155,31 @@ public final class KoizillaVisuals {
 		flashes(pose, collector, now, cam);
 		bursts(pose, collector, now, cam);
 		walls(pose, collector, now, cam, level);
+		aim(pose, collector, now, cam, level);
+	}
+
+	/**
+	 * Third person has no crosshair, and the giant's camera stands far behind and above the eyes it aims with: so the
+	 * giant's own player is shown the spot they look at (where a fist would land), as a small ring of light.
+	 */
+	private static void aim(PoseStack pose, SubmitNodeCollector collector, double now, Vec3 cam, ClientLevel level) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || mc.options.getCameraType().isFirstPerson() || com.avatarbending.client.fx.Cinema.inCutscene()) return;
+		com.avatarbending.entity.KoizillaEntity body = com.avatarbending.entity.KoizillaEntity.of(mc.player);
+		if (body == null || body.growing() || body.ending()) return;
+		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		Vec3 eye = mc.player.getEyePosition(pt);
+		Vec3 end = eye.add(mc.player.getViewVector(pt).scale(BendingConfig.get().d("abilities.koizilla.fists.reach") * body.fullHeight()));
+		net.minecraft.world.phys.HitResult hit = level.clip(new net.minecraft.world.level.ClipContext(eye, end,
+				net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.ANY, mc.player));
+		Vec3 at = hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? end : hit.getLocation();
+		float time = (float) now;
+		float pulse = 0.6f + 0.4f * Mth.sin(time * 0.3f);
+		pose.pushPose();
+		pose.translate(at.x - cam.x, at.y - cam.y + 0.2, at.z - cam.z);
+		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WATER), (p, buffer) -> crown(p, buffer, 3.2f, 1.2f, time, 0xCFEFFF, 0.6f * pulse));
+		collector.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> SoftGlow.blob(p, buffer, 0f, 0.6f, 0f, 2.4f, scale(0x8FD8FF, 0.55f * pulse)));
+		pose.popPose();
 	}
 
 	private static void bursts(PoseStack pose, SubmitNodeCollector collector, double now, Vec3 cam) {

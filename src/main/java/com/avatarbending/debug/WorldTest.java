@@ -93,6 +93,8 @@ final class WorldTest {
 		p.snapTo(x + 0.5, ground, z + 0.5, 0f, 0f);
 		ElementService.assign(p, Element.WATER);
 		com.avatarbending.ability.koizilla.Koizilla.grant(p, true);
+		// a player's stamina is only filled on their first tick, and a fake player never ticks
+		com.avatarbending.bender.Stamina.refill(new com.avatarbending.bender.PlayerBender(p));
 		float healthBefore = p.getMaxHealth();
 		int tempBefore = com.avatarbending.world.TempBlocks.count();
 		float plain = com.avatarbending.combat.DamageReducers.apply(p, level.damageSources().generic(), 10f);
@@ -558,7 +560,7 @@ final class WorldTest {
 				+ " restrained=" + com.avatarbending.ability.Restraints.isRestrained(p) + " possessing=" + Possession.isPossessing(p)
 				+ " cooldown=" + b.runtime().onCooldown(def.id(), b.now()) + " check=" + com.avatarbending.ability.koizilla.Koizilla.check(b)
 				+ " fists=" + com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_FISTS.id())
-				+ " health=" + p.getHealth() + " at=" + p.blockPosition() + " loaded=" + ((ServerLevel) p.level()).isLoaded(p.blockPosition());
+				+ " health=" + p.getHealth() + " stamina=" + b.runtime().stamina() + " at=" + p.blockPosition() + " loaded=" + ((ServerLevel) p.level()).isLoaded(p.blockPosition());
 	}
 
 	private static FakePlayer player(ServerLevel level, String name) {
