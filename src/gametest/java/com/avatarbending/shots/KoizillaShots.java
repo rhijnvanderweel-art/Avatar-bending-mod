@@ -1,0 +1,135 @@
+package com.avatarbending.shots;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+
+import net.minecraft.client.CameraType;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+import com.avatarbending.ability.AbilityRunner;
+import com.avatarbending.ability.InputAction;
+import com.avatarbending.ability.koizilla.Koizilla;
+import com.avatarbending.bender.Element;
+import com.avatarbending.bender.ElementService;
+import com.avatarbending.config.BendingConfig;
+
+/**
+ * Screenshots of the Koizilla in a real client (decision 127), for checking how it looks before the owner sees it: the
+ * CI's shots job runs this under a virtual display with software OpenGL and prints the pictures into its log. A flat
+ * world (the test world's own settings), the player made the giant at once, then from behind and from the front, at
+ * night and by day, a punch, a smash, Glacier Spikes and the domain, each caught on the tick that matters. The moves are
+ * started on the server the way the world test does it; the view is set through the test's own input.
+ */
+public class KoizillaShots implements FabricClientGameTest {
+	private static final int WIDTH = 960, HEIGHT = 540;
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			TestServerConnection link = world.getConnection();
+			TestServerContext server = world.getServer();
+			link.waitForChunksRender();
+			server.runCommand("time set 18000");
+			server.runCommand("weather clear");
+			server.runOnServer(s -> {
+				ServerPlayer p = player(s);
+				ElementService.assign(p, Element.WATER);
+				Koizilla.grant(p, true);
+			});
+			context.waitTicks(5);
+			// the first element brings up the question how the fighting hotbar should work
+			context.setScreen(() -> null);
+			server.runOnServer(s -> {
+				if (!Koizilla.becomeNow(player(s))) throw new IllegalStateException("the Koizilla form did not begin");
+			});
+			context.waitTicks(40);
+			context.setScreen(() -> null);
+
+			view(context, CameraType.THIRD_PERSON_BACK, 12f);
+			link.waitForChunksRender();
+			context.waitTicks(10);
+			shot(context, "01-night-behind");
+			view(context, CameraType.THIRD_PERSON_FRONT, 8f);
+			context.waitTicks(10);
+			shot(context, "02-night-front");
+			server.runCommand("time set 6000");
+			context.waitTicks(10);
+			shot(context, "03-day-front");
+			view(context, CameraType.THIRD_PERSON_BACK, 12f);
+			context.waitTicks(10);
+			shot(context, "04-day-behind");
+
+			// a punch, from behind, on the tick it lands
+			press(server, 0f, InputAction.LEFT_PRESS, InputAction.LEFT_RELEASE, 0);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.fists.punchHitTick"));
+			shot(context, "05-punch-impact");
+			context.waitTicks(20);
+
+			// a smash, from the front: aimed looking down, seen looking ahead
+			view(context, CameraType.THIRD_PERSON_FRONT, 6f);
+			context.waitTicks(5);
+			press(server, 65f, InputAction.LEFT_PRESS, InputAction.LEFT_RELEASE, 0);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.fists.smashHitTick"));
+			shot(context, "06-smash-impact-front");
+			context.waitTicks(10);
+			shot(context, "07-smash-after-front");
+			context.waitTicks(20);
+
+			// night: Glacier Spikes, then the domain
+			server.runCommand("time set 18000");
+			view(context, CameraType.THIRD_PERSON_BACK, 20f);
+			context.waitTicks(5);
+			press(server, 35f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 3);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.ice_spikes.castTicks") + 12);
+			shot(context, "08-spikes-burst");
+			context.waitTicks(40);
+			shot(context, "09-spikes-standing");
+
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 2);
+			context.waitTicks(30);
+			shot(context, "10-domain-cutscene");
+			context.waitTicks(150);
+			context.setScreen(() -> null);
+			view(context, CameraType.THIRD_PERSON_BACK, 25f);
+			context.waitTicks(10);
+			shot(context, "11-domain-behind");
+			view(context, CameraType.THIRD_PERSON_FRONT, 10f);
+			context.waitTicks(10);
+			shot(context, "12-domain-front");
+		}
+	}
+
+	private static ServerPlayer player(MinecraftServer server) {
+		return server.getPlayerList().getPlayers().get(0);
+	}
+
+	/** The camera on this side of the player, the player's eyes this many degrees down. */
+	private static void view(ClientGameTestContext context, CameraType type, float pitch) {
+		context.runOnClient(mc -> {
+			mc.options.setCameraType(type);
+			if (mc.player != null) {
+				mc.player.setXRot(pitch);
+				mc.player.xRotO = pitch;
+			}
+		});
+	}
+
+	/** A press (and release) of a move's button on the server, with the player looking {@code pitch} degrees down. */
+	private static void press(TestServerContext server, float pitch, InputAction down, InputAction up, int slot) {
+		server.runOnServer(s -> {
+			ServerPlayer p = player(s);
+			p.setXRot(pitch);
+			AbilityRunner.handleInput(p, down, false, slot, false);
+			AbilityRunner.handleInput(p, up, false, slot, false);
+		});
+	}
+
+	private static void shot(ClientGameTestContext context, String name) {
+		context.takeScreenshot(TestScreenshotOptions.of(name).withSize(WIDTH, HEIGHT).disableCounterPrefix());
+	}
+}

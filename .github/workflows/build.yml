@@ -62,6 +62,65 @@ jobs:
           name: build-log
           path: build.log
 
+  shots:
+    # In-game screenshots (decision 127), only for a commit whose message has [shots] in it: a real client runs
+    # src/gametest (KoizillaShots) under a virtual display with Mesa's software OpenGL. The pictures are kept as an
+    # artifact and printed into the log as small JPEGs in base64 between SHOT-BEGIN and SHOT-END lines (the session that
+    # reads them cannot download artifacts).
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[shots]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle (with cache)
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+          add-job-summary: never
+      - name: virtual display and software OpenGL
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils imagemagick > /dev/null
+      - name: run the client and take the screenshots
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+        run: |
+          chmod +x ./gradlew
+          xvfb-run -a -s "-screen 0 1280x800x24" glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
+          timeout 2400 xvfb-run -a -s "-screen 0 1280x800x24" ./gradlew -PclientShots runClientGameTest --no-daemon > client.log 2>&1 || echo "the client run failed"
+          grep -E "OpenGL|GL_RENDERER|Backend|renderpearl|GameTest|gametest|Screenshot|ERROR|Exception|Caused by|FAILED|crash" client.log | grep -v "^\s*at " | head -150 || true
+          tail -60 client.log
+          for f in $(find . -path ./.gradle -prune -o -type d -name crash-reports -print); do for c in "$f"/*.txt; do [ -f "$c" ] && sed -n '1,80p' "$c"; done; done
+      - name: print the screenshots
+        run: |
+          mkdir -p shots
+          find . -path ./.gradle -prune -o -name "*.png" -path "*screenshots*" -print | sort > shots/list.txt
+          cat shots/list.txt
+          while read -r f; do
+            n=$(basename "$f" .png).jpg
+            convert "$f" -resize 800x -quality 82 "shots/$n"
+            echo "SHOT-BEGIN $n"; base64 -w 120 "shots/$n"; echo "SHOT-END $n"
+          done < shots/list.txt
+          test -s shots/list.txt
+      - name: keep the screenshots and the client log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: koizilla-shots
+          path: |
+            shots/
+            client.log
+          if-no-files-found: ignore
+
   errors:
     needs: build
     if: failure()

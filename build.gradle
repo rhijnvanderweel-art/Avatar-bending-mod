@@ -47,3 +47,23 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
+
+// In-game screenshots (decision 127): only with -PclientShots, which the "shots" CI job passes for a commit whose message
+// has [shots] in it. A client runs src/gametest (KoizillaShots) under a virtual display; the normal build never sees it.
+if (project.hasProperty('clientShots')) {
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = 'avatarbending-shots'
+			enableGameTests = false
+			enableClientGameTests = true
+			eula = true
+		}
+	}
+	sourceSets {
+		gametest {
+			compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+			runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+		}
+	}
+}
