@@ -1161,3 +1161,73 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The transformation plays a cutscene on your own screen (you asked for the cutscene only for the domain): without it you would not see La circle you.
 - Ability 2 has its own cooldown (45 seconds) instead of the Avatar State's power budget.
 - "ultracode" is not something this session has; the round was built directly.
+
+## Requests round 19 (the Koizilla: a better model, solid with a spirit glow, better moves)
+
+**Done** (decision 127)
+
+- **A new model, after your three pictures** (they were only the reference; the model is our own). It is one smooth body now, not a set of tubes:
+  - **Head and shoulders:** a broad koi head sunk between hunched shoulders with no neck, the hump of the back rising behind it.
+  - **Face:** an angry brow, slanted white glowing eyes in a dark mask, and the diamond on the forehead with its white outline.
+  - **Whiskers:** thin white whiskers sweep out from the upper lip and hang down like a moustache, and one hangs from the chin.
+  - **Crest and fins:** a crest of flame-like spikes, two small horns, and a ridge of fins down the back.
+  - **Arms and hands:** long heavy arms with water dripping off them, and three clawed, webbed fingers and a thumb on each hand.
+  - **Skin:** light-blue, covered in darker spots.
+  - **Chest:** a hollow where you float behind a swirling skin of water.
+  - **Lower body:** a column of water that breaks into a skirt of curling waves at the ground.
+  - **Detail:** about 36,000 triangles (it was 4,000), with a painted texture of 1024 × 1024 pixels.
+- **No more seeing the sky and the sea through it.** The body was drawn see-through, and in 26.3 see-through models neither hide what is behind them nor what is drawn after them (clouds, water). It is drawn solid now.
+- **The spirit's glow:**
+  - the eyes, the markings, the whiskers, the edges of the crest, the claws and the swirl in the chest shine, pulsing slowly;
+  - a light-blue glow runs round its outline, wherever the body turns away from you, like in the pictures;
+  - a shimmer of water ripples runs down its whole body;
+  - soft light hangs on its eyes, mouth, core and striking hands, with a faint haze round it;
+  - it lights the ground round its feet and its hands.
+- **All glows in the mod were darkening instead of lighting.** In 26.3 the render type the mod used for soft light blends colours instead of adding them, so dim glows laid a dark haze over things. They now always brighten. This also improves the glow round Fire Daggers, the phoenix and beam clashes.
+- **Better animations:**
+  - **Alive at rest:** it breathes, flexes its fingers and glances about.
+  - **Walking:** it heaves with every stride, leans into its walk, swings its arms against it and banks into turns.
+  - **Swimming:** it pulls itself through the water with a breaststroke.
+  - **Every blow:** a wind-up, a fast drive, a moment held on the impact (trembling with it), follow-through and recovery. The smash bounces off the ground, the throw follows through across the body, and in the domain the arms strain and shake as the walls rise.
+  - **Reactions:** it flinches when hit, its head follows your view with a little lag, and its whiskers and crest swing and sway with its movements.
+- **Faster on land:** 1.2 blocks a tick (was 0.55), and it gathers speed quicker.
+- **The third-person camera is closer** (80 blocks behind instead of 130), so the giant is never in the fog at an ordinary view distance.
+- **Fists of the Ocean:**
+  - a glowing trail of water behind every striking fist;
+  - a ring of force racing over the ground, cracks, and rubble of the very block that was hit;
+  - dust rolling out from smashes, tearing ground out, and the thrown lump landing;
+  - a lump in the hand crumbles and drips, and a thrown lump trails debris and water;
+  - a creature in its hand is held in a swirling bubble of water.
+- **Koizilla's Domain:**
+  - **Shape:** it is no longer a thin sheet. A sheer wall of water stands 200 blocks out and 150 high on the inside, its crest white with foam, and from the crest a long slope runs down outwards to the ground (210 blocks wide by default).
+  - **Rising and falling:** it rises out of the ground with its slope spreading as it climbs. When it ends it slumps outwards and runs away. Spray blows off the crest.
+  - **Who gets pushed where:** if you came into the water from inside, you are pushed back in and down. If you came from outside, you are washed back down the slope.
+- **Glacier Spikes:**
+  - **Cooldown:** half a second (was 10 seconds). The ice now lives on its own, so you can cast again while the last spikes are still growing.
+  - **Frost line:** a line of frost runs through the ground to the spot first.
+  - **Crystal clusters:** they burst out instead of cones. Each has a six-sided main crystal turned its own way, with three smaller crystals round its foot.
+  - **Materials:** blue ice at the heart, packed ice round it, and neither melts. The ground round them is frosted with snow.
+  - **Hits:** whoever is hit is slowed too. Ice shards, cold mist, cracks and a frost ring burst out with each cluster.
+  - **Block limit:** all the standing ice together is kept under 14,000 blocks; past that, the oldest casts crumble early.
+
+**Animations** (implemented, not visually verified; the model and the poses checked in Blender's renders: `tools/blender/previews/koizilla.jpg`)
+
+- The giant's motions are all code (`client/render/KoizillaPoser`): standing, walking, swimming, holding, punch, smash, grab, throw, the raised arms and push of Ocean's Wrath, the domain, the spikes. Secondary motion (whiskers, crest, flinch, head lag) runs on springs per giant on each client.
+- Damage, sound and broken ground still land on the tick the fist arrives (the server's `*HitTick` numbers).
+
+**Sounds** (implemented, not heard)
+
+- One new cue, `koizilla.spike_grow` (each crystal cluster bursting out: deep glass, rock and crystal). The rest use the round 18 cues.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen in the game: the solid body, the glow passes (glow map, outline, shimmer), the colours, the trails, the domain's new shape and the crystals are worked out offline; only the model was looked at, in Blender.
+- The giant now draws its body several times a frame (the body, its glow, its outline, the shimmer: about 36,000 triangles each, the outline and shimmer only where they show). On a weak computer that may cost frames; `koizilla.shimmer` false and a smaller `koizilla.glowDistance` cut it down.
+- In the domain the push depends on where you first touched its water: someone who walks round the outside and then up the slope is treated as an outsider.
+- The giant still has no survival way to be earned (only the command) and still passes through terrain.
+
+**Deviations**
+
+- The model follows the pictures in its features (face, markings, whiskers, crest, spots, the hollow in the chest), but it is our own sculpt, as the art rule says.
+- The giant's skin is painted (a texture) instead of being coloured per corner as before; the old water texture is only used for its skirt and the clinging water now.
+- Glacier Spikes was made of ice blocks with regular ice at the tips; regular ice melts near light, which would have left water behind, so the tips are packed ice now.

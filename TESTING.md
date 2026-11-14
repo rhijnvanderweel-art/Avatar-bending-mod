@@ -1012,3 +1012,39 @@ Setup: a world with cheats, an element (`/element @s water`), an open plain near
 - [ ] Standing: it breathes, the crest and barbels sway; walking it leans a little; swimming fast it lies forward with its arms trailing.
 - [ ] No pose snaps: every motion starts from and returns to the stance (or the holding pose).
 - [ ] The player in `koizilla/transform`: head following the fish, arms opening, head back and arms wide at the dive.
+
+## Requests round 19 (the Koizilla: the new model, the glow, better moves)
+
+Setup as in round 18: `/element @s water`, `/bending creative koizilla @s`, near the sea, best at night (`/time set night`) to see the glow.
+
+- [ ] **The model** (press `B`, then F5 to look at it from the front): a broad koi head sunk between hunched shoulders, an angry brow, slanted white eyes in a dark-blue mask, a white-outlined diamond on the forehead, thin white whiskers sweeping from the upper lip and hanging down like a moustache, a crest of spikes, spots all over, long dripping arms with clawed webbed hands, a swirl of light in the chest with you floating in it, waves curling at its foot. Compare with the three reference pictures.
+- [ ] **Solid**: from behind (the normal third-person view) and from every side, no clouds, sky or sea show through the giant's body.
+- [ ] **The glow**: at night its eyes, markings, whiskers, crest edges and claws shine and pulse slowly; a light-blue glow runs round its outline; ripples of light run down its body; the ground round its feet and hands is lit. In daylight it is a bright blue giant, not washed out.
+- [ ] **Other glows in the mod** (Fire Daggers, Phoenix Dive, a beam clash): their soft light brightens what is behind it; there is no dark haze round them any more.
+- [ ] **Camera**: the third-person view is about 80 blocks behind the giant and the giant is never in the fog at view distance 8 or more.
+- [ ] **Walking** (WASD on land): about twice as fast as before; it heaves with each stride, leans forward, swings its arms; turning, it banks; stopping, it rocks back. Its whiskers swing back when it sets off and swing on when it stops.
+- [ ] **Swimming** (walk into deep sea): it swims with a breaststroke; nothing of it shows under the water.
+- [ ] **Punch**: a wind-up (the trunk turns away, the fist is cocked by the shoulder), a fast blow, a moment held on the impact, a glowing trail of water behind the fist; a ring of force races over the ground, cracks open, rubble of the struck block flies.
+- [ ] **Smash** (look down and click): both arms go up as it rears back, slam down, the body bounces off the ground; two craters, cracks, rings of force, dust rolling out.
+- [ ] **Grab and throw**: the hand opens, closes and lifts; the lump crumbles and drips while held; the throw winds up, whips and follows through across the body; the lump trails debris and water; where it lands: crater, ring of force, cracks, dust. A grabbed cow is held in a swirling bubble of water.
+- [ ] **Koizilla's Domain** (slot 3): the walls rise as a thick body of water: a sheer wall on the inside with a white foaming crest, a long slope down outwards to the ground; spray blows off the crest. Swim up the inner wall: you are hurt and pushed back in and down. Walk into the slope from outside: you are hurt and washed back down it. After 45 seconds it slumps outwards and is gone.
+- [ ] **Glacier Spikes** (slot 4): hold or tap the key: a new cast every half second, each rising beside the last. A line of frost races through the ground to the spot, then crystal clusters burst out (six-sided spikes with smaller crystals round their feet, blue ice inside, packed ice outside, snow round them), with shards, mist, cracks and a ring of frost. A mob hit is hurt, thrown and slowed. Cast it 40 times quickly: older ice crumbles early; when everything has crumbled nothing is left (no ice, no snow, no water).
+- [ ] End the form (three sneaks): every spike and the domain go at once.
+
+**2 players**
+
+- [ ] B watches A from the front: B sees the same new model, solid, with A visible in the swirl in its chest, and the same glow.
+- [ ] B sees A's fist trails, rings of force, cracks and rubble; the domain's slope and crest; the frost lines and crystal clusters.
+- [ ] B stands on the domain's slope (outside): B is washed back down it. B inside: B cannot climb out.
+- [ ] B is grabbed: B sees the bubble of water round themselves.
+
+**Animation review**
+
+- [ ] (`/bending debug slowmo 0.25` helps.) Nothing snaps: every change of motion blends.
+- [ ] Punch: wind-up, fast drive, held impact with a tremble, recovery; the other fist up on guard; the head turned to the target.
+- [ ] Smash: rear back with both fists high and the mouth open, slam, bounce, recover.
+- [ ] Throw: wind up with the arm back behind the shoulder and the other arm forward, whip, follow through across the body.
+- [ ] Domain: arms rise slowly with the fingers opening; while the walls rise the arms tremble and the head shakes as it roars.
+- [ ] Spikes: the hand sweeps low and clawed towards the spot, then rips upwards as the ice bursts.
+- [ ] Whiskers keep hanging down when the head tilts; they swing after a turn or a stop; the crest sways.
+- [ ] Hit it (B with a bow): it flinches, rearing back with its head snapping aside.

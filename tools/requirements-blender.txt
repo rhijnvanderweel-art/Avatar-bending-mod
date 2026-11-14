@@ -3,3 +3,8 @@
 bpy==5.2.3
 pillow
 numpy
+# the Koizilla's model (build_koizilla.py, decision 127): marching cubes, decimation, UV unwrapping
+scipy
+scikit-image==0.26.0
+pyfqmr==0.5.0
+xatlas==0.0.11

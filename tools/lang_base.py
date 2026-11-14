@@ -807,12 +807,14 @@ for aid, name, desc in [
      "piece of the ground, torn out whole. Click again to throw what you hold at what you look at."),
     ("koizilla.oceans_wrath", "Ocean's Wrath", "Koizilla. The giant lifts its arms and throws them forward: the tsunami of "
      "the Avatar State rises in front of it and rolls away over everything. Cannot be used inside a Koizilla's domain."),
-    ("koizilla.domain", "Koizilla's Domain", "Koizilla. The giant raises its hands and walls of glowing water rise in a "
-     "ring two hundred blocks out and a hundred and fifty high. Whoever enters the wall's water is hurt and pushed back in. "
-     "No tsunami can be raised inside. One minute's cooldown."),
-    ("koizilla.ice_spikes", "Glacier Spikes", "Koizilla. Massive spikes of ice burst out of the ground where you look, "
-     "leaning every way. Whoever one grows into is hurt badly and thrown. The ice crumbles after a few seconds. Ten "
-     "seconds' cooldown."),
+    ("koizilla.domain", "Koizilla's Domain", "Koizilla. The giant raises its hands and a body of glowing water rises round it: "
+     "a sheer wall two hundred blocks out and a hundred and fifty high on the inside, sloping down outwards to the ground. "
+     "Whoever gets into its water is hurt; those trying to get out are pushed back in, those outside are washed back down "
+     "the slope. No tsunami can be raised inside. One minute's cooldown."),
+    ("koizilla.ice_spikes", "Glacier Spikes", "Koizilla. A line of frost runs through the ground to where you look and "
+     "clusters of massive ice crystals burst out there, leaning every way, the ground frosted round them. Whoever one "
+     "grows into is hurt badly, thrown and slowed. The ice crumbles after a few seconds. Half a second's cooldown: cast "
+     "it again and again."),
 ]:
     L["ability.avatarbending." + aid] = name
     L["ability.avatarbending." + aid + ".desc"] = desc

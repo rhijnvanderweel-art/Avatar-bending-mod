@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 363 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (125 so far).
+`PLAN.md` §18 has the numbered design decisions (127 so far).
 
 ## The project
 
@@ -32,23 +32,32 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - The Koizilla (round 18): a 100-block giant of water a player becomes with La (`ability/koizilla/`), its own four moves.
 - 27 achievements.
 
-All 12 planned phases and eighteen request rounds after them are finished.
+All 12 planned phases and nineteen request rounds after them are finished.
 
-**Current state**: requests round 18 (decision 126) is done (NOTES.md §4.28): **the Koizilla, "the base"**. A rigged
-Blender giant (`tools/blender/build_koizilla.py` → `models/rig/koizilla.abr`, the first rig: `RigAsset`, `KoizillaRig`
-solves the pose, `KoizillaPoser` is the animations as code), ridden by the player in its chest (`KoizillaEntity`),
-hit through six `KoiBody` pieces found by `LevelMixin`; La's transformation, the far camera, waves round the hotbar;
-four moves (fists with grab and throw, Ocean's Wrath, the domain's water walls, block-built ice spikes); swimming
-with a waterline and clinging water. Granted with `/bending creative koizilla @s`, `B` transforms, three sneaks end it.
-The last code commit is `ede4873` (CI run #351 passed on it: build, smoke test, world test with the Koizilla
-checks, gameplay test). The jar is the `avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43605100159/artifacts/14118261744
-Nothing of the Koizilla has been seen in a client yet (renderer, camera, HUD, animations, sounds).
+**Current state**: requests round 19 (decision 127) is done (NOTES.md §4.29): **the Koizilla remodelled after the
+owner's three pictures**. The owner had played round 18: the giant looked weird and the sky and the sea showed
+through it. Now:
+- the model is signed-distance primitives meshed by marching cubes, decimated with pyfqmr, unwrapped with xatlas and
+  painted in Python (`tools/blender/koizilla_shape.py` + `build_koizilla.py` → the ABR2 rig `models/rig/koizilla.abr`
+  and `textures/entity/koizilla/*.png`);
+- the body is drawn **solid** (`entitySolid`), with additive glow passes on it (glow map, fresnel rim, caustics), and
+  `SoftGlow.haze` stopped every soft glow in the mod darkening;
+- animations with anticipation, follow-through and springs (`KoizillaPoser`); fist trails, rings, cracks, rubble;
+- Glacier Spikes every half second (`IceSpikes` owns the ice: crystal clusters); the domain a sloped body of water
+  (`Domains.profile`, shared by server and client); 1.2 blocks a tick on land.
+The last code commit is `dc7323d` (CI run #353 passed: build, smoke test, world test, gameplay test). The jar:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43633508950/artifacts/14129400268
+Nothing of round 19 has been seen in a client yet.
+Round 18 (decision 126, NOTES.md §4.28): **the Koizilla, "the base"**: a 100-block giant of water a player becomes
+with La, ridden in its chest (`KoizillaEntity`, the pose solved by `KoizillaRig`), hit through six `KoiBody` pieces
+found by `LevelMixin`; La's transformation, the far camera, waves round the hotbar; four moves (fists with grab and
+throw, Ocean's Wrath, the domain, ice spikes); swimming with a waterline and clinging water. Granted with
+`/bending creative koizilla @s`, `B` transforms, three sneaks end it.
 Round 17 (decision 125, NOTES.md §4.27): Fire Daggers as Blender blades of living fire (blade tracks, four stabs); a
 real phoenix and its blast wave; beam clashes redrawn; Ocean's Wrath 2400 wide; **the config follows changed
 defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). A hotfix after it
 (`58eccd3`) let the tsunami packet carry 129 columns (it allowed 64 and disconnected every client).
-**Rounds 17 and 18 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
+**Rounds 17 to 19 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
 round 16 of `claude/avatar-bending-mod`. They have not been brought into `claude/avatar-bending-mod`: ask the owner,
 or fast-forward it if they say so, before building on the older branch.
 **Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
@@ -87,7 +96,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **127**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **128**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -127,7 +136,9 @@ All art and sounds are generated placeholders.
   run with Blender as a Python module (`bpy` 5.2.3 from PyPI, needs Python 3.13, ~400 MB): make a venv in the
   scratchpad, `pip install -r tools/requirements-blender.txt`, then `python tools/blender/build_all.py`. blender.org
   is blocked; PyPI works (resume a stalled wheel download with `curl -C -`). Only Cycles renders headless. Look at
-  the storyboards in `tools/blender/previews/` with the Read tool before pushing.
+  the storyboards in `tools/blender/previews/` with the Read tool before pushing. The Koizilla is not modelled in
+  Blender: `build_koizilla.py` sculpts it from signed distances (`koizilla_shape.py`) with scikit-image, pyfqmr and
+  xatlas (all in the requirements file) and uses Blender only for its previews.
 
 ## Building: there is no local build
 
@@ -187,6 +198,12 @@ Write code against the real API, not from memory: 26.x changed many signatures.
 - Keys use SDL3 scancodes. `KeyMapping.Category` is registered by `Identifier`.
 - Rendering:
   - Players render through `AvatarRenderer` / `AvatarRenderState`.
+  - The translucent entity render types (`entityTranslucentEmissive` and friends) write no depth, cull nothing and
+    blend order-independently: a big model drawn with them shows the sky, clouds and water through itself
+    (decision 127). Draw a body with `entitySolid` (opaque, depth, culled; hand it normals pointing straight up for
+    full light and shade the colour yourself) and add glow on top with `energySwirl(tex, u, v)` (additive, emissive,
+    writes depth, alpha cut at 0.1: only on a surface that is already drawn). `eyes` alpha-blends, it does not add:
+    pass colours through `SoftGlow.haze`. Depth is reversed (greater-or-equal passes).
   - Entity renderers: `createRenderState`, `extractRenderState`, `submit(state, PoseStack, SubmitNodeCollector,
     CameraRenderState)`.
   - Block entity renderers: `extractRenderState(T, S, float, Vec3, CrumblingOverlay)`, and draw with

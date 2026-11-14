@@ -1068,6 +1068,45 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 - **`FxPlayer`**: ids starting `koizilla.` or `cutscene.`, and `avatar.shake` / `avatar.impact_frame`, are not
   dropped for being further than `client.fxCullDistance` from the camera.
 
+### 4.29 Round 19: the Koizilla remodelled, solid and glowing (decision 127)
+
+- **The model** is built by `tools/blender/build_koizilla.py` from `tools/blender/koizilla_shape.py` (bones, primitives,
+  skinning weights; numpy only). Shape = signed-distance primitives (`ell`, `ell_along`, `cone`, `chain` with
+  `flatten` for blades) blended by `smin` (`k` = how softly), carvings by `smax` (the mouth's slit, the chest's
+  hollow). Change a part's size or place in `body_prims` / `hand_prims`, rerun the script (needs the Blender venv plus
+  `scikit-image xatlas pyfqmr`: in `tools/requirements-blender.txt`), and look at `tools/blender/previews/koizilla.jpg`.
+  Skinning: `weights` (four bones per vertex from how near each primitive's surface is; `blend` = how far a bone
+  reaches into its neighbours) and `jaw_split` (a clean split at the mouth). Painting: `paint_texels` (the skin, the
+  spots, the water column, fins, drips, mouth, chest swirl, claws, whiskers) and `face_marks` (the mask, the eyes, the
+  diamond, the nose stripe, the lips, the moustache lines), in model space; colours are the constants at the top.
+  Markers: eye_l/r, core, palm_l/r, fist_l/r, thumb_dir_l/r (the thumb's rest direction, used by the solver), mouth,
+  crown, chest_front.
+- **ABR2** (`client/render/model/RigAsset`): gzipped; bones, markers, vertices with four bones and weights, then
+  named triangle groups: `body` (opaque: body, hands, whiskers; atlas UVs into `koizilla/body.png`), `glow` (the
+  part of `body` the glow map lights), `skirt` (the waves at its foot; UVs into the water texture), `membrane` (the
+  skin over the chest's hollow; UVs into `koizilla/core.png`).
+- **Drawing** (`client/render/KoizillaRenderer`): see its javadoc for the passes. Traps: the body must stay
+  `entitySolid` (see-through types let the sky and later translucent things through, decision 127); its normals are
+  handed in as straight up on purpose (full vanilla light); the triangles must be wound outward (`entitySolid`
+  culls; the build script prints how many are). Per-giant arrays live in `Buffers` (reused every frame), trails of
+  striking palms in model space, the camera's position in model space in `State.cam` (for the rim and the shimmer).
+  `koizilla.glowDistance` and `koizilla.shimmer` limit the extra passes.
+- **Animations** (`KoizillaPoser`): `base` (standing, walking, swimming, holding), one function per action, then
+  `look`, `flinch`, `secondary` (springs: whiskers `wsk`, crest), then easing from the last frame (`Anim.last`). Spring
+  constants are per tick. `KoizillaRig` reads every rest position from the rig (no copies of the numbers in Java):
+  keep `solve` in step with the build script's `solve`.
+- **`SoftGlow`**: `eyes` alpha-blends in 26.3; `haze` turns a colour's brightness into alpha. Pass bright colours
+  scaled down (as before) and it reads as fainter light, never as darkness.
+- **Glacier Spikes**: `KoizillaIceSpikes` (the cast, ends at `castTicks`) and `IceSpikes` (the ice: `Cast`s of
+  `Spike`s, growing, striking, standing, crumbling, `endOf` an owner, the `maxBlocks` budget). Only packed and blue ice
+  and snow layers: regular ice melts near light and would leave water behind.
+- **The domain**: `Domains.profile(f)` is the shared cross-section (server volume, client drawing in
+  `KoizillaVisuals.profile/body`); `Payloads.KoiDomain` carries `slope`. Push direction remembered per creature in
+  `Domain.fromInside`.
+- **Fists effects** (`KoizillaClientFx`): punch/smash/tear/chunk bursts add `BenderVisualsRenderer.shockwave` rings,
+  `GroundCracks`, rubble of the block the burst's colour names, dust; `effectTick` (routed from `ClientBridge`) does
+  the held lump's crumbs, the foot's spray and dust, the swimming wake and the thrown lump's trail.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -1145,15 +1184,17 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 | Requests round 16 | Ocean's Wrath's wave vanished at random: it now keeps its own chunks loaded and ticking, and outlives the move (decision 124) |
 | Requests round 17 | Fire Daggers: a Blender blade of living fire, blade tracks, a four-stab combo; a real phoenix (Blender) that beats, banks and stoops, and a blast wave that wrecks the land; beam clashes redrawn with struggle poses and a stronger blast that tells; the tsunami 2400 wide; the config follows changed defaults (decision 125) |
 | Requests round 18 | The Koizilla, the base: a rigged Blender giant posed by code, La's transformation, a rideable body with hit boxes, four moves (fists with grab and throw, Ocean's Wrath, the domain's water walls, block-built ice spikes), swimming with a waterline and clinging water, the far camera, the waves round the hotbar (decision 126) |
+| Requests round 19 | The Koizilla remodelled after the owner's pictures (SDF body, painted skin and glow map, four-bone rig), drawn solid (the sky showed through it) with an added glow (glow map, outline, shimmer) and soft glows that no longer darken; animations with anticipation, follow-through and springs; fists with trails, rings, cracks and rubble; Glacier Spikes every half second as crystal clusters; the domain a sloped body of water; faster on land (decision 127) |
 
 ---
 
 ## 7. Known issues, deviations and open ends (current)
 
-- **The Koizilla (round 18) is untested by eye**: the renderer, the waterline and clinging water, the far camera,
-  the HUD waves and every animation exist only as code and Blender previews. It has no survival way to be earned
-  (command only), passes through terrain when it walks, and its domain's wall is a drawn sheet with a rule, not
-  water blocks.
+- **The Koizilla (rounds 18-19) is barely tested by eye**: the owner saw round 18's version (see-through, fixed in
+  round 19); round 19's solid body, glow passes, animations, trails, domain and crystals exist only as code and
+  Blender previews. It has no survival way to be earned (command only), passes through terrain when it walks, and
+  its domain is a drawn body with a rule, not water blocks. Its several passes over a 36,000-triangle mesh may cost
+  frames on weak computers.
 - **Barely played in a client**: the owner started playing in round 7 (first report: Phoenix Dive could not be
   steered, fixed). Everything not reported on is still unconfirmed: animations, effects, sounds and screens unseen,
   structures only seen in offline previews and the CI world test. Balance and structure spacing are tuned from code
@@ -1609,6 +1650,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `koizilla.revert`: avatar.v_beacon_off, water.v_heavy_splash +4t, avatar.v_splash +10t, water.v_empty +14t
 - `koizilla.rise`: avatar.v_roar +8t, water.v_heavy_splash, avatar.v_splash +6t, water.v_whirl +4t, avatar.v_roar +30t
 - `koizilla.smash_hit`: earth.v_smash_heavy, avatar.v_sonic, fire.v_explode, water.v_heavy_splash +2t, earth.v_deepslate +6t
+- `koizilla.spike_grow`: water.v_glass, earth.v_basalt, water.v_crystal +2t
 - `koizilla.spike_hit`: water.v_glass, npc.v_hit
 - `koizilla.spikes`: water.v_glass, earth.v_smash_heavy, water.v_crystal +2t, water.v_glass +5t, water.v_glass +9t
 - `koizilla.spikes_cast`: earth.v_smash_air, water.v_frost_step
@@ -1667,7 +1709,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `water.whip_off`: water.whip_off, water.v_empty
 - `water.whip_on`: water.whip_on, water.v_fill
 
-179 cues.
+180 cues.
 
 ## D. Config defaults
 
@@ -2138,7 +2180,7 @@ irohHostile = 10.0
 
 ### `koizilla`
 
-The Koizilla form (decision 126): La the ocean spirit and a bender as one giant of glowing water, height blocks tall. Granted with /bending creative koizilla; the Koizilla key transforms. La circles the player for transformTicks (two rounds, then up and down into the head); the burst of light grows for flashTicks and fades over flashFadeTicks while the giant rises over growTicks (the player's own cutscene lasts cutsceneTicks). It melts away over revertTicks when the form ends: shiftPresses sneak presses within shiftWindowTicks, death, or leaving. As the giant the player has bonusHealth more health, takes damageTaken of every hit (0.3 = 70 percent resistance), heals healPerSecond and cannot use items. It walks at walkSpeed blocks a tick (acceleration is how fast it gathers speed), turns turnDegrees a tick after its rider's eyes and rises or sinks at most riseSpeed a tick. Its foot is sensed over a ring footprint (in body heights) wide; where at least 7 of 9 spots there are water swimDepth or deeper it swims: swimSpeed, sunk swimSubmerge of its height (to the waist), nothing drawn below the water. clingTop (in body heights) is how high the water clings to it there (to the stomach), clingBand how tall that clinging skirt is at most, in blocks. rootTicks: how long a cast keeps it from walking. cameraDistance and cameraHeight: the third-person camera of the giant's player (the view switches to third person by itself; first person stays possible). farRadius: how far its bursts and shakes are sent. hudWaveSpeed: the waves round the ability bar of someone who can transform, in pixels a tick.
+The Koizilla form (decision 126): La the ocean spirit and a bender as one giant of glowing water, height blocks tall. Granted with /bending creative koizilla; the Koizilla key transforms. La circles the player for transformTicks (two rounds, then up and down into the head); the burst of light grows for flashTicks and fades over flashFadeTicks while the giant rises over growTicks (the player's own cutscene lasts cutsceneTicks). It melts away over revertTicks when the form ends: shiftPresses sneak presses within shiftWindowTicks, death, or leaving. As the giant the player has bonusHealth more health, takes damageTaken of every hit (0.3 = 70 percent resistance), heals healPerSecond and cannot use items. It walks at walkSpeed blocks a tick (acceleration is how fast it gathers speed; decision 127 doubled it), striding every walkStrideBlocks (swimStrideBlocks when it swims) in its animation, turns turnDegrees a tick after its rider's eyes and rises or sinks at most riseSpeed a tick. Its foot is sensed over a ring footprint (in body heights) wide; where at least 7 of 9 spots there are water swimDepth or deeper it swims: swimSpeed, sunk swimSubmerge of its height (to the waist), nothing drawn below the water. clingTop (in body heights) is how high the water clings to it there (to the stomach), clingBand how tall that clinging skirt is at most, in blocks. rootTicks: how long a cast keeps it from walking. cameraDistance and cameraHeight: the third-person camera of the giant's player (the view switches to third person by itself; first person stays possible; decision 127 brought it closer, inside the usual view distance). Its glowing rim and its water shimmer are drawn within glowDistance of the camera (shimmer: false leaves the shimmer out). Every lightEvery ticks it lights the ground round its foot and its hands (lightLevel). farRadius: how far its bursts and shakes are sent. hudWaveSpeed: the waves round the ability bar of someone who can transform, in pixels a tick.
 
 ```
 height = 100.0
@@ -2153,9 +2195,9 @@ shiftWindowTicks = 30
 bonusHealth = 180.0
 damageTaken = 0.3
 healPerSecond = 0.4
-walkSpeed = 0.55
+walkSpeed = 1.2
 swimSpeed = 1.7
-acceleration = 0.08
+acceleration = 0.1
 turnDegrees = 5.0
 riseSpeed = 2.0
 footprint = 0.1
@@ -2164,10 +2206,16 @@ swimSubmerge = 0.36
 clingTop = 0.47
 clingBand = 9.0
 rootTicks = 50
-cameraDistance = 130.0
-cameraHeight = 12.0
+cameraDistance = 80.0
+cameraHeight = 18.0
 farRadius = 640.0
 hudWaveSpeed = 0.6
+walkStrideBlocks = 26.0
+swimStrideBlocks = 34.0
+glowDistance = 420.0
+shimmer = true
+lightEvery = 8
+lightLevel = 15
 ```
 
 ### `abilities`
@@ -2243,8 +2291,8 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 
 - `fists`: cooldown=0; staminaCost=0.0; staminaPerSecond=0.0; reach=0.78; aimDegrees=4.0; fistRadius=7.0; punchHitTick=7; punchTicks=15; punchDamage=28.0; punchKnockback=3.0; punchDentRadius=6.0; punchHardness=50.0; punchDebris=26; smashPitch=38.0; smashHitTick=12; smashTicks=26; smashDamage=36.0; smashRadius=18.0; smashKnockback=2.4; smashLift=1.3; smashCraterRadius=8.0; smashCraterDepth=0.55; smashHardness=50.0; smashFissures=5; smashWaveScale=1.6; smashWaveTicks=12; smashWaveStrip=3; smashWaveFarHardness=0.6; grabHoldTicks=7; grabDegrees=6.0; grabTakeTick=11; grabTicks=22; holdMaxTicks=300; chunkRadius=6.0; chunkHardness=50.0; chunkMinBlocks=12; throwRange=260.0; throwReleaseTick=8; throwTicks=18; chunkSpeed=3.2; chunkGravity=0.035; chunkDamage=42.0; chunkBlastRadius=11.0; chunkKnockback=2.6; chunkCraterScale=0.75; chunkCraterDepth=0.5; chunkFissures=4; chunkDebris=30; throwSpeed=3.0; throwDamage=30.0; throwFlightTicks=100; throwCraterRadius=3.5
 - `oceans_wrath`: cooldown=900; staminaCost=0.0; callTicks=30; releaseTicks=24
-- `domain`: cooldown=1200; staminaCost=0.0; cutsceneTicks=110; castTicks=40; holdTicks=50; riseTicks=60; fallTicks=50; radius=200.0; height=150.0; depth=40.0; durationTicks=900; wallThickness=8.0; wallDamagePerTick=1.0; wallPush=0.9; syncRadius=500.0; segments=160; bands=10; alpha=0.72
-- `ice_spikes`: cooldown=200; staminaCost=0.0; range=140.0; castTicks=9; count=6; stagger=2; spread=15.0; minLength=20.0; maxLength=36.0; baseRadius=3.4; maxTilt=58.0; growTicks=8; damage=34.0; hitRadius=2.5; knockback=2.2; lift=1.2; lingerTicks=150; crumbleTicks=14
+- `domain`: cooldown=1200; staminaCost=0.0; cutsceneTicks=110; castTicks=40; holdTicks=50; riseTicks=60; fallTicks=50; radius=200.0; height=150.0; depth=40.0; durationTicks=900; wallThickness=8.0; wallDamagePerTick=1.0; wallPush=0.9; syncRadius=500.0; segments=160; alpha=0.72; slopeWidth=210.0; wallSink=0.08; slopePush=0.7
+- `ice_spikes`: cooldown=10; staminaCost=0.0; range=140.0; castTicks=9; count=5; stagger=2; spread=15.0; minLength=20.0; maxLength=36.0; baseRadius=3.4; maxTilt=58.0; growTicks=8; damage=34.0; hitRadius=2.5; knockback=2.2; lift=1.2; lingerTicks=150; crumbleTicks=14; satellites=3; satelliteDamage=0.6; frostRadius=2.2; frostChance=0.65; frostLineStep=6.0; frostLineTicks=5; maxBlocks=14000; slowTicks=50
 
 
 ## E. Registries, payloads and data files
@@ -2285,7 +2333,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `Fx(String fxId, double x, double y, double z, float dx, float dy, float dz, float scale, int color, int seed)`: A visual effect burst for every nearby client: particles and short-lived visuals that are not entities. Each client scales it by its own effect-quality setting.
 - `Clash(int id, int userA, int userB, String kindA, String kindB, float strengthA, float strengthB, float progress, boolean active, int winner)`: A beam clash for the clients around it (decision 115): the two benders, the look of each beam (`air`, `fire`, `blue_fire`, `water`, "+" when empowered), how strong each blast is (decision 125: 1 is an ordinary beam; the stronger one is drawn bigger and the ...
 - `Tsunami(int id, double x, double y, double z, float yaw, float width, float size, int life, int age, byte[] power, boolean alive)`: Ocean's Wrath's tsunami for every client within the wave's sync radius (decision 122), sent every tick: the wave is hundreds of blocks across, far more than vanilla tracks an entity, so the clients draw it from these instead of from the entity (which would ...
-- `KoiDomain(int id, double x, double y, double z, float radius, float height, float depth, int age, int life, int closing)`: A Koizilla's domain (decision 126), sent to everyone near it when it rises, once a second while it stands and when it falls: the ring of water round (`x`, `y`, `z`), `radius` out, `height` high and `depth` deep below that point; `age` and `life` in ticks; `...
+- `KoiDomain(int id, double x, double y, double z, float radius, float height, float depth, float slope, int age, int life, int closing)`: A Koizilla's domain (decision 126), sent to everyone near it when it rises, once a second while it stands and when it falls: the ring of water round (`x`, `y`, `z`), `radius` out, `height` high and `depth` deep below that point, sloping down outwards over `...
 - `MeditationProgress(int kind, float progress)`: Progress of a meditation (kind: Meditation.TEMPLE, OASIS, MOON, WAKE; NONE hides the ring).
 - `FightingMode(boolean on)`
 - `Stamina(float stamina, float max)`
@@ -2302,7 +2350,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `function/` (1): `achievement_sound.mcfunction`
 - `recipe/` (2): `waterskin.json`, `wind_staff.json`
 - `advancement/` (27): bending/a_fair_trade, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/duel, bending/elemental_master, bending/fighting_stance, bending/first_bend, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/high_noon, bending/lightning_obeys, bending/moonlit, bending/outnumbered, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/strings_attached, bending/the_avatar_whole, bending/true_blue, bending/ungrateful_with_a_blessing, bending/wind_at_your_back
-- `assets/avatarbending/textures/` (340 png): block/ (38), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (4), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/koizilla/ (4), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (12), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
+- `assets/avatarbending/textures/` (345 png): block/ (38), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/koizilla/ (5), entity/npc/ (31), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/water/ (4), gui/advancements/backgrounds/ (1), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/koizilla/ (4), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (12), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/toast/ (1), item/ (20), item/achievement/ (27), misc/ (1), mob_effect/ (2), particle/ (41)
 - `assets/avatarbending/sounds/` (238 ogg, own synthesized placeholders; others point at vanilla files)
 
 
@@ -2318,13 +2366,14 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/blender/build_fire_bow.py`: Fire Bow's bow and arrow of living fire, modelled in Blender (decision 121). Both are animated meshes (.abm): every frame is the same mesh with its flames moved, and the game blends the frames in a loop, so the fire never stands still.
 - `tools/blender/build_fire_dagger.py`: Fire Daggers' blade of living fire, modelled in Blender (decision 125). The owner's reference (reference/img-9.jpeg) shows a thin, bright blade of fire running from each fist: a white-yellow core inside an orange glow, slightly curved, wavy along its length...
 - `tools/blender/build_glider.py`: The wind staff's glider, modelled in Blender (decision 121, replacing the box glider of build_props.py). Smooth this time, not boxes: a round wooden staff with metal caps, two leather grips where the hands hold it and a carved band near each end; two broad ...
-- `tools/blender/build_koizilla.py`: The Koizilla, modelled and rigged in Blender (decision 126). The Avatar merged with the ocean spirit: a giant of glowing water about a hundred blocks tall.
+- `tools/blender/build_koizilla.py`: The Koizilla, modelled, rigged and painted (decisions 126, 127). The Avatar merged with the ocean spirit La: a giant of glowing water about a hundred blocks tall.
 - `tools/blender/build_phoenix.py`: Phoenix Dive's firebird, modelled in Blender (decision 125). The old bird was a handful of stretched fire balls.
 - `tools/blender/build_props.py`: Two textured props modelled in Blender: the sanctuary doors and Comet Fall's comet. (The wind-staff glider moved to build_glider.py in decision 121.) The doors are in Minecraft's own style, as the owner asked: only axis-aligned boxes, like vanilla entity an...
 - `tools/blender/build_shells.py`: Stone Armor and the Deep Freeze ice, modelled in Blender (decision 118). The owner found the old shapes too smooth (Stone Armor was vanilla's armour boxes with a rock texture; the freeze a plain cube with four sticks), so both are now rough, faceted meshes ...
 - `tools/blender/build_statues.py`: The Avatar statues of the air temple's sanctuary and Kyoshi Island, as carved stone Minecraft box models (decision 115). Each statue is built from boxes on the texel grid (16 texels per block) by statue_kit.py: real geometry for the silhouette (sleeves, hai...
 - `tools/blender/build_tentacle_combo.py`: Builds the full-moon Water Whip tentacle animations in Blender (decision 115): a four-strike combo that uses both arms and a resting sway, as the mod's animation JSON files (data/avatarbending/bending_animation/water/tentacle_*.json). The poses are keyed on...
 - `tools/blender/build_tsunami.py`: Ocean's Wrath's tsunami, modelled in Blender (decision 113). One sheet of water swept across the wave's width along a cross-section: from the long back slope up over the crest, out along the lip, back under it and down the hollow face to the front foot.
+- `tools/blender/koizilla_shape.py`: The Koizilla's shape (decision 127): signed-distance primitives, one per part of the body, each carried by a bone. Round 19 remodelled the giant after the owner's reference pictures (visual reference only: the design is our own).
 - `tools/blender/statue_kit.py`: The engine behind build_statues.py: carved stone statues as Minecraft box models (decision 115). A statue is a list of parts in texel coordinates (16 texels per block, origin at the centre of the feet, y up, facing +z): axis-aligned boxes, plus a few steppe...
 - `tools/ci/inspect.sh`: Development helper used by .github/workflows/inspect.yml. Reads one command per line from the request file and prints the answer. jars                    list the Minecraft jars Loom resolved findjars                list every jar under the Gradle/Loom caches 
 - `tools/ci/unfold_log.py`: Turns a saved GitHub job log into plain text: python3 tools/ci/unfold_log.py <in> <out>. <in> is either the JSON the GitHub MCP tool get_job_logs saved (its "logs_content") or a raw log.
@@ -2457,12 +2506,13 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 ### `com.avatarbending.ability.koizilla` (main)
 
-- **Domains**: The Koizilla's domains (decision 126): rings of glowing water, 200 blocks out and 150 high by default, that stand round the place where the giant raised its hands. The wall is far too big to be made of blocks (it would be half a million of them), so it is a thing of its own: this class keeps it on the server and decides what it does, and the clients are sent it (`Payloads.KoiDomain`) and draw it.
+- **Domains**: The Koizilla's domains (decisions 126, 127): rings of glowing water round the place where the giant raised its hands. The wall is far too big to be made of blocks, so it is a thing of its own: this class keeps it on the server and decides what it does, and the clients are sent it (`Payloads.KoiDomain`) and draw it.
+- **IceSpikes**: The Koizilla's spikes of ice once they are cast (decision 127). The move itself is over the moment the giant's hand comes up (`KoizillaIceSpikes`), so it can be cast again half a second later; the ice lives on here: it grows, strikes whoever it grows into, stands a while and crumbles.
 - **Koizilla**: The Koizilla form (decision 126): a bender and the ocean spirit La become one giant of glowing water. Whoever was granted the form (`/bending creative koizilla`, the stat `#GRANTED`) transforms with the Koizilla key.
 - **KoizillaAbilities**: Registers the Koizilla's four moves (decision 126) and what the form itself does to damage: a Koizilla takes only `koizilla.damageTaken` of every hit, and bending cannot knock it (or the pieces of its body) about. Only someone in the form can start the moves, and Ocean's Wrath not inside a domain.
 - **KoizillaDomain**: The Koizilla's third move (decision 126): Koizilla's Domain. A cutscene plays on the player's own screen: the giant raises its hands, and as they come up (`castTicks`) walls of glowing water rise in a ring round it (`Domains`: 200 blocks out, 150 high).
 - **KoizillaFists**: The Koizilla's first move (decision 126): its fists. It runs for as long as the form lasts, costs nothing and has no cooldown; one blow simply has to be over before the next begins.
-- **KoizillaIceSpikes**: The Koizilla's fourth move (decision 126): massive spikes of ice out of the ground where the player looks. The giant thrusts a hand at the spot (`castTicks`); then `count` spikes burst out one after another around it, each a cone of real ice blocks 20 to 36 long, leaning any way it likes (up to `maxTilt` from upright), growing from its foot to its point in `growTicks`.
+- **KoizillaIceSpikes**: The Koizilla's fourth move (decisions 126, 127): massive spikes of ice out of the ground where the player looks. The giant sweeps a hand low towards the spot (`castTicks`) and rips it upwards; at that moment the ice is cast (`IceSpikes`, which grows it, strikes with it and lets it crumble) and the move is over, so with its half-second cooldown it can be cast again and again, each cast rising beside the last.
 - **KoizillaWrath**: The Koizilla's second move (decision 126): Ocean's Wrath, the tsunami of the Avatar State's water move, raised by the giant. It lifts both arms (`callTicks`), then throws them forward and the wave rises in front of it and rolls away: the same `TsunamiEntity` with the same numbers (`abilities.water.oceans_wrath`); only the calling time and the cooldown are the giant's own.
 
 ### `com.avatarbending.ability.lightning` (main)
@@ -2834,9 +2884,9 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **GroundCracks**: Cracks torn into the ground (decisions 121, 122: Stomp Burst): jagged dark lines running out from a point in every direction, forking, narrowing towards their ends. They lie on the top of the ground block by block and, where the ground steps up or down, run down or up the step's face, so they follow uneven ground; a step too high, a drop or water ends a crack.
 - **IceSpikeRenderer**: An ice spike, point first along its flight; a dropped one lies on the ground and shrinks as it melts.
 - **KoiChunkRenderer**: The piece of ground a Koizilla threw (decision 126): its real blocks, joined as they lay, turning over slowly as the lump flies.
-- **KoizillaPoser**: The Koizilla's animations (decision 126): what its skeleton does at every moment. There are no keyframe files; each motion is written here as a few poses and the timing between them, because every one of them is aimed: the punch lands on the point the player looked at, the smash on that spot of ground, the grab closes on the thing itself.
-- **KoizillaRenderer**: Draws the Koizilla (decision 126): a giant of glowing water, a hundred blocks tall, from a rigged model made in Blender (`tools/blender/build_koizilla.py`, `models/rig/koizilla.abr`). Every frame the skeleton is posed for what the giant is doing (`KoizillaPoser`, `KoizillaRig`) and the mesh is moved with it here on the CPU; its surface ripples and its water runs down it.
-- **KoizillaRig**: Poses the Koizilla's skeleton (decision 126). The same sums as `solve` in `tools/blender/build_koizilla.py`, where the previews are made: keep the two in step.
+- **KoizillaPoser**: The Koizilla's animations (decisions 126, 127): what its skeleton does at every moment. There are no keyframe files; every motion is written here as a few poses and the timing between them, because each one is aimed: the punch lands on the point the player looked at, the smash on that spot of the ground, the grab closes on the thing itself.
+- **KoizillaRenderer**: Draws the Koizilla (decisions 126, 127): a giant of glowing water, a hundred blocks tall, from a rigged model made in Blender (`tools/blender/build_koizilla.py`, `models/rig/koizilla.abr`) with a painted texture. Every frame the skeleton is posed for what the giant is doing (`KoizillaPoser`, `KoizillaRig`) and the mesh is moved with it here on the CPU.
+- **KoizillaRig**: Poses the Koizilla's skeleton (decisions 126, 127). The same sums as `solve` in `tools/blender/build_koizilla.py`, where the previews are made: keep the two in step.
 - **KoizillaVisuals**: What the Koizilla draws into the world besides its body (decision 126). The transformation : La, the ocean spirit's black koi, glowing, swims twice round the one who transforms while rising from their feet to their head, climbs in a tightening turn high above them, and dives into their head (`koizilla.transformTicks` in all), trailing light.
 - **LumpCubes**: Draws a `com.avatarbending.entity.BlockLump` (decision 126): the piece of ground in the Koizilla's hand or in the air, every block where it lay, with the faces between two of its blocks left out. The cubes of a lump are made once and kept for as long as the lump's block list lives.
 - **MaelstromRenderer**: Sky Maelstrom's tornado (decision 109): dozens of stacked rings of wind, a funnel that widens towards the top, each tier spinning fast in alternating directions and swaying, with a dark band of dust and debris at its foot and a wide churning cloud cap at the top. Grows from the ground up as the entity's size (current height) grows.
@@ -2845,7 +2895,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **PossessedBodies**: A creature possessed by a player's Puppet Master, as clients draw it (decisions 107, 115). Its picture is pinned to the bloodbender's own (smoothly moving) position, turn and stride every frame, instead of trailing behind the server's position updates: no delay and no sliding while standing still.
 - **SanctuaryDoorRenderer**: The sanctuary's great doors (decision 115): each hinge block draws its leaf, the Minecraft-style Blender mesh (`models/mesh/sanctuary_door_left/right.abm`, exported at a quarter of its size: 4 blocks wide, 12 high), and swings it inwards about the hinge over `world.sanctuary.doorSwingTicks` when the doorway opens, back when it shuts. The mesh's outside (+Z) faces the block's facing, the way visitors come.
 - **ShellGrowth**: When the Stone Armor and the Deep Freeze ice of each creature began (decision 118), on this client: their Blender meshes have growth frames (the rock climbing up the body, the ice growing out of the ground), played from the moment the visual flag first shows. Watched every client tick over the rendered creatures; forgotten when the flag goes.
-- **SoftGlow**: Soft light added to the picture (decision 125): the glow round a blade of fire, a firebird or the point where two beams meet. A blob is three crossed squares of a round gaussian texture drawn additively, so it reads as a ball of light from every side; a streak is the same stretched along a line.
+- **SoftGlow**: Soft light added to the picture (decision 125): the glow round a blade of fire, a firebird or the point where two beams meet. A blob is three crossed squares of a round gaussian texture, so it reads as a ball of light from every side; a streak is the same stretched along a line.
 - **SpiritFishRenderer**: Tui and La: a box-model koi (body, head, tail with a fin that swings behind it, a dorsal fin and two side fins) swimming in a circle. The oasis fish are drawn normally, lit by the world.
 - **StatueRenderer**: The Avatar statues (decision 115): each statue block draws its Blender mesh (`models/mesh/statue_ .abm`, exported at a quarter of its size like the sanctuary doors) with its stone texture, standing on the block's lower half and looking towards the block's facing. While the statue is lit its glow mask (eyes, or Roku's gem) is drawn again on top with the emissive render type, fading in and out.
 - **SummonedMoonRenderer**: The moon Moon Call drags into the sky (decision 115), drawn the same for everyone in that world. It is meant to look wrong: it appears small and then swells over `swellTicks` until it looms enormous over the horizon, it slowly turns (the real moon never does), and it beats like a heart (`beatTicks`: a double throb, with a low heartbeat everyone in the world hears) while red cracks spread over it and its glow bleed...
@@ -2865,7 +2915,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.client.render.model` (client)
 
 - **MeshAsset**: An animated mesh modelled in Blender (decision 113): frames of one mesh with the same vertices and triangles, written by `tools/blender/abx.py` as a `.abm` file under `assets/avatarbending/models/mesh/`. Per vertex a UV and a colour (with alpha); per frame a position and a normal.
-- **RigAsset**: A rigged mesh modelled in Blender (decision 126): one mesh, a skeleton, and for every vertex the one or two bones that carry it, written by `tools/blender/build_koizilla.py` as an `.abr` file under `assets/avatarbending/models/rig/`. Unlike a `MeshAsset` it has no frames: the game poses the bones itself and `#skin` moves the vertices with them.
+- **RigAsset**: A rigged mesh modelled in Blender (decisions 126, 127): one mesh, a skeleton, and for every vertex up to four bones that carry it, written by `tools/blender/build_koizilla.py` as a gzipped `.abr` file ("ABR2") under `assets/avatarbending/models/rig/`. Unlike a `MeshAsset` it has no frames: the game poses the bones itself and `#skin` moves the vertices with them.
 - **VoxelAsset**: A shape modelled in Blender and turned into blocks (decision 113): the cells of a grid, written by `tools/blender/abx.py` as a `.abv` file under `assets/avatarbending/models/voxel/`. Per cell its position, a build order (0-255: the shape grows by showing every cell up to a threshold), a material region (0-255, smooth noise) and its depth below the surface.
 
 ### `com.avatarbending.client.screen` (client)
