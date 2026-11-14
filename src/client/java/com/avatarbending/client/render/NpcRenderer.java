@@ -31,6 +31,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 		NpcVariant variant = NpcVariant.FIRE;
 		int skin;
 		boolean blessing;
+		boolean away;
 	}
 
 	public NpcRenderer(EntityRendererProvider.Context context) {
@@ -58,6 +59,15 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 		state.variant = entity.variant();
 		state.skin = Math.floorMod(entity.skin(), entity.variant().skins());
 		state.blessing = entity.showBlessing();
+		state.away = entity.away();
+	}
+
+	/** Hama away from a full moon (decision 128) is not drawn at all. */
+	@Override
+	public void submit(State state, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector collector,
+			net.minecraft.client.renderer.state.level.CameraRenderState camera) {
+		if (state.away) return;
+		super.submit(state, pose, collector, camera);
 	}
 
 	@Override

@@ -226,6 +226,14 @@
   },
   "combat": {
     "fluidKnockbackCompensation": 2.2,
+    "mobs": {
+      "_comment": "Bending against creatures (decision 128). Bending ignores armor and deals little, so a naked player is never one-shot; against mobs that felt weak. Every hit on a creature that is neither a player nor one of the mod's people (benders, Kyoshi warriors, Hama, Iroh...) is multiplied by damageMultiplier; creatures in the entity tag avatarbending:big_game (wither, ender dragon, warden, elder guardian, enderman, ravager, iron golem...) by bigGameMultiplier instead. On top of that a creature with more than healthFrom maximum health takes up to healthBonusMax more (x (1 + bonus)), growing by 1 for every healthPer health above healthFrom, so a modded boss with lots of health is not left out either.",
+      "damageMultiplier": 2.0,
+      "bigGameMultiplier": 3.5,
+      "healthFrom": 60.0,
+      "healthPer": 200.0,
+      "healthBonusMax": 1.5
+    },
     "beamClash": {
       "_comment": "Beam clashes (decision 115): Gale Cannon, Inferno Blast and Water Cannon meeting head-on. Each jump press pushes the clash point 1/pressesToWin of the way (times empoweredMultiplier for a noon or full-moon beam, avatarStateMultiplier for Gale Cannon); at most maxPressesPerTick count per tick. NPCs press npcPressesPerSecond. After maxTicks the side ahead wins (a draw throws both back by drawKnockback). The loser takes obliterateDamage through every guard and winKnockback. Clients within broadcastRadius see it; the two benders watch from the side, sideViewDistance times the clash's length away. /bending creative clash puts its dummy simulatorDistance ahead. Decision 125: the stronger blast also pushes by itself, strengthDriftPerSecond of the line a second for each whole point of strength it has over the other. A bender leans in and drives forward once the point is stanceLead past the middle towards the other side, and bends back when it is that far towards them. The ground shakes within shakeRadius (shakeStrength, more as it nears its end). When it is decided the winner's blast is drawn going through for finishTicks, and the two benders keep the side view that long.",
       "pressesToWin": 36,

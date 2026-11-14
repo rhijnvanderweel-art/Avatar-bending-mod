@@ -182,6 +182,15 @@ public final class ServerEvents {
 			Meditation.forget(newPlayer.getUUID());
 			Hover.repair(newPlayer);
 			ServerNetworking.sendInitialState(newPlayer);
+			// the client builds its new player from the respawn packet: send the bender's data (blue fire and all) again
+			// once it surely has, so nothing falls back to the defaults after a death (decision 128)
+			for (int delay : new int[] {5, 40}) {
+				com.avatarbending.world.Scheduler.later(delay, () -> {
+					if (newPlayer.isRemoved() || newPlayer.connection == null) return;
+					Benders.syncData(newPlayer);
+					Benders.refreshPublic(newPlayer);
+				});
+			}
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayer p) com.avatarbending.ability.koizilla.Koizilla.forget(p);

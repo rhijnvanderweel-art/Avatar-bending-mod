@@ -3,10 +3,14 @@
 	"id": "avatarbending-shots",
 	"version": "1.0.0",
 	"name": "Avatar Bending screenshots",
-	"description": "Takes in-game screenshots of the Koizilla for the CI's shots job (decision 127). Not part of the mod.",
+	"description": "Client game tests for the CI's shots job (decision 127, 128): in-game screenshots and checks. Not part of the mod.",
 	"environment": "client",
 	"entrypoints": {
-		"fabric-client-gametest": ["com.avatarbending.shots.KoizillaShots"]
+		"fabric-client-gametest": [
+			"com.avatarbending.shots.AbilityShots",
+			"com.avatarbending.shots.KoizillaShots",
+			"com.avatarbending.shots.BlueFireChecks"
+		]
 	},
 	"depends": {
 		"avatarbending": "*"

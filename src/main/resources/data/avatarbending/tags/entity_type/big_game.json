@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    "minecraft:warden",
+    "minecraft:elder_guardian",
+    "minecraft:enderman",
+    "minecraft:ravager",
+    "minecraft:iron_golem",
+    {
+      "id": "minecraft:piglin_brute",
+      "required": false
+    },
+    "minecraft:evoker",
+    "minecraft:hoglin",
+    {
+      "id": "minecraft:zoglin",
+      "required": false
+    },
+    {
+      "id": "minecraft:breeze",
+      "required": false
+    },
+    {
+      "id": "minecraft:creaking",
+      "required": false
+    },
+    "minecraft:shulker",
+    "minecraft:ghast"
+  ]
+}

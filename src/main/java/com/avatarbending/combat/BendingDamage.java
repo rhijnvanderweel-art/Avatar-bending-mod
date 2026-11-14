@@ -75,7 +75,7 @@ public final class BendingDamage {
 	public static float hurt(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
 		if (target == attacker.entity() || !target.isAlive()) return 0;
 		ServerLevel level = attacker.level();
-		float amount = base * Modifiers.damage(attacker, ability);
+		float amount = base * Modifiers.damage(attacker, ability) * againstCreature(target);
 		Vec3 from = attacker.entity().position();
 		if (kind != Kind.LIGHTNING) { // Lightning Strike goes through every shield, sphere and guard
 			for (Defense d : DEFENSES) {
@@ -99,11 +99,30 @@ public final class BendingDamage {
 	public static float pierce(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
 		if (target == attacker.entity() || !target.isAlive()) return 0;
 		ServerLevel level = attacker.level();
-		float amount = base * Modifiers.damage(attacker, ability);
+		float amount = base * Modifiers.damage(attacker, ability) * againstCreature(target);
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
 		cookIfFire(target, kind);
 		return target.hurtServer(level, source, amount) ? amount : 0;
+	}
+
+	/** Creatures the mod treats as big game: bending hits them harder (decision 128). */
+	public static final TagKey<net.minecraft.world.entity.EntityType<?>> BIG_GAME = TagKey.create(Registries.ENTITY_TYPE, AvatarBending.id("big_game"));
+
+	/**
+	 * How much harder bending hits {@code target} than a player (decision 128): players and the mod's own people take the
+	 * plain damage (it is kept low so nobody is one-shot through armor that does not count); every other creature takes
+	 * {@code combat.mobs.damageMultiplier} times as much, big game ({@link #BIG_GAME}) {@code bigGameMultiplier} times,
+	 * and a creature with a lot of health a little more again.
+	 */
+	public static float againstCreature(LivingEntity target) {
+		if (target instanceof net.minecraft.world.entity.player.Player || target instanceof Benders.BenderProvider
+				|| target instanceof com.avatarbending.npc.BenderNpc) return 1f;
+		com.avatarbending.config.ConfigTree.Section c = com.avatarbending.config.BendingConfig.get().section("combat.mobs");
+		float m = target.getType().is(BIG_GAME) ? c.f("bigGameMultiplier") : c.f("damageMultiplier");
+		float over = target.getMaxHealth() - c.f("healthFrom");
+		if (over > 0) m *= 1f + Math.min(c.f("healthBonusMax"), over / Math.max(1f, c.f("healthPer")));
+		return m;
 	}
 
 	/**

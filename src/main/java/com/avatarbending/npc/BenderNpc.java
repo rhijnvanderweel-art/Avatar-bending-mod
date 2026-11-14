@@ -65,6 +65,11 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	private static final EntityDataAccessor<Boolean> BLUE_FIRE = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.BOOLEAN);
 	/** The benders' blessing necklace is drawn on it (off by default; decision 115). */
 	private static final EntityDataAccessor<Boolean> SHOW_BLESSING = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.BOOLEAN);
+	/**
+	 * Hama is only there on full-moon nights (decision 128): the rest of the time she is "away", not drawn, not there to
+	 * touch, waiting at her home for the next full moon. She does not leave in the middle of a fight.
+	 */
+	private static final EntityDataAccessor<Boolean> AWAY = SynchedEntityData.defineId(BenderNpc.class, EntityDataSerializers.BOOLEAN);
 
 	private final NpcVariant variant;
 	/**
@@ -75,6 +80,8 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	private BenderCombatGoal combat;
 	/** Iroh: his lightning scroll is gone (given away or dropped). One scroll per Iroh, whoever gets it. */
 	private boolean scrollGiven;
+	/** When something last hurt it (Hama does not leave in the middle of a fight). */
+	private long lastHurtAt = -100000;
 	private boolean lowHealthSaid;
 	/** Game time of the last bending hit it took (a push into lava or off a cliff still counts as bending). */
 	private long lastBendingHit = Long.MIN_VALUE / 2;
@@ -112,6 +119,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		builder.define(SKIN, 0);
 		builder.define(BLUE_FIRE, false);
 		builder.define(SHOW_BLESSING, false);
+		builder.define(AWAY, false);
 	}
 
 	/** The goals every NPC bender has (the variant is not known yet here, see the constructor). */
@@ -221,6 +229,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 		super.tick();
 		if (!(level() instanceof ServerLevel)) return;
 		if (variant.resident() && !hasHome()) setHomeTo(blockPosition(), character().i("homeRadius"));
+		if (variant == NpcVariant.HAMA && fullMoonOnly((ServerLevel) level())) return;
 		// after movement: face the aim again, so the abilities ticking at the end of the server tick fire where it looks
 		if (combat != null) combat.reaim();
 		Stamina.tick(bender());
@@ -232,6 +241,56 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 			lowHealthSaid = true;
 			say("low");
 		}
+	}
+
+	/** True while Hama is away (not a full-moon night): nothing to see, hit, push or talk to. */
+	public boolean away() {
+		return this.entityData.get(AWAY);
+	}
+
+	/**
+	 * Hama comes on full-moon nights only (decision 128). Out of them, once she is not fighting, she leaves in a swirl of
+	 * mist and waits, unseen and untouchable, at her home; when the full moon rises she steps out of the mist there.
+	 * Returns true while she is away (the rest of her tick is skipped).
+	 */
+	private boolean fullMoonOnly(ServerLevel level) {
+		boolean fighting = getTarget() != null || level.getGameTime() - lastHurtAt < 200;
+		boolean present = com.avatarbending.world.TimeConditions.isFullMoon(level) || fighting;
+		if (!present && !away()) {
+			com.avatarbending.net.Fx.send(level, "spirit.kyoshi_mist", position().add(0, 1, 0), net.minecraft.world.phys.Vec3.ZERO, 1f, 0);
+			com.avatarbending.sound.BendingSounds.play(this, "npc.hama.voice", 0.6f);
+			this.entityData.set(AWAY, true);
+			setTarget(null);
+			getNavigation().stop();
+			setInvisible(true);
+			if (hasHome()) {
+				BlockPos home = getHomePosition();
+				teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+			}
+			if (bossBar != null) bossBar.removeAllPlayers();
+		} else if (present && away()) {
+			this.entityData.set(AWAY, false);
+			setInvisible(false);
+			com.avatarbending.net.Fx.send(level, "spirit.kyoshi_mist", position().add(0, 1, 0), net.minecraft.world.phys.Vec3.ZERO, 1f, 0);
+			com.avatarbending.sound.BendingSounds.play(this, "npc.hama.voice", 0.8f);
+		}
+		if (away()) {
+			setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+			getNavigation().stop();
+			if (getTarget() != null) setTarget(null);
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public boolean isPickable() {
+		return !away() && super.isPickable();
+	}
+
+	@Override
+	public boolean isPushable() {
+		return !away() && super.isPushable();
 	}
 
 	@Override
@@ -381,6 +440,8 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 
 	@Override
 	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		if (away()) return false;
+		if (source.getEntity() != null) lastHurtAt = level.getGameTime();
 		if (source.is(BendingDamage.BENDING_TAG)) lastBendingHit = level.getGameTime();
 		return super.hurtServer(level, source, amount);
 	}
@@ -436,6 +497,7 @@ public class BenderNpc extends Monster implements Benders.BenderProvider {
 	/** Golems and other mobs leave Iroh and the tribe alone unless they are fighting. */
 	@Override
 	public boolean canBeSeenAsEnemy() {
+		if (away()) return false;
 		if (variant == NpcVariant.IROH || variant.kind() == NpcVariant.Kind.PEACEFUL) return getTarget() != null && super.canBeSeenAsEnemy();
 		return super.canBeSeenAsEnemy();
 	}
