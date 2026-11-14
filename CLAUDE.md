@@ -29,23 +29,28 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - Eight terrain-fitting structures: the Fire Temple (and its Roku variant), the Northern Water Tribe, Hama's village,
   Iroh's tea camp, the air temple with the sanctuary of the Avatars, Kyoshi Island and the Fire Nation wreck.
 - Meditation and a Spirit World (its own blocks, floating islets) with Tui and La.
+- The Koizilla (round 18): a 100-block giant of water a player becomes with La (`ability/koizilla/`), its own four moves.
 - 27 achievements.
 
-All 12 planned phases and seventeen request rounds after them are finished.
+All 12 planned phases and eighteen request rounds after them are finished.
 
-**Current state**: requests round 17 (decision 125) is done (NOTES.md §4.27): Fire Daggers as Blender blades of
-living fire whose direction the animations key (blade tracks) with a four-stab combo; Phoenix Dive's bird as a real
-phoenix (Blender, wing beat and stoop blended by `PhoenixRenderer`) and an explosion with a blast wave
-(`Craters.blastWave`); beam clashes redrawn (`ClashRenderer`), with struggle poses and a stronger blast that bears
-down by itself; Ocean's Wrath 2400 wide with 129 columns, drawn only within sight; and **the config follows changed
-defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). The last code commit
-is `348a0c9` (CI run #343 passed on it: build, smoke test, world test, gameplay test); the commit after it,
-`c39f02e`, only adds the docs and the in-game descriptions, and CI run #344 passed on it. The jar is the
-`avatarbending-jar` artifact of that run:
-https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43056913357/artifacts/13872600129
-**Round 17 lives on branch `claude/upbeat-bohr-qtwwwm`** (the branch that session was given), on top of round 16 of
-`claude/avatar-bending-mod`. It has not been brought into `claude/avatar-bending-mod`: ask the owner, or fast-forward
-it if they say so, before building on the older branch.
+**Current state**: requests round 18 (decision 126) is done (NOTES.md §4.28): **the Koizilla, "the base"**. A rigged
+Blender giant (`tools/blender/build_koizilla.py` → `models/rig/koizilla.abr`, the first rig: `RigAsset`, `KoizillaRig`
+solves the pose, `KoizillaPoser` is the animations as code), ridden by the player in its chest (`KoizillaEntity`),
+hit through six `KoiBody` pieces found by `LevelMixin`; La's transformation, the far camera, waves round the hotbar;
+four moves (fists with grab and throw, Ocean's Wrath, the domain's water walls, block-built ice spikes); swimming
+with a waterline and clinging water. Granted with `/bending creative koizilla @s`, `B` transforms, three sneaks end it.
+The last code commit is `ede4873` (CI run #351 passed on it: build, smoke test, world test with the Koizilla
+checks, gameplay test). The jar is the `avatarbending-jar` artifact of that run:
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/43605100159/artifacts/14118261744
+Nothing of the Koizilla has been seen in a client yet (renderer, camera, HUD, animations, sounds).
+Round 17 (decision 125, NOTES.md §4.27): Fire Daggers as Blender blades of living fire (blade tracks, four stabs); a
+real phoenix and its blast wave; beam clashes redrawn; Ocean's Wrath 2400 wide; **the config follows changed
+defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). A hotfix after it
+(`58eccd3`) let the tsunami packet carry 129 columns (it allowed 64 and disconnected every client).
+**Rounds 17 and 18 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
+round 16 of `claude/avatar-bending-mod`. They have not been brought into `claude/avatar-bending-mod`: ask the owner,
+or fast-forward it if they say so, before building on the older branch.
 **Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
 first written with, so defaults changed in later rounds (tsunami width, crater sizes, ...) did not reach a player
 with an older file. When the owner says a change "did nothing", check whether it was a config default first.
@@ -82,7 +87,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **126**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **127**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
