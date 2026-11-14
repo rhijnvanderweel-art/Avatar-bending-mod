@@ -30,7 +30,7 @@ import com.avatarbending.util.Motion;
  * million of them), so it is a thing of its own: this class keeps it on the server and decides what it does, and the
  * clients are sent it ({@link Payloads.KoiDomain}) and draw it.
  *
- * <p>Whoever is in the water of the wall (other than the giant that made it) is hurt every tick and pushed back
+ * <p>Whoever is in the water of the wall (other than the giant that made it) is hurt for every tick they stay and pushed back
  * towards the middle, so nobody swims out through it or climbs it. A domain lasts {@code durationTicks}, or until its
  * maker stops being a Koizilla; then the wall falls. While someone stands in a domain no tsunami can be raised there
  * ({@link #inside}).
@@ -153,9 +153,10 @@ public final class Domains {
 				Vec3 push = back.scale(c.d("wallPush") * (0.5 + into) + Math.max(0, outward));
 				Motion.set(e, new Vec3(v.x * 0.5 + push.x, Math.min(v.y, 0.1) - 0.04, v.z * 0.5 + push.z));
 			}
-			e.invulnerableTime = 0;
-			BendingDamage.pierce(maker, e, Abilities.KOI_DOMAIN, BendingDamage.Kind.WATER, c.f("wallDamagePerTick"));
-			if ((age + e.getId()) % 8 == 0) {
+			// a creature that was just hurt shrugs off the next half second of hits, so a tick's worth each tick would mostly
+			// be lost: the same damage is dealt in one piece every ten ticks
+			if ((age + e.getId()) % 10 == 0) {
+				BendingDamage.pierce(maker, e, Abilities.KOI_DOMAIN, BendingDamage.Kind.WATER, c.f("wallDamagePerTick") * 10);
 				BendingSounds.play(e, "koizilla.domain_burn", 1f);
 				Fx.send(d.level, "koizilla.domain_burn", e.position().add(0, e.getBbHeight() * 0.5, 0), back, 1f, 0);
 			}
