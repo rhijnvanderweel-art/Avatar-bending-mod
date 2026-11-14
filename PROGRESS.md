@@ -1219,7 +1219,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Animations** (implemented, not visually verified; the model and the poses checked in Blender's renders: `tools/blender/previews/koizilla.jpg`)
 
 - The giant's motions are all code (`client/render/KoizillaPoser`): standing, walking, swimming, holding, punch, smash, grab, throw, the raised arms and push of Ocean's Wrath, the domain, the spikes. Secondary motion (whiskers, crest, flinch, head lag) runs on springs per giant on each client.
-- **Seen in the game for the first time:** the build can now start a real Minecraft client on GitHub (no screen, software graphics), turn a player into the Koizilla and take screenshots: from behind and from the front, by day and at night, a punch, a smash, Glacier Spikes and the domain. They showed the solid body and the glow working, the face as in your pictures, and three things that were fixed: the fists' trails looked like white beams of light (now a short blue smear), the camera's view was blocked by the giant's back, and at a short view distance the giant faded into the fog.
+- **Seen in the game for the first time:** the build can now start a real Minecraft client on GitHub (no screen, software graphics), turn a player into the Koizilla and take screenshots: from behind and from the front, by day and at night, a punch, a smash, Glacier Spikes and the domain. They showed the solid body and the glow working, the face as in your pictures, and four things that were fixed: the fists' trails looked like white beams of light (now a short blue smear), the light in a striking hand was a white sun (now a smaller blue glow), the camera's view was blocked by the giant's back, and at a short view distance the giant faded into the fog.
 - **Checked outside the game:** the game's own animation code was run outside Minecraft (`tools/koizilla_frames`) through every move at the real timings, and 24 moments were rendered, from each wind-up to the tick each blow lands. The punch, the grab and the smash now put the fist within two blocks of their target on that tick. This is what found the late fists, the smashes stopping above the ground and the rider left behind. The colours, glow and lighting in the game are still unseen.
 - Damage, sound and broken ground still land on the tick the fist arrives (the server's `*HitTick` numbers).
 
@@ -1233,6 +1233,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The giant now draws its body several times a frame (the body, its glow, its outline, the shimmer: about 36,000 triangles each, the outline and shimmer only where they show). On a weak computer that may cost frames; `koizilla.shimmer` false and a smaller `koizilla.glowDistance` cut it down.
 - In the domain the push depends on where you first touched its water: someone who walks round the outside and then up the slope is treated as an outsider.
 - The giant still has no survival way to be earned (only the command) and still passes through terrain.
+- From the camera behind it, the giant's body still hides the ground right in front of it: look down to see where a smash lands (the crosshair then passes over its head), or use F5.
+- The in-game screenshots are taken with software graphics on a flat test world at view distance 8: the domain's walls, 200 blocks out, lie in the fog there and have not been seen yet; sounds are off in that test.
 
 **Deviations**
 

@@ -567,9 +567,10 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		float pulse = 0.85f + 0.15f * Mth.sin(st.time * 0.09f);
 		float line = Float.isNaN(st.waterline) ? -1e9f : st.waterline;
 		if (st.strike > 0.02f) {
-			int hand = scale(0xBFEFFF, 0.8f * st.strike * born);
-			if (st.palmL.y > line) SoftGlow.blob(p, buffer, st.palmL.x, st.palmL.y, st.palmL.z, 0.32f, hand);
-			if (st.palmR.y > line) SoftGlow.blob(p, buffer, st.palmR.x, st.palmR.y, st.palmR.z, 0.32f, hand);
+			// light in the striking hand: blue, not a white sun that hides the blow (seen in the game's own screenshots)
+			int hand = scale(0x8FD8FF, 0.6f * st.strike * born);
+			if (st.palmL.y > line) SoftGlow.blob(p, buffer, st.palmL.x, st.palmL.y, st.palmL.z, 0.26f, hand);
+			if (st.palmR.y > line) SoftGlow.blob(p, buffer, st.palmR.x, st.palmR.y, st.palmR.z, 0.26f, hand);
 		}
 		if (st.firstPerson) return; // the camera sits in the chest: the body's own light would only blind it
 		int eye = scale(0xFFFFFF, 0.95f * born);
