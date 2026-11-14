@@ -95,6 +95,7 @@ final class WorldTest {
 		com.avatarbending.ability.koizilla.Koizilla.grant(p, true);
 		float healthBefore = p.getMaxHealth();
 		int tempBefore = com.avatarbending.world.TempBlocks.count();
+		float plain = com.avatarbending.combat.DamageReducers.apply(p, level.damageSources().generic(), 10f);
 		if (!com.avatarbending.ability.koizilla.Koizilla.becomeNow(p)) {
 			problems.add("koizilla: the form could not begin");
 			return;
@@ -106,11 +107,11 @@ final class WorldTest {
 				problems.add("koizilla: the player is not in the form after transforming");
 				return;
 			}
-			if (p.getVehicle() != body) problems.add("koizilla: the player does not ride in the body's chest");
+			// (a fake player refuses to ride anything, so the seat in the chest cannot be checked here)
 			if (p.getMaxHealth() <= healthBefore) problems.add("koizilla: the giant has no more health than the player had");
 			float cut = com.avatarbending.combat.DamageReducers.apply(p, level.damageSources().generic(), 10f);
-			if (Math.abs(cut - 10f * com.avatarbending.config.BendingConfig.get().f("koizilla.damageTaken")) > 0.01f) {
-				problems.add("koizilla: a hit of 10 is cut to " + cut + ", not to the configured share");
+			if (Math.abs(cut - plain * com.avatarbending.config.BendingConfig.get().f("koizilla.damageTaken")) > 0.01f) {
+				problems.add("koizilla: a hit of " + plain + " is cut to " + cut + ", not to the configured share");
 			}
 			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_FISTS.id())) {
 				problems.add("koizilla: the fists are not out");
@@ -132,11 +133,19 @@ final class WorldTest {
 			// slot 4: spikes of ice, made of temporary blocks
 			p.setXRot(60f);
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 3, false);
+			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_SPIKES.id())) {
+				problems.add("koizilla: the ice spikes did not start (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_SPIKES) + ")");
+			}
 			for (int k = 0; k < 40; k++) com.avatarbending.ability.AbilityRunner.tick(server);
-			if (com.avatarbending.world.TempBlocks.count() <= tempBefore) problems.add("koizilla: the ice spikes placed no blocks");
+			if (com.avatarbending.world.TempBlocks.count() <= tempBefore) {
+				problems.add("koizilla: the ice spikes placed no blocks (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_SPIKES) + ")");
+			}
 
 			// slot 3: the domain, and no tsunami inside it
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 2, false);
+			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_DOMAIN.id())) {
+				problems.add("koizilla: the domain did not start (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_DOMAIN) + ")");
+			}
 			for (int k = 0; k < 50; k++) com.avatarbending.ability.AbilityRunner.tick(server);
 			if (!com.avatarbending.ability.koizilla.Domains.inside(level, p.position())) problems.add("koizilla: no domain stands round the giant after the cast");
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 1, false);
@@ -153,7 +162,6 @@ final class WorldTest {
 			com.avatarbending.ability.koizilla.Domains.clear();
 		}
 		if (com.avatarbending.ability.koizilla.Koizilla.involved(p)) problems.add("koizilla: the form did not end");
-		if (p.getVehicle() != null) problems.add("koizilla: the player still rides the body after the form ended");
 		if (Math.abs(p.getMaxHealth() - healthBefore) > 0.01f) problems.add("koizilla: the player's health did not go back to what it was");
 		if (com.avatarbending.world.TempBlocks.count() != tempBefore) problems.add("koizilla: ice was left standing after the form ended");
 		if (com.avatarbending.ability.koizilla.Domains.inside(level, p.position())) problems.add("koizilla: the domain still stands after the form ended");
@@ -540,6 +548,17 @@ final class WorldTest {
 		}
 		skeleton.discard();
 		AvatarBending.LOGGER.info("World test: Puppet Master possession checked");
+	}
+
+	/** Everything that decides whether a Koizilla move may start, for the report of a failed check. */
+	private static String koiState(FakePlayer p, com.avatarbending.bender.PlayerBender b, com.avatarbending.ability.AbilityDef def) {
+		com.avatarbending.entity.KoizillaEntity body = com.avatarbending.ability.koizilla.Koizilla.body(p);
+		return "fighting=" + b.fighting() + " form=" + com.avatarbending.ability.koizilla.Koizilla.inForm(p) + " body=" + (body != null)
+				+ " alive=" + p.isAlive() + " removed=" + p.isRemoved() + " spectator=" + p.isSpectator() + " element=" + b.element()
+				+ " restrained=" + com.avatarbending.ability.Restraints.isRestrained(p) + " possessing=" + Possession.isPossessing(p)
+				+ " cooldown=" + b.runtime().onCooldown(def.id(), b.now()) + " check=" + com.avatarbending.ability.koizilla.Koizilla.check(b)
+				+ " fists=" + com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_FISTS.id())
+				+ " health=" + p.getHealth() + " at=" + p.blockPosition() + " loaded=" + ((ServerLevel) p.level()).isLoaded(p.blockPosition());
 	}
 
 	private static FakePlayer player(ServerLevel level, String name) {

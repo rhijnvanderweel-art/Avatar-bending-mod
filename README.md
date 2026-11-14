@@ -40,6 +40,7 @@ The jar of every commit is on the repository's **Actions** page: open the latest
 | Choose element | `G` | Element selection (only while you have none) |
 | Ability slots | `1`–`7`, mouse wheel | *Keys* scheme: cast the ability (click abilities need an empty hand); the wheel moves through the item hotbar on the left. *Scroll* scheme: select a slot, right click casts; bending comes first, whatever is in your hands (food, a shield, a bow) |
 | Seismic menu | crouch + `↑` | Earth: choose whom seismic sense shows |
+| Become the Koizilla | `B` | Transform (if you were granted the form); sneak three times to end it |
 | Sub-element bar | `↑` / `↓` | Switch to your 2-slot lightning / bloodbending bar and back |
 | Sub-element slots | `←` / `→` | Pick sub-slot 1 or 2 |
 | Right click | | Bend with the selected slot (tap, hold, charge or toggle) |
@@ -154,6 +155,23 @@ A giant move needs its element's **full potential**, learned once per element: *
 
 Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall, Earthen Moon) are shot in Blender and only you see your own. **Nobody can hurt you while you are in a cutscene** (also not knock you back, freeze, bloodbend or possess you).
 
+### The Koizilla
+
+The merge of a bender and La, the ocean spirit: a giant of glowing water a hundred blocks tall. For now it is given by command (`/bending creative koizilla @s`); whoever has it sees waves lapping round their ability bar.
+
+Press **`B`** (with an element, under the open sky): La swims twice round you, climbs and dives into your head, a burst of light swells, and out of it the giant rises with you in its chest. The view switches to third person, far behind it (F5 still gives first person). **Sneak three times quickly** to end the form.
+
+As the Koizilla you take only 30 percent of every hit, have about 100 hearts and heal slowly, and nothing can freeze, hold, bloodbend or push you; but you have no items (no eating either) and none of your own bending. It can be hit anywhere on its body. Slots 1-4 are its moves:
+
+| Slot | Move | What it does |
+|---|---|---|
+| 1 | **Fists of the Ocean** | No cooldown. Click: a punch at what you look at. Looking down at the ground: both fists smash into it. Hold the button: grab a creature under the crosshair, or else tear a lump out of the ground (its blocks still joined). Click again: throw it. The ground breaks the way the blow fell. |
+| 2 | **Ocean's Wrath** | The Avatar State's tsunami, raised by the giant. Not inside a Koizilla's domain. |
+| 3 | **Koizilla's Domain** | A cutscene, then walls of glowing water rise in a ring 200 blocks out and 150 high for 45 seconds. Whoever enters the wall is hurt and pushed back in. No tsunami can be raised inside. One minute's cooldown. |
+| 4 | **Glacier Spikes** | Massive spikes of ice, made of blocks, burst out of the ground where you look, leaning every way; whoever one grows into is hurt badly and thrown. Ten seconds' cooldown. |
+
+In a large body of water the giant sinks to its waist and swims three times as fast; nothing of it shows below the surface, and water clings to it where it comes out.
+
 ---
 
 ## Items
@@ -214,6 +232,7 @@ Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (
 | `/gamerule avatarbending:do_burn_out true\|false` | Burn-out on or off |
 | `/bending creative nostamina true\|false [players]` · `nocooldowns true\|false [players]` · `avatarstate true\|false [players]` | Testing: bend without using stamina, or without cooldowns, or (Avatars only) stay in the Avatar State for good with unlimited power and no cooldowns, stamina or burn-out (each stays on until switched off) |
 | `/bending creative sub <lightning\|blood> true\|false [players]` · `xp <amount> [players]` · `fullpotential <air\|water\|fire\|earth\|all> true\|false [players]` | Testing: give or take a sub-element, give bending exp, give or take an element's full potential |
+| `/bending creative koizilla [players] [true\|false]` | Give (or take) the power to become the Koizilla with the `B` key |
 | `/bending creative clash <air\|fire\|water> [normal\|full] [normal\|full]` | Practise a beam clash against a dummy bender (your power, its power) |
 | `/bending blessing <targets> true\|false` | Show or hide the benders' blessing necklace on NPC benders |
 | `/bending debug cooldowns reset` · `stamina refill` · `unlockall` | Testing helpers |

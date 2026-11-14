@@ -966,3 +966,48 @@ Setup: keep your old `config/avatarbending.json` (do not delete it: that is the 
 - [ ] Phoenix: the wing tips trail the beat, the feathers bend, the tail plumes wave; the stoop blends in and out smoothly; the roll into a turn is smooth and to the right side (right wing down in a right turn).
 - [ ] Clash: braced (trembling), driving (a shove every half second), buckling (bent back, head ducked, arms shaking); the change between them is a blend, not a snap; the winner's thrust and the loser's fall play to the end.
 
+
+## Requests round 18 (the Koizilla: the base)
+
+Setup: a world with cheats, an element (`/element @s water`), an open plain near the sea. `/bending creative koizilla @s`.
+
+- [ ] **Hotbar**: in fighting mode (R) pixel waves lap round the ability bar, two rows drifting opposite ways. Without the grant (`/bending creative koizilla @s false`) they are gone, and `B` says the ocean spirit does not answer.
+- [ ] **Transformation** (`B`): you stand still; a glowing black koi swims twice round you, rising from your feet to your head, climbs high above you and dives into your head. A burst of light swells and hides everything; as it fades the giant rises to its full height with you in its chest. You cannot be hurt until it stands. A cutscene shows it: close circling, looking up at the dive, thrown back by the light, then far off as the giant rises.
+- [ ] Under a roof or in a cave: `B` says it needs the open sky.
+- [ ] **The giant**: about 100 blocks tall, glowing light blue, a koi's head with barbels and a crest, long arms, no legs (a column of water with a skirt). You are visible in its chest and glow like in the Avatar State. The view is third person from far behind; F5 gives first person (you see its arms), F5 again third person.
+- [ ] Walk (WASD): it glides over hills and forests without breaking them, turns after your view, its head follows your eyes.
+- [ ] **No hotbar**: the item hotbar on the left is gone; right click with food in hand does not eat; you cannot break or place blocks. The bar shows four moves in slots 1-4.
+- [ ] **Health**: about 100 hearts. Let a zombie or another player hit its foot: you lose health (30 percent of the hit). An arrow shot at its body hits. Deep Freeze, Puppet Master and knockback do nothing to it.
+- [ ] **Punch**: look ahead and click: a fist drives out at the crosshair, left and right in turn. Punch a mountainside: an oval pit about 12 blocks across, rubble flying out. A mob at the crosshair is hit hard and thrown.
+- [ ] **Smash**: look down at the ground and click: both fists go up and come down; two craters side by side with cracks, trees round them torn up, mobs thrown into the air.
+- [ ] **Grab the ground**: look at the ground, hold the left button: the hand reaches down, closes and lifts a lump of the ground (grass on top, dirt and stone below, as it lay); a pit is left. Click: it winds up and throws the lump at the crosshair; a crater where it lands, blocks scattered.
+- [ ] **Grab a creature**: look at a cow, hold the left button: it is in the giant's palm. Click: it is thrown at the crosshair and hurt where it lands.
+- [ ] **Ocean's Wrath** (slot 2): arms up, then thrown forward: the tsunami rises in front of the giant and rolls away. The giant is not hurt by it.
+- [ ] **Koizilla's Domain** (slot 3): a cutscene (from below as the hands go up, then from high behind); walls of glowing water rise in a ring 200 blocks out, 150 high. Walk a mob or a second player into the wall: hurt every half second and pushed back in. Slot 2 inside the domain: refused ("No tsunami rises inside a Koizilla's domain"). After 45 seconds the wall sinks. Cooldown 60 seconds.
+- [ ] **Glacier Spikes** (slot 4): look at the ground 60 blocks away: six spikes of ice burst out one after another, leaning different ways, 20-36 blocks long, made of ice blocks. A mob there is hurt and thrown. After about 8 seconds they crumble, leaving nothing. Cooldown 10 seconds.
+- [ ] **Water**: walk into the sea: the giant sinks to its waist and moves about three times as fast. Nothing of it shows under the surface (look from under water with a second player or spectator). Where it leaves the water a paler, thicker skin of water clings to it, highest in slow tongues, never above its stomach.
+- [ ] **Ending**: sneak three times within a second and a half: the giant falls as water, you stand on the ground (or the water) below, unhurt; your health is the same share of your normal hearts; the view goes back to what it was. Spikes and the domain are gone.
+- [ ] Die as the giant, or log out and in: you are an ordinary player again, no giant left, normal health.
+- [ ] `/gamerule mobGriefing false`: every move plays, nothing breaks; the grabbed lump is a copy.
+- [ ] Config: `koizilla.height` 60 and restart: a smaller giant, its reach and camera fitting.
+
+**2 players**
+
+- [ ] B watches A transform from 50 blocks: La circling, the light, the giant rising. B sees A small in the chest.
+- [ ] B sees the giant's punches, smashes, the lump in its hand and its flight exactly where A aims them, and the same spikes and wall.
+- [ ] B attacks the giant's foot with a sword and with bending (Fire Stream, Boulder Throw, Water Cannon): A loses health each time. A's own moves never hurt A.
+- [ ] A grabs B: B rides in the palm, cannot sneak out, is thrown and hurt where they land.
+- [ ] B (avatar, Avatar State, water) inside A's domain: Ocean's Wrath is refused. Outside: B's tsunami hurts the giant but does not carry it.
+- [ ] B stands 300 blocks away: the domain's wall and the giant are still drawn; the smash still shakes B's screen a little.
+- [ ] Two giants: each can punch the other; neither can grab the other.
+
+**Animation review**
+
+- [ ] (`/bending debug slowmo 0.25` helps.) Punch: the fist is cocked at the shoulder as the trunk winds back, then driven out with the trunk turning into it, held a moment, drawn back; the other fist stays up on guard. The fist arrives when the pit appears.
+- [ ] Smash: a lean back with both fists over the head, then the trunk folds over them; the craters appear as the fists land.
+- [ ] Grab: an open hand reaches down, closes, lifts to in front of the chest, palm up. Throw: the hand swings up behind the shoulder, whips forward, follows through.
+- [ ] Ocean's Wrath and the domain: the arms rise wide and slowly, the head goes back, the mouth opens; the push is both palms forward.
+- [ ] Spikes: the right hand sweeps low towards the spot, then jerks up as the ice comes.
+- [ ] Standing: it breathes, the crest and barbels sway; walking it leans a little; swimming fast it lies forward with its arms trailing.
+- [ ] No pose snaps: every motion starts from and returns to the stance (or the holding pose).
+- [ ] The player in `koizilla/transform`: head following the fish, arms opening, head back and arms wide at the dive.

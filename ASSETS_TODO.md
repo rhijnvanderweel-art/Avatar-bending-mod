@@ -55,6 +55,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 32x32 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 32x32 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png` | 32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/domain.png` | 32x32 symbol of koizilla.domain (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/fists.png` | 32x32 symbol of koizilla.fists (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/ice_spikes.png` | 32x32 symbol of koizilla.ice_spikes (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/oceans_wrath.png` | 32x32 symbol of koizilla.oceans_wrath (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast) |
@@ -345,6 +349,8 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/active_glow.png` | 18x18 ring over an active toggle (tinted, pulsing) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/charge_frame.png` | 18x4 charge meter frame inside the selected slot |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png` | 22x22 medallion behind the element symbol left of the ability bar |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves.png` | 32x32 tile of pixel waves round the hotbar of someone who can become the Koizilla (decision 126) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves_form.png` | 32x32 tile of the higher, brighter waves round the hotbar in the Koizilla form |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png` | 24x24 corner-bracket selection frame (tinted with the element color) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png` | 142x7 stamina bar track |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_fill.png` | 140x5 stamina bar fill (grey gradient, tinted with the element color) |

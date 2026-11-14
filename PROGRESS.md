@@ -1108,3 +1108,55 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The stronger blast pushing by itself is a rule change, not only a look: an empowered beam now wins a clash in which nobody mashes.
 - The phoenix's blast wave also hurts and throws creatures beyond the fireball (up to 130 blocks), which the old explosion did not.
 
+
+## Requests round 18 (the Koizilla: the base)
+
+**Done** (decision 126)
+
+- **The Koizilla**: the merge of a bender and La, the ocean spirit. A giant of glowing water, 100 blocks tall (`koizilla.height`), modelled and rigged in Blender: a koi's head with barbels, cheek fins and a crest, a deep chest on a narrow waist, long arms with webbed three-fingered hands, and below the hips a column of water that flares into a skirt of waves. An original design; the show is only the reference.
+- **Getting it**: `/bending creative koizilla @s` (add `false` to take it away). While you can transform, pixel waves lap round your ability bar; in the form they stand higher and brighter.
+- **Transforming**: press `B` (Options → Controls → "Become the Koizilla"). La swims twice round you, climbing from your feet to your head, swims up high above you and dives into your head. The impact is a burst of light that swells until it hides everything; out of it the giant rises (34 ticks) with you carried up in its chest. You get a short cutscene of it and cannot be hurt until the giant stands. You need an element and the open sky above you.
+- **In the form**
+  - You float in the middle of its chest, visible through the water, and you glow like in the Avatar State. The giant has a light-blue spirit glow: its whole body shines, with soft light on its eyes, its mouth, the core round you and its hands when it strikes.
+  - The view switches to third person by itself, far behind the giant (130 blocks); F5 still switches to first person, where you see its arms.
+  - 70 percent damage resistance (`koizilla.damageTaken` 0.3), 180 more health, slow healing (0.4 a second). No items: nothing can be used, eaten, attacked or broken with your own hands, and the item hotbar is hidden. Nothing can freeze, hold, bloodbend, push or carry the giant.
+  - It can be hit: six big boxes from its foot to its head pass every hit on to you, so swords, arrows and every bending attack that touches the body count.
+  - Your fighting slots 1-4 are its four moves; nothing else (no bending of your own, no Avatar State moves).
+  - **Sneak three times quickly** to end the form. It also ends when you die or leave. You are set down on the ground under it.
+- **Move 1, Fists of the Ocean** (no cooldown): click to punch at what you look at, one fist then the other. Look down (38 degrees or more) and click: both fists come down on the ground. Hold the button: it grabs. With a creature under the crosshair it takes the creature into its hand; otherwise it tears a piece out of the ground, a lump about 12 blocks across made of the real blocks, still joined as they lay. Click again to throw what it holds at what you look at.
+  - The ground breaks the way the blow fell: a punch drives an oval pit into whatever it hits, along the blow, and throws the pit's rim out as falling blocks; a smash leaves a bowl under each fist with cracks running out, and a ring of force tears up trees and loose things round it; the thrown lump blasts a crater and scatters some of its own blocks; a thrown creature leaves a small crater where it lands.
+- **Move 2, Ocean's Wrath**: the Avatar State's tsunami (same wave, same numbers), raised by the giant: arms up, then both palms thrown forward. 45 seconds' cooldown.
+- **Move 3, Koizilla's Domain**: a cutscene on your screen (the giant raises its hands, then a view from high behind it), and a ring of glowing water rises 200 blocks out and 150 high. Whoever is in the wall's water takes damage for every tick they stay (dealt every half second) and is pushed back towards the middle. It stands 45 seconds, or until the form ends. No tsunami can be raised inside it (the Avatar's Ocean's Wrath neither). 60 seconds' cooldown.
+- **Move 4, Glacier Spikes**: six massive spikes of ice burst out of the ground where you look, each 20 to 36 blocks long, leaning any way (up to 58 degrees from upright), made of real ice blocks. Whoever one grows into takes 34 damage and is thrown. The ice crumbles after 7.5 seconds. 10 seconds' cooldown.
+- **Water passive**: where the giant stands in a large body of water it sinks to its waist and swims three times as fast (1.7 against 0.55 blocks a tick). Nothing of it is drawn below the water. Where it comes out of the water, water clings to it: a thicker, paler skin from the surface up, swollen at the waterline, thinning into slow uneven tongues that end at its stomach.
+- **Fixed on the way**: bursts, shakes, impact frames and cutscenes were dropped on a client whose camera was more than 48 blocks from them (`client.fxCullDistance`). Shakes, impact frames and cutscenes are now never dropped for distance (they fade with distance themselves), so far-off giant impacts shake the screen as their radius says.
+
+**Animations** (implemented, not visually verified; the rig's poses checked in Blender: `tools/blender/previews/koizilla.jpg`; cutscene storyboards: `cutscene_koizilla_transform.jpg`, `cutscene_koizilla_domain.jpg`)
+
+- The giant is posed by code, not keyframe files (`client/render/KoizillaPoser`): every motion is aimed at the point you looked at. Standing (breathing, crest and barbels swaying, leaning into its walk, lying forward when it swims), holding, punch (wind-up, drive, hold, recover), two-fisted smash, grab, throw, the raised arms and the push of Ocean's Wrath, the domain's raised arms, the spikes' sweep and upward jerk. Its head follows your eyes.
+- Damage, sound and broken ground land on the tick the fist arrives (`punchHitTick`, `smashHitTick`, `grabTakeTick`, `throwReleaseTick`, `castTicks`).
+- `koizilla/transform` (new, the player): the head turns after La, the arms open, the head goes back and the arms wide as it dives.
+- Two new cutscene camera tracks: `koizilla_transform` (150 ticks), `koizilla_domain` (110 ticks).
+
+**Sounds** (implemented, not heard)
+
+- 19 new cues, all layers of sounds the mod already has, pitched low for a giant: `koizilla.transform`, `flash`, `rise`, `revert`, `swing`, `punch_hit`, `smash_hit`, `grab`, `tear`, `throw`, `chunk_impact`, `hit_confirm`, `domain_cast`, `domain_rise`, `domain_fall`, `domain_burn`, `spikes_cast`, `spikes`, `spike_hit`. No new sound files.
+
+**Not done / known issues**
+
+- Nothing of this round has been seen in the game. The model, its poses and the cutscene cameras were checked in Blender's renders; the in-game renderer (the waterline, the clinging water, the glow, the first-person arms), the camera and the HUD are untested by eye.
+- This is the base. Not in it: a way to earn the form in survival (only the command), the player's own body mirroring the giant's moves inside the chest, footsteps or damage from the giant walking through things (it passes through terrain and stands on the average ground under it).
+- The domain's wall is not made of water blocks (it would be about half a million): it is drawn as one sheet, and its water is a rule (damage and a push), so you cannot swim in it and it does not put out fire or stop arrows.
+- The giant needs the open sky: it cannot be summoned under a roof, in a cave or in the Spirit World, and it stands on the highest ground of a place (in the Nether that is the roof).
+- A held creature rides in the giant's hand; a player held there cannot get out by sneaking. It is dropped after 15 seconds if not thrown.
+- With `mobGriefing` off (or `world.bendingGriefing` false) nothing breaks: the lump in the hand is then a copy of the ground, which stays.
+- Vanilla food regeneration still works on top of the giant's slow healing (you cannot eat, so it only lasts as long as your hunger bar does).
+- Particles are too small to see from the giant's camera, so its blows are drawn as crowns of water and light at their own size; the particles are for whoever stands near.
+
+**Deviations**
+
+- "Damage per tick" in the domain's wall is dealt in one piece every ten ticks: a creature that was just hurt ignores hits for half a second, so damage every tick would mostly be lost.
+- The form does not put you in the real Avatar State (no power budget, no timer): you only glow like it, and the Avatar State's own moves are replaced by the giant's four. Because you count as glowing in the Avatar State, its damage and knockback multipliers (`avatar.stateDamageMultiplier`, `avatar.stateKnockbackMultiplier`) apply to the giant's blows on top of the numbers in `abilities.koizilla`.
+- The transformation plays a cutscene on your own screen (you asked for the cutscene only for the domain): without it you would not see La circle you.
+- Ability 2 has its own cooldown (45 seconds) instead of the Avatar State's power budget.
+- "ultracode" is not something this session has; the round was built directly.
