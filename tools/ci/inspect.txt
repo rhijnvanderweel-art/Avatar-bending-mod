@@ -1,24 +1,18 @@
-javapg net.minecraft.world.entity.EntityType is|Holder
-javapg net.minecraft.core.Registry wrapAsHolder
-fjavap net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
-fjavap net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AllowDamage
-javapg net.minecraft.server.level.ServerPlayer teleport|changeDimension
-javap net.minecraft.world.level.portal.TeleportTransition
-javapg net.minecraft.world.entity.Entity checkBelowWorld|onBelowWorld|teleportTo|fallDistance|resetFallDistance
-javapg net.minecraft.world.entity.LivingEntity eat|finishUsingItem|completeUsingItem
-javapg net.minecraft.client.player.LocalPlayer respawn
-javapg net.minecraft.world.entity.player.Input .
-lsres data/minecraft/worldgen/noise_settings
-res data/minecraft/worldgen/noise_settings/end.json
-res data/minecraft/dimension_type/the_nether.json
-lsres data/minecraft/worldgen/density_function
-res data/minecraft/worldgen/world_preset/normal.json
-javapg net.minecraft.world.level.levelgen.feature.Feature place|FeaturePlaceContext
-javap net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-javapg net.minecraft.world.entity.Entity isCurrentlyGlowing|setGlowingTag|getTeamColor
-fjavap net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents
-javapg net.minecraft.world.item.ItemStack getComponents|get\(|has\(
-javap net.minecraft.world.item.component.ItemContainerContents
-javap net.minecraft.world.item.component.BundleContents
-javapg net.minecraft.world.item.component.CustomData of|copyTag|contains
-javapg net.minecraft.world.inventory.AbstractContainerMenu getCarried|slots
+lsres data/minecraft/worldgen
+lsres data/minecraft/worldgen/material_rule
+res data/minecraft/worldgen/material_rule/end.json
+res data/minecraft/worldgen/material_rule/nether.json
+res data/minecraft/worldgen/density_function/overworld/base_3d_noise.json
+res data/minecraft/worldgen/density_function/overworld/erosion.json
+res data/minecraft/worldgen/density_function/end/islands.json
+lsres data/minecraft/worldgen/multi_noise_biome_source_parameter_list
+res data/minecraft/worldgen/multi_noise_biome_source_parameter_list/nether.json
+res data/minecraft/worldgen/noise_settings/nether.json
+lsres data/minecraft/worldgen/noise
+res data/minecraft/worldgen/noise/surface.json
+lsres data/minecraft/worldgen/configured_feature
+res data/minecraft/worldgen/configured_feature/patch_grass.json
+res data/minecraft/worldgen/placed_feature/patch_grass_plain.json
+res data/minecraft/worldgen/configured_feature/forest_rock.json
+res data/minecraft/worldgen/placed_feature/forest_rock.json
+javapg net.minecraft.world.level.biome.MultiNoiseBiomeSource CODEC|DIRECT
