@@ -1691,6 +1691,66 @@ def _(ic):
 
 # ------------------------------------------------------------------------------------------------ generation
 
+# ------------------------------------------------------------------------------------------------ koizilla (decision 126)
+
+@glyph("koizilla.fists")
+def _(ic):
+    # a giant fist of glowing water coming down on the ground, the ground breaking under it
+    with ic.obj(glow=("#9fe0ff", 1.8, 0.45)) as o:
+        arm = m_poly([(20, 1.5), (28.5, 1.5), (24.5, 12), (15.5, 11)])
+        o.paint(arm, "water", sh_lin(22, 2, 20, 12), 0, 3)
+        fist = m_poly([(8.5, 10.5), (21.5, 9.5), (24.5, 12.5), (24, 21), (20.5, 23.5), (9.5, 23), (7, 19.5), (7, 13)])
+        o.paint(fist, "water", 1 - sh_lin(8, 10, 24, 23), 1, -1)
+        for x in (11.5, 15.0, 18.5):
+            o.tone(fist & m_rect(int(x), 17, int(x), 23), "water", 0)
+        o.tone(fist & m_line([(9, 12.5), (20, 11.2)], 1.0), "water", 4)
+    with ic.obj() as o:
+        o.paint(m_poly([(2, 25.5), (30, 25.5), (30, 29.5), (2, 29.5)]), "rock", sh_lin(2, 29, 2, 25), 0, 3)
+        o.tone(m_line([(15, 25.5), (13, 27.5), (15.5, 29.5)], 0.9) | m_line([(9, 25.5), (6.5, 28)], 0.8) | m_line([(21, 25.5), (24, 28.5)], 0.8), "rock", 0)
+    blob(ic, [(4, 21), (27, 22), (5.5, 17)], "rock", 3, size=2)
+    blob(ic, [(3, 12), (27.5, 16), (5, 7)], "foam", 1, size=1)
+
+
+@glyph("koizilla.oceans_wrath")
+def _(ic):
+    GLYPHS["water.oceans_wrath"](ic)
+
+
+@glyph("koizilla.domain")
+def _(ic):
+    # a ring of water walls seen from above and before, the giant small in its middle with its arms raised
+    far = m_ell(16, 12.5, 12.5, 4.2) & ~m_ell(16, 12.5, 10.3, 2.8)
+    with ic.obj(glow=("#8fd0ff", 1.6, 0.4)) as o:
+        o.paint(far & (Y < 13), "water", sh_lin(16, 16, 16, 8), 0, 2)
+    with ic.obj(glow=("#bfe8ff", 1.2, 0.5)) as o:
+        o.paint(m_ell(16, 16.0, 1.9, 2.6), "spirit", sh_lin(16, 19, 16, 13), 1, -1)
+        o.paint(m_ell(16, 12.6, 1.5, 1.4), "spirit", 0.9, 2, -1)
+        o.paint(m_line([(14.6, 14.6), (11.5, 10.5)], 1.3) | m_line([(17.4, 14.6), (20.5, 10.5)], 1.3), "spirit", 0.8, 1, -1)
+    near = (m_ell(16, 19.5, 13.5, 6.0) & ~m_ell(16, 18.6, 11.4, 3.9)) & (Y >= 17)
+    wall = near | (m_rect(2, 14, 5, 22) & ~m_ell(16, 18.6, 11.4, 3.9)) | (m_rect(27, 14, 30, 22) & ~m_ell(16, 18.6, 11.4, 3.9))
+    with ic.obj(glow=("#8fd0ff", 1.8, 0.45)) as o:
+        o.paint(wall, "water", sh_lin(16, 27, 16, 14), 0, -1)
+        o.tone(wall & m_line(arcpts(16, 18.6, 12.4, 20, 160, 30, ry=4.9), 1.0), "water", 4)
+    blob(ic, [(4, 12), (28, 12), (9, 26.5), (23, 26.5)], "foam", 1, size=1)
+    sparkle(ic, 16, 6, "white")
+
+
+@glyph("koizilla.ice_spikes")
+def _(ic):
+    # massive spikes of ice bursting out of the ground, each leaning its own way
+    with ic.obj() as o:
+        o.paint(m_poly([(2, 25), (30, 25), (30, 29.5), (2, 29.5)]), "rock", sh_lin(2, 29, 2, 25), 0, 3)
+    for (bx, tipx, tipy, hw) in ((9.5, 3.5, 9.0, 2.6), (22.5, 28.0, 6.5, 2.8), (13.5, 11.0, 15.5, 1.8), (20.5, 24.5, 16.5, 1.7), (16.0, 17.0, 2.5, 3.4)):
+        spike = m_poly([(bx - hw, 26), (tipx, tipy), (bx + hw, 26)])
+        with ic.obj(glow=("#bff0ff", 1.4, 0.4)) as o:
+            o.paint(spike, "ice", sh_lin(bx, 26, tipx, tipy) * 0.6, 1, 3)
+            o.paint(spike & (X < bx + (tipx - bx) * (26 - Y) / max(1.0, 26 - tipy)), "ice", sh_lin(bx, 26, tipx, tipy), 2, -1)
+            o.tone(spike & m_line([(bx - hw * 0.3, 24), (tipx, tipy + 1.5)], 0.8), "ice", 4)
+    blob(ic, [(5, 23), (27, 23.5), (15, 23)], "rock", 3, size=2)
+    sparkle(ic, 6, 4, "ice")
+    sparkle(ic, 26, 20, "white")
+
+
 # the Avatar State moves get the four element gems on the frame corners
 AVATAR_MOVES = {"air.sky_maelstrom", "air.gale_cannon", "water.oceans_wrath", "blood.blood_frenzy", "blood.moon_call",
                 "fire.phoenix_dive", "fire.comet_fall", "lightning.sky_splitter", "earth.titan_wall",
@@ -1711,7 +1771,9 @@ def group_of(ability_id: str) -> str:
 
 
 def render(ability_id: str, theme: str | None = None) -> Image.Image:
-    ic = Icon(theme or group_of(ability_id), ability_id in AVATAR_MOVES)
+    # the Koizilla is the ocean spirit: its symbols are drawn in water's colours
+    group = "water" if group_of(ability_id) == "koizilla" else group_of(ability_id)
+    ic = Icon(theme or group, ability_id in AVATAR_MOVES)
     GLYPHS[ability_id](ic)
     return ic.finish()
 

@@ -13,6 +13,9 @@ import com.avatarbending.bender.Passives;
 public final class Sprites {
 	// HUD
 	public static final Identifier ABILITY_BAR = id("hud/ability_bar");
+	/** Decision 126: the waves round the ability bar of someone who can become the Koizilla (still, and risen in the form). */
+	public static final Identifier KOI_WAVES = id("hud/koizilla_waves");
+	public static final Identifier KOI_WAVES_FORM = id("hud/koizilla_waves_form");
 	public static final Identifier SUB_BAR = id("hud/sub_bar");
 	public static final Identifier SELECTION = id("hud/selection");
 	public static final Identifier ACTIVE_GLOW = id("hud/active_glow");
@@ -60,7 +63,8 @@ public final class Sprites {
 
 	/** The ability's symbol; water abilities show their dark blue full-moon symbol while their full-moon versions are active. */
 	public static Identifier ability(AbilityDef def) {
-		if (def.element() == Element.WATER && !def.isSub() && def.activation() != AbilityDef.ActivationType.PASSIVE) {
+		if (def.element() == Element.WATER && !def.isSub() && def.activation() != AbilityDef.ActivationType.PASSIVE
+				&& !com.avatarbending.ability.Abilities.isKoizillaMove(def)) {
 			LocalPlayer p = Minecraft.getInstance().player;
 			if (p != null && Passives.moonlit(p)) return id(def.iconPath() + "_moon");
 		}

@@ -80,10 +80,10 @@ public class KoiBody extends Mob {
 		return level().getEntity(this.entityData.get(BODY)) instanceof KoizillaEntity k ? k : null;
 	}
 
-	/** True if this piece is part of the body of the entity with this id (a Koizilla never hits itself). */
+	/** True if this piece is part of the body {@code owner} became (a Koizilla never hits itself). */
 	public boolean belongsTo(Entity owner) {
 		KoizillaEntity k = body();
-		return k != null && owner != null && k.ownerEntity() == owner;
+		return k != null && owner != null && k.master() == owner;
 	}
 
 	/** Moves and sizes the piece to its place on the body. */

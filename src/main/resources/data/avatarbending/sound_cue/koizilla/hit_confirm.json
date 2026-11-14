@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "impact.water",
+      "volume": 0.8,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

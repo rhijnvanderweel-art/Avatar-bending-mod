@@ -1,0 +1,39 @@
+{
+  "layers": [
+    {
+      "sound": "water.v_glass",
+      "volume": 1.0,
+      "pitch": 0.45,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_smash_heavy",
+      "volume": 0.9,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_crystal",
+      "volume": 1.0,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    },
+    {
+      "sound": "water.v_glass",
+      "volume": 1.0,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 5
+    },
+    {
+      "sound": "water.v_glass",
+      "volume": 1.0,
+      "pitch": 0.55,
+      "pitch_jitter": 0.05,
+      "delay": 9
+    }
+  ]
+}

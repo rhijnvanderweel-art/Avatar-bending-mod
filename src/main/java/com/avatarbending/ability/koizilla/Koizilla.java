@@ -136,7 +136,7 @@ public final class Koizilla {
 		String why = refusal(p);
 		if (why != null) {
 			p.sendOverlayMessage(Component.translatable("message.avatarbending.koizilla." + why));
-			BendingSounds.play(p, "ui.fail");
+			BendingSounds.play(p, "fail.generic");
 			return;
 		}
 		ConfigTree.Section c = BendingConfig.get().section(CFG);
@@ -153,6 +153,23 @@ public final class Koizilla {
 		AnimationSync.play(p, "koizilla/transform");
 		BendingSounds.play(p, "koizilla.transform", 2f);
 		far(f.level, "koizilla.transform", p.position(), Vec3.ZERO, swim, p.getId());
+	}
+
+	/**
+	 * Makes {@code p} the Koizilla at once, without La's swim and the light (the CI world test). Returns false if they
+	 * already are one or the body could not be made.
+	 */
+	public static boolean becomeNow(ServerPlayer p) {
+		if (FORMS.containsKey(p.getUUID())) return false;
+		PlayerBender b = new PlayerBender(p);
+		AbilityRunner.endAll(b, EndReason.INTERRUPTED);
+		if (!b.fighting()) ServerNetworking.setFighting(p, true);
+		Form f = new Form(p);
+		FORMS.put(p.getUUID(), f);
+		become(f, BendingConfig.get().section(CFG));
+		if (f.body == null) return false;
+		f.body.finishGrowing();
+		return true;
 	}
 
 	/** Why {@code p} cannot transform right now (a message key), or null. */

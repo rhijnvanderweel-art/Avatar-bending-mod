@@ -17,6 +17,7 @@ import build_cutscenes  # noqa: E402
 import build_earthen_moon  # noqa: E402
 import build_fire_bow  # noqa: E402
 import build_fire_dagger  # noqa: E402
+import build_koizilla  # noqa: E402
 import build_phoenix  # noqa: E402
 import build_props  # noqa: E402
 import build_shells  # noqa: E402
@@ -34,4 +35,5 @@ if __name__ == "__main__":
     build_fire_bow.build()
     build_fire_dagger.build()
     build_phoenix.build()
+    build_koizilla.build()
     build_statues.build()

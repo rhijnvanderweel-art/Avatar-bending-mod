@@ -30,7 +30,8 @@ public final class Cinema {
 	}
 
 	/** Every cutscene the server can start; each has a track in assets/avatarbending/cutscene/. */
-	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon", "sanctuary_door", "avatar_state"};
+	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon", "sanctuary_door", "avatar_state",
+			"koizilla_transform", "koizilla_domain"};
 	private static final List<Shake> SHAKES = new ArrayList<>();
 	private static CutsceneTrack track;
 	private static long sceneStart;

@@ -675,6 +675,26 @@
   "description": "32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/domain.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.domain (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/fists.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.fists (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/ice_spikes.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.ice_spikes (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/oceans_wrath.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.oceans_wrath (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast)"
@@ -863,6 +883,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png",
   "category": "HUD",
   "description": "22x22 medallion behind the element symbol left of the ability bar"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves.png",
+  "category": "HUD",
+  "description": "32x32 tile of pixel waves round the hotbar of someone who can become the Koizilla (decision 126)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves_form.png",
+  "category": "HUD",
+  "description": "32x32 tile of the higher, brighter waves round the hotbar in the Koizilla form"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png",

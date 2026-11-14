@@ -67,6 +67,7 @@ public final class BenderVisualsRenderer {
 			FireBowVisuals.clear();
 			DaggerVisuals.clear();
 			GliderVisuals.clear();
+			KoizillaVisuals.clear();
 			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -104,6 +105,7 @@ public final class BenderVisualsRenderer {
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
 		GroundCracks.render(pose, collector, now, cam, level);
 		com.avatarbending.client.water.TsunamiClient.render(pose, collector, cam, pt);
+		KoizillaVisuals.render(pose, collector, now, cam, level);
 		FireBowVisuals.render(pose, collector, now, cam);
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);

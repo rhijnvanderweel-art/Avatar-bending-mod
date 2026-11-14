@@ -104,9 +104,11 @@ public final class FightingInput {
 		}
 
 		// keys scheme: the mouse only bends with an empty hand, so items in hand work as usual
-		boolean mouseBends = !keysScheme || player.getMainHandItem().isEmpty();
+		// (a Koizilla has no use for items: its mouse always bends, decision 126)
+		boolean koi = com.avatarbending.client.koizilla.KoizillaClient.form() != 0;
+		boolean mouseBends = !keysScheme || koi || player.getMainHandItem().isEmpty();
 		// scroll scheme (decision 121): bending comes first, whatever is in either hand (food, a shield, a bow...)
-		boolean use = mouseBends && mc.options.keyUse.isDown() && (!keysScheme || !hasOwnUse(player.getMainHandItem()));
+		boolean use = mouseBends && mc.options.keyUse.isDown() && (!keysScheme || koi || !hasOwnUse(player.getMainHandItem()));
 		if (use != useDown) {
 			useDown = use;
 			useDownSince = use ? mc.level.getGameTime() : -1;
@@ -223,7 +225,7 @@ public final class FightingInput {
 	 */
 	public static boolean blocksUse(Minecraft mc) {
 		if (!ClientState.fighting || mc.player == null || mc.gui.screen() != null) return false;
-		if (!keysScheme()) return true;
+		if (!keysScheme() || com.avatarbending.client.koizilla.KoizillaClient.form() != 0) return true;
 		if (!mc.player.getMainHandItem().isEmpty()) return false;
 		return !hasOwnUse(mc.player.getMainHandItem());
 	}
@@ -231,6 +233,7 @@ public final class FightingInput {
 	/** True while vanilla attacking/mining should be suppressed (a running ability uses the left button). */
 	public static boolean blocksAttack(Minecraft mc) {
 		if (!ClientState.fighting || mc.player == null) return false;
+		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0) return true; // the giant's fists, never the player's own hand
 		if (keysScheme() && !mc.player.getMainHandItem().isEmpty()) return false;
 		for (String id : CAPTURES_LEFT_CLICK) {
 			if (ClientState.publicState().visual(id) != 0) return true;
@@ -255,6 +258,11 @@ public final class FightingInput {
 			Minecraft mc = Minecraft.getInstance();
 			// vanilla's wheel steps one slot to the right for "down"; away from you is the wheel rolled up
 			send(direction < 0 ? InputAction.SCROLL_UP : InputAction.SCROLL_DOWN, mc.player != null && mc.player.isShiftKeyDown());
+			return true;
+		}
+		// a Koizilla cannot change the item in its hand (decision 126): the wheel only walks its four moves (scroll scheme)
+		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0) {
+			if (!keysScheme()) selectSlot(Math.floorMod((ClientState.subActive ? 0 : ClientState.slot) + direction, com.avatarbending.ability.Abilities.koizillaMoves().size()));
 			return true;
 		}
 		if (keysScheme()) return false;

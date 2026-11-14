@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.v_bubbles",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fizz",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

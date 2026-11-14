@@ -37,7 +37,12 @@ public final class FxPlayer {
 		if (mc.level == null) return;
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
 		double cull = BendingConfig.local().d("client.fxCullDistance");
-		if (cam.distanceToSqr(fx.x(), fx.y(), fx.z()) > cull * cull) return;
+		// the Koizilla's effects are a giant's and meant to be seen from far off, and its own player's camera stands far
+		// from it: they, and a cutscene, a shake or an impact frame (which fade with distance themselves), are never dropped
+		// for being far (decision 126)
+		String id = fx.fxId();
+		boolean far = id.startsWith("koizilla.") || id.startsWith("cutscene.") || id.equals("avatar.shake") || id.equals("avatar.impact_frame");
+		if (!far && cam.distanceToSqr(fx.x(), fx.y(), fx.z()) > cull * cull) return;
 		Handler h = HANDLERS.get(fx.fxId());
 		if (h == null) {
 			if (MISSING.add(fx.fxId())) AvatarBending.LOGGER.warn("No client effect registered for '{}'", fx.fxId());

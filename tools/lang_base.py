@@ -799,3 +799,36 @@ ACHIEVEMENTS = [
 for aid, title, desc in ACHIEVEMENTS:
     L[f"advancements.avatarbending.{aid}.title"] = title
     L[f"advancements.avatarbending.{aid}.description"] = desc
+
+# ---------------------------------------------------------------- the Koizilla (decision 126)
+for aid, name, desc in [
+    ("koizilla.fists", "Fists of the Ocean", "Koizilla. No cooldown. Click to punch at what you look at; look down at the "
+     "ground and click to bring both fists down on it. Hold the button to grab: a creature under the crosshair, or else a "
+     "piece of the ground, torn out whole. Click again to throw what you hold at what you look at."),
+    ("koizilla.oceans_wrath", "Ocean's Wrath", "Koizilla. The giant lifts its arms and throws them forward: the tsunami of "
+     "the Avatar State rises in front of it and rolls away over everything. Cannot be used inside a Koizilla's domain."),
+    ("koizilla.domain", "Koizilla's Domain", "Koizilla. The giant raises its hands and walls of glowing water rise in a "
+     "ring two hundred blocks out and a hundred and fifty high. Whoever enters the wall's water is hurt and pushed back in. "
+     "No tsunami can be raised inside. One minute's cooldown."),
+    ("koizilla.ice_spikes", "Glacier Spikes", "Koizilla. Massive spikes of ice burst out of the ground where you look, "
+     "leaning every way. Whoever one grows into is hurt badly and thrown. The ice crumbles after a few seconds. Ten "
+     "seconds' cooldown."),
+]:
+    L["ability.avatarbending." + aid] = name
+    L["ability.avatarbending." + aid + ".desc"] = desc
+L["key.avatarbending.koizilla"] = "Become the Koizilla"
+for ent, name in [("koizilla", "Koizilla"), ("koi_body", "Koizilla"), ("koi_chunk", "Torn Ground")]:
+    L["entity.avatarbending." + ent] = name
+for key, text in [
+        ("granted", "La, the ocean spirit, will answer you: press the Koizilla key (B) to become the Koizilla. Sneak three times quickly to end it."),
+        ("not_granted", "The ocean spirit does not answer you."),
+        ("no_element", "Choose an element first."),
+        ("not_now", "You cannot become the Koizilla right now."),
+        ("not_here", "The ocean spirit cannot take this form here."),
+        ("no_room", "The Koizilla needs the open sky above you."),
+]:
+    L["message.avatarbending.koizilla." + key] = text
+L["message.avatarbending.fail.koizilla_only"] = "%s belongs to the Koizilla."
+L["message.avatarbending.fail.koizilla_domain"] = "No tsunami rises inside a Koizilla's domain."
+L["command.avatarbending.creative.koizilla.true"] = "%s can now become the Koizilla (the Koizilla key, B)"
+L["command.avatarbending.creative.koizilla.false"] = "%s can no longer become the Koizilla"

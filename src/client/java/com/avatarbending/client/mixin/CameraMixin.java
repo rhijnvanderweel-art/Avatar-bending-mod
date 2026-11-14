@@ -100,6 +100,13 @@ public abstract class CameraMixin {
 			setPosition(clash[0]);
 			detached = true;
 		}
+		// the Koizilla: third person stands far behind the giant, not four blocks behind the figure in its chest (decision 126)
+		Vec3 koi = scene == null && ride == null && clash == null
+				? com.avatarbending.client.koizilla.KoizillaClient.camera(partialTicks, avatarbending$look()) : null;
+		if (koi != null) {
+			setPosition(koi);
+			detached = true;
+		}
 		float[] shake = Cinema.shake(position(), partialTicks);
 		if (shake != null) {
 			setRotation(yRot() + shake[0], xRot() + shake[1]);

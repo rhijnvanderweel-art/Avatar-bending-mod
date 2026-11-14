@@ -121,6 +121,13 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 		return (int) level().getGameTime();
 	}
 
+	/** Server: the body stands at its full height at once (a transformation without its rising, as the CI test makes). */
+	public void finishGrowing() {
+		double foot = baseY(1f);
+		this.entityData.set(BORN, now() - 100000);
+		setPos(getX(), foot + seat(1f), getZ());
+	}
+
 	// ------------------------------------------------------------------ size and place
 
 	/** Its full height in blocks. */
@@ -253,15 +260,20 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 
 	// ------------------------------------------------------------------ riders
 
+	/** The one who became the giant, wherever they are (the server knows them itself; clients look them up by id). */
+	public Entity master() {
+		return owner != null ? owner.entity() : ownerEntity();
+	}
+
 	/** The one who became the giant, while they ride in its chest. */
 	public LivingEntity rider() {
-		Entity owner = ownerEntity();
+		Entity owner = master();
 		return owner instanceof LivingEntity le && hasPassenger(owner) ? le : null;
 	}
 
 	/** The creature in its hand, if it holds one. */
 	public Entity held() {
-		Entity owner = ownerEntity();
+		Entity owner = master();
 		for (Entity e : getPassengers()) {
 			if (e != owner) return e;
 		}
@@ -281,7 +293,7 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 	/** The rider floats in the chest; a held creature lies in the palm. */
 	@Override
 	protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-		if (passenger == ownerEntity()) {
+		if (passenger == master()) {
 			move.accept(passenger, getX(), getY() - 0.9, getZ());
 			return;
 		}
@@ -291,7 +303,7 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 
 	@Override
 	public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-		return passenger == ownerEntity() ? position().add(0, -0.9, 0) : holdPoint();
+		return passenger == master() ? position().add(0, -0.9, 0) : holdPoint();
 	}
 
 	/** Its small box says nothing about its size: it is drawn however far away it stands. */
@@ -304,7 +316,7 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 
 	/** The body the entity rides in, on either side, or null. */
 	public static KoizillaEntity of(Entity e) {
-		return e != null && e.getVehicle() instanceof KoizillaEntity k && k.ownerEntity() == e ? k : null;
+		return e != null && e.getVehicle() instanceof KoizillaEntity k && k.master() == e ? k : null;
 	}
 
 	/** Every living body in {@code level}. */

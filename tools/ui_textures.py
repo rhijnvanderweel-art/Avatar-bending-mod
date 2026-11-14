@@ -404,6 +404,38 @@ def toast_background() -> Image.Image:
     return img
 
 
+def koi_waves(form: bool) -> Image.Image:
+    """Decision 126: a 32x32 tile of pixel waves that laps round the fighting hotbar of someone who can become the Koizilla
+    (it repeats sideways; the HUD slides two rows of it past each other). ``form``: the brighter, higher water of the
+    Koizilla form itself."""
+    import math
+    img = blank(32, 32)
+    deep, mid, light, foam, shine = (hexc(c) for c in (("#0e3c9a", "#2a78e0", "#7fd0ff", "#e8f8ff", "#ffffff") if form
+                                                      else ("#0a2a6e", "#1c58b8", "#4a9cf0", "#c4e8ff", "#f2fbff")))
+    for x in range(32):
+        # two crests a tile, each a wave that leans over to the right with a curl of foam at its lip
+        phase = (x % 16) / 16.0
+        crest = (5 if form else 9) + round(4.0 * (1 - math.sin(phase * math.pi)) ** 1.5)
+        for y in range(crest, 32):
+            d = y - crest
+            c = foam if d == 0 else light if d <= 1 else mid if d <= (9 if form else 6) else deep
+            # dithered bands deeper down, so the water has grain
+            if d > 2 and (x + y) % 4 == 0 and c == mid:
+                c = light
+            if d > 8 and (x * 3 + y) % 5 == 0:
+                c = mid
+            img.putpixel((x, y), c)
+        if phase > 0.55 and phase < 0.8:
+            # the curl: foam thrown ahead of the lip
+            img.putpixel((x, crest - 1), foam)
+        if abs(phase - 0.68) < 0.04:
+            img.putpixel((x, crest - 2), shine)
+    # a few drops of spray above the crests
+    for x, y in ((3, 4), (12, 2), (19, 5), (28, 3)):
+        img.putpixel((x, y if form else y + 3), light if form else foam)
+    return img
+
+
 # ======================================================================================= generation
 
 def generate(tex: Path, register: Callable[[Path, str, str], None]) -> None:
@@ -418,6 +450,8 @@ def generate(tex: Path, register: Callable[[Path, str, str], None]) -> None:
 
     hud = "HUD"
     put("hud/ability_bar", bar(7, True), hud, "142x22 fighting hotbar frame with 7 slot wells")
+    put("hud/koizilla_waves", koi_waves(False), hud, "32x32 tile of pixel waves round the hotbar of someone who can become the Koizilla (decision 126)")
+    put("hud/koizilla_waves_form", koi_waves(True), hud, "32x32 tile of the higher, brighter waves round the hotbar in the Koizilla form")
     put("hud/sub_bar", bar(2, True, (SILVER_L, SILVER, SILVER_D)), hud, "42x22 sub-element hotbar frame (2 wells, violet trim)")
     put("hud/selection", selection(), hud, "24x24 corner-bracket selection frame (tinted with the element color)")
     put("hud/active_glow", glow_ring(), hud, "18x18 ring over an active toggle (tinted, pulsing)")

@@ -655,7 +655,114 @@ def avatar_state() -> None:
     c.finish()
 
 
-SCENES = (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon, sanctuary_door, avatar_state)
+def giant(height: float = 100.0):
+    """A stand-in for the Koizilla (decision 126): a column of pale water with a chest, a head and two arms, its foot at
+    the origin. Returns its root, to be scaled and moved."""
+    water = abx.material("koi_water", (0.45, 0.75, 1.0), emission=1.5, alpha=0.75)
+    root = abx.empty("koizilla")
+    h = height
+    abx.box("koi_column", (0.2 * h, 0.2 * h, 0.5 * h), (0, 0, 0.25 * h), water, root)
+    abx.box("koi_chest", (0.36 * h, 0.22 * h, 0.3 * h), (0, 0, 0.64 * h), water, root)
+    abx.box("koi_head", (0.2 * h, 0.22 * h, 0.18 * h), (0, 0.02 * h, 0.88 * h), water, root)
+    for s in (1, -1):
+        abx.box(f"koi_arm{s}", (0.08 * h, 0.08 * h, 0.5 * h), (s * 0.24 * h, 0, 0.5 * h), water, root)
+    return root
+
+
+def koizilla_transform() -> None:
+    """The Koizilla's transformation (decision 126, 150 ticks; the times are koizilla.transformTicks 72, flashTicks 14,
+    growTicks 34): La circles the avatar twice, climbs and dives into their head at 72; the light swells until 86, and
+    out of it the giant rises to its hundred blocks by 120, the avatar carried up in its chest. The camera circles the
+    avatar close against La's turn, looks up from the ground as the fish climbs and dives, is thrown back by the light,
+    and ends far off and low, tilting up the whole height of the giant."""
+    c = Cutscene("koizilla_transform", 150, 16)
+    av = c.avatar
+    av.pose(0, (0, 0, -8), (0, 0, 8))
+    av.pose(50, (-10, 0, -35), (-10, 0, 35))
+    av.pose(70, (-25, 0, -80), (-25, 0, 80))
+    av.pose(150, (-15, 0, -60), (-15, 0, 60))
+    grown = lambda f: 0.0 if f < 86 else 1 - (1 - min(1.0, (f - 86) / 34)) ** 3  # noqa: E731
+    av.rise(150, lambda f: 62.0 * grown(f))
+    # La: a small dark fish on the path the game draws (client/render/KoizillaVisuals.path)
+    la = abx.box("la", (0.5, 1.3, 0.5), (2.3, 0, 0.35), abx.material("la", (0.05, 0.05, 0.12), emission=0.6))
+    for f in range(0, 73, 2):
+        circle, climb = 72 * 0.69, 72 * 0.89
+        if f < circle:
+            q = f / circle
+            a = (q * q * (3 - 2 * q)) * math.pi * 4
+            r = 2.3 - 0.6 * q
+            pos = (math.cos(a) * r, math.sin(a) * r, 0.35 + 1.6 * q)
+        elif f < climb:
+            q = (f - circle) / (climb - circle)
+            a = math.pi * 4 + q * math.pi * 1.5
+            r = 1.7 * (1 - q * q)
+            pos = (math.cos(a) * r, math.sin(a) * r, 1.95 + 4.6 * q * (2 - q))
+        else:
+            q = min(1.0, (f - climb) / (72 - climb))
+            pos = (0, 0, 6.55 - 4.85 * q * q)
+        la.location = pos
+        la.keyframe_insert("location", frame=f)
+    for f, sc in ((0, 1.0), (72, 1.0), (73, 0.01)):
+        la.scale = (sc, sc, sc)
+        la.keyframe_insert("scale", frame=f)
+    light = ball("koi_light", 1.0, Vector((0, 0, 1.7)), abx.material("koi_light", (0.85, 0.95, 1.0), emission=14.0, alpha=0.8))
+    for f, sc in ((0, 0.01), (72, 0.01), (86, 22.0), (112, 30.0), (114, 0.01)):
+        light.scale = (sc, sc, sc)
+        light.keyframe_insert("scale", frame=f)
+    body = giant()
+    for f in range(84, 151, 2):
+        g = max(0.01, grown(f))
+        body.scale = (g, g, g)
+        body.keyframe_insert("scale", frame=f)
+    body.scale = (0.01, 0.01, 0.01)
+    body.keyframe_insert("scale", frame=0)
+    linear(body)
+    # 1: close, circling the avatar against La's turn
+    c.shot("circle", 0, 50, [(0, (2.8, 3.6, 1.2), (0, 0, 1.2), 28, 0, 0.0), (25, (-3.2, 3.0, 1.6), (0, 0, 1.4), 28, 0, 0.0),
+                             (50, (-3.6, -1.5, 2.2), (0, 0, 1.7), 26, 0, 0.05)])
+    # 2: from the ground, looking up as La climbs, then down with its dive
+    c.shot("dive", 50, 72, [(50, (1.6, 2.6, 0.5), (0, 0, 3.5), 22, 0, 0.05), (64, (1.8, 2.9, 0.5), (0, 0, 6.0), 20, 0, 0.1),
+                            (72, (1.5, 2.4, 0.9), (0, 0, 1.9), 24, 0, 0.4)])
+    # 3: thrown back by the light
+    c.shot("light", 72, 92, [(72, (4, 7, 2), (0, 0, 2), 26, 0, 1.2), (92, (12, 22, 4), (0, 0, 8), 24, 0, 0.8)])
+    # 4: far off and low, tilting up the giant as it rises
+    c.shot("rise", 92, 150, [(92, (40, 95, 5), (0, 0, 14), 20, 0, 0.6), (120, (55, 130, 8), (0, 0, 52), 20, 0, 0.3),
+                             (150, (60, 140, 12), (0, 0, 60), 20, 0, 0.05)])
+    c.finish()
+
+
+def koizilla_domain() -> None:
+    """Koizilla's Domain (decision 126, 110 ticks; castTicks 40, riseTicks 60): the giant raises its hands, and at 40
+    walls of water begin to rise in a ring 200 blocks out, 150 high by 100. The avatar sits in the giant's chest, 62
+    blocks up, and every shot is measured from there: first from below and in front, looking up at the giant as its
+    arms go up, then from high behind it as the ring rises round the whole land."""
+    c = Cutscene("koizilla_domain", 110, 16)
+    av = c.avatar
+    av.root.location = (0, 0, 62)
+    av.pose(0, (0, 0, -10), (0, 0, 10))
+    av.pose(40, (-170, 0, -25), (-170, 0, 25))
+    av.pose(110, (-170, 0, -25), (-170, 0, 25))
+    body = giant()
+    wall_mat = abx.material("koi_wall", (0.4, 0.75, 1.0), emission=2.0, alpha=0.6)
+    wall = abx.empty("koi_ring")
+    for k in range(48):
+        a = k * math.pi * 2 / 48
+        seg = abx.box(f"koi_wall{k}", (27, 4, 150), (math.cos(a) * 200, math.sin(a) * 200, 75), wall_mat, wall)
+        seg.rotation_euler = (0, 0, a + math.pi / 2)
+    for f in range(0, 111, 4):
+        up = 0.0 if f < 40 else 1 - (1 - min(1.0, (f - 40) / 60)) ** 2
+        wall.scale = (1, 1, max(0.001, up))
+        wall.keyframe_insert("scale", frame=f)
+    linear(wall)
+    # 1: below and in front, looking up as the arms go up
+    c.shot("hands", 0, 40, [(0, (25, 110, -30), (0, 0, 5), 24, 0, 0.0), (40, (30, 120, -22), (0, 0, 18), 22, 0, 0.3)], follow=True)
+    # 2: high behind the giant: the ring rises round everything
+    c.shot("walls", 40, 110, [(40, (-60, -150, 60), (0, 60, -40), 16, 0, 0.8), (80, (-80, -190, 110), (0, 80, -20), 14, 0, 0.5),
+                              (110, (-70, -170, 90), (0, 40, 0), 16, 0, 0.1)], follow=True)
+    c.finish()
+
+
+SCENES = (titan_wall, sky_maelstrom, gale_cannon, comet_fall, earthen_moon, sanctuary_door, avatar_state, koizilla_transform, koizilla_domain)
 
 
 def build(only=()) -> None:

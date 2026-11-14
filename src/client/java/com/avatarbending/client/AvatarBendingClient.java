@@ -93,6 +93,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			ScooterRide.tick(mc);
 			com.avatarbending.client.air.GliderFlight.tick(mc);
 			com.avatarbending.client.water.TsunamiClient.tick(mc);
+			com.avatarbending.client.koizilla.KoizillaClient.tick(mc);
 			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
@@ -178,6 +179,10 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.COMET, com.avatarbending.client.render.CometRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TITAN_WALL, com.avatarbending.client.render.TitanWallRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTHEN_MOON, com.avatarbending.client.render.EarthenMoonRenderer::new);
+		// the Koizilla (decision 126): its body, the lump of ground it throws; the pieces that take its hits are never drawn
+		EntityRendererRegistry.register(ModEntities.KOIZILLA, com.avatarbending.client.render.KoizillaRenderer::new);
+		EntityRendererRegistry.register(ModEntities.KOI_CHUNK, com.avatarbending.client.render.KoiChunkRenderer::new);
+		EntityRendererRegistry.register(ModEntities.KOI_BODY, NoopRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -223,6 +228,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		WaterClientFx.register();
 		AvatarClientFx.register();
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
+		com.avatarbending.client.fx.KoizillaClientFx.register();
 		SpiritClientFx.register();
 		com.avatarbending.client.fx.ClashFx.register();
 		com.avatarbending.client.fx.SanctuaryClientFx.register();

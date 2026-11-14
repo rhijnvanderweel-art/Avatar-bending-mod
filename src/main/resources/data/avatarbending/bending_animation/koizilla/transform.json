@@ -1,0 +1,310 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. The Koizilla's transformation (held; decision 126): the bender stands still while La circles them twice (0-50), their head turning after the fish as it passes in front and their arms opening a little from their sides; they look up after it as it climbs (50-64), and as it dives at them (64-72) they throw their head back and their arms wide, chest open to it, and stay so in the light.",
+  "length": 90,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 4,
+  "blend_out": 6,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          4,
+          -28,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 25,
+        "rot": [
+          -2,
+          30,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 38,
+        "rot": [
+          -4,
+          -26,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 50,
+        "rot": [
+          -12,
+          18,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 64,
+        "rot": [
+          -52,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 72,
+        "rot": [
+          -62,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 90,
+        "rot": [
+          -58,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 25,
+        "rot": [
+          -2,
+          6,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 50,
+        "rot": [
+          -4,
+          -4,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 64,
+        "rot": [
+          -10,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 72,
+        "rot": [
+          -16,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 90,
+        "rot": [
+          -14,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 25,
+        "rot": [
+          -6,
+          0,
+          14
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 50,
+        "rot": [
+          -12,
+          0,
+          26
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 64,
+        "rot": [
+          -20,
+          0,
+          48
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 72,
+        "rot": [
+          -28,
+          0,
+          96
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 90,
+        "rot": [
+          -24,
+          0,
+          90
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 25,
+        "rot": [
+          -6,
+          0,
+          -14
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 50,
+        "rot": [
+          -12,
+          0,
+          -26
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 64,
+        "rot": [
+          -20,
+          0,
+          -48
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 72,
+        "rot": [
+          -28,
+          0,
+          -96
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 90,
+        "rot": [
+          -24,
+          0,
+          -90
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 64,
+        "rot": [
+          0,
+          0,
+          4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 72,
+        "rot": [
+          4,
+          0,
+          7
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 64,
+        "rot": [
+          0,
+          0,
+          -4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 72,
+        "rot": [
+          4,
+          0,
+          -7
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}
