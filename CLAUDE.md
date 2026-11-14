@@ -214,7 +214,13 @@ Write code against the real API, not from memory: 26.x changed many signatures.
     StructureBlockInfo info, StructurePlaceSettings)`, and `codec()` returns a `MapCodec`.
   - `TemplateStructurePiece.postProcess` recomputes the bounding box, so `PartPiece` overrides it completely.
   - On a live `ServerLevel` the `*_WG` heightmaps don't exist; map them to `WORLD_SURFACE` / `OCEAN_FLOOR`.
-- Fabric `FakePlayer.get(level, new GameProfile(uuid, name))` gives players for server tests.
+- Fabric `FakePlayer.get(level, new GameProfile(uuid, name))` gives players for server tests. A fake player never ticks and
+  refuses to ride anything (`startRiding` is false), and its stamina starts at -1 (call `Stamina.refill`) so
+  `tryStart` refuses even free abilities.
+- `new ClipContext(from, to, block, fluid, entity)` throws a message-less NullPointerException when the entity is
+  null (decision 126): always pass one. `Entity.invulnerableTime` is private.
+- The CI log only shows log lines matching ERROR/WARN/Exception: a crash's stack frames are not in it. A
+  NullPointerException without a message is an `Objects.requireNonNull` or a switch on null inside Minecraft.
 
 ## Conventions in the code
 

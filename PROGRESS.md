@@ -1119,6 +1119,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **In the form**
   - You float in the middle of its chest, visible through the water, and you glow like in the Avatar State. The giant has a light-blue spirit glow: its whole body shines, with soft light on its eyes, its mouth, the core round you and its hands when it strikes.
   - The view switches to third person by itself, far behind the giant (130 blocks); F5 still switches to first person, where you see its arms.
+  - Third person has no crosshair, so a small ring of light marks the spot you look at (where a fist would land).
   - 70 percent damage resistance (`koizilla.damageTaken` 0.3), 180 more health, slow healing (0.4 a second). No items: nothing can be used, eaten, attacked or broken with your own hands, and the item hotbar is hidden. Nothing can freeze, hold, bloodbend, push or carry the giant.
   - It can be hit: six big boxes from its foot to its head pass every hit on to you, so swords, arrows and every bending attack that touches the body count.
   - Your fighting slots 1-4 are its four moves; nothing else (no bending of your own, no Avatar State moves).

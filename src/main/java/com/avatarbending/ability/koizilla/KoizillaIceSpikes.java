@@ -84,8 +84,8 @@ final class KoizillaIceSpikes extends ActiveAbility {
 
 	/** The ground (or the water's surface) under a point. */
 	private Vec3 ground(Vec3 at, int depth) {
-		HitResult hit = level().clip(new ClipContext(at, at.add(0, -depth, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY,
-				(net.minecraft.world.entity.Entity) null));
+		// (a clip needs an entity in 26.3: none at all throws)
+		HitResult hit = level().clip(new ClipContext(at, at.add(0, -depth, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, entity()));
 		return hit.getType() == HitResult.Type.MISS ? at : hit.getLocation();
 	}
 
