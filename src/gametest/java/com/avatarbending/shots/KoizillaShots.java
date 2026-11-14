@@ -11,6 +11,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
+import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.InputAction;
 import com.avatarbending.ability.koizilla.Koizilla;
@@ -26,11 +27,15 @@ import com.avatarbending.config.BendingConfig;
  * started on the server the way the world test does it; the view is set through the test's own input.
  */
 public class KoizillaShots implements FabricClientGameTest {
-	private static final int WIDTH = 960, HEIGHT = 540;
+	private static final int WIDTH = 854, HEIGHT = 480;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// a flat world needs few chunks, and every frame is drawn in software
+		context.runOnClient(mc -> mc.options.renderDistance().set(5));
+		step("making the world");
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			step("world made");
 			TestServerConnection link = world.getConnection();
 			TestServerContext server = world.getServer();
 			link.waitForChunksRender();
@@ -47,8 +52,9 @@ public class KoizillaShots implements FabricClientGameTest {
 			server.runOnServer(s -> {
 				if (!Koizilla.becomeNow(player(s))) throw new IllegalStateException("the Koizilla form did not begin");
 			});
-			context.waitTicks(40);
+			context.waitTicks(20);
 			context.setScreen(() -> null);
+			step("the giant stands");
 
 			view(context, CameraType.THIRD_PERSON_BACK, 12f);
 			link.waitForChunksRender();
@@ -93,7 +99,7 @@ public class KoizillaShots implements FabricClientGameTest {
 			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 2);
 			context.waitTicks(30);
 			shot(context, "10-domain-cutscene");
-			context.waitTicks(150);
+			context.waitTicks(100);
 			context.setScreen(() -> null);
 			view(context, CameraType.THIRD_PERSON_BACK, 25f);
 			context.waitTicks(10);
@@ -131,5 +137,11 @@ public class KoizillaShots implements FabricClientGameTest {
 
 	private static void shot(ClientGameTestContext context, String name) {
 		context.takeScreenshot(TestScreenshotOptions.of(name).withSize(WIDTH, HEIGHT).disableCounterPrefix());
+		step("screenshot " + name);
+	}
+
+	/** A line in the log for every step, so a slow or stuck run shows how far it came. */
+	private static void step(String what) {
+		AvatarBending.LOGGER.info("Koizilla shots: {}", what);
 	}
 }

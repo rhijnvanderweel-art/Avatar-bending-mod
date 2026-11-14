@@ -90,17 +90,24 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils imagemagick > /dev/null
       - name: run the client and take the screenshots
+        timeout-minutes: 36
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
         run: |
           chmod +x ./gradlew
-          xvfb-run -a -s "-screen 0 1280x800x24" glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
-          timeout 2400 xvfb-run -a -s "-screen 0 1280x800x24" ./gradlew -PclientShots runClientGameTest --no-daemon > client.log 2>&1 || echo "the client run failed"
-          grep -E "OpenGL|GL_RENDERER|Backend|renderpearl|GameTest|gametest|Screenshot|ERROR|Exception|Caused by|FAILED|crash" client.log | grep -v "^\s*at " | head -150 || true
-          tail -60 client.log
+          Xvfb :99 -screen 0 1280x800x24 > /dev/null 2>&1 &
+          export DISPLAY=:99
+          sleep 2
+          glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
+          # the whole log goes to client.log; the lines that tell how far it came are shown as they happen
+          (timeout --kill-after=20 1980 ./gradlew -PclientShots runClientGameTest --no-daemon 2>&1 || echo "the client run failed or ran out of time") \
+            | tee client.log | grep --line-buffered -E "Koizilla shots|OpenGL|Backend|renderpearl|GameTest|ERROR|Exception|Caused by|FAILED|failed|ran out" | grep --line-buffered -v "^\s*at " || true
+          pkill -f runClientGameTest || true
+          tail -40 client.log
           for f in $(find . -path ./.gradle -prune -o -type d -name crash-reports -print); do for c in "$f"/*.txt; do [ -f "$c" ] && sed -n '1,80p' "$c"; done; done
       - name: print the screenshots
+        if: always()
         run: |
           mkdir -p shots
           find . -path ./.gradle -prune -o -name "*.png" -path "*screenshots*" -print | sort > shots/list.txt
