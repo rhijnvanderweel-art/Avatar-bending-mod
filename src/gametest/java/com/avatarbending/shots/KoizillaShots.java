@@ -28,19 +28,19 @@ import com.avatarbending.config.BendingConfig;
  */
 public class KoizillaShots implements FabricClientGameTest {
 	private static final int WIDTH = 854, HEIGHT = 480;
-	/** Ticks to wait for the chunks to be drawn: in software that takes minutes, not the minute the test allows. */
-	private static final int CHUNKS = 12000;
+	/** The view distance for the pictures: its fog must lie beyond the giant, about 70 blocks from the camera. */
+	private static final int FOG_CHUNKS = 8;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		// far enough that the giant, 70 blocks off, is not in the fog (every frame is drawn in software, so no further)
-		context.runOnClient(mc -> mc.options.renderDistance().set(8));
+		// few chunks to draw in software at first (at 8 or more they never all finish); see FOG_CHUNKS for the pictures
+		context.runOnClient(mc -> mc.options.renderDistance().set(5));
 		step("making the world");
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			step("world made");
 			TestServerConnection link = world.getConnection();
 			TestServerContext server = world.getServer();
-			link.waitForChunksRender(CHUNKS);
+			link.waitForChunksRender();
 			server.runCommand("time set 18000");
 			server.runCommand("weather clear");
 			server.runOnServer(s -> {
@@ -57,9 +57,10 @@ public class KoizillaShots implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.setScreen(() -> null);
 			step("the giant stands");
+			// the fog moves out with the view distance; the chunks beyond are not waited for
+			context.runOnClient(mc -> mc.options.renderDistance().set(FOG_CHUNKS));
 
 			view(context, CameraType.THIRD_PERSON_BACK, 12f);
-			link.waitForChunksRender(CHUNKS);
 			context.waitTicks(10);
 			shot(context, "01-night-behind");
 			view(context, CameraType.THIRD_PERSON_FRONT, 8f);
