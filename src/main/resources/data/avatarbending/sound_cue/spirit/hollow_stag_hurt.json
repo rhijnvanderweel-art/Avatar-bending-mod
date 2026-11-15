@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "npc.v_hit",
+      "volume": 0.8,
+      "pitch": 0.6,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_basalt",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

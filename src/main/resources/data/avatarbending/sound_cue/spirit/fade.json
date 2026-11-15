@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "avatar.v_beacon_off",
+      "volume": 0.7,
+      "pitch": 1.2,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "spirit.chime",
+      "volume": 0.6,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 4
+    }
+  ]
+}

@@ -83,9 +83,9 @@ public final class Insanity {
 		return SpiritWilds.isWilds(level) && level.getBiome(pos).is(FOG);
 	}
 
-	/** Insanity of {@code p}, 0..100 (server: exact; client: as last synced). */
-	public static float of(net.minecraft.world.entity.player.Player p) {
-		return Benders.data(p).stat(STAT) / 10f;
+	/** Insanity of {@code p}, 0..100 (server side; clients read their own from the data synced to them). */
+	public static float of(ServerPlayer p) {
+		return (float) (Benders.data(p).stat(STAT) / 10.0);
 	}
 
 	private static void set(ServerPlayer p, float value) {
@@ -140,7 +140,7 @@ public final class Insanity {
 
 	/** Tells the player (and, coarser, everyone) how far gone they are, when it changed enough. */
 	private static void sync(ServerPlayer p, State s, float level) {
-		int stat = Benders.data(p).stat(STAT);
+		int stat = (int) Benders.data(p).stat(STAT);
 		if (Math.abs(stat - s.sentStat) >= 5 || (stat == 0 && s.sentStat != 0)) {
 			s.sentStat = stat;
 			Benders.syncData(p);

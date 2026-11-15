@@ -611,6 +611,24 @@ and the subtitle strings). One line per sound event and per cue.
 | `koizilla.spike_grow` | Koizilla: one crystal cluster of ice bursts out of the ground (decision 127) | `water.v_glass` × 0.9, 0.55, +0; `earth.v_basalt` × 0.8, 0.6, +0; `water.v_crystal` × 0.7, 0.7, +2 | implemented, not heard |
 | `koizilla.spike_hit` | Koizilla: someone is struck by a spike of ice | `water.v_glass` × 1, 0.7, +0; `npc.v_hit` × 0.8, 0.8, +0 | implemented, not heard |
 | `spirit.wilds_arrive` | Falling into the spirit wilds: the dark gives way to the spirits' light | `spirit.chime` × 1, 0.7, +0; `avatar.v_conduit` × 0.6, 0.6, +4; `spirit.chime` × 0.8, 1, +12 | implemented, not heard |
+| `spirit.lantern_wisp_idle` | A lantern wisp chimes as it drifts | `spirit.chime` × 0.5, 1.4, +0 | implemented, not heard |
+| `spirit.lantern_wisp_hurt` | A lantern wisp is hurt | `water.v_glass` × 0.6, 1.6, +0 | implemented, not heard |
+| `spirit.lantern_wisp_attack` | A lantern wisp gathers its light and flares | `avatar.v_beacon` × 0.7, 1.6, +0; `spirit.chime` × 0.8, 1.8, +4 | implemented, not heard |
+| `spirit.hollow_stag_idle` | A hollow stag's bones creak as it walks | `earth.v_basalt` × 0.4, 0.6, +0 | implemented, not heard |
+| `spirit.hollow_stag_hurt` | A hollow stag is hurt | `npc.v_hit` × 0.8, 0.6, +0; `earth.v_basalt` × 0.5, 0.8, +0 | implemented, not heard |
+| `spirit.hollow_stag_attack` | A hollow stag lowers its antlers and charges | `earth.v_heavy_step` × 1, 0.7, +0; `air.v_whirl` × 0.6, 0.7, +3 | implemented, not heard |
+| `spirit.ink_serpent_idle` | An ink serpent hisses as it swims through the air | `water.v_bubbles` × 0.5, 0.6, +0; `air.v_slide` × 0.4, 0.7, +0 | implemented, not heard |
+| `spirit.ink_serpent_hurt` | An ink serpent is hurt | `water.v_splash` × 0.7, 0.8, +0 | implemented, not heard |
+| `spirit.ink_serpent_attack` | An ink serpent coils and strikes | `water.v_swim` × 0.9, 0.7, +0; `water.v_splash` × 0.7, 0.9, +4 | implemented, not heard |
+| `spirit.mask_watcher_idle` | A mask watcher breathes behind its mask | `blood.v_underwater` × 0.4, 0.6, +0 | implemented, not heard |
+| `spirit.mask_watcher_hurt` | A mask watcher is hurt | `npc.v_hit` × 0.7, 0.5, +0 | implemented, not heard |
+| `spirit.mask_watcher_attack` | A mask watcher reaches out and drains | `blood.v_heartbeat` × 0.8, 0.8, +0; `avatar.v_conduit` × 0.5, 0.5, +4 | implemented, not heard |
+| `spirit.mask_watcher_blink` | A mask watcher vanishes and appears behind its prey | `air.v_deflect` × 0.7, 0.5, +0; `avatar.v_beacon_off` × 0.5, 0.8, +0 | implemented, not heard |
+| `spirit.stone_crab_idle` | A stone crab's shell grinds | `earth.v_stone_step` × 0.5, 0.7, +0 | implemented, not heard |
+| `spirit.stone_crab_hurt` | A stone crab is hurt | `earth.v_stone` × 0.8, 0.8, +0 | implemented, not heard |
+| `spirit.stone_crab_attack` | A stone crab raises its claws | `earth.v_basalt` × 0.8, 0.7, +0 | implemented, not heard |
+| `spirit.stone_crab_slam` | A stone crab slams its claws down: a shock of crystals | `earth.v_smash_heavy` × 1, 0.9, +0; `water.v_crystal` × 0.8, 1, +2 | implemented, not heard |
+| `spirit.fade` | A spirit fades away | `avatar.v_beacon_off` × 0.7, 1.2, +0; `spirit.chime` × 0.6, 0.8, +4 | implemented, not heard |
 | `fog.lost_soul_moan` | A lost soul moans in the fog | `npc.v_hit` × 0.25, 0.45, +0; `spirit.chime` × 0.3, 0.45, +6 | implemented, not heard |
 | `fog.possessed` | The fog has someone's mind entirely (it hurts) | `blood.v_heartbeat` × 1, 0.7, +0; `blood.v_heartbeat` × 0.9, 0.7, +8 | implemented, not heard |
 | `fog.calm` | Eating or drinking calms a mind the fog is taking | `spirit.chime` × 0.6, 1.2, +0; `avatar.v_conduit` × 0.4, 1.3, +2 | implemented, not heard |

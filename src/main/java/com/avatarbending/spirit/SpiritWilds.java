@@ -69,6 +69,7 @@ public final class SpiritWilds {
 			if (p.isSpectator() || p.isPassenger() || p.getY() <= c.d("exitY")) continue;
 			climbOut(p, over, c);
 		}
+		SpiritSpawner.tick(wilds);
 	}
 
 	/** Into the spirit wilds, at the same place and still falling, and unhurt when they land. */

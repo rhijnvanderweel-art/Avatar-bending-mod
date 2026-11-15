@@ -122,6 +122,30 @@ public final class ModEntities {
 	public static final EntityType<com.avatarbending.npc.LostSoul> LOST_SOUL = register("lost_soul",
 			FabricEntityType.Builder.<com.avatarbending.npc.LostSoul>createMob(com.avatarbending.npc.LostSoul::new, MobCategory.CREATURE,
 					b -> b.defaultAttributes(com.avatarbending.npc.LostSoul::createAttributes)).sized(0.6f, 1.8f).clientTrackingRange(10).noSave());
+	// the spirits of the spirit wilds (decision 128): one class, five kinds, each its own model and attack
+	public static final EntityType<com.avatarbending.npc.Spirit> LANTERN_WISP = spirit("lantern_wisp", com.avatarbending.npc.Spirit.Kind.WISP, 0.8f, 1.8f);
+	public static final EntityType<com.avatarbending.npc.Spirit> HOLLOW_STAG = spirit("hollow_stag", com.avatarbending.npc.Spirit.Kind.STAG, 1.2f, 2.2f);
+	public static final EntityType<com.avatarbending.npc.Spirit> INK_SERPENT = spirit("ink_serpent", com.avatarbending.npc.Spirit.Kind.SERPENT, 1.0f, 1.2f);
+	public static final EntityType<com.avatarbending.npc.Spirit> MASK_WATCHER = spirit("mask_watcher", com.avatarbending.npc.Spirit.Kind.WATCHER, 0.8f, 2.4f);
+	public static final EntityType<com.avatarbending.npc.Spirit> STONE_CRAB = spirit("stone_crab", com.avatarbending.npc.Spirit.Kind.CRAB, 1.6f, 1.1f);
+
+	private static EntityType<com.avatarbending.npc.Spirit> spirit(String id, com.avatarbending.npc.Spirit.Kind kind, float width, float height) {
+		return register(id, FabricEntityType.Builder.<com.avatarbending.npc.Spirit>createMob(
+				(type, level) -> new com.avatarbending.npc.Spirit(type, level, kind), MobCategory.MONSTER,
+				b -> b.defaultAttributes(() -> com.avatarbending.npc.Spirit.attributes(kind))).sized(width, height).clientTrackingRange(10).noSave());
+	}
+
+	/** The spirit of each kind. */
+	public static EntityType<com.avatarbending.npc.Spirit> spiritType(com.avatarbending.npc.Spirit.Kind kind) {
+		return switch (kind) {
+			case WISP -> LANTERN_WISP;
+			case STAG -> HOLLOW_STAG;
+			case SERPENT -> INK_SERPENT;
+			case WATCHER -> MASK_WATCHER;
+			case CRAB -> STONE_CRAB;
+		};
+	}
+
 	/** The Koizilla's water form (decision 128): follows its player, who moves themselves. */
 	public static final EntityType<KoiWaterEntity> KOI_WATER = register("koi_water",
 			EntityType.Builder.<KoiWaterEntity>of(KoiWaterEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(16)

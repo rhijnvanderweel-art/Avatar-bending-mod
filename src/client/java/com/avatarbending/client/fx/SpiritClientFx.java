@@ -1,19 +1,19 @@
 package com.avatarbending.client.fx;
 
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.client.render.Vfx;
 import com.avatarbending.net.Payloads;
-import com.avatarbending.registry.ModParticles;
 
 /**
- * Spirit World and meditation effects: soft motes drifting up around a meditating bender (orange embers in the Fire
- * Temple, moon-blue sparks at the oasis), the shimmer of the veil when someone crosses it, the light the firebending
- * scroll appears in, the moon blessing, the red threads of the bloodbending trade and the column of the element's own
- * motes that rises around an avatar who learns an element's full potential (decision 115).
+ * The wild spirits' bursts (decision 128), drawn with the mod's soft sprites: the lantern wisp's flare of light, the
+ * hollow stag's blow, the ink serpent's spit flying and splashing, the mask watcher's blink and the life it draws in, the
+ * stone crab's slam of crystals, and a spirit fading when it dies.
  */
 public final class SpiritClientFx {
 	private static final RandomSource RANDOM = RandomSource.create();
@@ -21,110 +21,92 @@ public final class SpiritClientFx {
 	private SpiritClientFx() {
 	}
 
-	public static void register() {
-		FxPlayer.register("spirit.meditate", SpiritClientFx::meditate);
-		FxPlayer.register("spirit.veil", SpiritClientFx::veil);
-		FxPlayer.register("spirit.scroll", SpiritClientFx::scroll);
-		FxPlayer.register("spirit.moon", SpiritClientFx::moon);
-		FxPlayer.register("spirit.trade", SpiritClientFx::trade);
-		FxPlayer.register("spirit.full_potential", SpiritClientFx::fullPotential);
+	private static Vec3 at(Payloads.Fx fx) {
+		return new Vec3(fx.x(), fx.y(), fx.z());
 	}
 
 	private static double rnd(double r) {
 		return (RANDOM.nextDouble() * 2 - 1) * r;
 	}
 
-	private static void spawn(ClientLevel level, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz) {
-		AirClientFx.spawn(level, type, x, y, z, vx, vy, vz);
-	}
-
-	/** A few motes rising around the bender; more as the meditation goes on (scale = progress). */
-	private static void meditate(ClientLevel level, Payloads.Fx fx, float q) {
-		boolean fire = (fx.color() & 0xFF0000) > 0xC00000 && (fx.color() & 0xFF) < 0x80;
-		int n = Math.max(1, (int) ((2 + fx.scale() * 6) * q));
-		for (int k = 0; k < n; k++) {
-			double a = RANDOM.nextDouble() * Math.PI * 2;
-			double r = 0.6 + RANDOM.nextDouble() * 0.5;
-			spawn(level, fire ? ModParticles.EMBER : ModParticles.SPARK_BLUE, fx.x() + Math.cos(a) * r, fx.y() - 0.4 + RANDOM.nextDouble() * 0.4,
-					fx.z() + Math.sin(a) * r, -Math.cos(a) * 0.01, 0.03 + RANDOM.nextDouble() * 0.03, -Math.sin(a) * 0.01);
-		}
-	}
-
-	/** Crossing the veil: a column of pale light and motes swirling up. */
-	private static void veil(ClientLevel level, Payloads.Fx fx, float q) {
-		int n = Math.max(10, (int) (46 * q * fx.scale()));
-		for (int k = 0; k < n; k++) {
-			double a = k * 0.5 + RANDOM.nextDouble() * 0.3;
-			double r = 0.4 + RANDOM.nextDouble() * 0.6;
-			double y = fx.y() - 1 + RANDOM.nextDouble() * 2.4;
-			spawn(level, ModParticles.SPARK_BLUE, fx.x() + Math.cos(a) * r, y, fx.z() + Math.sin(a) * r,
-					-Math.sin(a) * 0.06, 0.05 + RANDOM.nextDouble() * 0.05, Math.cos(a) * 0.06);
-		}
-		for (int k = 0; k < Math.max(4, (int) (14 * q)); k++) {
-			spawn(level, ParticleTypes.END_ROD, fx.x() + rnd(0.5), fx.y() - 0.8 + RANDOM.nextDouble() * 2, fx.z() + rnd(0.5), 0, 0.04, 0);
-		}
-	}
-
-	/** The firebending scroll appears: a ring of flame closing in and a puff of sparks. */
-	private static void scroll(ClientLevel level, Payloads.Fx fx, float q) {
-		int n = Math.max(10, (int) (36 * q));
-		for (int k = 0; k < n; k++) {
-			double a = k / (double) n * Math.PI * 2;
-			spawn(level, ModParticles.FLAME, fx.x() + Math.cos(a) * 0.9, fx.y(), fx.z() + Math.sin(a) * 0.9, -Math.cos(a) * 0.07, 0.02,
-					-Math.sin(a) * 0.07);
-		}
-		for (int k = 0; k < Math.max(6, (int) (20 * q)); k++) {
-			spawn(level, ModParticles.SPARK, fx.x() + rnd(0.2), fx.y() + rnd(0.2), fx.z() + rnd(0.2), rnd(0.12), 0.1 + RANDOM.nextDouble() * 0.1,
-					rnd(0.12));
-		}
-	}
-
-	/** The moon blessing: pale light falling down around the avatar like moonbeams. */
-	private static void moon(ClientLevel level, Payloads.Fx fx, float q) {
-		for (int k = 0; k < Math.max(12, (int) (40 * q)); k++) {
-			double a = RANDOM.nextDouble() * Math.PI * 2;
-			double r = RANDOM.nextDouble() * 1.4;
-			spawn(level, ModParticles.SPARK_BLUE, fx.x() + Math.cos(a) * r, fx.y() + 1.5 + RANDOM.nextDouble() * 1.5, fx.z() + Math.sin(a) * r,
-					0, -0.08 - RANDOM.nextDouble() * 0.05, 0);
-		}
-		for (int k = 0; k < Math.max(4, (int) (12 * q)); k++) {
-			spawn(level, ParticleTypes.END_ROD, fx.x() + rnd(0.8), fx.y() + rnd(0.6), fx.z() + rnd(0.8), 0, 0.02, 0);
-		}
-	}
-
-	/** The trade: red threads flowing from the spirits to the avatar (dir points at the avatar). */
-	private static void trade(ClientLevel level, Payloads.Fx fx, float q) {
-		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
-		Vec3 from = new Vec3(fx.x(), fx.y(), fx.z()).subtract(dir.scale(0.5));
-		int n = Math.max(12, (int) (50 * q));
-		for (int k = 0; k < n; k++) {
-			double t = RANDOM.nextDouble();
-			Vec3 p = from.add(dir.scale(t)).add(rnd(0.3), Math.sin(t * Math.PI) * 0.6 + rnd(0.15), rnd(0.3));
-			spawn(level, ModParticles.BLOOD_MOTE, p.x, p.y, p.z, dir.x * 0.04, 0.01, dir.z * 0.04);
-		}
-		for (int k = 0; k < Math.max(6, (int) (18 * q)); k++) {
-			spawn(level, ModParticles.SPARK_BLUE, fx.x() + rnd(1), fx.y() + rnd(0.6), fx.z() + rnd(1), 0, 0.05, 0);
-		}
-	}
-
-	/** Full potential learned: a spiral of the element's motes climbing around the avatar and a ring at their feet (scale: element 0-3). */
-	private static void fullPotential(ClientLevel level, Payloads.Fx fx, float q) {
-		ParticleOptions[] motes = {ModParticles.AIR_PUFF, ModParticles.SPRAY, ModParticles.FLAME, ModParticles.DUST};
-		ParticleOptions mote = motes[Math.clamp((int) fx.scale(), 0, 3)];
-		int n = Math.max(24, (int) (90 * q));
-		for (int k = 0; k < n; k++) {
-			double t = k / (double) n;
-			double a = t * Math.PI * 8;
-			double r = 1.3 - t * 0.7;
-			spawn(level, mote, fx.x() + Math.cos(a) * r, fx.y() + t * 3.2, fx.z() + Math.sin(a) * r, -Math.sin(a) * 0.05, 0.06, Math.cos(a) * 0.05);
-		}
-		for (int k = 0; k < Math.max(16, (int) (40 * q)); k++) {
-			double a = k / 40.0 * Math.PI * 2;
-			spawn(level, ModParticles.SPARK_BLUE, fx.x() + Math.cos(a) * 1.6, fx.y() + 0.1, fx.z() + Math.sin(a) * 1.6, Math.cos(a) * 0.08, 0.01,
-					Math.sin(a) * 0.08);
-		}
-		for (int k = 0; k < Math.max(6, (int) (16 * q)); k++) {
-			spawn(level, ParticleTypes.END_ROD, fx.x() + rnd(0.4), fx.y() + 0.5 + RANDOM.nextDouble() * 2.5, fx.z() + rnd(0.4), 0, 0.05, 0);
-		}
+	public static void register() {
+		FxPlayer.register("spirit.wisp_flare", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			float r = Math.max(1f, fx.scale());
+			Vfx.spawn(Vfx.Kind.FLARE, c, 7).size(r * 0.9f, 1.6f).color(0xE8FBFF, 0x9FE0FF).alpha(1f).fade(0f, 0.2f);
+			Vfx.spawn(Vfx.Kind.RING_LIGHT, c, 10).normal(0, 1, 0).size(0.4f, r * 2.4f).color(0xCFF6FF, 0x6FC8FF).alpha(0.9f);
+			for (int k = 0; k < Vfx.count(22); k++) {
+				Vec3 out = new Vec3(rnd(1), rnd(1), rnd(1)).normalize();
+				Vfx.spawn(Vfx.Kind.SPARK, c, 8 + RANDOM.nextInt(6)).vel(out.scale(0.35 + RANDOM.nextDouble() * 0.25)).drag(0.88f, 0f).size(0.05f, 0.5f)
+						.color(0xFFFFFF, 0x7FD8FF).stretch(1.6f);
+			}
+		});
+		FxPlayer.register("spirit.stag_hit", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			Vfx.spawn(Vfx.Kind.RING, c, 8).normal(fx.dx(), fx.dy(), fx.dz()).size(0.3f, 4f).color(0xD8D0C0, 0x908878).alpha(0.7f);
+			for (int k = 0; k < Vfx.count(10); k++) {
+				Vfx.spawn(Vfx.Kind.SMOKE, c.add(rnd(0.6), rnd(0.4), rnd(0.6)), 20 + RANDOM.nextInt(10)).vel(rnd(0.08), 0.03, rnd(0.08))
+						.size(0.3f, 2.4f).color(0x8A8070, 0x5A5448).alpha(0.45f);
+			}
+		});
+		FxPlayer.register("spirit.ink_spit", (level, fx, q) -> {
+			// the ink flies the whole way in fx.scale() ticks
+			Vec3 c = at(fx);
+			int ticks = Math.max(2, (int) fx.scale());
+			Vec3 v = new Vec3(fx.dx(), fx.dy(), fx.dz()).scale(1.0 / ticks);
+			Vfx.spawn(Vfx.Kind.SMOKE, c, ticks).vel(v).drag(1f, 0f).size(0.28f, 1.1f).color(0x101018, 0x181828).alpha(0.95f).fade(0f, 0.95f);
+			for (int k = 0; k < 4; k++) {
+				Vfx.spawn(Vfx.Kind.SMOKE, c, ticks).vel(v.scale(0.92 - k * 0.04)).drag(1f, 0f).size(0.16f, 1f).color(0x14141c, 0x202030).alpha(0.7f)
+						.fade(0f, 0.9f);
+			}
+		});
+		FxPlayer.register("spirit.ink_splash", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			for (int k = 0; k < Vfx.count(12); k++) {
+				Vfx.spawn(Vfx.Kind.SMOKE, c, 16 + RANDOM.nextInt(10)).vel(rnd(0.15), RANDOM.nextDouble() * 0.12, rnd(0.15)).drag(0.85f, -0.01f)
+						.size(0.22f, 1.8f).color(0x0c0c14, 0x262636).alpha(0.85f);
+			}
+		});
+		FxPlayer.register("spirit.watcher_blink", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			Vfx.spawn(Vfx.Kind.RING, c, 8).normal(0, 1, 0).size(0.6f, 3f).color(0x2a1a30, 0x100810).alpha(0.8f);
+			for (int k = 0; k < Vfx.count(14); k++) {
+				Vfx.spawn(Vfx.Kind.SMOKE, c.add(rnd(0.5), rnd(1.0), rnd(0.5)), 18 + RANDOM.nextInt(8)).vel(rnd(0.05), 0.02, rnd(0.05)).size(0.35f, 1.8f)
+						.color(0x1a1020, 0x302038).alpha(0.75f);
+			}
+		});
+		FxPlayer.register("spirit.watcher_drain", (level, fx, q) -> {
+			// life drawn out of the target towards the watcher: red threads along the line
+			Vec3 c = at(fx), line = new Vec3(fx.dx(), fx.dy(), fx.dz());
+			for (int k = 0; k < Vfx.count(16); k++) {
+				double t = RANDOM.nextDouble();
+				Vfx.spawn(Vfx.Kind.SPARK, c.add(line.scale(t)).add(rnd(0.15), rnd(0.15), rnd(0.15)), 8).vel(line.scale(0.09)).drag(1f, 0f)
+						.size(0.05f, 0.6f).color(0xFF5A6A, 0x6A0A18).stretch(2f);
+			}
+			Vfx.spawn(Vfx.Kind.GLOW, c.add(line), 8).size(0.6f, 1.2f).color(0xFF4A5A, 0x6A0A18).alpha(0.7f);
+		});
+		FxPlayer.register("spirit.crab_slam", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			float r = Math.max(1f, fx.scale());
+			com.avatarbending.client.render.GroundCracks.add(level, c, r * 1.2f, 120, fx.seed());
+			Vfx.spawn(Vfx.Kind.RING, c.add(0, 0.1, 0), 9).normal(0, 1, 0).size(0.4f, r * 2.6f).color(0xC8B8D8, 0x80708A).alpha(0.75f);
+			for (int k = 0; k < Vfx.count(18); k++) {
+				Vec3 out = new Vec3(rnd(1), 0.6 + RANDOM.nextDouble(), rnd(1)).normalize();
+				Vfx.spawn(Vfx.Kind.SPARK, c, 10 + RANDOM.nextInt(8)).vel(out.scale(0.3 + RANDOM.nextDouble() * 0.2)).drag(0.9f, -0.03f).size(0.06f, 0.6f)
+						.color(0xF0E0FF, 0xA080D0).stretch(1.2f);
+			}
+			var stone = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
+			for (int k = 0; k < Vfx.count(20); k++) {
+				level.addParticle(stone, c.x + rnd(r), c.y + 0.2, c.z + rnd(r), rnd(0.2), 0.25 + RANDOM.nextDouble() * 0.3, rnd(0.2));
+			}
+		});
+		FxPlayer.register("spirit.fade", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			Vfx.spawn(Vfx.Kind.GLOW, c, 14).size(0.8f + fx.scale() * 0.5f, 1.8f).color(0xDFF0FF, 0x5A7AA0).alpha(0.7f);
+			for (int k = 0; k < Vfx.count(14); k++) {
+				Vfx.spawn(Vfx.Kind.WISP, c.add(rnd(0.6), rnd(0.8), rnd(0.6)), 24 + RANDOM.nextInt(12)).vel(rnd(0.03), 0.05 + RANDOM.nextDouble() * 0.04, rnd(0.03))
+						.size(0.25f, 2f).color(0xE8F4FF, 0x8FB0D8).alpha(0.7f);
+			}
+		});
 	}
 }

@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.v_heavy_step",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "air.v_whirl",
+      "volume": 0.6,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 3
+    }
+  ]
+}

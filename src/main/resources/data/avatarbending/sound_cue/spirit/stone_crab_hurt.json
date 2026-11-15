@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "earth.v_stone",
+      "volume": 0.8,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

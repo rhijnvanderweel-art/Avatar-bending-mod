@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "npc.v_hit",
+      "volume": 0.7,
+      "pitch": 0.5,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

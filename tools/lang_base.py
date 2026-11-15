@@ -844,6 +844,9 @@ L["key.avatarbending.koizilla"] = "Become the Koizilla"
 # decision 128: the spirit wilds
 L["message.avatarbending.spirit_wilds.fall_in"] = "The dark gives way to light: you are falling into the spirit wilds."
 L["entity.avatarbending.lost_soul"] = "Lost Soul"
+for ent, name in (("lantern_wisp", "Lantern Wisp"), ("hollow_stag", "Hollow Stag"), ("ink_serpent", "Ink Serpent"), ("mask_watcher", "Mask Watcher"),
+                  ("stone_crab", "Stone Crab")):
+    L["entity.avatarbending." + ent] = name
 L["effect.avatarbending.peace_of_mind"] = "Peace of Mind"
 for kind, word in (("potion", "Potion"), ("splash_potion", "Splash Potion"), ("lingering_potion", "Lingering Potion")):
     L[f"item.minecraft.{kind}.effect.peaceful"] = f"{word} of Peaceful"

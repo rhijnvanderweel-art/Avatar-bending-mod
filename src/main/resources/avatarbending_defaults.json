@@ -563,6 +563,101 @@
     "soulMinY": -372,
     "shipwreckPotionChance": 0.25
   },
+  "spirits": {
+    "_comment": "The wild spirits of the spirit wilds (decision 128). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher blinks behind a prey further than blinkFrom (every blinkCooldown), weakens for weakTicks and drains drain health into itself on drainTick; the crab slams within slamRadius and slows for slowTicks.",
+    "spawnEveryTicks": 160,
+    "perPlayer": 3,
+    "minDistance": 22.0,
+    "maxDistance": 40.0,
+    "weights": {
+      "spirit_plains": {
+        "lantern_wisp": 3,
+        "hollow_stag": 3,
+        "ink_serpent": 1,
+        "mask_watcher": 0,
+        "stone_crab": 2
+      },
+      "spirit_dunes": {
+        "lantern_wisp": 1,
+        "hollow_stag": 0,
+        "ink_serpent": 2,
+        "mask_watcher": 0,
+        "stone_crab": 3
+      },
+      "fog_of_lost_souls": {
+        "lantern_wisp": 2,
+        "hollow_stag": 0,
+        "ink_serpent": 0,
+        "mask_watcher": 4,
+        "stone_crab": 0
+      }
+    },
+    "lantern_wisp": {
+      "health": 14.0,
+      "speed": 0.16,
+      "sight": 12.0,
+      "attackRange": 4.0,
+      "attackTicks": 10,
+      "hitTick": 4,
+      "cooldown": 60,
+      "damage": 4.0,
+      "burstRadius": 4.0,
+      "blindTicks": 60
+    },
+    "hollow_stag": {
+      "health": 30.0,
+      "speed": 0.28,
+      "sight": 14.0,
+      "attackRange": 5.5,
+      "attackTicks": 12,
+      "hitTick": 5,
+      "cooldown": 70,
+      "damage": 6.0,
+      "chargeSpeed": 0.85,
+      "knockback": 1.3
+    },
+    "ink_serpent": {
+      "health": 22.0,
+      "speed": 0.18,
+      "sight": 12.0,
+      "attackRange": 2.6,
+      "attackTicks": 12,
+      "hitTick": 5,
+      "cooldown": 45,
+      "damage": 5.0,
+      "spitRange": 10.0,
+      "spitSpeed": 0.9,
+      "spitDamage": 3.0,
+      "inkTicks": 60
+    },
+    "mask_watcher": {
+      "health": 26.0,
+      "speed": 0.12,
+      "sight": 12.0,
+      "attackRange": 2.6,
+      "attackTicks": 12,
+      "hitTick": 4,
+      "drainTick": 6,
+      "cooldown": 70,
+      "damage": 3.0,
+      "drain": 4.0,
+      "weakTicks": 100,
+      "blinkFrom": 6.0,
+      "blinkCooldown": 140
+    },
+    "stone_crab": {
+      "health": 40.0,
+      "speed": 0.18,
+      "sight": 10.0,
+      "attackRange": 3.0,
+      "attackTicks": 12,
+      "hitTick": 5,
+      "cooldown": 60,
+      "damage": 7.0,
+      "slamRadius": 2.6,
+      "slowTicks": 60
+    }
+  },
   "abilities": {
     "air": {
       "gust": {

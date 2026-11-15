@@ -12,7 +12,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetPotionFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModPotions;
@@ -34,7 +33,8 @@ public final class PeacefulLoot {
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (!source.isBuiltin() || !SHIPWRECKS.contains(key)) return;
 			float chance = BendingConfig.get().f("fogOfLostSouls.shipwreckPotionChance");
-			builder.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1f)).when(LootItemRandomChanceCondition.randomChance(chance))
+			// one roll (a pool's default), and only now and then
+			builder.withPool(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(chance))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(ModPotions.PEACEFUL))));
 		});
 	}
