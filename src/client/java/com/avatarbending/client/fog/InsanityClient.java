@@ -36,7 +36,7 @@ public final class InsanityClient {
 	/** This player's insanity, as the server last sent it (0..100). */
 	private static float own() {
 		var data = com.avatarbending.client.ClientState.data();
-		return data == null ? 0f : data.stat(Insanity.STAT) / 10f;
+		return data == null ? 0f : (float) (data.stat(Insanity.STAT) / 10.0);
 	}
 
 	/** Every client tick: the shaking view, and the haze round anyone far gone. */
