@@ -1,6 +1,9 @@
 # Builds the mod on every push and pull request and uploads the jar as an artifact. A pull request from a branch of
 # this repository is already built by its push, so only pull requests from forks build again (saves Actions minutes).
-# On failure, a small second job prints only the compiler errors (short log for quick reading).
+# On failure the build step prints only the compiler errors (short log for quick reading).
+# Round 20 (decision 128): the account's artifact storage filled up (every run kept a 28 MB jar for 90 days), so the
+# uploads no longer fail the build and keep their files only a few days, and a commit with [release] in its message
+# also puts the jar in a draft release (seen only by the repository's owner; releases do not use artifact storage).
 name: build
 on:
   push:
@@ -12,6 +15,8 @@ jobs:
   build:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -30,12 +35,14 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build --no-daemon > build.log 2>&1 || (tail -40 build.log; exit 1)
+        run: ./gradlew build --no-daemon > build.log 2>&1 || (grep -E -A3 "error:|What went wrong|Caused by" build.log | grep -v "^--$" | head -200; tail -40 build.log; exit 1)
       - name: capture build artifacts
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: avatarbending-jar
           path: build/libs/
+          retention-days: 14
       - name: server smoke test (starts a dedicated server with the mod, checks the data pack and the Spirit World, stops)
         run: |
           mkdir -p run
@@ -48,19 +55,27 @@ jobs:
           for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
           grep -q "SMOKE TEST PASSED" server.log
           if grep -E "/ERROR\]|ERROR " server.log | grep -qi "avatarbending"; then echo "mod errors in the server log"; exit 1; fi
+      - name: draft release with the jar (commits with [release] in the message)
+        if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          JAR=$(ls build/libs/*.jar | grep -v -- "-sources" | head -1)
+          SHORT=${GITHUB_SHA::7}
+          gh release create "build-$SHORT" "$JAR" --draft --target "$GITHUB_SHA" --title "Avatar Bending test build $SHORT" \
+            --notes "Built and tested by CI from $GITHUB_SHA (branch ${GITHUB_REF_NAME})."
+          echo "DRAFT RELEASES:"
+          gh release list --limit 5 --json name,tagName,isDraft,createdAt --jq '.[] | [.name, .tagName, .isDraft, .createdAt] | @tsv'
+          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=5" --jq '.[] | [.name, .html_url, (.assets[]?.browser_download_url)] | @tsv'
       - name: keep server log
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: server-log
           path: server.log
           if-no-files-found: ignore
-      - name: keep build log
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: build-log
-          path: build.log
+          retention-days: 3
 
   shots:
     # In-game screenshots (decision 127), only for a commit whose message has [shots] in it: a real client runs
@@ -135,6 +150,7 @@ jobs:
           test -s shots/list.txt
       - name: keep the screenshots and the client log
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: koizilla-shots
@@ -142,15 +158,4 @@ jobs:
             shots/
             client.log
           if-no-files-found: ignore
-
-  errors:
-    needs: build
-    if: failure()
-    runs-on: ubuntu-24.04
-    steps:
-      - name: fetch build log
-        uses: actions/download-artifact@v7
-        with:
-          name: build-log
-      - name: compiler errors
-        run: grep -E -A3 "error:|What went wrong|Caused by" build.log | grep -v "^--$" | head -150
+          retention-days: 3
