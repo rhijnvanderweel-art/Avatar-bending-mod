@@ -161,10 +161,30 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg` | A locked chest tried: wood knocks and an iron padlock rattles |
 | `src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg` | A key turns with two clicks, the padlock clunks open and drops, the lid creaks |
 | `src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg` | Noon light in the Fire Temple: a soft, warm shimmer of high bells |
+| `src/main/resources/assets/avatarbending/textures/block/ashen_stone.png` | 16x16 ashen stone, the cracked dusty floor of the Fog of Lost Souls (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/chiseled_wild_stone.png` | 16x16 chiselled wild stone panel (ring and diamond) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/ghost_grass.png` | 16x16 ghost grass, tall pale grass (cross plant) (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png` | 16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element) |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png` | 16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png` | 16x16 Hama's locked chest, sides and back, with a ring handle |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png` | 16x16 Hama's locked chest, lid seen from above |
+| `src/main/resources/assets/avatarbending/textures/block/horn_stone_side.png` | 16x16 horn stone, side: rust-brown ridges round the axis (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/horn_stone_top.png` | 16x16 horn stone, end: growth layers round a dark core (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/koh_bark_side.png` | 16x16 furrowed dead bark of Koh's tree, side (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/koh_bark_top.png` | 16x16 Koh's tree, cut end with rings (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/koh_roots.png` | 16x16 gnarled roots of Koh's tree (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/koh_stone.png` | 16x16 Koh's cave stone, very dark grey-blue with faint moss (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_bookshelf.png` | 16x16 library shelf of scroll cases, books and scrolls (side) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_bricks.png` | 16x16 library sandstone bricks (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_carved.png` | 16x16 carved library sandstone: eight-pointed star with a gold boss (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_dark_wood.png` | 16x16 dark library wood planks (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_gold.png` | 16x16 gilded library trim with a teal gem (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_lamp.png` | 16x16 green library lamp (light 14) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_pillar_side.png` | 16x16 fluted library pillar, side (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_pillar_top.png` | 16x16 library pillar, end (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_sandstone.png` | 16x16 library sandstone, side: fine bands (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_sandstone_top.png` | 16x16 library sandstone, smooth top and bottom (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_tiles.png` | 16x16 library floor tiles: dark teal check with sand joints (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/meditation_mat.png` | 16x16 Meditation mat in the Fire Temple |
 | `src/main/resources/assets/avatarbending/textures/block/moon_dial_0.png` | 16x16 moon dial face: the new moon |
 | `src/main/resources/assets/avatarbending/textures/block/moon_dial_1.png` | 16x16 moon dial face: the waxing crescent |
@@ -177,28 +197,39 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/moon_dial_side.png` | 16x16 moon dial, carved white stone side |
 | `src/main/resources/assets/avatarbending/textures/block/moon_ice.png` | 16x16 moon ice: the clear window over the spirit oasis (translucent) |
 | `src/main/resources/assets/avatarbending/textures/block/oasis_seal.png` | 16x16 moon seal: carved ice with a crescent moon (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/pale_moss.png` | 16x16 sickly pale moss of Koh's lair (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png` | 16x16 sanctuary bricks |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_side.png` | 16x16 fluted sanctuary pillar, side |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png` | 16x16 sanctuary pillar, top |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_stone.png` | 16x16 sanctuary stone (indestructible pale stone) |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png` | 16x16 sanctuary floor tiles with carved wind swirls |
+| `src/main/resources/assets/avatarbending/textures/block/soul_ash.png` | 16x16 soul ash, pale grey ash ground (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/soul_reed.png` | 16x16 soul reed, dead grey reeds of the fog valley (cross plant) (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png` | 16x16 Spirit World glowing bell flower, cross plant (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_bricks.png` | 16x16 Spirit World carved stone bricks (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png` | 16x16 Spirit World grass, side |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png` | 16x16 Spirit World grass, top |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_lantern.png` | 16x16 Spirit World crystal lantern block (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_leaves.png` | 16x16 Spirit World leaves, cut out (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_lily.png` | 16x16 spirit lily, glowing white-blue flower (cross plant) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_loam.png` | 16x16 spirit loam, soft dark violet-brown soil (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png` | 16x16 Spirit World tree bark (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png` | 16x16 Spirit World tree rings (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png` | 16x16 Spirit oasis grass, side |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png` | 16x16 Spirit oasis grass, top |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png` | 16x16 Spirit oasis stone (indestructible moon-white stone) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_sand.png` | 16x16 spirit sand, pale golden with a faint shimmer (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_stone.png` | 16x16 Spirit World stone |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_turf_side.png` | 16x16 spirit turf, side: loam under a lip of moss (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_turf_top.png` | 16x16 spirit turf, top: teal and lavender moss with glowing specks (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_vine.png` | 16x16 Spirit World hanging glowing vine, cross plant (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_water.png` | 16x256 spirit oasis water, 16 animated frames (translucent) |
 | `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png` | 16x16 statue pedestal front with its bronze plaque |
 | `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_side.png` | 16x16 statue pedestal, carved side |
 | `src/main/resources/assets/avatarbending/textures/block/sun_lens.png` | 16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame |
+| `src/main/resources/assets/avatarbending/textures/block/wild_stone.png` | 16x16 wild stone, the pale lavender-grey main stone of the spirit wilds (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/wild_stone_bricks.png` | 16x16 weathered wild stone bricks of the ruins (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/wisp_cap.png` | 16x16 wisp cap, glowing mushrooms (cross plant) (spirit wilds, decision 128) |
 
 ### Bloodbending
 

@@ -43,6 +43,10 @@ import com.avatarbending.block.SunLensBlockEntity;
  * (decision 118: the moon ice window, the moon seal and its moon dials). All of them are indestructible like bedrock (no mining, blast-proof, pistons
  * cannot move them, bending cannot break them) and drop nothing. They have items for creative builders and
  * {@code /give}, but are not in the creative tabs.
+ * <p>
+ * Also the blocks of the spirit wilds, the spirit world under the bedrock (decision 128): its ground, stone, plants,
+ * Wan Shi Tong's library and Koh's lair. These are ordinary survival blocks that drop themselves and are in the
+ * creative tabs ({@link ModItems}).
  */
 public final class ModBlocks {
 	public static final Block SPIRIT_OASIS_STONE = register("spirit_oasis_stone", Block::new,
@@ -130,12 +134,75 @@ public final class ModBlocks {
 	/** A carved moon disc beside the seal, turned by hand through the moon's eight faces. */
 	public static final Block MOON_DIAL = register("moon_dial", MoonDialBlock::new, sacred().mapColor(MapColor.SNOW).sound(SoundType.STONE));
 
+	// ------------------------------------------------------------------ the spirit wilds (decision 128)
+	// The spirit world under the overworld's bedrock: its plains, the Fog of Lost Souls, the dunes round Wan Shi Tong's
+	// library and Koh's lair. Unlike the sacred blocks these are ordinary survival blocks: each drops itself
+	// (loot_table/blocks) and its tool mines it fast (the minecraft:mineable tags); stone drops only to a pickaxe.
+	public static final Block SPIRIT_TURF = register("spirit_turf", Block::new, wild(0.6f, 0.6f).mapColor(MapColor.COLOR_CYAN).sound(SoundType.GRASS));
+	public static final Block SPIRIT_LOAM = register("spirit_loam", Block::new,
+			wild(0.5f, 0.5f).mapColor(MapColor.TERRACOTTA_PURPLE).sound(SoundType.GRAVEL));
+	/** The main stone of the spirit wilds. */
+	public static final Block WILD_STONE = register("wild_stone", Block::new, rock(1.5f).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.STONE));
+	public static final Block WILD_STONE_BRICKS = register("wild_stone_bricks", Block::new,
+			rock(1.5f).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.DEEPSLATE_BRICKS));
+	public static final Block CHISELED_WILD_STONE = register("chiseled_wild_stone", Block::new,
+			rock(1.5f).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.DEEPSLATE_BRICKS));
+	/** The floor of the Fog of Lost Souls. */
+	public static final Block ASHEN_STONE = register("ashen_stone", Block::new,
+			rock(1.5f).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(SoundType.TUFF));
+	public static final Block SOUL_ASH = register("soul_ash", Block::new, wild(0.5f, 0.5f).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.SAND));
+	/** The ridged stone of the fog valley's curled horns; it lies along an axis like a log. */
+	public static final Block HORN_STONE = register("horn_stone", RotatedPillarBlock::new,
+			rock(2f).mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.BASALT));
+	public static final Block SPIRIT_SAND = register("spirit_sand", Block::new, wild(0.5f, 0.5f).mapColor(MapColor.SAND).sound(SoundType.SAND));
+	public static final Block LIBRARY_SANDSTONE = register("library_sandstone", Block::new, rock(1.5f).mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block LIBRARY_BRICKS = register("library_bricks", Block::new, rock(1.5f).mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block LIBRARY_CARVED = register("library_carved", Block::new, rock(1.5f).mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block LIBRARY_TILES = register("library_tiles", Block::new, rock(1.5f).mapColor(MapColor.COLOR_CYAN).sound(SoundType.STONE));
+	public static final Block LIBRARY_PILLAR = register("library_pillar", RotatedPillarBlock::new,
+			rock(1.5f).mapColor(MapColor.SAND).sound(SoundType.STONE));
+	public static final Block LIBRARY_GOLD = register("library_gold", Block::new, rock(2f).mapColor(MapColor.GOLD).sound(SoundType.METAL));
+	public static final Block LIBRARY_DARK_WOOD = register("library_dark_wood", Block::new,
+			wild(2f, 3f).mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD));
+	public static final Block LIBRARY_BOOKSHELF = register("library_bookshelf", Block::new,
+			wild(1.5f, 1.5f).mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD));
+	/** The library's green lamp. */
+	public static final Block LIBRARY_LAMP = register("library_lamp", Block::new,
+			wild(1f, 1f).mapColor(MapColor.COLOR_LIGHT_GREEN).sound(SoundType.GLASS).lightLevel(s -> 14));
+	public static final Block KOH_STONE = register("koh_stone", Block::new, rock(2f).mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE));
+	/** The bark of the dead tree in Koh's lair; it lies along an axis like a log. */
+	public static final Block KOH_BARK = register("koh_bark", RotatedPillarBlock::new,
+			wild(2f, 2f).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.WOOD));
+	public static final Block KOH_ROOTS = register("koh_roots", Block::new, wild(2f, 2f).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.WOOD));
+	public static final Block PALE_MOSS = register("pale_moss", Block::new, wild(0.2f, 0.2f).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.MOSS));
+	public static final Block SPIRIT_LILY = register("spirit_lily", SpiritPlantBlock::new,
+			plant().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.GRASS).lightLevel(s -> 8));
+	public static final Block GHOST_GRASS = register("ghost_grass", SpiritPlantBlock::new, plant().mapColor(MapColor.PLANT).sound(SoundType.GRASS));
+	public static final Block WISP_CAP = register("wisp_cap", SpiritPlantBlock::new,
+			plant().mapColor(MapColor.COLOR_CYAN).sound(SoundType.GRASS).lightLevel(s -> 10));
+	public static final Block SOUL_REED = register("soul_reed", SpiritPlantBlock::new, plant().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.GRASS));
+
 	private ModBlocks() {
 	}
 
 	/** Unbreakable like bedrock (pistons never move blocks with a destroy time of -1), blast-proof, no drops. */
 	private static BlockBehaviour.Properties sacred() {
 		return BlockBehaviour.Properties.of().strength(-1f, 3600000f).noLootTable();
+	}
+
+	/** An ordinary survival block of the spirit wilds (decision 128): mined at this hardness, it drops itself. */
+	private static BlockBehaviour.Properties wild(float hardness, float resistance) {
+		return BlockBehaviour.Properties.of().strength(hardness, resistance);
+	}
+
+	/** Stone of the spirit wilds: like vanilla's stone it drops only when mined with a pickaxe. */
+	private static BlockBehaviour.Properties rock(float hardness) {
+		return wild(hardness, 6f).requiresCorrectToolForDrops();
+	}
+
+	/** A plant of the spirit wilds: breaks at once, nothing to bump into. */
+	private static BlockBehaviour.Properties plant() {
+		return wild(0f, 0f).noCollision().noOcclusion();
 	}
 
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties props) {

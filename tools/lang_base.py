@@ -727,6 +727,17 @@ for bid, name in [("sanctuary_stone", "Sanctuary Stone"), ("sanctuary_bricks", "
 # the way down to the spirit oasis (decision 118)
 for bid, name in [("moon_ice", "Moon Ice"), ("oasis_seal", "Moon Seal"), ("moon_dial", "Moon Dial")]:
     L["block.avatarbending." + bid] = name
+# the blocks of the spirit wilds (decision 128)
+for bid, name in [("spirit_turf", "Spirit Turf"), ("spirit_loam", "Spirit Loam"), ("wild_stone", "Wild Stone"),
+                  ("wild_stone_bricks", "Wild Stone Bricks"), ("chiseled_wild_stone", "Chiseled Wild Stone"),
+                  ("ashen_stone", "Ashen Stone"), ("soul_ash", "Soul Ash"), ("horn_stone", "Horn Stone"),
+                  ("spirit_sand", "Spirit Sand"), ("library_sandstone", "Library Sandstone"), ("library_bricks", "Library Bricks"),
+                  ("library_carved", "Carved Library Sandstone"), ("library_tiles", "Library Tiles"), ("library_pillar", "Library Pillar"),
+                  ("library_gold", "Gilded Library Trim"), ("library_dark_wood", "Library Dark Wood"),
+                  ("library_bookshelf", "Library Scroll Shelf"), ("library_lamp", "Library Lamp"), ("koh_stone", "Koh's Cave Stone"),
+                  ("koh_bark", "Dead Tree Bark"), ("koh_roots", "Gnarled Roots"), ("pale_moss", "Pale Moss"),
+                  ("spirit_lily", "Spirit Lily"), ("ghost_grass", "Ghost Grass"), ("wisp_cap", "Wisp Cap"), ("soul_reed", "Soul Reed")]:
+    L["block.avatarbending." + bid] = name
 for key, text in [
         ("oasis_seal.title", "The Seal of the Moon"),
         ("oasis_seal.riddle", "\"Below lies the oasis of the Moon and the Ocean. Show me the Moon as she wakes, from her first light to her full face, and the ice will let you pass.\""),

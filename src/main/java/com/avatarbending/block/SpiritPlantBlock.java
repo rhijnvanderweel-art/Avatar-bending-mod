@@ -9,8 +9,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A small glowing plant of the Spirit World (decision 121): the bell flower and the hanging vine. Drawn as a cross,
- * nothing to bump into, a slim outline. Like everything in the Spirit World it cannot be broken there.
+ * A small glowing plant of the Spirit World (decision 121): the bell flower and the hanging vine; also the plants of the
+ * spirit wilds (decision 128: spirit lily, ghost grass, wisp cap, soul reed). Drawn as a cross, nothing to bump into, a
+ * slim outline. Whether it can be broken comes from its properties: the Spirit World's plants cannot (like everything
+ * there), the spirit wilds' break at once and drop themselves.
  */
 public class SpiritPlantBlock extends Block {
 	private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 14, 13);

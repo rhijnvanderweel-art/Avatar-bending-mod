@@ -1,5 +1,6 @@
 package com.avatarbending.registry;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.level.block.Block;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.item.ScrollItem;
@@ -30,7 +32,8 @@ import com.avatarbending.sound.ModSounds;
 
 /**
  * The mod's items (waterskin and its {@code avatarbending:water} component, wind staff, the three scrolls, Hama's key,
- * the hidden achievement icon item) and their places in the creative tabs.
+ * the hidden achievement icon item) and their places in the creative tabs, with the block items of the spirit wilds
+ * (decision 128; the blocks and their items are registered in {@link ModBlocks}).
  */
 public final class ModItems {
 	/** Marks a full waterskin (the item model switches on it). */
@@ -87,6 +90,18 @@ public final class ModItems {
 		WaterskinItem.install();
 		addToTab("tools_and_utilities", List.of(WATERSKIN, WIND_STAFF));
 		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION));
+		// decision 128: the spirit wilds' blocks are ordinary survival blocks, so unlike the sacred ones they are in the tabs
+		addToTab("natural_blocks", blockItems(ModBlocks.SPIRIT_TURF, ModBlocks.SPIRIT_LOAM, ModBlocks.WILD_STONE, ModBlocks.ASHEN_STONE,
+				ModBlocks.SOUL_ASH, ModBlocks.HORN_STONE, ModBlocks.SPIRIT_SAND, ModBlocks.KOH_STONE, ModBlocks.KOH_BARK, ModBlocks.KOH_ROOTS,
+				ModBlocks.PALE_MOSS, ModBlocks.SPIRIT_LILY, ModBlocks.GHOST_GRASS, ModBlocks.WISP_CAP, ModBlocks.SOUL_REED));
+		addToTab("building_blocks", blockItems(ModBlocks.WILD_STONE_BRICKS, ModBlocks.CHISELED_WILD_STONE, ModBlocks.LIBRARY_SANDSTONE,
+				ModBlocks.LIBRARY_BRICKS, ModBlocks.LIBRARY_CARVED, ModBlocks.LIBRARY_TILES, ModBlocks.LIBRARY_PILLAR, ModBlocks.LIBRARY_GOLD,
+				ModBlocks.LIBRARY_DARK_WOOD));
+		addToTab("functional_blocks", blockItems(ModBlocks.LIBRARY_BOOKSHELF, ModBlocks.LIBRARY_LAMP));
+	}
+
+	private static List<Item> blockItems(Block... blocks) {
+		return Arrays.stream(blocks).map(Block::asItem).toList();
 	}
 
 	private static void addToTab(String vanillaTab, List<Item> items) {
