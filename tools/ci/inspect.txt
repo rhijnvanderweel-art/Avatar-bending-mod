@@ -1,24 +1,14 @@
-fgrep Brewing
-grep alchemy/PotionBrewing
-javap net.minecraft.world.item.alchemy.PotionBrewing
-javap net.minecraft.world.item.alchemy.PotionBrewing$Builder
-javapg net.minecraft.world.item.alchemy.PotionContents potion|is|getPotion|of|EMPTY|allEffects
-javapc net.minecraft.world.item.alchemy.Potions AWKWARD|WATER|THICK|MUNDANE
-lsres data/minecraft/loot_table/chests
-javapg net.minecraft.world.entity.monster.zombie.Zombie <init>|createAttributes|registerGoals
-grep entity/monster/[a-z]*/Zombie\.class|entity/monster/Zombie\.class|HumanoidMobRenderer|AbstractZombieRenderer
-javapg net.minecraft.client.renderer.entity.HumanoidMobRenderer <init>|createRenderState|extractRenderState|getTextureLocation
-javapg net.minecraft.client.renderer.entity.LivingEntityRenderer <init>|getTextureLocation|setupRotations|scale|getModel|addLayer
-javapg net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal <init>
-javapg net.minecraft.world.entity.ai.goal.RandomStrollGoal <init>
-javapg net.minecraft.world.entity.ai.goal.MeleeAttackGoal <init>
-javapg net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal <init>
-javapg net.minecraft.world.entity.ai.goal.GoalSelector addGoal|removeAllGoals
-javapg net.minecraft.world.entity.PathfinderMob <init>|getWalkTargetValue
-javapg net.minecraft.world.entity.Mob doHurtTarget|isSunBurnTick|setPersistenceRequired|requiresCustomPersistence|getAmbientSound|playAmbientSound
-javapg net.minecraft.world.entity.LivingEntity getHurtSound|getDeathSound|playHurtSound|hurtServer|actuallyHurt|die
-javapg net.minecraft.client.renderer.entity.state.LivingEntityRenderState xRot|yRot|bodyRot|walkAnimationPos|walkAnimationSpeed|ageInTicks|isInvisible
-javapg net.minecraft.client.renderer.entity.state.HumanoidRenderState attackTime|isCrouching
-javapg net.minecraft.client.player.LocalPlayer getViewXRot|getViewYRot|turn
-javapg net.minecraft.client.Camera setRotation|rotation|getYRot|getXRot|roll|setup|move
-javapg net.minecraft.client.renderer.GameRenderer getFov|fov|bobView|bobHurt|renderLevel|extract
+grep [Bb]rewing
+grep [Pp]otion[A-Z]
+lsres data/minecraft/recipe
+lsres data/minecraft/brewing
+grep server/level/ServerLevel\.class|world/item/alchemy/
+javapg net.minecraft.world.level.block.entity.BrewingStandBlockEntity isBrewable|doBrew|brewing|potionBrewing
+javapg net.minecraft.server.MinecraftServer potionBrewing|brewing|fuelValues
+javapg net.minecraft.world.level.Level potionBrewing|brewing|fuelValues
+javapg net.minecraft.client.renderer.entity.HumanoidMobRenderer <init>
+javapg net.minecraft.client.renderer.entity.AgeableMobRenderer <init>
+javapg net.minecraft.client.model.player.PlayerModel <init>|createMesh
+grep client/model/player/PlayerModel|client/model/HumanoidModel\.class
+javapg net.minecraft.client.model.HumanoidModel <init>|createMesh|setupAnim
+javapg net.minecraft.client.model.geom.ModelLayers PLAYER|PLAYER_SLIM|ZOMBIE
