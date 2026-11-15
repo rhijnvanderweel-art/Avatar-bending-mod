@@ -1,6 +1,25 @@
-res data/minecraft/recipe/brewing/potion_awkward_blaze_powder.json
-res data/minecraft/recipe/brewing/potion_strength_redstone.json
-res data/minecraft/recipe/brewing/potion_water_nether_wart.json
-assets soul_sand_valley|mob/zombie/say|mob/ghast/moan|mob/vex/idle|mob/warden/(ambient|nearby|listening|roar|angry|heartbeat)|ambient/cave/cave|sculk_shrieker|mob/enderman/(stare|scream)|records/(11|13)|music/game/nether|mob/allay|mob/phantom/idle|mob/elder_guardian/curse|mob/ghast/scream|block/sculk_sensor/clicking|mob/wither/ambient|mob/creaking
-javapg net.minecraft.world.entity.player.Player displayClientMessage|sendSystemMessage
-javapg net.minecraft.server.level.ServerPlayer sendSystemMessage|sendOverlayMessage|connection
+javap net.minecraft.world.level.levelgen.NoiseSettings
+javapg net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator fillFromNoise|doFill|iterateNoiseColumn|getBaseHeight|createNoiseChunk
+src net.minecraft.world.level.levelgen.NoiseChunk
+res data/minecraft/worldgen/density_function/overworld/chunk_surface_level.json
+javapg net.minecraft.world.inventory.AbstractCraftingMenu .
+javapg net.minecraft.world.inventory.CraftingMenu slotChangedCraftingGrid
+javapg net.minecraft.world.inventory.InventoryMenu craftSlots|resultSlots|slotsChanged|getCraftSlots|getResultSlot
+javapg net.minecraft.world.inventory.ResultSlot onTake|checkTakeAchievements|craftSlots|ResultSlot\(
+javapg net.minecraft.world.entity.player.Inventory getContainerSize|getItem|setItem|removeItem|getNonEquipmentItems|equipment|add\(|placeItemBackInInventory|getSelectedSlot
+javapg net.minecraft.world.entity.player.Player getEnderChestInventory|inventoryMenu|containerMenu|getInventory|canEat
+javap net.minecraft.world.item.component.ItemLore
+javapg net.minecraft.world.item.ItemStack enchant|set\(|remove\(|copyWithCount|isSameItemSameComponents|update\(
+javapg net.minecraft.world.entity.item.ItemEntity getItem|setItem|setExtendedLifetime|setNoPickUpDelay|setPickUpDelay|ItemEntity\(
+javapg net.minecraft.world.entity.LivingEntity randomTeleport|startUsingItem|completeUsingItem
+javapg net.minecraft.world.level.block.entity.ChestBlockEntity getItems|setItems|getContainerSize|startOpen|stopOpen
+javapg net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity setLootTable|unpackLootTable
+grep decoration/ItemFrame|InventoryCarrier|vehicle/ContainerEntity|AbstractHorse|AbstractChestedHorse
+javapg net.minecraft.server.level.ServerLevel findNearestMapStructure|structureManager
+javapg net.minecraft.world.level.StructureManager getStructureWithPieceAt|getStructureAt|startsForStructure|structureHasPieceAt|getAllStructuresAt
+javapg net.minecraft.server.level.ServerPlayer getLastClientInput|setLastClientInput|restoreFrom
+javapg net.minecraft.world.entity.Mob mobInteract|setPersistenceRequired|removeWhenFarAway|requiresCustomPersistence
+javapg net.minecraft.world.item.enchantment.EnchantmentHelper createBook|updateEnchantments|setEnchantments
+javapc net.minecraft.world.item.enchantment.Enchantments SHARPNESS|PROTECTION|MENDING|UNBREAKING|LOOTING|FIRE_ASPECT|SWEEPING|EFFICIENCY|FORTUNE|POWER|INFINITY|FEATHER|DEPTH|RESPIRATION|AQUA|THORNS|FLAME|PUNCH|KNOCKBACK|SILK
+javapg net.minecraft.core.component.DataComponents STORED_ENCHANTMENTS|CUSTOM_DATA|LORE|CONTAINER|BUNDLE_CONTENTS|ENCHANTMENT_GLINT_OVERRIDE|RARITY|CUSTOM_NAME|ITEM_NAME
+fjavap net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
