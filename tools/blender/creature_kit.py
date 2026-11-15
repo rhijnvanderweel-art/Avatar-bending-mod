@@ -432,6 +432,10 @@ class Atlas:
         at.add_mesh(model.V.astype(np.float32), model.F.astype(np.uint32), N.astype(np.float32))
         co = xatlas.ChartOptions()
         co.max_iterations = 2
+        co.max_cost = 8.0
+        co.normal_deviation_weight = 1.0
+        co.roundness_weight = 0.005
+        co.straightness_weight = 3.0
         po = xatlas.PackOptions()
         po.resolution = size
         po.padding = padding

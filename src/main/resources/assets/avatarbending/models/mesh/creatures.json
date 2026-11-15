@@ -22,8 +22,8 @@
    "scale": 3.0,
    "texture": "avatarbending:textures/entity/koh/koh.png",
    "ticksPerFrame": 1.5,
-   "triangles": 20628,
-   "vertices": 15903
+   "triangles": 13072,
+   "vertices": 10376
   },
   "koh_face": {
    "attach": "avatarbending:models/mesh/koh_head_track.json",
@@ -52,8 +52,8 @@
    "scale": 3.0,
    "texture": "avatarbending:textures/entity/koh/koh.png",
    "ticksPerFrame": 3.0,
-   "triangles": 20628,
-   "vertices": 15903
+   "triangles": 13072,
+   "vertices": 10376
   },
   "koh_lunge": {
    "events": {
@@ -65,8 +65,8 @@
    "scale": 3.0,
    "texture": "avatarbending:textures/entity/koh/koh.png",
    "ticksPerFrame": 1.0,
-   "triangles": 20628,
-   "vertices": 15903
+   "triangles": 13072,
+   "vertices": 10376
   },
   "koh_strike": {
    "events": {
@@ -78,8 +78,8 @@
    "scale": 3.0,
    "texture": "avatarbending:textures/entity/koh/koh.png",
    "ticksPerFrame": 1.0,
-   "triangles": 20628,
-   "vertices": 15903
+   "triangles": 13072,
+   "vertices": 10376
   }
  }
 }

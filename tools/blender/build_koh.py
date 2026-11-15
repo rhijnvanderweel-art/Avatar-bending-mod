@@ -49,8 +49,8 @@ from PIL import Image  # noqa: E402
 SCALE = 3.0          # blocks per model unit
 TEX_DIR = ck.TEXTURES / "koh"
 SIZE = 1024
-NSEG = 13
-SEG_LEN = [0.98 - 0.024 * i for i in range(NSEG)]
+NSEG = 11
+SEG_LEN = [1.16 - 0.032 * i for i in range(NSEG)]
 TAIL_LEN = 0.95
 S_BOUND = np.r_[0.0, np.cumsum(SEG_LEN)]
 L = float(S_BOUND[-1] + TAIL_LEN)
@@ -59,13 +59,13 @@ NSAMP = 420
 SS = np.linspace(0.0, L, NSAMP)
 NSPINE = 30
 SPINE_S = np.linspace(0.0, L, NSPINE)
-ANCHOR_S = 6.6
+ANCHOR_S = 6.2
 LEG_K = [1.0 if i < 6 else 1.0 - 0.3 * (i - 5) / (NSEG - 6) for i in range(NSEG)]
 SIDES = (1, -1)
 SD = {1: "l", -1: "r"}
 FACE_AT = np.array([0.0, 0.40, 1.02])   # the face's centre from the head joint (rest)
 FACE_TILT = 0.08                        # radians, the face looks a little down
-FACE_W, FACE_H = 0.70, 0.88             # half width and half height of the face plate (blocks)
+FACE_W, FACE_H = 0.66, 0.84             # half width and half height of the face plate (blocks)
 
 
 # ===================================================================== body proportions
@@ -154,7 +154,7 @@ def plate_pivot_local(i):
 
 def leg_dims(i):
     k = LEG_K[i]
-    return {"k": k, "coxa": 0.42 * k, "femur": 2.05 * k, "tibia": 2.35 * k, "tarsus": 0.5 * k, "claw": 0.52 * k}
+    return {"k": k, "coxa": 0.42 * k, "femur": 2.3 * k, "tibia": 2.65 * k, "tarsus": 0.5 * k, "claw": 0.62 * k}
 
 
 def hip_local(i, sgn):
@@ -175,8 +175,8 @@ def rest_feet(pos, R):
         for j, sgn in enumerate(SIDES):
             d = leg_dims(i)
             hip = p + Rm @ hip_local(i, sgn)
-            fan = 0.95 * (1 - i / 5.5) if i < 6 else -0.85 * (i - 5) / (NSEG - 6)
-            feet[i, j] = np.array([hip[0] + sgn * (2.55 * d["k"] + 0.25), 0.0, hip[2] + fan])
+            fan = 1.5 * (1 - i / 5.0) if i < 5 else -1.4 * (i - 4) / (NSEG - 5)
+            feet[i, j] = np.array([hip[0] + sgn * (3.05 * d["k"] + 0.2), 0.0, hip[2] + fan])
     return feet
 
 
@@ -193,9 +193,9 @@ def leg_joints(p, Rm, i, sgn, foot, dangle):
     up = unit(up_w * (1 - dangle) + (Rm @ np.array([0.0, 1.0, 0.0])) * dangle)
     out = tip - cox
     out = unit(out - up * np.dot(out, up))
-    base = tip + up * (0.34 * k) + out * (0.16 * k)
-    ankle = base + up * (d["tarsus"]) + out * (0.1 * k)
-    pole = up * 1.0 + out * 0.45
+    base = tip + up * (0.42 * k) + out * (0.22 * k)
+    ankle = base + up * (d["tarsus"]) + out * (0.12 * k)
+    pole = up * 1.0 + out * (0.15 + 0.03 * i)
     knee, ankle2 = ik2(cox, ankle, d["femur"], d["tibia"], pole)
     return hip, cox, knee, ankle2, base + (ankle2 - ankle), tip + (ankle2 - ankle)
 
@@ -233,8 +233,8 @@ class Koh:
         sk.add("head", "root", self.J)
         for sgn in SIDES:
             base = self.J + np.array([sgn * 1.25, -0.05, 0.45])
-            elbow = self.J + np.array([sgn * 2.35, 2.75, 0.05])
-            wrist = self.J + np.array([sgn * 2.05, 2.15, 1.75])
+            elbow = self.J + np.array([sgn * 2.75, 2.65, -0.1])
+            wrist = self.J + np.array([sgn * 2.55, 2.0, 1.55])
             sk.add(f"fore{SD[sgn]}_femur", "head", base)
             sk.add(f"fore{SD[sgn]}_tibia", f"fore{SD[sgn]}_femur", elbow)
             sk.add(f"fore{SD[sgn]}_claw", f"fore{SD[sgn]}_tibia", wrist)
@@ -320,7 +320,7 @@ class Koh:
 
     def core(self, m):
         """The soft body under the plates: rings along the spine, a flattened section, a waist at every joint."""
-        n_r, sides = 86, 14
+        n_r, sides = 62, 12
         s_r = np.linspace(0.05, L, n_r)
         pts = []
         sv, av = [], []
@@ -365,7 +365,7 @@ class Koh:
     def plate(self, m, i):
         """A shingle of armour: an arch over the back and down the sides, flanges at its edges whose rear corners
         point back, the rear edge raised to lie over the next plate, a low ridge down the middle."""
-        nt, nw = 17, 6
+        nt, nw = 13, 5
         thm = 1.98
         s_a, s_p = S_BOUND[i] - 0.2, S_BOUND[i + 1] + 0.14
         th = np.linspace(-thm, thm, nt)
@@ -385,7 +385,7 @@ class Koh:
                 fl = ss(0.62, 1.0, at)
                 for surf, off in ((outer, 0.0), (inner, -0.1 - 0.03 * w)):
                     r = rise + off
-                    x = math.sin(t) * (a + r) * (1 + 0.12 * fl) + math.copysign(0.42, t) * fl ** 1.5
+                    x = math.sin(t) * (a + r) * (1 + 0.12 * fl) + math.copysign(0.55, t) * fl ** 1.5
                     y = math.cos(t) * (b + r) - 0.16 * fl ** 2 + 0.07 * math.exp(-(t / 0.2) ** 2) * (1 if off == 0 else 0.6)
                     # the plate is laid along the spine's rest curve: its local z is 0 at its own place
                     surf[a_i, b_i] = p + Rm @ np.array([x, y, 0.0])
@@ -401,16 +401,17 @@ class Koh:
         k = LEG_K[i]
         # the hooked claw: a curve from the claw base out and down, turning in at its tip
         out = unit(np.array([tip[0] - cox[0], 0.0, tip[2] - cox[2]]))
-        claw = [base + (tip - base) * t + out * 0.2 * k * math.sin(math.pi * t) * (1 - 0.3 * t) for t in np.linspace(0, 1, 6)]
+        claw = [base + (tip - base) * t + out * 0.3 * k * math.sin(math.pi * t ** 0.8) * (1 - 0.2 * t) for t in np.linspace(0, 1, 5)]
         knots = [hip, cox, knee, ankle, base]
         path, rad, bone, tt = [], [], [], []
-        prof = [(0.17, 0.15), (0.15, 0.12), (0.115, 0.08), (0.08, 0.065)]
-        nseg = [2, 6, 7, 3]
+        prof = [(0.2, 0.17), (0.17, 0.125), (0.13, 0.085), (0.085, 0.072)]
+        nseg = [1, 4, 5, 2]
         for kk in range(4):
             a, b = knots[kk], knots[kk + 1]
             for q in range(nseg[kk]):
                 t = q / nseg[kk]
-                path.append(a + (b - a) * t)
+                bow = out * 0.28 * k * math.sin(math.pi * t) if kk == 2 else (np.array([0.0, 0.12 * k * math.sin(math.pi * t), 0.0]) if kk == 1 else 0.0)
+                path.append(a + (b - a) * t + bow)
                 r0, r1 = prof[kk]
                 bulge = 0.025 * math.exp(-(t / 0.12) ** 2) if kk in (2, 3) else 0.0
                 rad.append((r0 + (r1 - r0) * t + bulge) * k)
@@ -419,7 +420,7 @@ class Koh:
         for q, c in enumerate(claw):
             t = q / (len(claw) - 1)
             path.append(c)
-            rad.append(max(0.004, 0.068 * k * (1 - t) ** 0.9))
+            rad.append(max(0.004, 0.08 * k * (1 - t) ** 0.85))
             bone.append(4 + t)
             tt.append(4 + t)
         path = np.array(path)
@@ -432,10 +433,9 @@ class Koh:
 
     def head(self, m):
         J = self.J
-        R = 1.05  # the opening is an almond: two arcs meeting at its corners
-        W, H = 1.55, 0.98
+        W, H = 1.32, 0.8  # the opening is an almond: two arcs meeting at its corners
         rr = (W * W + H * H) / (2 * H)
-        yc = J[1] + 0.40
+        yc = J[1] + 0.42
 
         def lens(P):
             d1 = np.linalg.norm((P[:, :2] - np.array([J[0], yc - (rr - H)])), axis=1) - rr
@@ -444,18 +444,20 @@ class Koh:
             return np.maximum(np.maximum(d1, d2), depth)
 
         prims = [
-            ell(J + np.array([0.0, 1.0, 0.18]), (1.95, 1.72, 1.78), "head", k=0.0, blend=0.1, tag="hood"),
-            ell(J + np.array([0.0, -0.32, 0.72]), (1.5, 0.72, 1.28), "head", k=0.25, blend=0.1, tag="lip"),
-            ell(J + np.array([1.18, 0.32, 0.62]), (0.72, 0.95, 1.05), "head", k=0.3, blend=0.1, tag="hood"),
-            ell(J + np.array([-1.18, 0.32, 0.62]), (0.72, 0.95, 1.05), "head", k=0.3, blend=0.1, tag="hood"),
-            ell(J + np.array([0.0, 2.55, 0.05]), (0.16, 0.42, 1.55), "head", k=0.18, blend=0.1, tag="keel"),
-            ell(J + np.array([0.0, 1.32, 1.42]), (1.62, 0.3, 0.5), "head", k=0.22, blend=0.1, tag="brow"),
-            ell(J + np.array([0.0, -0.42, 1.38]), (1.25, 0.32, 0.55), "head", k=0.22, blend=0.1, tag="lip"),
-            cone(J + np.array([1.55, 0.8, -0.6]), J + np.array([2.35, -0.05, -1.65]), 0.42, 0.06, "head", k=0.25, blend=0.1, tag="hood"),
-            cone(J + np.array([-1.55, 0.8, -0.6]), J + np.array([-2.35, -0.05, -1.65]), 0.42, 0.06, "head", k=0.25, blend=0.1, tag="hood"),
+            ell(J + np.array([0.0, 0.95, -0.1]), (2.25, 1.45, 1.95), "head", k=0.0, blend=0.1, tag="hood"),
+            ell(J + np.array([1.6, 0.22, 0.3]), (0.95, 0.72, 1.25), "head", k=0.32, blend=0.1, tag="cheek"),
+            ell(J + np.array([-1.6, 0.22, 0.3]), (0.95, 0.72, 1.25), "head", k=0.32, blend=0.1, tag="cheek"),
+            ell(J + np.array([0.0, -0.22, 0.72]), (1.45, 0.56, 1.12), "head", k=0.3, blend=0.1, tag="lip"),
+            ell(J + np.array([0.0, -0.3, 1.33]), (1.18, 0.29, 0.52), "head", k=0.2, blend=0.1, tag="lip"),
+            ell(J + np.array([0.0, 1.2, 1.22]), (1.8, 0.36, 0.66), "head", k=0.22, blend=0.1, tag="brow"),
+            ell(J + np.array([0.0, 2.28, -0.25]), (0.17, 0.36, 1.65), "head", k=0.18, blend=0.1, tag="keel"),
+            ell(J + np.array([0.95, 2.0, -0.35]), (0.12, 0.26, 1.35), "head", k=0.16, blend=0.1, tag="keel"),
+            ell(J + np.array([-0.95, 2.0, -0.35]), (0.12, 0.26, 1.35), "head", k=0.16, blend=0.1, tag="keel"),
+            cone(J + np.array([1.85, 0.5, -0.7]), J + np.array([2.7, -0.25, -1.75]), 0.4, 0.05, "head", k=0.25, blend=0.1, tag="cheek"),
+            cone(J + np.array([-1.85, 0.5, -0.7]), J + np.array([-2.7, -0.25, -1.75]), 0.4, 0.05, "head", k=0.25, blend=0.1, tag="cheek"),
         ]
         cav = Prim(lens, J + np.array([-2.0, -1.0, 0.8]), J + np.array([2.0, 1.6, 3.2]), "head", k=0.12, tag="inner")
-        V, F = ck.sdf_mesh(prims, [cav], J + np.array([-2.7, -1.6, -2.1]), J + np.array([2.7, 3.2, 2.6]), 0.032, 4200)
+        V, F = ck.sdf_mesh(prims, [cav], J + np.array([-3.1, -1.4, -2.4]), J + np.array([3.1, 2.9, 2.5]), 0.03, 3000)
         self.head_prims = (prims, [cav])
         tags = np.array([prims[j].tag for j in np.stack([p(V) for p in prims], 1).argmin(1)], dtype=object)
         tags[np.abs(lens(V)) < 0.06] = "inner"
@@ -467,7 +469,7 @@ class Koh:
         base = sk.head[sk[f"fore{sd}_femur"]]
         elbow = sk.head[sk[f"fore{sd}_tibia"]]
         wrist = sk.head[sk[f"fore{sd}_claw"]]
-        tipd = self.J + np.array([sgn * 1.3, 0.55, 2.7])
+        tipd = self.J + np.array([sgn * 1.75, 0.35, 2.55])
         ctrl = wrist + np.array([sgn * 0.1, 0.5, 0.9])
         claw = [(1 - t) ** 2 * wrist + 2 * (1 - t) * t * ctrl + t * t * tipd for t in np.linspace(0, 1, 9)]
         path, rad, ring_b = [], [], []
@@ -633,7 +635,7 @@ def strike(koh, f):
 def coiled(koh, extra=0.0):
     p = {k: np.array(v, dtype=float, copy=True) for k, v in koh.rest.items()}
     env = ss(0.3, 2.0, SS) * (1 - ss(6.5, 9.5, SS))
-    p["yaw"] = (0.5 + 0.12 * extra) * np.sin(2 * math.pi * SS / 6.2) * env
+    p["yaw"] = (0.78 + 0.15 * extra) * np.sin(2 * math.pi * SS / 6.0) * env
     p["pitch"] = rest_pitch(SS) * (0.45 - 0.1 * extra) + 0.0
     p["anchor"] = p["anchor"] + np.array([0.0, -0.12, -0.75 - 0.3 * extra])
     p["head"] = np.array([0.18, -0.42, 0.08])
@@ -773,25 +775,23 @@ def paint(P, N, tag, A):
         col[sel] = mix(mix(IVORY, BONE_LIGHT, 0.3 + 0.3 * grain[sel]), hexc("#2a1c16"), ss(0.65, 1.0, t))
 
     # ---- the hood: the plates' carapace, ridged, with pale lips round the opening; the cavity dark
-    for t_name in ("hood", "keel", "brow", "lip"):
+    for t_name in ("hood", "keel", "brow", "lip", "cheek"):
         sel = tag == t_name
         if not sel.any():
             continue
         g = grain[sel]
         hx, hy, hz = A["hx"][sel], A["hy"][sel], A["hz"][sel]
-        c = mix(PLUM_DEEP, PLUM, 0.6 + 0.35 * g)
-        c = mix(c, PLUM_LIGHT, 0.45 * ss(0.2, 0.95, up[sel]))
-        # ridges sweeping back over the dome from the opening
-        ang = np.arctan2(hx, hy - 0.4)
-        ridge = 0.5 + 0.5 * np.cos(ang * 14 + g * 1.5)
-        c = c * (0.86 + 0.14 * ridge[:, None])
-        growth = 0.5 + 0.5 * np.sin(np.hypot(hx * 0.9, hy - 0.4) * 22 + g * 2)
-        c = c * (0.93 + 0.07 * growth[:, None])
-        d1, _, _ = ck.cells(P[sel], 0.2, 9)
-        c = mix(c, PLUM_DEEP * 0.6, 0.5 * ss(0.04, 0.0, d1))
-        if t_name in ("lip", "brow", "keel"):
-            c = mix(c, mix(EDGE, EDGE_LIGHT, 0.4 + 0.5 * g), 0.55 if t_name != "keel" else 0.35)
-        c = c + SHEEN * (0.26 * spec[sel])[:, None]
+        c = mix(PLUM_DEEP, PLUM, 0.55 + 0.35 * g)
+        c = mix(c, PLUM_LIGHT, 0.5 * ss(0.25, 0.95, up[sel]))
+        growth = 0.5 + 0.5 * np.sin(np.hypot(hx * 0.75, (hy - 0.42) * 1.2) * 16 + hz * 3 + g * 2.5)
+        c = c * (0.88 + 0.12 * growth[:, None])
+        d1, _, _ = ck.cells(P[sel], 0.18, 9)
+        c = mix(c, PLUM_DEEP * 0.55, 0.55 * ss(0.035, 0.0, d1))
+        scratch = ss(0.85, 0.96, np.abs(ck.value_noise(P[sel] * np.array([1.0, 4.0, 1.0]), 0.6, 23)))
+        c = mix(c, EDGE, 0.25 * scratch)
+        rim = {"lip": 0.75, "brow": 0.7, "keel": 0.45, "cheek": 0.3, "hood": 0.0}[t_name]
+        c = mix(c, mix(EDGE, EDGE_LIGHT, 0.35 + 0.5 * g), rim * (0.6 + 0.4 * ss(0.0, 0.8, up[sel] + 0.5)))
+        c = c + SHEEN * (0.28 * spec[sel])[:, None]
         col[sel] = c
     sel = tag == "inner"
     if sel.any():
