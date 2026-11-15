@@ -23,9 +23,12 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.client.fx.AirClientFx;
+import com.avatarbending.client.fx.FireClientFx;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Payloads;
@@ -45,6 +48,11 @@ import com.avatarbending.net.Payloads;
  * <li><b>The clash point</b> is where both splash: a white-hot core, each element's glow on its own side, a flat disc
  * of light across the line, shock rings of both elements racing out across it, a crown of spray thrown back towards
  * each bender, and arcs crackling round it. It flares with every surge that arrives.</li>
+ * <li><b>Decision 128</b> rebuilt the drawing from soft shapes ({@link Vfx}): a fire beam is curtains of flame rushing
+ * to the point round a white-hot core line, an air beam bands of wind wound round each other; the point is a turning
+ * star of light with rings of both colours racing out across the line and sprays of sparks, flame and wind thrown off it
+ * every tick; a surge bursts in a ring and a shower where it arrives; the finish blasts the loser with its element's
+ * fireball, rings, streaks, embers and smoke.</li>
  * <li><b>The finish</b>: when it is decided the clash stays on screen ({@code finishTicks}). The loser's beam
  * collapses, the winner's swells (more the stronger its blast) and its head drives from the clash point through the
  * loser and on, with a burst where they stood; a draw bursts in the middle. The side view sways gently, leans towards
@@ -71,18 +79,27 @@ public final class ClashRenderer {
 		boolean burst;
 	}
 
-	/** How one element's beam looks: its texture, where on it the sheath and the core lie, and its colours. */
-	private record Look(String kind, Identifier tex, float u0, float u1, float core0, float core1, int sheath, int sheathAlpha, int core, int glow) {
+	/** How one element looks in a clash (decision 128): its kind, its white-hot core colour and its glow. */
+	private record Look(String kind, int core, int glow) {
 		static Look of(String kind) {
 			return switch (kind.replace("+", "")) {
-				case "air" -> new Look("air", WindModels.WIND_TEXTURE, 0f, 1f, 0.3f, 0.7f, 0xFFFFFF, 150, 0x9FB4BC, 0x8FA6B0);
-				case "water" -> new Look("water", WaterModels.WATER, 0f, 1f, 0.3f, 0.7f, 0xD8F0FF, 225, 0x7FC0FF, 0x2A7CF0);
-				case "blue_fire" -> new Look("blue_fire", FireBowVisuals.FLAME_BLUE, 0.5f, 1f, 0.05f, 0.45f, 0xFFFFFF, 215, 0xD8EEFF, 0x2F6CFF);
-				default -> new Look("fire", FireBowVisuals.FLAME, 0.5f, 1f, 0.05f, 0.45f, 0xFFFFFF, 215, 0xFFF2D0, 0xFF5A10);
+				case "air" -> new Look("air", 0xF2FAFF, 0xBFE4FF);
+				case "water" -> new Look("water", 0xD8F0FF, 0x2A7CF0);
+				case "blue_fire" -> new Look("blue_fire", 0xDCF2FF, 0x2F6CFF);
+				default -> new Look("fire", 0xFFF0C8, 0xFF5A10);
 			};
+		}
+
+		boolean fire() {
+			return kind.equals("fire") || kind.equals("blue_fire");
+		}
+
+		boolean blue() {
+			return kind.equals("blue_fire");
 		}
 	}
 
+	private static final RandomSource RANDOM = RandomSource.create();
 	private static final Map<Integer, Clash> CLASHES = new HashMap<>();
 
 	private ClashRenderer() {
@@ -173,6 +190,7 @@ public final class ClashRenderer {
 			c.shown += (c.progress - c.shown) * 0.35f;
 			c.heat *= 0.88f;
 			c.surges.removeIf(s -> now - s[1] > SURGE_TICKS + 2);
+			if (mc.level != null && !mc.isPaused()) emit(c, mc.level, now);
 		}
 		boolean in = mine(false) != null;
 		while (mc.options.keyJump.consumeClick()) {
@@ -192,17 +210,93 @@ public final class ClashRenderer {
 	/** Ticks a surge takes from the hands to the clash point. */
 	private static final float SURGE_TICKS = 6f;
 
+	/** Where a clash's two ends and its point are this tick (world space), or null if a bender is out of sight. */
+	private static Vec3[] ends(Clash clash, ClientLevel level, float pt) {
+		Entity a = level.getEntity(clash.userA);
+		Entity b = level.getEntity(clash.userB);
+		if (a == null || b == null) return null;
+		Vec3 oa = hand(a, b, pt), ob = hand(b, a, pt);
+		if (oa.distanceToSqr(ob) < 0.25) return null;
+		return new Vec3[] {oa, ob, oa.add(ob.subtract(oa).scale(0.5 + 0.5 * clash.shown))};
+	}
+
+	/**
+	 * Once a tick (decision 128): what is thrown off a clash as sprites. Flames lick off a fire beam and stream to the
+	 * point, streaks of wind race down an air beam; at the point sparks and each side's element spray out across the
+	 * line and back towards its bender, smoke rises off fire; a surge arriving there bursts in a ring and a shower.
+	 */
+	private static void emit(Clash clash, ClientLevel level, long now) {
+		Vec3[] e = ends(clash, level, 0f);
+		if (e == null || clash.winner >= 0) return;
+		Vec3 oa = e[0], ob = e[1], point = e[2];
+		Vec3 axis = ob.subtract(oa).normalize();
+		Look la = Look.of(clash.kindA), lb = Look.of(clash.kindB);
+		float shareA = 0.5f + 0.5f * clash.shown;
+		for (int side = 0; side < 2; side++) {
+			Look look = side == 0 ? la : lb;
+			Vec3 from = side == 0 ? oa : ob;
+			Vec3 dir = point.subtract(from);
+			double len = dir.length();
+			if (len < 0.3) continue;
+			dir = dir.scale(1 / len);
+			float w = width(side == 0 ? clash.strengthA : clash.strengthB, side == 0 ? shareA : 1f - shareA);
+			if (look.fire()) {
+				int n = Vfx.count(3);
+				for (int k = 0; k < n; k++) {
+					Vec3 at = from.add(dir.scale(len * RANDOM.nextDouble())).add(rnd(w * 0.3), rnd(w * 0.3), rnd(w * 0.3));
+					FireClientFx.fireSprite(look.blue(), at, w * 0.4f, 1.5f, 6 + RANDOM.nextInt(3)).vel(dir.scale(0.35).add(0, 0.03, 0)).drag(0.9f, 0.01f);
+				}
+				if (RANDOM.nextFloat() < 0.6f) FireClientFx.emberSprite(look.blue(), from.add(dir.scale(len * RANDOM.nextDouble())), dir.scale(0.3).add(rnd(0.1), 0.08, rnd(0.1)), 12);
+			} else if (look.kind.equals("air")) {
+				int n = Vfx.count(3);
+				for (int k = 0; k < n; k++) {
+					Vec3 at = from.add(dir.scale(len * RANDOM.nextDouble())).add(rnd(w * 0.5), rnd(w * 0.5), rnd(w * 0.5));
+					AirClientFx.streak(at, dir.scale(0.7), 0.04f, 6, 0.75f);
+				}
+			}
+		}
+		// the spray at the point: across the line and back towards each side
+		Vec3 u = axis.cross(new Vec3(0, 1, 0));
+		if (u.lengthSqr() < 1e-6) u = axis.cross(new Vec3(1, 0, 0));
+		u = u.normalize();
+		Vec3 v = axis.cross(u).normalize();
+		int sparks = Vfx.count(6);
+		for (int k = 0; k < sparks; k++) {
+			int side = k % 2;
+			Look look = side == 0 ? la : lb;
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			Vec3 out = u.scale(Math.cos(a)).add(v.scale(Math.sin(a))).scale(0.35 + 0.35 * RANDOM.nextDouble()).add(axis.scale((side == 0 ? -1 : 1) * (0.1 + 0.2 * RANDOM.nextDouble())));
+			Vfx.spawn(Vfx.Kind.SPARK, point, 8 + RANDOM.nextInt(8)).vel(out).size(0.04f, 0.6f).stretch(2f).drag(0.9f, -0.015f)
+					.color(look.core, look.glow).fade(0f, 0.4f);
+			if (look.fire() && k < 4) FireClientFx.fireSprite(look.blue(), point, 0.3f, 1.8f, 7).vel(out.scale(0.6)).drag(0.85f, 0.01f);
+			if (look.kind.equals("air") && k < 4) AirClientFx.streak(point, out.scale(1.1), 0.05f, 6, 0.8f);
+		}
+		if ((la.fire() || lb.fire()) && RANDOM.nextFloat() < 0.5f) {
+			FireClientFx.smokeSprite(la.blue() || lb.blue(), point.add(rnd(0.5), 0.3, rnd(0.5)), 0.6f, 34, 0.35f).vel(rnd(0.03), 0.06, rnd(0.03));
+		}
+		// a surge arriving: a ring of each pusher's element bursting across the line, and a shower of sparks
+		for (double[] s : clash.surges) {
+			if ((int) (now - s[1]) != (int) SURGE_TICKS) continue;
+			Look look = (int) s[0] == 0 ? la : lb;
+			Vfx.spawn(Vfx.Kind.RING_LIGHT, point, 9).normal(axis).size(0.5f, 7f).color(look.glow, look.glow).alpha(0.9f).fade(0f, 0.3f);
+			Vfx.spawn(Vfx.Kind.FLARE, point, 5).size(1.6f, 1.5f).color(look.core, look.core).alpha(1f).fade(0f, 0.2f);
+			int n = Vfx.count(10);
+			for (int k = 0; k < n; k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2;
+				Vec3 out = u.scale(Math.cos(a)).add(v.scale(Math.sin(a))).scale(0.5 + 0.4 * RANDOM.nextDouble());
+				Vfx.spawn(Vfx.Kind.SPARK, point, 10 + RANDOM.nextInt(6)).vel(out).size(0.05f, 0.6f).stretch(2.2f).drag(0.9f, -0.01f)
+						.color(look.core, look.glow).fade(0f, 0.4f);
+			}
+		}
+	}
+
 	static void render(PoseStack pose, SubmitNodeCollector c, Vec3 cam, float pt, ClientLevel level) {
 		float t = (float) ((level.getGameTime() % 24000L) + (double) pt);
 		double clock = level.getGameTime() + (double) pt;
 		for (Clash clash : CLASHES.values()) {
-			Entity a = level.getEntity(clash.userA);
-			Entity b = level.getEntity(clash.userB);
-			if (a == null || b == null) continue;
-			Vec3 oa = hand(a, b, pt).subtract(cam);
-			Vec3 ob = hand(b, a, pt).subtract(cam);
-			if (oa.distanceToSqr(ob) < 0.25) continue;
-			Vec3 point = oa.add(ob.subtract(oa).scale(0.5 + 0.5 * clash.shown));
+			Vec3[] e = ends(clash, level, pt);
+			if (e == null) continue;
+			Vec3 oa = e[0].subtract(cam), ob = e[1].subtract(cam), point = e[2].subtract(cam);
 			Look la = Look.of(clash.kindA), lb = Look.of(clash.kindB);
 			if (clash.winner >= 0) {
 				finish(pose, c, clash, oa, ob, point, la, lb, t, (float) (clock - clash.endedAt), cam);
@@ -240,8 +334,10 @@ public final class ClashRenderer {
 	}
 
 	/**
-	 * One beam from {@code from} to {@code to} (camera-relative), {@code width} blocks thick: sheath, core, glow, wisps
-	 * and the surges running down it; it wavers by {@code wobble} blocks between its ends.
+	 * One beam from {@code from} to {@code to} (camera-relative), {@code width} blocks thick (decision 128): its body (a
+	 * torrent of flame curtains rushing to the point for fire, streaming bands of wind wound round each other for air,
+	 * the water sheath for water), a white-hot core line, a wide soft light, a flare at the hands and the surges running
+	 * down it as bursts of light; it wavers by {@code wobble} blocks between its ends.
 	 */
 	private static void beam(PoseStack pose, SubmitNodeCollector c, Vec3 from, Vec3 to, Look look, float width, float wobble, float t, float bright,
 			float[] surges) {
@@ -253,7 +349,7 @@ public final class ClashRenderer {
 		if (s1.lengthSqr() < 1e-6) s1 = dir.cross(new Vec3(1, 0, 0));
 		s1 = s1.normalize();
 		Vec3 s2 = dir.cross(s1).normalize();
-		int n = Mth.clamp((int) (len / 1.2), 4, 48);
+		int n = Mth.clamp((int) (len / 1.0), 4, 56);
 		Vec3[] path = new Vec3[n + 1];
 		for (int i = 0; i <= n; i++) {
 			double s = i / (double) n;
@@ -263,59 +359,71 @@ public final class ClashRenderer {
 			path[i] = from.add(d.scale(s)).add(s1.scale(wa)).add(s2.scale(wb));
 		}
 		float seg = (float) (len / n);
-		float flow = t * 0.24f;
+		float flow = t * 0.3f;
 		float flicker = 0.9f + 0.1f * Mth.sin(t * 1.9f);
-		// the sheath: the element's own texture rushing towards the point
-		c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(look.tex), (p, buffer) -> {
+		if (look.fire()) {
+			Vfx.Quads body = new Vfx.Quads();
 			for (int i = 0; i < n; i++) {
-				FireBowVisuals.ribbon(p, buffer, path[i], path[i + 1], width, look.u0, look.u1, seg * 0.3f, i * seg * 0.3f - flow, look.sheath,
-						(int) (look.sheathAlpha * bright), false);
+				float v0 = i * seg * 0.35f - flow, v1 = (i + 1) * seg * 0.35f - flow;
+				body.strip(path[i], path[i + 1], width * 0.62f, width * 0.62f, 0f, 1f, v0, v1, Vfx.matter(0xFFFFFF, 0.95f * bright), Vfx.matter(0xFFFFFF, 0.95f * bright));
+				body.strip(path[i], path[i + 1], width * 0.42f, width * 0.42f, 0f, 1f, v0 * 1.3f + 0.5f, v1 * 1.3f + 0.5f, Vfx.matter(0xFFFFFF, 0.9f * bright),
+						Vfx.matter(0xFFFFFF, 0.9f * bright));
 			}
-		});
-		// the core, the same again added on top as glow, and two wisps twisting round the line
-		c.order(2).submitCustomGeometry(pose, RenderTypes.eyes(look.tex), (p, buffer) -> {
-			for (int i = 0; i < n; i++) {
-				FireBowVisuals.ribbon(p, buffer, path[i], path[i + 1], width * 0.42f, look.core0, look.core1, seg * 0.2f, i * seg * 0.2f - flow * 1.7f,
-						FireModels.scale(look.core, 0.8f * bright * flicker), 255, false);
-				FireBowVisuals.ribbon(p, buffer, path[i], path[i + 1], width * 1.2f, look.u0, look.u1, seg * 0.3f, i * seg * 0.3f - flow,
-						FireModels.scale(look.glow, 0.45f * bright), 255, false);
+			body.submit(c, pose, look.blue() ? Vfx.FIRE_BAND_BLUE : Vfx.FIRE_BAND, 2);
+		} else if (look.kind.equals("air")) {
+			Vfx.Quads body = new Vfx.Quads();
+			float[] widths = new float[n + 1];
+			int[] colors = new int[n + 1];
+			java.util.Arrays.fill(widths, width * 0.7f);
+			java.util.Arrays.fill(colors, Vfx.matter(0xFFFFFF, 0.8f * bright));
+			body.ribbon(path, widths, colors, -flow * 1.4f, 0.35f);
+			for (int w = 0; w < 3; w++) {
+				Vec3[] helix = new Vec3[n + 1];
+				for (int i = 0; i <= n; i++) {
+					double a = w * Math.PI * 2 / 3 + i * seg * 1.3 - t * 0.5;
+					helix[i] = path[i].add(s1.scale(Math.cos(a) * width * 0.55)).add(s2.scale(Math.sin(a) * width * 0.55));
+				}
+				java.util.Arrays.fill(widths, width * 0.22f);
+				java.util.Arrays.fill(colors, Vfx.matter(0xFFFFFF, 0.6f * bright));
+				body.ribbon(helix, widths, colors, -flow * 1.8f + w * 0.3f, 0.45f);
 			}
-			for (int w = 0; w < 2; w++) {
-				FireBowVisuals.helix(p, buffer, from, to, Vec3.ZERO, width * 0.62f, -t * 0.45f + w * (float) Math.PI, width * 0.4f,
-						FireModels.scale(look.glow, 0.55f * bright));
-			}
-		});
-		// a wide soft glow along it, a flare at the hands, and the surges
-		c.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
-			for (int i = 0; i < n; i++) {
-				FireBowVisuals.ribbon(p, buffer, path[i], path[i + 1], width * 3.2f, 0f, 1f, 1f, 0f, FireModels.scale(look.glow, 0.3f * bright), 255, true);
-			}
-			SoftGlow.blob(p, buffer, (float) from.x, (float) from.y, (float) from.z, width * 1.3f, FireModels.scale(look.core, 0.5f * bright));
+			body.submit(c, pose, Vfx.WIND_BAND, 2);
+		} else {
+			// water keeps its own look: the water texture rushing towards the point
+			c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WaterModels.WATER), (p, buffer) -> {
+				for (int i = 0; i < n; i++) {
+					FireBowVisuals.ribbon(p, buffer, path[i], path[i + 1], width, 0f, 1f, seg * 0.3f, i * seg * 0.3f - flow, 0xD8F0FF, (int) (225 * bright), false);
+				}
+			});
+		}
+		// light: the white-hot core line and the wide glow round it (the soft round texture's middle row runs across them)
+		Vfx.Quads light = new Vfx.Quads();
+		int core = Vfx.light(look.core, 0.95f * bright * flicker), glow = Vfx.light(look.glow, 0.38f * bright);
+		for (int i = 0; i < n; i++) {
+			light.strip(path[i], path[i + 1], width * 0.3f, width * 0.3f, 0f, 1f, 0.5f, 0.5f, core, core);
+			light.strip(path[i], path[i + 1], width * 1.7f, width * 1.7f, 0f, 1f, 0.5f, 0.5f, glow, glow);
+		}
+		light.billboard((float) from.x, (float) from.y, (float) from.z, width * 1.5f, width * 1.5f, 0f, Vfx.light(look.core, 0.6f * bright));
+		for (float f : surges) {
+			Vec3 at = path[Math.min(n, (int) (f * n))];
+			light.billboard((float) at.x, (float) at.y, (float) at.z, width * (1.6f + f), width * (1.6f + f), 0f, Vfx.light(look.core, 0.9f * bright));
+		}
+		light.submit(c, pose, Vfx.GLOW, 3);
+		if (surges.length > 0) {
+			Vfx.Quads flares = new Vfx.Quads();
 			for (float f : surges) {
 				Vec3 at = path[Math.min(n, (int) (f * n))];
-				SoftGlow.blob(p, buffer, (float) at.x, (float) at.y, (float) at.z, width * (1.5f + f), FireModels.scale(look.core, 0.85f * bright));
+				flares.billboard((float) at.x, (float) at.y, (float) at.z, width * 2.4f, width * 2.4f, t * 0.1f, Vfx.light(look.core, 0.7f * bright));
 			}
-		});
-		if (look.kind.equals("air")) {
-			// wind has little to show by itself: rings of it racing down the stream
-			double spacing = 2.4;
-			for (double s = (t * 0.7) % spacing; s < len; s += spacing) {
-				Vec3 at = path[Math.min(n, (int) (s / len * n))];
-				pose.pushPose();
-				pose.translate(at.x, at.y, at.z);
-				pose.mulPose(new Matrix4f().rotation(new Quaternionf().rotationTo(0f, 1f, 0f, (float) dir.x, (float) dir.y, (float) dir.z)));
-				WindModels.rotate(pose, com.mojang.math.Axis.YP.rotationDegrees((t * 24f + (float) s * 40f) % 360f));
-				float r = width * 2.1f;
-				pose.scale(r, r * 0.9f, r);
-				WindModels.submit(c, WindModels.ring(), state(t + (float) s), pose, (int) (200 * bright) << 24 | 0xFFFFFF);
-				pose.popPose();
-			}
+			flares.submit(c, pose, Vfx.FLARE, 3);
 		}
 	}
 
 	/**
-	 * Where the beams meet ({@code at}; {@code axis} points from a's side to b's): the core, each side's glow, the disc of
-	 * light and the shock rings across the line, the spray thrown back and the arcs. {@code size} is its radius in blocks.
+	 * Where the beams meet ({@code at}; {@code axis} points from a's side to b's), {@code size} its radius in blocks
+	 * (decision 128): a turning star of light round a white-hot heart, each side's colour on its own side, a disc of
+	 * light across the line, shock rings of both colours racing out across it one after another, and arcs crackling
+	 * round it (the sprays are sprites thrown every tick, see {@link #emit}).
 	 */
 	private static void point(PoseStack pose, SubmitNodeCollector c, int id, Vec3 at, Vec3 axis, Look la, Look lb, float t, float size) {
 		float pulse = 1f + 0.12f * Mth.sin(t * 1.7f) + 0.06f * Mth.sin(t * 4.3f);
@@ -324,47 +432,33 @@ public final class ClashRenderer {
 		if (u.lengthSqr() < 1e-6) u = axis.cross(new Vec3(1, 0, 0));
 		u = u.normalize();
 		Vec3 v = axis.cross(u).normalize();
-		Vec3 uu = u, vv = v;
-		// the spray: a crown of each element thrown out across the line and back towards its own bender
-		int rays = 14;
-		for (int side = 0; side < 2; side++) {
-			Look look = side == 0 ? la : lb;
-			double back = side == 0 ? -1 : 1;
-			int sd = side;
-			c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(look.tex), (p, buffer) -> spray(p, buffer, at, axis, uu, vv, look, t, r,
-					rays, sd, back, false));
-			c.order(2).submitCustomGeometry(pose, RenderTypes.eyes(look.tex), (p, buffer) -> spray(p, buffer, at, axis, uu, vv, look, t, r, rays, sd, back, true));
-		}
-		// light: a white-hot heart, each side's colour on its own side
-		c.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
-			SoftGlow.blob(p, buffer, (float) at.x, (float) at.y, (float) at.z, r * 0.9f, 0xFFFFFF);
-			SoftGlow.blob(p, buffer, (float) at.x, (float) at.y, (float) at.z, r * 1.7f, FireModels.scale(0xFFFFFF, 0.45f));
-			Vec3 pa = at.subtract(axis.scale(r * 0.5)), pb = at.add(axis.scale(r * 0.5));
-			SoftGlow.blob(p, buffer, (float) pa.x, (float) pa.y, (float) pa.z, r * 1.9f, FireModels.scale(la.glow, 0.7f));
-			SoftGlow.blob(p, buffer, (float) pb.x, (float) pb.y, (float) pb.z, r * 1.9f, FireModels.scale(lb.glow, 0.7f));
-		});
-		// across the line: the disc of light and the shock rings racing out, alternately of either element
-		pose.pushPose();
-		pose.translate(at.x, at.y, at.z);
-		pose.mulPose(new Matrix4f().rotation(new Quaternionf().rotationTo(0f, 1f, 0f, (float) axis.x, (float) axis.y, (float) axis.z)));
-		c.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> SoftGlow.ellipsoid(p, buffer, 0f, 0f, 0f, r * 3.2f, r * 0.3f, r * 3.2f,
-				FireModels.scale(0xFFFFFF, 0.5f)));
+		float x = (float) at.x, y = (float) at.y, z = (float) at.z;
+		float nx = (float) axis.x, ny = (float) axis.y, nz = (float) axis.z;
+		Vfx.Quads light = new Vfx.Quads();
+		light.billboard(x, y, z, r * 0.95f, r * 0.95f, 0f, Vfx.light(0xFFFFFF, 1f));
+		light.billboard(x, y, z, r * 1.9f, r * 1.9f, 0f, Vfx.light(0xFFFFFF, 0.5f));
+		Vec3 pa = at.subtract(axis.scale(r * 0.55)), pb = at.add(axis.scale(r * 0.55));
+		light.billboard((float) pa.x, (float) pa.y, (float) pa.z, r * 2.1f, r * 2.1f, 0f, Vfx.light(la.glow, 0.7f));
+		light.billboard((float) pb.x, (float) pb.y, (float) pb.z, r * 2.1f, r * 2.1f, 0f, Vfx.light(lb.glow, 0.7f));
+		light.flat(x, y, z, nx, ny, nz, r * 3.4f, 0f, Vfx.light(0xFFFFFF, 0.42f));
+		light.submit(c, pose, Vfx.GLOW, 3);
+		Vfx.Quads star = new Vfx.Quads();
+		star.billboard(x, y, z, r * 2.6f, r * 2.6f, t * 0.035f, Vfx.light(0xFFFFFF, 0.85f));
+		star.billboard(x, y, z, r * 1.8f, r * 1.8f, -t * 0.05f + 0.6f, Vfx.light(0xFFF4E0, 0.5f));
+		star.submit(c, pose, Vfx.FLARE, 3);
+		Vfx.Quads rings = new Vfx.Quads();
 		for (int k = 0; k < 4; k++) {
 			float f = (t * 0.07f + k / 4f) % 1f;
 			Look look = k % 2 == 0 ? la : lb;
-			float ring = r * (0.9f + 4.2f * f) / 0.5f;
-			int alpha = (int) (230 * (1f - f) * (1f - f));
-			pose.pushPose();
-			pose.translate(0f, (k % 2 == 0 ? -0.25f : 0.25f) * r, 0f);
-			WindModels.rotate(pose, com.mojang.math.Axis.YP.rotationDegrees(t * (k % 2 == 0 ? 9f : -7f) + k * 50f));
-			pose.scale(ring, 1.2f + 2.2f * (1f - f), ring);
-			ringOf(c, look, state(t + k * 13f), pose, alpha);
-			pose.popPose();
+			float alpha = (1f - f) * (1f - f);
+			Vec3 off = axis.scale((k % 2 == 0 ? -0.2f : 0.2f) * r);
+			rings.flat((float) (x + off.x), (float) (y + off.y), (float) (z + off.z), nx, ny, nz, r * (0.8f + 4.2f * f), t * 0.02f + k,
+					Vfx.light(look.glow, 0.95f * alpha));
 		}
-		pose.popPose();
+		rings.submit(c, pose, Vfx.RING, 3);
 		// arcs crackling round it, re-drawn every other tick
 		int flick = (int) (t / 2f);
-		int arcColor = la.kind.contains("fire") || lb.kind.contains("fire") ? 0xFFE8B0 : 0xC8E8FF;
+		int arcColor = la.fire() || lb.fire() ? 0xFFE8B0 : 0xC8E8FF;
 		for (int k = 0; k < 3; k++) {
 			float a1 = hash(id * 7 + k, flick) * (float) (Math.PI * 2), a2 = (hash(id * 13 + k, flick + 5) - 0.5f) * 1.6f;
 			Vec3 out = u.scale(Math.cos(a1)).add(v.scale(Math.sin(a1))).add(axis.scale(a2)).normalize().scale(r * (1.6 + 1.4 * hash(k, flick + 9)));
@@ -372,37 +466,10 @@ public final class ClashRenderer {
 		}
 	}
 
-	/** One side's share of the spray round the clash point: every other ray, leaning back towards that side. */
-	private static void spray(PoseStack.Pose p, com.mojang.blaze3d.vertex.VertexConsumer buffer, Vec3 at, Vec3 axis, Vec3 u, Vec3 v, Look look, float t,
-			float r, int rays, int side, double back, boolean glow) {
-		int flick = (int) (t / 2f);
-		for (int j = side; j < rays; j += 2) {
-			double a = j * Math.PI * 2 / rays + t * 0.04 + (hash(j, flick) - 0.5) * 0.5;
-			Vec3 out = u.scale(Math.cos(a)).add(v.scale(Math.sin(a))).add(axis.scale(back * (0.35 + 0.45 * hash(j + 31, flick)))).normalize();
-			float length = r * (1.5f + 2.2f * hash(j + 77, flick));
-			Vec3 tip = at.add(out.scale(length));
-			if (glow) FireBowVisuals.ribbon(p, buffer, at, tip, r * 0.5f, look.u0, look.u1, 0.45f, t * 0.2f + j, FireModels.scale(look.glow, 0.5f), 255, false);
-			else FireBowVisuals.ribbon(p, buffer, at, tip, r * 0.42f, look.u0, look.u1, 0.45f, t * 0.2f + j, look.sheath, look.sheathAlpha, false);
-		}
-	}
-
-	/** A ring in an element's look, in the pose's space (flat in its xz plane). */
-	private static void ringOf(SubmitNodeCollector c, Look look, EntityRenderState st, PoseStack pose, int alpha) {
-		int argb = Mth.clamp(alpha, 0, 255) << 24 | 0xFFFFFF;
-		switch (look.kind) {
-			case "air" -> WindModels.submit(c, WindModels.ring(), st, pose, argb);
-			case "water" -> WaterModels.water(c, WindModels.ring(), st, pose, WindModels.FULL_BRIGHT, argb);
-			default -> {
-				boolean blue = look.kind.equals("blue_fire");
-				FireModels.fire(c, WindModels.ring(), st, pose, blue, argb);
-				FireModels.glow(c, WindModels.ring(), st, pose, blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(blue), 0.5f * alpha / 255f);
-			}
-		}
-	}
-
 	/**
 	 * The finish, {@code tf} ticks after it was decided: the loser's beam collapses, the winner's swells and its head
-	 * drives from the clash point through the loser and beyond, then burns out; a draw bursts where the point stood.
+	 * drives from the clash point through the loser and beyond, then burns out, with a blast where the loser stood; a
+	 * draw bursts where the point stood.
 	 */
 	private static void finish(PoseStack pose, SubmitNodeCollector c, Clash clash, Vec3 oa, Vec3 ob, Vec3 point, Look la, Look lb, float t, float tf,
 			Vec3 cam) {
@@ -413,13 +480,15 @@ public final class ClashRenderer {
 			float r = 2f + 5f * grow;
 			if (!clash.burst) {
 				clash.burst = true;
-				BenderVisualsRenderer.shockwave(point.add(cam), 12f, 18f);
+				blast(point.add(cam), ob.subtract(oa).normalize(), la, 1.3f);
+				blast(point.add(cam), ob.subtract(oa).normalize(), lb, 1.3f);
 			}
-			c.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
-				SoftGlow.blob(p, buffer, (float) point.x, (float) point.y, (float) point.z, r, FireModels.scale(0xFFFFFF, fade));
-				SoftGlow.blob(p, buffer, (float) point.x, (float) point.y, (float) point.z, r * 1.8f, FireModels.scale(la.glow, 0.6f * fade));
-				SoftGlow.blob(p, buffer, (float) point.x, (float) point.y, (float) point.z, r * 1.8f, FireModels.scale(lb.glow, 0.6f * fade));
-			});
+			Vfx.Quads light = new Vfx.Quads();
+			float x = (float) point.x, y = (float) point.y, z = (float) point.z;
+			light.billboard(x, y, z, r, r, 0f, Vfx.light(0xFFFFFF, fade));
+			light.billboard(x, y, z, r * 1.8f, r * 1.8f, 0f, Vfx.light(la.glow, 0.6f * fade));
+			light.billboard(x, y, z, r * 1.8f, r * 1.8f, 0f, Vfx.light(lb.glow, 0.6f * fade));
+			light.submit(c, pose, Vfx.GLOW, 3);
 			return;
 		}
 		boolean aWon = clash.winner == 1;
@@ -443,26 +512,53 @@ public final class ClashRenderer {
 		float hit = Mth.clamp((tf - 2f) / 4f, 0f, 1f);
 		if (hit > 0f) {
 			float r = (3f + 3.5f * hit) * (0.8f + 0.2f * strength);
-			c.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
-				SoftGlow.blob(p, buffer, (float) loser.x, (float) loser.y, (float) loser.z, r, FireModels.scale(0xFFFFFF, 0.9f * fade));
-				SoftGlow.blob(p, buffer, (float) loser.x, (float) loser.y, (float) loser.z, r * 1.9f, FireModels.scale(win.glow, 0.7f * fade));
-			});
+			Vfx.Quads light = new Vfx.Quads();
+			light.billboard((float) loser.x, (float) loser.y, (float) loser.z, r, r, 0f, Vfx.light(0xFFFFFF, 0.9f * fade));
+			light.billboard((float) loser.x, (float) loser.y, (float) loser.z, r * 1.9f, r * 1.9f, 0f, Vfx.light(win.glow, 0.7f * fade));
+			light.submit(c, pose, Vfx.GLOW, 3);
 		}
 		if (!clash.burst && tf >= 2f) {
 			clash.burst = true;
-			Vec3 at = loser.add(cam);
-			switch (win.kind) {
-				case "fire", "blue_fire" -> {
-					FireVisualsRenderer.fireball(at, 4.5f * (0.8f + 0.2f * strength), 26f, win.kind.equals("blue_fire"));
-					FireVisualsRenderer.fireShockwave(at.add(0, -1, 0), 10f, 18f, win.kind.equals("blue_fire"));
-				}
-				case "water" -> BenderVisualsRenderer.shockwave(at.add(0, -1, 0), 11f, 16f);
-				default -> {
-					BenderVisualsRenderer.shockwave(at.add(0, -1, 0), 12f, 14f);
-					EarthVisualsRenderer.dustRing(at.add(0, -1.2, 0), 9f, 34f);
+			blast(loser.add(cam), dir, win, 0.8f + 0.2f * strength);
+		}
+	}
+
+	/**
+	 * The blast of an element breaking over a point (world space) along {@code dir}: a flash and rings, then fire's
+	 * fireball, ring of fire, embers and smoke; wind's rings, streaks and dust; water's ring.
+	 */
+	private static void blast(Vec3 at, Vec3 dir, Look look, float k) {
+		Vfx.spawn(Vfx.Kind.FLARE, at, 7).size(3f * k, 1.6f).color(look.core, look.core).alpha(1f).fade(0f, 0.2f);
+		Vfx.spawn(Vfx.Kind.RING_LIGHT, at, 12).normal(dir).size(0.8f, 9f * k).color(look.glow, look.glow).alpha(0.9f).fade(0f, 0.3f);
+		switch (look.kind) {
+			case "fire", "blue_fire" -> {
+				FireVisualsRenderer.fireball(at, 4.5f * k, 26f, look.blue());
+				FireVisualsRenderer.fireShockwave(at.add(0, -1, 0), 10f, 18f, look.blue());
+				int n = Vfx.count(30);
+				for (int i = 0; i < n; i++) {
+					Vec3 out = new Vec3(rnd(1), Math.abs(rnd(1)) + 0.2, rnd(1)).normalize();
+					FireClientFx.emberSprite(look.blue(), at, out.scale(0.4 + 0.4 * RANDOM.nextDouble()).add(dir.scale(0.3)), 20 + RANDOM.nextInt(16)).drag(0.95f, -0.03f);
+					if (i % 3 == 0) FireClientFx.smokeSprite(look.blue(), at.add(out.scale(2)), 1.4f, 50 + RANDOM.nextInt(20), 0.45f).vel(out.scale(0.05).add(0, 0.05, 0));
 				}
 			}
+			case "water" -> BenderVisualsRenderer.shockwave(at.add(0, -1, 0), 11f, 16f);
+			default -> {
+				AirClientFx.ring(at.add(0, -1, 0), new Vec3(0, 1, 0), 1f, 12f * k, 16, 0.85f);
+				int n = Vfx.count(24);
+				for (int i = 0; i < n; i++) {
+					Vec3 out = new Vec3(rnd(1), rnd(0.5), rnd(1));
+					if (out.lengthSqr() < 1e-3) continue;
+					out = out.normalize();
+					AirClientFx.streak(at, out.scale(0.9 + 0.5 * RANDOM.nextDouble()).add(dir.scale(0.4)), 0.07f, 10 + RANDOM.nextInt(5), 0.85f);
+					if (i % 3 == 0) AirClientFx.wisp(at.add(out.scale(1.5)), 1.1f, 18, 0.5f).vel(out.scale(0.2));
+				}
+				EarthVisualsRenderer.dustRing(at.add(0, -1.2, 0), 9f, 34f);
+			}
 		}
+	}
+
+	private static double rnd(double r) {
+		return (RANDOM.nextDouble() * 2 - 1) * r;
 	}
 
 	/** A repeatable 0..1 number from two integers (the spray and the arcs re-shape themselves from it). */
@@ -470,12 +566,6 @@ public final class ClashRenderer {
 		int h = a * 374761393 + b * 668265263;
 		h = (h ^ (h >>> 13)) * 1274126177;
 		return ((h ^ (h >>> 16)) & 0xFFFF) / 65535f;
-	}
-
-	private static EntityRenderState state(float age) {
-		EntityRenderState state = new EntityRenderState();
-		state.ageInTicks = age;
-		return state;
 	}
 
 	// ------------------------------------------------------------------ camera

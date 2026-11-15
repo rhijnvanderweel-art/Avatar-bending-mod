@@ -95,7 +95,7 @@ public final class DaggerVisuals {
 	}
 
 	/** Notes where this blade is in the world (its pose is the camera-relative world: third person only). */
-	private static void record(int id, boolean right, PoseStack pose, float len) {
+	private static void remember(int id, boolean right, PoseStack pose, float len) {
 		ClientLevel level = Minecraft.getInstance().level;
 		if (level == null) return;
 		Matrix4f m = pose.last().pose();
@@ -201,7 +201,7 @@ public final class DaggerVisuals {
 		// type blends, it does not add) washed the blade out to beige
 		int glow = s.blue ? 0x4C8CFF : 0xFF7A26;
 		float glowAlpha = Mth.clamp(0.6f * heat * s.grow, 0f, 1f);
-		if (s.world()) record(s.id(), right, pose, len);
+		if (s.world()) remember(s.id(), right, pose, len);
 		pose.pushPose();
 		pose.scale(wide, wide, Math.max(0.01f, len));
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex),
