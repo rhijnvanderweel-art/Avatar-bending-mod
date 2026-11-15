@@ -1,18 +1,48 @@
-lsres data/minecraft/worldgen
-lsres data/minecraft/worldgen/material_rule
-res data/minecraft/worldgen/material_rule/end.json
-res data/minecraft/worldgen/material_rule/nether.json
-res data/minecraft/worldgen/density_function/overworld/base_3d_noise.json
-res data/minecraft/worldgen/density_function/overworld/erosion.json
-res data/minecraft/worldgen/density_function/end/islands.json
-lsres data/minecraft/worldgen/multi_noise_biome_source_parameter_list
-res data/minecraft/worldgen/multi_noise_biome_source_parameter_list/nether.json
-res data/minecraft/worldgen/noise_settings/nether.json
-lsres data/minecraft/worldgen/noise
-res data/minecraft/worldgen/noise/surface.json
-lsres data/minecraft/worldgen/configured_feature
-res data/minecraft/worldgen/configured_feature/patch_grass.json
-res data/minecraft/worldgen/placed_feature/patch_grass_plain.json
-res data/minecraft/worldgen/configured_feature/forest_rock.json
-res data/minecraft/worldgen/placed_feature/forest_rock.json
-javapg net.minecraft.world.level.biome.MultiNoiseBiomeSource CODEC|DIRECT
+javapg net.minecraft.client.gui.GuiGraphicsExtractor blit|fill|Gradient|Scissor|pose|innerBlit|submitBlit
+javapg net.minecraft.world.entity.player.Player ForcedPose|updatePlayerPose|getDesiredPose|canPlayerFitWithinBlocksAndEntitiesWhen|getDefaultDimensions|isSwimming|setSwimming
+javapg net.minecraft.world.entity.Entity setPose|getPose|isVisuallyCrawling|isVisuallySwimming|refreshDimensions|getDimensions|horizontalCollision|verticalCollision|minorHorizontalCollision|isUnderWater|getFluidHeight|wasTouchingWater|isEyeInFluid|setSwimming|isSwimming|updateSwimming
+javapg net.minecraft.world.entity.LivingEntity isVisuallyCrawling|travel|getFrictionInfluencedSpeed|jumpFromGround|getFluidFallingAdjustedMovement|travelInFluid|handleRelativeFrictionAndCalculateMovement|isSensitiveToWater
+javap net.minecraft.world.entity.ai.attributes.Attributes
+javapg net.minecraft.world.inventory.CraftingMenu slotChangedCraftingGrid
+javapg net.minecraft.world.inventory.ResultSlot onTake|checkTakeAchievements|remove
+javapg net.minecraft.world.item.component.BundleContents items|itemCopies|stream|EMPTY
+javapg net.minecraft.world.item.component.CustomData of|copyTag|contains|update|EMPTY|matchedBy
+javapc net.minecraft.core.component.DataComponents CUSTOM_DATA|CONTAINER|BUNDLE_CONTENTS|LORE|CUSTOM_NAME|ITEM_NAME|ENCHANTMENTS|STORED_ENCHANTMENTS|UNBREAKABLE|ENCHANTMENT_GLINT_OVERRIDE|FOOD|CONSUMABLE|POTION_CONTENTS|PROFILE
+grep ThrownEnderpearl|TeleportRandomly|ChorusFruit
+lsres assets/minecraft/post_effect
+res assets/minecraft/post_effect/creeper.json
+res assets/minecraft/post_effect/spider.json
+javapg net.minecraft.client.renderer.GameRenderer PostEffect|post|setPostEffect|clearPostEffect|checkEntityPostEffect|bobHurt|bobView
+javapg net.minecraft.world.item.alchemy.PotionBrewing addMix|addStartMix|addContainerRecipe|Builder|registerPotionRecipes|bootstrap
+fjavap net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder
+javap net.minecraft.world.item.alchemy.Potion
+fjavap net.fabricmc.fabric.api.loot.v3.LootTableEvents
+fjavap net.fabricmc.fabric.api.loot.v3.LootTableEvents$Modify
+res data/minecraft/loot_table/chests/end_city_treasure.json
+res data/minecraft/loot_table/chests/shipwreck_supply.json
+fjavap net.fabricmc.fabric.api.event.player.UseItemCallback
+fjavap net.fabricmc.fabric.api.event.player.UseBlockCallback
+fjavap net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
+javapg net.minecraft.world.entity.LivingEntity eat|completeUsingItem|startUsingItem|getUseItem|stopUsingItem|releaseUsingItem
+javapg net.minecraft.world.item.ItemStack finishUsingItem|use|getUseAnimation|has|set|get|remove|getComponents|isSameItemSameComponents
+javapg net.minecraft.core.component.DataComponentType builder|persistent|networkSynchronized|build|cacheEncoding
+javapg net.minecraft.world.entity.player.Inventory getContainerSize|getItem|setItem|removeItem|items|getNonEquipmentItems|contains|clearOrCountMatchingItems
+javapg net.minecraft.world.inventory.AbstractContainerMenu getCarried|setCarried|slots
+javapg net.minecraft.client.renderer.entity.player.AvatarRenderer <init>|addLayer|extractRenderState|submit|setupRotations|getTextureLocation
+javap net.minecraft.client.renderer.entity.state.AvatarRenderState
+javapg net.minecraft.client.renderer.rendertype.RenderTypes entity|energySwirl|eyes|lines|leash|water|outline|translucent|breeze|debug|beacon|lightning|dragon|glint|text
+javapg net.minecraft.world.entity.Mob setTarget|getTarget|goalSelector|targetSelector|registerGoals|getNavigation|getMoveControl|getLookControl|setPersistenceRequired|checkDespawn|removeWhenFarAway
+grep goal/[A-Z][A-Za-z]*Goal
+javapg net.minecraft.world.entity.monster.Monster createMonsterAttributes|isPreventingPlayerRest|<init>
+javapg net.minecraft.world.level.levelgen.feature.Feature place|<init>|register|NO_OP
+javapg net.minecraft.world.level.levelgen.SurfaceRules ifTrue|state|sequence|isBiome|stoneDepthCheck|ON_FLOOR|UNDER_FLOOR|noiseCondition|verticalGradient|abovePreliminarySurface|yBlockCheck|waterBlockCheck|steep|hole|temperature|not
+javapg net.minecraft.server.level.ServerPlayer setRespawnPosition|getRespawnConfig|findRespawnPositionAndUseSpawnBlock|teleport|changeDimension|isChangingDimension|hasChangedDimension
+javapg net.minecraft.world.entity.Entity teleport|changeDimension|canChangeDimensions|canUsePortal|isOnPortalCooldown|setAsInsidePortal|checkBelowWorld|onBelowWorld|fallDistance|resetFallDistance|lavaHurt
+javapg net.minecraft.world.entity.player.Abilities flying|mayfly|instabuild|mayBuild|setFlyingSpeed|getFlyingSpeed
+javapg net.minecraft.world.level.GameRules
+javapg net.minecraft.world.level.gamerules.GameRules KEEP_INVENTORY|keepInventory|RULE_KEEPINVENTORY
+grep gamerules/GameRules
+javapg net.minecraft.client.player.LocalPlayer aiStep|serverAiStep|sendPosition|input|onUpdateAbilities|isMovingSlowly|canStartSprinting
+javapg net.minecraft.client.MouseHandler onScroll|onMove|turnPlayer|accumulatedDX|xpos|ypos|handleAccumulatedMovement
+javapg net.minecraft.client.player.LocalPlayer turn|setYRot|setXRot
+javapg net.minecraft.world.entity.Entity turn|getXRot|getYRot|xRotO|yRotO
