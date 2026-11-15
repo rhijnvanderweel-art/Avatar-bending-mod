@@ -71,7 +71,7 @@ final class GameplayTest {
 	private static final int RUN_GAP = 70;
 	/** Attacks that must hurt a motionless target 10 blocks straight ahead (the others are close range, defences or utility). */
 	private static final java.util.Set<String> MUST_HIT = java.util.Set.of("air.gust", "air.gale_slash", "air.sky_tempest", "earth.stone_wall",
-			"fire.fireball", "fire.crescent_kick", "fire.fire_bow", "fire.inferno_blast", "earth.boulder_throw",
+			"fire.fireball", "fire.fire_jet", "fire.fire_bow", "fire.inferno_blast", "earth.boulder_throw",
 			"water.crashing_wave", "water.frost_barrage", "lightning.lightning_strike");
 
 	private final MinecraftServer server;

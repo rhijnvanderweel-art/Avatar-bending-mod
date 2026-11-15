@@ -55,7 +55,8 @@ public final class Abilities {
 	public static final AbilityDef EMBER_SKIN = passive("fire.ember_skin", Element.FIRE);
 	public static final AbilityDef FIREBALL = base("fire.fireball", Element.FIRE, 1, ActivationType.TAP, BaseInput.TAP, false, WaterskinUse.NONE);
 	public static final AbilityDef FLAME_STREAM = base("fire.flame_stream", Element.FIRE, 2, ActivationType.HOLD, BaseInput.HOLD, false, WaterskinUse.NONE);
-	public static final AbilityDef CRESCENT_KICK = slot("fire.crescent_kick", Element.FIRE, 3, ActivationType.TAP, false, WaterskinUse.NONE);
+	// decision 128: Fire Jet replaced Crescent Kick (saved layouts move over, see RENAMED)
+	public static final AbilityDef FIRE_JET = slot("fire.fire_jet", Element.FIRE, 3, ActivationType.HOLD, false, WaterskinUse.NONE);
 	public static final AbilityDef FLAME_GUARD = slot("fire.flame_guard", Element.FIRE, 4, ActivationType.TAP, false, WaterskinUse.NONE);
 	public static final AbilityDef FIRE_BOW = slot("fire.fire_bow", Element.FIRE, 5, ActivationType.TOGGLE, false, WaterskinUse.NONE);
 	public static final AbilityDef FIRE_SLAM = slot("fire.fire_slam", Element.FIRE, 6, ActivationType.TAP, false, WaterskinUse.NONE);
@@ -182,9 +183,12 @@ public final class Abilities {
 	}
 
 	/** Old id, new id: abilities replaced by a new one under a new id (saved layouts and unlocks move over). */
-	private static final String[][] RENAMED = {{"fire.rising_slash", "fire.fire_bow"}};
+	private static final String[][] RENAMED = {{"fire.rising_slash", "fire.fire_bow"}, {"fire.crescent_kick", "fire.fire_jet"}};
 
-	/** The current id for an id from a save: a replaced ability's successor (decision 121: Rising Slash became Fire Bow). */
+	/**
+	 * The current id for an id from a save: a replaced ability's successor (decision 121: Rising Slash became Fire Bow;
+	 * decision 128: Crescent Kick became Fire Jet).
+	 */
 	public static String current(String id) {
 		for (String[] r : RENAMED) {
 			if (r[0].equals(id)) return r[1];

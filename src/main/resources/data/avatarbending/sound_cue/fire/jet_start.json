@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "fire.v_ignite",
+      "volume": 1.0,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fireball",
+      "volume": 0.9,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_blaze",
+      "volume": 0.8,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    },
+    {
+      "sound": "air.v_breeze_burst",
+      "volume": 0.6,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    }
+  ]
+}

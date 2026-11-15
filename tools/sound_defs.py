@@ -781,6 +781,18 @@ CUES: list[Cue] = [
     Cue("koizilla.spike_grow", "Koizilla: one crystal cluster of ice bursts out of the ground (decision 127)",
         [Layer("water.v_glass", 0.9, 0.55, 0.08), Layer("earth.v_basalt", 0.8, 0.6, 0.08), Layer("water.v_crystal", 0.7, 0.7, 0.08, 2)]),
     Cue("koizilla.spike_hit", "Koizilla: someone is struck by a spike of ice", [Layer("water.v_glass", 1.0, 0.7, 0.08), Layer("npc.v_hit", 0.8, 0.8, 0.05)]),
+    # decision 128: the spirit wilds under the bedrock
+    Cue("spirit.wilds_arrive", "Falling into the spirit wilds: the dark gives way to the spirits' light",
+        [Layer("spirit.chime", 1.0, 0.7, 0.05), Layer("avatar.v_conduit", 0.6, 0.6, 0.03, 4), Layer("spirit.chime", 0.8, 1.0, 0.05, 12)]),
+    # decision 128: Fire Jet (it replaced Crescent Kick)
+    Cue("fire.jet_start", "Fire Jet: fire bursts out of the feet and the bender takes off",
+        [Layer("fire.v_ignite", 1.0, 0.8, 0.05), Layer("fire.v_fireball", 0.9, 0.7, 0.05), Layer("fire.v_blaze", 0.8, 0.8, 0.05, 2),
+         Layer("air.v_breeze_burst", 0.6, 0.7, 0.05, 2)]),
+    Cue("fire.jet_loop", "Fire Jet: the roar of the jets while flying (every few ticks)",
+        [Layer("fire.v_fire", 0.9, 0.7, 0.08), Layer("fire.v_crackle", 0.6, 0.9, 0.1), Layer("air.v_elytra", 0.35, 1.2, 0.08)]),
+    Cue("fire.jet_crash", "Fire Jet: a crash at speed, a fiery blast and a crater",
+        [Layer("fire.v_explode", 1.0, 0.75, 0.05), Layer("earth.v_smash_heavy", 0.9, 0.8, 0.05), Layer("fire.v_fireball", 0.8, 0.6, 0.05, 2)]),
+    Cue("fire.jet_end", "Fire Jet: the jets go out", [Layer("fire.v_fizz", 0.8, 1.0, 0.05), Layer("fire.v_crackle", 0.5, 1.1, 0.05)]),
     # decision 128: the spirit bar, the water form, the whirlpool, Spirit Regeneration
     Cue("koizilla.spirit_low", "Koizilla: its spirit is running low (a warning, once)",
         [Layer("avatar.v_beacon_off", 0.8, 1.2, 0.03), Layer("water.v_bubbles", 0.7, 0.6, 0.05, 4)]),

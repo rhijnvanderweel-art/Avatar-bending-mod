@@ -905,11 +905,6 @@
   "description": "32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast)"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast)"
@@ -923,6 +918,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_jet.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.fire_jet (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png",

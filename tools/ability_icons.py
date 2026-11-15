@@ -1269,21 +1269,19 @@ def _(ic):
     dots(ic, [(14, 9), (22, 6), (26, 25), (18, 25)], "flame", 3)
 
 
-@glyph("fire.crescent_kick")
+@glyph("fire.fire_jet")
 def _(ic):
-    # a high kick throws a crescent of fire flying out from the foot
-    figure(ic, 8.5, 9.0, "kick", s=0.88)
-    cx, cy = 14.0, 14.0
-    crescent = m_ell(cx + 4.0, cy, 9.5, 12.5) & ~m_ell(cx + 0.5, cy, 9.0, 12.5) & (Y > 2.5) & (Y < 29) & (X > 14)
-    with ic.obj(glow=("#ff8a30", 1.8, 0.45)) as o:
-        o.paint(crescent, "flame", np.clip((X - 18.0) / 5.5, 0, 1), 0, -1)
-    for y in (6.5, 11, 18, 22.5):
-        x = 18.5 + 4.5 * math.sqrt(max(0.0, 1 - ((y - cy) / 12.5) ** 2))
-        with ic.obj(outline=False, bevel=False, glow=("#ff8a30", 1.0, 0.25)) as o:
-            o.paint(m_poly([(x - 0.2, y - 1.2), (x - 4.5, y + 0.4), (x - 0.2, y + 1.4)]) & ~crescent, "flame", 0.6, 1, 3,
-                    alpha=0.85)
-    sparkle(ic, 27, 26, "flame")
-    dots(ic, [(26, 4), (12, 27)], "flame", 3)
+    # a bender flying up and across on two jets of fire out of the feet, a trail of flame behind
+    figure(ic, 18.0, 3.0, "down", s=0.82)
+    for (fx, fy) in ((15.9, 14.8), (18.9, 14.8)):
+        jet = m_poly([(fx - 0.9, fy), (fx + 0.9, fy), (fx - 3.5, fy + 12.5), (fx - 7.5, fy + 13.5)])
+        with ic.obj(glow=("#ff8a30", 1.8, 0.5)) as o:
+            o.paint(jet, "flame", sh_lin(fx, fy, fx - 5, fy + 13), 0, -1)
+            o.paint(jet & m_poly([(fx - 0.4, fy), (fx + 0.4, fy), (fx - 2.0, fy + 6.0), (fx - 3.4, fy + 6.0)]), "flame", 1.0, 3, -1)
+    sparkle(ic, 6, 27, "flame")
+    dots(ic, [(4, 21), (9, 29), (27, 24)], "flame", 3)
+    streak(ic, [(28, 9), (24, 12)], 0.8, 0.4, "white", a0=0.2, a1=0.6)
+    streak(ic, [(29, 14), (25.5, 16.5)], 0.8, 0.4, "white", a0=0.2, a1=0.6)
 
 
 @glyph("fire.flame_guard")

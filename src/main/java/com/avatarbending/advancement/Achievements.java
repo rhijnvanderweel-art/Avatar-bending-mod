@@ -29,6 +29,8 @@ public final class Achievements {
 	public static final String NOON_BLAST = "noon_blast";
 	public static final String FULL_MOON_USE = "full_moon_use";
 	public static final String SPIRIT_WORLD = "spirit_world";
+	/** Decision 128: fell into the spirit wilds under the bedrock. */
+	public static final String SPIRIT_WILDS = "spirit_wilds";
 	public static final String FAIR_TRADE = "fair_trade";
 	public static final String AVATAR_STATE = "avatar_state";
 	public static final String BLUE_FIRE = "blue_fire";

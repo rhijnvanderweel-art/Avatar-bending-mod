@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "fire.v_fire",
+      "volume": 0.9,
+      "pitch": 0.7,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_crackle",
+      "volume": 0.6,
+      "pitch": 0.9,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "air.v_elytra",
+      "volume": 0.35,
+      "pitch": 1.2,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

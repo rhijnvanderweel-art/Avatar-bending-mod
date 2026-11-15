@@ -1,0 +1,25 @@
+{
+  "ambient_light": 0.22,
+  "attributes": {
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:visual/ambient_light_color": "#4c5478",
+    "minecraft:visual/fog_color": "#9aa2c6",
+    "minecraft:visual/fog_start_distance": 28.0,
+    "minecraft:visual/fog_end_distance": 176.0,
+    "minecraft:visual/sky_color": "#6f5f9c",
+    "minecraft:visual/sky_light_color": "#b8c2ff"
+  },
+  "coordinate_scale": 1.0,
+  "has_ceiling": false,
+  "has_ender_dragon_fight": false,
+  "has_fixed_time": true,
+  "has_skylight": true,
+  "height": 384,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "logical_height": 384,
+  "min_y": -384,
+  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 15,
+  "skybox": "none",
+  "timelines": "#avatarbending:in_spirit_wilds"
+}

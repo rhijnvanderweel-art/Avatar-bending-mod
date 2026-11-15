@@ -30,7 +30,7 @@ public class AbilityShots implements FabricClientGameTest {
 	private static final List<Shot> SHOTS = List.of(
 			new Shot("fire.fireball", Element.FIRE, CameraType.THIRD_PERSON_BACK, 5f, 6, 14),
 			new Shot("fire.flame_stream", Element.FIRE, CameraType.THIRD_PERSON_BACK, 5f, 10, 24),
-			new Shot("fire.crescent_kick", Element.FIRE, CameraType.THIRD_PERSON_FRONT, 5f, 6, 12),
+			new Shot("fire.fire_jet", Element.FIRE, CameraType.THIRD_PERSON_BACK, 10f, 8, 20),
 			new Shot("fire.flame_guard", Element.FIRE, CameraType.THIRD_PERSON_FRONT, 5f, 4, 10),
 			new Shot("fire.fire_slam", Element.FIRE, CameraType.THIRD_PERSON_BACK, 10f, 12, 24),
 			new Shot("fire.fire_daggers", Element.FIRE, CameraType.THIRD_PERSON_FRONT, 5f, 20, 30),

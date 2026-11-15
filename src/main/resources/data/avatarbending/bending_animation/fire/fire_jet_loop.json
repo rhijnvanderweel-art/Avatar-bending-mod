@@ -1,0 +1,182 @@
+{
+  "_comment": "Fire Jet flight (decision 128): leaning into the flight with the legs together and pointed back, the fire out of the feet; arms swept back along the sides, fists clenched, the hands nudging the course; a slow sway as the jets push. The head stays up, eyes on where it flies.",
+  "length": 20,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "loop": true,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          24,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          26,
+          0,
+          2
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          24,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          26,
+          0,
+          -2
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          24,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          12,
+          0,
+          2
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          16,
+          0,
+          3
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          12,
+          0,
+          2
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          15,
+          0,
+          -2
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          11,
+          0,
+          -3
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          15,
+          0,
+          -2
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          40,
+          0,
+          16
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          36,
+          0,
+          20
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          40,
+          0,
+          16
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          38,
+          0,
+          -18
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          42,
+          0,
+          -14
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          38,
+          0,
+          -18
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          -16,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -13,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -16,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

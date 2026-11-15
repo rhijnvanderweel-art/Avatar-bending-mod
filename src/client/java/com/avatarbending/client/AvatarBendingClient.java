@@ -94,6 +94,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			com.avatarbending.client.air.GliderFlight.tick(mc);
 			com.avatarbending.client.water.TsunamiClient.tick(mc);
 			com.avatarbending.client.koizilla.KoizillaClient.tick(mc);
+			com.avatarbending.client.fire.FireJetClient.tick(mc);
 			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();

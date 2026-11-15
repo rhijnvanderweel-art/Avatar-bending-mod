@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:spike",
+  "can_place_on": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "avatarbending:ashen_stone",
+      "avatarbending:soul_ash"
+    ]
+  },
+  "can_replace": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:air",
+      "avatarbending:soul_reed"
+    ]
+  },
+  "state": "avatarbending:ashen_stone"
+}

@@ -75,6 +75,34 @@ final class WorldTest {
 		structures(server, level, problems);
 		characters(level, problems);
 		koizilla(server, level, problems);
+		spiritWilds(server, problems);
+	}
+
+	/**
+	 * The spirit wilds (decision 128): the dimension exists, its ground lies about where it should (round y -330), and
+	 * more than one of its biomes is found over a few thousand blocks.
+	 */
+	private static void spiritWilds(MinecraftServer server, List<String> problems) {
+		ServerLevel wilds = server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL);
+		if (wilds == null) {
+			problems.add("spirit wilds: the dimension is missing");
+			return;
+		}
+		ChunkGenerator generator = wilds.getChunkSource().getGenerator();
+		var sampler = wilds.getChunkSource().randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED);
+		java.util.Map<String, Integer> biomes = new java.util.TreeMap<>();
+		for (int gx = 0; gx < 24; gx++) {
+			for (int gz = 0; gz < 24; gz++) {
+				var biome = generator.getBiomeSource().getNoiseBiome((gx * 160) >> 2, -330 >> 2, (gz * 160) >> 2, sampler);
+				biomes.merge(biome.unwrapKey().map(k -> k.identifier().getPath()).orElse("?"), 1, Integer::sum);
+			}
+		}
+		wilds.getChunk(0, 0);
+		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8);
+		String top = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(wilds.getBlockState(new net.minecraft.core.BlockPos(8, ground - 1, 8)).getBlock()).toString();
+		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 3840 blocks: {}", ground, top, biomes);
+		if (ground < -372 || ground > -290) problems.add("spirit wilds: the ground at 0, 0 is at y " + ground + ", not near -330");
+		if (biomes.size() < 2) problems.add("spirit wilds: only " + biomes + " found");
 	}
 
 	/**

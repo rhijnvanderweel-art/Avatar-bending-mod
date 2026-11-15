@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block_blob",
+  "can_place_on": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "avatarbending:spirit_turf",
+      "avatarbending:pale_moss",
+      "avatarbending:spirit_sand"
+    ]
+  },
+  "state": "avatarbending:wild_stone"
+}

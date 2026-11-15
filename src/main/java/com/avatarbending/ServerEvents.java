@@ -211,6 +211,8 @@ public final class ServerEvents {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			// nobody is hurt while they watch a cutscene (decision 118); the void and /kill still count
 			if (com.avatarbending.combat.CutsceneGuard.isProtected(entity) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+			// falling through the void under the bedrock leads into the spirit wilds (decision 128): it does not hurt
+			if (!com.avatarbending.spirit.SpiritWilds.allowDamage(entity, source)) return false;
 			if (com.avatarbending.combat.ClashSimulator.shielded(entity)) return false;
 			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 			if (source.is(DamageTypes.IN_WALL)) {
@@ -273,6 +275,7 @@ public final class ServerEvents {
 		Possession.tickAll();
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
+		com.avatarbending.spirit.SpiritWilds.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);
 		com.avatarbending.world.raid.FireNationRaid.tick(server);

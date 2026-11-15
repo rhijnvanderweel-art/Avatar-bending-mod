@@ -1,0 +1,175 @@
+{
+  "debug_functions": [],
+  "default_block": "avatarbending:wild_stone",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": "avatarbending:spirit_wilds",
+  "noise": {
+    "height": 384,
+    "min_y": -384
+  },
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": 0.0,
+    "final_density": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -346,
+            "from_value": 1.0,
+            "to_coordinate": -314,
+            "to_value": -1.0
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:cache",
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "avatarbending:spirit_wilds_hills",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              }
+            },
+            "right": 0.5
+          }
+        },
+        "right": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:cache",
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "avatarbending:spirit_wilds_detail",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              }
+            },
+            "right": 0.08
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:add",
+                "left": 0.0169,
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:cache",
+                      "input": {
+                        "type": "minecraft:noise",
+                        "noise": "avatarbending:spirit_wilds_valley",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:cache",
+                      "input": {
+                        "type": "minecraft:noise",
+                        "noise": "avatarbending:spirit_wilds_valley",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      }
+                    }
+                  },
+                  "right": -1.0
+                }
+              },
+              "min": 0.0,
+              "max": 0.0169
+            },
+            "right": -66.0
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:cache",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "avatarbending:spirit_wilds_climate",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                },
+                "right": -0.3
+              },
+              "right": 5.0
+            },
+            "min": 0.0,
+            "max": 1.0
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:cache",
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "avatarbending:spirit_wilds_dunes",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              }
+            },
+            "right": 0.3
+          }
+        },
+        "right": {
+          "type": "minecraft:beardifier"
+        }
+      }
+    },
+    "ridges": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "avatarbending:spirit_wilds_valley",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    },
+    "temperature": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "avatarbending:spirit_wilds_climate",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    },
+    "vegetation": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "avatarbending:spirit_wilds_hills",
+        "xz_scale": 0.5,
+        "y_scale": 0.0
+      }
+    }
+  },
+  "sea_level": -372,
+  "spawn_target": []
+}

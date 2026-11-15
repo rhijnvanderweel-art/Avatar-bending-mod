@@ -57,6 +57,12 @@ public final class FireClientFx {
 
 	public static void register() {
 		FxPlayer.register("fire.burst", FireClientFx::burst);
+		// Fire Jet (decision 128): the take-off and the crash
+		FxPlayer.register("fire.jet_start", FireClientFx::jetStart);
+		FxPlayer.register("fire.jet_crash", (level, fx, q) -> {
+			explosion(level, fx, q);
+			com.avatarbending.client.render.GroundCracks.add(level, new Vec3(fx.x(), fx.y(), fx.z()), fx.scale() * 1.6f, 160, fx.seed());
+		});
 		FxPlayer.register("fire.fade", FireClientFx::fade);
 		FxPlayer.register("fire.cut", FireClientFx::cut);
 		FxPlayer.register("fire.explosion", FireClientFx::explosion);
@@ -474,6 +480,25 @@ public final class FireClientFx {
 	 * Fire Slam's blast (scale = radius): a white flash, a fireball that bursts out and mushrooms up, a ring of fire
 	 * racing over the ground, a scorch mark, smoke climbing after it, a rain of embers, and a shake for those near.
 	 */
+	/** Fire Jet's take-off: fire bursts down out of the feet and a ring of it runs over the ground. */
+	private static void jetStart(ClientLevel level, Payloads.Fx fx, float q) {
+		boolean blue = FireModels.isBlue(fx.color());
+		Vec3 c = new Vec3(fx.x(), fx.y() + 0.1, fx.z());
+		Vfx.spawn(Vfx.Kind.FLARE, c, 5).size(1.4f, 1.6f).color(hot(blue), hot(blue)).alpha(0.9f).fade(0f, 0.2f);
+		Vfx.spawn(Vfx.Kind.RING_LIGHT, c.add(0, 0.05, 0), 9).normal(0, 1, 0).size(0.6f, 6f).color(hot(blue), hot(blue)).alpha(0.8f);
+		int n = Vfx.count(18);
+		for (int k = 0; k < n; k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
+			fireSprite(blue, c.add(out.scale(0.2)), 0.18f, 2.2f, 8 + RANDOM.nextInt(5)).vel(out.scale(0.22 + 0.1 * RANDOM.nextDouble()).add(0, 0.02, 0))
+					.drag(0.84f, 0.004f);
+		}
+		int smokes = Vfx.count(6);
+		for (int k = 0; k < smokes; k++) {
+			smokeSprite(blue, c.add(rnd(0.6), 0.2, rnd(0.6)), 0.4f, 30 + RANDOM.nextInt(15), 0.4f).vel(rnd(0.05), 0.04, rnd(0.05));
+		}
+	}
+
 	private static void explosion(ClientLevel level, Payloads.Fx fx, float q) {
 		boolean blue = FireModels.isBlue(fx.color());
 		float r = Math.max(1f, fx.scale());

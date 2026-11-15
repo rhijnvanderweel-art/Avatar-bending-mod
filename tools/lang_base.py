@@ -120,8 +120,9 @@ ABILITIES = [
     ("fire.fireball", "Fireball", "Tap right click to throw a fireball from your fist. It sets targets on fire."),
     ("fire.flame_stream", "Flame Stream", "Hold right click to pour a stream of fire from your fists, burning everything "
      "in front of you. Up to five seconds at a time."),
-    ("fire.crescent_kick", "Crescent Kick", "Kick a horizontal arc of fire that cuts through blocks in its way and "
-     "sets wood alight."),
+    ("fire.fire_jet", "Fire Jet", "Hold to fly on jets of fire out of your feet, where you look. The longer you fly, the "
+     "faster you go, up to a limit. Flying into something at speed is a crash: a small crater and a blast of fire that "
+     "hurts whoever is near, bigger the faster you were. You never take fall damage from a flight."),
     ("fire.flame_guard", "Flame Guard", "Time it right and any attack that hits you (bending, arrows, blades, even "
      "a mace) is blocked completely and the attacker takes the damage instead. Lightning cannot be blocked this way."),
     ("fire.fire_bow", "Fire Bow", "Toggle to pull a bow of living fire out of a flame, an arrow already on the "
@@ -840,6 +841,8 @@ for aid, name, desc in [
     L["ability.avatarbending." + aid] = name
     L["ability.avatarbending." + aid + ".desc"] = desc
 L["key.avatarbending.koizilla"] = "Become the Koizilla"
+# decision 128: the spirit wilds
+L["message.avatarbending.spirit_wilds.fall_in"] = "The dark gives way to light: you are falling into the spirit wilds."
 for ent, name in [("koizilla", "Koizilla"), ("koi_body", "Koizilla"), ("koi_chunk", "Torn Ground"), ("koi_water", "Koizilla's Water"),
                   ("whirlpool", "Whirlpool")]:
     L["entity.avatarbending." + ent] = name
