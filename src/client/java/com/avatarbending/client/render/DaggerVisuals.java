@@ -10,6 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -17,6 +18,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.PublicBenderState;
@@ -55,7 +57,7 @@ public final class DaggerVisuals {
 	}
 
 	/** The daggers of one bender this frame: how grown (0..1), their age in ticks, blue fire, and the two blades. */
-	public record Sample(float grow, float age, boolean blue, Blade right, Blade left) {
+	public record Sample(float grow, float age, boolean blue, Blade right, Blade left, int id, boolean world) {
 	}
 
 	/** Carried on the render state from extraction to the layer. */
@@ -77,7 +79,35 @@ public final class DaggerVisuals {
 	/** Forgets the daggers of entities that are gone (once a second). */
 	public static void prune(ClientLevel level) {
 		TRACKS.keySet().removeIf(id -> level.getEntity(id) == null);
+		long now = level.getGameTime();
+		BLADES.values().removeIf(b -> now - b[6] > 40);
 	}
+
+	/**
+	 * Where a bender's blade was last drawn in the world (decision 128: flames lick up off it): {base x, y, z, tip x, y,
+	 * z, game time}, or null if it was not drawn in the last few ticks (first person, out of sight).
+	 */
+	public static double[] points(int id, boolean right) {
+		double[] b = BLADES.get(id * 2 + (right ? 1 : 0));
+		ClientLevel level = Minecraft.getInstance().level;
+		if (b == null || level == null || level.getGameTime() - b[6] > 3) return null;
+		return b;
+	}
+
+	/** Notes where this blade is in the world (its pose is the camera-relative world: third person only). */
+	private static void record(int id, boolean right, PoseStack pose, float len) {
+		ClientLevel level = Minecraft.getInstance().level;
+		if (level == null) return;
+		Matrix4f m = pose.last().pose();
+		Vector3f base = m.transformPosition(new Vector3f(0f, 0.02f, len * 0.12f));
+		Vector3f tip = m.transformPosition(new Vector3f(0f, 0.02f, len * 0.9f));
+		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
+		BLADES.put(id * 2 + (right ? 1 : 0), new double[] {base.x + cam.x, base.y + cam.y, base.z + cam.z, tip.x + cam.x, tip.y + cam.y,
+				tip.z + cam.z, level.getGameTime()});
+	}
+
+	/** Blades drawn in the world this frame, by entity id * 2 (+1 for the right hand); see {@link #points}. */
+	private static final Map<Integer, double[]> BLADES = new HashMap<>();
 
 	private static float num(String key) {
 		return BendingConfig.get().f("abilities.fire.fire_daggers." + key);
@@ -109,7 +139,7 @@ public final class DaggerVisuals {
 			}
 			grow = (1f - f) * (1f - f);
 		}
-		return new Sample(grow, e.tickCount + pt, t.blue, blade(pose, true), blade(pose, false));
+		return new Sample(grow, e.tickCount + pt, t.blue, blade(pose, true), blade(pose, false), e.getId(), true);
 	}
 
 	/**
@@ -119,7 +149,7 @@ public final class DaggerVisuals {
 	 * far as its arm's stab has gone ({@code thrust} 0..1, from CombatArms).
 	 */
 	public static Sample firstPerson(Sample s, float rightThrust, float leftThrust) {
-		return new Sample(s.grow, s.age, s.blue, firstPersonBlade(rightThrust), firstPersonBlade(leftThrust));
+		return new Sample(s.grow, s.age, s.blue, firstPersonBlade(rightThrust), firstPersonBlade(leftThrust), s.id, false);
 	}
 
 	private static Blade firstPersonBlade(float thrust) {
@@ -167,13 +197,17 @@ public final class DaggerVisuals {
 		float frame = age * 0.62f;
 		float scroll = age * 0.055f;
 		float heat = 0.8f + 0.2f * b.flare + 0.06f * Mth.sin(age * 1.7f);
-		int glow = FireModels.scale(s.blue ? 0x8CB4FF : 0xFFB070, heat * s.grow);
+		// decision 128: the glow pass is a saturated flame colour at part strength; a pale colour at full strength (this
+		// type blends, it does not add) washed the blade out to beige
+		int glow = s.blue ? 0x4C8CFF : 0xFF7A26;
+		float glowAlpha = Mth.clamp(0.6f * heat * s.grow, 0f, 1f);
+		if (s.world()) record(s.id(), right, pose, len);
 		pose.pushPose();
 		pose.scale(wide, wide, Math.max(0.01f, len));
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex),
 				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, 0xFFFFFF, 0.92f, WindModels.FULL_BRIGHT, false));
 		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex),
-				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, glow, 1f, WindModels.FULL_BRIGHT, true));
+				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, glow, glowAlpha, WindModels.FULL_BRIGHT, true));
 		pose.popPose();
 		// soft light along the blade, like the glow round it in the picture; brightest at the fist
 		int halo = FireModels.scale(s.blue ? 0x3F7CFF : 0xFF7A20, (0.2f + 0.16f * b.flare) * s.grow);
@@ -182,6 +216,9 @@ public final class DaggerVisuals {
 			SoftGlow.blob(p, buffer, 0f, 0.04f * len, len * 0.16f, r, halo);
 			SoftGlow.blob(p, buffer, 0f, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
 			SoftGlow.blob(p, buffer, 0f, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
+			// a white-hot heart along the blade
+			SoftGlow.ellipsoid(p, buffer, 0f, 0.05f * len, len * 0.42f, r * 0.28f, r * 0.28f, len * 0.4f,
+					FireModels.scale(s.blue ? 0xCFE6FF : 0xFFE9B8, 0.55f * s.grow));
 		});
 		pose.popPose();
 	}

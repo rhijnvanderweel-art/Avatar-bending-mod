@@ -5,7 +5,9 @@ import java.util.Set;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,25 +15,42 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.fire.FireBow;
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.render.ClashRenderer;
+import com.avatarbending.client.render.DaggerVisuals;
 import com.avatarbending.client.render.FireBowVisuals;
 import com.avatarbending.client.render.FireModels;
 import com.avatarbending.client.render.FireVisualsRenderer;
+import com.avatarbending.client.render.Vfx;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModParticles;
 
 /**
- * Fire and lightning particles and loop sounds on the client (the 3D flames are drawn by the renderers in
- * {@code client.render}). Like the air effects, everything comes from synced state that every client sees: benders'
- * public visual flags (Flame Stream, Inferno Blast, Flame Guard, Fire Daggers, the Fire Bow, the Fire Slam fireball, a charging
- * Lightning Strike, an open Redirect), fire projectiles, and server bursts. Blue-fire benders get the blue palette.
+ * Fire and lightning effects on the client. Like the air effects, everything comes from synced state that every
+ * client sees: benders' public visual flags (Flame Stream, Inferno Blast, Flame Guard, Fire Daggers, the Fire Bow, the
+ * Fire Slam fireball, a charging Lightning Strike, an open Redirect), fire projectiles, and server bursts.
+ *
+ * <p>Decision 128 rebuilt the fire out of soft sprites ({@link Vfx}): licking flames that play a flipbook, lean
+ * against their flight, grow and cool from white-hot to red as they burn out; dark smoke rolling up after them; embers
+ * that streak and fall; flashes, glows and scorch marks where fire lands. A stream is a torrent of flames leaving the
+ * fists every tick (each one already on its way, so there are no gaps), an explosion a flash, a mushrooming fireball, a
+ * ring of fire racing over the ground, rising smoke, a rain of embers and a shake. Blue-fire benders get the same in
+ * blue. The Fire Bow, lightning and Crescent Kick keep their own effects.
  */
 public final class FireClientFx {
 	private static final RandomSource RANDOM = RandomSource.create();
 	private static final Set<String> liveLoops = new HashSet<>();
+	/** Fire's colours: the glow round it, its white-hot heart, what a flame cools to, embers new and old, its smoke. */
+	public static final int GLOW = 0xFF7A1E, GLOW_BLUE = 0x3F7CFF;
+	public static final int HOT = 0xFFF0C8, HOT_BLUE = 0xDCF2FF;
+	private static final int COOL = 0xFF7448, COOL_BLUE = 0x6A82FF;
+	private static final int EMBER_NEW = 0xFFE29A, EMBER_NEW_BLUE = 0xCDEBFF;
+	private static final int EMBER_OLD = 0xFF4610, EMBER_OLD_BLUE = 0x3060FF;
+	private static final int SMOKE_NEW = 0x2B2826, SMOKE_OLD = 0x5C5854;
 
 	private FireClientFx() {
 	}
@@ -41,21 +60,8 @@ public final class FireClientFx {
 		FxPlayer.register("fire.fade", FireClientFx::fade);
 		FxPlayer.register("fire.cut", FireClientFx::cut);
 		FxPlayer.register("fire.explosion", FireClientFx::explosion);
-		FxPlayer.register("fire.gather", (level, fx, q) -> {
-			boolean blue = FireModels.isBlue(fx.color());
-			for (int k = 0; k < Math.max(4, (int) (14 * q)); k++) {
-				double a = RANDOM.nextDouble() * Math.PI * 2;
-				spawn(level, flame(blue), fx.x() + Math.cos(a) * 0.9, fx.y() + (RANDOM.nextDouble() - 0.5) * 0.6, fx.z() + Math.sin(a) * 0.9,
-						-Math.cos(a) * 0.12, 0.02, -Math.sin(a) * 0.12);
-			}
-		});
-		FxPlayer.register("fire.guard_block", (level, fx, q) -> {
-			boolean blue = FireModels.isBlue(fx.color());
-			for (int k = 0; k < Math.max(6, (int) (20 * q)); k++) {
-				Vec3 v = new Vec3(fx.dx(), fx.dy(), fx.dz()).scale(0.15).add(rnd(0.25), rnd(0.25), rnd(0.25));
-				spawn(level, k % 3 == 0 ? ember(blue) : flame(blue), fx.x(), fx.y(), fx.z(), v.x, v.y, v.z);
-			}
-		});
+		FxPlayer.register("fire.gather", FireClientFx::gather);
+		FxPlayer.register("fire.guard_block", FireClientFx::guardBlock);
 		FxPlayer.register("fire.dagger_swing", FireClientFx::daggerSwing);
 		// Fire Bow (decision 121): the shot, where it stopped, the bow forming and being put away
 		FxPlayer.register("fire.bow_beam", FireClientFx::bowBeam);
@@ -100,6 +106,60 @@ public final class FireClientFx {
 		});
 	}
 
+	// ================================================================== the sprites fire is made of (decision 128)
+
+	/** A licking flame of half width {@code size}: it grows by {@code grow}, rises a little and cools from white-hot. */
+	public static Vfx.Sprite fireSprite(boolean blue, Vec3 at, float size, float grow, int life) {
+		return Vfx.spawn(Vfx.Kind.flame(blue), at, life).size(size, grow).aspect(1.3f).drag(0.9f, 0.01f).color(0xFFFFFF, blue ? COOL_BLUE : COOL)
+				.fade(0.06f, 0.45f).spin(RANDOM.nextFloat() * 6.283f, 0.35f);
+	}
+
+	/** Dark smoke rolling up and spreading; {@code alpha} its thickness. */
+	public static Vfx.Sprite smokeSprite(boolean blue, Vec3 at, float size, int life, float alpha) {
+		return Vfx.spawn(Vfx.Kind.SMOKE, at, life).size(size, 2.8f).drag(0.92f, 0.005f).color(blue ? 0x282A30 : SMOKE_NEW, blue ? 0x585C66 : SMOKE_OLD)
+				.alpha(alpha).fade(0.18f, 0.35f).spin(RANDOM.nextFloat() * 6.283f, (RANDOM.nextFloat() - 0.5f) * 0.08f);
+	}
+
+	/** An ember: a streak of light flying off and slowly falling, cooling to red. */
+	public static Vfx.Sprite emberSprite(boolean blue, Vec3 at, Vec3 vel, int life) {
+		return Vfx.spawn(Vfx.Kind.SPARK, at, life).vel(vel).size(0.028f + RANDOM.nextFloat() * 0.025f, 0.7f).stretch(1.6f).drag(0.93f, -0.006f)
+				.color(blue ? EMBER_NEW_BLUE : EMBER_NEW, blue ? EMBER_OLD_BLUE : EMBER_OLD).fade(0f, 0.4f);
+	}
+
+	/** Soft light of fire's colour. */
+	public static Vfx.Sprite glowSprite(int rgb, Vec3 at, float size, int life, float strength) {
+		return Vfx.spawn(Vfx.Kind.GLOW, at, life).size(size, 1.25f).color(rgb, rgb).alpha(strength).fade(0.05f, 0.25f);
+	}
+
+	/** A dark scorch mark left on the face whose outward normal is {@code normal}. */
+	public static Vfx.Sprite scorchSprite(Vec3 at, Vec3 normal, float size, int life) {
+		return Vfx.spawn(Vfx.Kind.SCORCH, at.add(normal.normalize().scale(0.03)), life).normal(normal).size(size, 1.08f)
+				.color(0xFFFFFF, 0xFFFFFF).alpha(0.82f).fade(0.04f, 0.6f).spin(RANDOM.nextFloat() * 6.283f, 0f);
+	}
+
+	private static int glow(boolean blue) {
+		return blue ? GLOW_BLUE : GLOW;
+	}
+
+	private static int hot(boolean blue) {
+		return blue ? HOT_BLUE : HOT;
+	}
+
+	/** A random unit vector. */
+	private static Vec3 any() {
+		double u = RANDOM.nextDouble() * 2 - 1, a = RANDOM.nextDouble() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+		return new Vec3(s * Math.cos(a), u, s * Math.sin(a));
+	}
+
+	/** The top of the ground under {@code at} (up to {@code depth} blocks down), or null if there is none. */
+	static Vec3 ground(ClientLevel level, Vec3 at, int depth) {
+		for (int d = 0; d <= depth; d++) {
+			BlockPos p = BlockPos.containing(at.x, at.y - d, at.z);
+			if (!level.getBlockState(p).isAir()) return new Vec3(at.x, p.getY() + 1.0, at.z);
+		}
+		return null;
+	}
+
 	// ================================================================== per tick (after AirClientFx reset the budget)
 
 	public static void tick(Minecraft mc) {
@@ -109,17 +169,18 @@ public final class FireClientFx {
 			Vec3 cam = mc.gameRenderer.mainCamera().position();
 			double cull = BendingConfig.local().d("client.fxCullDistance");
 			float q = FxPlayer.quality();
+			boolean run = !mc.isPaused();
 			for (Entity e : level.entitiesForRendering()) {
 				if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 				PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
 				if (pub != null) FireBowVisuals.track(le, pub);
 				if (pub == null || pub.visuals().isEmpty()) continue;
-				benderVisuals(level, le, pub, q, wanted);
+				benderVisuals(level, le, pub, q, wanted, run);
 			}
 		}
 		if (level != null && level.getGameTime() % 20 == 0) {
 			FireBowVisuals.prune(level);
-			com.avatarbending.client.render.DaggerVisuals.prune(level);
+			DaggerVisuals.prune(level);
 		}
 		for (String key : liveLoops) {
 			if (!wanted.contains(key)) ClientSounds.stopLoop(key);
@@ -128,26 +189,32 @@ public final class FireClientFx {
 		liveLoops.addAll(wanted);
 	}
 
-	private static void benderVisuals(ClientLevel level, LivingEntity e, PublicBenderState pub, float q, Set<String> loops) {
+	/** True if {@code e} is the camera in first person (its own flames must not fill the view). */
+	static boolean self(Entity e) {
+		Minecraft mc = Minecraft.getInstance();
+		return e == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
+	}
+
+	private static void benderVisuals(ClientLevel level, LivingEntity e, PublicBenderState pub, float q, Set<String> loops, boolean run) {
 		boolean blue = pub.blueFire();
+		boolean self = self(e);
 		if (pub.visual("fire.flame_stream") != 0) {
-			cone(level, e, blue, 7.5, 1.5, Math.max(2, (int) (6 * q)), 0.55);
+			ConfigTree.Section c = BendingConfig.get().section("abilities.fire.flame_stream");
+			if (run) torrent(e, blue, c.d("range"), c.d("coneRadius"), self, 1f);
 			loop(loops, "stream:" + e.getId(), e, "fire.stream_loop", 1f, 1f);
 		}
 		int inferno = pub.visual("fire.inferno_blast");
 		if (inferno != 0) {
 			boolean huge = inferno == 2;
-			cone(level, e, blue, huge ? 40 : 14, huge ? 10 : 3, Math.max(3, (int) ((huge ? 22 : 12) * q)), huge ? 1.6 : 0.9);
+			// in a beam clash (decision 115) the clash draws the blast instead
+			if (run && !ClashRenderer.inClash(e)) {
+				ConfigTree.Section c = BendingConfig.get().section("abilities.fire.inferno_blast");
+				if (huge) c = c.variant("noon");
+				torrent(e, blue, c.d("range"), c.d("coneRadius"), self, huge ? 1.6f : 1.3f);
+			}
 			loop(loops, "inferno:" + e.getId(), e, "fire.inferno_loop", huge ? 1.4f : 1f, huge ? 0.75f : 1f);
 		}
-		if (pub.visual("fire.flame_guard") != 0) {
-			Vec3 c = e.getEyePosition().add(e.getLookAngle().scale(0.8)).add(0, -0.35, 0);
-			for (int k = 0; k < Math.max(2, (int) (7 * q)); k++) {
-				double a = RANDOM.nextDouble() * Math.PI * 2;
-				Vec3 p = c.add(perp(e.getLookAngle(), a).scale(0.75));
-				spawn(level, flame(blue), p.x, p.y, p.z, rnd(0.02), 0.03, rnd(0.02));
-			}
-		}
+		if (run && pub.visual("fire.flame_guard") != 0) guardFlames(e, blue, self);
 		int bow = pub.visual(FireBowVisuals.ID);
 		if (bow != 0) {
 			// embers drift off the bow; while a new arrow forms, flames spiral into the right palm
@@ -170,22 +237,10 @@ public final class FireClientFx {
 			}
 		}
 		if (pub.visual("fire.fire_daggers") != 0) {
-			for (int side = -1; side <= 1; side += 2) {
-				if (RANDOM.nextFloat() < 0.5f * q) {
-					Vec3 h = hand(e, side);
-					spawn(level, RANDOM.nextFloat() < 0.4f ? ember(blue) : flame(blue), h.x + rnd(0.08), h.y, h.z + rnd(0.08), 0, 0.02, 0);
-				}
-			}
+			if (run && !self) daggerFlames(e, blue);
 			loop(loops, "daggers:" + e.getId(), e, "fire.daggers_loop", 0.6f, 1f);
 		}
-		if (pub.visual("fire.fire_slam") != 0) {
-			Vec3 c = e.position().add(0, e.getBbHeight() + 0.7, 0);
-			for (int k = 0; k < Math.max(2, (int) (8 * q)); k++) {
-				double a = RANDOM.nextDouble() * Math.PI * 2;
-				spawn(level, flame(blue), c.x + Math.cos(a) * 0.6, c.y + rnd(0.3), c.z + Math.sin(a) * 0.6,
-						-Math.sin(a) * 0.1, 0.03, Math.cos(a) * 0.1);
-			}
-		}
+		if (run && pub.visual("fire.fire_slam") != 0) gathering(e, blue);
 		if (pub.visual("lightning.lightning_strike") != 0) {
 			for (int side = -1; side <= 1; side += 2) {
 				Vec3 h = hand(e, side);
@@ -205,22 +260,99 @@ public final class FireClientFx {
 		}
 	}
 
-	/** Flames flowing out of the fists along the aim, spreading into a cone, with embers and some smoke. */
-	private static void cone(ClientLevel level, LivingEntity e, boolean blue, double range, double radius, int n, double speedScale) {
+	/**
+	 * A torrent of fire (Flame Stream, Inferno Blast): every tick flames leave both fists along the aim, spread into the
+	 * cone, and reach its end ({@code range}) as they burn out, growing to fill it ({@code radius}); each starts somewhere
+	 * along its first tick of flight, so the stream is unbroken. Embers fly with it and smoke rolls off its far half.
+	 * {@code weight} makes the flames bigger and the smoke heavier.
+	 */
+	private static void torrent(LivingEntity e, boolean blue, double range, double radius, boolean self, float weight) {
 		Vec3 dir = e.getLookAngle();
+		int life = Mth.clamp((int) Math.round(6 + range * 0.3), 8, 26);
+		double speed = range / life;
+		float endSize = (float) Math.max(0.5, radius * 0.75);
+		int n = Math.min(30, Vfx.count((float) (7 + radius * 1.2) * weight));
 		for (int k = 0; k < n; k++) {
 			Vec3 from = hand(e, k % 2 == 0 ? 1 : -1);
 			double a = RANDOM.nextDouble() * Math.PI * 2;
-			double spread = radius / range * Math.sqrt(RANDOM.nextDouble());
+			double spread = radius / range * Math.sqrt(RANDOM.nextDouble()) * 0.85;
 			Vec3 d = dir.add(perp(dir, a).scale(spread)).normalize();
-			double speed = (0.5 + RANDOM.nextDouble() * 0.4) * speedScale * (range / 8);
-			ParticleOptions type = k % 5 == 0 ? ember(blue) : flame(blue);
-			Vec3 v = d.scale(speed);
-			spawn(level, type, from.x, from.y, from.z, v.x, v.y, v.z);
+			Vec3 v = d.scale(speed * (0.75 + 0.45 * RANDOM.nextDouble()));
+			Vec3 at = from.add(v.scale(RANDOM.nextDouble())).add(dir.scale(self ? 0.8 : 0.05));
+			float s0 = 0.11f + 0.04f * weight;
+			fireSprite(blue, at, s0, endSize / s0 * (0.7f + 0.5f * RANDOM.nextFloat()), life + RANDOM.nextInt(4)).vel(v).drag(0.97f, 0.008f)
+					.alpha(0.95f);
 		}
-		if (RANDOM.nextFloat() < 0.3f) {
-			Vec3 end = e.getEyePosition().add(dir.scale(range * 0.8));
-			spawn(level, ModParticles.SMOKE, end.x + rnd(radius * 0.5), end.y, end.z + rnd(radius * 0.5), 0, 0.03, 0);
+		int embers = Vfx.count((float) (2 + radius * 0.4));
+		for (int k = 0; k < embers; k++) {
+			Vec3 from = hand(e, k % 2 == 0 ? 1 : -1);
+			Vec3 d = dir.add(perp(dir, RANDOM.nextDouble() * Math.PI * 2).scale(radius / range * RANDOM.nextDouble())).normalize();
+			emberSprite(blue, from.add(dir.scale(0.4)), d.scale(speed * (0.6 + 0.6 * RANDOM.nextDouble())).add(0, 0.04, 0), 12 + RANDOM.nextInt(14));
+		}
+		// smoke rolls off the far half and the edges
+		int smokes = Vfx.count((float) (0.6 + radius * 0.25) * weight);
+		for (int k = 0; k < smokes; k++) {
+			double f = 0.5 + 0.5 * RANDOM.nextDouble();
+			Vec3 at = e.getEyePosition().add(dir.scale(range * f)).add(perp(dir, RANDOM.nextDouble() * Math.PI * 2).scale(radius * f * 0.8));
+			smokeSprite(blue, at, (float) (0.25 + radius * 0.35), 26 + RANDOM.nextInt(18), 0.32f + 0.1f * weight).vel(dir.scale(speed * 0.15).add(0, 0.04, 0));
+		}
+	}
+
+	/** Flame Guard: flames licking off the rim of the spinning shield, and embers flung off it. */
+	private static void guardFlames(LivingEntity e, boolean blue, boolean self) {
+		Vec3 look = e.getLookAngle();
+		Vec3 c = e.getEyePosition().add(look.scale(self ? 1.0 : 0.8)).add(0, -0.35, 0);
+		double spin = e.tickCount * 0.42;
+		int n = Vfx.count(6);
+		for (int k = 0; k < n; k++) {
+			double a = spin + k * Math.PI * 2 / n + RANDOM.nextDouble() * 0.5;
+			Vec3 out = perp(look, a);
+			Vec3 tangent = perp(look, a + Math.PI / 2);
+			Vec3 at = c.add(out.scale(0.85 + RANDOM.nextDouble() * 0.12));
+			fireSprite(blue, at, 0.15f + RANDOM.nextFloat() * 0.06f, 1.4f, 6 + RANDOM.nextInt(4))
+					.vel(tangent.scale(0.12).add(out.scale(0.05)).add(look.scale(0.04)).add(0, 0.03, 0));
+		}
+		if (RANDOM.nextFloat() < 0.7f) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			emberSprite(blue, c.add(perp(look, a).scale(0.9)), perp(look, a + Math.PI / 2).scale(0.25).add(perp(look, a).scale(0.12)), 10 + RANDOM.nextInt(8));
+		}
+	}
+
+	/** Fire Daggers: small flames lick up off both blades (where the renderer last drew them) and embers drift off. */
+	private static void daggerFlames(LivingEntity e, boolean blue) {
+		for (int side = 0; side < 2; side++) {
+			double[] blade = DaggerVisuals.points(e.getId(), side == 0);
+			if (blade == null) continue;
+			int n = Vfx.count(2);
+			for (int k = 0; k < n; k++) {
+				double t = RANDOM.nextDouble();
+				Vec3 at = new Vec3(blade[0] + (blade[3] - blade[0]) * t, blade[1] + (blade[4] - blade[1]) * t, blade[2] + (blade[5] - blade[2]) * t);
+				fireSprite(blue, at.add(rnd(0.03), rnd(0.03), rnd(0.03)), 0.06f + 0.05f * (float) (1 - t), 1.3f, 5 + RANDOM.nextInt(4)).vel(rnd(0.01), 0.035, rnd(0.01))
+						.alpha(0.85f);
+			}
+			if (RANDOM.nextFloat() < 0.3f) {
+				emberSprite(blue, new Vec3(blade[3], blade[4], blade[5]), new Vec3(rnd(0.03), 0.05, rnd(0.03)), 10 + RANDOM.nextInt(8));
+			}
+		}
+	}
+
+	/** Fire Slam, while the fireball is held overhead: flames spiral in from all round and lick up off its top. */
+	private static void gathering(LivingEntity e, boolean blue) {
+		Vec3 c = e.position().add(0, e.getBbHeight() + 0.7, 0);
+		int n = Vfx.count(4);
+		for (int k = 0; k < n; k++) {
+			Vec3 out = any();
+			Vec3 swirl = out.cross(new Vec3(0, 1, 0));
+			Vec3 at = c.add(out.scale(1.5 + RANDOM.nextDouble() * 0.6));
+			fireSprite(blue, at, 0.2f, 0.45f, 8).vel(out.scale(-0.17).add(swirl.scale(0.1))).drag(1f, 0f).fade(0.25f, 0.7f);
+		}
+		int licks = Vfx.count(3);
+		for (int k = 0; k < licks; k++) {
+			fireSprite(blue, c.add(rnd(0.35), 0.3 + rnd(0.15), rnd(0.35)), 0.26f, 0.5f, 7 + RANDOM.nextInt(4)).vel(rnd(0.02), 0.08, rnd(0.02));
+		}
+		if (RANDOM.nextFloat() < 0.6f) {
+			Vec3 out = any();
+			emberSprite(blue, c.add(out.scale(1.8)), out.scale(-0.22), 9);
 		}
 	}
 
@@ -253,36 +385,81 @@ public final class FireClientFx {
 					spawn(level, k % 4 == 0 ? ember(blue) : flame(blue), pos.x, pos.y, pos.z, back.x, back.y + 0.02, back.z);
 				}
 			}
-			default -> {
-				double r = p.size() * (p.kind() == FireProjectile.SLAM ? 0.7 : 0.5);
-				for (int k = 0; k < Math.max(2, (int) (6 * q)); k++) {
-					spawn(level, k % 3 == 0 ? ember(blue) : flame(blue), p.getX() + rnd(r), p.getY() + rnd(r), p.getZ() + rnd(r),
-							back.x + rnd(0.03), back.y + rnd(0.03), back.z + rnd(0.03));
-				}
-				if (RANDOM.nextFloat() < 0.35f * q) spawn(level, ModParticles.SMOKE, p.getX(), p.getY(), p.getZ(), back.x, 0.01, back.z);
-			}
+			default -> cometTail(p, blue, v);
 		}
 		if (p.tickCount == 1) ClientSounds.loop("firep:" + p.getId(), p, "fire.projectile_loop", 0.7f, 1f);
 	}
 
-	// ================================================================== bursts from the server
-
-	private static void burst(ClientLevel level, Payloads.Fx fx, float q) {
-		boolean blue = FireModels.isBlue(fx.color());
-		int n = Math.max(4, (int) (16 * q * Math.max(1, fx.scale())));
+	/**
+	 * Fireball and Fire Slam's ball in flight (decision 128): flames shed all along the path it flew this tick, so the
+	 * tail is unbroken, hanging back and burning out; smoke curling off further back; a few embers.
+	 */
+	private static void cometTail(FireProjectile p, boolean blue, Vec3 v) {
+		boolean slam = p.kind() == FireProjectile.SLAM;
+		float r = Math.max(0.25f, p.size() * 0.5f) * (slam ? 1.3f : 1f);
+		Vec3 pos = p.position();
+		int n = Vfx.count(slam ? 8 : 6);
 		for (int k = 0; k < n; k++) {
-			double vx = rnd(0.25) + fx.dx() * 0.05, vy = rnd(0.25) + 0.05, vz = rnd(0.25) + fx.dz() * 0.05;
-			spawn(level, k % 4 == 0 ? ember(blue) : flame(blue), fx.x(), fx.y(), fx.z(), vx, vy, vz);
+			double t = RANDOM.nextDouble();
+			Vec3 at = pos.subtract(v.scale(t)).add(rnd(r * 0.3), rnd(r * 0.3), rnd(r * 0.3));
+			fireSprite(blue, at, r * (0.75f - 0.25f * (float) t), 0.3f, 7 + RANDOM.nextInt(4)).vel(v.scale(0.18).add(rnd(0.02), 0.02, rnd(0.02)))
+					.drag(0.85f, 0.01f);
 		}
-		for (int k = 0; k < Math.max(1, (int) (3 * q)); k++) spawn(level, ModParticles.SMOKE, fx.x(), fx.y(), fx.z(), rnd(0.05), 0.04, rnd(0.05));
+		if (RANDOM.nextFloat() < 0.7f) {
+			smokeSprite(blue, pos.subtract(v.scale(1.2)), r * 0.8f, 24 + RANDOM.nextInt(12), 0.3f).vel(v.scale(0.05).add(0, 0.03, 0)).fade(0.3f, 0.4f);
+		}
+		if (RANDOM.nextFloat() < 0.6f) emberSprite(blue, pos, v.scale(0.2).add(rnd(0.08), 0.06, rnd(0.08)), 10 + RANDOM.nextInt(10));
 	}
 
+	// ================================================================== bursts from the server
+
+	/**
+	 * Fire landing (a fireball's hit, a dagger's hit; scale = size): a flash, a ball of flame thrown off the point,
+	 * embers, smoke, and where it struck a block a scorch mark on that face.
+	 */
+	private static void burst(ClientLevel level, Payloads.Fx fx, float q) {
+		boolean blue = FireModels.isBlue(fx.color());
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		dir = dir.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : dir.normalize();
+		float s = Mth.clamp(fx.scale(), 0.5f, 2.5f);
+		Vfx.spawn(Vfx.Kind.FLARE, c, 5).size(0.7f * s, 1.6f).color(hot(blue), hot(blue)).alpha(0.9f).fade(0f, 0.2f).spin(RANDOM.nextFloat() * 6.283f, 0f);
+		glowSprite(glow(blue), c, 1.3f * s, 9, 0.85f);
+		int n = Vfx.count(9 * s);
+		for (int k = 0; k < n; k++) {
+			Vec3 v = any().scale(0.07 + 0.08 * RANDOM.nextDouble()).scale(s).add(dir.scale(0.06)).add(0, 0.03, 0);
+			fireSprite(blue, c.add(v), 0.17f * s, 1.9f, 8 + RANDOM.nextInt(5)).vel(v).drag(0.84f, 0.012f);
+		}
+		int embers = Vfx.count(9 * s);
+		for (int k = 0; k < embers; k++) {
+			emberSprite(blue, c, any().scale(0.18 + 0.25 * RANDOM.nextDouble()).add(dir.scale(0.12)).add(0, 0.1, 0), 12 + RANDOM.nextInt(14))
+					.drag(0.94f, -0.022f);
+		}
+		int smokes = Vfx.count(2.5f * s);
+		for (int k = 0; k < smokes; k++) {
+			smokeSprite(blue, c.add(rnd(0.2 * s), rnd(0.2 * s), rnd(0.2 * s)), 0.3f * s, 30 + RANDOM.nextInt(14), 0.4f).vel(rnd(0.02), 0.035, rnd(0.02));
+		}
+		// the dir points back the way it came: a solid block just beyond the point means it struck that face
+		Vec3 beyond = c.subtract(dir.scale(0.4));
+		if (!level.getBlockState(BlockPos.containing(beyond.x, beyond.y, beyond.z)).isAir()) scorchSprite(c, dir, 0.55f * s, 160);
+	}
+
+	/** Fire burning out at the end of its range (scale = size): its last flames, smoke drifting on, embers. */
 	private static void fade(ClientLevel level, Payloads.Fx fx, float q) {
 		boolean blue = FireModels.isBlue(fx.color());
-		for (int k = 0; k < Math.max(2, (int) (6 * q * fx.scale())); k++) {
-			spawn(level, k % 2 == 0 ? ModParticles.SMOKE : ember(blue), fx.x() + rnd(fx.scale() * 0.5), fx.y() + rnd(0.3),
-					fx.z() + rnd(fx.scale() * 0.5), fx.dx() * 0.05, 0.03, fx.dz() * 0.05);
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 drift = new Vec3(fx.dx(), fx.dy(), fx.dz()).scale(0.06);
+		float s = Mth.clamp(fx.scale(), 0.4f, 4f);
+		int n = Vfx.count(4 * s);
+		for (int k = 0; k < n; k++) {
+			fireSprite(blue, c.add(rnd(0.3 * s), rnd(0.2 * s), rnd(0.3 * s)), 0.16f * s, 0.4f, 6 + RANDOM.nextInt(4)).vel(drift.add(0, 0.03, 0));
 		}
+		int smokes = Vfx.count(3 * s);
+		for (int k = 0; k < smokes; k++) {
+			smokeSprite(blue, c.add(rnd(0.4 * s), rnd(0.2 * s), rnd(0.4 * s)), 0.28f * s, 30 + RANDOM.nextInt(16), 0.38f).vel(drift.add(rnd(0.02), 0.035, rnd(0.02)));
+		}
+		int embers = Vfx.count(3 * s);
+		for (int k = 0; k < embers; k++) emberSprite(blue, c, drift.add(rnd(0.08), 0.07, rnd(0.08)), 12 + RANDOM.nextInt(12));
 	}
 
 	private static void cut(ClientLevel level, Payloads.Fx fx, float q) {
@@ -293,65 +470,130 @@ public final class FireClientFx {
 		}
 	}
 
+	/**
+	 * Fire Slam's blast (scale = radius): a white flash, a fireball that bursts out and mushrooms up, a ring of fire
+	 * racing over the ground, a scorch mark, smoke climbing after it, a rain of embers, and a shake for those near.
+	 */
 	private static void explosion(ClientLevel level, Payloads.Fx fx, float q) {
 		boolean blue = FireModels.isBlue(fx.color());
-		double r = fx.scale();
+		float r = Math.max(1f, fx.scale());
 		Vec3 c = new Vec3(fx.x(), fx.y() + 0.2, fx.z());
-		FireVisualsRenderer.fireShockwave(c, (float) r * 1.3f, 9f, blue);
-		FireVisualsRenderer.fireball(c, (float) r * 0.9f, 7f, blue);
-		int n = Math.max(12, (int) (60 * q));
+		Vec3 floor = ground(level, c.add(0, 0.5, 0), 3);
+		FireVisualsRenderer.fireball(c.add(0, r * 0.15, 0), r * 0.9f, 9f, blue);
+		FireVisualsRenderer.fireShockwave(floor != null ? floor.add(0, 0.05, 0) : c, r * 1.5f, 11f, blue);
+		Vfx.spawn(Vfx.Kind.FLARE, c.add(0, r * 0.3, 0), 6).size(r * 1.1f, 1.5f).color(hot(blue), hot(blue)).alpha(1f).fade(0f, 0.15f);
+		glowSprite(glow(blue), c.add(0, r * 0.4, 0), r * 1.9f, 14, 0.9f);
+		int n = Vfx.count(30);
 		for (int k = 0; k < n; k++) {
-			double a = RANDOM.nextDouble() * Math.PI * 2, u = RANDOM.nextDouble();
-			double sp = 0.15 + RANDOM.nextDouble() * 0.25 * r / 3;
-			Vec3 v = new Vec3(Math.cos(a) * sp, 0.05 + u * 0.35, Math.sin(a) * sp);
-			spawn(level, k % 5 == 0 ? ember(blue) : flame(blue), c.x, c.y, c.z, v.x, v.y, v.z);
+			Vec3 out = any();
+			if (out.y < -0.2) out = new Vec3(out.x, -out.y * 0.5, out.z);
+			Vec3 v = out.scale(r * (0.1 + 0.08 * RANDOM.nextDouble()));
+			fireSprite(blue, c.add(out.scale(r * 0.2)), r * 0.2f, 2.3f, 13 + RANDOM.nextInt(8)).vel(v).drag(0.8f, 0.018f);
 		}
-		for (int k = 0; k < Math.max(4, (int) (14 * q)); k++) {
-			spawn(level, ModParticles.SMOKE, c.x + rnd(r * 0.6), c.y + RANDOM.nextDouble() * r * 0.5, c.z + rnd(r * 0.6), rnd(0.04), 0.06, rnd(0.04));
+		// over the ground: flames race outwards with the ring
+		if (floor != null) {
+			int ring = Vfx.count(22);
+			for (int k = 0; k < ring; k++) {
+				double a = k * Math.PI * 2 / ring + RANDOM.nextDouble() * 0.2;
+				Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
+				fireSprite(blue, floor.add(out.scale(r * 0.3)).add(0, 0.3, 0), r * 0.13f, 2.2f, 9 + RANDOM.nextInt(4)).vel(out.scale(r * 0.16)).drag(0.82f, 0.004f);
+			}
+			scorchSprite(floor, new Vec3(0, 1, 0), r * 1.05f, 240);
+		}
+		int smokes = Vfx.count(12);
+		for (int k = 0; k < smokes; k++) {
+			Vec3 at = c.add(rnd(r * 0.6), r * (0.2 + 0.5 * RANDOM.nextDouble()), rnd(r * 0.6));
+			smokeSprite(blue, at, r * 0.32f, 45 + RANDOM.nextInt(25), 0.5f).vel(rnd(0.03), 0.05 + RANDOM.nextDouble() * 0.04, rnd(0.03)).fade(0.3f, 0.45f);
+		}
+		int embers = Vfx.count(30);
+		for (int k = 0; k < embers; k++) {
+			Vec3 out = any();
+			emberSprite(blue, c.add(0, r * 0.2, 0), new Vec3(out.x, Math.abs(out.y) + 0.4, out.z).scale(0.25 + 0.3 * RANDOM.nextDouble()), 18 + RANDOM.nextInt(18))
+					.drag(0.95f, -0.03f);
+		}
+		Cinema.localShake(c, Math.min(1.2f, 0.25f + r * 0.08f), 10);
+	}
+
+	/** Fire Slam's gathering begins: a ring of flames rushes in towards the overhead ball. */
+	private static void gather(ClientLevel level, Payloads.Fx fx, float q) {
+		boolean blue = FireModels.isBlue(fx.color());
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		int n = Vfx.count(16);
+		for (int k = 0; k < n; k++) {
+			double a = k * Math.PI * 2 / n;
+			Vec3 out = new Vec3(Math.cos(a), (RANDOM.nextDouble() - 0.5) * 0.6, Math.sin(a));
+			fireSprite(blue, c.add(out.scale(2.0)), 0.24f, 0.4f, 10).vel(out.scale(-0.19)).drag(1f, 0f).fade(0.15f, 0.7f);
+		}
+		glowSprite(glow(blue), c, 1.4f, 12, 0.6f).fade(0.5f, 0.6f);
+	}
+
+	/** Flame Guard turned something aside: a flash on the shield, flame and sparks splashing off it, a ring of heat. */
+	private static void guardBlock(ClientLevel level, Payloads.Fx fx, float q) {
+		boolean blue = FireModels.isBlue(fx.color());
+		Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		dir = dir.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : dir.normalize();
+		Vfx.spawn(Vfx.Kind.FLARE, c, 5).size(0.8f, 1.5f).color(hot(blue), hot(blue)).alpha(0.95f).fade(0f, 0.2f);
+		Vfx.spawn(Vfx.Kind.RING_LIGHT, c, 8).normal(dir).size(0.3f, 4.5f).color(glow(blue), glow(blue)).alpha(0.8f).fade(0f, 0.3f);
+		int n = Vfx.count(8);
+		for (int k = 0; k < n; k++) {
+			Vec3 v = dir.scale(0.12).add(any().scale(0.12));
+			fireSprite(blue, c, 0.16f, 1.6f, 7 + RANDOM.nextInt(4)).vel(v).drag(0.85f, 0.01f);
+		}
+		int sparks = Vfx.count(12);
+		for (int k = 0; k < sparks; k++) {
+			emberSprite(blue, c, dir.scale(0.2 + 0.2 * RANDOM.nextDouble()).add(any().scale(0.22)), 8 + RANDOM.nextInt(8)).drag(0.9f, -0.02f);
 		}
 	}
 
 	/**
 	 * A Fire Daggers strike (decision 125; the scale is the strike: 0 lead stab, 1 lunge, 2 plunge, 3 the finisher's
-	 * double thrust, 4 its rip): fire thrown along the blade's path. Stabs shoot a short spear of flame and sparks
-	 * straight ahead, the plunge a streak from above down into the target, the rip two fans tearing out to the sides.
+	 * double thrust, 4 its rip). Decision 128: fire is thrown along the blade's path as a slash of flame with a streak of
+	 * light at its edge and sparks: stabs drive a spear of flame straight ahead, the plunge comes down from above into the
+	 * target, the finisher drives two spears, the rip tears two fans of fire out to the sides.
 	 */
 	private static void daggerSwing(ClientLevel level, Payloads.Fx fx, float q) {
 		boolean blue = FireModels.isBlue(fx.color());
 		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
+		dir = dir.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : dir.normalize();
 		Vec3 at = new Vec3(fx.x(), fx.y(), fx.z());
 		int index = Math.round(fx.scale());
-		// the particle count follows the quality setting; the reach of the streak does not
-		int count = Math.max(5, (int) (14 * q));
 		if (index == 4) {
 			for (int side = -1; side <= 1; side += 2) {
-				for (int k = 0; k < count; k++) {
-					double t = k / (double) (count - 1);
+				int n = Vfx.count(9);
+				for (int k = 0; k < n; k++) {
+					double t = k / (double) Math.max(1, n - 1);
 					Vec3 out = rotateY(dir, side * (0.25 + 1.15 * t));
-					Vec3 p = at.add(out.scale(1.3));
-					spawn(level, k % 3 == 0 ? spark(blue) : flame(blue), p.x, p.y + rnd(0.1), p.z, out.x * 0.22, 0.03, out.z * 0.22);
+					Vec3 p = at.add(out.scale(1.0 + 0.4 * t));
+					fireSprite(blue, p, 0.16f, 1.6f, 7 + RANDOM.nextInt(4)).vel(out.scale(0.2).add(0, 0.02, 0)).drag(0.82f, 0.01f);
+					emberSprite(blue, p, out.scale(0.35 + 0.2 * RANDOM.nextDouble()).add(0, 0.05, 0), 8 + RANDOM.nextInt(6));
 				}
 			}
+			glowSprite(glow(blue), at.add(dir.scale(0.8)), 1.4f, 8, 0.7f);
 			return;
 		}
 		double reach = index == 0 ? 1.7 : index == 2 ? 1.5 : 2.4;
-		for (int k = 0; k < count; k++) {
-			double t = k / (double) (count - 1);
-			Vec3 p = at.add(dir.scale(t * reach));
-			// the plunge comes down from over the head
-			if (index == 2) p = p.add(0, (1 - t) * 1.2, 0);
-			double speed = 0.12 + 0.2 * t;
-			spawn(level, k % 3 == 0 ? ember(blue) : k % 3 == 1 ? spark(blue) : flame(blue), p.x + rnd(0.05), p.y + rnd(0.05), p.z + rnd(0.05),
-					dir.x * speed, dir.y * speed - (index == 2 ? 0.1 : 0), dir.z * speed);
-		}
+		spear(blue, index == 2 ? at.add(0, 1.2, 0) : at, index == 2 ? at.add(dir.scale(reach)).subtract(at.add(0, 1.2, 0)).normalize() : dir, reach);
 		if (index == 3) {
 			// both blades: a second spear beside the first
 			Vec3 side = rotateY(dir, Math.PI / 2).scale(0.35);
-			for (int k = 0; k < count; k++) {
-				double t = k / (double) (count - 1);
-				Vec3 p = at.add(dir.scale(t * reach)).add(side.scale(k % 2 == 0 ? 1 : -1));
-				spawn(level, k % 2 == 0 ? spark(blue) : flame(blue), p.x, p.y, p.z, dir.x * 0.3, dir.y * 0.3, dir.z * 0.3);
-			}
+			spear(blue, at.add(side), dir, reach);
+		}
+	}
+
+	/** One thrust of flame along {@code dir} for {@code reach} blocks: flames racing out, a streak of light, sparks. */
+	private static void spear(boolean blue, Vec3 from, Vec3 dir, double reach) {
+		int n = Vfx.count(8);
+		for (int k = 0; k < n; k++) {
+			double t = k / (double) Math.max(1, n - 1);
+			Vec3 p = from.add(dir.scale(t * reach));
+			fireSprite(blue, p, 0.1f + 0.08f * (float) t, 1.7f, 6 + RANDOM.nextInt(4)).vel(dir.scale(0.12 + 0.2 * t).add(0, 0.015, 0)).drag(0.8f, 0.01f);
+		}
+		Vfx.spawn(Vfx.Kind.SPARK, from.add(dir.scale(reach * 0.6)), 5).vel(dir.scale(0.6)).size(0.07f, 0.4f).stretch(reach > 2 ? 3.2f : 2.4f)
+				.color(hot(blue), glow(blue)).alpha(1f).drag(0.6f, 0f).fade(0f, 0.2f);
+		int sparks = Vfx.count(6);
+		for (int k = 0; k < sparks; k++) {
+			emberSprite(blue, from.add(dir.scale(reach * RANDOM.nextDouble())), dir.scale(0.3 + 0.25 * RANDOM.nextDouble()).add(any().scale(0.08)), 7 + RANDOM.nextInt(6));
 		}
 	}
 
@@ -432,7 +674,7 @@ public final class FireClientFx {
 	}
 
 	/** A unit vector perpendicular to {@code dir}, at angle {@code a} around it. */
-	private static Vec3 perp(Vec3 dir, double a) {
+	static Vec3 perp(Vec3 dir, double a) {
 		Vec3 side = dir.cross(new Vec3(0, 1, 0));
 		if (side.lengthSqr() < 1e-4) side = new Vec3(1, 0, 0);
 		side = side.normalize();

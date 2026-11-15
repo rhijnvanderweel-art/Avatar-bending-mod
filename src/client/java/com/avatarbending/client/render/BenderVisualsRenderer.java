@@ -65,6 +65,7 @@ public final class BenderVisualsRenderer {
 			AvatarMovesRenderer.clear();
 			GroundCracks.clear();
 			FireBowVisuals.clear();
+			Vfx.clear();
 			DaggerVisuals.clear();
 			GliderVisuals.clear();
 			KoizillaVisuals.clear();
@@ -112,6 +113,8 @@ public final class BenderVisualsRenderer {
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);
 		ClashRenderer.render(pose, collector, cam, pt, level);
+		// decision 128: the soft sprites fire, air and clashes are made of
+		Vfx.render(pose, collector, cam, pt);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

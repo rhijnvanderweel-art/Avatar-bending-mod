@@ -29,6 +29,7 @@ import sanctuary_textures  # noqa: E402
 import oasis_textures  # noqa: E402
 import spirit_wilds_textures  # noqa: E402
 import koizilla_water_textures  # noqa: E402
+import vfx_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -586,6 +587,10 @@ def particle_ice_shard(frame: int) -> Image.Image:
 PARTICLES = {"air_puff": (particle_air_puff, 6), "wind_streak": (particle_wind_streak, 4), "air_ring": (particle_air_ring, 5),
              "flame": (particle_flame, 6), "ember": (particle_ember, 4), "smoke": (particle_smoke, 6),
              "spark": (particle_spark, 3), "water_drop": (particle_water_drop, 4), "ice_shard": (particle_ice_shard, 3)}
+# decision 128: the fire and air particles (and the smoke the dust, spray and steam share) are smooth sprites now, drawn
+# by vfx_textures.py; the frame counts stay the same
+for _name, _fn in vfx_textures.PARTICLE_SPRITES.items():
+    PARTICLES[_name] = (_fn, PARTICLES[_name][1])
 
 PARTICLE_ALIASES = {"flame_blue": "flame", "ember_blue": "ember", "spark_blue": "spark", "dust": "smoke", "spray": "smoke",
                     "steam": "smoke", "blood_mote": "ember"}
@@ -981,6 +986,7 @@ def main() -> None:
     oasis_textures.generate(TEX, register)
     spirit_wilds_textures.generate(TEX, register)
     koizilla_water_textures.generate(TEX, register)
+    vfx_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"

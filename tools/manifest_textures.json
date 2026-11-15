@@ -620,6 +620,86 @@
   "description": "32x32 Tui koi texture (box model in SpiritFishRenderer)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/crescent.png",
+  "category": "Effects",
+  "description": "256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band.png",
+  "category": "Effects",
+  "description": "128x128 curtain of flame tiling left to right, orange fire; smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band_blue.png",
+  "category": "Effects",
+  "description": "128x128 curtain of flame tiling left to right, blue fire; smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/flame.png",
+  "category": "Effects",
+  "description": "512x256 flipbook: 8 frames of a licking flame, orange fire; smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/flame_blue.png",
+  "category": "Effects",
+  "description": "512x256 flipbook: 8 frames of a licking flame, blue fire; smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/flare.png",
+  "category": "Effects",
+  "description": "128x128 star flare of a flash (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/glow.png",
+  "category": "Effects",
+  "description": "128x128 soft round light (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/rim.png",
+  "category": "Effects",
+  "description": "256x256 edge of a ball of air, the silhouette of a sphere (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/ring.png",
+  "category": "Effects",
+  "description": "256x256 shock ring (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/scorch.png",
+  "category": "Effects",
+  "description": "128x128 scorch mark (drawn darkening the ground); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/smoke.png",
+  "category": "Effects",
+  "description": "512x256: 8 smoke puffs (white, tinted in code); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/spark.png",
+  "category": "Effects",
+  "description": "64x32 spark with a tail, stretched along its flight (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/streak.png",
+  "category": "Effects",
+  "description": "256x32 wind streak, head to the right (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/swirl.png",
+  "category": "Effects",
+  "description": "256x256 whirl of air (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/wind_band.png",
+  "category": "Effects",
+  "description": "256x64 band of wind streaks tiling left to right (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/wisp.png",
+  "category": "Effects",
+  "description": "512x256: 8 curls of wind (white); smooth effect texture, decision 128"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",
   "category": "Effects",
   "description": "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)"

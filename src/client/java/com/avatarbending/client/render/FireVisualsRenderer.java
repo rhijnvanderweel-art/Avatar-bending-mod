@@ -11,19 +11,29 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.fx.FireClientFx;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 import com.avatarbending.client.render.WindModels.WindModel;
 
 /**
- * Fire and lightning drawn in world space (so they also show in first person): the flowing cones of Flame Stream and
- * Inferno Blast (enormous at noon), the Flame Guard disc, the fireball gathered for Fire Slam, the arcs around the
- * fingers while Lightning Strike charges, and short-lived shapes started by server bursts: explosion fireballs and
- * rings, the wall of fire of a blast wave, and the lightning bolts themselves (jagged, forked, flickering).
+ * Fire and lightning drawn in world space (so they also show in first person): the white-hot jets at the fists of
+ * Flame Stream and Inferno Blast (enormous at noon), the Flame Guard shield, the fireball gathered for Fire Slam, the
+ * arcs around the fingers while Lightning Strike charges, and short-lived shapes started by server bursts: explosion
+ * fireballs and rings of fire, the wall of fire of a blast wave, and the lightning bolts themselves (jagged, forked,
+ * flickering).
+ *
+ * <p>Decision 128 replaced the boxes of flame texture with soft shapes ({@link Vfx}): the streams themselves are
+ * torrents of flame sprites spawned by FireClientFx, and this class adds what has to follow the bender every frame
+ * (the jet's white-hot root, the glow along the cone, the shield, the held fireball). A fireball is a churning cluster
+ * of flipbook flames round a white heart in a halo of light; a ring of fire is a curtain of flame (a band of the flame
+ * texture standing on the ground) racing outwards over a flat ring of light. Lightning keeps its drawing.
  */
 public final class FireVisualsRenderer {
 	private static final int SHOCK = 0;
@@ -54,7 +64,7 @@ public final class FireVisualsRenderer {
 	}
 
 	public static void fireball(Vec3 pos, float radius, float life, boolean blue) {
-		add(new Transient(BALL, pos, pos, radius, life, now(), 0, 0, blue));
+		add(new Transient(BALL, pos, pos, radius, life, now(), (int) (pos.x * 31 + pos.z * 17 + now()), 0, blue));
 	}
 
 	public static void bolt(Vec3 from, Vec3 to, int seed, int color, float life) {
@@ -75,19 +85,29 @@ public final class FireVisualsRenderer {
 		TRANSIENTS.clear();
 	}
 
+	private static int glow(boolean blue) {
+		return blue ? FireClientFx.GLOW_BLUE : FireClientFx.GLOW;
+	}
+
+	private static int hot(boolean blue) {
+		return blue ? FireClientFx.HOT_BLUE : FireClientFx.HOT;
+	}
+
 	// ------------------------------------------------------------------ per bender
 
 	static void bender(PoseStack pose, SubmitNodeCollector c, LivingEntity e, PublicBenderState pub, Vec3 cam, float pt, boolean self) {
 		boolean blue = pub.blueFire();
 		float age = e.tickCount + pt;
-		if (pub.visual("fire.flame_stream") != 0) cone(pose, c, e, cam, pt, age, blue, self, 7.5, 1.5, 0.75, 0.42f, 1.0);
+		if (pub.visual("fire.flame_stream") != 0) {
+			ConfigTree.Section s = BendingConfig.get().section("abilities.fire.flame_stream");
+			jet(pose, c, e, cam, pt, age, blue, self, s.d("range"), s.d("coneRadius"), 1f);
+		}
 		// in a beam clash (decision 115) the clash draws the blast instead
 		int inferno = ClashRenderer.inClash(e) ? 0 : pub.visual("fire.inferno_blast");
-		if (inferno == 1) cone(pose, c, e, cam, pt, age, blue, self, 14, 3, 1.15, 0.6f, 1.0);
-		if (inferno == 2) {
-			// noon (decision 115): a narrow jet that flares out into the enormous blast, sized like the server's
-			var noon = BendingConfig.get().section("abilities.fire.inferno_blast").variant("noon");
-			cone(pose, c, e, cam, pt, age, blue, self, noon.d("range"), noon.d("coneRadius"), 2.0, 0.9f, noon.d("flare"));
+		if (inferno != 0) {
+			ConfigTree.Section s = BendingConfig.get().section("abilities.fire.inferno_blast");
+			if (inferno == 2) s = s.variant("noon");
+			jet(pose, c, e, cam, pt, age, blue, self, s.d("range"), s.d("coneRadius"), inferno == 2 ? 2.2f : 1.5f);
 		}
 		if (pub.visual("fire.flame_guard") != 0) guard(pose, c, e, cam, pt, age, blue, self);
 		if (pub.visual("fire.fire_slam") != 0) gathered(pose, c, e, cam, pt, age, blue);
@@ -95,97 +115,112 @@ public final class FireVisualsRenderer {
 	}
 
 	/**
-	 * Ball-shaped flames pouring out of the fists, growing along the aim into a cone and fading at its end. The width
-	 * grows as {@code f^flare}; where it is wide, a ring of extra balls around the axis fills the flared blast.
+	 * What follows the fists of a stream every frame (the flames themselves are sprites from FireClientFx): from each
+	 * fist a white-hot root of flame streaming along the aim, a bright glow at the fists, and soft light all down the
+	 * cone. {@code weight} is how big the fire is (Inferno Blast more than Flame Stream).
 	 */
-	private static void cone(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue, boolean self,
-			double range, double radius, double spacing, float speed, double flare) {
+	private static void jet(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue, boolean self,
+			double range, double radius, float weight) {
 		Vec3 eye = e.getEyePosition(pt);
 		Vec3 dir = e.getViewVector(pt);
 		double yaw = Math.toRadians(e.getViewYRot(pt));
 		Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
-		double flow = (age * speed / spacing) % 1.0;
-		int count = (int) Math.ceil(range / spacing);
-		int glow = FireModels.glowColor(blue);
-		for (int k = 0; k < count; k++) {
-			double d = (k + flow) * spacing;
-			if (d > range || (self && d < 1.4)) continue;
-			double f = d / range;
-			double merge = Math.min(1.0, d / 2.5); // the two fists' flames merge after a couple of blocks
-			Vec3 fist = right.scale(0.3 * (k % 2 == 0 ? 1 : -1) * (1 - merge));
-			Vec3 p = eye.add(dir.scale(d)).add(fist).add(0, -0.3 * (1 - f), 0).subtract(cam);
-			double r = 0.22 + radius * Math.pow(f, flare);
-			float size = (float) (r * 2.0 * 0.85);
-			if (flare > 1 && r > 3) ring(pose, c, p, dir, r, age, k, blue, f, self);
-			int alpha = (int) (235 * (1 - f * f * 0.75) * (self ? 0.75 : 1));
-			EntityRenderState st = state(age + k * 7);
-			pose.pushPose();
-			pose.translate(p.x, p.y, p.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(k * 47f + age * 9f));
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(k * 23f));
-			pose.scale(size, size, size);
-			FireModels.fire(c, WindModels.ball(), st, pose, blue, alpha << 24 | 0xFFFFFF);
-			if (k % 2 == 0) {
-				pose.scale(1.3f, 1.3f, 1.3f);
-				FireModels.glow(c, WindModels.ball(), st, pose, blue ? FireModels.FIRE_BLUE : FireModels.FIRE, glow, 0.45f * (float) (1 - f));
+		Vfx.Quads band = new Vfx.Quads();
+		Vfx.Quads light = new Vfx.Quads();
+		double rootLen = Math.min(range * 0.45, 1.6 + 0.9 * weight);
+		float flow = age * 0.21f;
+		for (int side = -1; side <= 1; side += 2) {
+			Vec3 fist = eye.add(dir.scale(self ? 0.75 : 0.5)).add(right.scale(0.3 * side)).add(0, -0.35, 0).subtract(cam);
+			Vec3 to = fist.add(dir.scale(rootLen)).add(right.scale(-0.3 * side * 0.8));
+			int steps = 4;
+			for (int i = 0; i < steps; i++) {
+				float f0 = i / (float) steps, f1 = (i + 1) / (float) steps;
+				Vec3 a = fist.add(to.subtract(fist).scale(f0)), b = fist.add(to.subtract(fist).scale(f1));
+				float w0 = (0.1f + 0.28f * f0) * weight, w1 = (0.1f + 0.28f * f1) * weight;
+				int ca = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f0)), cb = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f1));
+				// v along the jet, scrolling out: the curtain's tongues lick forward
+				band.strip(a, b, w0, w1, 0f, 1f, 1f - f0 * 0.9f + flow, 1f - f1 * 0.9f + flow, ca, cb);
 			}
-			pose.popPose();
+			light.billboard((float) fist.x, (float) fist.y, (float) fist.z, 0.32f * weight, 0.32f * weight, 0f, Vfx.light(hot(blue), self ? 0.55f : 0.9f));
 		}
+		// light down the cone, wider as it goes
+		int n = 6;
+		for (int k = 1; k <= n; k++) {
+			double f = k / (double) n;
+			Vec3 p = eye.add(dir.scale(range * f * 0.92)).add(0, -0.3 * (1 - f), 0).subtract(cam);
+			float r = (float) (0.4 + radius * 1.05 * f);
+			float flicker = 0.85f + 0.15f * Mth.sin(age * 1.3f + k * 2.1f);
+			light.billboard((float) p.x, (float) p.y, (float) p.z, r, r, 0f, Vfx.light(glow(blue), 0.3f * flicker * (float) (1 - f * 0.55)));
+		}
+		band.submit(c, pose, blue ? Vfx.FIRE_BAND_BLUE : Vfx.FIRE_BAND, 2);
+		light.submit(c, pose, Vfx.GLOW, 3);
 	}
 
-	/** Six flame balls around the blast's axis at one slice of a flared cone, spinning along it. */
-	private static void ring(PoseStack pose, SubmitNodeCollector c, Vec3 center, Vec3 dir, double r, float age, int k, boolean blue,
-			double f, boolean self) {
-		Vec3 side = Math.abs(dir.y) > 0.95 ? new Vec3(1, 0, 0) : dir.cross(new Vec3(0, 1, 0)).normalize();
-		Vec3 up = side.cross(dir).normalize();
-		float size = (float) (r * 0.9);
-		int alpha = (int) (200 * (1 - f * f * 0.7) * (self ? 0.7 : 1));
-		for (int n = 0; n < 6; n++) {
-			double a = n * Math.PI / 3 + k * 0.6 + age * 0.05;
-			Vec3 p = center.add(side.scale(Math.cos(a) * r * 0.55)).add(up.scale(Math.sin(a) * r * 0.55));
-			EntityRenderState st = state(age + k * 7 + n * 13);
-			pose.pushPose();
-			pose.translate(p.x, p.y, p.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(k * 31f + n * 60f + age * 7f));
-			pose.scale(size, size, size);
-			FireModels.fire(c, WindModels.ball(), st, pose, blue, alpha << 24 | 0xFFFFFF);
-			pose.popPose();
-		}
-	}
-
-	/** A spinning ring of fire with a translucent disc in front of the chest, facing the aim. */
+	/**
+	 * Flame Guard (decision 128): a whirling shield of fire across the aim: two whirls of flame light spinning opposite
+	 * ways, a bright rim, flames licking up all round it, and a hot heart. Fainter for its own bender in first person, so
+	 * the view stays clear.
+	 */
 	private static void guard(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue, boolean self) {
-		Vec3 p = e.getEyePosition(pt).add(e.getViewVector(pt).scale(self ? 1.0 : 0.75)).add(0, -0.35, 0).subtract(cam);
-		EntityRenderState st = state(age);
-		pose.pushPose();
-		pose.translate(p.x, p.y, p.z);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(-e.getViewYRot(pt)));
-		WindModels.rotate(pose, Axis.XP.rotationDegrees(e.getViewXRot(pt)));
-		pose.pushPose();
-		WindModels.rotate(pose, Axis.XP.rotationDegrees(90f));
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 24f));
-		pose.scale(1.8f, 1.6f, 1.8f);
-		FireModels.fire(c, WindModels.ring(), st, pose, blue, 0xF0FFFFFF);
-		FireModels.glow(c, WindModels.ring(), st, pose, blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(blue), 0.6f);
-		pose.popPose();
-		pose.scale(1.5f, 1.5f, 0.22f);
-		FireModels.fire(c, WindModels.ball(), st, pose, blue, (self ? 0x60 : 0xA0) << 24 | 0xFFFFFF);
-		pose.popPose();
+		Vec3 look = e.getViewVector(pt);
+		Vec3 p = e.getEyePosition(pt).add(look.scale(self ? 1.0 : 0.75)).add(0, -0.35, 0).subtract(cam);
+		float k = self ? 0.5f : 1f;
+		float x = (float) p.x, y = (float) p.y, z = (float) p.z;
+		float nx = (float) look.x, ny = (float) look.y, nz = (float) look.z;
+		Vfx.Quads whirl = new Vfx.Quads();
+		whirl.flat(x, y, z, nx, ny, nz, 1.05f, age * 0.42f, Vfx.light(glow(blue), 0.75f * k));
+		whirl.flat(x, y, z, nx, ny, nz, 0.7f, -age * 0.6f, Vfx.light(hot(blue), 0.5f * k));
+		whirl.submit(c, pose, Vfx.SWIRL, 2);
+		Vfx.Quads rim = new Vfx.Quads();
+		rim.flat(x, y, z, nx, ny, nz, 1.12f, age * 0.2f, Vfx.light(glow(blue), 0.85f * k));
+		rim.submit(c, pose, Vfx.RING, 3);
+		Vfx.Quads flames = new Vfx.Quads();
+		Vec3 side = look.cross(new Vec3(0, 1, 0));
+		if (side.lengthSqr() < 1e-4) side = new Vec3(1, 0, 0);
+		side = side.normalize();
+		Vec3 up = side.cross(look).normalize();
+		int n = 12;
+		for (int i = 0; i < n; i++) {
+			double a = i * Math.PI * 2 / n + age * 0.42;
+			Vec3 q = p.add(side.scale(Math.cos(a) * 0.95)).add(up.scale(Math.sin(a) * 0.95));
+			int frame = (int) (age * 0.6f + i * 3) & 7;
+			flames.billboard((float) q.x, (float) q.y + 0.08f, (float) q.z, 0.2f, 0.27f, 0f, frame, 4, 2, Vfx.matter(0xFFFFFF, 0.9f * k));
+		}
+		flames.submit(c, pose, blue ? Vfx.FLAME_BLUE : Vfx.FLAME, 2);
+		Vfx.Quads heart = new Vfx.Quads();
+		heart.billboard(x, y, z, 0.55f, 0.55f, 0f, Vfx.light(hot(blue), 0.6f * k));
+		heart.submit(c, pose, Vfx.GLOW, 3);
 	}
 
-	/** The fireball held overhead between the gather and slam frames of Fire Slam. */
+	/** The fireball held overhead between the gather and slam frames of Fire Slam: churning flames round a white heart. */
 	private static void gathered(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue) {
 		Vec3 at = e.getPosition(pt).add(0, e.getBbHeight() + 0.7, 0).subtract(cam);
-		EntityRenderState st = state(age);
 		float pulse = 1.1f + 0.08f * (float) Math.sin(age * 0.9f);
-		pose.pushPose();
-		pose.translate(at.x, at.y, at.z);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 15f));
-		pose.scale(pulse, pulse, pulse);
-		FireModels.fire(c, WindModels.ball(), st, pose, blue, 0xF5FFFFFF);
-		pose.scale(1.4f, 1.4f, 1.4f);
-		FireModels.glow(c, WindModels.ball(), st, pose, blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(blue), 0.7f);
-		pose.popPose();
+		fireCluster(c, pose, at, 0.75f * pulse, age, e.getId(), blue, 1f);
+	}
+
+	/**
+	 * A ball of fire of radius {@code r} at {@code at} (camera-relative): flipbook flames churning round a white-hot heart,
+	 * in a halo of fire's light. {@code strength} fades it.
+	 */
+	static void fireCluster(SubmitNodeCollector c, PoseStack pose, Vec3 at, float r, float age, int seed, boolean blue, float strength) {
+		RandomSource rnd = RandomSource.create(seed * 7919L);
+		Vfx.Quads flames = new Vfx.Quads();
+		int n = 9;
+		for (int k = 0; k < n; k++) {
+			double u = rnd.nextDouble() * 2 - 1, a = rnd.nextDouble() * Math.PI * 2 + age * (0.05 + 0.04 * k % 3), s = Math.sqrt(1 - u * u);
+			float off = r * 0.42f;
+			float x = (float) (at.x + s * Math.cos(a) * off), y = (float) (at.y + u * off * 0.8), z = (float) (at.z + s * Math.sin(a) * off);
+			int frame = (int) (age * 0.55f + k * 5) & 7;
+			float size = r * (0.62f + 0.18f * rnd.nextFloat());
+			flames.billboard(x, y, z, size, size * 1.15f, (rnd.nextFloat() - 0.5f) * 0.9f, frame, 4, 2, Vfx.matter(0xFFFFFF, 0.92f * strength));
+		}
+		flames.submit(c, pose, blue ? Vfx.FLAME_BLUE : Vfx.FLAME, 2);
+		Vfx.Quads light = new Vfx.Quads();
+		float x = (float) at.x, y = (float) at.y, z = (float) at.z;
+		light.billboard(x, y, z, r * 0.75f, r * 0.75f, 0f, Vfx.light(hot(blue), 0.9f * strength));
+		light.billboard(x, y, z, r * 2.1f, r * 2.1f, 0f, Vfx.light(glow(blue), 0.55f * strength));
+		light.submit(c, pose, Vfx.GLOW, 3);
 	}
 
 	/** Small arcs jumping around both hands while lightning charges (new shape every two ticks). */
@@ -233,54 +268,74 @@ public final class FireVisualsRenderer {
 		}
 	}
 
+	/** A ring of fire racing out over the ground: a curtain of flame on a flat ring of light, lower as it spreads. */
 	private static void shock(PoseStack pose, SubmitNodeCollector c, Transient t, float f, float age, Vec3 cam) {
 		float ease = 1f - (1f - f) * (1f - f);
 		Vec3 rel = t.a.subtract(cam);
-		EntityRenderState st = state(age);
-		pose.pushPose();
-		pose.translate(rel.x, rel.y, rel.z);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 7f));
-		float s = (0.5f + ease * (t.size - 0.5f)) / 0.5f;
-		pose.scale(s, 1.4f + (1f - f) * 2f, s);
-		FireModels.fire(c, WindModels.ring(), st, pose, t.blue, (int) ((1f - f * f) * 230) << 24 | 0xFFFFFF);
-		FireModels.glow(c, WindModels.ring(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.6f * (1f - f));
-		pose.popPose();
+		float r = 0.5f + ease * (t.size - 0.5f);
+		float fade = 1f - f * f;
+		curtain(c, pose, rel, r, (0.5f + 0.12f * t.size) * (1f - 0.7f * f), age, t.blue, fade, 0.15f);
+		Vfx.Quads ring = new Vfx.Quads();
+		ring.flat((float) rel.x, (float) rel.y + 0.05f, (float) rel.z, 0f, 1f, 0f, r * 1.12f, age * 0.03f, Vfx.light(glow(t.blue), 0.85f * fade));
+		ring.submit(c, pose, Vfx.RING, 3);
 	}
 
-	/** The blast wave's front: a tall ring of fire growing at a steady pace, a second lower ring just behind it. */
+	/** The blast wave's front (Phoenix Dive): a tall curtain of fire growing at a steady pace, a lower one just behind. */
 	private static void wall(PoseStack pose, SubmitNodeCollector c, Transient t, float f, float age, Vec3 cam) {
 		Vec3 rel = t.a.subtract(cam);
-		EntityRenderState st = state(age);
 		// it burns out over the last third of its run
 		float fade = f < 0.66f ? 1f : 1f - (f - 0.66f) / 0.34f;
 		for (int k = 0; k < 2; k++) {
 			float r = Math.max(1f, t.size * f - k * 5f);
-			float s = r / 0.5f;
-			pose.pushPose();
-			pose.translate(rel.x, rel.y + 1.5f, rel.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(age * (k == 0 ? 5f : -4f)));
-			pose.scale(s, (k == 0 ? 20f : 11f) * (0.6f + 0.4f * fade), s);
-			FireModels.fire(c, WindModels.ring(), st, pose, t.blue, (int) (fade * (k == 0 ? 225 : 170)) << 24 | 0xFFFFFF);
-			FireModels.glow(c, WindModels.ring(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.7f * fade);
-			pose.popPose();
+			curtain(c, pose, rel, r, (k == 0 ? 14f : 8f) * (0.6f + 0.4f * fade), age + k * 37f, t.blue, fade * (k == 0 ? 1f : 0.8f), 0.6f);
 		}
+		Vfx.Quads ring = new Vfx.Quads();
+		ring.flat((float) rel.x, (float) rel.y + 0.1f, (float) rel.z, 0f, 1f, 0f, Math.max(1f, t.size * f) * 1.08f, 0f, Vfx.light(glow(t.blue), 0.7f * fade));
+		ring.submit(c, pose, Vfx.RING, 3);
 	}
 
+	/**
+	 * A standing ring of flame: the curtain texture round a circle of radius {@code r} (camera-relative centre), its
+	 * tongues {@code height} high and licking upwards as the texture scrolls, leaning out by {@code lean} of its height.
+	 */
+	static void curtain(SubmitNodeCollector c, PoseStack pose, Vec3 centre, float r, float height, float age, boolean blue, float alpha, float lean) {
+		if (alpha <= 0.01f || height <= 0.02f) return;
+		Vfx.Quads band = new Vfx.Quads();
+		int n = Mth.clamp((int) (r * 3.2f), 16, 96);
+		float repeats = Math.max(2f, Math.round(r * 0.9f));
+		float scroll = (age * 0.045f) % 1f;
+		float[] q = band.corners();
+		int color = Vfx.matter(0xFFFFFF, alpha);
+		for (int i = 0; i < n; i++) {
+			double a0 = i * Math.PI * 2 / n, a1 = (i + 1) * Math.PI * 2 / n;
+			float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0), c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
+			float rt = r + height * lean;
+			float u0 = i * repeats / n, u1 = (i + 1) * repeats / n;
+			float x = (float) centre.x, y = (float) centre.y, z = (float) centre.z;
+			put(q, 0, x + c0 * r, y, z + s0 * r, u0, 1f + scroll);
+			put(q, 1, x + c1 * r, y, z + s1 * r, u1, 1f + scroll);
+			put(q, 2, x + c1 * rt, y + height, z + s1 * rt, u1, scroll);
+			put(q, 3, x + c0 * rt, y + height, z + s0 * rt, u0, scroll);
+			band.add(color);
+		}
+		band.submit(c, pose, blue ? Vfx.FIRE_BAND_BLUE : Vfx.FIRE_BAND, 2);
+	}
+
+	private static void put(float[] q, int k, float x, float y, float z, float u, float v) {
+		q[k * 5] = x;
+		q[k * 5 + 1] = y;
+		q[k * 5 + 2] = z;
+		q[k * 5 + 3] = u;
+		q[k * 5 + 4] = v;
+	}
+
+	/** An explosion's fireball: it swells fast, churns, rises a little and fades (slowly at first, so a big one lasts). */
 	private static void blast(PoseStack pose, SubmitNodeCollector c, Transient t, float f, float age, Vec3 cam) {
 		float ease = 1f - (1f - f) * (1f - f) * (1f - f);
-		Vec3 rel = t.a.subtract(cam);
-		EntityRenderState st = state(age);
-		float s = (0.3f + 0.7f * ease) * t.size * 2f;
-		pose.pushPose();
-		pose.translate(rel.x, rel.y + s * 0.25f, rel.z);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(age * 11f));
-		pose.scale(s, s * 0.8f, s);
-		// it fades slowly at first, then quickly, so a big blast stays on screen
+		float s = (0.3f + 0.7f * ease) * t.size;
+		Vec3 rel = t.a.subtract(cam).add(0, s * 0.25f + f * t.size * 0.3f, 0);
 		float fade = 1f - f * f;
-		FireModels.fire(c, WindModels.ball(), st, pose, t.blue, (int) (fade * 235) << 24 | 0xFFFFFF);
-		pose.scale(1.2f, 1.2f, 1.2f);
-		FireModels.glow(c, WindModels.ball(), st, pose, t.blue ? FireModels.FIRE_BLUE : FireModels.FIRE, FireModels.glowColor(t.blue), 0.8f * fade);
-		pose.popPose();
+		fireCluster(c, pose, rel, s, age, t.seed, t.blue, fade);
 	}
 
 	/**

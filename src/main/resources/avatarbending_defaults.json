@@ -8,6 +8,12 @@
       "normal": 160,
       "high": 360
     },
+    "_comment_vfx": "maxVfxSprites: how many soft effect sprites (the flames, smoke, wind, sparks and rings fire, air and beam clashes are made of; decision 128) may be alive at once on this client, per effect quality.",
+    "maxVfxSprites": {
+      "low": 700,
+      "normal": 1800,
+      "high": 3200
+    },
     "particleMultiplier": {
       "low": 0.35,
       "normal": 1.0,

@@ -122,6 +122,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.replaceElement(VanillaHudElements.EXPERIENCE_LEVEL, original -> (graphics, delta) -> {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
+		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.Vfx::tick); // decision 128: the soft sprites move on
 		ClientTickEvents.START_CLIENT_TICK.register(AirClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(FireClientFx::tick); // after AirClientFx reset the shared particle budget
 		ClientTickEvents.START_CLIENT_TICK.register(EarthClientFx::tick);
