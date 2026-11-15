@@ -540,6 +540,26 @@
   "description": "Kyoshi Warrior, bun with long locks: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_0.png",
+  "category": "NPC skins",
+  "description": "Lost soul of the Spirit World, a man in a faded tunic with a rope belt: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_1.png",
+  "category": "NPC skins",
+  "description": "Lost soul of the Spirit World, a woman with long grey hair in a ragged shawl: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_2.png",
+  "category": "NPC skins",
+  "description": "Lost soul of the Spirit World, an old bald man in a patched robe: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_3.png",
+  "category": "NPC skins",
+  "description": "Lost soul of the Spirit World, a young traveller with a ponytail and a torn scarf: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/roku_0.png",
   "category": "NPC skins",
   "description": "Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson and gold royal robes (wide model); 64x64 player layout, both layers"
