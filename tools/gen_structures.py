@@ -52,6 +52,17 @@ town centre). Every rigid part may hold entities.
                           chests that hold maps to the mod's structures.
   - spirit_island:        the island of the Spirit World (placed by code, not by worldgen): spirit grass over a stone
                           underside, a pond with the spirit Tui and La, glowing pale trees.
+  The Spirit Wilds (the dimension avatarbending:spirit_wilds; its own blocks; marker blocks the mod reads):
+  - wan_shi_tongs_library: a domed sandstone palace half buried in spirit sand dunes (natural part): minarets, corner
+                          towers, pavilions with great pointed niches, the golden-ribbed onion dome; inside, a great hall
+                          over four 22-deep wells of tall shelf stacks round a cross of walkways, tall corridors and a
+                          crypt at the bottom, an owl statue and the guardian's place in the central hall, four hidden
+                          library chests, and a spiral stair up to the dome room. Sealed (three blocks thick at least)
+                          but for its 3 x 4 doorway (library_entrance) and the dome room's one opening.
+  - kohs_lair:            a dark mound with a cave mouth; a winding tunnel down into a vast cavern near the bottom of the
+                          world with a huge twisted dead tree lit through cracks in the roof (koh_lair_center).
+  - fog_horn_1 .. 4:      great curled horns of horn stone in the Fog of Lost Souls (seabed mode: rigid, nothing filled).
+  - spirit_ruin_1 .. 3:   small overgrown ruins of wild stone on the spirit plains.
 
 Building also checks the rules of the parts format (no overlapping pads, ground parts off the pads and without water,
 lava or entities, rigid parts off each other), the sun shafts (glass on top, only air down to the lenses, only air from
@@ -4258,6 +4269,1764 @@ def check_wreck(t: Template):
     return ordinary, treasure
 
 
+# =============================================================================================== the spirit wilds
+
+# The structures of the Spirit Wilds (the dimension avatarbending:spirit_wilds, ground near y -330, build range -365 to
+# -215): Wan Shi Tong's library, Koh's lair, the curled stone horns of the Fog of Lost Souls and small weathered ruins.
+# Their blocks are the dimension's own (avatarbending:library_*, koh_*, horn_stone, ...); the marker blocks
+# (library_entrance, library_dome_entrance, library_guardian, library_chest, koh_lair_center) are read by the mod.
+
+AB = "avatarbending:"
+
+
+def ab(name: str, **props) -> str:
+    """A block of this mod with its properties: ab("horn_stone", axis="y")."""
+    return AB + name + ("[" + ",".join(f"{k}={v}" for k, v in props.items()) + "]" if props else "")
+
+
+LIB_SAND, LIB_BRICKS, LIB_CARVED, LIB_TILES = ab("library_sandstone"), ab("library_bricks"), ab("library_carved"), ab("library_tiles")
+LIB_GOLD, LIB_WOOD, LIB_SHELF, LIB_LAMP = ab("library_gold"), ab("library_dark_wood"), ab("library_bookshelf"), ab("library_lamp")
+LIB_CHEST, LIB_GUARDIAN, SPIRIT_SAND = ab("library_chest"), ab("library_guardian"), ab("spirit_sand")
+DARK_FENCE, WARM_GLOW, END_ROD = "minecraft:dark_oak_fence", "minecraft:ochre_froglight", "minecraft:end_rod[facing=up]"
+# the marker blocks the game reads (and the previews and checks treat as empty space)
+MARKERS = {ab(n) for n in ("library_entrance", "library_dome_entrance", "library_guardian", "koh_lair_center")}
+
+
+def lib_pillar(axis: str = "y") -> str:
+    return ab("library_pillar", axis=axis)
+
+
+def profile(points: list[tuple[float, float]], h: float) -> float | None:
+    """The radius at height h of a round shape given as (height, radius) points (straight between them), None outside."""
+    if h < points[0][0] or h > points[-1][0]:
+        return None
+    for (h0, r0), (h1, r1) in zip(points, points[1:]):
+        if h0 <= h <= h1:
+            return r1 if h1 == h0 else r0 + (r1 - r0) * (h - h0) / (h1 - h0)
+    return None
+
+
+def owl_statue(t: Template, cx: int, y0: int, cz: int, s: float, facing: str):
+    """A stylised owl standing on layer y0 and looking towards `facing`, `s` its size (1: about 12 high): an egg-shaped
+    body of dark wood with folded wings, a pale breast, a round head with a pale heart-shaped face, golden eyes, beak
+    and talons. An original figure built for the library, not a copy of any drawing."""
+    fx, fz = FACING_VEC[facing]
+    n = int(math.ceil(3.2 * s)) + 1
+    for x in range(cx - n, cx + n + 1):
+        for z in range(cz - n, cz + n + 1):
+            rx, rz = x - cx, z - cz
+            fwd = rx * fx + rz * fz
+            acr = -rx * fz + rz * fx
+            for y in range(y0, y0 + int(12 * s) + 2):
+                up = y - y0 + 0.5
+                body = (acr / (2.6 * s)) ** 2 + ((up - 4.3 * s) / (4.3 * s)) ** 2 + (fwd / (2.3 * s)) ** 2 <= 1
+                head = (acr / (2.4 * s)) ** 2 + ((up - 9.4 * s) / (2.3 * s)) ** 2 + (fwd / (2.2 * s)) ** 2 <= 1
+                if not (body or head):
+                    continue
+                st = LIB_WOOD
+                if head and fwd >= 0.8 * s and (acr / (1.9 * s)) ** 2 + ((up - 9.3 * s) / (2.0 * s)) ** 2 <= 1:
+                    st = LIB_CARVED  # the face
+                    if abs(abs(acr) - 0.9 * s) <= 0.5 and abs(up - 9.6 * s) <= 0.5 * max(1.0, s):
+                        st = LIB_GOLD  # the eyes
+                    if abs(acr) <= 0.5 and abs(up - 8.5 * s) <= 0.5:
+                        st = LIB_GOLD  # the beak
+                elif body and not head and fwd >= 1.1 * s and abs(acr) <= 1.3 * s and up < 7.5 * s:
+                    st = LIB_SAND  # the breast
+                if up < 1.0 and fwd >= 0.9 * s and abs(acr) <= 1.3 * s:
+                    st = LIB_GOLD  # the talons
+                t.set(x, y, z, st)
+
+
+# ---------------------------------------------------------------------------------------------- Wan Shi Tong's library
+
+WL_S, WL_G, WL_H = 107, 25, 100  # template size (x and z), the ground layer (the main floor), height
+WL_C = WL_S // 2
+WL_HALL = 28  # the hall's half width: the great hall and the library under it span c - 28 .. c + 28
+WL_WALL = 32  # the outer face of the main walls (four thick: 29 to 32)
+WL_PAV = 40  # the outer face of the pavilions in the middle of the four facades (13 wide)
+WL_L0, WL_L1, WL_L3 = 3, 14, 36  # floor blocks of the bottom level, the galleries in the wells and the upper gallery
+WL_TOP = 47  # the great hall's highest air layer; the ceiling slab above it (48 to 52) carries the roof terrace
+WL_ROOF = 52
+WL_DOME = 53  # the dome room's floor (and the roof passage's)
+WL_DRUM_IN, WL_DRUM_OUT, WL_DRUM_TOP = 10.5, 14.5, 62
+WL_STACK = set(range(3, 8)) | set(range(12, 17))  # each well's four shelf stacks span these (p, q)
+# the markers, as (dx, y, dz) from the centre column
+WL_DOOR = (0, WL_G + 1, 37)  # library_entrance[facing=south]: the 3 x 4 doorway at the back of the south pavilion's arch
+WL_DOME_DOOR = (0, WL_DOME + 1, -11)  # library_dome_entrance[facing=north]: the only opening of the dome room
+WL_GUARDIAN = (0, WL_G + 1, 6)  # library_guardian: in the central hall, in front of the owl statue, facing the doorway
+# the chests, one hidden in a shelf stack of each well: (well signs) -> (stack corner p, q, the side its slot opens to)
+WL_CHESTS = {(-1, -1): (12, 12, "p"), (1, -1): (3, 12, "q"), (1, 1): (12, 3, "-q"), (-1, 1): (3, 3, "-p")}
+# the four arms of the cross: local (u across, w outwards) -> (dx, dz), and the way each faces
+WL_ARMS = {"south": lambda u, w: (u, w), "north": lambda u, w: (-u, -w), "east": lambda u, w: (w, -u), "west": lambda u, w: (-w, u)}
+WL_DOME_PROFILE = [(0, 15.0), (2, 16.2), (4, 16.6), (7, 16.2), (10, 14.8), (13, 12.8), (16, 10.2), (19, 7.2), (22, 4.4),
+                   (24, 2.6), (26, 1.4), (27, 0.9)]
+WL_SMALL_DOME = [(0, 4.2), (1, 4.6), (3, 4.3), (5, 3.3), (7, 1.9), (8, 1.1), (9, 0.6)]
+WL_PAV_DOME = [(0, 5.0), (1, 5.5), (3, 5.3), (5, 4.3), (7, 2.8), (9, 1.4), (10, 0.7)]
+
+
+def wl_well(dx: int, dz: int) -> tuple[int, int] | None:
+    """(p, q) of a column in one of the four wells (the wings of the library: p counts from the cross arm along x, q along
+    z, 19 next to the walkway along the walls), else None. The inner corner next to the central hall is cut off."""
+    p, q = abs(dx) - 5, abs(dz) - 5
+    return (p, q) if 0 <= p <= 19 and 0 <= q <= 19 and p + q >= 3 else None
+
+
+def wl_octagon(dx: int, dz: int, r: int = 8, k: int = 12) -> bool:
+    return abs(dx) <= r and abs(dz) <= r and abs(dx) + abs(dz) <= k
+
+
+def wl_corridor(dx: int, dz: int) -> bool:
+    """The four tall corridors of the bottom level, under the arms of the cross."""
+    return (abs(dx) <= 2 and 7 <= abs(dz) <= 23) or (abs(dz) <= 2 and 7 <= abs(dx) <= 23)
+
+
+def wl_iwan(u: int, y: int, top: int = 44) -> bool:
+    """The pointed arch of a pavilion's great niche (9 wide, from the main floor up to top + 4)."""
+    au = abs(u)
+    return (WL_G + 1 <= y <= top and au <= 4) or (y == top + 1 and au <= 3) or (y == top + 2 and au <= 2) \
+        or (y == top + 3 and au <= 1) or (y == top + 4 and au == 0)
+
+
+def wl_template() -> Template:
+    """Wan Shi Tong's library (one natural part, ground layer WL_G): a sandstone palace half buried in spirit sand dunes,
+    with the library inside it and under it.
+
+    Outside: the main block (65 x 65, walls four thick with two registers of blind pointed arches, carved bands, gilded
+    lines and a crenellated parapet), a pavilion in the middle of each facade with a great pointed niche and its own
+    dome between two turrets, four corner towers with domes, four slender minarets with two balconies and an open lantern
+    under a pointed cap, a roof shaped as a cross of raised ridges, and in the middle the drum and the great golden-ribbed
+    onion dome with its spire. Dunes slope away from the walls (highest to the north-west) and leave only a paved sunken
+    forecourt clear in front of the main doorway (south), which is the 3 x 4 opening at the back of the south pavilion's
+    niche (library_entrance). Windows are blind niches: the building is sealed, three blocks thick at least.
+
+    Inside: the great hall (57 x 57, 22 high) with an upper gallery round the walls and walls of books, a cross of
+    walkways over four deep wells (the wings), green lamps on pillars and parapets, arches and beams; the central hall
+    at the crossing with a big owl statue and the guardian's place. Each well drops 22 blocks to the bottom level past
+    a gallery halfway down, with four shelf stacks 19 high, a stair down from the walkway and a flying stair from the
+    gallery to the bottom; one stack in each well hides a library_chest in a nook. On the bottom level four tall
+    corridors under the arms (shelves, lamps on pillars, beams, an owl at each end) meet in a crypt with an obelisk.
+    From the north end of the cross a spiral stair in the north pavilion climbs to a passage in the north ridge, which
+    leads through one 3 x 4 opening (library_dome_entrance) into the dome room: a half hollow ball over a round floor of
+    rings, its ceiling ribbed in gold and lit with warm light."""
+    S, G, H, c = WL_S, WL_G, WL_H, WL_C
+    t = Template(S, H, S)
+    rnd = random.Random(1280)
+    R, W, P = WL_HALL, WL_WALL, WL_PAV
+
+    def put(dx, y, dz, s, nbt=None):
+        t.set(c + dx, y, c + dz, s, nbt)
+
+    def get(dx, y, dz):
+        return t.get(c + dx, y, c + dz)
+
+    def solid(dx, y, dz):
+        s = get(dx, y, dz)
+        return s is not None and s != AIR
+
+    def tile(dx, dz):
+        if dx % 8 == 0 and dz % 8 == 0:
+            return LIB_GOLD
+        if dx % 4 == 0 and dz % 4 == 0:
+            return LIB_CARVED
+        return LIB_TILES
+
+    sides4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+    # ---- 1. the masses: the main block from the foundation (three under the bottom floor) to the roof terrace, the
+    # pavilions and the corner towers, all solid before anything is carved out of them
+    for dx in range(-W, W + 1):
+        for dz in range(-W, W + 1):
+            for y in range(0, WL_ROOF + 1):
+                put(dx, y, dz, LIB_SAND)
+    for to in WL_ARMS.values():
+        for u in range(-6, 7):
+            for w in range(W - 7, P + 1):  # over the roof the pavilion reaches back four more (round the stair well)
+                for y in range(G - 6 if w >= W - 3 else WL_ROOF + 1, 61):
+                    put(to(u, w)[0], y, to(u, w)[1], LIB_SAND)
+    towers = [(sx * 33, sz * 33, sx, sz) for sx in (-1, 1) for sz in (-1, 1)]
+    for (tx, tz, _sx, _sz) in towers:
+        for a in range(-4, 5):
+            for b in range(-4, 5):
+                if abs(a) + abs(b) <= 6:
+                    for y in range(G - 6, 61):
+                        put(tx + a, y, tz + b, LIB_SAND)
+
+    # ---- 2. carve the library: the wells from the bottom floor up through the hall, the corridors and the crypt on the
+    # bottom level, the great hall over the main floor
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            pq = wl_well(dx, dz)
+            if pq:
+                put(dx, WL_L0, dz, tile(dx, dz))
+                for y in range(WL_L0 + 1, WL_TOP + 1):
+                    put(dx, y, dz, AIR)
+                continue
+            if wl_corridor(dx, dz) or wl_octagon(dx, dz, 6, 9):
+                put(dx, WL_L0, dz, tile(dx, dz))
+                for y in range(WL_L0 + 1, 21):
+                    put(dx, y, dz, AIR)
+            put(dx, G, dz, tile(dx, dz))
+            for y in range(G + 1, WL_TOP + 1):
+                put(dx, y, dz, AIR)
+
+    def shelf_wall(u, y, y0=WL_L0 + 1, posts=5):
+        k = (y - y0) % 6
+        if u % posts == 0:
+            return LIB_LAMP if k == 3 else LIB_WOOD
+        return LIB_WOOD if k == 5 else LIB_SHELF
+
+    # the walls of the wells: books from the bottom floor to the rim, posts with lamps every five, wooden bands
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            if not wl_well(dx, dz):
+                continue
+            for (ex, ez) in sides4:
+                nx, nz = dx + ex, dz + ez
+                if wl_well(nx, nz):
+                    continue
+                u = nz if ex else nx
+                for y in range(WL_L0 + 1, G):
+                    if solid(nx, y, nz):
+                        put(nx, y, nz, LIB_CARVED if y == G - 1 else (LIB_GOLD if y == G - 2 else shelf_wall(u, y)))
+
+    def in_low(dx, dz):
+        return wl_corridor(dx, dz) or wl_octagon(dx, dz, 6, 9)
+
+    # the corridors' and the crypt's walls: books between pillars of the library's stone with lamps
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            if not in_low(dx, dz):
+                continue
+            for (ex, ez) in sides4:
+                nx, nz = dx + ex, dz + ez
+                if in_low(nx, nz) or wl_well(nx, nz):
+                    continue
+                along = abs(nz if ex else nx)
+                for y in range(WL_L0 + 1, 21):
+                    if not solid(nx, y, nz):
+                        continue
+                    if along in (5, 8, 11, 19, 22):  # (not where the doorways into the wells are cut)
+                        s = LIB_LAMP if y in (6, 12, 18) else lib_pillar()
+                    elif y in (10, 16):
+                        s = LIB_WOOD
+                    elif y == 20:
+                        s = LIB_CARVED
+                    else:
+                        s = LIB_SHELF
+                    put(nx, y, nz, s)
+    # beams across the corridors' ceilings, in crosses
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            if wl_corridor(dx, dz):
+                a, b = (dx, dz) if abs(dx) <= 2 else (dz, dx)
+                if (b - a) % 6 == 0 or (b + a) % 6 == 0:
+                    put(dx, 20, dz, LIB_WOOD)
+    # doorways from the corridors into the wells' cross aisles, framed in carved stone
+    for to in WL_ARMS.values():
+        for side in (-1, 1):
+            for w in range(12, 18):
+                for y in range(WL_L0 + 1, 11):
+                    for u in (3 * side, 4 * side):
+                        dx, dz = to(u, w)
+                        if 13 <= w <= 16 and y <= 8:
+                            put(dx, y, dz, AIR)
+                        elif w in (12, 17) or y == 9:
+                            put(dx, y, dz, LIB_CARVED)
+                for w in (14, 15):
+                    dx, dz = to(3 * side, w)
+                    put(dx, 9, dz, LIB_LAMP)
+    # at the outer end of each corridor a niche with a small owl looking back down the corridor
+    for f, to in WL_ARMS.items():
+        for u in range(-1, 2):
+            for w in range(24, 27):
+                for y in range(WL_L0 + 1, 14):
+                    put(to(u, w)[0], y, to(u, w)[1], AIR)
+        for u in range(-2, 3):
+            dx, dz = to(u, 24)
+            put(dx, 14, dz, LIB_CARVED)
+        dx, dz = to(0, 26)
+        put(dx, WL_L0 + 1, dz, LIB_CARVED)
+        put(dx, WL_L0 + 2, dz, LIB_GOLD)
+        owl_statue(t, c + dx, WL_L0 + 3, c + dz, 0.5, OPPOSITE[f])
+        for u in (-1, 1):
+            dx, dz = to(u, 26)
+            put(dx, WL_L0 + 1, dz, LIB_LAMP)
+    # the crypt under the central hall: an obelisk on a stepped base, ringed with lamps
+    for dx in range(-3, 4):
+        for dz in range(-3, 4):
+            if wl_octagon(dx, dz, 3, 4):
+                put(dx, WL_L0 + 1, dz, LIB_CARVED if wl_octagon(dx, dz, 2, 3) else LIB_TILES)
+            if wl_octagon(dx, dz, 2, 3):
+                put(dx, WL_L0 + 2, dz, LIB_GOLD if abs(dx) + abs(dz) == 3 else LIB_CARVED)
+    for y in range(WL_L0 + 3, WL_L0 + 13):
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                k = WL_L0 + 13 - y
+                if abs(dx) + abs(dz) <= (1 if k > 2 else (1 if k > 1 else 0)):
+                    put(dx, y, dz, LIB_LAMP if (y == WL_L0 + 5 and abs(dx) + abs(dz) == 1) else (LIB_GOLD if k <= 2 else LIB_CARVED))
+    put(0, WL_L0 + 13, 0, LIB_GOLD)
+    for (dx, dz) in ((4, 4), (-4, 4), (4, -4), (-4, -4)):
+        put(dx, WL_L0 + 1, dz, LIB_CARVED)
+        put(dx, WL_L0 + 2, dz, LIB_LAMP)
+
+    # ---- 3. the wells: four shelf stacks, the gallery halfway down, the stairs, the hidden chests
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            def at(p, q):
+                return sx * (p + 5), sz * (q + 5)
+
+            for p0 in (3, 12):
+                for q0 in (3, 12):
+                    for i in range(5):
+                        for j in range(5):
+                            dx, dz = at(p0 + i, q0 + j)
+                            corner = i in (0, 4) and j in (0, 4)
+                            edge = i in (0, 4) or j in (0, 4)
+                            for y in range(WL_L0 + 1, 22):
+                                if corner:
+                                    s = LIB_LAMP if y in (7, 13, 19) else LIB_WOOD
+                                elif not edge:
+                                    s = LIB_SHELF
+                                elif y in (10, 16):
+                                    s = LIB_WOOD
+                                elif y == 21:
+                                    s = LIB_CARVED
+                                else:
+                                    s = LIB_SHELF
+                                put(dx, y, dz, s)
+                            put(dx, 22, dz, LIB_LAMP if (i, j) == (2, 2) else (LIB_GOLD if corner else LIB_CARVED))
+
+            def stair_zone(p, q):
+                return q >= 17 and p >= 10
+
+            def gallery(p, q):
+                return (p <= 2 or p >= 17 or q <= 2 or q >= 17) and not stair_zone(p, q) and p + q >= 3
+
+            for p in range(20):
+                for q in range(20):
+                    if gallery(p, q):
+                        put(at(p, q)[0], WL_L1, at(p, q)[1], LIB_WOOD)
+            for p in range(20):
+                for q in range(20):
+                    if not gallery(p, q):
+                        continue
+                    for (a, b) in sides4:
+                        n = (p + a, q + b)
+                        if not (0 <= n[0] <= 19 and 0 <= n[1] <= 19) or n[0] + n[1] < 3 or gallery(*n) or stair_zone(*n):
+                            continue
+                        if n[0] == 3 and n[1] in (9, 10):
+                            continue  # the head of the flying stair
+                        ndx, ndz = at(*n)
+                        if not solid(ndx, WL_L1 + 1, ndz):
+                            dx, dz = at(p, q)
+                            put(dx, WL_L1 + 1, dz, DARK_FENCE)
+            out = "east" if sx > 0 else "west"
+            # down from the walkway: along the outer wall, from the outer corner to the gallery
+            for k in range(10):
+                for q in (18, 19):
+                    dx, dz = at(19 - k, q)
+                    put(dx, G - 1 - k, dz, stairs("dark_oak", out))
+                dx, dz = at(19 - k, 17)
+                put(dx, G - k, dz, DARK_FENCE)
+            # from the gallery to the bottom: a flying stair down the middle of the cross aisle
+            for k in range(10):
+                for q in (9, 10):
+                    dx, dz = at(3 + k, q)
+                    put(dx, WL_L1 - 1 - k, dz, stairs("dark_oak", OPPOSITE[out]))
+            # the hidden chest: a nook inside one stack, its low slot facing an aisle, a lamp in its ceiling
+            p0, q0, side = WL_CHESTS[(sx, sz)]
+            for i in range(1, 4):
+                for j in range(1, 4):
+                    for y in range(WL_L0 + 1, WL_L0 + 4):
+                        dx, dz = at(p0 + i, q0 + j)
+                        put(dx, y, dz, AIR)
+            slot = {"p": (4, 2), "-p": (0, 2), "q": (2, 4), "-q": (2, 0)}[side]
+            for y in (WL_L0 + 1, WL_L0 + 2):
+                dx, dz = at(p0 + slot[0], q0 + slot[1])
+                put(dx, y, dz, AIR)
+            dx, dz = at(p0 + 2, q0 + 2)
+            put(dx, WL_L0 + 1, dz, LIB_CHEST)
+            put(dx, WL_L0 + 4, dz, LIB_LAMP)
+
+    # ---- 4. the main floor: the cross of walkways, the central hall, parapets with lamps over the wells, pillars and
+    # arches up to the ceiling, the owl statue and the guardian's place
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            if wl_well(dx, dz):
+                continue
+            if (dx == 0 and abs(dz) > 8) or (dz == 0 and abs(dx) > 8):
+                put(dx, G, dz, LIB_GOLD)  # a golden line down the middle of each arm
+            if wl_octagon(dx, dz):
+                d = math.hypot(dx, dz)
+                put(dx, G, dz, LIB_CARVED if not wl_octagon(dx, dz, 7, 11) else (LIB_GOLD if 4.5 <= d < 5.5 else LIB_TILES))
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            if wl_well(dx, dz):
+                continue
+            near = any(wl_well(dx + a, dz + b) for a in (-1, 0, 1) for b in (-1, 0, 1))
+            if not near:
+                continue
+            pq = (abs(dx) - 5, abs(dz) - 5)
+            if pq[0] == 20 and pq[1] in (18, 19):
+                continue  # the head of the stair down into the well
+            put(dx, G + 1, dz, LIB_LAMP if (dx + dz) % 4 == 0 else LIB_CARVED)
+    pillar_pq = [(-1, 3), (3, -1), (-1, 10), (10, -1), (-1, 20), (20, -1), (10, 20), (20, 10), (20, 20), (-1, 15), (15, -1),
+                 (15, 20), (20, 15)]
+    pillars = set()
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for (p, q) in pillar_pq:
+                pillars.add((sx * (p + 5), sz * (q + 5)))
+    for (dx, dz) in pillars:
+        put(dx, G + 1, dz, LIB_CARVED)
+        for y in range(G + 2, WL_TOP + 1):
+            put(dx, y, dz, LIB_LAMP if y in (31, 38, 44) else (LIB_GOLD if y == WL_TOP - 1 else lib_pillar()))
+    # arches between the pillars along the wells' edges, hung under the ceiling
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for line in ("p", "q"):
+                for fixed in (-1, 20):
+                    along = sorted(v for (p, q) in pillar_pq for v in ([q] if line == "p" and p == fixed else
+                                                                        [p] if line == "q" and q == fixed else []))
+                    for v0, v1 in zip(along, along[1:]):
+                        for v in range(v0 + 1, v1):
+                            p, q = (fixed, v) if line == "p" else (v, fixed)
+                            dx, dz = sx * (p + 5), sz * (q + 5)
+                            e = min(v - v0, v1 - v)
+                            for y in range(WL_TOP - 2, WL_TOP + 1):
+                                if y == WL_TOP or (y == WL_TOP - 1 and e <= 2) or (y == WL_TOP - 2 and e <= 1):
+                                    put(dx, y, dz, LIB_CARVED)
+    # the central hall: a pedestal with the owl, lamps round it, the guardian's place in front (towards the doorway)
+    for dx in range(-3, 4):
+        for dz in range(-3, 4):
+            d = math.hypot(dx, dz)
+            if d <= 2.9:
+                for y in range(G + 1, G + 4):
+                    put(dx, y, dz, LIB_GOLD if (y == G + 3 and d > 1.9) else LIB_CARVED)
+    owl_statue(t, c, G + 4, c, 1.0, "south")
+    for (dx, dz) in ((5, 0), (-5, 0), (0, -5), (4, 4), (-4, 4), (4, -4), (-4, -4)):
+        put(dx, G + 1, dz, lib_pillar())
+        put(dx, G + 2, dz, LIB_LAMP)
+
+    # ---- 5. the great hall's walls: books in two storeys round an upper gallery, pilasters with lamps
+    def hall_face(u, y):
+        if u % 6 == 0:
+            return LIB_LAMP if y in (30, 42) else lib_pillar()
+        if y in (G + 1, WL_TOP):
+            return LIB_CARVED
+        if y == WL_L3 - 1:
+            return LIB_WOOD
+        return LIB_SHELF
+
+    for to in WL_ARMS.values():
+        for u in range(-R, R + 1):
+            dx, dz = to(u, R + 1)
+            for y in range(G + 1, WL_TOP + 1):
+                put(dx, y, dz, hall_face(u, y))
+    for sx in (-1, 1):  # lamps in the corners, low and under the gallery
+        for sz in (-1, 1):
+            for y in (G + 3, WL_L3 + 3):
+                put(sx * (R + 1), y, sz * R, LIB_LAMP)
+                put(sx * R, y, sz * (R + 1), LIB_LAMP)
+    for to in WL_ARMS.values():  # the upper gallery: four wide over the walkway, railing on its edge
+        for u in range(-R, R + 1):
+            for w in range(R - 3, R + 1):
+                dx, dz = to(u, w)
+                if max(abs(dx), abs(dz)) < R - 3:
+                    continue
+                put(dx, WL_L3, dz, LIB_WOOD)
+                if max(abs(dx), abs(dz)) == R - 3 and (dx, dz) not in pillars:
+                    put(dx, WL_L3 + 1, dz, DARK_FENCE)
+                if max(abs(dx), abs(dz)) == R - 3 and (dx + dz) % 6 == 0:
+                    put(dx, WL_L3 - 1, dz, LIB_CARVED)  # corbels under its edge
+    # the stairs up to it: along the south wall either side of the doorway, through holes in the gallery
+    for side in (-1, 1):
+        for k in range(11):
+            for dz in (R - 1, R):
+                put(side * (4 + k), G + 1 + k, dz, stairs("dark_oak", "east" if side > 0 else "west"))
+                for y in range(G + 2 + k, G + 5 + k):
+                    if y != WL_L3 or k >= 8:
+                        if y <= WL_L3:
+                            put(side * (4 + k), y, dz, AIR)
+        for k in (8, 9):
+            put(side * (4 + k), WL_L3 + 1, R - 2, DARK_FENCE)
+    # the ceiling: dark beams in crosses over the wells, beams across the arms, coffers with lamps, hanging lamps
+    for dx in range(-R, R + 1):
+        for dz in range(-R, R + 1):
+            put(dx, WL_TOP + 1, dz, LIB_WOOD if (dx % 7 == 0 or dz % 7 == 0) else (LIB_LAMP if (dx % 7 == 3 and dz % 7 == 3) else LIB_CARVED))
+            pq = wl_well(dx, dz)
+            if pq and (pq[0] == pq[1] or pq[0] + pq[1] == 19):
+                put(dx, WL_TOP, dz, LIB_WOOD)
+            if (abs(dx) <= 4 and abs(dz) > 8 and dz % 6 == 0) or (abs(dz) <= 4 and abs(dx) > 8 and dx % 6 == 0):
+                put(dx, WL_TOP, dz, LIB_WOOD)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            dx, dz = sx * 14, sz * 14
+            for y in range(WL_TOP - 3, WL_TOP):
+                put(dx, y, dz, DARK_FENCE)
+            put(dx, WL_TOP - 4, dz, LIB_LAMP)
+    for to in WL_ARMS.values():
+        for w in (12, 18, 24):
+            dx, dz = to(0, w)
+            for y in range(WL_TOP - 2, WL_TOP):
+                put(dx, y, dz, DARK_FENCE)
+            put(dx, WL_TOP - 3, dz, LIB_LAMP)
+
+    # ---- 6. the doorway: a passage 3 wide and 4 high through the south pavilion, lamps in its sides
+    for dz in range(R + 1, WL_DOOR[2] + 1):
+        for dx in range(-1, 2):
+            put(dx, G, dz, LIB_TILES if dx else LIB_GOLD)
+            for y in range(G + 1, G + 5):
+                put(dx, y, dz, AIR)
+        for dx in (-2, 2):
+            put(dx, G + 3, dz, LIB_LAMP if dz % 3 == 0 else LIB_CARVED)
+        put(-1, G + 5, dz, LIB_CARVED)
+        put(0, G + 5, dz, LIB_CARVED)
+        put(1, G + 5, dz, LIB_CARVED)
+
+    # ---- 7. the north pavilion's spiral stair (a well 7 x 7 round a core with lamps), from the main floor up to the
+    # passage in the north ridge; the door from the hall and the passage out are both on its south side
+    wz = -33  # the stair well's centre
+    for a in range(-3, 4):
+        for b in range(-3, 4):
+            put(a, G, wz + b, LIB_TILES)
+            for y in range(G + 1, WL_DOME + 5):
+                core = abs(a) <= 1 and abs(b) <= 1
+                if core:
+                    lamp = (abs(a) + abs(b) == 1) and y % 4 == 0
+                    put(a, y, wz + b, LIB_LAMP if lamp else LIB_BRICKS)
+                else:
+                    put(a, y, wz + b, AIR)
+    for (a, b) in ((-4, 0), (4, 0), (0, -4), (-4, -3), (4, -3), (-4, 3), (4, 3)):
+        for y in range(G + 3, WL_DOME + 4, 6):
+            put(a, y, wz + b, LIB_LAMP)
+    for a in range(-1, 2):  # the door from the hall
+        for y in range(G + 1, G + 5):
+            put(a, y, -R - 1, AIR)
+    rows = {"S": [[(a, 2), (a, 3)] for a in (1, 0, -1)], "W": [[(-3, b), (-2, b)] for b in (1, 0, -1)],
+            "N": [[(a, -3), (a, -2)] for a in (-1, 0, 1)], "E": [[(2, b), (3, b)] for b in (-1, 0, 1)]}
+    corners = {"SW": [(-3, 2), (-2, 2), (-3, 3), (-2, 3)], "NW": [(-3, -3), (-2, -3), (-3, -2), (-2, -2)],
+               "NE": [(2, -3), (3, -3), (2, -2), (3, -2)], "SE": [(2, 2), (3, 2), (2, 3), (3, 3)]}
+    climb = {"S": "west", "W": "north", "N": "east", "E": "south", "SW": "west", "NW": "north", "NE": "east", "SE": "south"}
+    plan = [("S", 0), ("SW", 1), ("W", 3), ("NW", 1), ("N", 3), ("NE", 1), ("E", 3), ("SE", 1), ("S", 3),
+            ("SW", 1), ("W", 3), ("NW", 1), ("N", 3), ("NE", 0), ("E", 3), ("SE", 1), ("S", 0)]
+    h = G
+    for name, rise in plan:
+        steps = []
+        if name in corners:
+            h += rise
+            steps.append((corners[name], h, climb[name] if rise else None))
+        elif rise == 0:
+            steps.append((sum(rows[name], []), h, None))
+        else:
+            for row in rows[name]:
+                h += 1
+                steps.append((row, h, climb[name]))
+        for cells, hh, f in steps:
+            for (a, b) in cells:
+                put(a, hh, wz + b, stairs("dark_oak", f) if f else LIB_TILES)
+                for y in range(hh + 1, hh + 4):
+                    put(a, y, wz + b, AIR)
+    assert h == WL_DOME, h
+
+    # ---- 8. the roof: the terrace, the cross of ridges (the north one holds the passage), the drum and the dome room
+    for dx in range(-W + 1, W):
+        for dz in range(-W + 1, W):
+            put(dx, WL_ROOF, dz, LIB_CARVED if (dx % 8 == 0 or dz % 8 == 0) else (LIB_BRICKS if (dx + dz) % 2 else LIB_SAND))
+    for to in WL_ARMS.values():
+        for u in range(-4, 5):
+            for w in range(10, W + 1):
+                dx, dz = to(u, w)
+                if math.hypot(dx, dz) <= WL_DRUM_OUT:
+                    continue
+                for y in range(WL_DOME, 61):
+                    if get(dx, y, dz) == AIR:
+                        continue
+                    edge = abs(u) == 4
+                    if y == 60 or (edge and y == WL_DOME):
+                        s = LIB_CARVED
+                    elif edge and y == 58:
+                        s = LIB_GOLD
+                    elif edge and 54 <= y <= 57 and w % 4 == 0:
+                        s = LIB_CARVED
+                    else:
+                        s = LIB_SAND
+                    put(dx, y, dz, s)
+                if abs(u) == 4 and w % 2 == 0 and w < W - 7:
+                    put(dx, 61, dz, LIB_CARVED)
+    # the drum and the dome room in it: a ring floor, golden ribs and warm light on the inside of the dome
+    for dx in range(-17, 18):
+        for dz in range(-17, 18):
+            d = math.hypot(dx, dz)
+            if d > 17:
+                continue
+            ang = math.atan2(dz, dx)
+            for y in range(WL_DOME, H):
+                hh = y - WL_DRUM_TOP
+                if y <= WL_DRUM_TOP:
+                    r_out = WL_DRUM_OUT
+                else:
+                    r_out = profile(WL_DOME_PROFILE, hh)
+                    if r_out is None:
+                        continue
+                if d > r_out:
+                    continue
+                inner = (d <= WL_DRUM_IN and y > WL_DOME and (y <= WL_DRUM_TOP or math.hypot(d, hh) <= WL_DRUM_IN))
+                if inner:
+                    put(dx, y, dz, AIR)
+                    continue
+                skin = d > r_out - 1.2
+                rib = any(abs(math.remainder(ang - k * math.pi / 4, 2 * math.pi)) * max(d, 1) < 0.75 for k in range(8))
+                if y <= WL_DRUM_TOP:
+                    if y == WL_DOME:
+                        s = LIB_BRICKS
+                    elif y == WL_DRUM_TOP - 1:
+                        s = LIB_GOLD
+                    elif y == WL_DRUM_TOP:
+                        s = LIB_CARVED
+                    else:
+                        s = LIB_SAND
+                elif skin:
+                    s = LIB_GOLD if (rib or hh >= 21 or hh in (1, 2)) else (LIB_CARVED if hh in (3, 11) else LIB_SAND)
+                else:
+                    s = LIB_SAND
+                put(dx, y, dz, s)
+    # the drum's blind arches outside (not towards the ridges)
+    for k in range(12):
+        ang = math.radians(15 + 30 * k)
+        for y in range(WL_DOME + 2, WL_DRUM_TOP - 1):
+            for off in (-1, 0, 1):
+                a2 = ang + off / WL_DRUM_OUT
+                dx, dz = int(round(WL_DRUM_OUT * 0.97 * math.cos(a2))), int(round(WL_DRUM_OUT * 0.97 * math.sin(a2)))
+                top = WL_DRUM_TOP - 3 if off else WL_DRUM_TOP - 2
+                if y <= top:
+                    put(dx, y, dz, LIB_WOOD)
+                elif y == top + 1:
+                    put(dx, y, dz, LIB_CARVED)
+    # inside the dome room: pilasters and warm lamps round the drum, gold ribs and glowing panels on the dome
+    for dx in range(-12, 13):
+        for dz in range(-12, 13):
+            d = math.hypot(dx, dz)
+            if d <= WL_DRUM_IN:
+                if d <= 2.5:
+                    put(dx, WL_DOME, dz, LIB_GOLD)
+                    put(dx, WL_DOME + 1, dz, LIB_GOLD if d <= 1 else LIB_CARVED)
+                else:
+                    ring = (3.5 <= d < 4.5) or (7.0 <= d < 8.0)
+                    spoke = any(abs(math.remainder(math.atan2(dz, dx) - k * math.pi / 4, 2 * math.pi)) * d < 0.6 for k in range(8))
+                    put(dx, WL_DOME, dz, LIB_GOLD if ring else (LIB_CARVED if spoke else LIB_TILES))
+                continue
+            if d > WL_DRUM_IN + 1.6:
+                continue
+            ang = math.atan2(dz, dx)
+            for y in range(WL_DOME + 1, H):
+                if get(dx, y, dz) in (None, AIR):
+                    continue
+                hh = y - WL_DRUM_TOP
+                # only the stone that faces the room
+                if not any(get(dx + a, y + e, dz + b) == AIR and math.hypot(dx + a, dz + b) <= WL_DRUM_IN + 0.01
+                           for (a, e, b) in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0))):
+                    continue
+                k8 = round(ang / (math.pi / 4)) % 8
+                on_rib = abs(math.remainder(ang - k8 * math.pi / 4, 2 * math.pi)) * d < 0.8
+                if y <= WL_DRUM_TOP:
+                    if on_rib:
+                        s = LIB_GOLD if y >= WL_DRUM_TOP - 1 else lib_pillar()
+                    elif y == WL_DOME + 4:
+                        s = WARM_GLOW
+                    elif y == WL_DRUM_TOP:
+                        s = LIB_GOLD
+                    else:
+                        s = LIB_BRICKS
+                    put(dx, y, dz, s)
+    for dx in range(-11, 12):
+        for dz in range(-11, 12):
+            for y in range(WL_DRUM_TOP + 1, WL_DRUM_TOP + 12):
+                if get(dx, y, dz) in (None, AIR):
+                    continue
+                if not any(get(dx + a, y + e, dz + b) == AIR for (a, e, b) in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0))):
+                    continue
+                d = math.hypot(dx, dz)
+                elev = math.degrees(math.atan2(y - WL_DRUM_TOP, max(d, 0.01)))
+                ang = math.atan2(dz, dx)
+                on_rib = any(abs(math.remainder(ang - k * math.pi / 4, 2 * math.pi)) * max(d, 1) < 0.8 for k in range(8))
+                if elev > 72:
+                    s = WARM_GLOW if d < 1.5 else LIB_GOLD
+                elif on_rib:
+                    s = LIB_GOLD
+                elif 25 <= elev <= 60:
+                    s = WARM_GLOW if (int(round(elev / 7)) + int(round(ang * 4))) % 2 == 0 else LIB_GOLD
+                else:
+                    s = LIB_CARVED
+                put(dx, y, dz, s)
+    # eight warm lamps on posts round the ring floor, and a light in the middle of the dais
+    for k in range(8):
+        ang = math.radians(22.5 + 45 * k)
+        dx, dz = int(round(6.5 * math.cos(ang))), int(round(6.5 * math.sin(ang)))
+        put(dx, WL_DOME + 1, dz, lib_pillar())
+        put(dx, WL_DOME + 2, dz, WARM_GLOW)
+        put(dx, WL_DOME + 3, dz, LIB_GOLD)
+    put(0, WL_DOME + 1, 0, WARM_GLOW)
+    # the passage from the top of the stair, south along the north ridge and through the drum's wall
+    for dz in range(wz + 3, WL_DOME_DOOR[2] + 1):
+        for dx in range(-1, 2):
+            put(dx, WL_DOME, dz, LIB_TILES if dx else LIB_GOLD)
+            for y in range(WL_DOME + 1, WL_DOME + 5):
+                put(dx, y, dz, AIR)
+            put(dx, WL_DOME + 5, dz, LIB_CARVED)
+        for dx in (-2, 2):
+            put(dx, WL_DOME + 3, dz, LIB_LAMP if dz % 3 == 0 else LIB_CARVED)
+
+    # ---- 9. outside: the main walls' faces, the parapet, the pavilions with their great niches, turrets and domes,
+    # the corner towers and the minarets
+    niche_u = (10, 16, 22)
+    for f, to in WL_ARMS.items():
+        for u in range(-R, R + 1):
+            au = abs(u)
+            if au <= 6:
+                continue
+            for y in range(G, WL_ROOF + 1):
+                if y <= G + 3:
+                    s = LIB_BRICKS
+                elif y in (G + 4, 39, 50, 52):
+                    s = LIB_CARVED
+                elif y in (40, 51):
+                    s = LIB_GOLD
+                elif au in (7, 13, 19, 25, 28):
+                    s = lib_pillar()
+                else:
+                    s = LIB_SAND
+                put(to(u, W)[0], y, to(u, W)[1], s)
+            for uc in niche_u:
+                if abs(au - uc) > 2:
+                    continue
+                for (y0, y1) in ((30, 36), (41, 48)):
+                    for y in range(y0, y1 + 3):
+                        e = abs(au - uc)
+                        hole = (y <= y1 and e <= 1) or (y == y1 + 1 and e == 0)
+                        frame = (y <= y1 and e == 2) or (y == y1 + 1 and e == 1) or (y == y1 + 2 and e == 0)
+                        dx, dz = to(u, W)
+                        bx, bz = to(u, W - 1)
+                        if hole:
+                            put(dx, y, dz, AIR)
+                            put(bx, y, bz, LIB_WOOD)
+                        elif frame:
+                            put(dx, y, dz, LIB_GOLD if (y == y1 + 2 and e == 0) else LIB_CARVED)
+            # the parapet: two thick, crenellated, golden points
+            for w in (W - 1, W):
+                dx, dz = to(u, w)
+                put(dx, WL_ROOF + 1, dz, LIB_SAND)
+                if u % 2 == 0:
+                    put(dx, WL_ROOF + 2, dz, LIB_CARVED)
+            if u % 6 == 0:
+                dx, dz = to(u, W)
+                put(dx, WL_ROOF + 3, dz, LIB_GOLD)
+            # a cornice standing out under the parapet, and a row of corbels under the upper band
+            dx, dz = to(u, W + 1)
+            put(dx, WL_ROOF, dz, stairs("smooth_sandstone", OPPOSITE[f], "top"))
+            if u % 2 == 0:
+                put(dx, 49, dz, stairs("smooth_sandstone", OPPOSITE[f], "top"))
+    # the pavilions: a great pointed niche (the doorway at the back of the south one), carved frame and gilded border,
+    # a cornice and merlons, a dome on a little drum, and a turret at each front corner
+    for f, to in WL_ARMS.items():
+        depth = 3 if f == "south" else 1
+        for u in range(-6, 7):
+            for y in range(G, 61):
+                for w in range(P - depth + 1, P + 1):
+                    if wl_iwan(u, y):
+                        put(to(u, w)[0], y, to(u, w)[1], AIR)
+                dx, dz = to(u, P)
+                if wl_iwan(u, y):
+                    bx, bz = to(u, P - depth)
+                    inner = (abs(u) <= 2 and y <= 40) or (y == 41 and abs(u) <= 1) or (y == 42 and u == 0)
+                    rim = not inner and ((abs(u) <= 3 and y <= 41) or (y == 42 and abs(u) <= 2) or (y == 43 and abs(u) <= 1)
+                                         or (y == 44 and u == 0))
+                    s = LIB_CARVED if rim else (LIB_WOOD if inner and y > G + 5 else LIB_BRICKS)
+                    if inner and y == G + 10 and u == 0:
+                        s = LIB_LAMP
+                    if f == "south" and abs(u) <= 1 and y <= G + 4:
+                        continue  # the doorway
+                    put(bx, y, bz, s)
+                    continue
+                near = any(wl_iwan(u + a, y + e) for a in (-1, 0, 1) for e in (-1, 0, 1))
+                near2 = any(wl_iwan(u + a, y + e) for a in (-2, -1, 0, 1, 2) for e in (-2, -1, 0, 1, 2))
+                if near:
+                    s = LIB_CARVED
+                elif near2:
+                    s = LIB_GOLD
+                elif y <= G + 3:
+                    s = LIB_BRICKS
+                elif y in (50, 52, 56, 60) or abs(u) == 6:
+                    s = LIB_CARVED
+                elif y == 51:
+                    s = LIB_GOLD
+                else:
+                    s = LIB_SAND
+                put(dx, y, dz, s)
+            for w in range(W - 7, P + 1):  # the sides
+                for side in (-6, 6):
+                    dx, dz = to(side, w)
+                    for y in (G + 4, 39, 50, 52, 56, 60):
+                        if solid(dx, y, dz):
+                            put(dx, y, dz, LIB_CARVED)
+                    for y in (40, 51):
+                        if solid(dx, y, dz):
+                            put(dx, y, dz, LIB_GOLD)
+        # lamps either side of the niche, merlons, the dome
+        for side in (-5, 5):
+            dx, dz = to(side, P)
+            if f == "south":
+                for w in range(P - 2, P + 1):
+                    put(to(side, w)[0], G + 6, to(side, w)[1], LIB_LAMP)
+        for u in range(-6, 7):
+            for w in range(W - 7, P + 1):
+                if (abs(u) == 6 or w in (P, W - 7)) and (u + w) % 2 == 0:
+                    dx, dz = to(u, w)
+                    put(dx, 61, dz, LIB_CARVED)
+        cx, cz = to(0, 35)
+        for dx in range(-7, 8):
+            for dz in range(-7, 8):
+                d = math.hypot(dx, dz)
+                for y in range(61, 75):
+                    r = 4.6 if y <= 62 else profile(WL_PAV_DOME, y - 63)
+                    if r is None or d > r:
+                        continue
+                    ang = math.atan2(dz, dx)
+                    rib = any(abs(math.remainder(ang - k * math.pi / 4, 2 * math.pi)) * max(d, 1) < 0.7 for k in range(8))
+                    s = LIB_CARVED if y == 61 else (LIB_BRICKS if y == 62 else (LIB_GOLD if (rib or y - 63 >= 8) and d > r - 1.2 else LIB_SAND))
+                    put(cx + dx, y, cz + dz, s)
+        put(cx, 74, cz, LIB_GOLD)
+        put(cx, 75, cz, END_ROD)
+        for side in (-6, 6):  # the turrets
+            tx, tz = to(side, P)
+            for dx in range(-2, 3):
+                for dz in range(-2, 3):
+                    d = math.hypot(dx, dz)
+                    for y in range(G - 2, 71):
+                        r = 1.6 if y <= 64 else 1.6 - (y - 64) * 0.27
+                        if d > r:
+                            continue
+                        s = LIB_GOLD if (y >= 68 or y in (51, 64)) else (LIB_CARVED if y in (G + 4, 39, 50, 56, 60, 63) else LIB_SAND)
+                        put(tx + dx, y, tz + dz, s)
+            put(tx, 71, tz, END_ROD)
+    # the corner towers: bands like the walls, blind niches on the outer faces, a cornice and a ribbed dome
+    for (tx, tz, sx, sz) in towers:
+        for a in range(-5, 6):
+            for b in range(-5, 6):
+                if abs(a) + abs(b) > 7 or max(abs(a), abs(b)) > 5:
+                    continue
+                body = abs(a) <= 4 and abs(b) <= 4 and abs(a) + abs(b) <= 6
+                outer = not (abs(a) <= 3 and abs(b) <= 3 and abs(a) + abs(b) <= 5)
+                for y in range(G - 6, 64):
+                    if body and outer and y <= 60:
+                        if y <= G + 3:
+                            s = LIB_BRICKS
+                        elif y in (G + 4, 39, 50, 52, 60):
+                            s = LIB_CARVED
+                        elif y in (40, 51):
+                            s = LIB_GOLD
+                        else:
+                            s = LIB_SAND
+                        put(tx + a, y, tz + b, s)
+                    elif not body and y == 61:
+                        put(tx + a, y, tz + b, LIB_CARVED)
+                    elif not body and y == 62 and (a + b) % 2 == 0:
+                        put(tx + a, y, tz + b, LIB_CARVED)
+                    elif body and y == 61:
+                        put(tx + a, y, tz + b, LIB_CARVED)
+        for (fa, fb) in ((sx, 0), (0, sz)):  # niches on the two outward faces
+            for off in (-1, 0, 1):
+                a, b = (4 * fa, off) if fa else (off, 4 * fb)
+                ia, ib = (3 * fa, off) if fa else (off, 3 * fb)
+                for (y0, y1) in ((31, 36), (42, 48)):
+                    for y in range(y0, y1 + 2):
+                        if y <= y1 or off == 0:
+                            put(tx + a, y, tz + b, AIR)
+                            put(tx + ia, y, tz + ib, LIB_WOOD)
+        for dx in range(-5, 6):
+            for dz in range(-5, 6):
+                d = math.hypot(dx, dz)
+                for y in range(62, 74):
+                    r = 3.6 if y <= 63 else profile(WL_SMALL_DOME, y - 64)
+                    if r is None or d > r:
+                        continue
+                    ang = math.atan2(dz, dx)
+                    rib = any(abs(math.remainder(ang - k * math.pi / 2, 2 * math.pi)) * max(d, 1) < 0.7 for k in range(4))
+                    s = LIB_BRICKS if y <= 63 else (LIB_GOLD if (rib or y >= 70) and d > r - 1.2 else LIB_SAND)
+                    put(tx + dx, y, tz + dz, s)
+        put(tx, 74, tz, END_ROD)
+    # the minarets: a square foot, a round shaft in two stages with a balcony on corbels after each, an open lantern
+    # with a lamp and a pointed cap
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            mx, mz = sx * 41, sz * 41
+            for a in range(-5, 6):
+                for b in range(-5, 6):
+                    d = math.hypot(a, b)
+                    for y in range(G - 6, 90):
+                        s = None
+                        if y <= G + 6:
+                            if max(abs(a), abs(b)) <= 3:
+                                s = LIB_CARVED if y == G + 6 else LIB_BRICKS
+                        elif y <= 56:
+                            if d <= 2.6:
+                                s = LIB_CARVED if y % 6 == 0 else (LIB_GOLD if y in (G + 7, 45) else LIB_SAND)
+                            elif y == 55 and d <= 3.6:
+                                s = LIB_CARVED
+                            elif y == 56 and d <= 4.3:
+                                s = LIB_CARVED
+                        elif y == 57:
+                            if d <= 2.6:
+                                s = LIB_SAND
+                            elif 3.3 < d <= 4.3:
+                                s = "minecraft:sandstone_wall"
+                        elif y <= 73:
+                            if d <= 2.2:
+                                s = LIB_CARVED if y % 5 == 0 else LIB_SAND
+                            elif y == 72 and d <= 3.2:
+                                s = LIB_CARVED
+                            elif y == 73 and d <= 3.9:
+                                s = LIB_CARVED
+                        elif y == 74:
+                            if d <= 2.2:
+                                s = LIB_SAND
+                            elif 3.0 < d <= 3.9:
+                                s = "minecraft:sandstone_wall"
+                        elif y <= 78:
+                            if d <= 2.2 and abs(a) == 2 or d <= 2.2 and abs(b) == 2:
+                                s = lib_pillar() if (abs(a) + abs(b)) == 2 else None
+                            if (a, b) == (0, 0):
+                                s = LIB_LAMP if y == 76 else (LIB_CARVED if y == 75 else None)
+                        elif y == 79:
+                            s = LIB_CARVED if d <= 2.8 else None
+                        else:
+                            r = 2.5 - (y - 80) * 0.36
+                            if d <= r:
+                                s = LIB_GOLD if y >= 85 or d > r - 1 and (a == 0 or b == 0) else LIB_SAND
+                        if s:
+                            put(mx + a, y, mz + b, s)
+            put(mx, 87, mz, END_ROD)
+
+    # ---- 10. the forecourt: a paved sunken way through the dunes to the south pavilion's niche, low walls holding the
+    # sand back, lamps on posts
+    fz0, fz1 = P + 2, S - 1 - c
+    for dz in range(P - 2, fz1 + 1):
+        for dx in range(-5, 6):
+            if dz < fz0 and abs(dx) <= 4:
+                put(dx, G, dz, LIB_TILES if dx else LIB_GOLD)  # the floor of the niche
+                continue
+            if dz < fz0:
+                continue
+            if abs(dx) <= 4:
+                put(dx, G - 1, dz, LIB_BRICKS)
+                put(dx, G, dz, LIB_GOLD if dx == 0 else (LIB_CARVED if (dz % 4 == 0 or abs(dx) == 4) else LIB_TILES))
+                for y in range(G + 1, G + 9):
+                    put(dx, y, dz, AIR)
+            else:
+                for y in range(G - 1, G + 3):
+                    put(dx, y, dz, LIB_BRICKS)
+                put(dx, G + 3, dz, LIB_CARVED)
+                if dz % 4 == 2:
+                    put(dx, G + 4, dz, lib_pillar())
+                    put(dx, G + 5, dz, LIB_LAMP)
+    for dx in (-3, 3):  # two small owls watching the way in
+        put(dx, G + 1, fz0 + 1, LIB_CARVED)
+        owl_statue(t, c + dx, G + 2, c + fz0 + 1, 0.42, "south")
+
+    # ---- 11. the dunes: spirit sand heaped against the walls (highest on the windward north-west), rippled, sloping
+    # away to the ground and below it at the edges (only a skin of two: the game fills the sand under it)
+    taken = set()
+    for (x, y, z) in t.blocks:
+        if G <= y <= G + 8:  # the building and its open courts (the wells' air included)
+            taken.add((x, z))
+    for dz in range(fz0, fz1 + 1):
+        for dx in range(-5, 6):
+            taken.add((c + dx, c + dz))
+    dist = {p: 0.0 for p in taken}
+    near = {p: p for p in taken}
+    frontier = list(taken)
+    while frontier:
+        nxt = []
+        for (x, z) in frontier:
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    q = (x + a, z + b)
+                    if not (0 <= q[0] < S and 0 <= q[1] < S):
+                        continue
+                    src = near[(x, z)]
+                    dd = math.hypot(q[0] - src[0], q[1] - src[1])
+                    if dd < dist.get(q, 1e9) - 1e-6:
+                        dist[q] = dd
+                        near[q] = src
+                        nxt.append(q)
+        frontier = nxt
+    for x in range(S):
+        for z in range(S):
+            if (x, z) in taken:
+                continue
+            dx, dz = x - c, z - c
+            d = dist.get((x, z), 60.0)
+            th = math.atan2(dz, dx)
+            wind = (-dx - dz) / (math.hypot(dx, dz) * math.sqrt(2) + 1e-9)  # 1 on the north-west side
+            amp = 6.5 + 4.5 * wind + 1.4 * math.sin(3 * th + 0.7)
+            reach = 15 + 7 * wind + 3 * math.sin(2 * th + 1.1)
+            k = d / max(4.0, reach)
+            ripple = 0.9 * math.sin(0.5 * (0.8 * dx - 0.6 * dz) + 1.3 * math.sin(0.11 * dz)) * max(0.0, 1 - k)
+            if k < 1:
+                hgt = amp * (1 - k) ** 1.5 + ripple
+            else:
+                hgt = -min(5.0, (d - reach) * 0.55)
+            if abs(dx) <= 10 and dz >= P:  # beside the forecourt: no higher than its walls
+                hgt = min(hgt, 2 + max(0, abs(dx) - 6) * 1.2)
+            top = G + int(round(hgt))
+            put(dx, top, dz, SPIRIT_SAND)
+            put(dx, top - 1, dz, SPIRIT_SAND)
+
+    # ---- 12. the markers the game reads
+    put(*WL_DOOR, ab("library_entrance", facing="south"))
+    put(*WL_DOME_DOOR, ab("library_dome_entrance", facing="north"))
+    put(*WL_GUARDIAN, LIB_GUARDIAN)
+    return t
+
+
+def check_library(t: Template):
+    """The library's rules: the markers (four chests, one in each well; one doorway, one dome opening, one guardian);
+    the doorway is an empty 3 x 4 opening in a solid frame; with the doorway sealed (as the game seals it) nothing
+    inside reaches the outside, and no outside air comes within three blocks of the inside anywhere (the shell is
+    three thick at least, nothing to dig or pearl through); the dome room is entered only through its one opening; and
+    every floor inside is lit by the lamps."""
+    import numpy as np
+    from scipy import ndimage
+    c, G = WL_C, WL_G
+    chests = [p for p, (s, _n) in t.blocks.items() if s == LIB_CHEST]
+    quads = {(1 if x > c else -1, 1 if z > c else -1) for (x, _y, z) in chests}
+    assert len(chests) == 4 and len(quads) == 4, f"library chests {chests}"
+    for m in ("library_entrance", "library_dome_entrance", "library_guardian"):
+        n = sum(1 for s, _n in t.blocks.values() if _name(s) == AB + m)
+        assert n == 1, f"{n} {m} markers"
+    sx, sy, sz = t.size
+    open_ = np.ones((sx, sy, sz), dtype=bool)
+    for (x, y, z), (s, _n) in t.blocks.items():
+        if s != AIR and _is_full(s) and s not in MARKERS and not _name(s).startswith(AB + "library_entrance") \
+                and not _name(s).startswith(AB + "library_dome_entrance"):
+            open_[x, y, z] = False
+
+    def opening(marker, facing):
+        dx, y, dz = marker
+        ax = (1, 0) if FACING_VEC[facing][0] == 0 else (0, 1)
+        cells = [(c + dx + a * ax[0], y + e, c + dz + a * ax[1]) for a in (-1, 0, 1) for e in range(4)]
+        frame = [(c + dx + a * ax[0], y + e, c + dz + a * ax[1]) for a in (-2, 2) for e in range(4)] + \
+                [(c + dx + a * ax[0], y + e, c + dz + a * ax[1]) for a in (-1, 0, 1) for e in (-1, 4)]
+        for p in cells:
+            assert open_[p], f"the opening at {marker} is blocked at {p}: {t.get(*p)}"
+        for p in frame:
+            assert not open_[p], f"the opening at {marker} is not framed at {p}: {t.get(*p)}"
+        return cells
+
+    door = opening(WL_DOOR, "south")
+    dome = opening(WL_DOME_DOOR, "north")
+    sealed = open_.copy()
+    for p in door:
+        sealed[p] = False
+    lab, _n = ndimage.label(sealed)
+    g = (c + WL_GUARDIAN[0], WL_GUARDIAN[1], c + WL_GUARDIAN[2])
+    inside = lab[g]
+    border = np.concatenate([lab[0].ravel(), lab[-1].ravel(), lab[:, 0].ravel(), lab[:, -1].ravel(), lab[:, :, 0].ravel(),
+                             lab[:, :, -1].ravel()])
+    assert inside not in set(border.tolist()), "the library is not sealed: the inside reaches the outside"
+    I = lab == inside
+    O = sealed & ~I
+    near = ndimage.maximum_filter(O.astype(np.uint8), size=7).astype(bool)
+    bad = I & near
+    bad[c - 6:c + 7, G - 1:G + 9, c + 26:c + WL_PAV + 2] = False  # the doorway's own passage
+    pts = np.argwhere(bad)
+    assert len(pts) == 0, f"the library's shell is thinner than three blocks next to {[tuple(p) for p in pts[:6]]} ({len(pts)})"
+    room = sealed.copy()
+    for p in dome:
+        room[p] = False
+    lab2, _n = ndimage.label(room)
+    assert lab2[c, WL_DOME + 2, c] != lab2[g], "the dome room has another way in"
+    # light: lamps (and the warm lights of the dome room) through the open cells of the inside
+    emit = {LIB_LAMP: 15, WARM_GLOW: 15, END_ROD: 14}
+    level = np.zeros((sx, sy, sz), dtype=np.int8)
+    queue = []
+    for (x, y, z), (s, _n) in t.blocks.items():
+        e = emit.get(s, 0)
+        if e:
+            level[x, y, z] = e
+            queue.append((x, y, z))
+    i = 0
+    while i < len(queue):
+        x, y, z = queue[i]
+        i += 1
+        lv = level[x, y, z] - 1
+        if lv <= 0:
+            continue
+        for (a, b, e) in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            p = (x + a, y + b, z + e)
+            if 0 <= p[0] < sx and 0 <= p[1] < sy and 0 <= p[2] < sz and I[p] and level[p] < lv:
+                level[p] = lv
+                queue.append(p)
+    # the floor is every spot a visitor can walk to from the guardian (steps up of one, drops of three at most)
+    spots = walkable(t, g)
+    lv = [int(level[p]) for p in spots if I[p]]
+    dark = [p for p in spots if I[p] and level[p] < 7]
+    assert not dark, f"dim floor in the library: {[(p[0] - c, p[1], p[2] - c) for p in dark[:8]]} ({len(dark)})"
+    for (dx, y, dz) in (WL_DOOR, WL_DOME_DOOR):
+        assert (c + dx, y, c + dz) in spots, f"the opening at {(dx, y, dz)} cannot be walked to"
+    assert any(math.hypot(x - c, z - c) < 3 and y > WL_DOME for (x, y, z) in spots), "the dome room cannot be walked to"
+    for (x, y, z) in [p for p, (s, _n) in t.blocks.items() if s == LIB_CHEST]:
+        assert any(abs(x - a) + abs(z - b) == 2 and y == e for (a, e, b) in spots) or any(
+            abs(x - a) + abs(z - b) == 1 and y == e for (a, e, b) in spots), f"the chest at {(x - c, y, z - c)} cannot be reached"
+    return {"inside cells": int(I.sum()), "walkable spots": len(spots), "darkest spot": min(lv)}
+
+
+def walkable(t: Template, start: tuple[int, int, int]) -> set:
+    """The spots (the air cell a walker's feet are in) reachable on foot from start: two free cells over something to
+    stand on (a full block or stairs), steps up of one, drops of three at most."""
+    def free(p):
+        s = t.get(*p)
+        return s is None or s == AIR or _name(s) in MARKERS or s == "minecraft:cobweb" or _name(s) in (
+            ab("spirit_lily"), ab("ghost_grass"), ab("wisp_cap"), ab("soul_reed"), "minecraft:skeleton_skull")
+
+    def support(p):
+        s = t.get(*p)
+        return s is not None and s != AIR and _name(s) not in MARKERS and (_is_full(s) or "_stairs" in s or s.startswith(LIB_CHEST))
+
+    def spot(p):
+        return free(p) and free((p[0], p[1] + 1, p[2])) and support((p[0], p[1] - 1, p[2]))
+
+    sx, sy, sz = t.size
+    seen = {start}
+    queue = [start]
+    while queue:
+        x, y, z = queue.pop()
+        for (a, b) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            for e in (0, 1, -1, -2, -3):
+                q = (x + a, y + e, z + b)
+                if q in seen or not (0 <= q[0] < sx and 1 <= q[1] < sy - 1 and 0 <= q[2] < sz) or not spot(q):
+                    continue
+                if e == 1 and not free((x, y + 2, z)):
+                    continue
+                if e < 0 and not all(free((q[0], y - k, q[2])) for k in range(0, -e)):
+                    continue
+                seen.add(q)
+                queue.append(q)
+                break
+    return seen
+
+
+def wan_shi_tongs_library():
+    templates = {"library": wl_template()}
+    parts = [Part("library", 0, 0, mode="natural", ground=WL_G, fill=SPIRIT_SAND)]
+    return templates, parts, 12, {"monster": {"bounding_box": "full", "spawns": []}}
+
+
+# ---------------------------------------------------------------------------------------------- Koh's lair
+
+KL_S, KL_G, KL_H = 101, 30, 74  # template size, ground layer, height
+KL_C = KL_S // 2
+KL_TOP = 46  # the cavern's highest ceiling (the floor is near layer 4: 42 high)
+KL_MOUND = 33  # how high the mound rises over the ground
+KL_SHAFTS = [(6, -4), (-7, 3), (1, 9)]  # where light falls through cracks in the roof onto the tree
+KL_CENTER = (-5, -5)  # the koh_lair_center marker's column: in front of the tree, towards the tunnel
+
+
+def kl_cave_radius(th: float) -> float:
+    return 31.0 + 2.6 * math.sin(3 * th + 0.4) + 1.8 * math.sin(5 * th + 1.3)
+
+
+def kl_floor(dx: int, dz: int) -> int:
+    k = math.hypot(dx, dz) / kl_cave_radius(math.atan2(dz, dx))
+    return 3 + int(round(5 * k ** 4 + 1.2 * math.sin(0.31 * dx + 0.5) * math.cos(0.27 * dz) + 0.8 * math.sin(0.17 * (dx + dz))))
+
+
+def kl_ceiling(dx: int, dz: int) -> int:
+    k = math.hypot(dx, dz) / kl_cave_radius(math.atan2(dz, dx))
+    return int(round(4 + (KL_TOP - 4) * math.sqrt(max(0.0, 1 - k ** 2.2)) + 1.4 * math.sin(0.23 * dx - 0.3) * math.cos(0.19 * dz + 0.8)))
+
+
+# rock crags standing up out of the mound: (dx, dz, height, radius)
+KL_CRAGS = [(14, -9, 10, 5.5), (-13, -17, 12, 6.0), (-19, 7, 9, 5.0), (8, 19, 7, 4.5), (21, 9, 11, 5.0), (-5, -26, 7, 4.5),
+            (25, -18, 8, 4.5), (-26, -6, 10, 5.0), (-9, 21, 6, 4.0), (2, -15, 6, 4.5)]
+
+
+def kl_noise(x: float, z: float) -> float:
+    """Smooth irregular noise, about -1 .. 1."""
+    return (math.sin(0.23 * x + 0.4) * math.cos(0.19 * z) + 0.7 * math.sin(0.11 * x - 0.17 * z + 2.0)
+            + 0.5 * math.sin(0.37 * z + 0.5 + 0.2 * x) + 0.35 * math.sin(0.53 * x - 0.41 * z + 1.1)) / 2.1
+
+
+def kl_mound(dx: int, dz: int) -> int | None:
+    """The mound's top over a column (None outside it): a broad hill, roughened, with crags standing out of it."""
+    r, th = math.hypot(dx, dz), math.atan2(dz, dx)
+    rm = 47 + 2.5 * math.sin(2 * th + 0.5) + 1.5 * math.sin(5 * th) + 1.2 * math.sin(9 * th + 2)
+    if r >= rm:
+        return None
+    k = r / rm
+    h = KL_MOUND * (1 - k * k) ** 1.25 + 3.0 * kl_noise(dx, dz) * (1 - k) ** 0.5
+    for (cx, cz, ch, cr) in KL_CRAGS:
+        d = math.hypot((dx - cx) * 1.15, dz - cz)
+        if d < cr:
+            h += ch * (1 - d / cr) ** 1.4
+    return KL_G + max(0, int(round(h)))
+
+
+def kl_rock(x: int, y: int, z: int) -> str:
+    """Koh's stone with streaks and patches of wild stone."""
+    n = math.sin(0.31 * x + 0.7) + math.sin(0.27 * z - 1.3) + math.sin(0.19 * (x + z) + 0.23 * y) + 0.8 * math.sin(0.45 * y + 0.1 * x)
+    return ab("wild_stone") if n > 1.9 else ab("koh_stone")
+
+
+def kl_template() -> Template:
+    """Koh's lair (one natural part, ground layer KL_G): a dark mound of Koh's stone rising from the plains, mossy and
+    cragged with dead snags on it, and a cave mouth in a rock face on its south side. A winding tunnel runs in and down
+    round the cavern (cobwebs, a few dim wisp caps) and opens high on its north-west side into a vast round cavern about
+    64 across and 42 high, its floor near the bottom of the world. In the middle stands a huge dead tree: a trunk six
+    wide at the base twisted from three strands, gnarled branches reaching out and up and hooking down at their tips
+    like claws, roots running over the floor and up into the walls. Light falls on it through three cracks in the roof;
+    stalactites, stalagmites, pale moss, cobwebs, bones and a few glowing wisp caps. The marker koh_lair_center stands
+    on the floor in front of the tree."""
+    S, G, H, c = KL_S, KL_G, KL_H, KL_C
+    t = Template(S, H, S)
+    rnd = random.Random(4400)
+    STONE, WILD, MOSS, ROOTS = ab("koh_stone"), ab("wild_stone"), ab("pale_moss"), ab("koh_roots")
+    COBWEB, WISP, GHOST = "minecraft:cobweb", ab("wisp_cap"), ab("ghost_grass")
+
+    def put(dx, y, dz, s):
+        t.set(c + dx, y, c + dz, s)
+
+    def get(dx, y, dz):
+        return t.get(c + dx, y, c + dz)
+
+    def bark(vx, vy, vz):
+        return ab("koh_bark", axis=max((abs(vx), "x"), (abs(vy), "y"), (abs(vz), "z"))[1])
+
+    # ---- the rock: the mound over the ground, solid rock round the cavern and the tunnel down to the bottom layer
+    for dx in range(-c, c + 1):
+        for dz in range(-c, c + 1):
+            top = kl_mound(dx, dz)
+            r = math.hypot(dx, dz)
+            if top is None and r > 46:
+                continue
+            top = KL_G if top is None else top
+            flat = all(abs((kl_mound(dx + a, dz + b) or KL_G) - top) <= 1 for (a, b) in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            for y in range(0 if r <= 46 else KL_G - 4, top + 1):
+                s = kl_rock(dx, y, dz)
+                if y == top and flat and kl_noise(dx * 1.7 + 9, dz * 1.7 - 4) > 0.15:
+                    s = MOSS
+                put(dx, y, dz, s)
+    # a cliff round the cave mouth (south), its face steep, the mouth framed in pale wild stone
+    for dx in range(-13, 14):
+        for dz in range(34, c + 1):
+            dd = math.hypot(dx * 0.85, (dz - 42) * (1.0 if dz < 42 else 1.9))
+            hgt = int(17 - dd * 1.05 + 1.5 * kl_noise(dx * 2, dz * 2))
+            for y in range(KL_G - 3, KL_G + hgt + 1):
+                if get(dx, y, dz) in (None, AIR):
+                    put(dx, y, dz, kl_rock(dx, y, dz))
+    # ---- the cavern
+    cave = {}
+    for dx in range(-40, 41):
+        for dz in range(-40, 41):
+            if math.hypot(dx, dz) >= kl_cave_radius(math.atan2(dz, dx)):
+                continue
+            f, ce = kl_floor(dx, dz), kl_ceiling(dx, dz)
+            if ce < f + 3:
+                continue
+            cave[(dx, dz)] = (f, ce)
+            for y in range(f + 1, ce + 1):
+                put(dx, y, dz, AIR)
+    # ---- the tunnel: in from the mouth, round the cavern going down, out onto a ledge over the cavern floor
+    path = [(0.0, 52.0 - i, KL_G + 1 - i * 0.42) for i in range(13)]
+    th0, n = math.pi / 2, 120
+    for i in range(1, n + 1):
+        th = th0 + i * 2.2 / n
+        path.append((40 * math.cos(th), 40 * math.sin(th), path[12][2] - i * 17.5 / n))
+    th1 = th0 + 2.2
+    for i in range(1, 15):
+        r = 40 - i
+        path.append((r * math.cos(th1), r * math.sin(th1), path[-1][2] - 0.3))
+    for (px, pz, fy) in path:
+        for a in range(-4, 5):
+            for b in range(-4, 5):
+                hr = math.hypot(a, b)
+                if hr > 3.3:
+                    continue
+                x, z = int(round(px)) + a, int(round(pz)) + b
+                f = int(round(fy))
+                for y in range(f + 1, f + 7 - int(hr * hr / 4.4)):
+                    put(x, y, z, AIR)
+    for i, (px, pz, fy) in enumerate(path):
+        x, z, f = int(round(px)), int(round(pz)), int(round(fy))
+        if i % 14 == 7 and get(x, f, z) not in (None, AIR):
+            put(x, f, z, MOSS)
+            put(x, f + 1, z, WISP)
+        if i % 9 == 4:
+            for (a, b) in ((2, 2), (-2, -2), (2, -2), (-2, 2)):
+                if get(x + a, f + 4, z + b) == AIR and get(x + a, f + 5, z + b) not in (None, AIR) and rnd.random() < 0.5:
+                    put(x + a, f + 4, z + b, COBWEB)
+    # the mouth: its rim pale wild stone and moss, bones and a skull on its sill, two dead snags over it
+    for dx in range(-7, 8):
+        for dz in range(40, c + 1):
+            for y in range(KL_G - 1, KL_G + 12):
+                s = get(dx, y, dz)
+                if s in (None, AIR):
+                    continue
+                if any(get(dx + a, y + e, dz + b) == AIR for (a, e, b) in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))):
+                    if dz >= 44 or y > KL_G:
+                        put(dx, y, dz, WILD if (dx + y) % 3 else MOSS)
+    for (dx, dz, s) in ((-2, 47, "minecraft:bone_block[axis=x]"), (2, 45, f"minecraft:skeleton_skull[powered=false,rotation=8]"),
+                        (1, 48, "minecraft:bone_block[axis=z]")):
+        for y in range(KL_G - 3, KL_G + 6):
+            if get(dx, y, dz) == AIR and get(dx, y - 1, dz) not in (None, AIR):
+                put(dx, y, dz, s)
+                break
+    for sx in (-9, 9):
+        top = KL_G
+        for y in range(KL_G + 16, KL_G - 2, -1):
+            if get(sx, y, 46) not in (None, AIR):
+                top = y
+                break
+        for y in range(top + 1, top + 6):
+            put(sx, y, 46, bark(0, 1, 0))
+        put(sx + (1 if sx > 0 else -1), top + 5, 46, bark(1, 0, 0))
+        put(sx, top + 6, 46 - 1, bark(0, 0, 1))
+        put(sx + (1 if sx > 0 else -1), top + 6, 46, COBWEB)
+    # ---- the light shafts: narrow cracks from the top of the mound into the cavern's roof
+    for (sx, sz) in KL_SHAFTS:
+        for (a, b) in ((0, 0), (1, 0), (1, 1), (0, -1)):
+            x, z = sx + a, sz + b
+            top = kl_mound(x, z) or KL_G
+            for y in range(kl_ceiling(x, z) - 1, top + 2):
+                put(x, y, z, AIR)
+        for (a, b) in ((-1, 0), (2, 1), (0, 1), (1, -1), (2, 0), (-1, -1)):
+            top = kl_mound(sx + a, sz + b)
+            if top is not None:
+                put(sx + a, top + 1, sz + b, STONE)
+    # ---- the tree
+    f0 = kl_floor(0, 0)
+    tree = set()
+
+    def blob(x, y, z, r, s, only_air=True):
+        n = int(math.ceil(r))
+        for a in range(-n, n + 1):
+            for b in range(-n, n + 1):
+                for e in range(-n, n + 1):
+                    if a * a + b * b + e * e <= r * r + 0.2:
+                        p = (int(round(x)) + a, int(round(y)) + e, int(round(z)) + b)
+                        if not only_air or get(*p) == AIR:
+                            put(*p, s)
+                            tree.add(p)
+
+    def limb(x, y, z, psi, L, r0, r1, up, curl, wob=0.25, clip=True):
+        """A branch from (x, y, z): out along psi, rising at `up` degrees and bending down by `curl` towards its tip,
+        thick (r0) at its foot and thin (r1) at its tip. Returns the points along it."""
+        pts = []
+        ds = 0.45
+        n = max(2, int(L / ds))
+        for j in range(n):
+            f = j / n
+            el = math.radians(up - curl * f ** 1.5)
+            a = psi + wob * math.sin(f * 5 + psi * 3)
+            vx, vy, vz = math.cos(el) * math.cos(a), math.sin(el), math.cos(el) * math.sin(a)
+            x, y, z = x + vx * ds, y + vy * ds, z + vz * ds
+            pts.append((x, y, z))
+            r = r1 + (r0 - r1) * (1 - f) ** 0.8
+            m = int(math.ceil(r))
+            for aa in range(-m, m + 1):
+                for bb in range(-m, m + 1):
+                    for e in range(-m, m + 1):
+                        if aa * aa + bb * bb + e * e <= r * r + 0.2:
+                            p = (int(round(x)) + aa, int(round(y)) + e, int(round(z)) + bb)
+                            if not clip or get(*p) == AIR:
+                                put(*p, bark(vx, vy, vz) if r > 0.75 else ROOTS)
+                                tree.add(p)
+        return pts
+
+    # the trunk: three strands twisting round each other, flared into buttresses at the foot
+    th_ = 40
+    for y in range(f0 + 1, f0 + th_):
+        h = y - f0
+        ax, az = 1.6 * math.sin(h * 0.085), 1.3 * math.sin(h * 0.07 + 1.0)
+        for k in range(3):
+            ph = h * 0.19 + k * 2 * math.pi / 3
+            rho = max(0.7, 2.3 - h * 0.035)
+            cx_, cz_ = ax + rho * math.cos(ph), az + rho * math.sin(ph)
+            rs = max(1.0, 2.4 - h * 0.035) + max(0.0, 5 - h) * 0.75
+            for a in range(-9, 10):
+                for b in range(-9, 10):
+                    if math.hypot(a - cx_, b - cz_) <= rs:
+                        put(a, y, b, bark(0, 1, 0))
+                        tree.add((a, y, b))
+    # the branches: eight great limbs from the upper trunk reaching out and up, then hooking down like claws, each
+    # with two side branches, and three crooked fingers at every tip
+    for i in range(8):
+        psi = i * 2 * math.pi / 8 + 0.35 * math.sin(i * 1.7)
+        h0 = 17 + (i * 5) % 16
+        x0, z0 = 1.6 * math.sin(h0 * 0.085), 1.3 * math.sin(h0 * 0.07 + 1.0)
+        L = 22 + (i * 7) % 9
+        pts = limb(x0, f0 + h0, z0, psi, L, 2.4, 0.7, 62 - (i % 3) * 8, 115)
+        for (frac, dpsi, ln) in ((0.38, 0.8, 0.5), (0.6, -0.75, 0.42)):
+            sx_, sy_, sz_ = pts[int(frac * len(pts))]
+            sub = limb(sx_, sy_, sz_, psi + dpsi, L * ln, 1.3, 0.5, 45, 120)
+            ex, ey, ez = sub[-1]
+            for d in (-0.6, 0.6):
+                limb(ex, ey, ez, psi + dpsi + d, 3.5, 0.6, 0.5, -10, 70, wob=0.0)
+        ex, ey, ez = pts[-1]
+        for d in (-0.7, 0.0, 0.7):
+            limb(ex, ey, ez, psi + d, 5, 0.75, 0.5, 0, 90, wob=0.0)
+    # the crown: two limbs carrying on straight up from the top of the trunk towards the roof
+    top_x, top_z = 1.6 * math.sin(th_ * 0.085), 1.3 * math.sin(th_ * 0.07 + 1.0)
+    for psi in (0.9, 4.0):
+        limb(top_x, f0 + th_ - 1, top_z, psi, 12, 1.5, 0.6, 72, 60)
+    # the roots: over the floor, half sunk in it, and up into the walls
+    for k in range(11):
+        psi = k * 2 * math.pi / 11 + 0.25 * math.sin(k * 2.3)
+        x, z, s = 2.5 * math.cos(psi), 2.5 * math.sin(psi), 0.0
+        climbing, y = 0, None
+        while s < 40 and climbing < 7:
+            a = psi + 0.35 * math.sin(s * 0.21 + k)
+            r = max(0.6, 2.2 - s * 0.045)
+            if climbing:
+                y += 1
+                x, z = x + 0.35 * math.cos(a), z + 0.35 * math.sin(a)
+                climbing += 1
+            else:
+                x, z = x + 0.6 * math.cos(a), z + 0.6 * math.sin(a)
+                key = (int(round(x)), int(round(z)))
+                if key not in cave:
+                    climbing, y = 1, (y if y is not None else f0)
+                else:
+                    y = cave[key][0] + 0.5
+            s += 0.6
+            n = int(math.ceil(r))
+            for aa in range(-n, n + 1):
+                for bb in range(-n, n + 1):
+                    for e in range(-n, n + 1):
+                        if aa * aa + bb * bb + e * e <= r * r + 0.2:
+                            p = (int(round(x)) + aa, int(round(y)) + e, int(round(z)) + bb)
+                            if e >= -1:
+                                put(*p, bark(math.cos(a), 0.6 if climbing else 0, math.sin(a)) if r > 1.0 else ROOTS)
+                                tree.add(p)
+    # ---- the cavern's dressing: moss on the floor, stalactites and stalagmites, cobwebs, bones, wisp caps
+    for (dx, dz), (f, ce) in cave.items():
+        if get(dx, f, dz) == STONE and math.sin(0.21 * dx + 0.4) * math.cos(0.17 * dz) + 0.5 * math.sin(0.4 * (dx - dz)) > 0.35:
+            put(dx, f, dz, MOSS)
+    cols = sorted(cave)
+    for _ in range(46):
+        dx, dz = rnd.choice(cols)
+        f, ce = cave[(dx, dz)]
+        if math.hypot(dx, dz) < 5:
+            continue
+        ln = rnd.randint(2, 7)
+        for i in range(ln):
+            if get(dx, ce - i, dz) == AIR and ce - i > f + 3:
+                put(dx, ce - i, dz, STONE)
+        if ln >= 5:
+            for (a, b) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for i in range(2):
+                    if get(dx + a, ce - i, dz + b) == AIR:
+                        put(dx + a, ce - i, dz + b, STONE)
+    for _ in range(26):
+        dx, dz = rnd.choice(cols)
+        f, ce = cave[(dx, dz)]
+        if math.hypot(dx, dz) < 9 or get(dx, f + 1, dz) != AIR:
+            continue
+        for i in range(1, rnd.randint(2, 5)):
+            put(dx, f + i, dz, STONE)
+    for (x, y, z) in sorted(tree):
+        for (a, e, b) in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0)):
+            p = (x + a, y + e, z + b)
+            if get(*p) == AIR and rnd.random() < 0.035 and get(p[0], p[1] - 1, p[2]) == AIR:
+                put(*p, COBWEB)
+    for _ in range(16):
+        dx, dz = rnd.choice(cols)
+        f, _ce = cave[(dx, dz)]
+        if math.hypot(dx, dz) < 6 or get(dx, f + 1, dz) != AIR or get(dx, f, dz) in (None, AIR):
+            continue
+        put(dx, f + 1, dz, "minecraft:bone_block[axis=x]" if rnd.random() < 0.5 else "minecraft:bone_block[axis=z]")
+        for (a, b) in ((1, 0), (0, 1)):
+            if get(dx + a, f + 1, dz + b) == AIR and get(dx + a, f, dz + b) not in (None, AIR):
+                put(dx + a, f + 1, dz + b, f"minecraft:skeleton_skull[powered=false,rotation={rnd.randint(0, 15)}]")
+                break
+    placed = 0
+    for (dx, dz) in rnd.sample(cols, len(cols)):
+        f, _ce = cave[(dx, dz)]
+        if get(dx, f, dz) == MOSS and get(dx, f + 1, dz) == AIR and math.hypot(dx, dz) > 5:
+            put(dx, f + 1, dz, WISP)
+            placed += 1
+            if placed >= 22:
+                break
+    # ---- the mound's top: dead snags, ghost grass on the moss
+    for (sx, sz, h) in ((-14, -10, 6), (12, -16, 5), (-20, 12, 4), (17, 13, 7)):
+        top = kl_mound(sx, sz)
+        if top is None:
+            continue
+        for y in range(top + 1, top + h + 1):
+            put(sx, y, sz, bark(0, 1, 0))
+        for (a, b, e) in ((1, 0, h - 1), (-1, 0, h - 2), (0, 1, h), (2, 0, h), (-2, -1, h - 1)):
+            put(sx + a, top + e, sz + b, bark(a, 0, b))
+        put(sx + 2, top + h + 1, sz, COBWEB)
+    for dx in range(-48, 49):
+        for dz in range(-48, 49):
+            top = kl_mound(dx, dz)
+            if top is not None and get(dx, top, dz) == MOSS and get(dx, top + 1, dz) is None and rnd.random() < 0.35:
+                put(dx, top + 1, dz, GHOST)
+    # ---- the marker: on the floor in front of the tree
+    mx, mz = KL_CENTER
+    f = cave[(mx, mz)][0]
+    put(mx, f, mz, STONE)
+    for y in range(f + 1, f + 4):
+        put(mx, y, mz, AIR)
+    put(mx, f + 1, mz, ab("koh_lair_center"))
+    return t
+
+
+def check_kohs_lair(t: Template):
+    """One marker, and a walk from it out of the cave mouth (steps up of one, drops of three at most)."""
+    marks = [p for p, (s, _n) in t.blocks.items() if s == ab("koh_lair_center")]
+    assert len(marks) == 1, marks
+
+    def open_(p):
+        s = t.get(*p)
+        return s is None or s in (AIR, "minecraft:cobweb") or s in MARKERS or not _is_full(s) and "bark" not in s
+
+    def stand(p):
+        x, y, z = p
+        return open_(p) and open_((x, y + 1, z)) and not open_((x, y - 1, z)) and t.get(x, y - 1, z) is not None
+
+    start = marks[0]
+    seen, queue = {start}, [start]
+    out = False
+    while queue:
+        x, y, z = queue.pop()
+        if z >= KL_C + 50:
+            out = True
+            break
+        for (a, b) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            for e in (1, 0, -1, -2, -3):
+                q = (x + a, y + e, z + b)
+                if q not in seen and 0 <= q[0] < KL_S and 0 <= q[2] < KL_S and 1 <= q[1] < KL_H - 1 and stand(q):
+                    if e == 1 and not open_((x, y + 2, z)):
+                        continue
+                    seen.add(q)
+                    queue.append(q)
+                    break
+    assert out, f"no way from Koh's lair to the cave mouth ({len(seen)} spots reached)"
+    return len(seen)
+
+
+def kohs_lair():
+    templates = {"lair": kl_template()}
+    parts = [Part("lair", 0, 0, mode="natural", ground=KL_G, fill=ab("koh_stone"))]
+    return templates, parts, 12, {}
+
+
+# ---------------------------------------------------------------------------------------------- the Fog of Lost Souls
+
+# each horn: (length, base radius, how far it bends over in degrees, lean, twist, direction, base offset (x, z))
+FOG_HORNS = {
+    "fog_horn_1": [(34, 4.2, 205, 0, 0.35, 0.0, (0, 0))],
+    "fog_horn_2": [(25, 3.1, 250, 8, -0.6, 1.2, (0, 0))],
+    "fog_horn_3": [(42, 5.0, 175, 18, 0.25, 2.4, (0, 0))],
+    "fog_horn_4": [(21, 2.9, 215, 4, 0.5, 0.4, (0, 0)), (16, 2.3, 235, 10, -0.4, 3.3, (5, 2))],
+}
+FH_SINK = 4  # how deep a horn's root goes into the ground
+
+
+def fog_horn_template(spec: list, seed: int) -> tuple[Template, int]:
+    """A great horn of dark horn stone rising from ash and curling over like a claw (or two from one root): a tube along
+    a curve that starts upright, bends over by `bend` degrees and twists a little sideways, tapering to a point, with
+    rings of ashen stone round it and ash and boulders at its foot. Returns the template and its ground layer."""
+    rnd = random.Random(seed)
+    cells: dict = {}
+    for (L, r0, bend, lean, twist, az, (ox, oz)) in spec:
+        path = [(float(ox), float(y), float(oz), (0.0, 1.0, 0.0), r0 + 0.5) for y in range(-FH_SINK - 1, 1)]
+        x, y, z = float(ox), 0.0, float(oz)
+        ds = 0.4
+        n = int(L / ds)
+        for i in range(n):
+            f = i / n
+            el = math.radians(90 - lean * f - bend * f ** 1.35)
+            psi = az + twist * f
+            v = (math.cos(el) * math.cos(psi), math.sin(el), math.cos(el) * math.sin(psi))
+            x, y, z = x + v[0] * ds, y + v[1] * ds, z + v[2] * ds
+            path.append((x, y, z, v, r0 * (1 - f) ** 0.85 + 0.4))
+        for i, (px, py, pz, v, r) in enumerate(path):
+            band = i % 10 < 2 and py > 0.5
+            axis = max((abs(v[0]), "x"), (abs(v[1]), "y"), (abs(v[2]), "z"))[1]
+            m = int(math.ceil(r))
+            for a in range(-m, m + 1):
+                for b in range(-m, m + 1):
+                    for e in range(-m, m + 1):
+                        dd = a * a + b * b + e * e
+                        if dd <= r * r:
+                            key = (int(round(px)) + a, int(round(py)) + e, int(round(pz)) + b)
+                            outer = dd > (r - 1.1) ** 2
+                            cells[key] = ab("ashen_stone") if band and outer else ab("horn_stone", axis=axis)
+        # ash and boulders round its foot
+        for _ in range(int(10 + r0 * 3)):
+            ang = rnd.uniform(0, 2 * math.pi)
+            d = r0 + rnd.uniform(0.5, 4.5)
+            bx, bz = int(round(ox + d * math.cos(ang))), int(round(oz + d * math.sin(ang)))
+            cells.setdefault((bx, 0, bz), ab("soul_ash"))
+            if rnd.random() < 0.4:
+                cells.setdefault((bx, 1, bz), ab("ashen_stone") if rnd.random() < 0.6 else ab("soul_ash"))
+    xs = [k[0] for k in cells]
+    ys = [k[1] for k in cells]
+    zs = [k[2] for k in cells]
+    t = Template(max(xs) - min(xs) + 1, max(ys) - min(ys) + 1, max(zs) - min(zs) + 1)
+    for (x, y, z), s in cells.items():
+        t.set(x - min(xs), y - min(ys), z - min(zs), s)
+    return t, -min(ys)
+
+
+def fog_horn(name: str):
+    def builder():
+        t, g = fog_horn_template(FOG_HORNS[name], sum(map(ord, name)))
+        # rigid and nothing filled under it (seabed mode, on land): a curl over open ground must not grow a column
+        return {"horn": t}, [Part("horn", 0, 0, mode="seabed", ground=g)], 12, {}
+    return builder
+
+
+# ---------------------------------------------------------------------------------------------- ruins on the plains
+
+def spirit_ruin_template(kind: int) -> Template:
+    """A small weathered ruin of wild stone (a natural part, ground layer 2, on a footing of wild stone) overgrown with
+    the plains' spirit plants: 1, a broken shrine on a platform with four snapped pillars, a fallen one and a mossy
+    altar with a glowing wisp cap; 2, a broken ring of standing stones (two fallen) round a little dais; 3, the shell
+    of a small house, its walls broken to different heights, a fallen corner, a stair to nowhere."""
+    rnd = random.Random(300 + kind)
+    WSB, CWS, WS = ab("wild_stone_bricks"), ab("chiseled_wild_stone"), ab("wild_stone")
+    TURF, LOAM, MOSS = ab("spirit_turf"), ab("spirit_loam"), ab("pale_moss")
+    LILY, GG, WISP, REED = ab("spirit_lily"), ab("ghost_grass"), ab("wisp_cap"), ab("soul_reed")
+    g = 2
+    size = {1: (15, 12, 15), 2: (19, 9, 19), 3: (15, 9, 13)}[kind]
+    t = Template(*size)
+    cx, cz = size[0] // 2, size[2] // 2
+
+    def plant_on(x, z, y, ground, plants):
+        t.set(x, y, z, ground)
+        if rnd.random() < 0.75:
+            t.set(x, y + 1, z, rnd.choice(plants))
+
+    if kind == 1:
+        for a in range(-6, 7):
+            for b in range(-6, 7):
+                x, z = cx + a, cz + b
+                rim = max(abs(a), abs(b)) == 6
+                if rim and rnd.random() < 0.35:
+                    plant_on(x, z, g, TURF, (GG, LILY))
+                    t.set(x, g - 1, z, WS)
+                    continue
+                t.set(x, g - 1, z, WS)
+                t.set(x, g - 2, z, WS)
+                r = rnd.random()
+                if r < 0.14:
+                    plant_on(x, z, g, TURF, (LILY, GG, GG))
+                elif r < 0.22:
+                    t.set(x, g, z, MOSS)
+                else:
+                    t.set(x, g, z, WSB)
+                if max(abs(a), abs(b)) <= 4 and not (max(abs(a), abs(b)) == 4 and rnd.random() < 0.3):
+                    t.set(x, g + 1, z, CWS if max(abs(a), abs(b)) == 4 and (a + b) % 2 == 0 else WSB)
+        for (a, b, h) in ((-3, -3, 7), (3, -3, 3), (3, 3, 5), (-3, 3, 2)):
+            for y in range(g + 2, g + 2 + h):
+                t.set(cx + a, y, cz + b, CWS if y == g + 2 or (h == 7 and y == g + 1 + h) else WSB)
+            t.set(cx + a, g + 2 + h, cz + b, MOSS)
+        for i in range(4):  # the fallen pillar
+            t.set(cx - 5 + i, g + 2, cz + 5, WSB if i < 3 else CWS)
+        t.set(cx, g + 2, cz, CWS)
+        t.set(cx, g + 3, cz, MOSS)
+        t.set(cx, g + 4, cz, WISP)
+        for a in range(-1, 2):  # steps up on the south side
+            t.set(cx + a, g + 1, cz + 5, WSB)
+            t.set(cx + a, g, cz + 6, WSB)
+    elif kind == 2:
+        for a in range(-9, 10):
+            for b in range(-9, 10):
+                d = math.hypot(a, b)
+                if d > 8.6:
+                    continue
+                x, z = cx + a, cz + b
+                t.set(x, g - 1, z, WS)
+                if 5.5 <= d <= 7.0 and rnd.random() < 0.65:
+                    t.set(x, g, z, WSB if rnd.random() < 0.8 else MOSS)
+                elif rnd.random() < 0.3:
+                    plant_on(x, z, g, TURF, (GG, GG, LILY))
+                else:
+                    t.set(x, g, z, TURF)
+        for k in range(8):
+            ang = k * math.pi / 4 + 0.2
+            x, z = cx + int(round(6.3 * math.cos(ang))), cz + int(round(6.3 * math.sin(ang)))
+            if k in (2, 5):  # fallen outwards
+                for i in range(4):
+                    t.set(x + int(round(i * math.cos(ang))), g + 1, z + int(round(i * math.sin(ang))), WS if i < 3 else CWS)
+                continue
+            h = 3 + (k * 5) % 3
+            for y in range(g + 1, g + 1 + h):
+                t.set(x, y, z, WS if y < g + h else CWS)
+            t.set(x, g + 1 + h, z, MOSS)
+        for a in range(-1, 2):
+            for b in range(-1, 2):
+                t.set(cx + a, g + 1, cz + b, CWS if a == 0 or b == 0 else WSB)
+        t.set(cx, g + 2, cz, MOSS)
+        t.set(cx, g + 3, cz, WISP)
+        for (a, b) in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+            t.set(cx + a, g, cz + b, TURF)
+            t.set(cx + a, g + 1, cz + b, LILY)
+    else:
+        x0, x1, z0, z1 = cx - 5, cx + 5, cz - 4, cz + 4
+        for x in range(x0 - 1, x1 + 2):
+            for z in range(z0 - 1, z1 + 2):
+                t.set(x, g - 1, z, WS)
+                inside = x0 < x < x1 and z0 < z < z1
+                if inside:
+                    r = rnd.random()
+                    if r < 0.25:
+                        plant_on(x, z, g, LOAM, (REED, GG))
+                    elif r < 0.35:
+                        t.set(x, g, z, MOSS)
+                    else:
+                        t.set(x, g, z, WSB)
+                elif (x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)) and rnd.random() < 0.4:
+                    plant_on(x, z, g, TURF, (GG, LILY))
+                elif x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1):
+                    t.set(x, g, z, TURF)
+                else:
+                    t.set(x, g, z, WSB)
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                if not (x in (x0, x1) or z in (z0, z1)):
+                    continue
+                if z == z1 and cx - 1 <= x <= cx:
+                    continue  # the doorway
+                h = int(2 + 2.5 * (1 + math.sin(0.9 * x + 0.6 * z)) / 2 * 2)
+                if x >= x1 - 1 and z <= z0 + 1:
+                    h = 0  # the fallen corner
+                for y in range(g + 1, g + 1 + h):
+                    t.set(x, y, z, WSB if rnd.random() < 0.85 else WS)
+                if h and rnd.random() < 0.4:
+                    t.set(x, g + 1 + h, z, MOSS)
+        for (a, b, h) in ((x1 + 1, z0, 1), (x1 + 2, z0 + 1, 1), (x1, z0 - 1, 2), (x1 + 1, z0 - 1, 1)):
+            for y in range(g + 1, g + 1 + h):
+                t.set(a, y, b, WS)
+        for i in range(3):  # a stair to nowhere along the west wall
+            for y in range(g + 1, g + 2 + i):
+                t.set(x0 + 1 + i, y, z0 + 1, WSB)
+        t.set(x1 - 1, g, z1 - 1, MOSS)
+        t.set(x1 - 1, g + 1, z1 - 1, WISP)
+        t.set(cx, g, z1 + 1, TURF)
+        t.set(cx, g + 1, z1 + 1, LILY)
+    return t
+
+
+def spirit_ruin(kind: int):
+    def builder():
+        return {"ruin": spirit_ruin_template(kind)}, [Part("ruin", 0, 0, mode="natural", ground=2, fill=ab("wild_stone"))], 6, {}
+    return builder
+
+
 # =============================================================================================== worldgen JSON
 
 STRUCTURES = {
@@ -4273,12 +6042,30 @@ STRUCTURES = {
                                       "minecraft:deep_ocean"], 56, 20, 7731206),
     "fn_wreck": (fn_wreck, ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
                             "minecraft:cold_ocean", "minecraft:beach", "minecraft:stony_shore"], 80, 30, 7731207),
+    # the Spirit Wilds
+    "wan_shi_tongs_library": (wan_shi_tongs_library, ["avatarbending:spirit_plains", "avatarbending:spirit_dunes"], 32, 12, 7731210),
+    "kohs_lair": (kohs_lair, ["avatarbending:spirit_plains"], 44, 14, 7731211),
+    "fog_horn_1": (fog_horn("fog_horn_1"), ["avatarbending:fog_of_lost_souls"], 3, 1, 7731212),
+    "spirit_ruin_1": (spirit_ruin(1), ["avatarbending:spirit_plains"], 10, 4, 7731213),
 }
 # structures that take turns with another structure in its structure set (same biomes and spacing):
 # name: (builder, the other structure, this one's weight, the other's weight)
 VARIANTS = {
     "fire_temple_roku": (fire_temple_roku, "fire_temple", 3, 7),  # 3 in 10 fire temples have Roku's hall
+    "fog_horn_2": (fog_horn("fog_horn_2"), "fog_horn_1", 1, 1),  # the four horns of the Fog of Lost Souls share a set
+    "fog_horn_3": (fog_horn("fog_horn_3"), "fog_horn_1", 1, 1),
+    "fog_horn_4": (fog_horn("fog_horn_4"), "fog_horn_1", 1, 1),
+    "spirit_ruin_2": (spirit_ruin(2), "spirit_ruin_1", 1, 1),  # and the three ruins of the plains
+    "spirit_ruin_3": (spirit_ruin(3), "spirit_ruin_1", 1, 1),
 }
+# structure sets (and their biome tags) named apart from their first structure
+SET_NAMES = {"fog_horn_1": "fog_horns", "spirit_ruin_1": "spirit_ruins"}
+# structures placed in an earlier generation step than the rest: the big structures placed later replace them where
+# they overlap, so a ruin or a horn never breaks into the library or the lair
+STEPS = {name: "local_modifications" for name in ("fog_horn_1", "fog_horn_2", "fog_horn_3", "fog_horn_4", "spirit_ruin_1",
+                                                    "spirit_ruin_2", "spirit_ruin_3")}
+# structure sets kept away from another set: name: (the other structure, chunks)
+EXCLUSIONS = {"kohs_lair": ("wan_shi_tongs_library", 7)}
 # structure tags (tags/worldgen/structure/<tag>.json): the destinations of the wreck's treasure maps
 STRUCTURE_TAGS = {
     "fire_temple": ["fire_temple", "fire_temple_roku"],
@@ -4308,13 +6095,17 @@ def build() -> tuple[dict[str, Template], dict[str, dict]]:
             if all(p.home is None for p in parts if p.template == k):
                 templates[f"{name}/{k}"] = v
         base = VARIANTS[name][1] if name in VARIANTS else None
+        tag = SET_NAMES.get(base or name, base)
         structures[name] = structure_json(name, parts, max_slope, overrides,
-                                          biomes=f"#avatarbending:has_structure/{base}" if base else None)
+                                          biomes=f"#avatarbending:has_structure/{tag}" if tag else None)
+        structures[name]["step"] = STEPS.get(name, "surface_structures")
     check_sun_shaft(templates["fire_temple/temple"])
     check_sun_shaft(templates["fire_temple_roku/temple_roku"])
     check_roku(templates["fire_temple_roku/temple_roku"])
     check_wreck(templates["fn_wreck/wreck"])
     check_sanctuary(templates["air_temple/cave"])
+    check_library(templates["wan_shi_tongs_library/library"])
+    check_kohs_lair(templates["kohs_lair/lair"])
     templates["spirit_island"] = spirit_island()
     return templates, structures
 
@@ -4333,11 +6124,13 @@ def worldgen(structures: dict[str, dict]):
             if base == name:
                 members[0]["weight"] = base_weight
                 members.append({"structure": f"avatarbending:{vname}", "weight": weight})
-        write_json(DATA / f"worldgen/structure_set/{name}.json", {
-            "placement": {"type": "minecraft:random_spread", "salt": salt, "separation": separation, "spacing": spacing},
-            "structures": members,
-        })
-        write_json(DATA / f"tags/worldgen/biome/has_structure/{name}.json",
+        placement = {"type": "minecraft:random_spread", "salt": salt, "separation": separation, "spacing": spacing}
+        if name in EXCLUSIONS:
+            other, chunks = EXCLUSIONS[name]
+            placement["exclusion_zone"] = {"chunk_count": chunks, "other_set": f"avatarbending:{SET_NAMES.get(other, other)}"}
+        set_name = SET_NAMES.get(name, name)
+        write_json(DATA / f"worldgen/structure_set/{set_name}.json", {"placement": placement, "structures": members})
+        write_json(DATA / f"tags/worldgen/biome/has_structure/{set_name}.json",
                    {"replace": False, "values": [{"id": b, "required": False} for b in biomes]})
     for tag, names in STRUCTURE_TAGS.items():
         write_json(DATA / f"tags/worldgen/structure/{tag}.json", {"replace": False, "values": [f"avatarbending:{n}" for n in names]})

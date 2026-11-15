@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "avatarbending:fog_of_lost_souls",
+      "required": false
+    }
+  ]
+}

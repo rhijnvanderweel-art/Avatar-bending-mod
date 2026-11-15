@@ -1,0 +1,26 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7731212,
+    "separation": 1,
+    "spacing": 3
+  },
+  "structures": [
+    {
+      "structure": "avatarbending:fog_horn_1",
+      "weight": 1
+    },
+    {
+      "structure": "avatarbending:fog_horn_2",
+      "weight": 1
+    },
+    {
+      "structure": "avatarbending:fog_horn_3",
+      "weight": 1
+    },
+    {
+      "structure": "avatarbending:fog_horn_4",
+      "weight": 1
+    }
+  ]
+}

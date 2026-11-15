@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7731213,
+    "separation": 4,
+    "spacing": 10
+  },
+  "structures": [
+    {
+      "structure": "avatarbending:spirit_ruin_1",
+      "weight": 1
+    },
+    {
+      "structure": "avatarbending:spirit_ruin_2",
+      "weight": 1
+    },
+    {
+      "structure": "avatarbending:spirit_ruin_3",
+      "weight": 1
+    }
+  ]
+}

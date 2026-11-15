@@ -676,6 +676,28 @@ TERRAIN = {  # structure: (surface block, soil, deep)
     "fn_wreck": ("minecraft:sand", "minecraft:gravel", "minecraft:stone"),
 }
 OCEAN = {"kyoshi_island": 46, "fn_wreck": 50}  # structures previewed on a sea floor at about this height
+
+# the Spirit Wilds' blocks (approximate colours; their textures are made elsewhere) and the structures' ground
+_AB = "avatarbending:"
+COLORS.update({_AB + k: v for k, v in {
+    "spirit_turf": ((104, 176, 150), (112, 100, 122)), "spirit_loam": (104, 88, 108), "wild_stone": (112, 114, 128),
+    "wild_stone_bricks": (120, 121, 134), "chiseled_wild_stone": (130, 130, 144), "ashen_stone": (74, 66, 66),
+    "soul_ash": (96, 86, 80), "horn_stone": ((96, 58, 50), (70, 42, 40)), "spirit_sand": (226, 210, 168),
+    "library_sandstone": (214, 190, 140), "library_bricks": (198, 170, 120), "library_carved": (186, 156, 106),
+    "library_tiles": (52, 138, 132), "library_pillar": ((210, 186, 136), (196, 172, 122)), "library_gold": (236, 192, 66),
+    "library_dark_wood": (54, 44, 40), "library_bookshelf": ((70, 54, 44), (96, 66, 50)), "library_lamp": (110, 236, 140),
+    "koh_stone": (48, 45, 52), "koh_bark": ((64, 56, 52), (42, 36, 34)), "koh_roots": (58, 48, 42), "pale_moss": (168, 178, 160),
+    "spirit_lily": (232, 240, 255), "ghost_grass": (188, 208, 220), "wisp_cap": (150, 232, 255), "soul_reed": (118, 150, 140),
+    "library_chest": (176, 126, 52), "library_entrance": (255, 70, 200), "library_dome_entrance": (255, 70, 200),
+    "library_guardian": (255, 255, 255), "koh_lair_center": (255, 40, 40)}.items()})
+TRANSPARENT.update({_AB + "library_entrance": 0.45, _AB + "library_dome_entrance": 0.45, _AB + "library_guardian": 0.5,
+                    _AB + "koh_lair_center": 0.6})
+EMISSIVE |= {_AB + "library_lamp", _AB + "wisp_cap", "minecraft:ochre_froglight"}
+PLANTS |= {"spirit_lily", "ghost_grass", "wisp_cap", "soul_reed"}
+_WILDS = (_AB + "spirit_turf", _AB + "spirit_loam", _AB + "wild_stone")
+TERRAIN.update({"wan_shi_tongs_library": _WILDS, "kohs_lair": _WILDS, "spirit_ruin_1": _WILDS, "spirit_ruin_2": _WILDS,
+                "spirit_ruin_3": _WILDS})
+TERRAIN.update({f"fog_horn_{i}": (_AB + "soul_ash", _AB + "ashen_stone", _AB + "ashen_stone") for i in range(1, 5)})
 SEA_LEVEL = 63  # water up to y 62, like the game's sea level
 
 

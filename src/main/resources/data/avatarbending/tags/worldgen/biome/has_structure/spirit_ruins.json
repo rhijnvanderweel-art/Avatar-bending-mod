@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "avatarbending:spirit_plains",
+      "required": false
+    }
+  ]
+}

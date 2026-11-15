@@ -1,0 +1,19 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/spirit_ruins",
+  "step": "local_modifications",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 6,
+  "parts": [
+    {
+      "template": "avatarbending:spirit_ruin_3/ruin",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "natural",
+      "ground": 2,
+      "fill": "avatarbending:wild_stone"
+    }
+  ]
+}

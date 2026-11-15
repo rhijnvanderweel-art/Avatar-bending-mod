@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "avatarbending:spirit_plains",
+      "required": false
+    },
+    {
+      "id": "avatarbending:spirit_dunes",
+      "required": false
+    }
+  ]
+}

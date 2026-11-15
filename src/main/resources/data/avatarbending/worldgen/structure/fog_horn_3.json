@@ -1,0 +1,18 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/fog_horns",
+  "step": "local_modifications",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 12,
+  "parts": [
+    {
+      "template": "avatarbending:fog_horn_3/horn",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "seabed",
+      "ground": 10
+    }
+  ]
+}

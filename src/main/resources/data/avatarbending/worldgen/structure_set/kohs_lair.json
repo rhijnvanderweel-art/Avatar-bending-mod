@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7731211,
+    "separation": 14,
+    "spacing": 44,
+    "exclusion_zone": {
+      "chunk_count": 7,
+      "other_set": "avatarbending:wan_shi_tongs_library"
+    }
+  },
+  "structures": [
+    {
+      "structure": "avatarbending:kohs_lair",
+      "weight": 1
+    }
+  ]
+}
