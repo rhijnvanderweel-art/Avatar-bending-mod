@@ -13,6 +13,15 @@
    "scale": 3.0,
    "texture": "avatarbending:textures/entity/koh/koh.png"
   },
+  "lantern_wisp": {
+   "meshes": [
+    "lantern_wisp_idle",
+    "lantern_wisp_attack"
+   ],
+   "notes": "Draw translucent and emissive (the shell's vertex alpha is 140, the ribbons fade); the glow map is the whole wisp. Its core is 1.2 blocks above the model's origin, the ribbons reach down to about 0.",
+   "scale": 0.75,
+   "texture": "avatarbending:textures/entity/lantern_wisp/lantern_wisp.png"
+  },
   "wan_shi_tong": {
    "height_blocks": 5.0,
    "meshes": [
@@ -90,6 +99,31 @@
    "ticksPerFrame": 1.0,
    "triangles": 13072,
    "vertices": 10376
+  },
+  "lantern_wisp_attack": {
+   "events": {
+    "hit": 4
+   },
+   "frames": 8,
+   "glow": "avatarbending:textures/entity/lantern_wisp/lantern_wisp_glow.png",
+   "loop": false,
+   "notes": "Shrinks (1), flares: spikes of light shoot out of the core; the blast on frame 4.",
+   "scale": 0.75,
+   "texture": "avatarbending:textures/entity/lantern_wisp/lantern_wisp.png",
+   "ticksPerFrame": 1.0,
+   "triangles": 1512,
+   "vertices": 1214
+  },
+  "lantern_wisp_idle": {
+   "frames": 16,
+   "glow": "avatarbending:textures/entity/lantern_wisp/lantern_wisp_glow.png",
+   "loop": true,
+   "notes": "Bobbing and pulsing, ribbons waving.",
+   "scale": 0.75,
+   "texture": "avatarbending:textures/entity/lantern_wisp/lantern_wisp.png",
+   "ticksPerFrame": 2.0,
+   "triangles": 1512,
+   "vertices": 1214
   },
   "wan_shi_tong_fly": {
    "events": {
