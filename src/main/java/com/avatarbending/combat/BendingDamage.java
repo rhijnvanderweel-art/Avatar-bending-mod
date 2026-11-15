@@ -88,6 +88,7 @@ public final class BendingDamage {
 		boolean hadArmor = target.getArmorValue() > 0;
 		cookIfFire(target, kind);
 		if (!target.hurtServer(level, source, amount)) return 0;
+		lastStand(attacker, target);
 		if (hadArmor) Achievements.fire(attacker.player(), Achievements.ARMOR_HIT);
 		return amount;
 	}
@@ -103,7 +104,9 @@ public final class BendingDamage {
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
 		cookIfFire(target, kind);
-		return target.hurtServer(level, source, amount) ? amount : 0;
+		if (!target.hurtServer(level, source, amount)) return 0;
+		lastStand(attacker, target);
+		return amount;
 	}
 
 	/** Creatures the mod treats as big game: bending hits them harder (decision 128). */
@@ -158,6 +161,16 @@ public final class BendingDamage {
 	}
 
 	/** Sets a target on fire, unless it has Ember Skin (fire benders and fire-main avatars only burn from damage). */
+	/** Decision 128: a player who kills a player or a bender with bending while on their last hearts ("Last Stand"). */
+	private static void lastStand(Bender attacker, LivingEntity target) {
+		net.minecraft.server.level.ServerPlayer p = attacker.player();
+		if (p == null || !target.isDeadOrDying()) return;
+		if (!(target instanceof net.minecraft.world.entity.player.Player || target instanceof com.avatarbending.npc.BenderNpc)) return;
+		if (p.getHealth() <= com.avatarbending.config.BendingConfig.get().f("combat.lastStandHealth")) {
+			com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.LAST_STAND);
+		}
+	}
+
 	public static void ignite(LivingEntity target, float seconds) {
 		Bender b = Benders.of(target);
 		if (b != null && b.hasPassive(Element.FIRE)) return;

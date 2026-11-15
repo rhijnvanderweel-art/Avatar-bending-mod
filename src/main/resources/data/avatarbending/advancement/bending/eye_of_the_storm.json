@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/glowing_eyes",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "eye_of_the_storm"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.eye_of_the_storm.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.eye_of_the_storm.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "maelstrom": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "avatar_move.sky_maelstrom"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

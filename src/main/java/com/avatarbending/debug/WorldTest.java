@@ -262,7 +262,7 @@ final class WorldTest {
 		String top = blockName(wilds, new net.minecraft.core.BlockPos(8, ground - 1, 8));
 		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 3840 blocks: {}", ground, top, biomes);
 		// 26.3 builds block state caches only for vanilla's blocks; ModBlocks.init builds them for the mod's own
-		if (!ModBlocks.WILD_STONE.defaultBlockState().blocksMotion() || !ModBlocks.SPIRIT_OASIS_STONE.defaultBlockState().isSolid()) {
+		if (!ModBlocks.WILD_STONE.defaultBlockState().isSolid() || !ModBlocks.SPIRIT_OASIS_STONE.defaultBlockState().isSolid()) {
 			problems.add("the mod's blocks are not solid: their block state caches were never built");
 		}
 		if (ground < -372 || ground > -290) {

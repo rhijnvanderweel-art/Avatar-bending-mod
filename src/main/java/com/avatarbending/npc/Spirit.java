@@ -325,6 +325,9 @@ public class Spirit extends PathfinderMob {
 		if (level() instanceof ServerLevel server) {
 			BendingSounds.play(server, position(), "spirit.fade", 1f);
 			Fx.send(server, "spirit.fade", position().add(0, getBbHeight() * 0.5, 0), Vec3.ZERO, getBbWidth(), 0);
+			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+				com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.SPIRIT_SLAIN);
+			}
 		}
 		super.die(source);
 	}

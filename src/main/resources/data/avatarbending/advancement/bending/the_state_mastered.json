@@ -1,0 +1,37 @@
+{
+  "parent": "avatarbending:bending/glowing_eyes",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_state_mastered"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_state_mastered.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_state_mastered.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ten": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "avatar_move",
+        "min": 10
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

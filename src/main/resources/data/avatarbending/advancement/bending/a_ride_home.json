@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/he_who_knows",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "a_ride_home"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.a_ride_home.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.a_ride_home.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "carried": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "carried_out"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

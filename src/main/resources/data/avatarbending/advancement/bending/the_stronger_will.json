@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/clash_of_wills",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_stronger_will"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_stronger_will.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_stronger_will.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "won": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "beam_clash_won"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

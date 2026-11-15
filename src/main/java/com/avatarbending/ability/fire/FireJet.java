@@ -120,6 +120,9 @@ final class FireJet extends ActiveAbility {
 
 	/** The crash: a crater and a blast as big as the speed, the flyer stopped and unhurt. */
 	private void crash(Vec3 at, double v) {
+		if (bender.player() != null && !harmless()) {
+			com.avatarbending.advancement.Achievements.fire(bender.player(), com.avatarbending.advancement.Achievements.FIRE_JET_CRASH, v);
+		}
 		if (crashed) return;
 		crashed = true;
 		ConfigTree.Section c = cfg();

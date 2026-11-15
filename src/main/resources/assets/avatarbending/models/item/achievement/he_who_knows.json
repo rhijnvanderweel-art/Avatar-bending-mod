@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "avatarbending:item/achievement/he_who_knows"
+  }
+}

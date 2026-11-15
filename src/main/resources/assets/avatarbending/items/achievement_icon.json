@@ -192,6 +192,174 @@
           "type": "minecraft:model",
           "model": "avatarbending:item/achievement/the_avatar_whole"
         }
+      },
+      {
+        "when": "into_the_wilds",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/into_the_wilds"
+        }
+      },
+      {
+        "when": "lost_in_the_fog",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/lost_in_the_fog"
+        }
+      },
+      {
+        "when": "peace_of_mind",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/peace_of_mind"
+        }
+      },
+      {
+        "when": "spirit_hunter",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/spirit_hunter"
+        }
+      },
+      {
+        "when": "he_who_knows",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/he_who_knows"
+        }
+      },
+      {
+        "when": "you_can_look",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/you_can_look"
+        }
+      },
+      {
+        "when": "a_ride_home",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/a_ride_home"
+        }
+      },
+      {
+        "when": "face_to_face",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/face_to_face"
+        }
+      },
+      {
+        "when": "faceless",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/faceless"
+        }
+      },
+      {
+        "when": "a_face_like_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/a_face_like_stone"
+        }
+      },
+      {
+        "when": "the_face_stealer_falls",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_face_stealer_falls"
+        }
+      },
+      {
+        "when": "push_and_pull",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/push_and_pull"
+        }
+      },
+      {
+        "when": "koizilla",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/koizilla"
+        }
+      },
+      {
+        "when": "clash_of_wills",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/clash_of_wills"
+        }
+      },
+      {
+        "when": "the_stronger_will",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_stronger_will"
+        }
+      },
+      {
+        "when": "last_stand",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/last_stand"
+        }
+      },
+      {
+        "when": "flying_too_close",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/flying_too_close"
+        }
+      },
+      {
+        "when": "the_sky_falls",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_sky_falls"
+        }
+      },
+      {
+        "when": "a_moon_of_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/a_moon_of_stone"
+        }
+      },
+      {
+        "when": "eye_of_the_storm",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/eye_of_the_storm"
+        }
+      },
+      {
+        "when": "the_oceans_wrath",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_oceans_wrath"
+        }
+      },
+      {
+        "when": "walls_of_titans",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/walls_of_titans"
+        }
+      },
+      {
+        "when": "the_state_mastered",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_state_mastered"
+        }
+      },
+      {
+        "when": "every_achievement",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/every_achievement"
+        }
       }
     ],
     "fallback": {

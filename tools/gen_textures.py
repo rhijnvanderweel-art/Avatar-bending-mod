@@ -331,6 +331,242 @@ def _a27(c):
     c.poly([(8, 5.6), (9.1, 7.4), (6.9, 7.4)], fill=hexc("#ffffff"))
 
 
+# round 20 (decision 128)
+@ach("into_the_wilds")
+def _a28(c):
+    # a crack in the bedrock and a figure falling through into pale spirit light
+    c.rect(0, 0, 16, 5, hexc("#3a3a40"))
+    c.poly([(6, 5), (8, 2), (10, 5)], fill=hexc("#151518"))
+    c.ellipse(1, 9, 15, 16, fill=hexc("#7fd8e8"))
+    c.ellipse(4, 11, 12, 15, fill=hexc("#c8f4ff"))
+    c.rect(7.2, 5.5, 8.8, 10, hexc("#e0b088"))
+    c.ellipse(6.6, 4.6, 9.4, 7, fill=hexc("#e0b088"))
+
+
+@ach("lost_in_the_fog")
+def _a29(c):
+    # a grey figure head down in the fog
+    for y, a in ((3, 0.6), (9, 0.8), (13, 0.7)):
+        c.rect(0, y, 16, y + 2.4, hexc("#8a8a96"))
+    c.ellipse(6, 3, 10, 7, fill=hexc("#5a5a66"))
+    c.poly([(5.5, 7), (10.5, 7), (11, 15), (5, 15)], fill=hexc("#4a4a56"))
+    c.rect(6.4, 5.4, 7.4, 6.2, hexc("#c0ff8a"))
+    c.rect(8.6, 5.4, 9.6, 6.2, hexc("#c0ff8a"))
+
+
+@ach("peace_of_mind")
+def _a30(c):
+    # a potion with a calm leaf on it
+    c.rect(6.5, 1, 9.5, 4, hexc("#c8b080"))
+    c.ellipse(3, 4, 13, 15, fill=hexc("#cfe8f0"))
+    c.ellipse(4, 7, 12, 14.5, fill=hexc("#5fbf9a"))
+    c.poly([(8, 7.5), (10.5, 10), (8, 13), (5.5, 10)], fill=hexc("#d8f5c8"))
+
+
+@ach("spirit_hunter")
+def _a31(c):
+    # a lantern wisp with a spear through its light
+    c.ellipse(4, 3, 12, 11, fill=hexc("#9fe0ff"))
+    c.ellipse(6, 5, 10, 9, fill=hexc("#ffffff"))
+    c.line([(5, 8), (3, 15)], hexc("#9fe0ff"), 1.0)
+    c.line([(11, 8), (13, 15)], hexc("#9fe0ff"), 1.0)
+    c.line([(1, 15), (15, 1)], hexc("#8a5a2b"), 1.3)
+    c.poly([(15, 1), (12, 2), (14, 4)], fill=hexc("#d9d9d9"))
+
+
+@ach("he_who_knows")
+def _a32(c):
+    # the owl's heart-shaped face with golden eyes
+    c.ellipse(1, 1, 15, 15, fill=hexc("#3a2a1e"))
+    c.poly([(8, 3), (13, 5), (12.5, 11), (8, 14), (3.5, 11), (3, 5)], fill=hexc("#e8dcc4"))
+    for x in (5.5, 10.5):
+        c.ellipse(x - 1.8, 6, x + 1.8, 9.6, fill=hexc("#e8a020"))
+        c.ellipse(x - 0.7, 7.1, x + 0.7, 8.5, fill=hexc("#1a1008"))
+    c.poly([(8, 9.5), (9, 11.5), (8, 12.5), (7, 11.5)], fill=hexc("#c89a3a"))
+
+
+@ach("you_can_look")
+def _a33(c):
+    # a gold ingot and a diamond in a hand, a staring eye above
+    c.ellipse(4, 1, 12, 5, fill=hexc("#e8dcc4"))
+    c.ellipse(6.6, 1.8, 9.4, 4.2, fill=hexc("#e8a020"))
+    c.rect(7.6, 2.6, 8.4, 3.4, hexc("#1a1008"))
+    c.poly([(2, 10), (14, 10), (13, 15), (3, 15)], fill=hexc("#e0b088"))
+    c.poly([(5, 7), (8, 5.5), (11, 7), (8, 10.5)], fill=hexc("#5ff0e8"))
+    c.poly([(6.2, 7), (8, 6.2), (9.8, 7), (8, 9)], fill=hexc("#c8fffa"))
+
+
+@ach("a_ride_home")
+def _a34(c):
+    # great dark wings over a small figure, rising
+    c.poly([(8, 7), (1, 3), (2, 8), (5, 9)], fill=hexc("#3a2a1e"))
+    c.poly([(8, 7), (15, 3), (14, 8), (11, 9)], fill=hexc("#3a2a1e"))
+    c.ellipse(6, 4, 10, 9, fill=hexc("#5a4632"))
+    c.ellipse(6.8, 9.5, 9.2, 11.5, fill=hexc("#e0b088"))
+    c.rect(7.2, 11.5, 8.8, 15, hexc("#3f7d32"))
+
+
+@ach("face_to_face")
+def _a35(c):
+    # Koh's white mask in the dark
+    c.ellipse(1, 1, 15, 15, fill=hexc("#141018"))
+    c.ellipse(4, 2.5, 12, 14, fill=hexc("#ece6dc"))
+    for x in (6, 10):
+        c.ellipse(x - 1.4, 6, x + 1.4, 8.4, fill=hexc("#141018"))
+        c.rect(x - 0.4, 8.4, x + 0.4, 11, hexc("#141018"))
+    c.rect(7, 11.6, 9, 12.4, hexc("#b01828"))
+
+
+@ach("faceless")
+def _a36(c):
+    # a head with nothing on its face
+    c.ellipse(3, 1.5, 13, 14.5, fill=hexc("#c8a080"))
+    c.ellipse(4.5, 3, 11.5, 12, fill=hexc("#dcb898"))
+    c.rect(2, 1, 14, 3.5, hexc("#3a2a1e"))
+
+
+@ach("a_face_like_stone")
+def _a37(c):
+    # a calm face carved in stone
+    c.ellipse(3, 1.5, 13, 14.5, fill=hexc("#8a8a90"))
+    c.ellipse(4.5, 3, 11.5, 12.5, fill=hexc("#a8a8ae"))
+    c.rect(5, 7, 7, 7.8, hexc("#5a5a60"))
+    c.rect(9, 7, 11, 7.8, hexc("#5a5a60"))
+    c.rect(6.5, 11, 9.5, 11.6, hexc("#5a5a60"))
+
+
+@ach("the_face_stealer_falls")
+def _a38(c):
+    # Koh's mask split in two
+    c.ellipse(1, 1, 15, 15, fill=hexc("#141018"))
+    c.poly([(4, 3), (7.6, 2.5), (6.6, 8), (7.8, 14), (4, 12)], fill=hexc("#ece6dc"))
+    c.poly([(8.6, 2.5), (12, 3), (12, 12), (8.4, 14), (9.4, 8)], fill=hexc("#ece6dc"))
+    c.ellipse(4.8, 6, 6.6, 8, fill=hexc("#141018"))
+    c.ellipse(9.6, 6, 11.4, 8, fill=hexc("#141018"))
+
+
+@ach("push_and_pull")
+def _a39(c):
+    # the two fish circling: white and black
+    c.ellipse(1, 1, 15, 15, fill=hexc("#1a2a4a"))
+    c.poly([(8, 2), (13, 5), (12, 9), (8, 8), (5, 4)], fill=hexc("#f0f0f0"))
+    c.poly([(8, 14), (3, 11), (4, 7), (8, 8), (11, 12)], fill=hexc("#101010"))
+    c.rect(10, 4, 11, 5, hexc("#101010"))
+    c.rect(5, 11, 6, 12, hexc("#f0f0f0"))
+
+
+@ach("koizilla")
+def _a40(c):
+    # a towering figure of water with a blue light in its chest
+    c.poly([(8, 1), (12, 4), (13, 10), (11, 15), (5, 15), (3, 10), (4, 4)], fill=hexc("#2f6fd6"))
+    c.poly([(8, 2.5), (10.5, 5), (11, 10), (8, 13), (5, 10), (5.5, 5)], fill=hexc("#5fb3ff"))
+    c.ellipse(6.4, 6.4, 9.6, 9.6, fill=hexc("#d6f3ff"))
+    c.rect(5.5, 3.6, 6.8, 4.6, hexc("#ffffff"))
+    c.rect(9.2, 3.6, 10.5, 4.6, hexc("#ffffff"))
+
+
+@ach("clash_of_wills")
+def _a41(c):
+    # a fire beam and a blue beam meeting in a burst
+    c.line([(0, 8), (8, 8)], hexc("#ff7a1a"), 2.4)
+    c.line([(8, 8), (16, 8)], hexc("#3f8cf0"), 2.4)
+    c.ellipse(5, 5, 11, 11, fill=hexc("#fff2c0"))
+    for a in range(0, 360, 45):
+        import math
+        c.line([(8, 8), (8 + 7 * math.cos(math.radians(a)), 8 + 7 * math.sin(math.radians(a)))], hexc("#fff2c0"), 0.6)
+
+
+@ach("the_stronger_will")
+def _a42(c):
+    # one beam pushing through the other
+    c.line([(0, 8), (12, 8)], hexc("#ff7a1a"), 3.0)
+    c.line([(12, 8), (16, 8)], hexc("#3f8cf0"), 1.0)
+    c.ellipse(10, 4.5, 16, 11.5, fill=hexc("#fff2c0"))
+    c.line([(1, 8), (11, 8)], hexc("#ffe0a0"), 1.0)
+
+
+@ach("last_stand")
+def _a43(c):
+    # a cracked heart with a flame rising from it
+    c.poly([(8, 15), (2, 8), (2.5, 4), (5.5, 3), (8, 5.5), (10.5, 3), (13.5, 4), (14, 8)], fill=hexc("#c8202a"))
+    c.line([(8, 5.5), (7, 8.5), (9, 10), (7.8, 13)], hexc("#3a0a0e"), 0.8)
+    _flame(c, 8, 7, 1, 2.6, hexc("#ff7a1a"), hexc("#ffc04a"), hexc("#fff2c0"))
+
+
+@ach("flying_too_close")
+def _a44(c):
+    # a figure riding twin flames into a crater
+    c.poly([(0, 15), (4, 11), (12, 11), (16, 15)], fill=hexc("#5a4632"))
+    c.ellipse(4, 11.5, 12, 15, fill=hexc("#2a2018"))
+    c.ellipse(9.5, 1.5, 12.5, 4.5, fill=hexc("#e0b088"))
+    c.line([(11, 4.5), (8.5, 8)], hexc("#c8202a"), 1.4)
+    _flame(c, 6, 11, 7, 1.8, hexc("#ff7a1a"), hexc("#ffc04a"), hexc("#fff2c0"))
+
+
+@ach("the_sky_falls")
+def _a45(c):
+    # a burning comet falling
+    c.line([(1, 1), (10, 10)], hexc("#ff7a1a"), 3.0)
+    c.line([(2, 2), (10, 10)], hexc("#ffc04a"), 1.4)
+    c.ellipse(8, 8, 15, 15, fill=hexc("#5a3020"))
+    c.ellipse(9.5, 9.5, 13.5, 13.5, fill=hexc("#ff9a3a"))
+
+
+@ach("a_moon_of_stone")
+def _a46(c):
+    # a sphere of rock under a crescent
+    c.ellipse(2, 3, 14, 15, fill=hexc("#7a6a58"))
+    c.ellipse(4, 5, 9, 9, fill=hexc("#8e7e6a"))
+    c.ellipse(9, 10, 12, 13, fill=hexc("#5a4a3a"))
+    c.ellipse(10, 0.5, 15.5, 6, fill=hexc("#f0f0d0"))
+    c.ellipse(11.4, 0, 16, 4.6, fill=hexc("#1d2233"))
+
+
+@ach("eye_of_the_storm")
+def _a47(c):
+    c.line(c.spiral_points(8, 8, 0.6, 7.2, 2.2), hexc("#dfe9f2"), 1.4)
+    c.ellipse(6.6, 6.6, 9.4, 9.4, fill=hexc("#9fe7ff"))
+
+
+@ach("the_oceans_wrath")
+def _a48(c):
+    # a great curling wave
+    c.poly([(0, 15), (0, 9), (4, 4), (9, 2), (14, 4), (15, 8), (12, 6), (9, 7), (8, 11), (16, 15)], fill=hexc("#2f6fd6"))
+    c.poly([(4, 5), (9, 3), (13.5, 5), (12, 5.5), (9, 4.6), (5, 6)], fill=hexc("#d6f3ff"))
+
+
+@ach("walls_of_titans")
+def _a49(c):
+    # a towering wall of stone rising out of the ground
+    c.rect(2, 2, 14, 15, hexc("#7a6a58"))
+    for y in (4, 8, 12):
+        c.line([(2, y), (14, y)], hexc("#5a4a3a"), 0.6)
+    for x, y in ((6, 2), (10, 6), (5, 10), (11, 14)):
+        c.line([(x, y), (x, y + 2)], hexc("#5a4a3a"), 0.6)
+    c.rect(0, 14, 16, 16, hexc("#3a5a2a"))
+
+
+@ach("the_state_mastered")
+def _a50(c):
+    # ten points of light round glowing eyes
+    import math
+    for k in range(10):
+        a = math.radians(k * 36 - 90)
+        x, y = 8 + 6.4 * math.cos(a), 8 + 6.4 * math.sin(a)
+        c.ellipse(x - 1, y - 1, x + 1, y + 1, fill=hexc("#9fe7ff"))
+    c.rect(4, 6.5, 12, 9.5, hexc("#d9a46c"))
+    c.rect(5, 7.2, 7.4, 8.8, hexc("#ffffff"))
+    c.rect(8.6, 7.2, 11, 8.8, hexc("#ffffff"))
+
+
+@ach("every_achievement")
+def _a51(c):
+    # a golden arrow mark inside a full ring of the four elements, a star at the top
+    for el, a0 in [("air", -90), ("fire", 0), ("earth", 90), ("water", 180)]:
+        c.line(c.arc_points(8, 8, 6.8, a0, a0 + 90, 12), P(el, "main"), 2.0)
+    c.poly([(8, 3.5), (10.5, 8), (9, 8), (9, 12.5), (7, 12.5), (7, 8), (5.5, 8)], fill=hexc("#ffd84a"))
+
+
 def gen_achievement_icons() -> None:
     for name, fn in ACH.items():
         path = TEX / f"item/achievement/{name}.png"

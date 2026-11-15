@@ -213,6 +213,7 @@ public final class Koizilla {
 		become(f, BendingConfig.get().section(CFG));
 		if (f.body == null) return false;
 		f.body.finishGrowing();
+		com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.KOIZILLA);
 		return true;
 	}
 

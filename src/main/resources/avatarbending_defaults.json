@@ -259,7 +259,8 @@
       "shakeRadius": 40.0,
       "shakeStrength": 0.35,
       "finishTicks": 30
-    }
+    },
+    "lastStandHealth": 6.0
   },
   "items": {
     "windStaff": {

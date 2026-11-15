@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/lost_in_the_fog",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "peace_of_mind"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.peace_of_mind.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.peace_of_mind.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "calmed": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "fog_calmed"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

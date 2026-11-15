@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/first_bend",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "clash_of_wills"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.clash_of_wills.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.clash_of_wills.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "clash": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "beam_clash"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

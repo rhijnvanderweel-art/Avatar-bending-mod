@@ -236,6 +236,7 @@ public abstract class ActiveAbility {
 		firedOnce = true;
 		Achievements.fire(player, Achievements.FIRST_BEND);
 		if (fullMoon) Achievements.fire(player, Achievements.FULL_MOON_USE);
+		Achievements.stateMove(player, def.id());
 		if (bender.earnsExp()) Progression.award(player, def, Math.max(staminaSpent, cfg().f("staminaCost")), hitSomething);
 	}
 

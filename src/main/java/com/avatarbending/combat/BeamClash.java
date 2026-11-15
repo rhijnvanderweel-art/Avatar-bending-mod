@@ -81,6 +81,8 @@ public final class BeamClash {
 		ALL.add(clash);
 		BY_USER.put(a.user.getUUID(), clash);
 		BY_USER.put(b.user.getUUID(), clash);
+		if (a.user instanceof ServerPlayer pa) com.avatarbending.advancement.Achievements.fire(pa, com.avatarbending.advancement.Achievements.BEAM_CLASH);
+		if (b.user instanceof ServerPlayer pb) com.avatarbending.advancement.Achievements.fire(pb, com.avatarbending.advancement.Achievements.BEAM_CLASH);
 		root(a.user, true);
 		root(b.user, true);
 		Vec3 p = clash.point();
@@ -246,6 +248,7 @@ public final class BeamClash {
 		} else {
 			Beams.Beam loser = winner == a ? b : a;
 			Bender attacker = Benders.of(winner.user);
+			if (winner.user instanceof ServerPlayer wp) com.avatarbending.advancement.Achievements.fire(wp, com.avatarbending.advancement.Achievements.BEAM_CLASH_WON);
 			Vec3 axis = axisFor(winner);
 			Fx.send(level, "clash.win", originOf(winner), axis, (float) originOf(winner).distanceTo(loser.user.position()) + 8f,
 					winner == a ? 1 : 2);

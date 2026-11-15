@@ -123,7 +123,10 @@ public class LibraryBlockEntity extends BlockEntity {
 		boolean out = !now.isEmpty() || looseTreasure(level, box);
 		if (guardian != null) {
 			for (ServerPlayer p : inside) {
-				if (now.contains(p.getUUID()) && !carrying.contains(p.getUUID())) guardian.taunt(p);
+				if (now.contains(p.getUUID()) && !carrying.contains(p.getUUID())) {
+					guardian.taunt(p);
+					com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.LIBRARY_THIEF);
+				}
 			}
 		}
 		carrying.clear();

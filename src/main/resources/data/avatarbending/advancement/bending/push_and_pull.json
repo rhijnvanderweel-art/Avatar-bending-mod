@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/face_to_face",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "push_and_pull"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.push_and_pull.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.push_and_pull.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "secret": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "koh_secret"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/duel",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "last_stand"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.last_stand.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.last_stand.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "last_stand"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "avatarbending:bending/sparks_fly",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "flying_too_close"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.flying_too_close.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.flying_too_close.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crash": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "fire_jet_crash",
+        "min": 1.4
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

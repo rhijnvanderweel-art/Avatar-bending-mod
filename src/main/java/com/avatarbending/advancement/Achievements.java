@@ -51,6 +51,19 @@ public final class Achievements {
 	public static final String KOH_DEFEATED = "koh_defeated";
 	public static final String KOH_SECRET = "koh_secret";
 	public static final String SPIRIT_SLAIN = "spirit_slain";
+	public static final String BEAM_CLASH = "beam_clash";
+	public static final String BEAM_CLASH_WON = "beam_clash_won";
+	public static final String LAST_STAND = "last_stand";
+	public static final String KOIZILLA = "koizilla";
+	public static final String FIRE_JET_CRASH = "fire_jet_crash";
+	/** "avatar_move" with how many of the ten state moves were used, and "avatar_move.<move>" for each. */
+	public static final String AVATAR_MOVE = "avatar_move";
+	public static final String ALL_ACHIEVEMENTS = "all_achievements";
+	/** The Avatar State's ten moves (decision 109), in a fixed order for the bit mask of those used. */
+	private static final java.util.List<String> STATE_MOVES = java.util.List.of("air.sky_maelstrom", "air.gale_cannon", "water.oceans_wrath",
+			"fire.phoenix_dive", "fire.comet_fall", "earth.titan_wall", "earth.earthen_moon", "blood.blood_frenzy", "blood.moon_call",
+			"lightning.sky_splitter");
+	private static final String STATE_MOVES_USED = "avatar_moves_used";
 
 	private Achievements() {
 	}
@@ -64,5 +77,39 @@ public final class Achievements {
 
 	public static void fire(ServerPlayer player, String event, double value) {
 		if (player != null) TRIGGER.trigger(player, event, value);
+	}
+
+	/** A move done for real: if it is one of the Avatar State's own moves, done in the state, it counts (decision 128). */
+	public static void stateMove(ServerPlayer player, String abilityId) {
+		int i = STATE_MOVES.indexOf(abilityId);
+		if (i < 0 || !com.avatarbending.ability.avatar.AvatarState.active(player)) return;
+		var data = com.avatarbending.bender.Benders.data(player);
+		int mask = (int) data.stat(STATE_MOVES_USED) | (1 << i);
+		data.setStat(STATE_MOVES_USED, mask);
+		fire(player, AVATAR_MOVE + "." + abilityId.substring(abilityId.indexOf('.') + 1));
+		fire(player, AVATAR_MOVE, Integer.bitCount(mask));
+	}
+
+	/**
+	 * Every few seconds: whoever has every other achievement of the Bending tab gets the last one (decision 128,
+	 * "Avatar of Achievements").
+	 */
+	public static void checkAll(net.minecraft.server.MinecraftServer server) {
+		if (server.getTickCount() % 100 != 37) return;
+		var all = server.getAdvancements().getAllAdvancements();
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			boolean done = true;
+			int count = 0;
+			for (var holder : all) {
+				var id = holder.id();
+				if (!id.getNamespace().equals(AvatarBending.MOD_ID) || !id.getPath().startsWith("bending/") || id.getPath().endsWith("/every_achievement")) continue;
+				count++;
+				if (!p.getAdvancements().getOrStartProgress(holder).isDone()) {
+					done = false;
+					break;
+				}
+			}
+			if (done && count > 0) fire(p, ALL_ACHIEVEMENTS);
+		}
 	}
 }

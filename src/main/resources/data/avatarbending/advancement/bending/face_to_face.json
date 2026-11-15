@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/into_the_wilds",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "face_to_face"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.face_to_face.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.face_to_face.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "met": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "koh_met"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

@@ -134,6 +134,7 @@ public final class Insanity {
 			ServerLevel lvl = (ServerLevel) p.level();
 			DamageSource source = new DamageSource(lvl.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(LOST_MIND));
 			p.hurtServer(lvl, source, c.f("possessedDamage"));
+			com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.FOG_POSSESSED);
 			if (p.tickCount % 40 == 0) BendingSounds.play(p, "fog.possessed", 0.8f);
 		}
 	}
@@ -178,6 +179,8 @@ public final class Insanity {
 		s.fatigue.put(stack.getItem(), fatigue + c.f("fatiguePerMeal"));
 		set(p, level - relief);
 		if (relief >= 4f) BendingSounds.play(p, "fog.calm", Math.min(1f, relief / 30f) + 0.3f);
+		// brought back from the edge: from possessed (or nearly) to calm enough
+		if (level >= 95f && level - relief <= 50f) com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.FOG_CALMED);
 	}
 
 	/** True while {@code p} sees the meter: in the fog, or with insanity still draining. */

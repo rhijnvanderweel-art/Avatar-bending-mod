@@ -284,6 +284,7 @@ public final class ServerEvents {
 		com.avatarbending.spirit.SpiritWilds.tick(server);
 		com.avatarbending.spirit.library.Library.tick(server);
 		com.avatarbending.spirit.koh.FaceTheft.tick(server);
+		com.avatarbending.advancement.Achievements.checkAll(server);
 		com.avatarbending.spirit.Insanity.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);

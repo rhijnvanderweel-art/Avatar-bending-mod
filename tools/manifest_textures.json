@@ -1410,9 +1410,24 @@
   "description": "160x32 background of the ability unlocked / avatar slot toast"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_face_like_stone.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'a_face_like_stone' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'a_fair_trade' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_moon_of_stone.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'a_moon_of_stone' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_ride_home.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'a_ride_home' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/ancient_knowledge.png",
@@ -1445,6 +1460,11 @@
   "description": "16x16 icon of the 'choose_your_path' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/clash_of_wills.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'clash_of_wills' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/duel.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'duel' achievement (tab and toast)"
@@ -1455,6 +1475,26 @@
   "description": "16x16 icon of the 'elemental_master' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/every_achievement.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'every_achievement' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/eye_of_the_storm.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'eye_of_the_storm' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/face_to_face.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'face_to_face' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/faceless.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'faceless' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/fighting_stance.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'fighting_stance' achievement (tab and toast)"
@@ -1463,6 +1503,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/first_bend.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'first_bend' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/flying_too_close.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'flying_too_close' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/four_in_one.png",
@@ -1485,14 +1530,39 @@
   "description": "16x16 icon of the 'grand_tour' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/he_who_knows.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'he_who_knows' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/high_noon.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'high_noon' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/into_the_wilds.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'into_the_wilds' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/koizilla.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'koizilla' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/last_stand.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'last_stand' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'lightning_obeys' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/lost_in_the_fog.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'lost_in_the_fog' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png",
@@ -1503,6 +1573,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'outnumbered' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/peace_of_mind.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'peace_of_mind' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/push_and_pull.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'push_and_pull' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/running_on_empty.png",
@@ -1520,6 +1600,11 @@
   "description": "16x16 icon of the 'sparks_fly' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/spirit_hunter.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'spirit_hunter' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'strings_attached' achievement (tab and toast)"
@@ -1528,6 +1613,31 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'the_avatar_whole' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_face_stealer_falls.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_face_stealer_falls' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_oceans_wrath.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_oceans_wrath' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_sky_falls.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_sky_falls' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_state_mastered.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_state_mastered' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_stronger_will.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_stronger_will' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png",
@@ -1540,9 +1650,19 @@
   "description": "16x16 icon of the 'ungrateful_with_a_blessing' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/walls_of_titans.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'walls_of_titans' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'wind_at_your_back' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/you_can_look.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'you_can_look' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png",

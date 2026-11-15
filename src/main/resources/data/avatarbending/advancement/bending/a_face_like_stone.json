@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/face_to_face",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "a_face_like_stone"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.a_face_like_stone.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.a_face_like_stone.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unmoved": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "koh_unmoved"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

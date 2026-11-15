@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/the_avatar_whole",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "every_achievement"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.every_achievement.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.every_achievement.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "all": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "all_achievements"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

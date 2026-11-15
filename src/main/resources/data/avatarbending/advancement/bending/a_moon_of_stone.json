@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/glowing_eyes",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "a_moon_of_stone"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.a_moon_of_stone.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.a_moon_of_stone.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "moon": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "avatar_move.earthen_moon"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/he_who_knows",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "you_can_look"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.you_can_look.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.you_can_look.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "take": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "library_thief"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

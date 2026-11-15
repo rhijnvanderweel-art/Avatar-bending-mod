@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/face_to_face",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_face_stealer_falls"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_face_stealer_falls.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_face_stealer_falls.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "koh_defeated"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}
