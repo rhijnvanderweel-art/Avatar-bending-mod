@@ -317,6 +317,10 @@ def sdf_mesh(prims, subs, lo, hi, h, target):
     """Marching cubes over the blended distance of prims (minus subs), loose specks dropped, decimated to target
     triangles, wound outwards."""
     vol, origin = grid_sdf(prims, subs, lo, hi, h)
+    return volume_mesh(vol, origin, h, target)
+
+
+def volume_mesh(vol, origin, h, target):
     V, F, _, _ = marching_cubes(vol, level=0.0, spacing=(h, h, h), gradient_direction="ascent")
     V = V + origin
     F = F[:, [0, 2, 1]].astype(np.int64)

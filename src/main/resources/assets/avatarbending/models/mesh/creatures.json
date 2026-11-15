@@ -12,6 +12,16 @@
    ],
    "scale": 3.0,
    "texture": "avatarbending:textures/entity/koh/koh.png"
+  },
+  "wan_shi_tong": {
+   "height_blocks": 5.0,
+   "meshes": [
+    "wan_shi_tong_idle",
+    "wan_shi_tong_talk",
+    "wan_shi_tong_fly"
+   ],
+   "scale": 2.2,
+   "texture": "avatarbending:textures/entity/wan_shi_tong/wan_shi_tong.png"
   }
  },
  "meshes": {
@@ -80,6 +90,42 @@
    "ticksPerFrame": 1.0,
    "triangles": 13072,
    "vertices": 10376
+  },
+  "wan_shi_tong_fly": {
+   "events": {
+    "downstroke": 0
+   },
+   "frames": 12,
+   "loop": true,
+   "notes": "Wing beat with the body pitched forward; the down-stroke is frames 0-4. The body hangs 0.6 blocks lower than at rest (its middle at about 1.3 blocks), wings about 13 blocks across.",
+   "scale": 2.2,
+   "texture": "avatarbending:textures/entity/wan_shi_tong/wan_shi_tong.png",
+   "ticksPerFrame": 1.0,
+   "triangles": 12220,
+   "vertices": 9444
+  },
+  "wan_shi_tong_idle": {
+   "frames": 16,
+   "loop": true,
+   "notes": "Breathing, the head turning and tilting, the folded wings stirring.",
+   "scale": 2.2,
+   "texture": "avatarbending:textures/entity/wan_shi_tong/wan_shi_tong.png",
+   "ticksPerFrame": 3.0,
+   "triangles": 12220,
+   "vertices": 9444
+  },
+  "wan_shi_tong_talk": {
+   "events": {
+    "facing": 5
+   },
+   "frames": 12,
+   "loop": false,
+   "notes": "Turns its head away, then round to the listener and tilts it (facing on frame 5), the beak moves on frames 4 and 7, the wings lift a little; starts and ends at rest, so it can be repeated while it speaks.",
+   "scale": 2.2,
+   "texture": "avatarbending:textures/entity/wan_shi_tong/wan_shi_tong.png",
+   "ticksPerFrame": 1.5,
+   "triangles": 12220,
+   "vertices": 9444
   }
  }
 }
