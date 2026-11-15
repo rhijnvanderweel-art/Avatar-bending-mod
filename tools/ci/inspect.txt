@@ -1,6 +1,3 @@
-javapg net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase initCache|isSolid|blocksMotion|legacySolid|calculateSolid
-javapg net.minecraft.world.level.block.Blocks rebuildCache
-src net.minecraft.server.ReloadableServerResources
-src net.minecraft.world.level.block.Blocks rebuildCache
-javapg net.minecraft.world.level.levelgen.Heightmap$Types MOTION_BLOCKING|isOpaque|isOpaque
-fgrep registry/sync|BlockInitTracker|StateIdTracker
+src net.minecraft.world.level.levelgen.Heightmap
+javap net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase
+javapg net.minecraft.world.level.block.state.BlockBehaviour$Properties forceSolid|noCollision|isViewBlocking|dynamicShape|replaceable
