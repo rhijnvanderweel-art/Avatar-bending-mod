@@ -1050,3 +1050,58 @@ Setup as in round 18: `/element @s water`, `/bending creative koizilla @s`, near
 - [ ] Spikes: the hand sweeps low and clawed towards the spot, then rips upwards as the ice bursts.
 - [ ] Whiskers keep hanging down when the head tilts; they swing after a turn or a stop; the crest sways.
 - [ ] Hit it (B with a bow): it flinches, rearing back with its head snapping aside.
+
+## Requests round 20 (the spirit wilds, the library, Koh, the Koizilla's new moves, Fire Jet, fire and air)
+
+Setup: a creative or survival world. `/time set night` helps to see glows. To reach the spirit wilds fast, `/tp @s ~ -220 ~` in the overworld drops you in. Find structures with `/locate structure avatarbending:wan_shi_tongs_library` (and `kohs_lair`, `fog_horn_1`) in the spirit wilds.
+
+- [ ] **Blue fire after death** (`/bending creative bluefire @s`, then die): after respawning every fire ability is still blue.
+- [ ] **Hama**: on a night that is not a full moon (`/time set` to a different moon phase) no Hama appears at her village; on a full-moon night she does.
+- [ ] **Beam clash**: two fire benders (or you and an NPC) hold Flame Stream at each other: a clash starts; spamming space pushes your beam and you do not jump.
+- [ ] **Damage vs mobs**: Fireball a zombie: it takes about twice what a player would. A warden or enderman: about 3.5 times. A player and an NPC bender take the same as before.
+- [ ] **Blocks are solid**: pour water next to spirit grass or library sandstone: the water does not wash them away.
+- [ ] **Fire** (each fire ability): smooth licking flames, smoke and streaking sparks, no square particles; Fireball a churning ball with a white heart; Flame Guard a ring of fire; Fire Daggers with real flames; scorch marks where fire lands.
+- [ ] **Air** (each air ability but Stomp Burst): walls and crescents of wind with streaks; the Twister a spiralling funnel; Wind Sphere and Air Scooter shimmering balls with wheeling bands; Vortex Beam a spiral tunnel; Sky Tempest's launch vortex and the storm round you while hovering.
+- [ ] **Beam clash look**: flame curtains and wind bands round a white-hot core, a turning star where they meet, rings racing along, sparks every tick, a surge for every space, a soft blast at the end.
+- [ ] **Fire Jet** (fire, the slot where Crescent Kick was): hold: fire out of both feet, you fly where you look, faster and faster up to a cap; let go mid-air: you land without fall damage. Fly into a hillside fast: a crater and a blast; slowly: a small one. Fly into a mob: it is hurt and set on fire.
+- [ ] **Koizilla spirit bar** (`/bending creative koizilla @s`, B): a bar over the hotbar runs down; big moves take chunks; at empty you change back.
+- [ ] **Hotbar waves**: before transforming, painted waves roll behind the hotbar.
+- [ ] **Water Form** (slot 5): you become a mass of water with a blue light inside, its shape always moving; scroll: bigger (up to 70 × 40) and smaller (down to 4 × 3); walk at a 1 × 1 hole in a wall: you squeeze through; dive into the sea: only the blue light shows and you see the outline; on land under open sky use it again: the water grows back into the giant. Hit it with a sword: it takes damage.
+- [ ] **Whirlpool** (swimming in deep sea): a huge whirlpool opens where you look; boats, mobs and B are dragged round and in, hurt most at the eye; it never takes you.
+- [ ] **Spirit Regeneration**: stand still in the sea: the water is drawn into the light and the bar fills (less in shallow water; moving breaks it).
+- [ ] **Into the spirit wilds**: dig through the bedrock and fall: after a while you are in a pale-skied world, still falling, and land unhurt on glowing turf. Fly up past y -205: you come out under the overworld's bedrock.
+- [ ] **Build limits**: in the spirit wilds you can place and break blocks between y -365 and -216 only.
+- [ ] **The land**: rolling plains with ghost grass, lilies and glowing caps, golden dunes, a grey foggy valley with curled stone horns, small ruins.
+- [ ] **The Fog of Lost Souls**: the insanity meter appears over the hotbar and fills; walking slows, the view shakes and sways, later warps. At full, POSSESSED: you lose almost half a heart every half second. Eat steak: it drops a fair bit; again: less; cooked cod: hardly; a golden apple: a lot; an enchanted one: all of it. Leave the fog: the meter goes. Lost souls shuffle about head-down.
+- [ ] **Potion of Peaceful**: brew awkward potion + moss block: Potion of Peaceful; + a flower: the long one; splash and lingering versions too. Drink it possessed: most of the madness goes and it rises slowly afterwards. Found in shipwreck supply chests, Hama's village, Kyoshi Island, the Fire Nation wreck and the Water Tribe's big ice house chest.
+- [ ] **Wild spirits**: walk the plains and the fog: wisps flare and blind you, stags charge, serpents spit ink and bite, watchers blink behind you and drain you, crabs slam the ground. They only notice you close by.
+- [ ] **Wan Shi Tong's library**: the domed palace in the dunes, the doorway at the back of its south arch. Inside: the great hall, walls of books, four deep wells. Wan Shi Tong stands in the central hall and turns his head after you; right-click him: he introduces himself.
+- [ ] **The treasure**: find the four chests in the wells' shelf stacks: maxed netherite gear, a bow, diamonds, golden apples, books, every item saying "Property of Wan Shi Tong's library". Take one: he says a line in the chat; the doorway and the dome opening fill with glowing glyph stone. Try to break it, dig through a wall, place blocks, throw a pearl, eat chorus fruit, put the item in a bundle: nothing works and the seal stays. Craft diamonds into a block: the block is his too. Put everything back: the seal lifts.
+- [ ] **The dome**: climb the spiral stair to the dome room: he flies up after you. Right-click him: "take me back": you appear on the overworld's surface above, unhurt.
+- [ ] **Treasure never leaves**: (creative) `/give` yourself a library item copied with its mark, or die in the library holding treasure: it goes back to its chest; nothing drops.
+- [ ] **Koh's lair**: a cave entrance; inside a huge cavern with a dead twisted tree; a low drone plays. Koh crawls towards you (not straight), circles and whispers in the chat; a heartbeat starts.
+- [ ] **The rules**: while he talks, start sprinting from standing: jumpscare (his face fills the screen with a scream), your face is blank, you are blind and cannot eat or drink. Wait 3 minutes: the face comes back. Next time: walk, then sprint (fine); slow to a walk, then stop (fine); flick the mouse (jumpscare); a key flashes in the middle of the screen: press it in time (fine), too late or the wrong key (jumpscare). His face suddenly before yours: do not flinch.
+- [ ] **Unmoved**: last through all his lines: he lets you go ("A face like stone").
+- [ ] **Questions**: right-click him while he talks: "the nearest library" gives coordinates; as the Avatar, "Tui and La" is a conversation ending with the secret.
+- [ ] **The gate**: as an avatar, meditate at the spirit oasis without Koh's secret: Tui and La's light is out of reach; with it: the mini-game opens as before.
+- [ ] **Fighting Koh**: hit him before he talks: a boss bar, a roar. Every 12 seconds his mask turns over: the monkey face (fast, blinks away when hit), the monster face (crushing blows, you are thrown), the bender face (keeps away; a cone of fire, an air blast, stone bursting under you, a whirl dragging you in, lightning on marks), his own face (strikes and lunges). Beat him: he sinks into the dark; your face comes back.
+- [ ] **Achievements**: the Bending tab has the new ones with their icons; "Avatar of Everything" comes once all the others are done.
+
+**2 players**
+
+- [ ] A breaks through the bedrock: B (still in the overworld) sees A fall away; A arrives alone in the spirit wilds, B can follow.
+- [ ] B sees A's insanity: a dark haze round A and A's head twitching when A is far gone.
+- [ ] A takes a treasure; B (who took nothing) is sealed in too until A puts it back. A gives the item to B: B carries it, it is still treasure; B dies with it: it goes back to its chest.
+- [ ] A has their face stolen: B sees A's blank face plate.
+- [ ] Koh talks to A only; B waits; when A is done (or caught) he comes for B.
+- [ ] Both fight Koh: the boss bar shows for both, his health is higher with two.
+- [ ] B sees A's Fire Jet flames, the water form's light (and, outside the water, its body), the whirlpool, the new fire and air effects.
+
+**Animation review**
+
+- [ ] Fire Jet: a take-off, then a flying pose leaning into the flight.
+- [ ] Wild spirits: the wisp bobs and flares, the stag walks with its feet planted and lowers its antlers to charge, the serpent swims through the air and strikes, the watcher drifts and reaches, the crab walks sideways and slams both claws.
+- [ ] Wan Shi Tong: breathing and turning his head at rest, turning to you with his beak moving while he speaks, beating his wings flying up and down.
+- [ ] Koh: resting, crawling with planted feet, rearing to strike, coiling to lunge, dropping his face to yours with his body arched up behind; his mask turning over at a face change; sinking when beaten.
+- [ ] Lost souls: shuffling with heads hanging, twitching now and then.
+- [ ] The Koizilla: the whirlpool's stir and the regeneration's gathering.

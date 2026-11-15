@@ -1241,3 +1241,156 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The model follows the pictures in its features (face, markings, whiskers, crest, spots, the hollow in the chest), but it is our own sculpt, as the art rule says.
 - The giant's skin is painted (a texture) instead of being coloured per corner as before; the old water texture is only used for its skirt and the clinging water now.
 - Glacier Spikes was made of ice blocks with regular ice at the tips; regular ice melts near light, which would have left water behind, so the tips are packed ice now.
+
+## Requests round 20 (the spirit wilds, Wan Shi Tong's library, Koh, the Koizilla's new moves, Fire Jet, better fire and air)
+
+**Done** (decision 128)
+
+- **Fixes:**
+  - **Blue fire after dying:** most abilities went back to red after a death. The game sent your bending data before your blue-fire look, so the client used red; both are now sent again just after you respawn.
+  - **Hama** only appears on full-moon nights.
+  - **Beam clash:** pressing space pushes your beam and no longer makes you jump.
+  - **Bending against mobs hits harder.** Players and benders still take the same low damage that ignores armour (so nobody is one-shot), but every other creature takes double, and big game (wither, ender dragon, warden, elder guardian, enderman, ravager, iron golem and more, in the `avatarbending:big_game` tag) takes 3.5 times. Anything with more than 60 health takes up to 2.5 times more again the more health it has, so bosses from other mods count too (`combat.mobs`).
+  - **The mod's blocks were never solid in 26.3** (this was hidden since the move to 26.3): the game builds the solidity of vanilla's blocks only. Water could wash the mod's blocks away like flowers, and the game looked straight through them for the ground: in the spirit wilds creatures were placed under the floor. All the mod's blocks are solid now, and the game sees them as ground (in 26.3 a block must also be in a list for that, or the spirit wilds' structures would have been buried at the bottom of the world).
+- **Fire, higher quality** (not the Fire Bow): every fire effect is redrawn with smooth painted sprites instead of Minecraft's square particles. Flames lick and curl (an animated flame), there is smoke and glowing cores, and sparks streak along their flight.
+  - **Fireball and Fire Slam** are churning balls of flame with a white-hot heart, a halo and streaming flames.
+  - **Flame Stream** is a stream of fire, **Flame Guard** a ring of fire, and **Fire Daggers** have real flames on the blades.
+  - Impacts leave scorch marks.
+- **Air, higher quality** (not Stomp Burst):
+  - **Gust, Gale Slash, Staff Slash and Sky Tempest's slices** are walls and crescent blades of wind with streaks.
+  - **The Twister** is a funnel of spiralling wind.
+  - **Wind Sphere and Air Scooter** are shimmering balls of air with wheeling bands.
+  - **Vortex Beam** is a spiral tunnel.
+  - **Sky Tempest** launches you out of a vortex, and a storm turns round you while you hover.
+  - Impacts send out shock rings and dust.
+- **Beam clash, rebuilt:**
+  - the beams are curtains of flame and bands of wind round a white-hot core;
+  - where they meet there is a turning star of light, with rings racing along the line;
+  - sparks, flame and wind fly off every tick, and every push of space sends a surge;
+  - it ends in a soft blast.
+- **Fire Jet** replaces Crescent Kick (it takes its slot). Hold it: fire roars out of your feet and you fly where you look, faster the longer you fly, up to a cap. Crashing into a block or a creature at speed (or slamming into the ground) leaves a crater and a blast of fire; the faster you were, the bigger both are and the more it hurts. You take no fall damage from the flight.
+- **The Koizilla:**
+  - **Spirit bar:** a bar over the hotbar runs down while you are the Koizilla (4 minutes, faster in water form). When it is empty you change back into yourself. Its big moves cost some of it too.
+  - **Hotbar waves:** new painted waves behind the hotbar show that you can transform (the old pixel waves are gone).
+  - **Water Form (slot 5):** you pour into a mass of living water with La's blue light in it, for travelling: fast on land, faster in water, no fall damage.
+    - **Shape:** it never keeps one shape. It flows round whatever is near and leans and squashes as it moves.
+    - **Size:** scroll to make it bigger or smaller, from 4 × 3 blocks to 70 × 40 (and up to 28 high).
+    - **Gaps:** it squeezes through any gap you could fit through lying down, even a 1 × 1 hole.
+    - **In water:** the water is invisible and only the blue light shows; you see its outline so you can steer.
+    - **Hits:** it can be attacked.
+    - **Becoming the giant again:** use it again where the sky is open and the water grows back into the giant.
+  - **Whirlpool** (only while swimming in deep water): a huge whirlpool opens where you look. It drags everything round and in and pulls it under at its eye, and it hurts whatever it holds, most at the eye. It never takes you.
+  - **Spirit Regeneration:** hold still for a moment. The water round you is drawn into La's light and the spirit bar fills, by more the more water there is.
+- **The spirit wilds**, a new spirit world under the overworld, open to everyone.
+  - **Getting there:** break through the bedrock and fall. About 300 blocks down you are in the spirit wilds, still falling, and you land unhurt. The void does not hurt you on the way. The overworld's chunks are not loaded twice: you really change world when you pass y -215.
+  - **Building:** you can build and break blocks only between y -365 and -216.
+  - **Getting out:** fly back up, or ask Wan Shi Tong.
+  - **The land:** wide rolling plains of glowing spirit turf with pale grass, lilies and glowing caps, golden dunes round Wan Shi Tong's library, and the Fog of Lost Souls. 26 blocks of its own.
+- **The Fog of Lost Souls**, a grey stone valley in thick fog with curled stone spikes on its sides.
+  - **The meter:** while you are in it, an insanity meter fills over your hotbar. The higher it gets, the slower you walk, the more your view shakes and sways, and later the world warps. Others see it on you: a dark haze and a twitching head.
+  - **Possessed:** at full you are possessed and lose almost half a heart every half second until you bring it down.
+  - **Bringing it down:** eat or drink.
+    - Cooked meat helps a fair bit; fish (even cooked) hardly.
+    - A golden apple helps a lot, and an enchanted golden apple clears it all.
+    - The same food helps less each time you eat it again. It only slowly helps fully again: the longer you kept eating one thing, the longer that takes.
+  - **Leaving:** the meter goes away when you leave the fog.
+  - **Lost souls** wander the fog, staring at the ground: grey, hollow-eyed, possessed.
+- **Potion of Peaceful:**
+  - **What it does:** it calms the fog's madness a great deal and keeps it rising much slower for a while.
+  - **Where to find it:** chests in shipwrecks, Hama's village, Kyoshi Island, the Fire Nation wreck and a new chest in the Water Tribe's ice houses.
+  - **Brewing:** an awkward potion and a moss block; a flower (or redstone) makes it last longer.
+- **Wild spirits**, which attack you if you come close (they do not see far):
+  - the **lantern wisp** flares and blinds;
+  - the **hollow stag** charges with its antlers;
+  - the **ink serpent** swims through the air, spits blinding ink and bites;
+  - the **mask watcher** blinks behind you, weakens you and drains your life;
+  - the **stone crab** slams the ground and slows you.
+- **Wan Shi Tong's library**, a domed palace half buried in the dunes, its great library inside and under it.
+  - **The treasure:** four hidden chests of the best loot there is (maxed netherite arms and armour, a perfect bow, diamonds and their blocks, netherite, golden apples, the best enchanted books), not too much of it.
+  - **The guardian:** Wan Shi Tong, an owl two and a half times your height, watches over it from the central hall. Take anything and he tells you ("Pff, you can look at it, but I won't let you leave with it", and seven more lines).
+  - **The seal:** while anything of his is out of its chests, his seal closes the doorway and the dome with glowing glyph stone. Put everything back and it opens again.
+  - **Nothing gets out**, however you try:
+    - crafting it into something else (with or without your own things) makes that his too;
+    - a bundle or a shulker box holding it is his;
+    - dropping it, throwing it or handing it to a creature keeps the library sealed;
+    - you cannot break, dig through, build on or bend the library;
+    - inside, you cannot place blocks, buckets, boats or carts, throw pearls or eat chorus fruit;
+    - dying with it sends it back to its chest;
+    - and anything of his found on anyone outside the library goes straight back to its chest.
+  - **The way home:** climb to the dome room, a half-hollow ball at the top. He flies up after you, and if you talk to him (and carry nothing of his) he carries you up to the overworld. If you come with treasure, the dome is sealed too. This is the way out of the spirit wilds for those who cannot fly.
+- **Koh's lair:** a cave entrance in the spirit wilds leads into a huge cavern with a giant dead twisted tree. Koh, the Face Stealer, lives there: a vast pale centipede of a spirit with a human mask for a face. A low drone plays in the lair.
+  - **He comes for you:** he crawls closer, circles you and starts to whisper to you in the chat. Your heart beats in your ears.
+  - **Show him nothing.** Any of these is showing emotion:
+    - breaking into a sprint without walking first, or stopping dead from a sprint (slow down to a walk first, then stop);
+    - jerking your view around (move it smoothly);
+    - not pressing in time a key he flashes on your screen, or pressing the wrong one;
+    - attacking him while he talks.
+  - **His scares:** his face suddenly right before yours, a sudden rush at you, or a burst of keys one after another. The time to press them shrinks as he goes on.
+  - **Lose and he takes your face:** a jumpscare (his face fills your screen with a scream), then your face is blank skin for everyone to see. You are blind and cannot eat or drink, for 3 minutes or until you beat him.
+  - **Last through everything he says** and he lets you go.
+  - **Questions:** right-click him while he talks to ask him things:
+    - where the nearest library of Wan Shi Tong is (he gives the coordinates);
+    - for the Avatar only, about Tui and La. He tells you of them and, if you ask, the secret of reaching them.
+  - **Tui and La's spirit world is closed until Koh has told you that secret.**
+  - **Fighting him:** attack him before he starts to talk and he fights, as a hard boss with a bar. Every 12 seconds he changes his face (you see the mask turn):
+    - the **monkey face** makes him fast and he blinks away from your blows;
+    - the **monster face** makes his blows crushing;
+    - the **bender face** keeps his distance and bends every element: a cone of fire, a blast of air, stone bursting up under you, water dragging you in, lightning on your marks;
+    - in between he strikes and lunges with his own face.
+  - **Beaten,** he sinks into the dark, everyone he robbed gets their face back, and he returns later.
+- **24 new achievements**, among them:
+  - **the spirit world:** falling into the spirit wilds, being possessed by the fog and brought back, defeating a wild spirit;
+  - **Wan Shi Tong:** speaking with him, taking from his library, being carried home;
+  - **Koh:** meeting him, losing your face, showing him nothing, defeating him, learning the secret;
+  - **combat:** a beam clash and winning one, Last Stand (defeat a player or bender with bending on your last three hearts), crashing Fire Jet at full speed;
+  - **the Koizilla:** becoming it;
+  - **the Avatar State:** Comet Fall, Earthen Moon, Sky Maelstrom, Ocean's Wrath and Titan Wall in the Avatar State, and all ten of its moves;
+  - **and Avatar of Everything,** for earning every other achievement.
+
+**Animations** (implemented, not visually verified)
+
+- **Fire Jet:** a take-off and a flying pose.
+- **The Koizilla:** the whirlpool's stirring and the regeneration's gathering; the water form is a living shape, not a pose.
+- **Wild spirits:** each has its own moving loop and attack from Blender. Each blow lands on its animation's frame, and walkers' feet keep pace with the ground.
+- **Wan Shi Tong:**
+  - at rest he breathes and turns his head;
+  - when he speaks he turns to you, his beak moving;
+  - he beats his wings flying up and down.
+- **Koh:**
+  - he rests, crawls with his feet in step with the ground, strikes and lunges, each blow on its frame;
+  - he drops his face to yours and arches up behind it;
+  - his face plate follows his head every frame and turns over when he changes faces.
+- **Lost souls** shuffle with their heads hanging and twitch now and then.
+- **Checked offline:** the spirits, Koh and Wan Shi Tong were looked at in Blender's previews, and Koh's jumpscare faces and the talk portraits in Blender's renders. Nothing of this round has been seen in the game yet.
+
+**Sounds** (implemented, not heard)
+
+- **New sounds** (synthesized or layered on vanilla sounds):
+  - **Wan Shi Tong:** hoots, voice, wings, carrying someone away;
+  - **the library:** the seal closing and lifting, treasure going home;
+  - **Koh:** whispers, the jumpscare scream, the horror sting, the heartbeat while he talks, the lair's drone, his feet, rushes, blinks, face changes, the key prompts, strikes, bites, crushing blows, his roar and his defeat, the secret, a face coming back;
+  - **elsewhere:** Fire Jet's start, roar and crash, the whirlpool, regeneration, the water form, the fog's moans and calm, and every wild spirit's idle, hurt and attack.
+- **Layered on vanilla:** Koh's layers use the warden, the creaking, the sculk shrieker and the ghast (the original game files, referenced, not copied).
+
+**Not done / known issues**
+
+- **Not seen or heard in the game:** none of this round's world: the spirit wilds' look, the fog, the structures inside, the owl, Koh, the spirits, the water form, the whirlpool, the new fire and air effects. The server tests ran:
+  - the spirit wilds generate with all three biomes, the ground at the right height and the blocks solid;
+  - a library is placed for real: the chests fill with marked treasure, the owl comes, a theft seals the doorway, putting it back opens it, and treasure taken outside goes home;
+  - Koh's lair calls him up, and a stolen face blinds and stops eating;
+  - every ability is still cast for real.
+- **The library's anti-theft** was tested against what a player can do with items. The ways in are closed: blocks, buckets, vehicles and creatures cannot be used inside. Something exotic from another mod (a mod's own teleport, a portable storage that is not a bundle or shulker box) could still slip past.
+- **A stolen face** is the same pale skin for everyone; the game gives no way to read each player's own skin colour on every client.
+- **Fire Jet's reference picture** was not among the uploaded pictures (the files named for it were the library's), so the jet follows the description only.
+- **Koh's model:** the hood's opening is roundish. Wan Shi Tong's folded wings end in blocky feathers. The stag's eye sockets are flat dark patches, and the mask watcher's hem is blocky.
+- **Koh's encounter is for one visitor at a time;** others in the lair wait their turn. His fight takes on everyone near.
+- **The jar** is no longer an artifact: the account's artifact storage on GitHub is full, so the jar comes as a draft release (link below). Old artifacts were not deleted.
+
+**Deviations**
+
+- **The water form's "40 × 70"** is read as 70 long by 40 wide, and up to 28 high.
+- **The library's chests** are ordinary chests once the game runs (the structure leaves markers that turn into filled chests).
+- **Putting crafted treasure back** counts as putting it back: the library only needs everything of its own back in its chests.
+- **Wan Shi Tong** carries you to the overworld's surface straight above where you stand.
+- **Koh's keys** are Y, U, I, O, H, J, N, M, Z and V (unused by Minecraft in survival and by the mod). If you bound one of them to something, he may ask you to press it anyway.
+- **Peace of Mind** (the potion's effect) also slows the fog's madness while it lasts, so the potion lasts longer than one drink.

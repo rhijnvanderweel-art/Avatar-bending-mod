@@ -6447,6 +6447,22 @@ def block_assets():
     wilds_drops_and_tools()
 
 
+# decision 128: 26.3's MOTION_BLOCKING and OCEAN_FLOOR heightmaps (and the spirit wilds' structures' footing, which
+# reads OCEAN_FLOOR_WG) ask the block tag minecraft:blocks_motion_in_heightmap, not the block: every solid block of
+# the mod must be in it, or the ground reads as the bedrock floor under it.
+MOTION_BLOCKING = [
+    "spirit_oasis_stone", "spirit_oasis_grass", "spirit_grass", "spirit_stone", "spirit_log", "spirit_leaves", "spirit_lantern",
+    "spirit_bricks", "sun_lens", "hamas_chest", "sanctuary_stone", "sanctuary_bricks", "sanctuary_tiles", "sanctuary_pillar",
+    "statue", "statue_barrier", "statue_pedestal", "sanctuary_door", "door_barrier", "moon_ice", "oasis_seal", "moon_dial",
+    "library_chest", "library_seal",
+] + [n for n in WILDS if n not in WILDS_PLANTS]
+
+
+def motion_blocking_tag():
+    write_json(ROOT / "src/main/resources/data/minecraft/tags/block/blocks_motion_in_heightmap.json",
+               {"replace": False, "values": [f"avatarbending:{n}" for n in MOTION_BLOCKING]})
+
+
 def wilds_drops_and_tools():
     """decision 128: every block of the spirit wilds drops itself (not when blown up, like vanilla's blocks), and the
     mineable tags let its tool mine it fast."""
@@ -6470,6 +6486,7 @@ def main():
     loot_tables()
     spirit_world()
     block_assets()
+    motion_blocking_tag()
 
 
 if __name__ == "__main__":

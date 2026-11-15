@@ -52,6 +52,8 @@ With food, a bow, a shield or another usable item in hand, right click uses the 
 
 Every ability costs stamina (held abilities drain it while held); it refills when you stop bending for a moment. Running completely empty causes **burn-out**: you cannot bend for a while. Each ability has its own cooldown, shown on its slot. Burn-out can be turned off with the game rule `avatarbending:do_burn_out`.
 
+**Damage.** Bending ignores armour, so against players and benders it deals modest damage (nobody is one-shot). Against creatures it hits twice as hard, against big game (wither, ender dragon, warden, elder guardian, enderman, ravager, iron golem...) three and a half times, and even harder against creatures with a lot of health (`combat.mobs`).
+
 ---
 
 ## The elements
@@ -97,7 +99,7 @@ Waterbenders pull water out of the air almost anywhere, through walls. Only in d
 | Ember Skin (passive) | Fire and lava cannot burn you (other firebenders' attacks still hurt, without setting you alight) |
 | Fireball | Slot 1, tap |
 | Flame Stream | Slot 1, hold: a stream of fire |
-| Crescent Kick | Tap: an arc of fire that cuts through blocks and lights wood |
+| Fire Jet | Hold: fire roars out of your feet and you fly where you look, faster the longer you fly (up to a cap). Crash into something at speed for a crater and a blast of fire, bigger the faster you were. No fall damage from the flight. |
 | Flame Guard | Tap at the right moment: a brief shield of fire that blocks any attack (not Lightning Strike) and turns its damage back on the attacker |
 | Fire Bow | Toggle: pull a bow of living fire out of a flame. Hold right click to draw (the longer, the stronger and farther), let go to loose a thin straight beam of fire that goes through every creature in its way and sets them alight, but stops at blocks and never lights them; it hangs in the air a moment. A new arrow forms in your hand in about four seconds. Sneak + right click puts the bow away. Blue-fire benders draw a blue bow. In first person you hold the bow in both hands, as big as others see it, pointing where you shoot |
 | Fire Slam | Tap: gather a fireball and slam it down; it explodes where it hits the ground or someone |
@@ -169,6 +171,11 @@ As the Koizilla you take only 30 percent of every hit, have about 100 hearts and
 | 2 | **Ocean's Wrath** | The Avatar State's tsunami, raised by the giant. Not inside a Koizilla's domain. |
 | 3 | **Koizilla's Domain** | A cutscene, then a body of glowing water rises round you for 45 seconds: a sheer wall 200 blocks out and 150 high on the inside, sloping down outwards to the ground. Whoever tries to escape through it is hurt and pushed back in; whoever comes from outside is hurt and washed back down the slope. No tsunami can be raised inside. One minute's cooldown. |
 | 4 | **Glacier Spikes** | A line of frost runs through the ground to where you look and clusters of massive ice crystals burst out, leaning every way, the ground frosted round them; whoever one grows into is hurt badly, thrown and slowed. Half a second's cooldown: cast it again and again. |
+| 5 | **Water Form** | Pour into a mass of living water with La's blue light in it, for travelling: fast on land, faster in water, no fall damage. Scroll to make it bigger or smaller (4 × 3 up to 70 × 40 blocks). It squeezes through any gap you fit through lying down. Under water only its light shows (you see its outline). Use it again under the open sky and it grows back into the giant. |
+| 6 | **Whirlpool** | Only while swimming in deep water: a huge whirlpool opens where you look and drags everything round and in, hurting it most at its eye. It never takes you. |
+| 7 | **Spirit Regeneration** | Hold still: the water round you is drawn into La's light and the spirit bar fills (more water, more spirit). |
+
+A **spirit bar** over the hotbar runs down while you are the giant (four minutes; faster in water form; the big moves cost some too). When it is empty you change back.
 
 On land it strides fast (about 24 blocks a second); in a large body of water it sinks to its waist and swims faster still; nothing of it shows below the surface, and water clings to it where it comes out.
 
@@ -197,6 +204,8 @@ On land it strides fast (about 24 blocks a second); in a large body of water it 
 | **Kyoshi Island** | Oceans | An island village with a dojo, a harbour, **Kyoshi Warriors** (neutral; they fight with blades, not bending) and a statue of **Avatar Kyoshi** about ten blocks high on a pedestal. |
 | **Fire Nation wreck** | Oceans and beaches, rare | A broken black-metal warship on the sea floor or a beach: chests in its cabins and a treasure room whose two chests hold treasure maps to the mod's places. |
 
+In the spirit wilds (below) there are also **Wan Shi Tong's library** (dunes and plains), **Koh's lair** (plains) and the curled horns of the **Fog of Lost Souls**.
+
 Visiting the first four earns *Grand Tour*. Operators can use `/locate structure avatarbending:fire_temple` (also `northern_water_tribe`, `hamas_village`, `irohs_tea_camp`, `fire_temple_roku`, `air_temple`, `kyoshi_island`, `fn_wreck`).
 
 **The evil meter.** Every player has one. Killing those who did you no harm raises it: a villager or wandering trader 3 points, a peaceful Water Tribe bender 4, someone's pet 2, another player 2, a golem 1, any other bender 1, Iroh himself 6 (Hama: nothing). It fades by 1 point every game day. Below 5 Iroh greets you warmly; from 5 he is wary and keeps his scroll from you; from 10 he attacks you on sight. Operators: `/bending debug evil` shows it, `/bending debug evil set <n>` sets it.
@@ -206,6 +215,8 @@ Visiting the first four earns *Grand Tour*. Operators can use `/locate structure
 **Meditate** by sneaking while standing still (outside fighting mode) for a second: you sit down cross-legged. A ring under the crosshair shows progress at special places.
 
 An Avatar who meditates on the oasis island for 10 seconds is offered a way into the **Spirit World**: a short timing game (press Space when the moonlight is inside the glow, three times in a row). The Spirit World is a big floating island of its own glowing trees, flowers and crystal lanterns, with a waterfall off its edge and islets drifting round it, in a glowing haze, with the spirit forms of **Tui and La** in its pond. Right click one of them, or their pond, to talk (fall in and you float, and can climb out over the bank): if you carry an extra advantage (the moon's blessing or the sun's fire), they offer **bloodbending** in exchange for it. The trade is final: the extra advantage can never be learned again. Your main element's own advantage and your passives are never taken.
+
+**The way to Tui and La is closed** until Koh, the Face Stealer, has told you its secret (see the spirit wilds below).
 
 To leave, choose "Return to the oasis" in the dialogue or meditate for 10 seconds anywhere on the island. Falling off the island, logging out or dying never leaves you stuck: you are caught, brought back out on your next join, or respawn normally.
 
@@ -217,9 +228,18 @@ Air, water, fire and earth benders and Fire Nation soldiers spawn in the world (
 
 ---
 
+### The spirit wilds
+
+A second spirit world, open to everyone, under the overworld's bedrock. **Break through the bedrock and fall**: about 300 blocks down you are in the spirit wilds, still falling, and you land unhurt. Blocks can be placed and broken there only between y -365 and -216. To leave, fly back up, or ask Wan Shi Tong. Wide plains of glowing turf, golden dunes, and wild spirits that attack whoever comes close: the lantern wisp (flares and blinds), the hollow stag (charges), the ink serpent (spits ink, bites), the mask watcher (blinks behind you, weakens and drains you) and the stone crab (slams the ground).
+
+- **The Fog of Lost Souls**: a grey valley in thick fog. An **insanity meter** fills over your hotbar while you are in it: the higher, the slower you walk and the more your view shakes and warps; at full you are possessed and keep losing health. Eating and drinking bring it down (cooked meat a fair way, fish hardly, a golden apple a lot, an enchanted one all of it), less each time you eat the same thing again. Lost souls wander there, heads down. The **Potion of Peaceful** (in seaside chests, shipwrecks and the Water Tribe's houses, or brewed from an awkward potion and a moss block; a flower makes it last longer) calms it most of all.
+- **Wan Shi Tong's library**: a domed palace half buried in the dunes, with the owl spirit **Wan Shi Tong** watching over it. Four hidden chests hold the best treasure there is, but **nothing leaves the library**: take anything and his seal closes the doorway and the dome until every piece is back (crafting it into something else, hiding it in a bundle, dropping it or dying with it changes nothing). Climb to the dome room at the top: he flies up and, if you carry nothing of his, carries you back to the overworld.
+- **Koh's lair**: a cave leading into a vast cavern with a dead tree, where **Koh, the Face Stealer** lives. He comes for you and talks; **show him no emotion**: no sudden sprinting or stopping, no jerks of the view, and press every key he flashes on your screen in time. Fail and he takes your face (blind, no eating or drinking, for three minutes or until you beat him). Right-click him while he talks to ask where the nearest library is, or, as the Avatar, about Tui and La and the secret of reaching them. Attack him before he talks and he fights you as a boss, changing between his monkey, monster and bender faces.
+
+---
 ## Achievements
 
-27 achievements in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade*, *True Blue* and *Ungrateful with a Blessing*.
+51 achievements in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade*, *True Blue* and *Ungrateful with a Blessing*, and *Avatar of Everything* for earning all the others.
 
 ---
 

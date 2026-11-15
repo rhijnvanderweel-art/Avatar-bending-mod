@@ -45,10 +45,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 32x32 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png` | 32x32 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png` | 32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png` | 32x32 symbol of fire.fire_bow (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_jet.png` | 32x32 symbol of fire.fire_jet (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png` | 32x32 symbol of fire.fireball (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png` | 32x32 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast) |
@@ -59,6 +59,9 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/fists.png` | 32x32 symbol of koizilla.fists (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/ice_spikes.png` | 32x32 symbol of koizilla.ice_spikes (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/oceans_wrath.png` | 32x32 symbol of koizilla.oceans_wrath (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/spirit_regeneration.png` | 32x32 symbol of koizilla.spirit_regeneration (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/water_form.png` | 32x32 symbol of koizilla.water_form (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/whirlpool.png` | 32x32 symbol of koizilla.whirlpool (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast) |
@@ -87,33 +90,57 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png` | 16x16 tiled background of the Bending advancement tab |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/a_face_like_stone.png` | 16x16 icon of the 'a_face_like_stone' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png` | 16x16 icon of the 'a_fair_trade' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/a_moon_of_stone.png` | 16x16 icon of the 'a_moon_of_stone' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/a_ride_home.png` | 16x16 icon of the 'a_ride_home' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/ancient_knowledge.png` | 16x16 icon of the 'ancient_knowledge' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/apprentice.png` | 16x16 icon of the 'apprentice' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/armor_is_optional.png` | 16x16 icon of the 'armor_is_optional' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/beyond_the_veil.png` | 16x16 icon of the 'beyond_the_veil' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/chill_out.png` | 16x16 icon of the 'chill_out' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/choose_your_path.png` | 16x16 icon of the 'choose_your_path' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/clash_of_wills.png` | 16x16 icon of the 'clash_of_wills' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/duel.png` | 16x16 icon of the 'duel' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/elemental_master.png` | 16x16 icon of the 'elemental_master' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/every_achievement.png` | 16x16 icon of the 'every_achievement' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/eye_of_the_storm.png` | 16x16 icon of the 'eye_of_the_storm' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/face_to_face.png` | 16x16 icon of the 'face_to_face' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/faceless.png` | 16x16 icon of the 'faceless' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/fighting_stance.png` | 16x16 icon of the 'fighting_stance' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/first_bend.png` | 16x16 icon of the 'first_bend' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/flying_too_close.png` | 16x16 icon of the 'flying_too_close' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/four_in_one.png` | 16x16 icon of the 'four_in_one' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/full_potential.png` | 16x16 icon of the 'full_potential' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/glowing_eyes.png` | 16x16 icon of the 'glowing_eyes' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/grand_tour.png` | 16x16 icon of the 'grand_tour' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/he_who_knows.png` | 16x16 icon of the 'he_who_knows' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/high_noon.png` | 16x16 icon of the 'high_noon' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/into_the_wilds.png` | 16x16 icon of the 'into_the_wilds' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/koizilla.png` | 16x16 icon of the 'koizilla' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/last_stand.png` | 16x16 icon of the 'last_stand' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png` | 16x16 icon of the 'lightning_obeys' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/lost_in_the_fog.png` | 16x16 icon of the 'lost_in_the_fog' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png` | 16x16 icon of the 'moonlit' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png` | 16x16 icon of the 'outnumbered' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/peace_of_mind.png` | 16x16 icon of the 'peace_of_mind' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/push_and_pull.png` | 16x16 icon of the 'push_and_pull' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/running_on_empty.png` | 16x16 icon of the 'running_on_empty' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/skyscraper.png` | 16x16 icon of the 'skyscraper' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/sparks_fly.png` | 16x16 icon of the 'sparks_fly' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/spirit_hunter.png` | 16x16 icon of the 'spirit_hunter' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png` | 16x16 icon of the 'strings_attached' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png` | 16x16 icon of the 'the_avatar_whole' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_face_stealer_falls.png` | 16x16 icon of the 'the_face_stealer_falls' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_oceans_wrath.png` | 16x16 icon of the 'the_oceans_wrath' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_sky_falls.png` | 16x16 icon of the 'the_sky_falls' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_state_mastered.png` | 16x16 icon of the 'the_state_mastered' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_stronger_will.png` | 16x16 icon of the 'the_stronger_will' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png` | 16x16 icon of the 'true_blue' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/ungrateful_with_a_blessing.png` | 16x16 icon of the 'ungrateful_with_a_blessing' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/walls_of_titans.png` | 16x16 icon of the 'walls_of_titans' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png` | 16x16 icon of the 'wind_at_your_back' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/you_can_look.png` | 16x16 icon of the 'you_can_look' achievement (tab and toast) |
 
 ### Air
 
@@ -138,7 +165,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/air/stomp_crack.ogg` | Stomp Burst (decision 121): the ground cracks open with a deep crunch |
 | `src/main/resources/assets/avatarbending/sounds/air/stomp_dust.ogg` | Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops) |
 | `src/main/resources/assets/avatarbending/sounds/air/stomp_spray.ogg` | Stomp Burst (decision 122): half a second after the stamp the dust bursts out of the cracks, a pressurised blast |
-| `src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg` | Tailwind: long sweeping gale |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg` | Sky Tempest launch: big upward whoosh |
 | `src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg` | Sky Tempest fires an air slice |
 | `src/main/resources/assets/avatarbending/sounds/air/twister_loop.ogg` | Twister loop: roaring tornado (loops, follows the twister) |
@@ -184,6 +210,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/library_pillar_top.png` | 16x16 library pillar, end (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/library_sandstone.png` | 16x16 library sandstone, side: fine bands (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/library_sandstone_top.png` | 16x16 library sandstone, smooth top and bottom (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/library_seal.png` | 16x16 the guardian's glowing seal over a doorway: gold glyphs round an owl's eye (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/library_tiles.png` | 16x16 library floor tiles: dark teal check with sand joints (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/meditation_mat.png` | 16x16 Meditation mat in the Fire Temple |
 | `src/main/resources/assets/avatarbending/textures/block/moon_dial_0.png` | 16x16 moon dial face: the new moon |
@@ -341,6 +368,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/koh/faceless.png` | 16x16 a stolen face: smooth skin with nothing on it (Koh, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/entity/koizilla/water_form.png` | 256x256 surface of the Koizilla's water form (decision 128) |
+| `src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool.png` | 512x512 turning sea of the Koizilla's whirlpool, painted in polar form (decision 128) |
+| `src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool_foam.png` | 512x512 foam streaks and rim of the whirlpool (decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/spirit/la.png` | 32x32 La koi texture (box model in SpiritFishRenderer) |
 | `src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png` | 32x32 Tui koi texture (box model in SpiritFishRenderer) |
 
@@ -388,6 +419,17 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/fire/stream_loop.ogg` | Flame Stream loop: steady roaring flamethrower (loops) |
 | `src/main/resources/assets/avatarbending/sounds/fire/stream_start.ogg` | Flame Stream ignition: rising whoosh into a roar |
 
+### GUI
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_back.png` | 1536x128 far swell of the Koizilla hotbar waves (decision 128) |
+| `src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_curl_left.png` | 256x128 curling crest at the left end of the hotbar waves |
+| `src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_curl_right.png` | 256x128 curling crest at the right end of the hotbar waves |
+| `src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_front.png` | 1536x128 near waves and spray of the Koizilla hotbar (decision 128) |
+| `src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_glow.png` | 1536x128 La's light under the Koizilla hotbar waves (decision 128) |
+| `src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_mid.png` | 1536x128 breaking waves of the Koizilla hotbar (decision 128) |
+
 ### HUD
 
 | File | What it is |
@@ -396,8 +438,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/active_glow.png` | 18x18 ring over an active toggle (tinted, pulsing) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/charge_frame.png` | 18x4 charge meter frame inside the selected slot |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png` | 22x22 medallion behind the element symbol left of the ability bar |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves.png` | 32x32 tile of pixel waves round the hotbar of someone who can become the Koizilla (decision 126) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves_form.png` | 32x32 tile of the higher, brighter waves round the hotbar in the Koizilla form |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png` | 24x24 corner-bracket selection frame (tinted with the element color) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png` | 142x7 stamina bar track |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_fill.png` | 140x5 stamina bar fill (grey gradient, tinted with the element color) |
@@ -453,6 +493,44 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/item/waterskin_full.png` | Waterskin (full) icon |
 | `src/main/resources/assets/avatarbending/textures/item/wind_staff.png` | Wind staff flat icon (inventory, hotbar, ground) |
 | `src/main/resources/assets/avatarbending/textures/item/wind_staff_model.png` | Texture atlas of the wind staff's 3D in-hand model (models/item/wind_staff_in_hand.json) |
+
+### Koh
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/koh/bite.ogg` | Koh's jaws snap shut |
+| `src/main/resources/assets/avatarbending/sounds/koh/blink.ogg` | Koh slips out of sight and back: a backwards rush of air and a soft thud |
+| `src/main/resources/assets/avatarbending/sounds/koh/crush.ogg` | The monster face's blow lands: a deep crunching impact |
+| `src/main/resources/assets/avatarbending/sounds/koh/defeat.ogg` | Koh is beaten: a long falling wail sinking into the dark |
+| `src/main/resources/assets/avatarbending/sounds/koh/face_back.ogg` | Your face is your own again: a soft breath in and a warm tone |
+| `src/main/resources/assets/avatarbending/sounds/koh/face_change.ogg` | Koh changes his face: a wet crack and a turning whoosh |
+| `src/main/resources/assets/avatarbending/sounds/koh/gather.ogg` | The bender face gathers an element: a rising, wavering hum |
+| `src/main/resources/assets/avatarbending/sounds/koh/heartbeat.ogg` | A loud slow heartbeat while Koh talks to you (loop) |
+| `src/main/resources/assets/avatarbending/sounds/koh/lair_drone.ogg` | Koh's lair: a slow dark drone, a cold draught and far-off creaks (loop) |
+| `src/main/resources/assets/avatarbending/sounds/koh/notice.ogg` | Koh notices you: a single deep click and a far-off whisper |
+| `src/main/resources/assets/avatarbending/sounds/koh/prompt.ogg` | One of Koh's keys flashes on the screen: a sharp glassy tick |
+| `src/main/resources/assets/avatarbending/sounds/koh/prompt_hit.ogg` | A key of Koh's pressed in time: a muted tick |
+| `src/main/resources/assets/avatarbending/sounds/koh/prompt_miss.ogg` | A key of Koh's missed: a low dissonant thud |
+| `src/main/resources/assets/avatarbending/sounds/koh/roar.ogg` | Koh's roar when a fight begins: many voices in a rising howl |
+| `src/main/resources/assets/avatarbending/sounds/koh/rush.ogg` | Koh rushes at you: a flurry of clicking feet and a rising hiss |
+| `src/main/resources/assets/avatarbending/sounds/koh/scream.ogg` | Koh's jumpscare: a tearing shriek of many voices rising, over a roar |
+| `src/main/resources/assets/avatarbending/sounds/koh/secret.ogg` | Koh tells an avatar the secret of reaching Tui and La: a low chord of moon and sea |
+| `src/main/resources/assets/avatarbending/sounds/koh/skitter.ogg` | Koh's hundred feet clicking over stone |
+| `src/main/resources/assets/avatarbending/sounds/koh/sting.ogg` | A horror sting when Koh is suddenly face to face: a clashing cluster of high strings swelling to a hit |
+| `src/main/resources/assets/avatarbending/sounds/koh/strike.ogg` | Koh rears and strikes: a hiss and a heavy rush |
+| `src/main/resources/assets/avatarbending/sounds/koh/voice.ogg` | Koh speaks: a slow, breathy whisper close to the ear, with a low growl under it |
+
+### Library
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/library/seal_close.ogg` | Wan Shi Tong's seal closes an opening: a stone grind, a heavy thud and a ringing gold chord |
+| `src/main/resources/assets/avatarbending/sounds/library/seal_open.ogg` | The seal lifts: the glyph light breaking up into falling chimes and a stone sigh |
+| `src/main/resources/assets/avatarbending/sounds/library/taken_back.ogg` | Stolen treasure vanishes back to the library: a rustle of pages and a soft falling chime |
+| `src/main/resources/assets/avatarbending/sounds/owl/carry.ogg` | Wan Shi Tong carries someone up out of the spirit wilds: a rising rush of wings and a bright chord |
+| `src/main/resources/assets/avatarbending/sounds/owl/hoot.ogg` | Wan Shi Tong hoots as he takes wing: a deep two-note hoot in a stone hall |
+| `src/main/resources/assets/avatarbending/sounds/owl/voice.ogg` | Wan Shi Tong speaks: a low, dry murmur with a soft hoot in it |
+| `src/main/resources/assets/avatarbending/sounds/owl/wings.ogg` | Wan Shi Tong's great wings beating: three heavy whooshes of air |
 
 ### Lightning
 
@@ -526,6 +604,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_0.png` | Kyoshi Warrior, hair in a bun: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_1.png` | Kyoshi Warrior, ponytail, red stone in the headpiece: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_2.png` | Kyoshi Warrior, bun with long locks: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_0.png` | Lost soul of the Spirit World, a man in a faded tunic with a rope belt: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_1.png` | Lost soul of the Spirit World, a woman with long grey hair in a ragged shawl: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_2.png` | Lost soul of the Spirit World, an old bald man in a patched robe: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/lost_soul_3.png` | Lost soul of the Spirit World, a young traveller with a ponytail and a torn scarf: ash-pale skin, hollow eyes (wide model); 64x64 player layout, both layers |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/roku_0.png` | Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson and gold royal robes (wide model); 64x64 player layout, both layers |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/roku_spirit.png` | Avatar Roku's spirit: the skin washed pale and see-through (64x64, translucent) |
 | `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png` | Hostile bender skin soldier_0 (64x64 player layout) |
@@ -671,6 +753,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png` | 18x18 icon of the Burn-out effect |
+| `src/main/resources/assets/avatarbending/textures/mob_effect/peace_of_mind.png` | 18x18 icon of the Peace of Mind effect (decision 128) |
 | `src/main/resources/assets/avatarbending/textures/mob_effect/wet.png` | 18x18 icon of the Wet effect |
 
 ### Toasts
