@@ -14,6 +14,8 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.entity.CometEntity;
 import com.avatarbending.entity.EarthenMoonEntity;
+import com.avatarbending.entity.KoiWaterEntity;
+import com.avatarbending.entity.WhirlpoolEntity;
 import com.avatarbending.entity.MaelstromEntity;
 import com.avatarbending.entity.PhoenixEntity;
 import com.avatarbending.entity.TitanWallEntity;
@@ -116,6 +118,14 @@ public final class ModEntities {
 	public static final EntityType<KoiBody> KOI_BODY = register("koi_body",
 			FabricEntityType.Builder.<KoiBody>createMob(KoiBody::new, MobCategory.MISC, b -> b.defaultAttributes(KoiBody::createAttributes))
 					.sized(1.0f, 1.0f).clientTrackingRange(32).updateInterval(2).noSave().fireImmune());
+	/** The Koizilla's water form (decision 128): follows its player, who moves themselves. */
+	public static final EntityType<KoiWaterEntity> KOI_WATER = register("koi_water",
+			EntityType.Builder.<KoiWaterEntity>of(KoiWaterEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(16)
+					.updateInterval(1).noSave().fireImmune());
+	/** The Koizilla's whirlpool (decision 128). */
+	public static final EntityType<WhirlpoolEntity> WHIRLPOOL = register("whirlpool",
+			EntityType.Builder.<WhirlpoolEntity>of(WhirlpoolEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(24)
+					.updateInterval(2).noSave().fireImmune());
 	/** The piece of ground a Koizilla threw. */
 	public static final EntityType<KoiChunk> KOI_CHUNK = register("koi_chunk",
 			EntityType.Builder.<KoiChunk>of(KoiChunk::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(32)

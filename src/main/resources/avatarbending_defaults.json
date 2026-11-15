@@ -468,7 +468,7 @@
     "irohHostile": 10.0
   },
   "koizilla": {
-    "_comment": "The Koizilla form (decision 126): La the ocean spirit and a bender as one giant of glowing water, height blocks tall. Granted with /bending creative koizilla; the Koizilla key transforms. La circles the player for transformTicks (two rounds, then up and down into the head); the burst of light grows for flashTicks and fades over flashFadeTicks while the giant rises over growTicks (the player's own cutscene lasts cutsceneTicks). It melts away over revertTicks when the form ends: shiftPresses sneak presses within shiftWindowTicks, death, or leaving. As the giant the player has bonusHealth more health, takes damageTaken of every hit (0.3 = 70 percent resistance), heals healPerSecond and cannot use items. It walks at walkSpeed blocks a tick (acceleration is how fast it gathers speed; decision 127 doubled it), striding every walkStrideBlocks (swimStrideBlocks when it swims) in its animation, turns turnDegrees a tick after its rider's eyes and rises or sinks at most riseSpeed a tick. Its foot is sensed over a ring footprint (in body heights) wide; where at least 7 of 9 spots there are water swimDepth or deeper it swims: swimSpeed, sunk swimSubmerge of its height (to the waist), nothing drawn below the water. clingTop (in body heights) is how high the water clings to it there (to the stomach), clingBand how tall that clinging skirt is at most, in blocks. rootTicks: how long a cast keeps it from walking. cameraDistance and cameraHeight: the third-person camera of the giant's player, that far behind the resting seat and that high above its eyes (the view switches to third person by itself; first person stays possible; decision 127 brought it closer, inside the usual view distance, never further than about two thirds of the view distance, and high enough that the crosshair passes over the giant's crest with its head and shoulders below it, above the hotbar; its solid body would otherwise hide everything before it). Its glowing rim and its water shimmer are drawn within glowDistance of the camera (shimmer: false leaves the shimmer out). Every lightEvery ticks it lights the ground round its foot and its hands (lightLevel). farRadius: how far its bursts and shakes are sent. hudWaveSpeed: the waves round the ability bar of someone who can transform, in pixels a tick.",
+    "_comment": "The Koizilla form (decision 126): La the ocean spirit and a bender as one giant of glowing water, height blocks tall. Granted with /bending creative koizilla; the Koizilla key transforms. La circles the player for transformTicks (two rounds, then up and down into the head); the burst of light grows for flashTicks and fades over flashFadeTicks while the giant rises over growTicks (the player's own cutscene lasts cutsceneTicks). It melts away over revertTicks when the form ends: shiftPresses sneak presses within shiftWindowTicks, death, or leaving. As the giant the player has bonusHealth more health, takes damageTaken of every hit (0.3 = 70 percent resistance), heals healPerSecond and cannot use items. It walks at walkSpeed blocks a tick (acceleration is how fast it gathers speed; decision 127 doubled it), striding every walkStrideBlocks (swimStrideBlocks when it swims) in its animation, turns turnDegrees a tick after its rider's eyes and rises or sinks at most riseSpeed a tick. Its foot is sensed over a ring footprint (in body heights) wide; where at least 7 of 9 spots there are water swimDepth or deeper it swims: swimSpeed, sunk swimSubmerge of its height (to the waist), nothing drawn below the water. clingTop (in body heights) is how high the water clings to it there (to the stomach), clingBand how tall that clinging skirt is at most, in blocks. rootTicks: how long a cast keeps it from walking. cameraDistance and cameraHeight: the third-person camera of the giant's player, that far behind the resting seat and that high above its eyes (the view switches to third person by itself; first person stays possible; decision 127 brought it closer, inside the usual view distance, never further than about two thirds of the view distance, and high enough that the crosshair passes over the giant's crest with its head and shoulders below it, above the hotbar; its solid body would otherwise hide everything before it). Its glowing rim and its water shimmer are drawn within glowDistance of the camera (shimmer: false leaves the shimmer out). Every lightEvery ticks it lights the ground round its foot and its hands (lightLevel). farRadius: how far its bursts and shakes are sent. hudWaveSpeed: the waves round the ability bar of someone who can transform, in pixels a tick. Spirit (decision 128): the form has a bar of its own that empties in staminaSeconds of being the giant (staminaWaterDrain of that speed as water, staminaInWaterDrain while standing in deep water) and faster with every move (each move's formCost); when it is empty the player becomes themselves again. Below staminaLow the bar pulses and a warning sounds. Clients hear of it in steps of staminaSyncStep.",
     "height": 100.0,
     "transformTicks": 72,
     "flashTicks": 14,
@@ -501,7 +501,12 @@
     "glowDistance": 420.0,
     "shimmer": true,
     "lightEvery": 8,
-    "lightLevel": 15
+    "lightLevel": 15,
+    "staminaSeconds": 240.0,
+    "staminaWaterDrain": 0.5,
+    "staminaInWaterDrain": 0.75,
+    "staminaLow": 0.2,
+    "staminaSyncStep": 0.004
   },
   "abilities": {
     "air": {
@@ -1439,7 +1444,7 @@
     },
     "koizilla": {
       "fists": {
-        "_comment": "Koizilla, slot 1 (decision 126): its fists, no cooldown and no cost. A click punches at what you look at within reach (in body heights; aimDegrees wide for a creature): punchDamage (less towards the edge of fistRadius) and punchKnockback at punchHitTick of the punchTicks blow, and a pit punchDentRadius wide driven into blocks up to punchHardness, punchDebris of its rim thrown out as falling blocks. Looking down smashPitch degrees or more it smashes both fists into the ground instead, where the eyes meet the ground but between smashNear and smashFar body heights out from its axis (where the fists reach the ground; smashHitTick of smashTicks): smashDamage within smashRadius, thrown away with smashKnockback and smashLift; a crater smashCraterRadius wide and smashCraterDepth deep under each fist (smashHardness, smashFissures cracks) and a ring of force out to smashRadius x smashWaveScale over smashWaveTicks that tears up what stands there (smashWaveStrip blocks down, hardness falling to smashWaveFarHardness). Holding the button grabHoldTicks grabs: a creature within grabDegrees of the crosshair is taken into the hand (for at most holdMaxTicks), otherwise a lump of ground chunkRadius wide is torn out (blocks up to chunkHardness, at least chunkMinBlocks; grabTakeTick of grabTicks). The next click throws (throwReleaseTick of throwTicks) at what you look at within throwRange: the lump flies at chunkSpeed with chunkGravity and where it lands deals chunkDamage within chunkBlastRadius (chunkKnockback), blasts a crater chunkCraterScale of that wide and chunkCraterDepth deep (chunkFissures cracks) and scatters chunkDebris of its blocks; a creature is thrown at throwSpeed and takes throwDamage where it comes down within throwFlightTicks, leaving a throwCraterRadius crater.",
+        "_comment": "Koizilla, slot 1 (decision 126): its fists, no cooldown and no cost. A click punches at what you look at within reach (in body heights; aimDegrees wide for a creature): punchDamage (less towards the edge of fistRadius) and punchKnockback at punchHitTick of the punchTicks blow, and a pit punchDentRadius wide driven into blocks up to punchHardness, punchDebris of its rim thrown out as falling blocks. Looking down smashPitch degrees or more it smashes both fists into the ground instead, where the eyes meet the ground but between smashNear and smashFar body heights out from its axis (where the fists reach the ground; smashHitTick of smashTicks): smashDamage within smashRadius, thrown away with smashKnockback and smashLift; a crater smashCraterRadius wide and smashCraterDepth deep under each fist (smashHardness, smashFissures cracks) and a ring of force out to smashRadius x smashWaveScale over smashWaveTicks that tears up what stands there (smashWaveStrip blocks down, hardness falling to smashWaveFarHardness). Holding the button grabHoldTicks grabs: a creature within grabDegrees of the crosshair is taken into the hand (for at most holdMaxTicks), otherwise a lump of ground chunkRadius wide is torn out (blocks up to chunkHardness, at least chunkMinBlocks; grabTakeTick of grabTicks). The next click throws (throwReleaseTick of throwTicks) at what you look at within throwRange: the lump flies at chunkSpeed with chunkGravity and where it lands deals chunkDamage within chunkBlastRadius (chunkKnockback), blasts a crater chunkCraterScale of that wide and chunkCraterDepth deep (chunkFissures cracks) and scatters chunkDebris of its blocks; a creature is thrown at throwSpeed and takes throwDamage where it comes down within throwFlightTicks, leaving a throwCraterRadius crater. Every blow costs formCost of the form's spirit bar (decision 128), a smash or a throw twice that.",
         "cooldown": 0,
         "staminaCost": 0.0,
         "staminaPerSecond": 0.0,
@@ -1493,17 +1498,19 @@
         "throwSpeed": 3.0,
         "throwDamage": 30.0,
         "throwFlightTicks": 100,
-        "throwCraterRadius": 3.5
+        "throwCraterRadius": 3.5,
+        "formCost": 0.006
       },
       "oceans_wrath": {
-        "_comment": "Koizilla, slot 2 (decision 126): Ocean's Wrath, the Avatar State's tsunami raised by the giant. It lifts its arms for callTicks, then throws them forward (releaseTicks) and the wave rises; the wave itself takes every number from abilities.water.oceans_wrath. It cannot be raised inside a Koizilla's domain.",
+        "_comment": "Koizilla, slot 2 (decision 126): Ocean's Wrath, the Avatar State's tsunami raised by the giant. It lifts its arms for callTicks, then throws them forward (releaseTicks) and the wave rises; the wave itself takes every number from abilities.water.oceans_wrath. It cannot be raised inside a Koizilla's domain. It costs formCost of the form's spirit bar (decision 128).",
         "cooldown": 900,
         "staminaCost": 0.0,
         "callTicks": 30,
-        "releaseTicks": 24
+        "releaseTicks": 24,
+        "formCost": 0.12
       },
       "domain": {
-        "_comment": "Koizilla, slot 3 (decisions 126, 127): Koizilla's Domain. A cutscene of cutsceneTicks plays on the player's own screen while the giant raises its hands; at castTicks a body of glowing water rises (over riseTicks) round where it stands: a sheer wall radius out and height high on the inside, reaching depth below that level, sloping down outwards from its crest over slopeWidth until it meets the ground. The hands stay up for holdTicks more. It lasts durationTicks, then slumps outwards over fallTicks (also when its maker stops being a Koizilla). Whoever is in its water (from wallThickness inside the wall to the foot of the slope) other than its maker takes wallDamagePerTick for every tick (dealt every ten ticks) and is pushed: those who came from inside back towards the middle (wallPush blocks a tick, more deeper in) and down (wallSink), those who came from outside back down the slope (slopePush). No tsunami can be raised inside it. Everyone within radius + slopeWidth + syncRadius is sent the wall. Drawn in segments columns round; alpha is how see-through its water is.",
+        "_comment": "Koizilla, slot 3 (decisions 126, 127): Koizilla's Domain. A cutscene of cutsceneTicks plays on the player's own screen while the giant raises its hands; at castTicks a body of glowing water rises (over riseTicks) round where it stands: a sheer wall radius out and height high on the inside, reaching depth below that level, sloping down outwards from its crest over slopeWidth until it meets the ground. The hands stay up for holdTicks more. It lasts durationTicks, then slumps outwards over fallTicks (also when its maker stops being a Koizilla). Whoever is in its water (from wallThickness inside the wall to the foot of the slope) other than its maker takes wallDamagePerTick for every tick (dealt every ten ticks) and is pushed: those who came from inside back towards the middle (wallPush blocks a tick, more deeper in) and down (wallSink), those who came from outside back down the slope (slopePush). No tsunami can be raised inside it. Everyone within radius + slopeWidth + syncRadius is sent the wall. Drawn in segments columns round; alpha is how see-through its water is. It costs formCost of the form's spirit bar (decision 128).",
         "cooldown": 1200,
         "staminaCost": 0.0,
         "cutsceneTicks": 110,
@@ -1523,10 +1530,11 @@
         "alpha": 0.72,
         "slopeWidth": 210.0,
         "wallSink": 0.08,
-        "slopePush": 0.7
+        "slopePush": 0.7,
+        "formCost": 0.1
       },
       "ice_spikes": {
-        "_comment": "Koizilla, slot 4 (decisions 126, 127): massive spikes of ice out of the ground where you look (up to range). The giant sweeps a hand low towards the spot for castTicks and rips it up; then the ice is on its own and the move can be cast again after cooldown (0.5 seconds). A line of frost runs through the ground to the spot (a burst every frostLineStep blocks, frostLineTicks in all); then count crystal clusters burst out stagger ticks apart within spread of it: a six-sided main spike minLength to maxLength long and about baseRadius thick at its foot, leaning up to maxTilt degrees from upright in any direction, with satellites smaller crystals round its foot, the ground round it frosted with snow (frostRadius of its radius, frostChance of the spots), all grown in growTicks. Whoever one grows into (within hitRadius of it) takes damage once (satelliteDamage of that from a small one), is thrown along it (knockback, lift) and slowed for slowTicks. The ice stands lingerTicks, then crumbles over crumbleTicks; past maxBlocks blocks of standing ice the oldest casts crumble early.",
+        "_comment": "Koizilla, slot 4 (decisions 126, 127): massive spikes of ice out of the ground where you look (up to range). The giant sweeps a hand low towards the spot for castTicks and rips it up; then the ice is on its own and the move can be cast again after cooldown (0.5 seconds). A line of frost runs through the ground to the spot (a burst every frostLineStep blocks, frostLineTicks in all); then count crystal clusters burst out stagger ticks apart within spread of it: a six-sided main spike minLength to maxLength long and about baseRadius thick at its foot, leaning up to maxTilt degrees from upright in any direction, with satellites smaller crystals round its foot, the ground round it frosted with snow (frostRadius of its radius, frostChance of the spots), all grown in growTicks. Whoever one grows into (within hitRadius of it) takes damage once (satelliteDamage of that from a small one), is thrown along it (knockback, lift) and slowed for slowTicks. The ice stands lingerTicks, then crumbles over crumbleTicks; past maxBlocks blocks of standing ice the oldest casts crumble early. It costs formCost of the form's spirit bar (decision 128).",
         "cooldown": 10,
         "staminaCost": 0.0,
         "range": 140.0,
@@ -1552,7 +1560,62 @@
         "frostLineStep": 6.0,
         "frostLineTicks": 5,
         "maxBlocks": 14000,
-        "slowTicks": 50
+        "slowTicks": 50,
+        "formCost": 0.05
+      },
+      "water_form": {
+        "_comment": "Koizilla, slot 5 (decision 128): the giant pours itself into a living mass of water with La's blue light in it, for travelling. Toggle: the body collapses into the water over formTicks; toggled again where the sky is open, the water swells for regrowTicks and the giant rises out of it. The mouse wheel makes the water bigger or smaller in sizeSteps steps: from minLength x minWidth (footprint, in blocks) and minHeight tall to maxLength x maxWidth and maxHeight, starting at startSize (0..1). Whatever its size it squeezes through any gap the player fits through lying down (one block), taking the shape of the space round it. It moves landSpeedMin to landSpeedMax faster than walking (small to large), steps up stepHeight blocks, never takes fall damage, and swims with dolphin's grace. Under water it is invisible but for the spirit's light; its owner sees its outline. The camera stands cameraDistanceMin to cameraDistanceMax behind it. The light it gives is lightLevel. It can be hit: what hits the water hits the player.",
+        "cooldown": 20,
+        "staminaCost": 0.0,
+        "formCost": 0.0,
+        "minLength": 4.0,
+        "minWidth": 3.0,
+        "minHeight": 3.0,
+        "maxLength": 70.0,
+        "maxWidth": 40.0,
+        "maxHeight": 28.0,
+        "startSize": 0.3,
+        "sizeSteps": 24,
+        "formTicks": 30,
+        "regrowTicks": 50,
+        "landSpeedMin": 1.2,
+        "landSpeedMax": 3.0,
+        "stepHeight": 1.1,
+        "cameraDistanceMin": 6.0,
+        "cameraDistanceMax": 48.0,
+        "lightLevel": 12
+      },
+      "whirlpool": {
+        "_comment": "Koizilla, slot 6 (decision 128): only while the giant stands in deep water (it swims). It stirs the sea with one arm for castTicks and a whirlpool radius blocks wide opens where it looks on the water (up to range blocks away, never under the giant itself), for durationTicks. Everything within pullRadius except the giant and its rider is dragged round (spinSpeed) and in (pullSpeed, stronger nearer the eye) and pulled down at the eye (sinkSpeed); every damageEvery ticks what is inside the whirlpool takes damage, rising to coreDamage at the eye (coreRadius), boats and items go round too. The funnel is depth blocks deep at the eye.",
+        "cooldown": 700,
+        "staminaCost": 0.0,
+        "formCost": 0.14,
+        "range": 120.0,
+        "castTicks": 18,
+        "durationTicks": 260,
+        "radius": 42.0,
+        "pullRadius": 70.0,
+        "coreRadius": 7.0,
+        "spinSpeed": 0.55,
+        "pullSpeed": 0.22,
+        "sinkSpeed": 0.16,
+        "damage": 5.0,
+        "coreDamage": 14.0,
+        "damageEvery": 10,
+        "depth": 16.0
+      },
+      "spirit_regeneration": {
+        "_comment": "Koizilla, slot 7 (decision 128): the giant (or its water form) draws the water round it into itself and La's light flares: hold still for channelTicks (moving more than moveTolerance blocks a tick breaks it) and the form's spirit bar fills by up to restore, scaled by how much water there is within waterRadius body heights of its foot (fullWater columns or more: all of it; fewer than minWater: it fails). In the water form the radius is waterFormRadius blocks.",
+        "cooldown": 900,
+        "staminaCost": 0.0,
+        "formCost": 0.0,
+        "channelTicks": 30,
+        "moveTolerance": 0.15,
+        "restore": 0.35,
+        "waterRadius": 0.28,
+        "waterFormRadius": 24.0,
+        "fullWater": 70,
+        "minWater": 10
       }
     }
   }

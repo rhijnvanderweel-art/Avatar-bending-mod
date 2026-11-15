@@ -183,6 +183,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.KOIZILLA, com.avatarbending.client.render.KoizillaRenderer::new);
 		EntityRendererRegistry.register(ModEntities.KOI_CHUNK, com.avatarbending.client.render.KoiChunkRenderer::new);
 		EntityRendererRegistry.register(ModEntities.KOI_BODY, NoopRenderer::new);
+		// decision 128: the water form and the whirlpool
+		EntityRendererRegistry.register(ModEntities.KOI_WATER, com.avatarbending.client.render.KoiWaterRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WHIRLPOOL, com.avatarbending.client.render.WhirlpoolRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -208,7 +211,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientBridge.install(new ClientBridge() {
 			@Override
 			public void effectTick(BendingEffectEntity entity) {
-				if (entity instanceof com.avatarbending.entity.KoizillaEntity || entity instanceof com.avatarbending.entity.KoiChunk) {
+				if (entity instanceof com.avatarbending.entity.KoizillaEntity || entity instanceof com.avatarbending.entity.KoiChunk
+						|| entity instanceof com.avatarbending.entity.KoiWaterEntity || entity instanceof com.avatarbending.entity.WhirlpoolEntity) {
 					com.avatarbending.client.fx.KoizillaClientFx.effectTick(entity);
 				} else if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
 				else if (entity instanceof EarthBoulder || entity instanceof DustCloud) EarthClientFx.effectTick(entity);

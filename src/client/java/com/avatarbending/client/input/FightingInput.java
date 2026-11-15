@@ -260,7 +260,13 @@ public final class FightingInput {
 			send(direction < 0 ? InputAction.SCROLL_UP : InputAction.SCROLL_DOWN, mc.player != null && mc.player.isShiftKeyDown());
 			return true;
 		}
-		// a Koizilla cannot change the item in its hand (decision 126): the wheel only walks its four moves (scroll scheme)
+		// the Koizilla's water form (decision 128): the wheel makes the water bigger (away from you) or smaller
+		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0 && ClientState.publicState().visual(com.avatarbending.ability.koizilla.Koizilla.WATER) == 1) {
+			Minecraft mc = Minecraft.getInstance();
+			send(direction < 0 ? InputAction.SCROLL_UP : InputAction.SCROLL_DOWN, mc.player != null && mc.player.isShiftKeyDown());
+			return true;
+		}
+		// a Koizilla cannot change the item in its hand (decision 126): the wheel only walks its moves (scroll scheme)
 		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0) {
 			if (!keysScheme()) selectSlot(Math.floorMod((ClientState.subActive ? 0 : ClientState.slot) + direction, com.avatarbending.ability.Abilities.koizillaMoves().size()));
 			return true;

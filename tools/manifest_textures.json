@@ -425,6 +425,21 @@
   "description": "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/koizilla/water_form.png",
+  "category": "Entities",
+  "description": "256x256 surface of the Koizilla's water form (decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool.png",
+  "category": "Entities",
+  "description": "512x512 turning sea of the Koizilla's whirlpool, painted in polar form (decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool_foam.png",
+  "category": "Entities",
+  "description": "512x512 foam streaks and rim of the whirlpool (decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_0.png",
   "category": "NPC skins",
   "description": "Hostile bender skin air_0 (64x64 player layout)"
@@ -623,6 +638,36 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png",
   "category": "Achievement icons",
   "description": "16x16 tiled background of the Bending advancement tab"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_back.png",
+  "category": "GUI",
+  "description": "1536x128 far swell of the Koizilla hotbar waves (decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_curl_left.png",
+  "category": "GUI",
+  "description": "256x128 curling crest at the left end of the hotbar waves"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_curl_right.png",
+  "category": "GUI",
+  "description": "256x128 curling crest at the right end of the hotbar waves"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_front.png",
+  "category": "GUI",
+  "description": "1536x128 near waves and spray of the Koizilla hotbar (decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_glow.png",
+  "category": "GUI",
+  "description": "1536x128 La's light under the Koizilla hotbar waves (decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_mid.png",
+  "category": "GUI",
+  "description": "1536x128 breaking waves of the Koizilla hotbar (decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png",
@@ -850,6 +895,21 @@
   "description": "32x32 symbol of koizilla.oceans_wrath (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/spirit_regeneration.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.spirit_regeneration (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/water_form.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.water_form (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/whirlpool.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of koizilla.whirlpool (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast)"
@@ -1038,16 +1098,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png",
   "category": "HUD",
   "description": "22x22 medallion behind the element symbol left of the ability bar"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves.png",
-  "category": "HUD",
-  "description": "32x32 tile of pixel waves round the hotbar of someone who can become the Koizilla (decision 126)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/koizilla_waves_form.png",
-  "category": "HUD",
-  "description": "32x32 tile of the higher, brighter waves round the hotbar in the Koizilla form"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png",

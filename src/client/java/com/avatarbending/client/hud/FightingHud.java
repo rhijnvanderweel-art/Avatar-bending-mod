@@ -70,7 +70,7 @@ public final class FightingHud {
 		int y0 = h - BAR_H;
 		int koi = com.avatarbending.client.koizilla.KoizillaClient.form();
 		if (koi != 0 || com.avatarbending.client.koizilla.KoizillaClient.granted()) {
-			// decision 126: water laps round the bar of someone who can become the Koizilla, and rises high in the form
+			// decisions 126, 128: water laps round the bar of someone who can become the Koizilla, and rises high in the form
 			koiWaves(g, x0, y0, koi == 2);
 		}
 		Ui.sprite(g, Sprites.ABILITY_BAR, x0, y0, BAR_W, BAR_H);
@@ -147,26 +147,85 @@ public final class FightingHud {
 		if (koi != 2) drawVerticalHotbar(g, font, player, h);
 	}
 
+	private static final Identifier WAVES_BACK = com.avatarbending.AvatarBending.id("textures/gui/koizilla/waves_back.png");
+	private static final Identifier WAVES_MID = com.avatarbending.AvatarBending.id("textures/gui/koizilla/waves_mid.png");
+	private static final Identifier WAVES_FRONT = com.avatarbending.AvatarBending.id("textures/gui/koizilla/waves_front.png");
+	private static final Identifier WAVES_GLOW = com.avatarbending.AvatarBending.id("textures/gui/koizilla/waves_glow.png");
+	private static final Identifier CURL_LEFT = com.avatarbending.AvatarBending.id("textures/gui/koizilla/waves_curl_left.png");
+	private static final Identifier CURL_RIGHT = com.avatarbending.AvatarBending.id("textures/gui/koizilla/waves_curl_right.png");
+	/** The wave textures (tools/koizilla_water_textures.py): three periods of 512 texels, four texels to a GUI pixel. */
+	private static final int WAVE_W = 1536, WAVE_H = 128, WAVE_PERIOD = 512, WAVE_REGION_H = 120;
+
 	/**
-	 * The waves round the ability bar (decision 126): two rows of pixel water drifting opposite ways behind and above the
-	 * bar, a crest curling up at each end. In the form the water stands higher and brighter.
+	 * The waves round the ability bar (decisions 126, 128): smooth water in three layers behind and above the bar, the far
+	 * swell, the breaking waves and the near waves with their spray, each sliding its own way at its own pace (in steps
+	 * finer than a pixel) and rising and falling, closed at both ends by a crest curling over. La's light glows under them,
+	 * pulsing slowly while the form is ready and brightly in the form, where the water stands higher.
 	 */
 	private static void koiWaves(GuiGraphicsExtractor g, int x0, int y0, boolean form) {
 		float speed = BendingConfig.get().f("koizilla.hudWaveSpeed");
-		float t = (System.currentTimeMillis() % 100_000L) / 50f * speed;
-		Identifier sprite = form ? Sprites.KOI_WAVES_FORM : Sprites.KOI_WAVES;
-		int left = x0 - 30, right = x0 + BAR_W + 30, top = y0 - (form ? 14 : 9);
-		g.enableScissor(left, top - 4, right, y0 + BAR_H);
-		// the far row, slower and dimmer, then the near row
-		for (int row = 0; row < 2; row++) {
-			int shift = Math.floorMod(Math.round(row == 0 ? -t * 0.6f : t), 32);
-			int bob = Math.round((float) Math.sin(t * 0.12f + row * 1.9f) * 1.5f);
-			int color = row == 0 ? 0xA0FFFFFF : 0xFFFFFFFF;
-			for (int x = left - 32 + shift; x < right; x += 32) {
-				Ui.sprite(g, sprite, x, top + bob + (row == 0 ? -3 : 0), 32, 32, color);
-			}
-		}
+		float t = (System.currentTimeMillis() % 3_600_000L) / 1000f * speed;
+		int left = x0 - 30, right = x0 + BAR_W + 30, width = right - left;
+		int height = form ? 40 : 30;
+		int top = y0 - (form ? 30 : 18);
+		int regionW = width * 4;
+		g.enableScissor(left, top - 2, right, y0 + BAR_H);
+		wave(g, WAVES_BACK, left, top, width, height, regionW, -t * 22f, t * 0.9f, 0f, form ? 0xF0FFFFFF : 0xC8E0E8FF);
+		wave(g, WAVES_MID, left, top, width, height, regionW, t * 38f, t * 1.3f, 1.7f, form ? 0xFFFFFFFF : 0xE8F0F4FF);
+		float pulse = 0.5f + 0.5f * (float) Math.sin(t * 1.6f);
+		int glow = Math.round(255 * (form ? 0.55f + 0.3f * pulse : 0.18f + 0.22f * pulse));
+		wave(g, WAVES_GLOW, left, top, width, height, regionW, t * 9f, t * 0.6f, 3.1f, glow << 24 | 0xFFFFFF);
+		wave(g, WAVES_FRONT, left, top, width, height, regionW, t * 60f, t * 1.7f, 4.4f, form ? 0xFFFFFFFF : 0xF0F4F8FF);
+		// the curling crests at both ends, rising and falling with the breaking waves
+		float bob = 4f + 3.5f * (float) Math.sin(t * 1.3f + 1.7f);
+		int curlW = 64;
+		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, CURL_LEFT, left, top, 0f, bob, curlW, height, 256, WAVE_REGION_H, 256, WAVE_H,
+				form ? 0xFFFFFFFF : 0xE8F0F4FF);
+		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, CURL_RIGHT, right - curlW, top, 0f, bob, curlW, height, 256, WAVE_REGION_H, 256,
+				WAVE_H, form ? 0xFFFFFFFF : 0xE8F0F4FF);
 		g.disableScissor();
+	}
+
+	/** One layer of the waves: a window {@code regionW} texels wide, slid {@code shift} texels along and bobbing up and down. */
+	private static void wave(GuiGraphicsExtractor g, Identifier tex, int x, int y, int w, int h, int regionW, float shift, float phase, float offset,
+			int argb) {
+		float u = shift % WAVE_PERIOD;
+		if (u < 0) u += WAVE_PERIOD;
+		float v = 4f + 3.5f * (float) Math.sin(phase + offset);
+		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y, u, v, w, h, regionW, WAVE_REGION_H, WAVE_W, WAVE_H, argb);
+	}
+
+	/**
+	 * The Koizilla's spirit (decision 128), where the stamina bar is otherwise: a bar of glowing water that empties while
+	 * the form lasts. A light runs along it; when it is low it pulses red; the tab shows how much is left.
+	 */
+	public static void spiritBar(GuiGraphicsExtractor g) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null) return;
+		float frac = Math.clamp(com.avatarbending.ability.koizilla.Koizilla.staminaOf(mc.player), 0f, 1f);
+		int w = g.guiWidth(), h = g.guiHeight();
+		int x = w / 2 - BAR_W / 2, y = h - BAR_H - 8;
+		Ui.sprite(g, Sprites.STAMINA_BACKGROUND, x, y, 142, 7);
+		int inner = 140;
+		int end = x + 1 + Math.round(inner * frac);
+		boolean low = frac < BendingConfig.get().f("koizilla.staminaLow");
+		int topColor = low ? Ui.lerp(0xFF7FD8FF, 0xFFFF8A8A, 0.5f + 0.5f * Ui.pulse(500)) : 0xFF9FE6FF;
+		int bottomColor = low ? 0xFF8A2A3A : 0xFF1D5FB8;
+		if (end > x + 1) {
+			g.fillGradient(x + 1, y + 1, end, y + 6, topColor, bottomColor);
+			// a light running along the water
+			long now = System.currentTimeMillis();
+			int span = Math.max(1, end - x - 1);
+			int sweep = x + 1 + (int) ((now / 12) % (span + 24)) - 12;
+			int s0 = Math.max(x + 1, sweep), s1 = Math.min(end, sweep + 10);
+			if (s1 > s0) g.fill(s0, y + 1, s1, y + 3, 0x70FFFFFF);
+			g.fill(Math.max(x + 1, end - 1), y + 1, end, y + 6, 0xFFE8FAFF);
+		}
+		Ui.sprite(g, Sprites.STAMINA_OVERLAY, x, y, 142, 7);
+		int tx = w / 2 - 10, ty = y - 9;
+		Ui.sprite(g, Sprites.STAMINA_TAB, tx, ty, 20, 9);
+		String n = Math.round(frac * 100) + "%";
+		g.centeredText(mc.font, n, w / 2, ty + 1, low ? 0xFFFF9A8A : 0xFF2A6FB0);
 	}
 
 	/** [primary, secondary] icons of a fighting slot: slot 1 shows the tap ability with the hold ability small. */

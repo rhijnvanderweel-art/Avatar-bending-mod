@@ -98,6 +98,10 @@ public final class Abilities {
 	public static final AbilityDef KOI_WRATH = koiMove("koizilla.oceans_wrath", ActivationType.TAP);
 	public static final AbilityDef KOI_DOMAIN = koiMove("koizilla.domain", ActivationType.TAP);
 	public static final AbilityDef KOI_SPIKES = koiMove("koizilla.ice_spikes", ActivationType.TAP);
+	// decision 128: the water form, the whirlpool and the spirit's regeneration
+	public static final AbilityDef KOI_WATER = koiMove("koizilla.water_form", ActivationType.TOGGLE);
+	public static final AbilityDef KOI_WHIRLPOOL = koiMove("koizilla.whirlpool", ActivationType.TAP);
+	public static final AbilityDef KOI_REGEN = koiMove("koizilla.spirit_regeneration", ActivationType.TAP);
 
 	private Abilities() {
 	}
@@ -147,7 +151,7 @@ public final class Abilities {
 		return def;
 	}
 
-	/** The Koizilla's moves in slot order: fists, Ocean's Wrath, the domain, ice spikes. */
+	/** The Koizilla's moves in slot order: fists, Ocean's Wrath, the domain, ice spikes, water form, whirlpool, regeneration. */
 	public static List<AbilityDef> koizillaMoves() {
 		return Collections.unmodifiableList(KOI_MOVES);
 	}

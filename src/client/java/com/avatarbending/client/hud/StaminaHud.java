@@ -25,6 +25,11 @@ public final class StaminaHud {
 
 	public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
 		if (!FightingHud.active()) return;
+		// the Koizilla's own spirit takes the bar's place (decision 128)
+		if (com.avatarbending.client.koizilla.KoizillaClient.inForm()) {
+			FightingHud.spiritBar(g);
+			return;
+		}
 		BenderData data = ClientState.data();
 		float max = ClientState.maxStamina;
 		if (data == null || max <= 0 || ClientState.stamina < 0) return;

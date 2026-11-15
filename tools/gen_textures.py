@@ -28,6 +28,7 @@ import sky_textures  # noqa: E402
 import sanctuary_textures  # noqa: E402
 import oasis_textures  # noqa: E402
 import spirit_wilds_textures  # noqa: E402
+import koizilla_water_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -979,6 +980,7 @@ def main() -> None:
     sanctuary_textures.generate(TEX, register)
     oasis_textures.generate(TEX, register)
     spirit_wilds_textures.generate(TEX, register)
+    koizilla_water_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"

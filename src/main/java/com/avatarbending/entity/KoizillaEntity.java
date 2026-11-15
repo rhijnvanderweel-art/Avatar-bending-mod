@@ -72,6 +72,8 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 
 	/** What the giant is doing ({@link #action()}). */
 	public static final int IDLE = 0, PUNCH = 1, SMASH = 2, GRAB = 3, THROW = 4, RAISE = 5, PUSH = 6, DOMAIN = 7, SPIKES = 8;
+	/** Decision 128: stirring the sea into a whirlpool; drawing the water in (Spirit Regeneration). */
+	public static final int WHIRL = 9, REGEN = 10;
 	/** What it holds ({@link #hold()}). */
 	public static final int HOLD_NONE = 0, HOLD_LUMP = 1, HOLD_ENTITY = 2;
 	public static final int RIGHT = 0, LEFT = 1, BOTH = 2;
@@ -207,6 +209,17 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 		this.entityData.set(ARM, arm);
 		this.entityData.set(ACTION_START, now());
 		this.entityData.set(ACTION, action);
+		// every move costs the form some of its spirit (decision 128); the whirlpool pays when it opens
+		ConfigTree.Section m = BendingConfig.get().section("abilities.koizilla");
+		float cost = switch (action) {
+			case PUNCH -> m.f("fists.formCost");
+			case SMASH, GRAB, THROW -> 2f * m.f("fists.formCost");
+			case RAISE -> m.f("oceans_wrath.formCost");
+			case DOMAIN -> m.f("domain.formCost");
+			case SPIKES -> m.f("ice_spikes.formCost");
+			default -> 0f;
+		};
+		if (cost > 0f && owner != null && !harmless) com.avatarbending.ability.koizilla.Koizilla.spend(owner.entity(), cost);
 	}
 
 	public int action() {

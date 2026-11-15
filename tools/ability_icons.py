@@ -1751,6 +1751,61 @@ def _(ic):
     sparkle(ic, 26, 20, "white")
 
 
+
+@glyph("koizilla.water_form")
+def _(ic):
+    # the giant poured into a mass of living water: a lumpy body of it on the ground, La's light glowing inside
+    body = m_poly([(4.5, 25.5), (3.5, 20), (6, 14.5), (10, 12.5), (13, 9), (18.5, 8.5), (22, 11.5), (26.5, 12.5), (28.5, 17),
+                   (27.5, 22), (29, 25.5)])
+    with ic.obj(glow=("#8fd0ff", 1.8, 0.45)) as o:
+        o.paint(body, "water", sh_sph(14, 13, 13), 0, -1)
+        o.tone(body & m_line(arcpts(16, 26, 11.5, 200, 340, 30, ry=13.5), 1.0), "water", 4)
+    with ic.obj(glow=("#cdf0ff", 2.2, 0.6)) as o:
+        o.paint(m_ell(16, 18.5, 3.2, 2.8), "spirit", sh_rad(16, 18.5, 3.2), 1, -1)
+        o.paint(m_ell(16, 18.5, 1.3, 1.2), "white", 1.0, 2, -1)
+    with ic.obj() as o:
+        o.paint(m_poly([(2, 25.5), (30, 25.5), (30, 29.5), (2, 29.5)]), "rock", sh_lin(2, 29, 2, 25), 0, 3)
+    blob(ic, [(9, 18), (22.5, 15.5), (12, 22.5)], "spirit", 2, size=1)
+    blob(ic, [(3, 9), (29, 8), (25, 5)], "foam", 1, size=1)
+
+
+@glyph("koizilla.whirlpool")
+def _(ic):
+    # the sea turning round a dark eye, seen from above and before: foam arms winding in
+    sea = m_ell(16, 17, 14.5, 9.5)
+    with ic.obj(glow=("#6fb8ff", 1.6, 0.4)) as o:
+        o.paint(sea, "water", 1 - sh_rad(16, 17, 14.5), 0, -1)
+    with ic.obj() as o:
+        o.paint(m_ell(16, 17.5, 3.4, 2.0), "water", 0.0, 0, 1)
+    with ic.obj(glow=("#e8f8ff", 1.2, 0.5)) as o:
+        for k in range(3):
+            pts = []
+            for i in range(30):
+                t = i / 29.0
+                a = math.radians(k * 120 + t * 300)
+                r = 13.5 * (1 - t) + 2.5 * t
+                pts.append((16 + math.cos(a) * r, 17 + math.sin(a) * r * 0.62))
+            o.paint(m_line(pts, 1.3 - 0.5 * 0), "foam", 0.6, 1, -1)
+    with ic.obj(glow=("#bfe8ff", 2.0, 0.6)) as o:
+        o.paint(m_ell(16, 17.5, 1.4, 0.9), "spirit", 1.0, 2, -1)
+    blob(ic, [(3.5, 12), (28.5, 13), (6, 24), (26, 24.5)], "foam", 1, size=1)
+
+
+@glyph("koizilla.spirit_regeneration")
+def _(ic):
+    # streams of water rising from the sea and pouring into La's light, which flares
+    with ic.obj() as o:
+        o.paint(m_poly([(2, 26), (30, 26), (30, 30), (2, 30)]), "water", sh_lin(2, 30, 2, 26), 0, 3)
+    for (x0, x1, bend) in ((4, 14.5, -5), (28, 17.5, 5), (16, 16, 0)):
+        pts = bez((x0, 26), (x0 + bend * 0.2, 18), ((x0 + x1) / 2 + bend, 14), (x1, 12.5))
+        streak(ic, pts, 2.6, 1.0, "water", glow=("#8fd0ff", 1.4, 0.4))
+    with ic.obj(glow=("#e0f6ff", 2.6, 0.7)) as o:
+        o.paint(m_ell(16, 10.5, 4.6, 4.6), "spirit", sh_rad(16, 10.5, 4.6), 1, -1)
+        o.paint(m_ell(16, 10.5, 2.0, 2.0), "white", 1.0, 2, -1)
+    sparkle(ic, 6, 5, "white")
+    sparkle(ic, 26, 6, "spirit")
+    blob(ic, [(10, 4), (22, 3.5)], "spirit", 2, size=1)
+
 # the Avatar State moves get the four element gems on the frame corners
 AVATAR_MOVES = {"air.sky_maelstrom", "air.gale_cannon", "water.oceans_wrath", "blood.blood_frenzy", "blood.moon_call",
                 "fire.phoenix_dive", "fire.comet_fall", "lightning.sky_splitter", "earth.titan_wall",

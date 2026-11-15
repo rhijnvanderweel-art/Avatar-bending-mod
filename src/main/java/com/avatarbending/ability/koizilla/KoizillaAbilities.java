@@ -10,7 +10,7 @@ import com.avatarbending.combat.DamageReducers;
 import com.avatarbending.config.BendingConfig;
 
 /**
- * Registers the Koizilla's four moves (decision 126) and what the form itself does to damage: a Koizilla takes only
+ * Registers the Koizilla's seven moves (decisions 126, 128) and what the form itself does to damage: a Koizilla takes only
  * {@code koizilla.damageTaken} of every hit, and bending cannot knock it (or the pieces of its body) about. Only
  * someone in the form can start the moves, and Ocean's Wrath not inside a domain.
  */
@@ -27,6 +27,9 @@ public final class KoizillaAbilities {
 		}, KoizillaWrath::new));
 		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_DOMAIN, Koizilla::check, KoizillaDomain::new));
 		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_SPIKES, Koizilla::check, KoizillaIceSpikes::new));
+		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_WATER, Koizilla::checkAny, KoizillaWaterForm::new));
+		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_WHIRLPOOL, Koizilla::check, KoizillaWhirlpool::new));
+		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_REGEN, Koizilla::checkAny, KoizillaRegeneration::new));
 		DamageReducers.add((target, source, amount) -> Koizilla.inForm(target) ? amount * BendingConfig.get().f("koizilla.damageTaken") : amount);
 		BendingDamage.addKnockbackGuard(Koizilla::unstoppable);
 	}

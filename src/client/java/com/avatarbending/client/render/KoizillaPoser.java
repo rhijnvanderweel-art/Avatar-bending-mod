@@ -264,6 +264,8 @@ public final class KoizillaPoser {
 				out.lerp(up, w);
 			}
 			case KoizillaEntity.SPIKES -> spikes(rig, k, age, BendingConfig.get().i("abilities.koizilla.ice_spikes.castTicks"), base, out);
+			case KoizillaEntity.WHIRL -> whirl(age, BendingConfig.get().i("abilities.koizilla.whirlpool.castTicks"), base, out);
+			case KoizillaEntity.REGEN -> regen(age, BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks"), base, out);
 			default -> {
 			}
 		}
@@ -463,6 +465,85 @@ public final class KoizillaPoser {
 		else if (age < cast + 4f) out.set(low).lerp(high, snap((age - cast) / 4f, 1.6f));
 		else if (age < cast + 14f) out.set(high);
 		else out.set(high).lerp(base, smooth((age - cast - 14f) / 16f));
+	}
+
+	/**
+	 * Whirlpool (decision 128): the right hand reaches out low over the water and stirs it in wide circles, faster and
+	 * faster, the body turning with it; then it presses down, palm flat, as the whirlpool opens, and comes back.
+	 */
+	private static void whirl(float age, float cast, Pose base, Pose out) {
+		float total = cast + 34f;
+		if (age >= total) return;
+		cast = Math.max(4f, cast);
+		Pose stir = new Pose().set(base);
+		// the circles speed up: the angle grows with the square of the time
+		float t = Math.min(age, cast) / cast;
+		float theta = (float) (Math.PI * 2 * 2.2 * t * t) + 1.2f;
+		float cx = -0.32f, cy = 1.22f, cz = 1.12f, rx = 0.36f, rz = 0.26f;
+		float hx = cx + Mth.cos(theta) * rx, hz = cz + Mth.sin(theta) * rz;
+		// the fingers lead along the circle, the palm down on the water
+		float dx = -Mth.sin(theta) * rx, dz = Mth.cos(theta) * rz;
+		float dl = Mth.sqrt(dx * dx + dz * dz);
+		stir.bow = 0.26f;
+		stir.crouch = 0.06f;
+		stir.twist = -0.18f + 0.22f * Mth.sin(theta);
+		stir.headPitch = 0.32f;
+		stir.headYaw = -0.15f + 0.12f * Mth.sin(theta);
+		stir.jaw = 0.25f + 0.25f * t;
+		stir.right.set(hx, cy, hz, -1f, -0.3f, -0.6f, dx / dl, -0.15f, dz / dl, 0f, 1f, 0f, 0.35f);
+		stir.left.set(0.95f, 1.85f, 0.15f, 1f, -0.4f, -0.5f, 0.4f, -0.2f, 0.6f, 0f, 0.3f, -1f, 0.6f);
+		Pose press = new Pose().set(stir);
+		press.bow = 0.34f;
+		press.jaw = 0.8f;
+		press.headPitch = 0.2f;
+		press.right.set(-0.3f, 1.08f, 1.15f, -1f, -0.2f, -0.6f, 0f, -0.3f, 1f, 0f, 1f, 0f, 0.1f);
+		if (age < 4f) out.lerp(stir, smooth(age / 4f));
+		else if (age < cast) out.set(stir);
+		else if (age < cast + 4f) out.set(stir).lerp(press, snap((age - cast) / 4f, 2f));
+		else if (age < cast + 18f) {
+			out.set(press);
+			// the sea's turning runs up its arm: a shudder
+			float sh = (1f - (age - cast - 4f) / 14f) * 0.012f;
+			out.right.target.add(sh * Mth.sin(age * 4.3f), sh * Mth.cos(age * 5.1f), 0f);
+		} else out.set(press).lerp(base, smooth((age - cast - 18f) / 16f));
+	}
+
+	/**
+	 * Spirit Regeneration (decision 128): the arms sweep out low and wide, palms up, gathering the water, and draw it in
+	 * to the light in the chest, the head lifting; when the water arrives the arms are thrown open and the light flares.
+	 */
+	private static void regen(float age, float channel, Pose base, Pose out) {
+		channel = Math.max(10f, channel);
+		float total = channel + 26f;
+		if (age >= total) return;
+		Pose wide = new Pose().set(base);
+		wide.bow = 0.12f;
+		wide.crouch = 0.08f;
+		wide.headPitch = 0.15f;
+		Pose gather = new Pose().set(base);
+		gather.bow = -0.1f;
+		gather.headPitch = -0.25f;
+		gather.jaw = 0.3f;
+		Pose flare = new Pose().set(base);
+		flare.bow = -0.16f;
+		flare.headPitch = -0.38f;
+		flare.jaw = 0.75f;
+		for (int s = 1; s >= -1; s -= 2) {
+			wide.arm(s).set(s * 1.3f, 1.25f, 0.65f, s, -0.5f, -0.4f, s * 0.6f, -0.3f, 0.7f, 0f, -1f, 0f, 0.15f);
+			gather.arm(s).set(s * 0.26f, 1.78f, 0.58f, s, -0.6f, -0.3f, -s * 0.6f, 0.2f, 0.7f, 0f, 0f, 1f, 0.45f);
+			flare.arm(s).set(s * 1.2f, 2.55f, 0.3f, s, -0.5f, -0.5f, s * 0.5f, 0.8f, 0.2f, 0f, 0f, -1f, 0.05f);
+		}
+		float a = channel * 0.33f;
+		if (age < a) out.lerp(wide, smooth(age / a));
+		else if (age < channel) {
+			// drawn in slowly, trembling with the weight of the water
+			out.set(wide).lerp(gather, smooth((age - a) / (channel - a)));
+			float sh = 0.008f;
+			out.left.target.add(0f, sh * Mth.sin(age * 3.7f), 0f);
+			out.right.target.add(0f, sh * Mth.cos(age * 3.3f), 0f);
+		} else if (age < channel + 5f) out.set(gather).lerp(flare, snap((age - channel) / 5f, 1.8f));
+		else if (age < channel + 10f) out.set(flare);
+		else out.set(flare).lerp(base, smooth((age - channel - 10f) / 16f));
 	}
 
 	// ------------------------------------------------------------------ on top of every action

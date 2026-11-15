@@ -108,6 +108,78 @@ public final class KoizillaClientFx {
 			}
 		});
 		FxPlayer.register("koizilla.domain_burn", (level, fx, q) -> spray(level, at(fx), 0.6, (int) (14 * q), 0.4));
+		// decision 128: the water form, the whirlpool, Spirit Regeneration
+		FxPlayer.register("koizilla.to_water", (level, fx, q) -> {
+			// the giant falls into itself: a wall of water crashing down and out round its foot
+			Vec3 at = at(fx);
+			KoizillaVisuals.burst(level, at, fx.scale() * 0.4f, 0.9f, WATER, 30);
+			com.avatarbending.client.render.BenderVisualsRenderer.shockwave(at, fx.scale() * 0.5f, 24);
+			spray(level, at.add(0, 4, 0), fx.scale() * 0.12, (int) (220 * q), 1.4);
+			spray(level, at, fx.scale() * 0.25, (int) (120 * q), 0.6);
+		});
+		FxPlayer.register("koizilla.regrow", (level, fx, q) -> {
+			// the water climbs: a column of spray rising round the player
+			Vec3 at = at(fx);
+			KoizillaVisuals.burst(level, at, 8f, 0.7f, WATER, 40);
+			for (int k = 0; k < Math.max(10, (int) (160 * q)); k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2, d = 1 + RANDOM.nextDouble() * 6;
+				AirClientFx.spawn(level, k % 3 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, at.x + Math.cos(a) * d, at.y + RANDOM.nextDouble() * 3,
+						at.z + Math.sin(a) * d, Math.cos(a) * 0.08, 0.8 + RANDOM.nextDouble() * 1.4, Math.sin(a) * 0.08);
+			}
+		});
+		FxPlayer.register("koizilla.water_off", (level, fx, q) -> spray(level, at(fx), 2.5, (int) (70 * q), 0.7));
+		FxPlayer.register("koizilla.whirlpool_stir", (level, fx, q) -> {
+			// where the hand stirs: the sea starts to turn, a ring of spray
+			Vec3 c = at(fx);
+			for (int k = 0; k < Math.max(8, (int) (60 * q)); k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2, d = fx.scale() * (0.2 + 0.6 * RANDOM.nextDouble());
+				AirClientFx.spawn(level, ModParticles.SPRAY, c.x + Math.cos(a) * d, c.y + 0.3, c.z + Math.sin(a) * d, -Math.sin(a) * 0.5, 0.25,
+						Math.cos(a) * 0.5);
+			}
+		});
+		FxPlayer.register("koizilla.whirlpool_open", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			KoizillaVisuals.burst(level, c, fx.scale() * 0.6f, 0.6f, WATER, 24);
+			com.avatarbending.client.render.BenderVisualsRenderer.shockwave(c, fx.scale() * 1.3f, 26);
+			spray(level, c, fx.scale() * 0.9, (int) (200 * q), 1.1);
+		});
+		FxPlayer.register("koizilla.regen_draw", (level, fx, q) -> regenStreams(level, fx, q));
+		FxPlayer.register("koizilla.regen_flare", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			KoizillaVisuals.burst(level, c, 10f, 0.8f, 0xCFF2FF, 18);
+			KoizillaVisuals.burst(level, c, 22f, 0.35f, WATER, 30);
+			com.avatarbending.client.render.BenderVisualsRenderer.shockwave(c, 30f, 20);
+			spray(level, c, 6, (int) (120 * q), 1.2);
+		});
+	}
+
+	/**
+	 * Spirit Regeneration: streams of water rising from the water round the one who regenerates and pouring into the
+	 * light in their chest (or into the water form). Each call adds drops all along a few streams, flying towards the light.
+	 */
+	private static void regenStreams(ClientLevel level, Payloads.Fx fx, float q) {
+		Vec3 core = at(fx);
+		net.minecraft.world.entity.Entity who = level.getEntity(fx.color());
+		double foot = core.y - 3;
+		com.avatarbending.entity.KoizillaEntity body = who == null ? null : com.avatarbending.entity.KoizillaEntity.of(who);
+		if (body != null) foot = body.swimming() ? body.waterY() : body.baseY(1f);
+		else if (who != null) foot = who.getY();
+		double radius = Math.max(4, fx.scale());
+		int streams = Math.max(3, (int) (7 * q));
+		for (int s = 0; s < streams; s++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2, d = radius * (0.35 + 0.65 * RANDOM.nextDouble());
+			Vec3 from = new Vec3(core.x + Math.cos(a) * d, foot + 0.2, core.z + Math.sin(a) * d);
+			Vec3 line = core.subtract(from);
+			double len = line.length();
+			int drops = (int) Math.min(40, 6 + len * 0.5);
+			for (int k = 0; k < drops; k++) {
+				double t = RANDOM.nextDouble();
+				// the stream arcs up out of the water and in
+				Vec3 p = from.add(line.scale(t)).add(0, Math.sin(t * Math.PI) * len * 0.18, 0);
+				Vec3 v = line.normalize().scale(0.35 + 0.5 * RANDOM.nextDouble());
+				AirClientFx.spawn(level, k % 4 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.x, p.y, p.z, v.x, v.y + 0.05, v.z);
+			}
+		}
 	}
 
 	/** Every client tick of a Koizilla's body or of a lump it threw. */
@@ -122,6 +194,52 @@ public final class KoizillaClientFx {
 		} else if (e instanceof com.avatarbending.entity.KoiChunk c) {
 			if (c.position().distanceToSqr(cam) > 200 * 200) return;
 			chunk(level, c);
+		} else if (e instanceof com.avatarbending.entity.KoiWaterEntity w) {
+			if (w.position().distanceToSqr(cam) > 160 * 160) return;
+			waterForm(level, w);
+		} else if (e instanceof com.avatarbending.entity.WhirlpoolEntity pool) {
+			if (pool.position().distanceToSqr(cam) > 320 * 320) return;
+			whirlpool(level, pool);
+		}
+	}
+
+	/** The water form's own: drops shaken off it and spray thrown up while it moves on land, bubbles in water. */
+	private static void waterForm(ClientLevel level, com.avatarbending.entity.KoiWaterEntity w) {
+		net.minecraft.world.entity.LivingEntity p = w.player();
+		if (p == null || w.phase() == com.avatarbending.entity.KoiWaterEntity.FADING) return;
+		var shape = w.shape();
+		double r = Math.max(1.0, Math.min(shape.halfWidth, shape.halfLength));
+		double speed = p.getDeltaMovement().horizontalDistance();
+		if (p.isInWater()) {
+			if (RANDOM.nextInt(3) == 0) {
+				AirClientFx.spawn(level, ParticleTypes.BUBBLE, p.getX() + rnd(r), p.getY() + RANDOM.nextDouble() * shape.height, p.getZ() + rnd(r), 0, 0.05, 0);
+			}
+			return;
+		}
+		int drops = 1 + (int) (speed * 12) + (int) (r * 0.3);
+		for (int k = 0; k < drops; k++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2;
+			double d = shape.reach(a - Math.toRadians(w.getYRot())) * (0.6 + 0.4 * RANDOM.nextDouble());
+			double dx = -Math.sin(Math.toRadians(w.getYRot()) + a) * d, dz = Math.cos(Math.toRadians(w.getYRot()) + a) * d;
+			AirClientFx.spawn(level, k % 2 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.getX() + dx, p.getY() + 0.2 + RANDOM.nextDouble() * shape.height * 0.7,
+					p.getZ() + dz, rnd(0.05) + p.getDeltaMovement().x * 0.4, 0.05 + RANDOM.nextDouble() * 0.15 * (1 + speed * 4), rnd(0.05) + p.getDeltaMovement().z * 0.4);
+		}
+	}
+
+	/** The whirlpool's spray: thrown off the rim and swept round with it, mist over the eye. */
+	private static void whirlpool(ClientLevel level, com.avatarbending.entity.WhirlpoolEntity pool) {
+		float k = pool.strength(0f);
+		if (k <= 0.05f) return;
+		Vec3 c = pool.position();
+		double R = pool.radius();
+		for (int i = 0; i < (int) (10 * k); i++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2, d = R * (0.85 + 0.25 * RANDOM.nextDouble());
+			// thrown up off the rim, going round
+			AirClientFx.spawn(level, ModParticles.SPRAY, c.x + Math.cos(a) * d, c.y + 0.6, c.z + Math.sin(a) * d, -Math.sin(a) * 0.6 * k, 0.3 + RANDOM.nextDouble() * 0.4,
+					Math.cos(a) * 0.6 * k);
+		}
+		if (RANDOM.nextInt(2) == 0) {
+			AirClientFx.spawn(level, ModParticles.STEAM, c.x + rnd(R * 0.15), c.y + 0.5, c.z + rnd(R * 0.15), rnd(0.05), 0.04, rnd(0.05));
 		}
 	}
 
