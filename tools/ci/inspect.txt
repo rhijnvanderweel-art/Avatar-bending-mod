@@ -1,11 +1,6 @@
-src net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
-src net.minecraft.world.level.levelgen.densityfunction.DensityVolume
-res data/minecraft/worldgen/density_function/overworld/preliminary_surface_level.json
-ls net/minecraft/world/level/levelgen/densityfunction
-grep world/item/(BoatItem|BucketItem|SpawnEggItem|EnderpearlItem|BlockItem|MinecartItem|ArmorStandItem|EndCrystalItem)\.class
-fjavap net.fabricmc.fabric.api.event.player.UseItemCallback
-fjavap net.fabricmc.fabric.api.event.player.UseBlockCallback
-fjavap net.fabricmc.fabric.api.event.player.UseEntityCallback
-javapg net.minecraft.world.level.block.entity.BlockEntity saveAdditional|loadAdditional|setChanged|getUpdatePacket|getUpdateTag
-javapg net.minecraft.world.level.block.BaseEntityBlock .
-javapg net.minecraft.world.level.block.EntityBlock .
+javapg net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase initCache|isSolid|blocksMotion|legacySolid|calculateSolid
+javapg net.minecraft.world.level.block.Blocks rebuildCache
+src net.minecraft.server.ReloadableServerResources
+src net.minecraft.world.level.block.Blocks rebuildCache
+javapg net.minecraft.world.level.levelgen.Heightmap$Types MOTION_BLOCKING|isOpaque|isOpaque
+fgrep registry/sync|BlockInitTracker|StateIdTracker
