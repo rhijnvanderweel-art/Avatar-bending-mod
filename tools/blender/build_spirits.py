@@ -378,12 +378,12 @@ def ink_serpent():
     for k, (s, sgn) in enumerate(((1.25, 1), (1.25, -1), (2.55, 1), (2.55, -1))):
         kb = int(round(s / (L / (NB - 1))))
         nm = f"fin{k}"
-        sk.add(nm, f"sp{kb}", (sgn * 0.3, Y0, ZH - s))
+        sk.add(nm, f"sp{kb}", (sgn * 0.22, Y0, ZH - s))
         fins.append((nm, sgn, s))
     m = ck.Model(sk)
 
     def radius(s):
-        r = 0.09 + 0.17 * ss(0.0, 0.45, s) - 0.03 * np.exp(-((s - 0.95) / 0.2) ** 2) + 0.12 * ss(0.9, 1.9, s)
+        r = 0.075 + 0.135 * ss(0.0, 0.45, s) - 0.03 * np.exp(-((s - 0.95) / 0.2) ** 2) + 0.06 * ss(0.9, 1.9, s)
         return r * (1 - ss(2.2, L, s) ** 1.2 * 0.93)
 
     def sw(s):
@@ -403,10 +403,10 @@ def ink_serpent():
     s_v = np.r_[np.repeat(ss_, 10), [0.0, L]]
     m.add_weighted(V, F, names, sw(s_v), "ink", {"s": s_v / L, "a": a})
     jp = np.array([(0.0, Y0 - 0.1 - 0.02 * u, ZH - 0.66 + 0.58 * u) for u in np.linspace(0, 1, 8)])
-    V, F, t, a = ck.tube(jp, np.stack([np.linspace(0.17, 0.05, 8), np.linspace(0.08, 0.03, 8)], 1), 8, tip=True)
+    V, F, t, a = ck.tube(jp, np.stack([np.linspace(0.13, 0.04, 8), np.linspace(0.07, 0.025, 8)], 1), 8, tip=True)
     m.add(V, F, "jaw", "jaw", {"s": t * 0.1})
     for sgn in (1, -1):
-        V, F, t, a = sphere(np.array([sgn * 0.17, Y0 + 0.1, ZH - 0.42]), 0.055, 6, 8)
+        V, F, t, a = sphere(np.array([sgn * 0.135, Y0 + 0.075, ZH - 0.42]), 0.05, 6, 8)
         m.add(V, F, "sp1", "eye")
     ds = np.linspace(0.9, 5.3, 30)
     h = 0.42 * np.sin(np.pi * (ds - 0.9) / 4.4) ** 0.7 + 0.03
@@ -421,7 +421,7 @@ def ink_serpent():
     m.add_weighted(V, F, names, sw(sv), "paper", {"s": sv / L, "a": ac, "fin": np.full(len(V), 1.0)})
     for nm, sgn, s in fins:
         big = 1.0 if s < 2 else 0.75
-        p0 = np.array([sgn * 0.26, Y0 - 0.05, ZH - s])
+        p0 = np.array([sgn * 0.19, Y0 - 0.04, ZH - s])
         pts = np.array([p0 + np.array([sgn * 0.75 * big * u, -0.12 * u, -0.45 * big * u]) for u in np.linspace(0, 1, 7)])
         V, F, al, ac = strip(pts, (0.18 + 0.5 * np.linspace(0, 1, 7) ** 0.7) * big, np.array([0, 1.0, 0]), 0.025, nv=4)
         m.add(V, F, nm, "paper", {"s": np.full(len(V), s / L), "a": ac, "fin": 0.5 + 0.5 * al})
@@ -492,10 +492,10 @@ def ink_serpent():
         glow[s] = hexc("#7fefff")
         return col, glow, None
 
-    views = [("swim 0", "swim", 0, (5.0, 3.2, 6.5), (0, 0.6, 0.3)), ("swim 4", "swim", 4, (5.0, 3.2, 6.5), (0, 0.6, 0.3)),
+    views = [("swim 0", "swim", 0, (7.0, 2.6, 2.6), (0, 0.6, 0.0)), ("swim 4", "swim", 4, (7.0, 2.6, 2.6), (0, 0.6, 0.0)),
              ("swim 8, from above", "swim", 8, (1.0, 7.0, 1.5), (0, 0.6, 0)), ("the head", "swim", 12, (1.8, 1.4, 5.2), (0, 0.7, 2.4)),
-             ("attack 2 (coiled)", "attack", 2, (5.0, 4.0, 6.0), (0, 0.6, 0)), ("attack 4 (jaws open)", "attack", 4, (4.0, 2.0, 7.5), (0, 0.6, 2.0)),
-             ("attack 5 (the bite)", "attack", 5, (4.0, 2.0, 7.5), (0, 0.6, 2.0)), ("attack 7", "attack", 7, (5.0, 3.2, 6.5), (0, 0.6, 0.5))]
+             ("attack 2 (coiled)", "attack", 2, (4.5, 6.0, 4.0), (0, 0.6, 0)), ("attack 4 (jaws open)", "attack", 4, (5.5, 1.8, 6.5), (0, 0.6, 1.5)),
+             ("attack 5 (the bite)", "attack", 5, (5.5, 1.8, 6.5), (0, 0.6, 1.5)), ("attack 7", "attack", 7, (7.0, 2.6, 2.6), (0, 0.6, 0.3))]
     return dict(model=m, scale=2.0, glow=True, ao=0.3, ao_strength=0.5, ground=None, bake=("swim", 0),
                 anims={"swim": (swim, True, 1.0, {}, "A wave runs down the body; swims forward through the air."),
                        "attack": (att, False, 1.0, {"hit": 5}, "Coils back (1-3), strikes 1.6 blocks forward with the jaws wide (4) and snaps them shut on frame 5.")},
