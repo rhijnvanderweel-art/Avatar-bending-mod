@@ -98,10 +98,43 @@ final class WorldTest {
 		}
 		wilds.getChunk(0, 0);
 		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8);
-		String top = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(wilds.getBlockState(new net.minecraft.core.BlockPos(8, ground - 1, 8)).getBlock()).toString();
+		String top = blockName(wilds, new net.minecraft.core.BlockPos(8, ground - 1, 8));
 		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 3840 blocks: {}", ground, top, biomes);
-		if (ground < -372 || ground > -290) problems.add("spirit wilds: the ground at 0, 0 is at y " + ground + ", not near -330");
+		if (ground < -372 || ground > -290) {
+			problems.add("spirit wilds: the ground at 8, 8 is at y " + ground + " (" + top + "), not near -330; " + wildsReport(wilds) + "; biomes " + biomes);
+		}
 		if (biomes.size() < 2) problems.add("spirit wilds: only " + biomes + " found");
+	}
+
+	private static String blockName(ServerLevel level, net.minecraft.core.BlockPos pos) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
+	}
+
+	/**
+	 * What the spirit wilds' terrain looks like where the ground check failed: the surface the noise alone gives (no
+	 * structures, no surface rules), the real ground at a few places, the biome, the structures there and a column of
+	 * blocks.
+	 */
+	private static String wildsReport(ServerLevel wilds) {
+		StringBuilder out = new StringBuilder();
+		ChunkGenerator generator = wilds.getChunkSource().getGenerator();
+		var randomState = wilds.getChunkSource().randomState();
+		int[][] spots = {{8, 8}, {200, 40}, {-300, 260}, {1200, -900}};
+		for (int[] s : spots) {
+			wilds.getChunk(s[0] >> 4, s[1] >> 4);
+			int noise = generator.getBaseHeight(s[0], s[1], net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, wilds, randomState);
+			int real = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, s[0], s[1]);
+			var biome = wilds.getBiome(new net.minecraft.core.BlockPos(s[0], -330, s[1])).unwrapKey().map(k -> k.identifier().getPath()).orElse("?");
+			out.append(String.format("(%d,%d) noise %d real %d %s", s[0], s[1], noise, real, biome)).append(" | ");
+		}
+		var at = new net.minecraft.core.BlockPos(8, -330, 8);
+		out.append("structures ").append(wilds.structureManager().getAllStructuresAt(at).keySet().stream()
+				.map(st -> String.valueOf(wilds.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(st))).toList());
+		out.append(" | column");
+		for (int y : new int[] {-383, -380, -376, -372, -366, -356, -346, -336, -326, -316, -300, -260, -200, -100, -10}) {
+			out.append(' ').append(y).append('=').append(blockName(wilds, new net.minecraft.core.BlockPos(8, y, 8)));
+		}
+		return out.toString();
 	}
 
 	/**
