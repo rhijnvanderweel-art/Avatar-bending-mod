@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/wild_stone"
+      },
+      {
+        "model": "avatarbending:block/wild_stone",
+        "y": 180
+      }
+    ]
+  }
+}

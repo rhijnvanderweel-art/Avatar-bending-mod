@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/spirit_sand"
+      },
+      {
+        "model": "avatarbending:block/spirit_sand",
+        "y": 180
+      }
+    ]
+  }
+}

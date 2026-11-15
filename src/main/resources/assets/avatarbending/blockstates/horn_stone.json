@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "avatarbending:block/horn_stone"
+    },
+    "axis=z": {
+      "model": "avatarbending:block/horn_stone_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "avatarbending:block/horn_stone_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

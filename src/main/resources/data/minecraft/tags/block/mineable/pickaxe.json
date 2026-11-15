@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "avatarbending:wild_stone",
+    "avatarbending:wild_stone_bricks",
+    "avatarbending:chiseled_wild_stone",
+    "avatarbending:ashen_stone",
+    "avatarbending:horn_stone",
+    "avatarbending:library_sandstone",
+    "avatarbending:library_bricks",
+    "avatarbending:library_carved",
+    "avatarbending:library_tiles",
+    "avatarbending:library_pillar",
+    "avatarbending:library_gold",
+    "avatarbending:library_lamp",
+    "avatarbending:koh_stone"
+  ]
+}

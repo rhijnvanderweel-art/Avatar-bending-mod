@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "avatarbending:block/koh_bark"
+    },
+    "axis=z": {
+      "model": "avatarbending:block/koh_bark_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "avatarbending:block/koh_bark_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

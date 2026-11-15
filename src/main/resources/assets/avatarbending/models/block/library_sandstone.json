@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "avatarbending:block/library_sandstone_top",
+    "side": "avatarbending:block/library_sandstone"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/soul_ash"
+      },
+      {
+        "model": "avatarbending:block/soul_ash",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/soul_ash",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/soul_ash",
+        "y": 270
+      }
+    ]
+  }
+}

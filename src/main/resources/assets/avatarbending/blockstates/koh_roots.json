@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/koh_roots"
+      },
+      {
+        "model": "avatarbending:block/koh_roots",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/koh_roots",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/koh_roots",
+        "y": 270
+      }
+    ]
+  }
+}

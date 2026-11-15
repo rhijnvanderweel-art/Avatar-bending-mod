@@ -5,6 +5,21 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/ashen_stone.png",
+  "category": "Blocks",
+  "description": "16x16 ashen stone, the cracked dusty floor of the Fog of Lost Souls (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/chiseled_wild_stone.png",
+  "category": "Blocks",
+  "description": "16x16 chiselled wild stone panel (ring and diamond) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/ghost_grass.png",
+  "category": "Blocks",
+  "description": "16x16 ghost grass, tall pale grass (cross plant) (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png",
   "category": "Blocks",
   "description": "16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element)"
@@ -23,6 +38,91 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png",
   "category": "Blocks",
   "description": "16x16 Hama's locked chest, lid seen from above"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/horn_stone_side.png",
+  "category": "Blocks",
+  "description": "16x16 horn stone, side: rust-brown ridges round the axis (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/horn_stone_top.png",
+  "category": "Blocks",
+  "description": "16x16 horn stone, end: growth layers round a dark core (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/koh_bark_side.png",
+  "category": "Blocks",
+  "description": "16x16 furrowed dead bark of Koh's tree, side (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/koh_bark_top.png",
+  "category": "Blocks",
+  "description": "16x16 Koh's tree, cut end with rings (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/koh_roots.png",
+  "category": "Blocks",
+  "description": "16x16 gnarled roots of Koh's tree (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/koh_stone.png",
+  "category": "Blocks",
+  "description": "16x16 Koh's cave stone, very dark grey-blue with faint moss (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_bookshelf.png",
+  "category": "Blocks",
+  "description": "16x16 library shelf of scroll cases, books and scrolls (side) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_bricks.png",
+  "category": "Blocks",
+  "description": "16x16 library sandstone bricks (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_carved.png",
+  "category": "Blocks",
+  "description": "16x16 carved library sandstone: eight-pointed star with a gold boss (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_dark_wood.png",
+  "category": "Blocks",
+  "description": "16x16 dark library wood planks (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_gold.png",
+  "category": "Blocks",
+  "description": "16x16 gilded library trim with a teal gem (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_lamp.png",
+  "category": "Blocks",
+  "description": "16x16 green library lamp (light 14) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_pillar_side.png",
+  "category": "Blocks",
+  "description": "16x16 fluted library pillar, side (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_pillar_top.png",
+  "category": "Blocks",
+  "description": "16x16 library pillar, end (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_sandstone.png",
+  "category": "Blocks",
+  "description": "16x16 library sandstone, side: fine bands (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_sandstone_top.png",
+  "category": "Blocks",
+  "description": "16x16 library sandstone, smooth top and bottom (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_tiles.png",
+  "category": "Blocks",
+  "description": "16x16 library floor tiles: dark teal check with sand joints (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/meditation_mat.png",
@@ -85,6 +185,11 @@
   "description": "16x16 moon seal: carved ice with a crescent moon (translucent)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/pale_moss.png",
+  "category": "Blocks",
+  "description": "16x16 sickly pale moss of Koh's lair (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png",
   "category": "Blocks",
   "description": "16x16 sanctuary bricks"
@@ -108,6 +213,16 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png",
   "category": "Blocks",
   "description": "16x16 sanctuary floor tiles with carved wind swirls"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/soul_ash.png",
+  "category": "Blocks",
+  "description": "16x16 soul ash, pale grey ash ground (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/soul_reed.png",
+  "category": "Blocks",
+  "description": "16x16 soul reed, dead grey reeds of the fog valley (cross plant) (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png",
@@ -140,6 +255,16 @@
   "description": "16x16 Spirit World leaves, cut out (decision 121)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_lily.png",
+  "category": "Blocks",
+  "description": "16x16 spirit lily, glowing white-blue flower (cross plant) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_loam.png",
+  "category": "Blocks",
+  "description": "16x16 spirit loam, soft dark violet-brown soil (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png",
   "category": "Blocks",
   "description": "16x16 Spirit World tree bark (decision 121)"
@@ -165,9 +290,24 @@
   "description": "16x16 Spirit oasis stone (indestructible moon-white stone)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_sand.png",
+  "category": "Blocks",
+  "description": "16x16 spirit sand, pale golden with a faint shimmer (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_stone.png",
   "category": "Blocks",
   "description": "16x16 Spirit World stone"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_turf_side.png",
+  "category": "Blocks",
+  "description": "16x16 spirit turf, side: loam under a lip of moss (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_turf_top.png",
+  "category": "Blocks",
+  "description": "16x16 spirit turf, top: teal and lavender moss with glowing specks (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_vine.png",
@@ -193,6 +333,21 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
   "category": "Blocks",
   "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/wild_stone.png",
+  "category": "Blocks",
+  "description": "16x16 wild stone, the pale lavender-grey main stone of the spirit wilds (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/wild_stone_bricks.png",
+  "category": "Blocks",
+  "description": "16x16 weathered wild stone bricks of the ruins (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/wisp_cap.png",
+  "category": "Blocks",
+  "description": "16x16 wisp cap, glowing mushrooms (cross plant) (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png",

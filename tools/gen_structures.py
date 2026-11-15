@@ -4511,6 +4511,35 @@ def spirit_world():
     })
 
 
+# decision 128: the blocks of the spirit wilds (the spirit world under the bedrock). Unlike the sacred blocks above
+# they are ordinary survival blocks: each one drops itself and is mined fast with the tool it is listed under here
+# (its minecraft:mineable tag); the plants break at once and need no tool. Ground blocks are turned at random, like
+# vanilla's dirt and sand, so a field of them does not show the tile: a quarter turn either way when the texture has
+# no direction, only half turns when it has streaks or ripples (they must stay parallel, as on vanilla's stone).
+WILDS_TOOLS = {
+    "pickaxe": ["wild_stone", "wild_stone_bricks", "chiseled_wild_stone", "ashen_stone", "horn_stone", "library_sandstone",
+                "library_bricks", "library_carved", "library_tiles", "library_pillar", "library_gold", "library_lamp",
+                "koh_stone"],
+    "shovel": ["spirit_turf", "spirit_loam", "soul_ash", "spirit_sand"],
+    "axe": ["library_dark_wood", "library_bookshelf", "koh_bark", "koh_roots"],
+    "hoe": ["pale_moss"],
+}
+WILDS_PLANTS = ("spirit_lily", "ghost_grass", "wisp_cap", "soul_reed")
+WILDS_PILLARS = ("horn_stone", "library_pillar", "koh_bark")  # textures <name>_top and <name>_side
+WILDS = [n for names in WILDS_TOOLS.values() for n in names] + list(WILDS_PLANTS)
+TURNED = {"spirit_turf", "spirit_loam", "ashen_stone", "soul_ash", "koh_stone", "koh_roots", "pale_moss"}
+HALF_TURNED = {"wild_stone", "spirit_sand"}
+
+
+def _cube_all(name: str) -> dict:
+    return {"parent": "minecraft:block/cube_all", "textures": {"all": f"avatarbending:block/{name}"}}
+
+
+def _column(side: str, end: str) -> dict:
+    return {"parent": "minecraft:block/cube_column", "textures": {"end": f"avatarbending:block/{end}",
+                                                                   "side": f"avatarbending:block/{side}"}}
+
+
 BLOCKS = {
     # name: model json (textures relative to avatarbending:block/)
     "spirit_oasis_stone": {"parent": "minecraft:block/cube_all", "textures": {"all": "avatarbending:block/spirit_oasis_stone"}},
@@ -4540,27 +4569,65 @@ BLOCKS = {
             "east": {"uv": [0, 2, 16, 16], "texture": "#water", "cullface": "east"},
             "west": {"uv": [0, 2, 16, 16], "texture": "#water", "cullface": "west"}}}],
     },
+    # decision 128: the spirit wilds (the pillars are written in block_assets)
+    "spirit_turf": {"parent": "minecraft:block/cube_bottom_top", "textures": {
+        "top": "avatarbending:block/spirit_turf_top", "side": "avatarbending:block/spirit_turf_side",
+        "bottom": "avatarbending:block/spirit_loam"}},
+    **{name: _cube_all(name) for name in (
+        "spirit_loam", "wild_stone", "wild_stone_bricks", "chiseled_wild_stone", "ashen_stone", "soul_ash", "spirit_sand",
+        "library_bricks", "library_tiles", "library_gold", "library_dark_wood", "library_lamp", "koh_stone", "koh_roots",
+        "pale_moss")},
+    "library_sandstone": _column("library_sandstone", "library_sandstone_top"),
+    "library_carved": _column("library_carved", "library_sandstone_top"),
+    "library_bookshelf": _column("library_bookshelf", "library_dark_wood"),
+    **{name: {"parent": "minecraft:block/cross", "textures": {"cross": f"avatarbending:block/{name}"}} for name in WILDS_PLANTS},
 }
+
+
+def _variants(name: str):
+    """The blockstate's one variant, or the random turns of a ground block (decision 128)."""
+    model = f"avatarbending:block/{name}"
+    if name in TURNED:
+        return [{"model": model}] + [{"model": model, "y": y} for y in (90, 180, 270)]
+    if name in HALF_TURNED:
+        return [{"model": model}, {"model": model, "y": 180}]
+    return {"model": model}
 
 
 def block_assets():
     for name, model in BLOCKS.items():
-        write_json(ASSETS / f"blockstates/{name}.json", {"variants": {"": {"model": f"avatarbending:block/{name}"}}})
+        write_json(ASSETS / f"blockstates/{name}.json", {"variants": {"": _variants(name)}})
         write_json(ASSETS / f"models/block/{name}.json", model)
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:block/{name}"}})
     # the plants are flat pictures in the hand
-    for name in ("spirit_bloom", "spirit_vine"):
+    for name in ("spirit_bloom", "spirit_vine") + WILDS_PLANTS:
         write_json(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"avatarbending:block/{name}"}})
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:item/{name}"}})
-    # the spirit wood stands any way round, like a log
-    log = {"end": "avatarbending:block/spirit_log_top", "side": "avatarbending:block/spirit_log_side"}
-    write_json(ASSETS / "models/block/spirit_log.json", {"parent": "minecraft:block/cube_column", "textures": log})
-    write_json(ASSETS / "models/block/spirit_log_horizontal.json", {"parent": "minecraft:block/cube_column_horizontal", "textures": log})
-    write_json(ASSETS / "blockstates/spirit_log.json", {"variants": {
-        "axis=y": {"model": "avatarbending:block/spirit_log"},
-        "axis=z": {"model": "avatarbending:block/spirit_log_horizontal", "x": 90},
-        "axis=x": {"model": "avatarbending:block/spirit_log_horizontal", "x": 90, "y": 90}}})
-    write_json(ASSETS / "items/spirit_log.json", {"model": {"type": "minecraft:model", "model": "avatarbending:block/spirit_log"}})
+    # the spirit wood (and the spirit wilds' pillars, decision 128) stands any way round, like a log
+    for name in ("spirit_log",) + WILDS_PILLARS:
+        log = {"end": f"avatarbending:block/{name}_top", "side": f"avatarbending:block/{name}_side"}
+        write_json(ASSETS / f"models/block/{name}.json", {"parent": "minecraft:block/cube_column", "textures": log})
+        write_json(ASSETS / f"models/block/{name}_horizontal.json", {"parent": "minecraft:block/cube_column_horizontal", "textures": log})
+        write_json(ASSETS / f"blockstates/{name}.json", {"variants": {
+            "axis=y": {"model": f"avatarbending:block/{name}"},
+            "axis=z": {"model": f"avatarbending:block/{name}_horizontal", "x": 90},
+            "axis=x": {"model": f"avatarbending:block/{name}_horizontal", "x": 90, "y": 90}}})
+        write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:block/{name}"}})
+    wilds_drops_and_tools()
+
+
+def wilds_drops_and_tools():
+    """decision 128: every block of the spirit wilds drops itself (not when blown up, like vanilla's blocks), and the
+    mineable tags let its tool mine it fast."""
+    for name in WILDS:
+        write_json(DATA / f"loot_table/blocks/{name}.json", {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": f"avatarbending:{name}"}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+            "random_sequence": f"avatarbending:blocks/{name}"})
+    tags = ROOT / "src/main/resources/data/minecraft/tags/block/mineable"
+    for tool, names in WILDS_TOOLS.items():
+        write_json(tags / f"{tool}.json", {"replace": False, "values": [f"avatarbending:{n}" for n in names]})
 
 
 def main():

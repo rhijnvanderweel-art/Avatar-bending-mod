@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "avatarbending:block/library_pillar"
+    },
+    "axis=z": {
+      "model": "avatarbending:block/library_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "avatarbending:block/library_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

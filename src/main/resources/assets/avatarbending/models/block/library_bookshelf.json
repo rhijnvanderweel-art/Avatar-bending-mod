@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "avatarbending:block/library_dark_wood",
+    "side": "avatarbending:block/library_bookshelf"
+  }
+}

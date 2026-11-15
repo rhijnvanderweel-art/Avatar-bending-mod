@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/pale_moss"
+      },
+      {
+        "model": "avatarbending:block/pale_moss",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/pale_moss",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/pale_moss",
+        "y": 270
+      }
+    ]
+  }
+}
