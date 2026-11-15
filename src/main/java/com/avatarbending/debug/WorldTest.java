@@ -88,12 +88,11 @@ final class WorldTest {
 			problems.add("spirit wilds: the dimension is missing");
 			return;
 		}
-		ChunkGenerator generator = wilds.getChunkSource().getGenerator();
-		var sampler = wilds.getChunkSource().randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED);
 		java.util.Map<String, Integer> biomes = new java.util.TreeMap<>();
 		for (int gx = 0; gx < 24; gx++) {
 			for (int gz = 0; gz < 24; gz++) {
-				var biome = generator.getBiomeSource().getNoiseBiome((gx * 160) >> 2, -330 >> 2, (gz * 160) >> 2, sampler);
+				// the level's own biome lookup: from the generator where no chunk is loaded (nothing is loaded for it)
+				var biome = wilds.getBiome(new net.minecraft.core.BlockPos(gx * 160, -330, gz * 160));
 				biomes.merge(biome.unwrapKey().map(k -> k.identifier().getPath()).orElse("?"), 1, Integer::sum);
 			}
 		}
