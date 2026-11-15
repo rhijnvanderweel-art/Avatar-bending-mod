@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "blood.v_heartbeat",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "blood.v_heartbeat",
+      "volume": 0.9,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 8
+    }
+  ]
+}

@@ -48,6 +48,8 @@ public class AvatarBending implements ModInitializer {
 		Abilities.bootstrap();
 		ModAttachments.init();
 		ModEffects.init();
+		com.avatarbending.registry.ModPotions.init();
+		com.avatarbending.spirit.PeacefulLoot.register();
 		ModGameRules.init();
 		ModSounds.init();
 		ModBlocks.init();

@@ -95,6 +95,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			com.avatarbending.client.water.TsunamiClient.tick(mc);
 			com.avatarbending.client.koizilla.KoizillaClient.tick(mc);
 			com.avatarbending.client.fire.FireJetClient.tick(mc);
+			com.avatarbending.client.fog.InsanityClient.tick(mc);
 			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
@@ -105,6 +106,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		});
 		// the stamina bar takes the experience bar's place while fighting (also in creative, where there is no XP bar)
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("stamina"), StaminaHud::extract);
+		// decision 128: the Fog of Lost Souls' insanity meter and the view closing in
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("insanity"), com.avatarbending.client.fog.InsanityClient::hud);
 		// Avatar State flash and edge glow, under the rest of the HUD
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
 		// inside the tsunami: the murk over the view (decision 121)
@@ -188,6 +191,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// decision 128: the water form and the whirlpool
 		EntityRendererRegistry.register(ModEntities.KOI_WATER, com.avatarbending.client.render.KoiWaterRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WHIRLPOOL, com.avatarbending.client.render.WhirlpoolRenderer::new);
+		EntityRendererRegistry.register(ModEntities.LOST_SOUL, com.avatarbending.client.render.LostSoulRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {

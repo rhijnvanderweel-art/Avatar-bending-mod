@@ -369,6 +369,16 @@ def gen_effect_icons() -> None:
     path = TEX / "mob_effect/wet.png"
     save(img, path)
     register(path, "Status effects", "18x18 icon of the Wet effect")
+    # decision 128: Peace of Mind (the Potion of Peaceful): a calm leaf over still water
+    c = Canvas(18, 18)
+    c.ellipse(2, 11, 16, 16, fill=hexc("#3f8a9a"))
+    c.ellipse(4, 12, 14, 15, fill=hexc("#7fd0c8"))
+    c.poly([(9, 2), (13.5, 6), (13, 10), (9, 12.5), (5, 10), (4.5, 6)], fill=hexc("#5fbf6a"))
+    c.line([(9, 3.5), (9, 11.5)], hexc("#d8f5c8"), 1.0)
+    img = outline(shade(c.reduce()), hexc("#123a2a"))
+    path = TEX / "mob_effect/peace_of_mind.png"
+    save(img, path)
+    register(path, "Status effects", "18x18 icon of the Peace of Mind effect (decision 128)")
 
 
 # ---------------------------------------------------------------- particles

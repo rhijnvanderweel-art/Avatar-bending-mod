@@ -843,6 +843,15 @@ for aid, name, desc in [
 L["key.avatarbending.koizilla"] = "Become the Koizilla"
 # decision 128: the spirit wilds
 L["message.avatarbending.spirit_wilds.fall_in"] = "The dark gives way to light: you are falling into the spirit wilds."
+L["entity.avatarbending.lost_soul"] = "Lost Soul"
+L["effect.avatarbending.peace_of_mind"] = "Peace of Mind"
+for kind, word in (("potion", "Potion"), ("splash_potion", "Splash Potion"), ("lingering_potion", "Lingering Potion")):
+    L[f"item.minecraft.{kind}.effect.peaceful"] = f"{word} of Peaceful"
+L["item.minecraft.tipped_arrow.effect.peaceful"] = "Arrow of Peace"
+L["death.attack.avatarbending.lost_mind"] = "%1$s lost their mind in the fog"
+L["death.attack.avatarbending.lost_mind.player"] = "%1$s lost their mind in the fog, fleeing %2$s"
+L["hud.avatarbending.insanity"] = "Insanity"
+L["hud.avatarbending.possessed"] = "POSSESSED: eat or drink something!"
 for ent, name in [("koizilla", "Koizilla"), ("koi_body", "Koizilla"), ("koi_chunk", "Torn Ground"), ("koi_water", "Koizilla's Water"),
                   ("whirlpool", "Whirlpool")]:
     L["entity.avatarbending." + ent] = name

@@ -9,13 +9,19 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.effect.BurnOutEffect;
 import com.avatarbending.effect.WetEffect;
 
-/** The mod's mob effects: {@code burn_out} (cannot bend, after running out of stamina) and {@code wet} (soaked by water bending). */
+/**
+ * The mod's mob effects: {@code burn_out} (cannot bend, after running out of stamina), {@code wet} (soaked by water
+ * bending) and {@code peace_of_mind} (the Potion of Peaceful's calm, decision 128).
+ */
 public final class ModEffects {
 	public static final Holder<MobEffect> BURN_OUT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
 			AvatarBending.id("burn_out"), new BurnOutEffect());
 	/** Applied by Water Whip / Frost Barrage (Full Moon); makes Deep Freeze possible and drips water particles. */
 	public static final Holder<MobEffect> WET = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
 			AvatarBending.id("wet"), new WetEffect());
+	/** Decision 128: from the Potion of Peaceful; the Fog of Lost Souls eats at the mind more slowly. */
+	public static final Holder<MobEffect> PEACE_OF_MIND = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
+			AvatarBending.id("peace_of_mind"), new com.avatarbending.effect.PeaceOfMindEffect());
 
 	private ModEffects() {
 	}

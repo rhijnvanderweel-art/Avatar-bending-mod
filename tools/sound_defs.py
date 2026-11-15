@@ -784,6 +784,10 @@ CUES: list[Cue] = [
     # decision 128: the spirit wilds under the bedrock
     Cue("spirit.wilds_arrive", "Falling into the spirit wilds: the dark gives way to the spirits' light",
         [Layer("spirit.chime", 1.0, 0.7, 0.05), Layer("avatar.v_conduit", 0.6, 0.6, 0.03, 4), Layer("spirit.chime", 0.8, 1.0, 0.05, 12)]),
+    # decision 128: the Fog of Lost Souls
+    Cue("fog.lost_soul_moan", "A lost soul moans in the fog", [Layer("npc.v_hit", 0.25, 0.45, 0.1), Layer("spirit.chime", 0.3, 0.45, 0.1, 6)]),
+    Cue("fog.possessed", "The fog has someone's mind entirely (it hurts)", [Layer("blood.v_heartbeat", 1.0, 0.7, 0.05), Layer("blood.v_heartbeat", 0.9, 0.7, 0.05, 8)]),
+    Cue("fog.calm", "Eating or drinking calms a mind the fog is taking", [Layer("spirit.chime", 0.6, 1.2, 0.05), Layer("avatar.v_conduit", 0.4, 1.3, 0.05, 2)]),
     # decision 128: Fire Jet (it replaced Crescent Kick)
     Cue("fire.jet_start", "Fire Jet: fire bursts out of the feet and the bender takes off",
         [Layer("fire.v_ignite", 1.0, 0.8, 0.05), Layer("fire.v_fireball", 0.9, 0.7, 0.05), Layer("fire.v_blaze", 0.8, 0.8, 0.05, 2),

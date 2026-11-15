@@ -1,0 +1,29 @@
+package com.avatarbending.registry;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.alchemy.Potion;
+
+import com.avatarbending.AvatarBending;
+
+/**
+ * The Potion of Peaceful (decision 128): it calms a mind the Fog of Lost Souls is eating at. Drinking it takes most of
+ * the insanity away at once ({@code fogOfLostSouls.peacefulPotion}) and gives Peace of Mind for a while (three minutes,
+ * eight for the long one), during which the fog works far more slowly. Brewed from an awkward potion and moss, made
+ * long with a flower; found in chests by the sea (shipwrecks, Hama's village, Kyoshi Island, the Fire Nation wreck, the
+ * Water Tribe's houses).
+ */
+public final class ModPotions {
+	public static final Holder<Potion> PEACEFUL = Registry.registerForHolder(BuiltInRegistries.POTION, AvatarBending.id("peaceful"),
+			new Potion("peaceful", new MobEffectInstance(ModEffects.PEACE_OF_MIND, 3600)));
+	public static final Holder<Potion> LONG_PEACEFUL = Registry.registerForHolder(BuiltInRegistries.POTION, AvatarBending.id("long_peaceful"),
+			new Potion("peaceful", new MobEffectInstance(ModEffects.PEACE_OF_MIND, 9600)));
+
+	private ModPotions() {
+	}
+
+	public static void init() {
+	}
+}

@@ -142,6 +142,7 @@ public final class ServerEvents {
 		ServerPlayerEvents.LEAVE.register(player -> {
 			Possession.onLeave(player);
 			com.avatarbending.ability.koizilla.Koizilla.forget(player);
+			com.avatarbending.spirit.Insanity.forget(player);
 			com.avatarbending.ability.avatar.AvatarAbilities.forget(player.getUUID());
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			leaveRide(player);
@@ -276,6 +277,7 @@ public final class ServerEvents {
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
 		com.avatarbending.spirit.SpiritWilds.tick(server);
+		com.avatarbending.spirit.Insanity.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);
 		com.avatarbending.world.raid.FireNationRaid.tick(server);

@@ -1239,7 +1239,9 @@ def ice_dome(big: bool) -> Template:
     if big:
         t.set(c, 1, c - r + 1, "minecraft:light_blue_bed[facing=north,occupied=false,part=head]")
         t.set(c, 1, c - r + 2, "minecraft:light_blue_bed[facing=north,occupied=false,part=foot]")
-        t.set(c - 3, 1, c - 1, "minecraft:barrel[facing=up,open=false]")
+        # decision 128: a chest of the household's things (the Potion of Peaceful is among them now and then)
+        st, nbt = chest("chests/water_tribe_house", "east")
+        t.set(c - 3, 1, c - 1, st, nbt)
         t.set(c + 3, 1, c - 1, LANTERN)
         t.set(c - 3, 1, c + 1, "minecraft:light_blue_carpet")
     else:
@@ -6197,6 +6199,12 @@ def treasure_map(dest: tuple[str, str, str]) -> dict:
     ]}
 
 
+def peaceful_potion(weight: int) -> dict:
+    """Decision 128: the Potion of Peaceful (it calms the mind in the Fog of Lost Souls) as a chest loot entry."""
+    return {"type": "minecraft:item", "name": "minecraft:potion", "weight": weight,
+            "functions": [{"function": "minecraft:set_potion", "id": "avatarbending:peaceful"}]}
+
+
 def loot_tables():
     """Chest loot of the structures. The scrolls: Hama's chest always holds the bloodbending scroll; Iroh's tea camp
     chest holds no scroll (Iroh himself gives the lightning scroll, one per Iroh), and the firebending scroll is not in
@@ -6211,7 +6219,7 @@ def loot_tables():
             pool(1, [item("avatarbending:bloodbending_scroll")]),
             pool((2, 4), [item("minecraft:dried_kelp", 5, (2, 6)), item("minecraft:string", 4, (1, 4)), item("minecraft:candle", 3, (1, 2)),
                           item("minecraft:bone", 3, (1, 3)), item("minecraft:spider_eye", 2), item("minecraft:paper", 4, (1, 4)),
-                          item("minecraft:bread", 4, (1, 3)), item("minecraft:red_wool", 1)])],
+                          item("minecraft:bread", 4, (1, 3)), item("minecraft:red_wool", 1), peaceful_potion(3)])],
         "irohs_tea_camp": [
             pool((3, 5), [item("minecraft:sweet_berries", 5, (2, 6)), item("minecraft:cookie", 4, (2, 5)), item("minecraft:honey_bottle", 3),
                           item("minecraft:glass_bottle", 4, (1, 3)), item("minecraft:bread", 4, (1, 3)), item("minecraft:pink_petals", 4, (1, 4)),
@@ -6226,12 +6234,18 @@ def loot_tables():
             pool((3, 6), [item("minecraft:cod", 6, (2, 5)), item("minecraft:salmon", 5, (1, 4)), item("minecraft:cooked_cod", 4, (1, 3)),
                           item("minecraft:wheat", 5, (3, 8)), item("minecraft:bread", 4, (1, 3)), item("minecraft:dried_kelp", 4, (2, 6)),
                           item("minecraft:iron_ingot", 4, (1, 3)), item("minecraft:leather", 4, (1, 3)), item("minecraft:green_dye", 3, (1, 3)),
-                          item("minecraft:lantern", 2), item("minecraft:gold_ingot", 2, (1, 2)), item("minecraft:gold_nugget", 3, (2, 6))])],
+                          item("minecraft:lantern", 2), item("minecraft:gold_ingot", 2, (1, 2)), item("minecraft:gold_nugget", 3, (2, 6)),
+                          peaceful_potion(3)])],
         "fn_wreck": [
             pool((3, 6), [item("minecraft:iron_ingot", 5, (1, 4)), item("minecraft:iron_nugget", 5, (3, 9)), item("minecraft:coal", 6, (2, 8)),
                           item("minecraft:gunpowder", 4, (1, 4)), item("minecraft:iron_bars", 3, (2, 5)), item("minecraft:red_dye", 4, (2, 5)),
                           item("minecraft:rotten_flesh", 4, (1, 4)), item("minecraft:charcoal", 3, (1, 4)), item("minecraft:fire_charge", 2, (1, 2)),
-                          item("minecraft:flint_and_steel", 1)])],
+                          item("minecraft:flint_and_steel", 1), peaceful_potion(2)])],
+        "water_tribe_house": [
+            pool((2, 5), [item("minecraft:cod", 6, (2, 5)), item("minecraft:salmon", 5, (1, 4)), item("minecraft:dried_kelp", 5, (2, 6)),
+                          item("minecraft:snowball", 4, (2, 8)), item("minecraft:leather", 4, (1, 3)), item("minecraft:bone", 3, (1, 3)),
+                          item("minecraft:white_wool", 3, (1, 2)), item("minecraft:prismarine_shard", 2, (1, 3)), item("minecraft:candle", 3),
+                          peaceful_potion(3)])],
         "fn_wreck_treasure": [
             pool((3, 5), [item("minecraft:gold_ingot", 6, (2, 6)), item("minecraft:gold_nugget", 5, (4, 12)), item("minecraft:emerald", 5, (1, 4)),
                           item("minecraft:diamond", 2, (1, 2)), item("minecraft:iron_ingot", 4, (2, 5)), item("minecraft:red_dye", 2, (2, 4))]),

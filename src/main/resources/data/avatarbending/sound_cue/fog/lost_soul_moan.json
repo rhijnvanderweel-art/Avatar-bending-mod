@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "npc.v_hit",
+      "volume": 0.25,
+      "pitch": 0.45,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "spirit.chime",
+      "volume": 0.3,
+      "pitch": 0.45,
+      "pitch_jitter": 0.1,
+      "delay": 6
+    }
+  ]
+}

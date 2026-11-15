@@ -118,6 +118,10 @@ public final class ModEntities {
 	public static final EntityType<KoiBody> KOI_BODY = register("koi_body",
 			FabricEntityType.Builder.<KoiBody>createMob(KoiBody::new, MobCategory.MISC, b -> b.defaultAttributes(KoiBody::createAttributes))
 					.sized(1.0f, 1.0f).clientTrackingRange(32).updateInterval(2).noSave().fireImmune());
+	/** A lost soul of the Fog of Lost Souls (decision 128): wanders, head down, never saved. */
+	public static final EntityType<com.avatarbending.npc.LostSoul> LOST_SOUL = register("lost_soul",
+			FabricEntityType.Builder.<com.avatarbending.npc.LostSoul>createMob(com.avatarbending.npc.LostSoul::new, MobCategory.CREATURE,
+					b -> b.defaultAttributes(com.avatarbending.npc.LostSoul::createAttributes)).sized(0.6f, 1.8f).clientTrackingRange(10).noSave());
 	/** The Koizilla's water form (decision 128): follows its player, who moves themselves. */
 	public static final EntityType<KoiWaterEntity> KOI_WATER = register("koi_water",
 			EntityType.Builder.<KoiWaterEntity>of(KoiWaterEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(16)
