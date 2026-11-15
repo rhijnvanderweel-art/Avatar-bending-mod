@@ -1950,6 +1950,241 @@ def spirit_gem_shine():
     return s.fade(s.reverb(s.mix((glint, 0.9, 0), (warm, 0.6, 0)), wet=0.4, tail=1.0))
 
 
+# =================================================================== decision 128: Wan Shi Tong's library and Koh
+
+def _hoot(dur, f):
+    """One owl's hoot: a soft round tone that swells and falls a little, with breath in it."""
+    tone = s.osc(dur, f * 1.04, f * 0.92, "sine") + 0.25 * s.osc(dur, f * 2.08, f * 1.84, "sine")
+    breath = s.bandpass(s.pink(dur), f * 0.8, f * 3.5) * 0.25
+    return (tone + breath) * s.env_adsr(dur, 0.06, 0.1, 0.8, dur * 0.45)
+
+
+@sound("owl/hoot", "Library", "Wan Shi Tong hoots as he takes wing: a deep two-note hoot in a stone hall")
+def owl_hoot():
+    return s.fade(s.reverb(s.mix((_hoot(0.55, 210), 0.9, 0), (_hoot(0.8, 186), 0.9, 0.62)), wet=0.45, tail=1.2))
+
+
+@sound("owl/voice", "Library", "Wan Shi Tong speaks: a low, dry murmur with a soft hoot in it")
+def owl_voice():
+    dur = 0.9
+    murmur = s.sweep_bandpass(s.brown(dur), 260, 620, q=2.2) * s.env_adsr(dur, 0.04, 0.15, 0.7, 0.3)
+    return s.fade(s.reverb(s.mix((murmur, 0.8, 0), (_hoot(0.35, 230), 0.4, 0.42)), wet=0.35, tail=0.8))
+
+
+@sound("owl/wings", "Library", "Wan Shi Tong's great wings beating: three heavy whooshes of air")
+def owl_wings():
+    beats = [(s.lowpass(s.pink(0.42), 900) * s.env_swell(0.42, 0.35, 1.6), 0.9, t) for t in (0.0, 0.45, 0.9)]
+    return s.fade(s.reverb(s.mix(*beats), wet=0.3, tail=0.6))
+
+
+@sound("owl/carry", "Library", "Wan Shi Tong carries someone up out of the spirit wilds: a rising rush of wings and a bright chord")
+def owl_carry():
+    dur = 2.6
+    rush = s.sweep_bandpass(s.pink(dur), 300, 3800, q=1.4) * s.env_swell(dur, 0.6, 1.3) * 0.7
+    chord = s.mix((bell(dur, 392.0, 1.2), 0.4, 0.9), (bell(dur, 587.33, 1.2), 0.35, 1.1), (bell(dur, 783.99, 1.3), 0.3, 1.3))
+    return s.fade(s.reverb(s.mix((rush, 0.9, 0), (chord, 0.7, 0), (owl_wings(), 0.5, 0)), wet=0.45, tail=1.4))
+
+
+@sound("library/seal_close", "Library", "Wan Shi Tong's seal closes an opening: a stone grind, a heavy thud and a ringing gold chord")
+def library_seal_close():
+    dur = 2.6
+    grind = s.bandpass(s.brown(1.1), 120, 1400) * s.env_adsr(1.1, 0.05, 0.2, 0.8, 0.3) * 0.8
+    thud = s.osc(0.7, 70, 38, "sine") * s.env_exp(0.7, 0.002, 0.22)
+    chord = s.mix((bell(dur, 293.66, 1.0), 0.45, 1.0), (bell(dur, 440.0, 1.0), 0.35, 1.05), (bell(dur, 587.33, 1.1), 0.3, 1.1))
+    return s.fade(s.reverb(s.mix((grind, 0.9, 0), (thud, 1.0, 1.0), (chord, 0.6, 0)), wet=0.5, tail=1.6))
+
+
+@sound("library/seal_open", "Library", "The seal lifts: the glyph light breaking up into falling chimes and a stone sigh")
+def library_seal_open():
+    dur = 2.2
+    chimes = s.mix(*[(bell(0.9, f, 0.3) * 0.3, 0.5, t) for f, t in ((1174.7, 0.0), (880.0, 0.12), (987.77, 0.25), (659.25, 0.4), (587.33, 0.6))])
+    sigh = s.lowpass(s.brown(dur), 500) * s.env_swell(dur, 0.4, 1.2) * 0.5
+    return s.fade(s.reverb(s.mix((chimes, 0.8, 0), (sigh, 0.7, 0)), wet=0.5, tail=1.2))
+
+
+@sound("library/taken_back", "Library", "Stolen treasure vanishes back to the library: a rustle of pages and a soft falling chime")
+def library_taken_back():
+    rustle = s.bandpass(s.white(0.4), 2000, 7000) * s.env_exp(0.4, 0.01, 0.12) * 0.5
+    chime = s.mix((bell(1.2, 783.99, 0.5), 0.4, 0.1), (bell(1.2, 523.25, 0.6), 0.35, 0.3))
+    return s.fade(s.reverb(s.mix((rustle, 0.8, 0), (chime, 0.7, 0)), wet=0.4, tail=0.8))
+
+
+def _whisper(dur, lo, hi, seed_shift=0.0):
+    """A breathy, unvoiced whisper: noise through a wandering mouth-shaped band, syllables pulsing."""
+    n = int(dur * s.SR)
+    t = np.arange(n) / s.SR
+    syll = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (3.1 + seed_shift) * t)) ** 1.6
+    return s.sweep_bandpass(s.pink(dur), lo, hi, q=3.0) * syll
+
+
+@sound("koh/voice", "Koh", "Koh speaks: a slow, breathy whisper close to the ear, with a low growl under it")
+def koh_voice():
+    dur = 1.3
+    whisper = _whisper(dur, 1400, 600) * s.env_adsr(dur, 0.08, 0.2, 0.8, 0.4) * 0.9
+    growl = s.lowpass(s.osc(dur, 62, 55, "saw"), 300) * s.env_swell(dur, 0.5, 1.4) * 0.35
+    return s.fade(s.reverb(s.mix((whisper, 0.9, 0), (growl, 0.7, 0)), wet=0.35, tail=1.0))
+
+
+@sound("koh/scream", "Koh", "Koh's jumpscare: a tearing shriek of many voices rising, over a roar")
+def koh_scream():
+    dur = 1.5
+    voices = sum(s.osc(dur, f0, f0 * 1.9, "saw") * w for f0, w in ((310, 0.5), (331, 0.4), (466, 0.35), (622, 0.3), (880, 0.2)))
+    voices = s.bandpass(voices, 400, 6000) * s.env_adsr(dur, 0.01, 0.2, 0.85, 0.4)
+    hiss = s.highpass(s.white(dur), 2500) * s.env_exp(dur, 0.005, 0.5) * 0.5
+    roar = s.lowpass(s.brown(dur), 400) * s.env_exp(dur, 0.005, 0.6)
+    x = np.tanh(2.2 * s.mix((voices, 0.8, 0), (hiss, 0.5, 0), (roar, 0.9, 0)))
+    return s.fade(s.reverb(x, wet=0.3, tail=0.8))
+
+
+@sound("koh/sting", "Koh", "A horror sting when Koh is suddenly face to face: a clashing cluster of high strings swelling to a hit")
+def koh_sting():
+    dur = 1.8
+    cluster = sum(s.osc(dur, f, f * 1.01, "saw") for f in (1244.5, 1318.5, 1396.9, 1480.0, 1864.7)) * 0.15
+    cluster = s.bandpass(cluster, 900, 7000) * s.env_swell(dur, 0.25, 2.5)
+    hit = s.mix((s.lowpass(s.white(0.5), 900) * s.env_exp(0.5, 0.001, 0.12), 1.0, 0),
+                (s.osc(0.6, 55, 40, "sine") * s.env_exp(0.6, 0.001, 0.25), 1.0, 0))
+    return s.fade(s.reverb(s.mix((cluster, 0.8, 0), (hit, 1.0, 0.02)), wet=0.45, tail=1.3))
+
+
+@sound("koh/heartbeat", "Koh", "A loud slow heartbeat while Koh talks to you (loop)")
+def koh_heartbeat():
+    dur = 1.2
+    def thump(d, f):
+        return s.lowpass(s.osc(d, f, f * 0.6, "sine") + 0.3 * s.brown(d), 180) * s.env_exp(d, 0.003, 0.07)
+    x = s.mix((thump(0.25, 60), 1.0, 0.0), (thump(0.25, 52), 0.7, 0.26))
+    return s.fit(x, int(dur * s.SR))
+
+
+@sound("koh/lair_drone", "Koh", "Koh's lair: a slow dark drone, a cold draught and far-off creaks (loop)")
+def koh_lair_drone():
+    dur = 12.0
+    t = np.arange(int(dur * s.SR)) / s.SR
+    lfo = 0.6 + 0.4 * np.sin(2 * np.pi * t / dur * 2)
+    drone = sum(s.lowpass(s.osc(dur, f, f, "saw"), 260) for f in (41.2, 43.65, 61.7)) * 0.25 * lfo
+    draught = s.sweep_bandpass(s.pink(dur), 300, 900, q=1.2) * 0.35 * (0.6 + 0.4 * np.sin(2 * np.pi * t / dur * 3 + 1))
+    creaks = s.mix(*[(s.bandpass(s.crackle(0.5, 40, 0.01), 300, 1800) * 0.4, 0.5, t0) for t0 in (2.1, 5.4, 8.8)])
+    return s.loopable(s.reverb(s.mix((drone, 1.0, 0), (draught, 0.8, 0), (creaks, 0.6, 0)), wet=0.4, tail=1.5), xfade=1.0)
+
+
+@sound("koh/skitter", "Koh", "Koh's hundred feet clicking over stone")
+def koh_skitter():
+    dur = 1.0
+    clicks = s.bandpass(s.crackle(dur, 70, 0.003), 1500, 6000) * s.env_adsr(dur, 0.05, 0.2, 0.8, 0.3)
+    return s.fade(s.reverb(clicks, wet=0.4, tail=0.8))
+
+
+@sound("koh/rush", "Koh", "Koh rushes at you: a flurry of clicking feet and a rising hiss")
+def koh_rush():
+    dur = 1.3
+    clicks = s.bandpass(s.crackle(dur, 160, 0.002), 1200, 7000) * s.env_swell(dur, 0.7, 1.2)
+    hiss = s.sweep_bandpass(s.white(dur), 800, 5000, q=2.0) * s.env_swell(dur, 0.8, 1.5) * 0.5
+    return s.fade(s.reverb(s.mix((clicks, 0.9, 0), (hiss, 0.8, 0)), wet=0.3, tail=0.6))
+
+
+@sound("koh/blink", "Koh", "Koh slips out of sight and back: a backwards rush of air and a soft thud")
+def koh_blink():
+    dur = 0.7
+    rush = s.sweep_bandpass(s.pink(dur), 4000, 400, q=1.6) * s.env_swell(dur, 0.85, 2.0) * 0.8
+    thud = s.osc(0.3, 80, 45, "sine") * s.env_exp(0.3, 0.002, 0.08)
+    return s.fade(s.reverb(s.mix((rush, 0.9, 0), (thud, 0.7, 0.55)), wet=0.35, tail=0.6))
+
+
+@sound("koh/face_change", "Koh", "Koh changes his face: a wet crack and a turning whoosh")
+def koh_face_change():
+    crack = s.bandpass(s.white(0.12), 600, 4000) * s.env_exp(0.12, 0.001, 0.03)
+    squelch = s.lowpass(s.brown(0.3), 900) * s.env_exp(0.3, 0.005, 0.08)
+    turn = s.sweep_bandpass(s.pink(0.6), 500, 2500, q=1.8) * s.env_swell(0.6, 0.5, 1.5) * 0.6
+    return s.fade(s.reverb(s.mix((crack, 0.9, 0), (squelch, 0.7, 0.02), (turn, 0.7, 0.05)), wet=0.35, tail=0.6))
+
+
+@sound("koh/prompt", "Koh", "One of Koh's keys flashes on the screen: a sharp glassy tick")
+def koh_prompt():
+    tick = s.bandpass(s.white(0.05), 3000, 9000) * s.env_exp(0.05, 0.0005, 0.01)
+    tone = bell(0.35, 1661.2, 0.12) * 0.4
+    return s.fade(s.mix((tick, 0.8, 0), (tone, 0.6, 0)))
+
+
+@sound("koh/prompt_hit", "Koh", "A key of Koh's pressed in time: a muted tick")
+def koh_prompt_hit():
+    return s.fade(s.lowpass(s.osc(0.08, 900, 600, "tri") * s.env_exp(0.08, 0.001, 0.02), 2500))
+
+
+@sound("koh/prompt_miss", "Koh", "A key of Koh's missed: a low dissonant thud")
+def koh_prompt_miss():
+    x = s.osc(0.5, 73.4, 60, "saw") + s.osc(0.5, 77.8, 63, "saw")
+    return s.fade(s.lowpass(x, 400) * s.env_exp(0.5, 0.002, 0.15) * 0.6)
+
+
+@sound("koh/strike", "Koh", "Koh rears and strikes: a hiss and a heavy rush")
+def koh_strike():
+    dur = 0.6
+    hiss = s.bandpass(s.white(dur), 1500, 6000) * s.env_swell(dur, 0.6, 2.0) * 0.6
+    rush = s.lowpass(s.pink(dur), 1200) * s.env_swell(dur, 0.7, 2.0)
+    return s.fade(s.mix((hiss, 0.8, 0), (rush, 0.9, 0)))
+
+
+@sound("koh/bite", "Koh", "Koh's jaws snap shut")
+def koh_bite():
+    snap = s.bandpass(s.white(0.08), 800, 5000) * s.env_exp(0.08, 0.0005, 0.02)
+    body = s.osc(0.2, 140, 70, "sine") * s.env_exp(0.2, 0.001, 0.05)
+    return s.fade(s.reverb(s.mix((snap, 1.0, 0), (body, 0.8, 0)), wet=0.25, tail=0.4))
+
+
+@sound("koh/crush", "Koh", "The monster face's blow lands: a deep crunching impact")
+def koh_crush():
+    boom = s.osc(0.8, 60, 30, "sine") * s.env_exp(0.8, 0.002, 0.25)
+    crunch = s.bandpass(s.crackle(0.3, 300, 0.004), 400, 3000) * s.env_exp(0.3, 0.001, 0.1)
+    return s.fade(s.reverb(s.mix((boom, 1.0, 0), (crunch, 0.8, 0)), wet=0.35, tail=0.8))
+
+
+@sound("koh/roar", "Koh", "Koh's roar when a fight begins: many voices in a rising howl")
+def koh_roar():
+    dur = 2.2
+    voices = sum(s.osc(dur, f, f * 1.25, "saw") * w for f, w in ((98, 0.5), (103.8, 0.4), (147, 0.3), (196, 0.2)))
+    voices = s.lowpass(voices, 1800) * s.env_adsr(dur, 0.15, 0.3, 0.8, 0.8)
+    breath = s.bandpass(s.pink(dur), 300, 2000) * s.env_adsr(dur, 0.1, 0.3, 0.7, 0.8) * 0.5
+    return s.fade(s.reverb(np.tanh(1.6 * s.mix((voices, 0.9, 0), (breath, 0.8, 0))), wet=0.45, tail=1.4))
+
+
+@sound("koh/defeat", "Koh", "Koh is beaten: a long falling wail sinking into the dark")
+def koh_defeat():
+    dur = 3.0
+    wail = sum(s.osc(dur, f, f * 0.45, "saw") * w for f, w in ((392, 0.4), (415.3, 0.3), (587.3, 0.25)))
+    wail = s.lowpass(wail, 2200) * s.env_adsr(dur, 0.05, 0.4, 0.7, 1.6)
+    return s.fade(s.reverb(wail, wet=0.55, tail=2.0))
+
+
+@sound("koh/notice", "Koh", "Koh notices you: a single deep click and a far-off whisper")
+def koh_notice():
+    click = s.bandpass(s.white(0.06), 1000, 4000) * s.env_exp(0.06, 0.0005, 0.02)
+    whisper = _whisper(1.2, 1800, 700, 0.4) * s.env_swell(1.2, 0.5, 1.5) * 0.6
+    return s.fade(s.reverb(s.mix((click, 0.8, 0), (whisper, 0.8, 0.2)), wet=0.6, tail=1.6))
+
+
+@sound("koh/secret", "Koh", "Koh tells an avatar the secret of reaching Tui and La: a low chord of moon and sea")
+def koh_secret():
+    dur = 3.0
+    chord = s.mix((bell(dur, 220.0, 1.6), 0.4, 0), (bell(dur, 329.63, 1.6), 0.35, 0.2), (bell(dur, 440.0, 1.7), 0.3, 0.4),
+                  (bell(dur, 554.37, 1.7), 0.25, 0.6))
+    sea = s.lowpass(s.pink(dur), 700) * s.env_swell(dur, 0.5, 1.2) * 0.4
+    return s.fade(s.reverb(s.mix((chord, 0.8, 0), (sea, 0.6, 0)), wet=0.55, tail=1.8))
+
+
+@sound("koh/face_back", "Koh", "Your face is your own again: a soft breath in and a warm tone")
+def koh_face_back():
+    breath = s.bandpass(s.pink(0.9), 400, 2500) * s.env_swell(0.9, 0.6, 1.4) * 0.6
+    tone = s.osc(1.2, 330, 330, "sine") * s.env_adsr(1.2, 0.2, 0.2, 0.6, 0.6) * 0.4
+    return s.fade(s.reverb(s.mix((breath, 0.8, 0), (tone, 0.7, 0.3)), wet=0.4, tail=1.0))
+
+
+@sound("koh/gather", "Koh", "The bender face gathers an element: a rising, wavering hum")
+def koh_gather():
+    dur = 1.0
+    hum = s.osc(dur, 180, 420, "tri") * s.env_swell(dur, 0.85, 1.5) * 0.5
+    air = s.sweep_bandpass(s.pink(dur), 400, 2600, q=2.0) * s.env_swell(dur, 0.85, 1.5) * 0.5
+    return s.fade(s.reverb(s.mix((hum, 0.8, 0), (air, 0.7, 0)), wet=0.35, tail=0.6))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

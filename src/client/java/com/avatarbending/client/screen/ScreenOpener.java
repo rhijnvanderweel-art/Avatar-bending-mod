@@ -38,6 +38,7 @@ public final class ScreenOpener {
 				}
 			}
 			case "spirit_flash" -> SpiritHud.veil(args.isEmpty() ? "enter" : args.getFirst());
+			case "talk" -> Minecraft.getInstance().gui.setScreen(new TalkScreen(args));
 			default -> {
 			}
 		}

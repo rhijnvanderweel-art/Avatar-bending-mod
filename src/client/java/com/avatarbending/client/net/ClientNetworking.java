@@ -52,6 +52,7 @@ public final class ClientNetworking {
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Tsunami.TYPE, (p, ctx) -> com.avatarbending.client.water.TsunamiClient.onPacket(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.KoiDomain.TYPE, (p, ctx) -> com.avatarbending.client.render.KoizillaVisuals.onDomain(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.Fx.TYPE, (p, ctx) -> com.avatarbending.client.fx.FxPlayer.play(p));
+		ClientPlayNetworking.registerGlobalReceiver(Payloads.KohCue.TYPE, (p, ctx) -> com.avatarbending.client.koh.KohClient.cue(p));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.SeismicTargets.TYPE, (p, ctx) -> com.avatarbending.client.earth.SeismicClient.targets(p.ids()));
 		ClientPlayNetworking.registerGlobalReceiver(Payloads.MeditationProgress.TYPE, (p, ctx) ->
 				com.avatarbending.client.hud.SpiritHud.progress(p.kind(), p.progress()));

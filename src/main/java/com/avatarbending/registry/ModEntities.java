@@ -146,6 +146,15 @@ public final class ModEntities {
 		};
 	}
 
+	/** Wan Shi Tong, the guardian of the library (decision 128): saved with the world, five blocks tall. */
+	public static final EntityType<com.avatarbending.spirit.library.WanShiTong> WAN_SHI_TONG = register("wan_shi_tong",
+			FabricEntityType.Builder.<com.avatarbending.spirit.library.WanShiTong>createMob(com.avatarbending.spirit.library.WanShiTong::new,
+					MobCategory.MISC, b -> b.defaultAttributes(com.avatarbending.spirit.library.WanShiTong::createAttributes))
+					.sized(2.4f, 5.2f).clientTrackingRange(10).fireImmune());
+	/** Koh, the Face Stealer (decision 128): saved with the world; his hit box is his head and front, his body trails. */
+	public static final EntityType<com.avatarbending.spirit.koh.Koh> KOH = register("koh",
+			FabricEntityType.Builder.<com.avatarbending.spirit.koh.Koh>createMob(com.avatarbending.spirit.koh.Koh::new, MobCategory.MONSTER,
+					b -> b.defaultAttributes(com.avatarbending.spirit.koh.Koh::createAttributes)).sized(3.2f, 2.6f).clientTrackingRange(12).fireImmune());
 	/** The Koizilla's water form (decision 128): follows its player, who moves themselves. */
 	public static final EntityType<KoiWaterEntity> KOI_WATER = register("koi_water",
 			EntityType.Builder.<KoiWaterEntity>of(KoiWaterEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(16)

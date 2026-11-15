@@ -81,7 +81,7 @@ public class SpiritRenderer extends EntityRenderer<Spirit, SpiritRenderer.State>
 		} else {
 			state.frame = (age / look.loopTicks) % look.loopFrames;
 		}
-		state.attackFrame = entity.anim() == Spirit.ATTACK ? Math.min(look.attackFrames - 1, (entity.tickCount - entity.animStart() + partialTick) / look.attackTicks)
+		state.attackFrame = entity.anim() == Spirit.ATTACK ? Math.min(look.attackFrames - 1, Math.max(0f, entity.level().getGameTime() - entity.animStart() + partialTick) / look.attackTicks)
 				: -1f;
 		state.hurt = entity.hurtTime > 0 ? entity.hurtTime / 10f : 0f;
 		state.death = entity.deathTime > 0 ? Math.min(1f, (entity.deathTime + partialTick) / 20f) : 0f;

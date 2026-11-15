@@ -114,12 +114,6 @@
   "seconds": 2.4
  },
  {
-  "path": "src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg",
-  "category": "Air",
-  "description": "Tailwind: long sweeping gale",
-  "seconds": 1.8
- },
- {
   "path": "src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg",
   "category": "Air",
   "description": "Sky Tempest launch: big upward whoosh",
@@ -744,6 +738,150 @@
   "seconds": 0.9
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/bite.ogg",
+  "category": "Koh",
+  "description": "Koh's jaws snap shut",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/blink.ogg",
+  "category": "Koh",
+  "description": "Koh slips out of sight and back: a backwards rush of air and a soft thud",
+  "seconds": 1.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/crush.ogg",
+  "category": "Koh",
+  "description": "The monster face's blow lands: a deep crunching impact",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/defeat.ogg",
+  "category": "Koh",
+  "description": "Koh is beaten: a long falling wail sinking into the dark",
+  "seconds": 5.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/face_back.ogg",
+  "category": "Koh",
+  "description": "Your face is your own again: a soft breath in and a warm tone",
+  "seconds": 2.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/face_change.ogg",
+  "category": "Koh",
+  "description": "Koh changes his face: a wet crack and a turning whoosh",
+  "seconds": 1.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/gather.ogg",
+  "category": "Koh",
+  "description": "The bender face gathers an element: a rising, wavering hum",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/heartbeat.ogg",
+  "category": "Koh",
+  "description": "A loud slow heartbeat while Koh talks to you (loop)",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/lair_drone.ogg",
+  "category": "Koh",
+  "description": "Koh's lair: a slow dark drone, a cold draught and far-off creaks (loop)",
+  "seconds": 12.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/notice.ogg",
+  "category": "Koh",
+  "description": "Koh notices you: a single deep click and a far-off whisper",
+  "seconds": 3.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/prompt.ogg",
+  "category": "Koh",
+  "description": "One of Koh's keys flashes on the screen: a sharp glassy tick",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/prompt_hit.ogg",
+  "category": "Koh",
+  "description": "A key of Koh's pressed in time: a muted tick",
+  "seconds": 0.08
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/prompt_miss.ogg",
+  "category": "Koh",
+  "description": "A key of Koh's missed: a low dissonant thud",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/roar.ogg",
+  "category": "Koh",
+  "description": "Koh's roar when a fight begins: many voices in a rising howl",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/rush.ogg",
+  "category": "Koh",
+  "description": "Koh rushes at you: a flurry of clicking feet and a rising hiss",
+  "seconds": 1.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/scream.ogg",
+  "category": "Koh",
+  "description": "Koh's jumpscare: a tearing shriek of many voices rising, over a roar",
+  "seconds": 2.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/secret.ogg",
+  "category": "Koh",
+  "description": "Koh tells an avatar the secret of reaching Tui and La: a low chord of moon and sea",
+  "seconds": 5.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/skitter.ogg",
+  "category": "Koh",
+  "description": "Koh's hundred feet clicking over stone",
+  "seconds": 1.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/sting.ogg",
+  "category": "Koh",
+  "description": "A horror sting when Koh is suddenly face to face: a clashing cluster of high strings swelling to a hit",
+  "seconds": 3.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/strike.ogg",
+  "category": "Koh",
+  "description": "Koh rears and strikes: a hiss and a heavy rush",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/voice.ogg",
+  "category": "Koh",
+  "description": "Koh speaks: a slow, breathy whisper close to the ear, with a low growl under it",
+  "seconds": 2.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/library/seal_close.ogg",
+  "category": "Library",
+  "description": "Wan Shi Tong's seal closes an opening: a stone grind, a heavy thud and a ringing gold chord",
+  "seconds": 5.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/library/seal_open.ogg",
+  "category": "Library",
+  "description": "The seal lifts: the glyph light breaking up into falling chimes and a stone sigh",
+  "seconds": 3.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/library/taken_back.ogg",
+  "category": "Library",
+  "description": "Stolen treasure vanishes back to the library: a rustle of pages and a soft falling chime",
+  "seconds": 2.3
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/lightning/charge.ogg",
   "category": "Lightning",
   "description": "Lightning gathers: rising electric whine with crackles",
@@ -874,6 +1012,30 @@
   "category": "World",
   "description": "The moon seal melts away: ice cracking, a rush of meltwater and a rising chord of bells (decision 118)",
   "seconds": 6.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/owl/carry.ogg",
+  "category": "Library",
+  "description": "Wan Shi Tong carries someone up out of the spirit wilds: a rising rush of wings and a bright chord",
+  "seconds": 5.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/owl/hoot.ogg",
+  "category": "Library",
+  "description": "Wan Shi Tong hoots as he takes wing: a deep two-note hoot in a stone hall",
+  "seconds": 2.62
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/owl/voice.ogg",
+  "category": "Library",
+  "description": "Wan Shi Tong speaks: a low, dry murmur with a soft hoot in it",
+  "seconds": 1.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/owl/wings.ogg",
+  "category": "Library",
+  "description": "Wan Shi Tong's great wings beating: three heavy whooshes of air",
+  "seconds": 1.92
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/raid/horn.ogg",

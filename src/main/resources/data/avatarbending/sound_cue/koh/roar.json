@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "koh.v_roar_synth",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.04,
+      "delay": 0
+    },
+    {
+      "sound": "koh.v_roar",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

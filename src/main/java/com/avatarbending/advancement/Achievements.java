@@ -39,6 +39,18 @@ public final class Achievements {
 	/** Value: how many elements' full potential the avatar knows (decision 115). */
 	public static final String FULL_POTENTIAL = "full_potential";
 	public static final String BLUE_FIRE_REFUSED = "blue_fire_refused";
+	// decision 128: the spirit wilds, Wan Shi Tong's library and Koh
+	public static final String WAN_SHI_TONG = "wan_shi_tong";
+	public static final String CARRIED_OUT = "carried_out";
+	public static final String LIBRARY_THIEF = "library_thief";
+	public static final String FOG_POSSESSED = "fog_possessed";
+	public static final String FOG_CALMED = "fog_calmed";
+	public static final String KOH_MET = "koh_met";
+	public static final String KOH_FACE_TAKEN = "koh_face_taken";
+	public static final String KOH_UNMOVED = "koh_unmoved";
+	public static final String KOH_DEFEATED = "koh_defeated";
+	public static final String KOH_SECRET = "koh_secret";
+	public static final String SPIRIT_SLAIN = "spirit_slain";
 
 	private Achievements() {
 	}

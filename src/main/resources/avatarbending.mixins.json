@@ -3,6 +3,7 @@
 	"package": "com.avatarbending.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"CraftingMenuMixin",
 		"EntityMixin",
 		"ItemEntityMixin",
 		"LevelMixin",

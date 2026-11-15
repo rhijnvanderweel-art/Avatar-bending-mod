@@ -42,6 +42,8 @@ public final class ServerNetworking {
 		c2s.register(Payloads.AvatarChoose.TYPE, Payloads.AvatarChoose.CODEC);
 		c2s.register(Payloads.MinigameResult.TYPE, Payloads.MinigameResult.CODEC);
 		c2s.register(Payloads.SpiritChoice.TYPE, Payloads.SpiritChoice.CODEC);
+		c2s.register(Payloads.TalkChoice.TYPE, Payloads.TalkChoice.CODEC);
+		c2s.register(Payloads.KohAnswer.TYPE, Payloads.KohAnswer.CODEC);
 		c2s.register(Payloads.IrohChoice.TYPE, Payloads.IrohChoice.CODEC);
 		c2s.register(Payloads.PlayerSetting.TYPE, Payloads.PlayerSetting.CODEC);
 		c2s.register(Payloads.ClashPush.TYPE, Payloads.ClashPush.CODEC);
@@ -49,6 +51,7 @@ public final class ServerNetworking {
 
 		var s2c = PayloadTypeRegistry.clientboundPlay();
 		s2c.register(Payloads.Stamina.TYPE, Payloads.Stamina.CODEC);
+		s2c.register(Payloads.KohCue.TYPE, Payloads.KohCue.CODEC);
 		s2c.register(Payloads.Cooldowns.TYPE, Payloads.Cooldowns.CODEC);
 		s2c.register(Payloads.Mode.TYPE, Payloads.Mode.CODEC);
 		s2c.register(Payloads.Fail.TYPE, Payloads.Fail.CODEC);
@@ -79,6 +82,10 @@ public final class ServerNetworking {
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.FightingMode.TYPE, (p, ctx) -> setFighting(ctx.player(), p.on()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.MinigameResult.TYPE, (p, ctx) -> Minigame.result(ctx.player(), p.success()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.SpiritChoice.TYPE, (p, ctx) -> SpiritTrade.choose(ctx.player(), p.choice()));
+		ServerPlayNetworking.registerGlobalReceiver(Payloads.KohAnswer.TYPE,
+				(p, ctx) -> com.avatarbending.spirit.koh.KohTalk.answer(ctx.player(), p.id(), p.hit()));
+		ServerPlayNetworking.registerGlobalReceiver(Payloads.TalkChoice.TYPE,
+				(p, ctx) -> com.avatarbending.spirit.Talk.choose(ctx.player(), p.speaker(), p.choice()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.IrohChoice.TYPE, (p, ctx) -> IrohDialogue.choose(ctx.player(), p.choice()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.ClashPush.TYPE, (p, ctx) -> com.avatarbending.combat.BeamClash.press(ctx.player()));
 		ServerPlayNetworking.registerGlobalReceiver(Payloads.GlideBoost.TYPE,

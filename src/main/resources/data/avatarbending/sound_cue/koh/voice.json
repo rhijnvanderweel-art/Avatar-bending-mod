@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "koh.v_voice",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    },
+    {
+      "sound": "koh.v_listen",
+      "volume": 0.45,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

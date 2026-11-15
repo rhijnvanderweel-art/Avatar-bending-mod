@@ -137,7 +137,15 @@ public final class Meditation {
 					s.done = true;
 					switch (spot) {
 						case TEMPLE -> templeReward(p);
-						case OASIS -> Minigame.offer(p);
+						case OASIS -> {
+							// decision 128: only one who learned the secret from Koh finds the way to Tui and La
+							if (com.avatarbending.spirit.koh.KohTalk.knowsSecret(p)) Minigame.offer(p);
+							else {
+								p.sendSystemMessage(Component.translatable("message.avatarbending.spirit.no_secret")
+										.withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
+								BendingSounds.play(p, "spirit.minigame_fail");
+							}
+						}
 						case SPIRIT_WORLD -> SpiritWorld.leave(p);
 						default -> {
 						}

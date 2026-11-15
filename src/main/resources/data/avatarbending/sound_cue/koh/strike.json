@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "koh.v_strike",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.06,
+      "delay": 0
+    },
+    {
+      "sound": "koh.v_creak",
+      "volume": 0.5,
+      "pitch": 0.9,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

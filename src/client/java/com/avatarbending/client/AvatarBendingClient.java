@@ -96,6 +96,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			com.avatarbending.client.koizilla.KoizillaClient.tick(mc);
 			com.avatarbending.client.fire.FireJetClient.tick(mc);
 			com.avatarbending.client.fog.InsanityClient.tick(mc);
+			com.avatarbending.client.koh.KohClient.tick(mc);
 			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
@@ -108,6 +109,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("stamina"), StaminaHud::extract);
 		// decision 128: the Fog of Lost Souls' insanity meter and the view closing in
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("insanity"), com.avatarbending.client.fog.InsanityClient::hud);
+		// decision 128: Koh's keys, scares and jumpscare go over everything else
+		HudElementRegistry.addLast(AvatarBending.id("koh"), com.avatarbending.client.koh.KohClient::hud);
 		// Avatar State flash and edge glow, under the rest of the HUD
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
 		// inside the tsunami: the murk over the view (decision 121)
@@ -192,6 +195,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.KOI_WATER, com.avatarbending.client.render.KoiWaterRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WHIRLPOOL, com.avatarbending.client.render.WhirlpoolRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LOST_SOUL, com.avatarbending.client.render.LostSoulRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WAN_SHI_TONG, com.avatarbending.client.render.WanShiTongRenderer::new);
+		EntityRendererRegistry.register(ModEntities.KOH, com.avatarbending.client.render.KohRenderer::new);
 		for (com.avatarbending.npc.Spirit.Kind kind : com.avatarbending.npc.Spirit.Kind.values()) {
 			EntityRendererRegistry.register(ModEntities.spiritType(kind), ctx -> new com.avatarbending.client.render.SpiritRenderer(ctx, kind));
 		}
@@ -204,6 +209,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 				helper.register(new EarthLayers<>(avatar));
 				helper.register(new WaterLayers<>(avatar));
 				helper.register(new AvatarEyesLayer<>(avatar));
+				helper.register(new com.avatarbending.client.render.FacelessLayer<>(avatar));
 			}
 		});
 		// hostile benders: player-shaped, same pose layer and bending layers as players
@@ -244,8 +250,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		AvatarClientFx.register();
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
 		com.avatarbending.client.fx.KoizillaClientFx.register();
-		com.avatarbending.client.fx.SpiritClientFx.register();
 		SpiritClientFx.register();
+		com.avatarbending.client.fx.LibraryClientFx.register();
+		com.avatarbending.client.fx.KohClientFx.register();
 		com.avatarbending.client.fx.ClashFx.register();
 		com.avatarbending.client.fx.SanctuaryClientFx.register();
 		com.avatarbending.client.fx.SanctuaryDoorFx.register();

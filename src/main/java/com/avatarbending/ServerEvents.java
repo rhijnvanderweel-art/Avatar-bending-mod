@@ -114,6 +114,9 @@ public final class ServerEvents {
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
+		com.avatarbending.spirit.library.Library.register();
+		// decision 128: no eating or drinking without a face
+		UseItemCallback.EVENT.register((player, level, hand) -> com.avatarbending.spirit.koh.FaceTheft.mayUse(player, player.getItemInHand(hand)));
 		// temporary earth (walls, pillars) cannot be mined (PLAN decision 40): it goes away by itself
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
 				!(level instanceof ServerLevel sl && TempBlocks.isTemp(sl, pos)));
@@ -143,6 +146,8 @@ public final class ServerEvents {
 			Possession.onLeave(player);
 			com.avatarbending.ability.koizilla.Koizilla.forget(player);
 			com.avatarbending.spirit.Insanity.forget(player);
+			com.avatarbending.spirit.library.Library.forget(player);
+			com.avatarbending.spirit.koh.KohTalk.forget(player);
 			com.avatarbending.ability.avatar.AvatarAbilities.forget(player.getUUID());
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			leaveRide(player);
@@ -277,6 +282,8 @@ public final class ServerEvents {
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
 		com.avatarbending.spirit.SpiritWilds.tick(server);
+		com.avatarbending.spirit.library.Library.tick(server);
+		com.avatarbending.spirit.koh.FaceTheft.tick(server);
 		com.avatarbending.spirit.Insanity.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);

@@ -45,6 +45,8 @@ public final class TempBlocks {
 
 	/** True if a temporary block can go here (air, a replaceable plant, or still water). */
 	public static boolean canPlace(ServerLevel level, BlockPos pos) {
+		// decision 128: bending raises nothing in Wan Shi Tong's library (nothing to wedge into his seal)
+		if (com.avatarbending.spirit.library.Library.protects(level, pos)) return false;
 		BlockState s = level.getBlockState(pos);
 		if (s.isAir()) return true;
 		if (s.is(Blocks.WATER)) return s.getFluidState().isSource();

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "avatarbending:block/library_entrance"
+    },
+    "facing=south": {
+      "model": "avatarbending:block/library_entrance"
+    },
+    "facing=east": {
+      "model": "avatarbending:block/library_entrance"
+    },
+    "facing=west": {
+      "model": "avatarbending:block/library_entrance"
+    }
+  }
+}

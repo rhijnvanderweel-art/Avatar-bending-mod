@@ -614,6 +614,36 @@ def library_gold() -> Image.Image:
     return img
 
 
+SEAL_STONE = ["#1b140d", "#251b12", "#302318", "#3c2c1e"]
+
+
+def library_seal() -> Image.Image:
+    """The guardian's seal over a doorway (decision 128): dark carved stone, a ring of gold glyph strokes round a
+    staring owl's eye with a teal pupil, glowing (the block gives light)."""
+    h = fbm(1460, (1.2, 1.0), (0.6, 0.5))
+    idx = levels(0.6 * emboss(h) + 0.4 * h, [30, 34, 24, 12])
+    img = paint(idx, SEAL_STONE)
+    # the ring of glyphs: short strokes on a circle, every other one bent
+    for k in range(12):
+        a = k / 12 * 2 * math.pi
+        x0, y0 = 7.5 + 6.2 * math.cos(a), 7.5 + 6.2 * math.sin(a)
+        x1, y1 = 7.5 + 4.9 * math.cos(a + 0.12), 7.5 + 4.9 * math.sin(a + 0.12)
+        for t in np.linspace(0, 1, 4):
+            put(img, int(round(x0 + (x1 - x0) * t)), int(round(y0 + (y1 - y0) * t)), GOLD[5 if k % 2 else 4])
+    # the eye: a lens of gold lids round a dark iris and a bright pupil
+    for x in range(3, 13):
+        lid = 2.6 * math.sin((x - 2.5) / 10 * math.pi)
+        for sign in (-1, 1):
+            put(img, x, int(round(7.5 + sign * lid)), GOLD[6] if abs(x - 7.5) < 3 else GOLD[5])
+    for y in range(6, 10):
+        for x in range(6, 10):
+            if (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 3.2:
+                put(img, x, y, TEAL_GEM[1])
+    for x, y, c in ((7, 7, TEAL_GEM[3]), (8, 7, TEAL_GEM[2]), (7, 8, TEAL_GEM[2]), (8, 8, TEAL_GEM[0])):
+        put(img, x, y, c)
+    return img
+
+
 DARK_WOOD = ["#191310", "#241b16", "#30241d", "#3d2e24", "#4b392c", "#5b4636"]
 
 
@@ -986,6 +1016,7 @@ BLOCK_TEXTURES = {
     "library_pillar_top": (library_pillar_top, "library pillar, end"),
     "library_gold": (library_gold, "gilded library trim with a teal gem"),
     "library_dark_wood": (library_dark_wood, "dark library wood planks"),
+    "library_seal": (library_seal, "the guardian's glowing seal over a doorway: gold glyphs round an owl's eye"),
     "library_bookshelf": (library_bookshelf, "library shelf of scroll cases, books and scrolls (side)"),
     "library_lamp": (library_lamp, "green library lamp (light 14)"),
     "koh_stone": (koh_stone, "Koh's cave stone, very dark grey-blue with faint moss"),

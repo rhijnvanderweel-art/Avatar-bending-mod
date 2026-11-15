@@ -879,3 +879,107 @@ L["message.avatarbending.fail.koizilla_domain"] = "No tsunami rises inside a Koi
 L["message.avatarbending.fail.koizilla_water"] = "%s needs the giant, not its water form."
 L["command.avatarbending.creative.koizilla.true"] = "%s can now become the Koizilla (the Koizilla key, B)"
 L["command.avatarbending.creative.koizilla.false"] = "%s can no longer become the Koizilla"
+# decision 128: Wan Shi Tong's library
+for bid, name in (("library_entrance", "Library Doorway Marker"), ("library_dome_entrance", "Library Dome Marker"),
+                  ("library_guardian", "Library Guardian Marker"), ("koh_lair_center", "Koh's Lair Marker"), ("library_chest", "Library Chest"),
+                  ("library_seal", "Wan Shi Tong's Seal")):
+    L["block.avatarbending." + bid] = name
+L["entity.avatarbending.wan_shi_tong"] = "Wan Shi Tong"
+L["item.avatarbending.library_treasure"] = "Property of Wan Shi Tong's library"
+L["screen.avatarbending.talk.title"] = "A spirit speaks"
+for key, text in [
+        ("no_break", "The library's stone does not yield."),
+        ("taken_back", "What you took from Wan Shi Tong's library has gone back to it."),
+]:
+    L["message.avatarbending.library." + key] = text
+for key, text in [
+        ("taken_1", "Pff. You can look at it, but I won't let you leave with it."),
+        ("taken_2", "Every treasure here belongs to the library. And so, for now, do you."),
+        ("taken_3", "Hmm. Another one who thinks knowledge fits in a pocket."),
+        ("taken_4", "Carry it as far as the door, if you like. The door will not open."),
+        ("taken_5", "Put it back where you found it, and we can stay friends."),
+        ("taken_6", "Ten thousand years of thieves, and not one of them left with so much as a scroll."),
+        ("taken_7", "Melt it, craft it, hide it in a sack. It is still mine."),
+        ("taken_8", "You may admire it. Admire it here."),
+        ("sealed", "The ways out are closed until everything is back where it belongs."),
+        ("returned", "Everything is in its place again. The ways out are open."),
+        ("hurt", "You cannot harm a spirit of knowledge, child."),
+        ("thief_1", "Not while you carry what is mine. Empty your pockets first."),
+        ("stay", "As you wish. My books will wait for you."),
+        ("farewell", "Go, then. And remember: what you learned here, you may keep. Nothing else."),
+]:
+    L["npc.avatarbending.wan_shi_tong." + key] = text
+for key, text in [
+        ("hall_1", "I am Wan Shi Tong, he who knows ten thousand things, and this is my library."),
+        ("hall_2", "Read whatever you like. Look at whatever you like. But nothing that belongs to the library ever leaves it."),
+        ("hall_3", "When you wish to return to your world, climb to my dome. I will meet you there and carry you up."),
+        ("thief_1", "You carry what is mine. Put it back, every piece of it, and then we may speak of leaving."),
+        ("dome_1", "So you have climbed to my dome. From here I can carry you back to the world above."),
+        ("dome_2", "Do you wish to go?"),
+        ("option.goodbye", "Goodbye."),
+        ("option.take_me", "Take me back to the world above."),
+        ("option.stay", "Not yet."),
+]:
+    L["talk.avatarbending.wan_shi_tong." + key] = text
+# decision 128: Koh
+L["entity.avatarbending.koh"] = "Koh"
+L["entity.avatarbending.koh.boss"] = "Koh, the Face Stealer"
+for key, text in [
+        ("face_taken", "Koh has taken your face. You cannot see, eat or drink until it is yours again: wait, or beat him."),
+        ("face_back", "Your face is your own again."),
+        ("no_mouth", "You have no mouth to eat or drink with."),
+]:
+    L["message.avatarbending.koh." + key] = text
+L["message.avatarbending.spirit.no_secret"] = ("Tui and La's light is far beyond your reach. Something blocks the way... they say the Face "
+                                               "Stealer knows the secret of reaching them.")
+for key, text in [
+        ("greet", "Ahh... a visitor. How rare. How delicious."),
+        ("hint_ask", "You may ask me things, if you like. I know so many secrets."),
+        ("talk_1", "Do you know who I am? Most do not keep their faces long enough to ask."),
+        ("talk_2", "Such a lovely face. So full of... feeling."),
+        ("talk_3", "Stay calm. Stay very, very calm."),
+        ("talk_4", "I have so many faces. Fathers. Daughters. Warriors. Even a spirit or two."),
+        ("talk_5", "Do not look away. It would be rude."),
+        ("talk_6", "Your heart is beating so fast. I can hear it from here."),
+        ("talk_7", "Shh. Be still. Still like the dead tree."),
+        ("talk_8", "Show me nothing. Nothing at all."),
+        ("talk_9", "Did something move behind you? No. Do not turn round."),
+        ("talk_10", "The last one who came here smiled at me. I keep that smile very close."),
+        ("talk_11", "How long can you keep that face so empty, I wonder."),
+        ("talk_12", "Closer. I want to see your eyes."),
+        ("talk_13", "Every face tells a story. Yours is about to have a very short one."),
+        ("talk_14", "Breathe. Slowly. That's it."),
+        ("unmoved", "Hm. A face like stone. Go, before I change my mind."),
+        ("fled", "Running? How... interesting. Come back soon."),
+        ("not_now", "Hmm? Not now, little face."),
+        ("caught_sprint", "You ran. You were afraid. I saw it."),
+        ("caught_stop", "You froze. Fear makes such pretty faces."),
+        ("caught_look", "You flinched. Your face is mine now."),
+        ("caught_key", "Too slow. Your face is mine now."),
+        ("caught_attack", "Anger! Delicious anger. Your face is mine."),
+        ("fight_start", "So you have come to fight. Let me show you some of my faces."),
+        ("defeated", "No... no matter. The dark keeps me. I will be back for your face."),
+]:
+    L["npc.avatarbending.koh." + key] = text
+for key, text in [
+        ("ask_1", "You wish to ask me something? Ask, then. Quickly."),
+        ("library_1", "The owl's tomb of books? The nearest lies at %s, %s, in the spirit wilds."),
+        ("library_2", "He will not let you leave with anything, you know. Not so much as a page."),
+        ("library_none", "There is no library of the owl anywhere near. Wander, little face."),
+        ("tui_la_1", "Tui and La. Moon and ocean. Push and pull, always circling, always together."),
+        ("tui_la_2", "Once they lived as fish in a pond at the edge of the world, and a mortal man killed one of them."),
+        ("tui_la_3", "The moon went dark that night. Everyone cried. Oh, the faces I could have taken."),
+        ("tui_la_4", "They are back in their pond now, in the Spirit World. They talk only to the Avatar."),
+        ("tui_la_5", "But the way to them is closed to anyone who has not been shown it."),
+        ("tui_la_6", "I could show you. Would you like to know the secret?"),
+        ("secret_1", "Then listen. Sit by the spirit oasis and be still, as you were still before me."),
+        ("secret_2", "The one who has looked into my face and shown me nothing will find the way to Tui and La."),
+        ("secret_3", "Now go, little avatar. Before I grow hungry again."),
+        ("option.library", "Where is the nearest of Wan Shi Tong's libraries?"),
+        ("option.tui_la", "Tell me about Tui and La."),
+        ("option.nothing", "Nothing."),
+        ("option.secret", "Tell me the secret of reaching them."),
+        ("option.leave", "..."),
+        ("option.goodbye", "Goodbye."),
+]:
+    L["talk.avatarbending.koh." + key] = text

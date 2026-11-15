@@ -50,6 +50,57 @@ public final class Payloads {
 	}
 
 	/** An option picked in the spirit dialogue: {@code trade}, {@code leave} or {@code close}. */
+	/**
+	 * Koh to one client (decision 128): {@code prompt} (a key to press: {@code id}, which key, the window in ticks),
+	 * {@code prompt_clear}, {@code scare} (his face is suddenly before theirs), {@code jumpscare} (which face, how long),
+	 * {@code talk} (he talks to them: 1, or stopped: 0) and {@code lair} (they are in his lair: 1, or left it: 0).
+	 */
+	public record KohCue(String kind, int id, int key, int ticks) implements CustomPacketPayload {
+		public static final Type<KohCue> TYPE = newType("koh_cue");
+		public static final StreamCodec<RegistryFriendlyByteBuf, KohCue> CODEC = StreamCodec.of(
+				(buf, p) -> {
+					buf.writeUtf(p.kind, 16);
+					buf.writeVarInt(p.id);
+					buf.writeVarInt(p.key);
+					buf.writeVarInt(p.ticks);
+				}, buf -> new KohCue(buf.readUtf(16), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/** A client's answer to one of Koh's keys: pressed in time, or missed / the wrong key. */
+	public record KohAnswer(int id, boolean hit) implements CustomPacketPayload {
+		public static final Type<KohAnswer> TYPE = newType("koh_answer");
+		public static final StreamCodec<RegistryFriendlyByteBuf, KohAnswer> CODEC = StreamCodec.of(
+				(buf, p) -> {
+					buf.writeVarInt(p.id);
+					buf.writeBoolean(p.hit);
+				}, buf -> new KohAnswer(buf.readVarInt(), buf.readBoolean()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/** An answer in a conversation with a spirit of the spirit wilds (decision 128): who it was said to, and what. */
+	public record TalkChoice(String speaker, String choice) implements CustomPacketPayload {
+		public static final Type<TalkChoice> TYPE = newType("talk_choice");
+		public static final StreamCodec<RegistryFriendlyByteBuf, TalkChoice> CODEC = StreamCodec.of(
+				(buf, p) -> {
+					buf.writeUtf(p.speaker, 32);
+					buf.writeUtf(p.choice, 32);
+				}, buf -> new TalkChoice(buf.readUtf(32), buf.readUtf(32)));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	public record SpiritChoice(String choice) implements CustomPacketPayload {
 		public static final Type<SpiritChoice> TYPE = newType("spirit_choice");
 		public static final StreamCodec<RegistryFriendlyByteBuf, SpiritChoice> CODEC = StreamCodec.of(

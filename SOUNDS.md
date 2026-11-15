@@ -426,6 +426,50 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:spirit.scroll_appears` | The firebending scroll appears in the Fire Temple | 0.9 | 1 ± 0.05 | synth `spirit/scroll_appears` | implemented, not heard |
 | `avatarbending:spirit.moon_learned` | The moon blessing is learned at the oasis | 0.85 | 1 ± 0.05 | synth `spirit/moon_learned` | implemented, not heard |
 
+## Library
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:owl.hoot` | Wan Shi Tong hoots as he takes wing | 1 | 1 ± 0.05 | synth `owl/hoot` | implemented, not heard |
+| `avatarbending:owl.voice` | Wan Shi Tong speaks (with his talking animation) | 0.9 | 1 ± 0.05 | synth `owl/voice` | implemented, not heard |
+| `avatarbending:owl.wings` | Wan Shi Tong's wings as he flies between his hall and the dome | 1 | 1 ± 0.05 | synth `owl/wings` | implemented, not heard |
+| `avatarbending:owl.carry` | Wan Shi Tong carries a visitor up to the overworld | 1 | 1 ± 0.05 | synth `owl/carry` | implemented, not heard |
+| `avatarbending:library.seal_close` | The guardian's seal closes the doorway and the dome while treasure is out | 1.2 | 1 ± 0.05 | synth `library/seal_close` | implemented, not heard |
+| `avatarbending:library.seal_open` | The seal lifts once everything is back | 1 | 1 ± 0.05 | synth `library/seal_open` | implemented, not heard |
+| `avatarbending:library.taken_back` | Treasure found outside the library goes back to its chest | 0.8 | 1 ± 0.05 | synth `library/taken_back` | implemented, not heard |
+
+## Koh
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:koh.v_voice` | Koh's whisper (layer) | 1 | 1 ± 0.05 | synth `koh/voice` | implemented, not heard |
+| `avatarbending:koh.v_listen` | The warden's listening growl, deep (layer under Koh's voice) | 0.6 | 1 ± 0.05 | vanilla `mob/warden/listening_1`, vanilla `mob/warden/listening_2`, vanilla `mob/warden/listening_3`, vanilla `mob/warden/listening_4`, vanilla `mob/warden/listening_5` | implemented, not heard |
+| `avatarbending:koh.v_creak` | Creaking twitches and steps (layer under Koh's feet) | 0.7 | 1 ± 0.05 | vanilla `mob/creaking/creaking_twitch`, vanilla `mob/creaking/creaking_step1`, vanilla `mob/creaking/creaking_step2`, vanilla `mob/creaking/creaking_step3`, vanilla `mob/creaking/creaking_step4`, vanilla `mob/creaking/creaking_step5` | implemented, not heard |
+| `avatarbending:koh.v_shriek` | A sculk shrieker's shriek (layer under Koh's scream) | 0.9 | 1 ± 0.05 | vanilla `block/sculk_shrieker/shriek1`, vanilla `block/sculk_shrieker/shriek2`, vanilla `block/sculk_shrieker/shriek3`, vanilla `block/sculk_shrieker/shriek4`, vanilla `block/sculk_shrieker/shriek5` | implemented, not heard |
+| `avatarbending:koh.v_roar` | The warden's roar (layer under Koh's roar) | 0.9 | 1 ± 0.05 | vanilla `mob/warden/roar_1`, vanilla `mob/warden/roar_2`, vanilla `mob/warden/roar_3`, vanilla `mob/warden/roar_4`, vanilla `mob/warden/roar_5` | implemented, not heard |
+| `avatarbending:koh.v_moan` | A ghast's moan, slowed (layer) | 0.6 | 1 ± 0.05 | vanilla `mob/ghast/moan1`, vanilla `mob/ghast/moan2`, vanilla `mob/ghast/moan3`, vanilla `mob/ghast/moan4`, vanilla `mob/ghast/moan5`, vanilla `mob/ghast/moan6`, vanilla `mob/ghast/moan7` | implemented, not heard |
+| `avatarbending:koh.v_scream` | Koh's jumpscare shriek (layer) | 1.2 | 1 ± 0.05 | synth `koh/scream` | implemented, not heard |
+| `avatarbending:koh.scream_ui` | Koh's jumpscare, in the victim's ears (UI) | 1 | 1 ± 0.05 | synth `koh/scream` | implemented, not heard |
+| `avatarbending:koh.v_sting` | The horror sting (layer) | 1.1 | 1 ± 0.05 | synth `koh/sting` | implemented, not heard |
+| `avatarbending:koh.heartbeat` | A heartbeat loop while Koh talks to you (client loop) | 0.9 | 1 ± 0.05 | synth `koh/heartbeat` | implemented, not heard |
+| `avatarbending:koh.lair_drone` | Koh's lair: the dark drone loop (client loop) | 0.7 | 1 ± 0.05 | synth `koh/lair_drone` | implemented, not heard |
+| `avatarbending:koh.v_skitter` | Koh's feet clicking (layer) | 0.8 | 1 ± 0.05 | synth `koh/skitter` | implemented, not heard |
+| `avatarbending:koh.v_rush` | Koh's rush (layer) | 1 | 1 ± 0.05 | synth `koh/rush` | implemented, not heard |
+| `avatarbending:koh.blink` | Koh slips away and back | 0.9 | 1 ± 0.05 | synth `koh/blink` | implemented, not heard |
+| `avatarbending:koh.face_change` | Koh changes his face | 1 | 1 ± 0.05 | synth `koh/face_change` | implemented, not heard |
+| `avatarbending:koh.prompt` | One of Koh's keys appears on the screen | 0.8 | 1 ± 0.05 | synth `koh/prompt` | implemented, not heard |
+| `avatarbending:koh.prompt_hit` | A key pressed in time (UI) | 0.5 | 1 ± 0.05 | synth `koh/prompt_hit` | implemented, not heard |
+| `avatarbending:koh.prompt_miss` | A key missed (UI) | 0.8 | 1 ± 0.05 | synth `koh/prompt_miss` | implemented, not heard |
+| `avatarbending:koh.v_strike` | Koh rears and strikes (layer) | 1 | 1 ± 0.05 | synth `koh/strike` | implemented, not heard |
+| `avatarbending:koh.bite` | Koh's jaws snap | 1 | 1 ± 0.05 | synth `koh/bite` | implemented, not heard |
+| `avatarbending:koh.crush` | The monster face's crushing blow | 1.1 | 1 ± 0.05 | synth `koh/crush` | implemented, not heard |
+| `avatarbending:koh.v_roar_synth` | Koh's roar (layer) | 1 | 1 ± 0.05 | synth `koh/roar` | implemented, not heard |
+| `avatarbending:koh.v_defeat` | Koh's wail as he is beaten (layer) | 1 | 1 ± 0.05 | synth `koh/defeat` | implemented, not heard |
+| `avatarbending:koh.v_notice` | Koh notices a visitor (layer) | 0.9 | 1 ± 0.05 | synth `koh/notice` | implemented, not heard |
+| `avatarbending:koh.secret` | Koh tells an avatar the secret of reaching Tui and La | 0.9 | 1 ± 0.05 | synth `koh/secret` | implemented, not heard |
+| `avatarbending:koh.face_back` | A stolen face comes back | 0.8 | 1 ± 0.05 | synth `koh/face_back` | implemented, not heard |
+| `avatarbending:koh.v_gather` | The bender face gathers an element (layer) | 0.9 | 1 ± 0.05 | synth `koh/gather` | implemented, not heard |
+
 ## Cues
 
 | Cue | Trigger | Layers (sound × volume, pitch, delay ticks) | Status |
@@ -647,3 +691,15 @@ and the subtitle strings). One line per sound event and per cue.
 | `koizilla.whirlpool_loop` | Koizilla's whirlpool roars as it turns (every two seconds) | `water.v_whirl` × 0.9, 0.4, +0; `water.v_bubbles` × 0.7, 0.4, +10; `water.v_whirl` × 0.8, 0.45, +22 | implemented, not heard |
 | `koizilla.regen_draw` | Spirit Regeneration: the water round the Koizilla is drawn in | `water.v_fill` × 1, 0.45, +0; `water.v_whirl` × 0.8, 0.7, +6; `avatar.v_conduit` × 0.7, 0.8, +12; `water.v_fill` × 0.9, 0.55, +18 | implemented, not heard |
 | `koizilla.regen_flare` | Spirit Regeneration: the water arrives and La's light flares | `avatar.v_beacon` × 1, 1.1, +0; `water.v_crystal` × 1, 0.7, +0; `avatar.v_splash` × 0.8, 0.7, +2 | implemented, not heard |
+| `koh.voice` | Koh speaks: his whisper over a deep growl | `koh.v_voice` × 1, 1, +0; `koh.v_listen` × 0.45, 0.6, +0 | implemented, not heard |
+| `koh.scream` | Koh's jumpscare: a tearing shriek, a shrieker and a roar | `koh.v_scream` × 1, 1, +0; `koh.v_shriek` × 0.8, 0.8, +0; `koh.v_roar` × 0.6, 1.3, +0 | implemented, not heard |
+| `koh.sting` | Koh suddenly face to face: the horror sting and a shriek | `koh.v_sting` × 1, 1, +0; `koh.v_shriek` × 0.5, 1.2, +0 | implemented, not heard |
+| `koh.skitter` | Koh's hundred feet on the stone | `koh.v_skitter` × 0.9, 1, +0; `koh.v_creak` × 0.6, 1.4, +0 | implemented, not heard |
+| `koh.rush` | Koh rushes at you | `koh.v_rush` × 1, 1, +0; `koh.v_creak` × 0.7, 1.6, +0; `koh.v_creak` × 0.6, 1.3, +6 | implemented, not heard |
+| `koh.roar` | Koh roars as a fight begins | `koh.v_roar_synth` × 1, 1, +0; `koh.v_roar` × 0.9, 0.8, +0 | implemented, not heard |
+| `koh.notice` | Koh notices you | `koh.v_notice` × 1, 1, +0; `koh.v_moan` × 0.35, 0.5, +6 | implemented, not heard |
+| `koh.defeat` | Koh is beaten and sinks into the dark | `koh.v_defeat` × 1, 1, +0; `koh.v_moan` × 0.7, 0.4, +0 | implemented, not heard |
+| `koh.strike` | Koh rears up to strike | `koh.v_strike` × 1, 1, +0; `koh.v_creak` × 0.5, 0.9, +0 | implemented, not heard |
+| `koh.lunge` | Koh coils and lunges | `koh.v_strike` × 1, 1.25, +0; `koh.v_skitter` × 0.6, 1.3, +0 | implemented, not heard |
+| `koh.air_gather` | The bender face draws the wind in | `koh.v_gather` × 1, 1.3, +0; `air.gust` × 0.5, 0.7, +8 | implemented, not heard |
+| `koh.earth_gather` | The bender face stirs the ground | `koh.v_gather` × 1, 0.7, +0; `koh.v_creak` × 0.5, 0.6, +0 | implemented, not heard |

@@ -76,7 +76,168 @@ final class WorldTest {
 		characters(level, problems);
 		koizilla(server, level, problems);
 		spiritWilds(server, problems);
+		library(server, problems);
+		koh(server, problems);
 	}
+
+	/** Generates one of the spirit wilds' structures for real, far out, and returns its box (or null). */
+	private static BoundingBox placeWilds(MinecraftServer server, ServerLevel wilds, String name, int x, int z, List<String> problems) {
+		var registry = server.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+		Optional<Holder.Reference<Structure>> holder = registry.get(ResourceKey.create(Registries.STRUCTURE, AvatarBending.id(name)));
+		if (holder.isEmpty()) {
+			problems.add(name + ": the structure is missing");
+			return null;
+		}
+		ChunkGenerator generator = wilds.getChunkSource().getGenerator();
+		var randomState = wilds.getChunkSource().randomState();
+		PartsStructure.ignoreSiteChecks = true;
+		try {
+			StructureStart start = holder.get().value().generate(holder.get(), wilds.dimension(), server.registryAccess(), generator,
+					generator.getBiomeSource(), randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState,
+					wilds.getStructureTemplateManager(), wilds.getSeed(), new ChunkPos(x >> 4, z >> 4), 0, wilds, b -> true);
+			if (!start.isValid()) {
+				problems.add(name + ": the structure could not be generated in the spirit wilds");
+				return null;
+			}
+			BoundingBox box = start.getBoundingBox();
+			for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
+				for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) wilds.getChunk(cx, cz);
+			}
+			for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
+				for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
+					ChunkPos cp = new ChunkPos(cx, cz);
+					start.placeInChunk(wilds, wilds.structureManager(), generator, wilds.getRandom(),
+							new BoundingBox(cp.getMinBlockX(), wilds.getMinY(), cp.getMinBlockZ(), cp.getMaxBlockX(), wilds.getMaxY(), cp.getMaxBlockZ()), cp);
+				}
+			}
+			return box;
+		} finally {
+			PartsStructure.ignoreSiteChecks = false;
+		}
+	}
+
+	/**
+	 * Wan Shi Tong's library (decision 128), placed for real: its four chests fill with marked treasure, the guardian
+	 * finds his doorway and comes, a fake player who takes a piece has the library sealed on them, putting it back opens
+	 * it, and treasure found on someone outside a library goes back to its chest.
+	 */
+	private static void library(MinecraftServer server, List<String> problems) {
+		ServerLevel wilds = server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL);
+		if (wilds == null) return;
+		BoundingBox box = placeWilds(server, wilds, "wan_shi_tongs_library", FAR, FAR + 600, problems);
+		if (box == null) return;
+		com.avatarbending.spirit.library.LibraryBlockEntity library = null;
+		List<BlockPos> chestMarkers = new java.util.ArrayList<>();
+		for (BlockPos q : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+			BlockState s = wilds.getBlockState(q);
+			if (s.is(ModBlocks.LIBRARY_GUARDIAN) && wilds.getBlockEntity(q) instanceof com.avatarbending.spirit.library.LibraryBlockEntity be) library = be;
+			else if (s.is(ModBlocks.LIBRARY_CHEST)) chestMarkers.add(q.immutable());
+		}
+		if (library == null || chestMarkers.size() != 4) {
+			problems.add("library: guardian " + (library != null) + ", " + chestMarkers.size() + " treasure chests (want 4)");
+			return;
+		}
+		for (BlockPos q : chestMarkers) {
+			if (wilds.getBlockEntity(q) instanceof com.avatarbending.spirit.library.LibraryChestBlockEntity be) be.serverTick();
+		}
+		ChestBlockEntity chest = null;
+		int treasure = 0;
+		for (BlockPos q : chestMarkers) {
+			if (!(wilds.getBlockEntity(q) instanceof ChestBlockEntity c)) continue;
+			if (chest == null) chest = c;
+			for (int i = 0; i < c.getContainerSize(); i++) if (com.avatarbending.spirit.library.Treasure.isMarked(c.getItem(i))) treasure++;
+		}
+		if (chest == null || treasure < 12) {
+			problems.add("library: the chests hold " + treasure + " marked stacks (want at least 12)");
+			return;
+		}
+		FakePlayer p = player(wilds, "BendingTestLibrary");
+		p.snapTo(library.getBlockPos().getX() + 0.5, library.getBlockPos().getY(), library.getBlockPos().getZ() + 0.5, 0f, 0f);
+		for (int k = 0; k < 14; k++) library.update(wilds, List.of());
+		if (!library.located() || library.doorCells().isEmpty()) {
+			problems.add("library: the guardian did not find the doorway");
+			return;
+		}
+		if (library.owl() == null || !(wilds.getEntity(library.owl()) instanceof com.avatarbending.spirit.library.WanShiTong)) {
+			problems.add("library: Wan Shi Tong did not come");
+		}
+		// a theft: the doorway closes
+		int slot = -1;
+		for (int i = 0; i < chest.getContainerSize(); i++) {
+			if (!chest.getItem(i).isEmpty()) {
+				slot = i;
+				break;
+			}
+		}
+		ItemStack stolen = chest.removeItemNoUpdate(slot);
+		p.getInventory().add(stolen);
+		library.update(wilds, List.of(p));
+		long sealedCells = library.doorCells().stream().filter(c -> wilds.getBlockState(c).is(ModBlocks.LIBRARY_SEAL)).count();
+		if (!library.sealed() || sealedCells != 12) problems.add("library: taking treasure did not seal the doorway (" + sealedCells + " of 12)");
+		// crafted, carried, it is still the library's
+		if (!com.avatarbending.spirit.library.Treasure.carries(p)) problems.add("library: the thief is not found to carry the treasure");
+		// put back: the doorway opens
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+			if (com.avatarbending.spirit.library.Treasure.holds(p.getInventory().getItem(i))) chest.setItem(slot, p.getInventory().removeItemNoUpdate(i));
+		}
+		library.update(wilds, List.of(p));
+		long open = library.doorCells().stream().filter(c -> !wilds.getBlockState(c).is(ModBlocks.LIBRARY_SEAL)).count();
+		if (library.sealed() || open != 12) problems.add("library: putting the treasure back did not open the doorway");
+		// treasure found on someone outside the library goes home
+		ItemStack again = chest.removeItemNoUpdate(slot);
+		FakePlayer outside = player(server.overworld(), "BendingTestLibraryOut");
+		outside.getInventory().add(again);
+		com.avatarbending.spirit.library.Treasure.sendAllHome(outside);
+		int home = 0;
+		for (BlockPos q : chestMarkers) {
+			if (wilds.getBlockEntity(q) instanceof ChestBlockEntity c) home += countMarked(c);
+		}
+		if (com.avatarbending.spirit.library.Treasure.carries(outside) || home != treasure) {
+			problems.add("library: treasure taken outside did not go back to its chest (" + home + " of " + treasure + " stacks home)");
+		}
+		AvatarBending.LOGGER.info("World test: library with {} treasure stacks, sealed and opened again", treasure);
+		if (wilds.getEntity(library.owl() == null ? new UUID(0, 0) : library.owl()) instanceof com.avatarbending.spirit.library.WanShiTong owl) owl.discard();
+	}
+
+	private static int countMarked(ChestBlockEntity c) {
+		int n = 0;
+		for (int i = 0; i < c.getContainerSize(); i++) if (com.avatarbending.spirit.library.Treasure.isMarked(c.getItem(i))) n++;
+		return n;
+	}
+
+	/** Koh's lair (decision 128), placed for real: its heart is there and calls Koh up; a stolen face blinds and stops eating. */
+	private static void koh(MinecraftServer server, List<String> problems) {
+		ServerLevel wilds = server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL);
+		if (wilds == null) return;
+		BoundingBox box = placeWilds(server, wilds, "kohs_lair", FAR + 900, FAR + 600, problems);
+		if (box == null) return;
+		com.avatarbending.spirit.koh.KohLairBlockEntity lair = null;
+		for (BlockPos q : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+			if (wilds.getBlockState(q).is(ModBlocks.KOH_LAIR_CENTER) && wilds.getBlockEntity(q) instanceof com.avatarbending.spirit.koh.KohLairBlockEntity be) {
+				lair = be;
+				break;
+			}
+		}
+		if (lair == null) {
+			problems.add("koh: the lair has no heart (koh_lair_center)");
+			return;
+		}
+		for (int k = 0; k < 15; k++) lair.keepNow(wilds);
+		List<com.avatarbending.spirit.koh.Koh> found = wilds.getEntitiesOfClass(com.avatarbending.spirit.koh.Koh.class,
+				new net.minecraft.world.phys.AABB(lair.getBlockPos()).inflate(48));
+		if (found.size() != 1) problems.add("koh: " + found.size() + " Kohs in the lair (want 1)");
+		FakePlayer p = player(wilds, "BendingTestKoh");
+		com.avatarbending.spirit.koh.FaceTheft.take(p);
+		boolean blind = p.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS);
+		var noMouth = com.avatarbending.spirit.koh.FaceTheft.mayUse(p, new ItemStack(Items.COOKED_BEEF));
+		if (!com.avatarbending.spirit.koh.FaceTheft.faceless(p) || !blind || noMouth != net.minecraft.world.InteractionResult.FAIL) {
+			problems.add("koh: a stolen face does not blind or stop eating (blind " + blind + ", eat " + noMouth + ")");
+		}
+		com.avatarbending.spirit.koh.FaceTheft.restore(p);
+		if (com.avatarbending.spirit.koh.FaceTheft.faceless(p)) problems.add("koh: the face did not come back");
+		for (var k : found) k.discard();
+	}
+
 
 	/**
 	 * The spirit wilds (decision 128): the dimension exists, its ground lies about where it should (round y -330), and
@@ -100,6 +261,10 @@ final class WorldTest {
 		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8);
 		String top = blockName(wilds, new net.minecraft.core.BlockPos(8, ground - 1, 8));
 		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 3840 blocks: {}", ground, top, biomes);
+		// 26.3 builds block state caches only for vanilla's blocks; ModBlocks.init builds them for the mod's own
+		if (!ModBlocks.WILD_STONE.defaultBlockState().blocksMotion() || !ModBlocks.SPIRIT_OASIS_STONE.defaultBlockState().isSolid()) {
+			problems.add("the mod's blocks are not solid: their block state caches were never built");
+		}
 		if (ground < -372 || ground > -290) {
 			problems.add("spirit wilds: the ground at 8, 8 is at y " + ground + " (" + top + "), not near -330; " + wildsReport(wilds) + "; biomes " + biomes);
 		}

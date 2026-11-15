@@ -29,6 +29,7 @@ import sanctuary_textures  # noqa: E402
 import oasis_textures  # noqa: E402
 import spirit_wilds_textures  # noqa: E402
 import koizilla_water_textures  # noqa: E402
+import koh_textures  # noqa: E402
 import vfx_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -996,6 +997,7 @@ def main() -> None:
     oasis_textures.generate(TEX, register)
     spirit_wilds_textures.generate(TEX, register)
     koizilla_water_textures.generate(TEX, register)
+    koh_textures.generate(TEX, register)
     vfx_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)

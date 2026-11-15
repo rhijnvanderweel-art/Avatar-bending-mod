@@ -120,6 +120,11 @@
   "description": "16x16 library sandstone, smooth top and bottom (spirit wilds, decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/library_seal.png",
+  "category": "Blocks",
+  "description": "16x16 the guardian's glowing seal over a doorway: gold glyphs round an owl's eye (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/library_tiles.png",
   "category": "Blocks",
   "description": "16x16 library floor tiles: dark teal check with sand joints (spirit wilds, decision 128)"
@@ -423,6 +428,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png",
   "category": "Effects",
   "description": "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/koh/faceless.png",
+  "category": "Entities",
+  "description": "16x16 a stolen face: smooth skin with nothing on it (Koh, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/koizilla/water_form.png",

@@ -121,7 +121,8 @@ public class Spirit extends PathfinderMob {
 	}
 
 	private void setAnim(int anim) {
-		this.entityData.set(ANIM_START, tickCount);
+		// in game time, which every client shares (an entity's tickCount starts again on each client that sees it)
+		this.entityData.set(ANIM_START, (int) level().getGameTime());
 		this.entityData.set(ANIM, anim);
 	}
 

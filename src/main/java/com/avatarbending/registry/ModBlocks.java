@@ -18,6 +18,10 @@ import net.minecraft.world.level.material.MapColor;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.block.DoorBarrierBlock;
+import com.avatarbending.block.DoorMarkerBlock;
+import com.avatarbending.block.KohLairBlock;
+import com.avatarbending.block.LibraryChestBlock;
+import com.avatarbending.block.LibraryGuardianBlock;
 import com.avatarbending.block.HamasChestBlock;
 import com.avatarbending.block.InvisibleBarrierBlock;
 import com.avatarbending.block.MeditationMatBlock;
@@ -174,6 +178,26 @@ public final class ModBlocks {
 	public static final Block KOH_BARK = register("koh_bark", RotatedPillarBlock::new,
 			wild(2f, 2f).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.WOOD));
 	public static final Block KOH_ROOTS = register("koh_roots", Block::new, wild(2f, 2f).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.WOOD));
+	// the markers the library and the lair leave for the game (decision 128): invisible, open, indestructible
+	public static final Block LIBRARY_ENTRANCE = register("library_entrance", DoorMarkerBlock::new, marker());
+	public static final Block LIBRARY_DOME_ENTRANCE = register("library_dome_entrance", DoorMarkerBlock::new, marker());
+	public static final Block LIBRARY_GUARDIAN = register("library_guardian", LibraryGuardianBlock::new, marker());
+	public static final Block KOH_LAIR_CENTER = register("koh_lair_center", KohLairBlock::new, marker());
+	/** One of the library's four treasure chests as the structure leaves it: it becomes a filled chest at once. */
+	public static final Block LIBRARY_CHEST = register("library_chest", LibraryChestBlock::new,
+			sacred().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).noOcclusion());
+	/** Wan Shi Tong's seal: glowing glyph stone that closes the library's openings while its treasure is out. */
+	public static final Block LIBRARY_SEAL = register("library_seal", Block::new,
+			sacred().mapColor(MapColor.GOLD).sound(SoundType.STONE).lightLevel(s -> 9).isValidSpawn((s, l, p, t) -> false));
+	public static final BlockEntityType<com.avatarbending.spirit.library.LibraryBlockEntity> LIBRARY_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, AvatarBending.id("library"),
+			new BlockEntityType<>(com.avatarbending.spirit.library.LibraryBlockEntity::new, Set.of(LIBRARY_GUARDIAN)));
+	public static final BlockEntityType<com.avatarbending.spirit.library.LibraryChestBlockEntity> LIBRARY_CHEST_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, AvatarBending.id("library_chest"),
+			new BlockEntityType<>(com.avatarbending.spirit.library.LibraryChestBlockEntity::new, Set.of(LIBRARY_CHEST)));
+	public static final BlockEntityType<com.avatarbending.spirit.koh.KohLairBlockEntity> KOH_LAIR_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, AvatarBending.id("koh_lair"),
+			new BlockEntityType<>(com.avatarbending.spirit.koh.KohLairBlockEntity::new, Set.of(KOH_LAIR_CENTER)));
 	public static final Block PALE_MOSS = register("pale_moss", Block::new, wild(0.2f, 0.2f).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.MOSS));
 	public static final Block SPIRIT_LILY = register("spirit_lily", SpiritPlantBlock::new,
 			plant().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.GRASS).lightLevel(s -> 8));
@@ -188,6 +212,12 @@ public final class ModBlocks {
 	/** Unbreakable like bedrock (pistons never move blocks with a destroy time of -1), blast-proof, no drops. */
 	private static BlockBehaviour.Properties sacred() {
 		return BlockBehaviour.Properties.of().strength(-1f, 3600000f).noLootTable();
+	}
+
+	/** A structure's marker (decision 128): unbreakable, nothing to bump into, never spawned on, no drops. */
+	private static BlockBehaviour.Properties marker() {
+		return sacred().noCollision().noOcclusion().isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false)
+				.isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false);
 	}
 
 	/** An ordinary survival block of the spirit wilds (decision 128): mined at this hardness, it drops itself. */
@@ -219,5 +249,12 @@ public final class ModBlocks {
 	}
 
 	public static void init() {
+		// 26.3 builds a block state's cache (its solidity among other things) only for vanilla's own blocks, in Blocks'
+		// static block; without it every block of this mod counts as not solid, so heightmaps look through it (spirits
+		// and lost souls were placed under the ground) and water washes it away like a flower (decision 128)
+		for (Block block : BuiltInRegistries.BLOCK) {
+			if (!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(AvatarBending.MOD_ID)) continue;
+			for (net.minecraft.world.level.block.state.BlockState state : block.getStateDefinition().getPossibleStates()) state.initCache();
+		}
 	}
 }

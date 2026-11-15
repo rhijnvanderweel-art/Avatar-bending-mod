@@ -4647,7 +4647,8 @@ def wl_template() -> Template:
                 dx, dz = at(p0 + slot[0], q0 + slot[1])
                 put(dx, y, dz, AIR)
             dx, dz = at(p0 + 2, q0 + 2)
-            put(dx, WL_L0 + 1, dz, LIB_CHEST)
+            # which of the four it is: the game fills each with its own treasure (LibraryChestBlockEntity)
+            put(dx, WL_L0 + 1, dz, LIB_CHEST, {"id": "avatarbending:library_chest", "Index": list(WL_CHESTS).index((sx, sz))})
             put(dx, WL_L0 + 4, dz, LIB_LAMP)
 
     # ---- 4. the main floor: the cross of walkways, the central hall, parapets with lamps over the wells, pillars and
@@ -5287,7 +5288,13 @@ def wl_template() -> Template:
     # ---- 12. the markers the game reads
     put(*WL_DOOR, ab("library_entrance", facing="south"))
     put(*WL_DOME_DOOR, ab("library_dome_entrance", facing="north"))
-    put(*WL_GUARDIAN, LIB_GUARDIAN)
+    # the guardian's place remembers where the openings and the dome room are, as offsets from it (LibraryBlockEntity)
+    gx, gy, gz = WL_GUARDIAN
+    put(gx, gy, gz, LIB_GUARDIAN, {
+        "id": "avatarbending:library",
+        "DoorDX": WL_DOOR[0] - gx, "DoorDY": WL_DOOR[1] - gy, "DoorDZ": WL_DOOR[2] - gz,
+        "DomeDX": WL_DOME_DOOR[0] - gx, "DomeDY": WL_DOME_DOOR[1] - gy, "DomeDZ": WL_DOME_DOOR[2] - gz,
+        "RoomDX": 0 - gx, "RoomDY": WL_DOME + 1 - gy, "RoomDZ": 0 - gz})
     return t
 
 
@@ -6388,7 +6395,20 @@ BLOCKS = {
     "library_carved": _column("library_carved", "library_sandstone_top"),
     "library_bookshelf": _column("library_bookshelf", "library_dark_wood"),
     **{name: {"parent": "minecraft:block/cross", "textures": {"cross": f"avatarbending:block/{name}"}} for name in WILDS_PLANTS},
+    # decision 128: the guardian's seal, the treasure chest as the structure leaves it, and the invisible markers
+    "library_seal": _cube_all("library_seal"),
+    "library_chest": {"parent": "minecraft:block/block", "textures": {
+        "particle": "avatarbending:block/library_dark_wood", "wood": "avatarbending:block/library_dark_wood",
+        "gold": "avatarbending:block/library_gold"},
+        "elements": [{"from": [1, 0, 1], "to": [15, 14, 15], "faces": {
+            "down": {"uv": [1, 1, 15, 15], "texture": "#wood", "cullface": "down"},
+            "up": {"uv": [1, 1, 15, 15], "texture": "#gold"},
+            "north": {"uv": [1, 2, 15, 16], "texture": "#wood"}, "south": {"uv": [1, 2, 15, 16], "texture": "#wood"},
+            "west": {"uv": [1, 2, 15, 16], "texture": "#wood"}, "east": {"uv": [1, 2, 15, 16], "texture": "#wood"}}}]},
+    **{name: {"textures": {"particle": "avatarbending:block/library_gold"}, "elements": []} for name in (
+        "library_guardian", "koh_lair_center", "library_entrance", "library_dome_entrance")},
 }
+FACING_MARKERS = ("library_entrance", "library_dome_entrance")
 
 
 def _variants(name: str):
@@ -6403,7 +6423,11 @@ def _variants(name: str):
 
 def block_assets():
     for name, model in BLOCKS.items():
-        write_json(ASSETS / f"blockstates/{name}.json", {"variants": {"": _variants(name)}})
+        if name in FACING_MARKERS:
+            write_json(ASSETS / f"blockstates/{name}.json", {"variants": {
+                f"facing={f}": {"model": f"avatarbending:block/{name}"} for f in ("north", "south", "east", "west")}})
+        else:
+            write_json(ASSETS / f"blockstates/{name}.json", {"variants": {"": _variants(name)}})
         write_json(ASSETS / f"models/block/{name}.json", model)
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:block/{name}"}})
     # the plants are flat pictures in the hand
