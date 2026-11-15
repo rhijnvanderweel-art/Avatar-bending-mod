@@ -539,6 +539,15 @@ public final class Vfx {
 	public static final class Quads {
 		private final Batch batch = new Batch();
 		private final float[] q = new float[20];
+		private float ex, ey, ez;
+
+		/** Where the camera is in the pose's space (the origin for world-space drawing, the default). */
+		public Quads eye(float x, float y, float z) {
+			ex = x;
+			ey = y;
+			ez = z;
+			return this;
+		}
 
 		public float[] corners() {
 			return q;
@@ -551,13 +560,13 @@ public final class Vfx {
 
 		/** A camera-facing sprite (eye at the origin: world space relative to the camera). */
 		public void billboard(float x, float y, float z, float hw, float hh, float rot, int color) {
-			if (Vfx.billboard(q, x, y, z, 0f, 0f, 0f, hw, hh, rot, 0f, 0f, 1f, 1f)) add(color);
+			if (Vfx.billboard(q, x, y, z, ex, ey, ez, hw, hh, rot, 0f, 0f, 1f, 1f)) add(color);
 		}
 
 		/** A camera-facing sprite showing one cell of a sheet {@code cols} by {@code rows}. */
 		public void billboard(float x, float y, float z, float hw, float hh, float rot, int frame, int cols, int rows, int color) {
 			float u0 = (frame % cols) / (float) cols, v0 = ((frame / cols) % rows) / (float) rows;
-			if (Vfx.billboard(q, x, y, z, 0f, 0f, 0f, hw, hh, rot, u0, v0, u0 + 1f / cols, v0 + 1f / rows)) add(color);
+			if (Vfx.billboard(q, x, y, z, ex, ey, ez, hw, hh, rot, u0, v0, u0 + 1f / cols, v0 + 1f / rows)) add(color);
 		}
 
 		/** A flat square across a normal. */
@@ -600,6 +609,30 @@ public final class Vfx {
 			batch.quads = 0;
 			collector.order(order).submitCustomGeometry(pose, RenderTypes.eyes(texture), (p, buffer) -> emit(p, buffer, pos, col));
 		}
+	}
+
+	/**
+	 * The turn that points the top of a camera-facing sprite along ({@code tx, ty, tz}), for a sprite seen along
+	 * ({@code fx, fy, fz}) (from the eye to the sprite); see {@link #billboard}.
+	 */
+	public static float towards(float fx, float fy, float fz, float tx, float ty, float tz) {
+		float fl = (float) Math.sqrt(fx * fx + fy * fy + fz * fz);
+		if (fl < 1e-4f) return 0f;
+		fx /= fl;
+		fy /= fl;
+		fz /= fl;
+		float rx = -fz, rz = fx;
+		float rl = (float) Math.sqrt(rx * rx + rz * rz);
+		if (rl < 1e-4f) {
+			rx = 1f;
+			rz = 0f;
+			rl = 1f;
+		}
+		rx /= rl;
+		rz /= rl;
+		float ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+		float tr = tx * rx + tz * rz, tu = tx * ux + ty * uy + tz * uz;
+		return (float) Math.atan2(-tr, tu);
 	}
 
 	/** The average of two ARGB colours. */
