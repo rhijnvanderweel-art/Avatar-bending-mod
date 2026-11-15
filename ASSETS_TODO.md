@@ -301,6 +301,22 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/sky/moon_halo.png` | 64x64 soft round glow without rings, tinted in code (emissive, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png` | 128x128 red glowing cracks over the summoned moon (emissive, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png` | 128x128 full moon disc with seas, craters and rays (Moon Call) |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/crescent.png` | 256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band.png` | 128x128 curtain of flame tiling left to right, orange fire; smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band_blue.png` | 128x128 curtain of flame tiling left to right, blue fire; smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/flame.png` | 512x256 flipbook: 8 frames of a licking flame, orange fire; smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/flame_blue.png` | 512x256 flipbook: 8 frames of a licking flame, blue fire; smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/flare.png` | 128x128 star flare of a flash (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/glow.png` | 128x128 soft round light (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/rim.png` | 256x256 edge of a ball of air, the silhouette of a sphere (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/ring.png` | 256x256 shock ring (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/scorch.png` | 128x128 scorch mark (drawn darkening the ground); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/smoke.png` | 512x256: 8 smoke puffs (white, tinted in code); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/spark.png` | 64x32 spark with a tail, stretched along its flight (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/streak.png` | 256x32 wind streak, head to the right (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/swirl.png` | 256x256 whirl of air (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/wind_band.png` | 256x64 band of wind streaks tiling left to right (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/wisp.png` | 512x256: 8 curls of wind (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png` | 128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
