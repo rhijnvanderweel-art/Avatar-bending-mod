@@ -3007,6 +3007,109 @@ def portrait_hama() -> Image.Image:
     return pt.img
 
 
+# ------------------------------------------------------------------ lost souls (decision 128)
+# People whose spirits wander lost in the Spirit World: ash-pale skin, hollow black eyes with grey shadows under them,
+# faded grey-brown clothes, frayed and patched. Four variants, wide model.
+
+LOST_SOULS = [  # skin, hair, style, cloth, cloth shadow, cloth light, extra
+    ("#a9aba6", "#3a3735", "short", "#6a6358", "#4a443c", "#7e766a", "belt"),
+    ("#b2b1ac", "#77736c", "long", "#5d5a53", "#3f3c37", "#736f66", "shawl"),
+    ("#9fa19d", None, "bald", "#5b5348", "#3b352f", "#6f675b", "patches"),
+    ("#acaeaa", "#262423", "tail", "#625d55", "#45403a", "#7a7366", "scarf"),
+]
+
+
+def lost_soul(n: int) -> Image.Image:
+    """A lost soul (four variants): 0 a man in a faded tunic with a rope belt, 1 a woman with long grey hair in a torn
+    dress under a ragged shawl, 2 an old bald man in a patched robe, 3 a young traveller with a ponytail and a torn
+    scarf."""
+    tone, hair, style, cloth, shadow, light, extra = LOST_SOULS[n]
+    s = Skin(700 + n)
+    pale, hollow, sunk = hexc(tone), hexc("#0a090b"), shade(hexc(tone), -0.28)
+
+    def face(f, x, y):
+        if f != "front":
+            return None
+        if y == 4 and x in (1, 2, 5, 6):
+            return hollow
+        if y == 3 and x in (1, 2, 5, 6):
+            return sunk
+        if y == 5 and x in (1, 2, 5, 6):
+            return shade(pale, -0.16)
+        if y == 6 and x in (3, 4):
+            return shade(pale, -0.32)
+        if y == 7 and x in (2, 5):
+            return shade(pale, -0.1)
+        return None
+
+    head(s, tone, hair, style, "#0a090b", face)
+    rng = random.Random(900 + n)
+    stains = {(rng.randrange(8), rng.randrange(12)) for _ in range(7)}
+
+    def tunic(f, x, y, w, h):
+        if f == "front" and y <= 1 and 2 <= x <= 5:
+            return shade(pale, -0.1) if y == 1 else pale
+        if extra == "belt" and y in (7, 8):
+            return "#8b7d60" if (x + y) % 3 else "#6b5f48"
+        if extra == "patches" and f == "front" and 4 <= x <= 6 and 3 <= y <= 5:
+            return "#7a6a52" if (x + y) % 2 else "#6a5b45"
+        if y >= h - 1 and (x * 5 + n) % 3 == 0:
+            return shadow
+        if (x % 8, y) in stains:
+            return shadow
+        if f in ("right", "back"):
+            return shadow if (x + y) % 5 else shade(hexc(shadow), -0.1)
+        return light if f == "top" else cloth
+
+    body(s, tunic)
+
+    def arm(f, x, y, w, h):
+        if y >= 10 or f == "bottom":
+            return shade(pale, -0.08) if y == 11 or f == "bottom" else pale
+        if y >= 6 + n % 2 * 2:
+            return pale if (x + y + n) % 7 else shade(pale, -0.12)
+        if y == 5 + n % 2 * 2:
+            return shadow
+        return light if f == "top" else cloth
+
+    def leg(f, x, y, w, h):
+        if f == "bottom" or y >= 11:
+            return shade(pale, -0.25)
+        if y >= 10:
+            return pale
+        if 5 <= y <= 6 and f == "front":
+            return light
+        return shadow if f in ("right", "back") else cloth
+
+    limbs(s, arm, leg)
+
+    # the outer layer: a frayed hem on the jacket, the shawl or the scarf, the long hair falling over the shoulders
+    def jacket(f, x, y, w, h):
+        if extra == "shawl" and y <= 4 and f in ("front", "back", "right", "left", "top"):
+            if y == 4 and (x + n) % 2:
+                return None
+            return "#4f4b46" if (x + y) % 3 else "#3c3935"
+        if extra == "scarf" and y <= 2 and f in ("front", "back", "right", "left", "top"):
+            return "#7a5f4c" if (x + y) % 2 else "#5f4a3b"
+        if extra == "scarf" and f == "front" and x == 5 and y <= 7:
+            return "#6a5241" if y < 7 or n % 2 else None
+        if y == h - 1 and (x + n) % 4 == 1:
+            return shadow
+        return None
+
+    s.paint("jacket", jacket, jitter=0.03)
+    if style == "long":
+        def hair_hat(f, x, y, w, h):
+            if f == "back" or (f in ("right", "left") and y <= 7) or f == "top":
+                return hair if (x + y) % 4 else shade(hexc(hair), -0.15)
+            if f == "front" and y <= 1:
+                return hair
+            return None
+
+        s.paint("hat", hair_hat, jitter=0.03)
+    return s.img
+
+
 def generate(tex: Path, register) -> None:
     for name, img in skins().items():
         path = tex / f"entity/npc/{name}.png"
@@ -3030,6 +3133,9 @@ def generate(tex: Path, register) -> None:
                                "and gold royal robes (wide model)")
     story["kyoshi_0"] = (kyoshi(), "Avatar Kyoshi (spirit): ornate green and gold armour, face paint, golden "
                                    "headdress, war fans at the belt (wide model)")
+    for n, who in enumerate(("a man in a faded tunic with a rope belt", "a woman with long grey hair in a ragged shawl",
+                             "an old bald man in a patched robe", "a young traveller with a ponytail and a torn scarf")):
+        story[f"lost_soul_{n}"] = (lost_soul(n), f"Lost soul of the Spirit World, {who}: ash-pale skin, hollow eyes (wide model)")
     for name, (img, desc) in story.items():
         path = tex / f"entity/npc/{name}.png"
         save(img, path)
