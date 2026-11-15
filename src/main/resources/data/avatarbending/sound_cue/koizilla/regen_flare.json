@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "avatar.v_beacon",
+      "volume": 1.0,
+      "pitch": 1.1,
+      "pitch_jitter": 0.03,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_crystal",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "avatar.v_splash",
+      "volume": 0.8,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    }
+  ]
+}

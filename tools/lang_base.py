@@ -826,11 +826,22 @@ for aid, name, desc in [
      "clusters of massive ice crystals burst out there, leaning every way, the ground frosted round them. Whoever one "
      "grows into is hurt badly, thrown and slowed. The ice crumbles after a few seconds. Half a second's cooldown: cast "
      "it again and again."),
+    # decision 128
+    ("koizilla.water_form", "Water Form", "Koizilla. The giant pours itself into a mass of living water with La's blue light "
+     "in it, for travelling: fast on land, faster in water, never hurt by a fall. Scroll to make the water bigger or "
+     "smaller. It squeezes through any gap you fit through lying down. In water it is invisible but for the light; you see "
+     "its outline. Use it again where the sky is open and the giant rises out of the water."),
+    ("koizilla.whirlpool", "Whirlpool", "Koizilla. Only in deep water. The giant stirs the sea and a huge whirlpool opens where "
+     "you look: everything round it is dragged round and in and pulled under at its eye, and whatever is inside is hurt "
+     "again and again, worst at the eye. It never takes you."),
+    ("koizilla.spirit_regeneration", "Spirit Regeneration", "Koizilla. Hold still: the water round you is drawn into La's light "
+     "and the form's spirit fills again, by more the more water there is. Moving breaks it."),
 ]:
     L["ability.avatarbending." + aid] = name
     L["ability.avatarbending." + aid + ".desc"] = desc
 L["key.avatarbending.koizilla"] = "Become the Koizilla"
-for ent, name in [("koizilla", "Koizilla"), ("koi_body", "Koizilla"), ("koi_chunk", "Torn Ground")]:
+for ent, name in [("koizilla", "Koizilla"), ("koi_body", "Koizilla"), ("koi_chunk", "Torn Ground"), ("koi_water", "Koizilla's Water"),
+                  ("whirlpool", "Whirlpool")]:
     L["entity.avatarbending." + ent] = name
 for key, text in [
         ("granted", "La, the ocean spirit, will answer you: press the Koizilla key (B) to become the Koizilla. Sneak three times quickly to end it."),
@@ -838,10 +849,18 @@ for key, text in [
         ("no_element", "Choose an element first."),
         ("not_now", "You cannot become the Koizilla right now."),
         ("not_here", "The ocean spirit cannot take this form here."),
+        ("spent", "La's strength is spent: the Koizilla falls back into the sea."),
+        ("spirit_low", "La's strength runs low. Draw the water in (Spirit Regeneration) or the form will break."),
+        ("water_no_room", "The giant needs the open sky over it to rise."),
+        ("whirlpool_shallow", "A whirlpool needs deep water: the giant must be swimming."),
+        ("whirlpool_no_water", "There is no open water there for a whirlpool."),
+        ("regen_dry", "There is not enough water here to draw in."),
+        ("regen_moved", "Hold still to draw the water in."),
         ("no_room", "The Koizilla needs the open sky above you."),
 ]:
     L["message.avatarbending.koizilla." + key] = text
 L["message.avatarbending.fail.koizilla_only"] = "%s belongs to the Koizilla."
 L["message.avatarbending.fail.koizilla_domain"] = "No tsunami rises inside a Koizilla's domain."
+L["message.avatarbending.fail.koizilla_water"] = "%s needs the giant, not its water form."
 L["command.avatarbending.creative.koizilla.true"] = "%s can now become the Koizilla (the Koizilla key, B)"
 L["command.avatarbending.creative.koizilla.false"] = "%s can no longer become the Koizilla"

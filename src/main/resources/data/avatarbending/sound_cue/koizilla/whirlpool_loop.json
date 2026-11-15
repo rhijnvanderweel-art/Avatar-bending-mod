@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.v_whirl",
+      "volume": 0.9,
+      "pitch": 0.4,
+      "pitch_jitter": 0.04,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_bubbles",
+      "volume": 0.7,
+      "pitch": 0.4,
+      "pitch_jitter": 0.05,
+      "delay": 10
+    },
+    {
+      "sound": "water.v_whirl",
+      "volume": 0.8,
+      "pitch": 0.45,
+      "pitch_jitter": 0.04,
+      "delay": 22
+    }
+  ]
+}

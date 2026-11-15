@@ -108,7 +108,7 @@ public class KoiWaterEntity extends BendingEffectEntity {
 	/** Where the player's feet are, between ticks. */
 	public Vec3 feet(float partialTick) {
 		LivingEntity p = player();
-		if (p == null) return position();
+		if (p == null || phase() == FADING) return position();
 		return new Vec3(Mth.lerp(partialTick, p.xo, p.getX()), Mth.lerp(partialTick, p.yo, p.getY()), Mth.lerp(partialTick, p.zo, p.getZ()));
 	}
 
@@ -123,7 +123,8 @@ public class KoiWaterEntity extends BendingEffectEntity {
 		super.tick();
 		if (isRemoved()) return;
 		LivingEntity p = player();
-		if (p != null) {
+		// fading, the water stays where the giant rose out of it (its player is up in the chest by then)
+		if (p != null && phase() != FADING) {
 			setPos(p.getX(), p.getY(), p.getZ());
 			setYRot(p.yBodyRot);
 		}

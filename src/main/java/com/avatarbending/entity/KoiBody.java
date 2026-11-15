@@ -135,8 +135,7 @@ public class KoiBody extends Mob {
 		width = (float) Math.max(0.6, box.getXsize());
 		depth = (float) Math.max(0.6, box.getZsize());
 		height = (float) Math.max(0.6, box.getYsize());
-		Vec3 c = box.getBottomCenter();
-		setPos(c.x, c.y, c.z);
+		setPos((box.minX + box.maxX) * 0.5, box.minY, (box.minZ + box.maxZ) * 0.5);
 	}
 
 	@Override
