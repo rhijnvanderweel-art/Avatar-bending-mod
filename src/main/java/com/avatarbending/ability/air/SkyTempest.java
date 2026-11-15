@@ -12,6 +12,7 @@ import com.avatarbending.combat.FallGuard;
 import com.avatarbending.combat.Hover;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.AirProjectile;
+import com.avatarbending.net.Fx;
 import com.avatarbending.util.Motion;
 
 /**
@@ -50,6 +51,8 @@ public final class SkyTempest extends ActiveAbility {
 	private void launch() {
 		LivingEntity e = entity();
 		Motion.set(e, new Vec3(0, launchVelocity(cfg().d("riseBlocks")), 0));
+		// decision 128: everyone near sees the vortex that throws the bender into the sky (scale: how high it reaches)
+		Fx.send(level(), "air.tempest_launch", e.position(), new Vec3(0, 1, 0), (float) cfg().d("riseBlocks"), 0xFFFFFF);
 		FallGuard.grant(e, cfg().i("fallImmunityTicks"));
 		phase = Phase.RISING;
 		phaseAge = 0;

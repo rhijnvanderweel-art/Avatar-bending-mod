@@ -579,17 +579,70 @@ public final class Vfx {
 		 * it ({@code u0..u1}) and v along it ({@code v0..v1}).
 		 */
 		public void strip(Vec3 a, Vec3 b, float wa, float wb, float u0, float u1, float v0, float v1, int ca, int cb) {
-			Vec3 d = b.subtract(a);
-			Vec3 mid = a.add(b).scale(0.5);
-			Vec3 side = d.cross(mid);
-			if (side.lengthSqr() < 1e-10) return;
-			side = side.normalize();
+			Vec3 side = across(a, b);
+			if (side == null) return;
 			corner(q, 0, (float) (a.x - side.x * wa), (float) (a.y - side.y * wa), (float) (a.z - side.z * wa), u0, v0);
 			corner(q, 1, (float) (a.x + side.x * wa), (float) (a.y + side.y * wa), (float) (a.z + side.z * wa), u1, v0);
 			corner(q, 2, (float) (b.x + side.x * wb), (float) (b.y + side.y * wb), (float) (b.z + side.z * wb), u1, v1);
 			corner(q, 3, (float) (b.x - side.x * wb), (float) (b.y - side.y * wb), (float) (b.z - side.z * wb), u0, v1);
 			// one colour per quad: the mean of both ends
 			add(ca == cb ? ca : mix(ca, cb));
+		}
+
+		/**
+		 * Like {@link #strip}, but the texture's u runs along the strip ({@code u0} at a, {@code u1} at b) and v across it:
+		 * for streak textures whose length lies left to right.
+		 */
+		public void stripAlong(Vec3 a, Vec3 b, float wa, float wb, float u0, float u1, int ca, int cb) {
+			Vec3 side = across(a, b);
+			if (side == null) return;
+			corner(q, 0, (float) (a.x - side.x * wa), (float) (a.y - side.y * wa), (float) (a.z - side.z * wa), u0, 1f);
+			corner(q, 1, (float) (b.x - side.x * wb), (float) (b.y - side.y * wb), (float) (b.z - side.z * wb), u1, 1f);
+			corner(q, 2, (float) (b.x + side.x * wb), (float) (b.y + side.y * wb), (float) (b.z + side.z * wb), u1, 0f);
+			corner(q, 3, (float) (a.x + side.x * wa), (float) (a.y + side.y * wa), (float) (a.z + side.z * wa), u0, 0f);
+			add(ca == cb ? ca : mix(ca, cb));
+		}
+
+		/** The unit vector across a strip from a to b that keeps it facing the eye, or null when seen end on. */
+		private Vec3 across(Vec3 a, Vec3 b) {
+			Vec3 d = b.subtract(a);
+			Vec3 mid = a.add(b).scale(0.5).add(-ex, -ey, -ez);
+			Vec3 side = d.cross(mid);
+			if (side.lengthSqr() < 1e-10) return null;
+			return side.normalize();
+		}
+
+		/**
+		 * A ribbon along a polyline ({@code pts}), facing the eye, the texture's u running along it from {@code u0}
+		 * ({@code uPerBlock} a block), widths and colours per point.
+		 */
+		public void ribbon(Vec3[] pts, float[] widths, int[] colors, float u0, float uPerBlock) {
+			float u = u0;
+			for (int i = 0; i + 1 < pts.length; i++) {
+				float next = u + (float) pts[i].distanceTo(pts[i + 1]) * uPerBlock;
+				stripAlong(pts[i], pts[i + 1], widths[i], widths[i + 1], u, next, colors[i], colors[i + 1]);
+				u = next;
+			}
+		}
+
+		/**
+		 * A band round a circle: centre {@code c}, the circle's plane spanned by unit {@code a} and {@code b}, radius
+		 * {@code r}, {@code w} wide across the plane (along a x b), the texture tiled {@code repeats} times round it and
+		 * scrolled by {@code scroll}.
+		 */
+		public void band(Vec3 c, Vec3 a, Vec3 b, float r, float w, int segments, float repeats, float scroll, int color) {
+			Vec3 n = a.cross(b).normalize().scale(w * 0.5);
+			for (int i = 0; i < segments; i++) {
+				double t0 = i * Math.PI * 2 / segments, t1 = (i + 1) * Math.PI * 2 / segments;
+				Vec3 p0 = c.add(a.scale(Math.cos(t0) * r)).add(b.scale(Math.sin(t0) * r));
+				Vec3 p1 = c.add(a.scale(Math.cos(t1) * r)).add(b.scale(Math.sin(t1) * r));
+				float u0 = i * repeats / segments + scroll, u1 = (i + 1) * repeats / segments + scroll;
+				corner(q, 0, (float) (p0.x - n.x), (float) (p0.y - n.y), (float) (p0.z - n.z), u0, 1f);
+				corner(q, 1, (float) (p1.x - n.x), (float) (p1.y - n.y), (float) (p1.z - n.z), u1, 1f);
+				corner(q, 2, (float) (p1.x + n.x), (float) (p1.y + n.y), (float) (p1.z + n.z), u1, 0f);
+				corner(q, 3, (float) (p0.x + n.x), (float) (p0.y + n.y), (float) (p0.z + n.z), u0, 0f);
+				add(color);
+			}
 		}
 
 		/** A quad from four corners given outright (u, v per corner as in {@link #corners()}). */
