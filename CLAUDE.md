@@ -29,12 +29,26 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 - Eight terrain-fitting structures: the Fire Temple (and its Roku variant), the Northern Water Tribe, Hama's village,
   Iroh's tea camp, the air temple with the sanctuary of the Avatars, Kyoshi Island and the Fire Nation wreck.
 - Meditation and a Spirit World (its own blocks, floating islets) with Tui and La.
-- The Koizilla (round 18): a 100-block giant of water a player becomes with La (`ability/koizilla/`), its own four moves.
-- 27 achievements.
+- The Koizilla (round 18): a 100-block giant of water a player becomes with La (`ability/koizilla/`), its own seven
+  moves (round 20 added the water form, the whirlpool and Spirit Regeneration) and a spirit bar.
+- The spirit wilds (round 20): a second spirit world under the overworld's bedrock (`spirit/SpiritWilds`), with the
+  Fog of Lost Souls (insanity), wild spirits, Wan Shi Tong's library (`spirit/library/`) and Koh's lair
+  (`spirit/koh/`).
+- 51 achievements.
 
-All 12 planned phases and nineteen request rounds after them are finished.
+All 12 planned phases and twenty request rounds after them are finished.
 
-**Current state**: requests round 19 (decision 127) is done (NOTES.md §4.29): **the Koizilla remodelled after the
+**Current state**: requests round 20 (decision 128) is done (NOTES.md §4.30, PROGRESS.md "Requests round 20"):
+**the spirit wilds** (fall through the bedrock; three biomes, 26 blocks, wild spirits; the Fog of Lost Souls with its
+insanity meter and the Potion of Peaceful; Wan Shi Tong's library with marked treasure that never leaves, his seal and
+the ride home; Koh with his emotion rules, keys, jumpscares, face theft, questions, the secret of Tui and La (now
+needed to reach them) and a three-faced boss fight), the Koizilla's water form, whirlpool, regeneration and spirit
+bar, Fire Jet (instead of Crescent Kick), fire and air redrawn with soft sprites (`client/render/Vfx`), a rebuilt
+beam clash, more bending damage against mobs, 24 achievements, and two 26.3 traps fixed (block state caches and the
+heightmap tag, see the API facts). The CI's artifact storage is full: the jar now comes as a **draft release**
+(a commit with `[release]` in its message; see Building). Nothing of round 20 has been seen or heard by the owner
+yet; the shots job took the first in-game pictures of the spirit wilds.
+Round 19 (decision 127, NOTES.md §4.29): **the Koizilla remodelled after the
 owner's three pictures**. The owner had played round 18: the giant looked weird and the sky and the sea showed
 through it. Now:
 - the model is signed-distance primitives meshed by marching cubes, decimated with pyfqmr, unwrapped with xatlas and
@@ -62,7 +76,7 @@ Round 17 (decision 125, NOTES.md §4.27): Fire Daggers as Blender blades of livi
 real phoenix and its blast wave; beam clashes redrawn; Ocean's Wrath 2400 wide; **the config follows changed
 defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). A hotfix after it
 (`58eccd3`) let the tsunami packet carry 129 columns (it allowed 64 and disconnected every client).
-**Rounds 17 to 19 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
+**Rounds 17 to 20 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
 round 16 of `claude/avatar-bending-mod`. They have not been brought into `claude/avatar-bending-mod`: ask the owner,
 or fast-forward it if they say so, before building on the older branch.
 **Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
@@ -101,7 +115,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **128**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **129**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -178,8 +192,12 @@ builds run on **GitHub Actions**:
   base64 (artifacts cannot be downloaded here): `get_job_logs` (it returns only the last 5,000 lines, saved to a file),
   `tools/ci/unfold_log.py`, then `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
   Change what is shown in `KoizillaShots` (a view distance under 8 puts the giant in fog).
-- **Download link** for the owner: `actions_list` with method `list_workflow_run_artifacts` (run id) gives the
-  artifact id. The link is `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts/<artifact id>`.
+- **Download link** for the owner: the account's artifact storage is full (uploads no longer fail the build, but
+  they may not exist). Put `[release]` in the round's last commit message: the build job then makes a **draft
+  release** with the jar (`gh release create --draft`); its page is
+  `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases` (drafts are visible to the owner only). When an
+  artifact does exist: `actions_list` with method `list_workflow_run_artifacts` (run id) gives its id, and the link is
+  `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts/<artifact id>`.
 
 ## Checking the real 26.3 API (the inspect workflow)
 
@@ -254,6 +272,16 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   `tryStart` refuses even free abilities.
 - `new ClipContext(from, to, block, fluid, entity)` throws a message-less NullPointerException when the entity is
   null (decision 126): always pass one. `Entity.invulnerableTime` is private.
+- Blocks (decision 128): 26.3 builds block state caches (solidity among others) only for vanilla's blocks, so
+  `ModBlocks.init` calls `initCache()` on every state of the mod's blocks. `BlockState.blocksMotion()` is gone; the
+  `MOTION_BLOCKING` and `OCEAN_FLOOR` heightmaps read the tag `minecraft:blocks_motion_in_heightmap`: every solid
+  block of the mod must be in it (`gen_structures.py`, `MOTION_BLOCKING`), or the ground reads as what lies under it
+  and structures are placed there.
+- Brewing is data (decision 128): `data/<ns>/recipe/brewing/<container>_<input>_<reagent>.json` (`tools/gen_brewing.py`).
+- Dimensions (decision 128): a noise router has `chunk_surface_level` and `final_density` (a constant 0 for the
+  first is fine); noise JSON is `{"base_amplitude", "base_octave", "octave_count"}`; the y gradient is
+  `{"type": "minecraft:gradient", "axis": "y", "from_coordinate", "from_value", "to_coordinate", "to_value"}`.
+- An entity's `tickCount` starts again on each client that sees it: time a synced animation by game time.
 - The CI log only shows log lines matching ERROR/WARN/Exception: a crash's stack frames are not in it. A
   NullPointerException without a message is an `Objects.requireNonNull` or a switch on null inside Minecraft.
 
