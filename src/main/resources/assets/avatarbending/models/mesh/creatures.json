@@ -48,6 +48,15 @@
    "scale": 1.0,
    "texture": "avatarbending:textures/entity/mask_watcher/mask_watcher.png"
   },
+  "stone_crab": {
+   "meshes": [
+    "stone_crab_walk",
+    "stone_crab_attack"
+   ],
+   "notes": "The glow map holds the crystals and the eyes.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/stone_crab/stone_crab.png"
+  },
   "wan_shi_tong": {
    "height_blocks": 5.0,
    "meshes": [
@@ -222,6 +231,31 @@
    "ticksPerFrame": 2.0,
    "triangles": 2924,
    "vertices": 2569
+  },
+  "stone_crab_attack": {
+   "events": {
+    "hit": 5
+   },
+   "frames": 10,
+   "glow": "avatarbending:textures/entity/stone_crab/stone_crab_glow.png",
+   "loop": false,
+   "notes": "Raises both claws (1-3) and slams them down in front on frame 5.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/stone_crab/stone_crab.png",
+   "ticksPerFrame": 1.0,
+   "triangles": 4652,
+   "vertices": 3456
+  },
+  "stone_crab_walk": {
+   "frames": 16,
+   "glow": "avatarbending:textures/entity/stone_crab/stone_crab_glow.png",
+   "loop": true,
+   "notes": "Alternating tripods; a stride is about 0.6 blocks per loop.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/stone_crab/stone_crab.png",
+   "ticksPerFrame": 1.0,
+   "triangles": 4652,
+   "vertices": 3456
   },
   "wan_shi_tong_fly": {
    "events": {
