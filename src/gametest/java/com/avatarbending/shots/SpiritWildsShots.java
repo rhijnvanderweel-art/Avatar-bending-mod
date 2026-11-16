@@ -55,7 +55,11 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			new Subject("ink_serpent", 6, 0f),
 			new Subject("mask_watcher", 5, 0f),
 			new Subject("stone_crab", 5, 10f),
-			new Subject("lost_soul", 4, 5f));
+			new Subject("lost_soul", 4, 5f),
+			// decision 129
+			new Subject("bog_lurker", 5, -4f),
+			new Subject("root_warden", 7, -8f),
+			new Subject("petal_swarm", 4, 0f));
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -96,6 +100,36 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			look(context, CameraType.THIRD_PERSON_BACK, 25f, 90f);
 			context.waitTicks(10);
 			shot(context, "w02b-land-third");
+
+			// decision 129: the new lands (and the Fog of Lost Souls), each found by its biome and seen on arrival
+			int t = 0;
+			for (String land : List.of("lantern_marsh", "elder_grove", "petal_drifts", "fog_of_lost_souls")) {
+				boolean found = server.computeOnServer(s -> {
+					ServerLevel wilds = s.getLevel(SpiritWilds.LEVEL);
+					BlockPos b = findLand(wilds, land, start);
+					if (b == null) {
+						AvatarBending.LOGGER.info("Shots: no {} within 6400 blocks", land);
+						return false;
+					}
+					wilds.getChunk(b.getX() >> 4, b.getZ() >> 4);
+					int y = wilds.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, b.getX(), b.getZ());
+					AvatarBending.LOGGER.info("Shots: {} at {} (ground {})", land, b.toShortString(), y);
+					player(s).teleport(new TeleportTransition(wilds, new Vec3(b.getX() + 0.5, y + 1.5, b.getZ() + 0.5), Vec3.ZERO, 0f, 0f,
+							TeleportTransition.DO_NOTHING));
+					return true;
+				});
+				if (!found) continue;
+				context.waitTicks(120);
+				look(context, CameraType.THIRD_PERSON_BACK, 18f, 0f);
+				context.waitTicks(10);
+				shot(context, String.format("b%02d-%s", t++, land));
+				look(context, CameraType.FIRST_PERSON, 6f, 120f);
+				context.waitTicks(10);
+				shot(context, String.format("b%02d-%s-look", t++, land));
+			}
+			server.runOnServer(s -> player(s).teleport(new TeleportTransition(s.getLevel(SpiritWilds.LEVEL), Vec3.atBottomCenterOf(start).add(0, 0.1, 0),
+					Vec3.ZERO, 0f, 0f, TeleportTransition.DO_NOTHING)));
+			context.waitTicks(60);
 
 			int n = 3;
 			for (Subject s : SUBJECTS) {
@@ -330,5 +364,26 @@ public class SpiritWildsShots implements FabricClientGameTest {
 	private static void shot(ClientGameTestContext context, String name) {
 		context.takeScreenshot(TestScreenshotOptions.of(name).withSize(WIDTH, HEIGHT).disableCounterPrefix());
 		AvatarBending.LOGGER.info("Shots: {}", name);
+	}
+
+	/**
+	 * The nearest place of the wilds' biome {@code land} to {@code from}, searched in rings 48 blocks apart out to 6400
+	 * blocks (the level's own biome lookup, which reads the generator where nothing is loaded), deep enough inside it that
+	 * the next ring point outwards is that land too; null if there is none.
+	 */
+	private static BlockPos findLand(ServerLevel wilds, String land, BlockPos from) {
+		var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, AvatarBending.id(land));
+		for (int r = 0; r <= 6400; r += 48) {
+			int steps = Math.max(1, (int) (r * 2 * Math.PI / 48));
+			for (int k = 0; k < steps; k++) {
+				double a = k * Math.PI * 2 / steps;
+				int x = from.getX() + (int) (Math.cos(a) * r), z = from.getZ() + (int) (Math.sin(a) * r);
+				int x2 = from.getX() + (int) (Math.cos(a) * (r + 48)), z2 = from.getZ() + (int) (Math.sin(a) * (r + 48));
+				if (wilds.getBiome(new BlockPos(x, -330, z)).is(key) && wilds.getBiome(new BlockPos(x2, -330, z2)).is(key)) {
+					return new BlockPos(x2, -330, z2);
+				}
+			}
+		}
+		return null;
 	}
 }

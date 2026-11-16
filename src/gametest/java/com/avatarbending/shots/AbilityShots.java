@@ -53,7 +53,19 @@ public class AbilityShots implements FabricClientGameTest {
 			new Shot("air.twister", Element.AIR, CameraType.THIRD_PERSON_BACK, 5f, 12, 30),
 			new Shot("air.wind_sphere", Element.AIR, CameraType.THIRD_PERSON_FRONT, 5f, 10, 24),
 			new Shot("air.sky_tempest", Element.AIR, CameraType.THIRD_PERSON_BACK, 20f, 16, 40),
-			new Shot("air.staff_slash", Element.AIR, CameraType.THIRD_PERSON_BACK, 5f, 6, 12));
+			new Shot("air.staff_slash", Element.AIR, CameraType.THIRD_PERSON_BACK, 5f, 6, 12),
+			// decision 129: fire and beams in first person, water and earth with their soft sprites
+			new Shot("fire.flame_stream", Element.FIRE, CameraType.FIRST_PERSON, 5f, 10, 24),
+			new Shot("fire.inferno_blast", Element.FIRE, CameraType.FIRST_PERSON, 5f, 12, 30),
+			new Shot("water.water_whip", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 8, 16),
+			new Shot("water.crashing_wave", Element.WATER, CameraType.THIRD_PERSON_BACK, 10f, 14, 30),
+			new Shot("water.water_cannon", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 14, 34),
+			new Shot("water.water_cannon", Element.WATER, CameraType.FIRST_PERSON, 5f, 14, 34),
+			new Shot("water.frost_barrage", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 10, 22),
+			new Shot("earth.boulder_throw", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24),
+			new Shot("earth.earth_wave", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 12, 30),
+			new Shot("earth.sky_crash", Element.EARTH, CameraType.THIRD_PERSON_BACK, 15f, 20, 40),
+			new Shot("earth.dust_veil", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24));
 
 	@Override
 	public void runTest(ClientGameTestContext context) {

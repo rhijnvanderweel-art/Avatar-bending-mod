@@ -111,18 +111,68 @@ public class KoizillaShots implements FabricClientGameTest {
 			context.waitTicks(10);
 			shot(context, "12-domain-front");
 
-			// decision 128: the water form (slot 5), poured out of the giant, by day
+			// decision 128: the water form (slot 5), poured out of the giant, by day; decision 129: the giant turns to water
+			// and slumps into a pool its own size, which draws in slowly to the size the player steers
 			server.runCommand("time set 6000");
 			context.waitTicks(60);
-			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 4);
-			context.waitTicks(BendingConfig.get().i("abilities.koizilla.water_form.formTicks") / 2);
 			view(context, CameraType.THIRD_PERSON_BACK, 25f);
-			shot(context, "13-water-form-pouring");
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 4);
+			context.waitTicks(BendingConfig.get().i("koizilla.revertTicks") / 2);
+			shot(context, "13-water-form-melting");
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.water_form.formTicks") / 2);
+			shot(context, "13b-water-form-pool");
 			context.waitTicks(BendingConfig.get().i("abilities.koizilla.water_form.formTicks") / 2 + 20);
 			shot(context, "14-water-form-behind");
 			view(context, CameraType.THIRD_PERSON_FRONT, 15f);
 			context.waitTicks(10);
 			shot(context, "15-water-form-front");
+
+			// decision 129: back to the giant: the water swells into a tower, the giant's shape forms in it, the giant stands
+			view(context, CameraType.THIRD_PERSON_BACK, 20f);
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 4);
+			int regrow = BendingConfig.get().i("abilities.koizilla.water_form.regrowTicks");
+			context.waitTicks(regrow * 3 / 10);
+			shot(context, "16-regrow-tower");
+			context.waitTicks(regrow * 4 / 10);
+			shot(context, "17-regrow-giant-forming");
+			context.waitTicks(regrow * 3 / 10 + 8);
+			shot(context, "18-risen-wet");
+			context.waitTicks(30);
+
+			// decision 129: a sea poured out in front of the giant, a whirlpool opened on it (the sea is not drawn inside the
+			// funnel) and Spirit Regeneration drawing the water up
+			int[] sea = server.computeOnServer(s -> {
+				ServerPlayer p = player(s);
+				p.setYRot(0f);
+				int x = p.getBlockX(), y = p.getBlockY(), z = p.getBlockZ();
+				return new int[] {x, y, z};
+			});
+			int sx = sea[0], sy = sea[1], sz = sea[2];
+			// (it starts close enough to the giant's foot for Spirit Regeneration to find it)
+			server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:water", sx - 30, sy - 8, sz + 14, sx + 30, sy - 1, sz + 74));
+			server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:air", sx - 30, sy, sz + 14, sx + 30, sy + 12, sz + 74));
+			context.waitTicks(40);
+			server.runOnServer(s -> {
+				ServerPlayer p = player(s);
+				com.avatarbending.entity.WhirlpoolEntity pool = com.avatarbending.registry.ModEntities.WHIRLPOOL.create(p.level(),
+						net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+				if (pool == null) return;
+				pool.init(new com.avatarbending.bender.PlayerBender(p), com.avatarbending.ability.Abilities.KOI_WHIRLPOOL, true);
+				pool.setPos(sx + 0.5, sy - 0.1, sz + 48.5);
+				pool.setup(24f, 12f, 600);
+				p.level().addFreshEntity(pool);
+			});
+			view(context, CameraType.THIRD_PERSON_BACK, 30f);
+			context.waitTicks(60);
+			shot(context, "19-whirlpool-behind");
+			view(context, CameraType.THIRD_PERSON_BACK, 55f);
+			context.waitTicks(10);
+			shot(context, "20-whirlpool-above");
+			view(context, CameraType.THIRD_PERSON_BACK, 20f);
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 6);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") * 2 / 3);
+			shot(context, "21-regeneration");
+			context.waitTicks(30);
 		}
 	}
 

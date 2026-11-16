@@ -375,7 +375,8 @@ public class Koh extends PathfinderMob {
 		bar = new ServerBossEvent(getUUID(), Component.translatable("entity.avatarbending.koh.boss"), BossEvent.BossBarColor.PURPLE,
 				BossEvent.BossBarOverlay.NOTCHED_10);
 		bar.setDarkenScreen(true);
-		bar.setPlayBossMusic(true);
+		// decision 129: no music in his lair, not even for his fight (the owner wants it silent and frightening)
+		bar.setPlayBossMusic(false);
 		faceTimer = 0;
 		nextMoveAt = level.getGameTime() + 60;
 		nextDropAt = level.getGameTime() + c.i("dropEvery");
