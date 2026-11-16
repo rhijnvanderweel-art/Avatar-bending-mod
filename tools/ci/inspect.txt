@@ -1,3 +1,2 @@
-src net.minecraft.world.level.levelgen.Heightmap
-javap net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase
-javapg net.minecraft.world.level.block.state.BlockBehaviour$Properties forceSolid|noCollision|isViewBlocking|dynamicShape|replaceable
+javapg net.minecraft.client.Options hideGui|hideHud|guiHidden
+fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions
