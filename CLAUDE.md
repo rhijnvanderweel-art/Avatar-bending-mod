@@ -47,7 +47,8 @@ bar, Fire Jet (instead of Crescent Kick), fire and air redrawn with soft sprites
 beam clash, more bending damage against mobs, 24 achievements, and two 26.3 traps fixed (block state caches and the
 heightmap tag, see the API facts). The CI's artifact storage is full: the jar now comes as a **draft release**
 (a commit with `[release]` in its message; see Building). Nothing of round 20 has been seen or heard by the owner
-yet; the shots job took the first in-game pictures of the spirit wilds.
+yet; the shots job took the first in-game pictures of the spirit wilds (they found wild spirits that could not be made
+at all, fixed: see the API facts).
 Round 19 (decision 127, NOTES.md §4.29): **the Koizilla remodelled after the
 owner's three pictures**. The owner had played round 18: the giant looked weird and the sky and the sea showed
 through it. Now:
@@ -282,6 +283,9 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   first is fine); noise JSON is `{"base_amplitude", "base_octave", "octave_count"}`; the y gradient is
   `{"type": "minecraft:gradient", "axis": "y", "from_coordinate", "from_value", "to_coordinate", "to_value"}`.
 - An entity's `tickCount` starts again on each client that sees it: time a synced animation by game time.
+- `Mob`'s constructor calls `registerGoals()` before a subclass's constructor body runs: a field set there is still
+  null in `registerGoals` (every wild spirit failed to be made this way, round 20). Add field-dependent goals in the
+  constructor.
 - The CI log only shows log lines matching ERROR/WARN/Exception: a crash's stack frames are not in it. A
   NullPointerException without a message is an `Objects.requireNonNull` or a switch on null inside Minecraft.
 

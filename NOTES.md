@@ -1142,6 +1142,9 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   void is cancelled in `allowDamage`. The terrain's height is `final_density`'s gradient (0 at y -330) plus hills,
   valleys and dunes; `chunk_surface_level` 0 is fine (the filler always covers the whole height). Spirits:
   `npc/Spirit` + `SpiritSpawner` (weights per biome), `client/render/SpiritRenderer` (animation start in game time).
+  Trap: `Mob`'s constructor calls `registerGoals()` before a subclass's constructor has set its fields, so the
+  kind-dependent goal is added in `Spirit`'s constructor (reading `kind` in `registerGoals` failed every spirit). The
+  world test (`wildSpirits`) makes every kind.
 - **The Fog of Lost Souls** (`spirit/Insanity`, `LostSoulSpawner`, `npc/LostSoul`, `effect/PeaceOfMindEffect`,
   `registry/ModPotions`, `spirit/PeacefulLoot`; client `client/fog/InsanityClient`): the meter is the stat
   `fog.insanity` (thousandths); food relief comes through `LivingEntityMixin.completeUsingItem`. Brewing is data:
