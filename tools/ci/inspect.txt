@@ -1,5 +1,19 @@
-lsres data/minecraft/tags/block/blocks_motion
-res data/minecraft/tags/block/blocks_motion_in_heightmap_no_leaves.json
-javapg net.minecraft.world.entity.Entity noPhysics|NoGravity|setOnGround|horizontalCollision|verticalCollision|isInWall
-javapg net.minecraft.world.entity.LivingEntity onClimbable|yBodyRot|yHeadRot
-javapg net.minecraft.world.level.biome.BiomeSource getNoiseBiome|findBiomeHorizontal
+javap net.minecraft.world.level.levelgen.structure.Structure$GenerationContext
+javapg net.minecraft.world.level.levelgen.structure.Structure (isValidBiome|generate|findValidGenerationPoint|onTopOfChunkCenter)
+src net.minecraft.world.level.levelgen.structure.Structure
+javapg net.minecraft.world.level.levelgen.feature.Feature (place|<init>|static final .*(LAKE|TREE|SIMPLE_BLOCK|DISK|BLOCK_COLUMN|RANDOM_PATCH|VEGETATION_PATCH))
+javap net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
+javap net.minecraft.world.level.levelgen.NoiseRouter
+javapg net.minecraft.world.level.levelgen.NoiseGeneratorSettings (aquifer|ore|Codec|record|public)
+javapg net.minecraft.core.particles.ParticleTypes (CHERRY|LEAVES|PETAL|SPORE|FIREFLY|PALE|GLOW|DRIP|BUBBLE|SPLASH|FALLING|WHITE_ASH)
+javapg net.minecraft.world.level.biome.Climate$Sampler (sample|record|public)
+javapg net.minecraft.world.level.biome.BiomeSource (getNoiseBiome|findBiome)
+grep (class|record) .*LakeFeature
+res data/minecraft/worldgen/configured_feature/flower_cherry.json
+res data/minecraft/worldgen/configured_feature/patch_firefly_bush.json
+res data/minecraft/worldgen/configured_feature/cherry.json
+res data/minecraft/worldgen/placed_feature/patch_firefly_bush_near_water_swamp.json
+lsres data/minecraft/worldgen/configured_feature/.*(lake|pond|lily|leaf_litter|petal|firefly|moss|vines|spore|pale).*
+javapg net.minecraft.world.level.block.Blocks (PINK_PETALS|WILDFLOWERS|LEAF_LITTER|FIREFLY_BUSH|PALE_HANGING_MOSS|LILY_PAD|SPORE_BLOSSOM|GLOW_LICHEN|CAVE_VINES)
+res data/minecraft/worldgen/biome/cherry_grove.json
+res data/minecraft/worldgen/biome/swamp.json
