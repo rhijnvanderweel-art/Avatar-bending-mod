@@ -158,6 +158,7 @@ public final class KoizillaVisuals {
 		bursts(pose, collector, now, cam);
 		walls(pose, collector, now, cam, level);
 		aim(pose, collector, now, cam, level);
+		KoizillaRegenVisuals.render(pose, collector, now, cam);
 	}
 
 	/**

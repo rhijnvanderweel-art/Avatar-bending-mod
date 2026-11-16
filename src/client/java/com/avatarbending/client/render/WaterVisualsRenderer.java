@@ -138,12 +138,16 @@ public final class WaterVisualsRenderer {
 		float t = e.tickCount + pt;
 		Vec3 eye = e.getEyePosition(pt);
 		Vec3 dir = e.getViewVector(pt);
-		Vec3 hands = eye.add(dir.scale(self ? 0.9 : 0.7)).add(0, -0.3, 0);
+		// decision 129: in first person the water gathers low in the view, between the hands, and the jet is drawn from a
+		// little way out (it filled the middle of the view from right under the eye before)
+		double yaw = Math.toRadians(e.getViewYRot(pt));
+		Vec3 up = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw)).cross(dir);
+		Vec3 hands = self ? eye.add(dir.scale(1.0)).add(up.scale(-0.5)) : eye.add(dir.scale(0.7)).add(0, -0.3, 0);
 		EntityRenderState st = state(t);
 		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());
 		if (k < 200) {
 			float charge = Math.max(0, k - 1) / 100f;
-			float size = (0.62f - 0.3f * charge) * (moon ? 1.5f : 1f);
+			float size = (0.62f - 0.3f * charge) * (moon ? 1.5f : 1f) * (self ? 0.65f : 1f);
 			Vec3 at = hands.subtract(cam);
 			pose.pushPose();
 			pose.translate(at.x, at.y, at.z);
@@ -159,6 +163,11 @@ public final class WaterVisualsRenderer {
 		double length = (k - 200) / 2.0;
 		float radius = cfg.f("radius");
 		Vec3 from = hands;
+		if (self && length > 1.4) {
+			// its own bender sees it leave the hands and widen as it goes, not a pipe round their eye
+			from = hands.add(dir.scale(1.2));
+			length -= 1.2;
+		}
 		float yaw = (float) Math.toDegrees(Math.atan2(dir.x, dir.z));
 		float pitch = (float) Math.toDegrees(-Math.asin(Mth.clamp(dir.y, -1, 1)));
 		Vec3 rel = from.subtract(cam);

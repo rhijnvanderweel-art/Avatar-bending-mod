@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
@@ -335,6 +336,12 @@ public final class Vfx {
 			float y = (float) (s.oy + (s.y - s.oy) * pt - cam.y);
 			float z = (float) (s.oz + (s.z - s.oz) * pt - cam.z);
 			float size = s.size * (1f + (s.grow - 1f) * easeOut(f));
+			// decision 129: a sprite right at the camera filled the whole view (a bender's own flames in first person, which
+			// the owner found weird): it fades out as it comes within about its own size of the eye
+			float near = Mth.sqrt(x * x + y * y + z * z);
+			float keep = Mth.clamp((near - 0.3f) / (0.7f + size * 1.2f), 0f, 1f);
+			a *= keep * keep * (3f - 2f * keep);
+			if (a <= 0.004f) continue;
 			int rgb = lerpRgb(s.rgb0, s.rgb1, f);
 			int color = s.kind.light ? light(rgb, a) : ((int) (Math.min(1f, a) * 255) << 24 | (rgb & 0xFFFFFF));
 			if (color >>> 24 == 0) continue;

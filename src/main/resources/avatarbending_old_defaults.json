@@ -206,11 +206,17 @@
  "abilities.koizilla.ice_spikes.count": [
   6
  ],
+ "abilities.koizilla.water_form.formTicks": [
+  30
+ ],
  "abilities.koizilla.water_form.maxHeight": [
   28.0
  ],
  "abilities.koizilla.water_form.minHeight": [
   3.0
+ ],
+ "abilities.koizilla.water_form.regrowTicks": [
+  50
  ],
  "abilities.lightning.sky_splitter.cooldown": [
   900
@@ -386,6 +392,9 @@
   12.0,
   18.0,
   46.0
+ ],
+ "koizilla.revertTicks": [
+  24
  ],
  "koizilla.walkSpeed": [
   0.55

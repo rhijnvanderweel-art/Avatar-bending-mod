@@ -125,23 +125,30 @@ public final class FireVisualsRenderer {
 		Vec3 dir = e.getViewVector(pt);
 		double yaw = Math.toRadians(e.getViewYRot(pt));
 		Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
+		// the view's own up (decision 129: in first person the fists sit low in the corners of the view whichever way it
+		// looks; world up put them in the middle of it looking down)
+		Vec3 up = right.cross(dir);
 		Vfx.Quads band = new Vfx.Quads();
 		Vfx.Quads light = new Vfx.Quads();
 		double rootLen = Math.min(range * 0.45, 1.6 + 0.9 * weight);
 		float flow = age * 0.21f;
+		// in first person the fire roots are slimmer, so the view along the stream stays open
+		float thin = self ? 0.6f : 1f;
 		for (int side = -1; side <= 1; side += 2) {
-			Vec3 fist = eye.add(dir.scale(self ? 0.75 : 0.5)).add(right.scale(0.3 * side)).add(0, -0.35, 0).subtract(cam);
-			Vec3 to = fist.add(dir.scale(rootLen)).add(right.scale(-0.3 * side * 0.8));
+			Vec3 fist = self ? eye.add(dir.scale(0.95)).add(right.scale(0.4 * side)).add(up.scale(-0.42)).subtract(cam)
+					: eye.add(dir.scale(0.5)).add(right.scale(0.3 * side)).add(0, -0.35, 0).subtract(cam);
+			Vec3 to = fist.add(dir.scale(rootLen)).add(right.scale(-0.3 * side * 0.8)).add(self ? up.scale(0.3) : Vec3.ZERO);
 			int steps = 4;
 			for (int i = 0; i < steps; i++) {
 				float f0 = i / (float) steps, f1 = (i + 1) / (float) steps;
 				Vec3 a = fist.add(to.subtract(fist).scale(f0)), b = fist.add(to.subtract(fist).scale(f1));
-				float w0 = (0.1f + 0.28f * f0) * weight, w1 = (0.1f + 0.28f * f1) * weight;
+				float w0 = (0.1f + 0.28f * f0) * weight * thin, w1 = (0.1f + 0.28f * f1) * weight * thin;
 				int ca = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f0)), cb = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f1));
 				// v along the jet, scrolling out: the curtain's tongues lick forward
 				band.strip(a, b, w0, w1, 0f, 1f, 1f - f0 * 0.9f + flow, 1f - f1 * 0.9f + flow, ca, cb);
 			}
-			light.billboard((float) fist.x, (float) fist.y, (float) fist.z, 0.32f * weight, 0.32f * weight, 0f, Vfx.light(hot(blue), self ? 0.55f : 0.9f));
+			float glowSize = (self ? 0.2f : 0.32f) * weight;
+			light.billboard((float) fist.x, (float) fist.y, (float) fist.z, glowSize, glowSize, 0f, Vfx.light(hot(blue), self ? 0.45f : 0.9f));
 		}
 		// light down the cone, wider as it goes
 		int n = 6;

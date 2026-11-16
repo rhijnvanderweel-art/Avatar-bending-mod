@@ -49,6 +49,8 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 	private static final EntityDataAccessor<Float> HEIGHT = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Integer> BORN = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ENDING = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.INT);
+	/** Decision 129: when it stood up out of its water form (game time), for the water clearing off it; 0: it did not. */
+	private static final EntityDataAccessor<Integer> RISEN = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ACTION_START = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ARM = SynchedEntityData.defineId(KoizillaEntity.class, EntityDataSerializers.INT);
@@ -107,6 +109,7 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 		builder.define(HEIGHT, 100f);
 		builder.define(BORN, 0);
 		builder.define(ENDING, 0);
+		builder.define(RISEN, 0);
 		builder.define(ACTION, IDLE);
 		builder.define(ACTION_START, 0);
 		builder.define(ARM, RIGHT);
@@ -123,6 +126,35 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 
 	private int now() {
 		return (int) level().getGameTime();
+	}
+
+	/**
+	 * Server: a body {@code height} blocks tall that stands at its full height at once, made out of its water form
+	 * (decision 129: the water has already taken the giant's shape; on clients the water clears off it).
+	 */
+	public void setupRisen(float height) {
+		this.entityData.set(HEIGHT, height);
+		this.entityData.set(BORN, now() - 100000);
+		this.entityData.set(RISEN, Math.max(1, now()));
+	}
+
+	/** Ticks since it stood up out of its water form, or -1. */
+	public float risenAge(float partialTick) {
+		int r = this.entityData.get(RISEN);
+		return r == 0 ? -1f : now() - r + partialTick;
+	}
+
+	/** 0..1: how far it has melted into water as it ends (decision 129: it slumps into water, it no longer shrinks). */
+	public float melt(float partialTick) {
+		int ending = this.entityData.get(ENDING);
+		if (ending == 0) return 0f;
+		return Mth.clamp((now() - ending + partialTick) / Math.max(1f, BendingConfig.get().f(CFG + ".revertTicks")), 0f, 1f);
+	}
+
+	/** Its rising (0..1) without the shrinking of an ending (the renderer melts it into water instead). */
+	public float risen(float partialTick) {
+		float t = Mth.clamp((now() - this.entityData.get(BORN) + partialTick) / Math.max(1f, BendingConfig.get().f(CFG + ".growTicks")), 0f, 1f);
+		return 1f - (1f - t) * (1f - t) * (1f - t);
 	}
 
 	/** Server: the body stands at its full height at once (a transformation without its rising, as the CI test makes). */

@@ -111,12 +111,14 @@ final class WorldTest {
 					problems.add("wild spirits: a " + kind + " did not start hidden");
 				}
 				if (kind == com.avatarbending.npc.Spirit.Kind.SWARM) {
-					var box = spirit.getBoundingBox().inflate(4);
+					// the test's chunk is loaded but its entities are not looked up, so the split is read off the struck
+					// swarm itself: once split (its twin made and added), it is one generation on with half its health left
+					float before = spirit.getHealth();
 					spirit.hurtServer(wilds, wilds.damageSources().generic(), 4f);
-					var swarms = wilds.getEntitiesOfClass(com.avatarbending.npc.Spirit.class, box, e -> e.kind() == com.avatarbending.npc.Spirit.Kind.SWARM);
-					if (swarms.size() != 2) problems.add("wild spirits: a struck petal swarm made " + swarms.size() + " swarms, not 2");
-					for (var other : swarms) {
-						if (other != spirit) other.discard();
+					float expect = (before - 4f) * 0.5f;
+					if (spirit.generation() != 1 || Math.abs(spirit.getHealth() - expect) > 0.6f) {
+						problems.add("wild spirits: a struck petal swarm did not split (generation " + spirit.generation() + ", health "
+								+ spirit.getHealth() + ", expected " + expect + ")");
 					}
 				}
 				spirit.discard();

@@ -291,8 +291,9 @@ public final class Koizilla {
 		}
 		PlayerBender b = new PlayerBender(p);
 		body.init(b, Abilities.KOI_FISTS, false);
-		body.setup(c.f("height"));
-		body.setPos(p.getX(), p.getY() + 0.9, p.getZ());
+		// decision 129: the water has taken the giant's shape: it stands there at once, the water clearing off it
+		body.setupRisen(c.f("height"));
+		body.setPos(p.getX(), p.getY() + body.seat(1f), p.getZ());
 		body.setYRot(p.getYRot());
 		f.level.addFreshEntity(body);
 		f.body = body;
@@ -538,8 +539,9 @@ public final class Koizilla {
 		f.regrow = -1;
 		water.setPhase(KoiWaterEntity.FADING);
 		body.init(b, Abilities.KOI_FISTS, false);
-		body.setup(c.f("height"));
-		body.setPos(p.getX(), p.getY() + 0.9, p.getZ());
+		// decision 129: the water has taken the giant's shape: it stands there at once, the water clearing off it
+		body.setupRisen(c.f("height"));
+		body.setPos(p.getX(), p.getY() + body.seat(1f), p.getZ());
 		body.setYRot(p.getYRot());
 		f.level.addFreshEntity(body);
 		f.body = body;

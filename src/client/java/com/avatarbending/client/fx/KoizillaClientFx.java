@@ -26,6 +26,8 @@ public final class KoizillaClientFx {
 	}
 
 	public static void register() {
+		// decision 129: the sea is not drawn inside an open whirlpool (its funnel is)
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(com.avatarbending.client.water.WhirlpoolHoles::tick);
 		FxPlayer.register("koizilla.transform", (level, fx, q) -> KoizillaVisuals.swim(level, fx.color(), at(fx), (int) fx.scale()));
 		FxPlayer.register("koizilla.flash", (level, fx, q) -> {
 			KoizillaVisuals.flash(level, at(fx), (int) fx.scale());
@@ -165,19 +167,21 @@ public final class KoizillaClientFx {
 		if (body != null) foot = body.swimming() ? body.waterY() : body.baseY(1f);
 		else if (who != null) foot = who.getY();
 		double radius = Math.max(4, fx.scale());
-		int streams = Math.max(3, (int) (7 * q));
-		for (int s = 0; s < streams; s++) {
-			double a = RANDOM.nextDouble() * Math.PI * 2, d = radius * (0.35 + 0.65 * RANDOM.nextDouble());
+		// decision 129: the streams themselves are drawn whole (KoizillaRegenVisuals); here the water round them answers:
+		// rings of light drawn in over the water towards the one drinking it, and spray where the streams leave it
+		com.avatarbending.client.render.KoizillaRegenVisuals.refresh(fx.color(), core, foot, radius, level.getGameTime());
+		Vec3 centre = new Vec3(core.x, foot + 0.15, core.z);
+		com.avatarbending.client.render.Vfx.spawn(com.avatarbending.client.render.Vfx.Kind.RING_LIGHT, centre, 22).normal(0, 1, 0)
+				.size((float) radius * 2.2f, 0.08f).color(0xBFF0FF, 0x3F9EEF).alpha(0.5f);
+		com.avatarbending.client.render.Vfx.spawn(com.avatarbending.client.render.Vfx.Kind.RING, centre, 22).normal(0, 1, 0)
+				.size((float) radius * 1.6f, 0.1f).color(0xE8F8FF, 0x5FA8D8).alpha(0.35f);
+		int spouts = Math.max(3, (int) (6 * q));
+		for (int s = 0; s < spouts; s++) {
+			double a = RANDOM.nextDouble() * Math.PI * 2, d = radius * (0.45 + 0.5 * RANDOM.nextDouble());
 			Vec3 from = new Vec3(core.x + Math.cos(a) * d, foot + 0.2, core.z + Math.sin(a) * d);
-			Vec3 line = core.subtract(from);
-			double len = line.length();
-			int drops = (int) Math.min(40, 6 + len * 0.5);
-			for (int k = 0; k < drops; k++) {
-				double t = RANDOM.nextDouble();
-				// the stream arcs up out of the water and in
-				Vec3 p = from.add(line.scale(t)).add(0, Math.sin(t * Math.PI) * len * 0.18, 0);
-				Vec3 v = line.normalize().scale(0.35 + 0.5 * RANDOM.nextDouble());
-				AirClientFx.spawn(level, k % 4 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, p.x, p.y, p.z, v.x, v.y + 0.05, v.z);
+			for (int k = 0; k < 6; k++) {
+				AirClientFx.spawn(level, k % 3 == 0 ? ModParticles.WATER_DROP : ModParticles.SPRAY, from.x + rnd(1.5), from.y, from.z + rnd(1.5),
+						rnd(0.15), 0.4 + RANDOM.nextDouble() * 0.5, rnd(0.15));
 			}
 		}
 	}

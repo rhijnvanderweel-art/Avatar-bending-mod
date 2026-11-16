@@ -9,6 +9,7 @@
 		"ClientInputAccess",
 		"EntityRendererMixin",
 		"FirstPersonHandsMixin",
+		"FluidRendererMixin",
 		"FogRendererMixin",
 		"GameRendererMixin",
 		"HumanoidModelMixin",

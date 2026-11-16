@@ -72,6 +72,8 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 		float ox, oy, oz, yaw;
 		float time, alpha, glow;
 		boolean own, anyWet;
+		/** Decision 129: the giant's shape forming in the water before it stands up (its alpha, height in blocks, yaw in degrees). */
+		float giant, giantHeight, giantYaw;
 		/** Points of La's light inside the water (relative to the render origin), and their sizes. */
 		final float[] lights = new float[5 * 4];
 		int lightCount;
@@ -130,30 +132,44 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 		float age = entity.phaseAge(partialTick);
 		float grow = 1f, tall = 1f, alpha = 1f, churn = 1f, glow = 1f;
 		var c = BendingConfig.get().section("abilities.koizilla.water_form");
+		// decision 129: as big as the giant's own pool: what it starts as, and what it swells to before the giant stands up
+		float big = Math.max(1f, c.f("poolReach") / Math.max(1f, Math.max(shape.halfLength, shape.halfWidth)));
+		float bigTall = Math.max(1f, c.f("poolHeight") / Math.max(1f, shape.height));
+		state.giant = 0f;
 		switch (entity.phase()) {
 			case KoiWaterEntity.FORMING -> {
-				// the giant falls into it: a great mass that settles to its size
+				// decision 129: the giant slumped into a pool its own size; that great mass slowly draws in to the size
+				// the player steers (quickly at first, then slower and slower)
 				float t = Mth.clamp(age / Math.max(1f, c.f("formTicks")), 0f, 1f);
-				grow = Mth.lerp(t * t * (3f - 2f * t), 1.9f, 1f);
-				tall = Mth.lerp(t, 1.6f, 1f);
-				alpha = Mth.clamp(age / 6f, 0f, 1f);
-				churn = Mth.lerp(t, 2.2f, 1f);
+				float e = 1f - (float) Math.pow(1f - t, 2.2);
+				grow = Mth.lerp(e, big, 1f);
+				tall = Mth.lerp(e, bigTall, 1f);
+				alpha = Mth.clamp(age / 4f, 0f, 1f);
+				churn = Mth.lerp(e, 2.6f, 1f);
+				glow = Mth.lerp(e, 2f, 1f);
 			}
 			case KoiWaterEntity.REGROW -> {
-				// it swells and climbs before the giant rises out of it
+				// decision 129: it swells into a tower of water as big as the giant's foot, then the giant's shape forms in it
+				// out of that water (the tower flowing into it), and at the end the giant stands up for real
 				float t = Mth.clamp(age / Math.max(1f, c.f("regrowTicks")), 0f, 1f);
-				grow = 1f + 1.4f * t * t;
-				tall = 1f + 3.5f * t * t;
-				churn = 1f + 2.5f * t;
-				glow = 1f + 1.5f * t;
+				float a = smooth(Mth.clamp(t / 0.35f, 0f, 1f));
+				float b = smooth(Mth.clamp((t - 0.35f) / 0.55f, 0f, 1f));
+				grow = Mth.lerp(a, 1f, big) * (1f - 0.45f * b);
+				tall = Mth.lerp(a, 1f, bigTall * 1.6f) * (1f - 0.7f * b);
+				churn = 1f + 2.5f * a;
+				glow = 1f + 1.5f * a;
+				state.giant = 0.85f * b;
+				state.giantHeight = BendingConfig.get().f("koizilla.height") * (0.55f + 0.45f * b);
+				state.giantYaw = yawDeg;
 			}
 			case KoiWaterEntity.FADING -> {
+				// what is left of the tower runs off round the giant's foot
 				float t = Mth.clamp(age / Math.max(1f, BendingConfig.get().f("koizilla.growTicks")), 0f, 1f);
-				grow = 2.4f + 0.6f * t;
-				tall = 4.5f * (1f - t * 0.7f);
+				grow = big * 0.55f * (1f + 0.3f * t);
+				tall = bigTall * 0.5f * (1f - 0.6f * t);
 				alpha = 1f - t;
 				churn = 3f;
-				glow = 2.5f * (1f - t);
+				glow = 2f * (1f - t);
 			}
 			default -> {
 			}
@@ -474,7 +490,17 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 			}
 		}
 		if (st.alpha > 0.01f && st.lightCount > 0) collector.order(4).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> glow(st, p, buffer));
+		if (st.giant > 0.01f) {
+			pose.pushPose();
+			pose.translate(st.ox, st.oy, st.oz);
+			KoizillaRenderer.submitWaterGiant(pose, collector, st.giantHeight, st.giantYaw, st.giant, st.time);
+			pose.popPose();
+		}
 		super.submit(st, pose, collector, camera);
+	}
+
+	private static float smooth(float t) {
+		return t * t * (3f - 2f * t);
 	}
 
 	/** A vertex of the water's own frame, in the render origin's space. */

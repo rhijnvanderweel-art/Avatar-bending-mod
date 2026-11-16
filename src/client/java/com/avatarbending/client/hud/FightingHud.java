@@ -69,9 +69,10 @@ public final class FightingHud {
 		int x0 = w / 2 - BAR_W / 2;
 		int y0 = h - BAR_H;
 		int koi = com.avatarbending.client.koizilla.KoizillaClient.form();
-		if (koi != 0 || com.avatarbending.client.koizilla.KoizillaClient.granted()) {
-			// decisions 126, 128: water laps round the bar of someone who can become the Koizilla, and rises high in the form
-			koiWaves(g, x0, y0, koi == 2);
+		if (koi != 0) {
+			// decisions 126, 128, 129: water laps round the bar while the player is the Koizilla (and while they become it);
+			// round 21: no longer for everyone who merely could become it (the owner saw them stay after the form ended)
+			koiWaves(g, x0, y0, koi == 2, h);
 		}
 		Ui.sprite(g, Sprites.ABILITY_BAR, x0, y0, BAR_W, BAR_H);
 		for (int i = 0; i < BenderData.SLOTS; i++) {
@@ -162,37 +163,51 @@ public final class FightingHud {
 	 * finer than a pixel) and rising and falling, closed at both ends by a crest curling over. La's light glows under them,
 	 * pulsing slowly while the form is ready and brightly in the form, where the water stands higher.
 	 */
-	private static void koiWaves(GuiGraphicsExtractor g, int x0, int y0, boolean form) {
+	private static void koiWaves(GuiGraphicsExtractor g, int x0, int y0, boolean form, int bottom) {
 		float speed = BendingConfig.get().f("koizilla.hudWaveSpeed");
 		float t = (System.currentTimeMillis() % 3_600_000L) / 1000f * speed;
 		int left = x0 - 30, right = x0 + BAR_W + 30, width = right - left;
 		int height = form ? 40 : 30;
 		int top = y0 - (form ? 30 : 18);
 		int regionW = width * 4;
-		g.enableScissor(left, top - 2, right, y0 + BAR_H);
-		wave(g, WAVES_BACK, left, top, width, height, regionW, -t * 22f, t * 0.9f, 0f, form ? 0xF0FFFFFF : 0xC8E0E8FF);
-		wave(g, WAVES_MID, left, top, width, height, regionW, t * 38f, t * 1.3f, 1.7f, form ? 0xFFFFFFFF : 0xE8F0F4FF);
+		g.enableScissor(left, top - 2, right, bottom);
+		wave(g, WAVES_BACK, left, top, width, height, regionW, -t * 22f, t * 0.9f, 0f, form ? 0xF0FFFFFF : 0xC8E0E8FF, bottom);
+		wave(g, WAVES_MID, left, top, width, height, regionW, t * 38f, t * 1.3f, 1.7f, form ? 0xFFFFFFFF : 0xE8F0F4FF, bottom);
 		float pulse = 0.5f + 0.5f * (float) Math.sin(t * 1.6f);
 		int glow = Math.round(255 * (form ? 0.55f + 0.3f * pulse : 0.18f + 0.22f * pulse));
-		wave(g, WAVES_GLOW, left, top, width, height, regionW, t * 9f, t * 0.6f, 3.1f, glow << 24 | 0xFFFFFF);
-		wave(g, WAVES_FRONT, left, top, width, height, regionW, t * 60f, t * 1.7f, 4.4f, form ? 0xFFFFFFFF : 0xF0F4F8FF);
-		// the curling crests at both ends, rising and falling with the breaking waves
+		wave(g, WAVES_GLOW, left, top, width, height, regionW, t * 9f, t * 0.6f, 3.1f, glow << 24 | 0xFFFFFF, -1);
+		wave(g, WAVES_FRONT, left, top, width, height, regionW, t * 60f, t * 1.7f, 4.4f, form ? 0xFFFFFFFF : 0xF0F4F8FF, bottom);
+		// the curling crests at both ends, rising and falling with the breaking waves, their water down to the screen's edge
 		float bob = 4f + 3.5f * (float) Math.sin(t * 1.3f + 1.7f);
 		int curlW = 64;
-		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, CURL_LEFT, left, top, 0f, bob, curlW, height, 256, WAVE_REGION_H, 256, WAVE_H,
-				form ? 0xFFFFFFFF : 0xE8F0F4FF);
-		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, CURL_RIGHT, right - curlW, top, 0f, bob, curlW, height, 256, WAVE_REGION_H, 256,
-				WAVE_H, form ? 0xFFFFFFFF : 0xE8F0F4FF);
+		int curl = form ? 0xFFFFFFFF : 0xE8F0F4FF;
+		for (int side = 0; side < 2; side++) {
+			Identifier tex = side == 0 ? CURL_LEFT : CURL_RIGHT;
+			int cx = side == 0 ? left : right - curlW;
+			g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, cx, top, 0f, bob, curlW, height, 256, WAVE_REGION_H, 256, WAVE_H, curl);
+			if (bottom > top + height) {
+				g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, cx, top + height, 0f, bob + WAVE_REGION_H - 6f, curlW,
+						bottom - top - height, 256, 6, 256, WAVE_H, curl);
+			}
+		}
 		g.disableScissor();
 	}
 
-	/** One layer of the waves: a window {@code regionW} texels wide, slid {@code shift} texels along and bobbing up and down. */
+	/**
+	 * One layer of the waves: a window {@code regionW} texels wide, slid {@code shift} texels along and bobbing up and down.
+	 * Decision 129: below the window the layer's own deep water goes on down to {@code bottom} (the screen's edge; -1:
+	 * not), so the waves no longer end in a straight line halfway down the bar.
+	 */
 	private static void wave(GuiGraphicsExtractor g, Identifier tex, int x, int y, int w, int h, int regionW, float shift, float phase, float offset,
-			int argb) {
+			int argb, int bottom) {
 		float u = shift % WAVE_PERIOD;
 		if (u < 0) u += WAVE_PERIOD;
 		float v = 4f + 3.5f * (float) Math.sin(phase + offset);
 		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y, u, v, w, h, regionW, WAVE_REGION_H, WAVE_W, WAVE_H, argb);
+		if (bottom > y + h) {
+			g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y + h, u, v + WAVE_REGION_H - 6f, w, bottom - y - h, regionW, 6,
+					WAVE_W, WAVE_H, argb);
+		}
 	}
 
 	/**

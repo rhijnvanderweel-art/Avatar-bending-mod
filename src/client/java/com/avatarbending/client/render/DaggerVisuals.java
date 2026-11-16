@@ -197,10 +197,10 @@ public final class DaggerVisuals {
 		float frame = age * 0.62f;
 		float scroll = age * 0.055f;
 		float heat = 0.8f + 0.2f * b.flare + 0.06f * Mth.sin(age * 1.7f);
-		// decision 128: the glow pass is a saturated flame colour at part strength; a pale colour at full strength (this
-		// type blends, it does not add) washed the blade out to beige
-		int glow = s.blue ? 0x4C8CFF : 0xFF7A26;
-		float glowAlpha = Mth.clamp(0.6f * heat * s.grow, 0f, 1f);
+		// decision 129: round 17's glow again (round 20 made it a saturated flame colour at part strength; the owner wanted
+		// the blades back as they were)
+		int glow = FireModels.scale(s.blue ? 0x8CB4FF : 0xFFB070, heat * s.grow);
+		float glowAlpha = 1f;
 		if (s.world()) remember(s.id(), right, pose, len);
 		pose.pushPose();
 		pose.scale(wide, wide, Math.max(0.01f, len));
@@ -216,9 +216,7 @@ public final class DaggerVisuals {
 			SoftGlow.blob(p, buffer, 0f, 0.04f * len, len * 0.16f, r, halo);
 			SoftGlow.blob(p, buffer, 0f, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
 			SoftGlow.blob(p, buffer, 0f, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
-			// a white-hot heart along the blade
-			SoftGlow.ellipsoid(p, buffer, 0f, 0.05f * len, len * 0.42f, r * 0.28f, r * 0.28f, len * 0.4f,
-					FireModels.scale(s.blue ? 0xCFE6FF : 0xFFE9B8, 0.55f * s.grow));
+
 		});
 		pose.popPose();
 	}

@@ -76,6 +76,8 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		RigAsset rig;
 		Buffers buf;
 		float yaw, scale, seat, time, grow, hurt, strike, jaw;
+		/** Decision 129: how far it has melted into water as it ends (0..1), and how much water still runs off it after it stood up out of its water form. */
+		float melt, wet;
 		/** The water's surface in model space (NaN: not in water), and how far above it water clings. */
 		float waterline = Float.NaN, clingBand;
 		boolean firstPerson;
@@ -114,6 +116,15 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		state.scale = entity.scale(partialTick);
 		state.seat = (float) entity.seat(partialTick);
 		state.grow = entity.grow(partialTick);
+		// decision 129: ending, it no longer shrinks away: it keeps its size and slumps into a great pool of water
+		state.melt = entity.melt(partialTick);
+		if (state.melt > 0f) {
+			state.scale = entity.fullHeight() * entity.risen(partialTick) / KoizillaEntity.MODEL_HEIGHT;
+			state.seat = (float) Math.max(0.9, KoizillaEntity.CHEST * state.scale);
+			state.grow = 1f;
+		}
+		float risenAge = entity.risenAge(partialTick);
+		state.wet = risenAge < 0f ? 0f : Mth.clamp(1f - risenAge / 30f, 0f, 1f);
 		state.time = entity.tickCount + partialTick;
 		state.at = entity.blockPosition();
 		state.lump = entity.hold() == KoizillaEntity.HOLD_LUMP ? entity.lump() : List.of();
@@ -215,6 +226,20 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 			buf.facing[i] = facing;
 			buf.rim[i] = facing < -0.3f ? 0f : edge * edge * edge;
 		}
+		// melting (decision 129): it sinks into itself and spreads out over the ground like spilt water
+		if (state.melt > 0f) {
+			float m = state.melt * state.melt * (3f - 2f * state.melt);
+			float down = 1f - 0.93f * m, out = 1f + 0.55f * m;
+			for (int i = 0; i < rig.vertices; i++) {
+				int k = i * 3;
+				pos[k] *= out;
+				pos[k + 1] *= down;
+				pos[k + 2] *= out;
+			}
+			for (Vector3f v : new Vector3f[] {state.eyeL, state.eyeR, state.core, state.palmL, state.palmR, state.mouth, state.crown, state.chestFront}) {
+				v.set(v.x * out, v.y * down, v.z * out);
+			}
+		}
 		// in water: nothing below the surface
 		boolean[] under = buf.under;
 		java.util.Arrays.fill(under, false);
@@ -263,11 +288,25 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 		pose.translate(0f, -st.seat, 0f);
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(-st.yaw));
 		pose.scale(st.scale, st.scale, st.scale);
+		if (st.melt > 0f) {
+			// decision 129: it has become water: no solid body any more, only water slumping into a pool, La's light dimming
+			float a = 0.9f * (1f - st.melt * st.melt * st.melt);
+			collector.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WATER), (p, buffer) -> waterBody(st, p, buffer, a));
+			collector.order(4).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> lights(st, p, buffer, 1f - st.melt));
+			pose.popPose();
+			super.submit(st, pose, collector, camera);
+			return;
+		}
 		// it brightens out of the light it was born in, and flashes pale when it is hurt
 		float born = Mth.clamp(st.grow * 1.6f, 0f, 1f);
 		int tint = st.hurt > 0f ? mix(0xFFFFFF, 0xFFC4CF, st.hurt * 0.8f) : 0xFFFFFF;
 		float pulse = 0.82f + 0.18f * Mth.sin(st.time * 0.09f);
 		collector.order(0).submitCustomGeometry(pose, RenderTypes.entitySolid(BODY), (p, buffer) -> body(st, p, buffer, tint));
+		if (st.wet > 0f) {
+			// just stood up out of its water form (decision 129): the water it was made of runs off it
+			float a = 0.85f * st.wet;
+			collector.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WATER), (p, buffer) -> waterBody(st, p, buffer, a));
+		}
 		int glowTint = scale(0xFFFFFF, pulse * born * (st.firstPerson ? 0.7f : 1f));
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.energySwirl(GLOW, 0f, 0f), (p, buffer) -> glow(st, p, buffer, glowTint));
 		if (st.rimPass && !st.firstPerson) {
@@ -355,6 +394,56 @@ public class KoizillaRenderer extends EntityRenderer<KoizillaEntity, KoizillaRen
 				quad(buffer, p, pos[s], pos[s + 1], pos[s + 2], 0xFF000000 | r << 16 | g << 8 | b, rig.u[i], rig.v[i], 0f, 1f, 0f);
 			}
 		}
+	}
+
+	/** The body as water (decision 129): see-through, blue-green, its pattern the water's, slowly flowing upwards. */
+	private static void waterBody(State st, PoseStack.Pose p, VertexConsumer buffer, float alpha) {
+		waterMesh(st.rig, st.buf.pos, st.buf.nrm, p, buffer, alpha, st.time, st.buf.under);
+	}
+
+	private static void waterMesh(RigAsset rig, float[] pos, float[] nrm, PoseStack.Pose p, VertexConsumer buffer, float alpha, float time,
+			boolean[] under) {
+		int[] tris = rig.group("body");
+		int a = Mth.clamp((int) (alpha * 255f), 0, 255);
+		float flow = (time * 0.004f) % 1f;
+		for (int k = 0; k < tris.length; k += 3) {
+			if (under != null && under[tris[k]] && under[tris[k + 1]] && under[tris[k + 2]]) continue;
+			for (int q = 0; q < 4; q++) {
+				int i = tris[k + Math.min(q, 2)], s = i * 3;
+				// lighter where the surface faces up, deeper blue on the flanks
+				float up = Math.max(0f, nrm[s + 1]);
+				int r = (int) (70 + 60 * up), g = (int) (170 + 50 * up), b = 230;
+				buffer.addVertex(p, pos[s], pos[s + 1], pos[s + 2]).setColor(a << 24 | r << 16 | g << 8 | b)
+						.setUv(pos[s] * 0.35f + pos[s + 2] * 0.2f, pos[s + 1] * 0.35f - flow).setOverlay(OverlayTexture.NO_OVERLAY)
+						.setLight(WindModels.FULL_BRIGHT).setNormal(p, nrm[s], nrm[s + 1], nrm[s + 2]);
+			}
+		}
+	}
+
+	/** The giant's shape at rest, skinned once: what its water form swells into before it stands up again (decision 129). */
+	private static float[] restPos, restNrm;
+
+	/**
+	 * Draws the giant's shape as water, {@code height} blocks tall, at the pose's origin (its foot), turned to {@code yaw}
+	 * (degrees): the water form taking the giant's shape before the giant stands up out of it (decision 129).
+	 */
+	public static void submitWaterGiant(PoseStack pose, SubmitNodeCollector collector, float height, float yaw, float alpha, float time) {
+		RigAsset rig = RigAsset.get(RIG);
+		if (rig == null || alpha <= 0.01f) return;
+		if (restPos == null || restPos.length != rig.vertices * 3) {
+			float[] pos = new float[rig.vertices * 3], nrm = new float[rig.vertices * 3];
+			rig.skin(KoizillaRig.solve(rig, new KoizillaRig.Pose()), pos, nrm);
+			restPos = pos;
+			restNrm = nrm;
+		}
+		float s = height / KoizillaEntity.MODEL_HEIGHT;
+		pose.pushPose();
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-yaw));
+		pose.scale(s, s, s);
+		float[] pos = restPos, nrm = restNrm;
+		collector.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WATER),
+				(p, buffer) -> waterMesh(rig, pos, nrm, p, buffer, alpha, time, null));
+		pose.popPose();
 	}
 
 	/** The glow map, added as light over the parts of the body that have any. */
