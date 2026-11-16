@@ -47,8 +47,11 @@ bar, Fire Jet (instead of Crescent Kick), fire and air redrawn with soft sprites
 beam clash, more bending damage against mobs, 24 achievements, and two 26.3 traps fixed (block state caches and the
 heightmap tag, see the API facts). The CI's artifact storage is full: the jar now comes as a **draft release**
 (a commit with `[release]` in its message; see Building). Nothing of round 20 has been seen or heard by the owner
-yet; the shots job took the first in-game pictures of the spirit wilds (they found wild spirits that could not be made
-at all, fixed: see the API facts).
+yet. The shots job (`SpiritWildsShots`, `AbilityShots`, `KoizillaShots`, `BlueFireChecks`) photographed the wilds,
+its creatures, Koh's screens, the moves, a clash between two dummies, a Fire Jet flight and the water form; those
+pictures found wild spirits that could not be made at all (see the API facts), a turf that read as static, a
+ball-shaped water form, tiny Fire Jet flames, a practice clash that died outside fighting mode and a missing config
+key, all fixed. A shot taken 20 ticks after raising the view distance shows only fog: wait about 100 ticks.
 Round 19 (decision 127, NOTES.md §4.29): **the Koizilla remodelled after the
 owner's three pictures**. The owner had played round 18: the giant looked weird and the sky and the sea showed
 through it. Now:

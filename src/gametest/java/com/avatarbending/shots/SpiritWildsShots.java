@@ -19,6 +19,10 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.registry.ModBlocks;
+import com.avatarbending.spirit.Insanity;
+import com.avatarbending.spirit.library.LibraryBlockEntity;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.spirit.SpiritWilds;
@@ -27,11 +31,14 @@ import com.avatarbending.world.structure.PartsStructure;
 /**
  * Screenshots of round 20's spirit wilds in a real client (decision 128): the land, Wan Shi Tong, Koh, the five wild
  * spirits and a lost soul (each summoned in front of the camera), a stolen face, one of Koh's keys, his jumpscare,
- * the talk screen, and Wan Shi Tong's library from outside. Pictures are named {@code w<nn>-<what>}; where the player
+ * the talk screen, Wan Shi Tong's library from outside and its great hall, Koh's lair inside, and the Fog of Lost Souls
+ * with the madness at seventy (survival). Pictures are named {@code w<nn>-<what>}; where the player
  * stands, on the server and on the client, is printed into the log with them.
  */
 public class SpiritWildsShots implements FabricClientGameTest {
 	private static final int WIDTH = 854, HEIGHT = 480;
+	/** Where the land shots stood: the library and the lair are placed from here (set and read on the server thread). */
+	private static BlockPos start = BlockPos.ZERO;
 
 	/** Who to summon and photograph: the entity id, how far in front, the camera's pitch. */
 	private record Subject(String id, double distance, float pitch) {
@@ -62,6 +69,7 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				ServerPlayer p = player(s);
 				ServerLevel wilds = s.getLevel(SpiritWilds.LEVEL);
 				BlockPos land = findLand(wilds);
+				start = land;
 				AvatarBending.LOGGER.info("Shots: land at {} ({} under it; heightmap {}, world surface {})", land.toShortString(),
 						blockName(wilds, land.below()), wilds.getHeight(Heightmap.Types.MOTION_BLOCKING, land.getX(), land.getZ()),
 						wilds.getHeight(Heightmap.Types.WORLD_SURFACE, land.getX(), land.getZ()));
@@ -136,8 +144,114 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			where(context, server, "library");
 			look(context, CameraType.FIRST_PERSON, 28f, 50f);
 			context.waitTicks(20);
-			shot(context, String.format("w%02d-library", n));
+			shot(context, String.format("w%02d-library", n++));
+
+			// inside it: the great hall, from the doorway's side, looking at where the guardian stands
+			float[] hall = server.computeOnServer(s -> {
+				ServerPlayer p = player(s);
+				ServerLevel level = p.level();
+				BlockPos g = find(level, start.offset(0, 0, 90), ModBlocks.LIBRARY_GUARDIAN, 80, 70);
+				AvatarBending.LOGGER.info("Shots: library guardian's place at {}", g);
+				if (g == null) return null;
+				BlockPos door = level.getBlockEntity(g) instanceof LibraryBlockEntity be && be.located() && !be.doorCells().isEmpty()
+						? be.doorCells().getFirst() : null;
+				Vec3 at = Vec3.atBottomCenterOf(g);
+				Vec3 way = door == null ? new Vec3(0, 0, 1) : Vec3.atBottomCenterOf(door).subtract(at).multiply(1, 0, 1).normalize();
+				Vec3 cam = at.add(way.scale(14)).add(0, 4, 0);
+				p.teleportTo(cam.x, cam.y, cam.z);
+				return new float[] {(float) Math.toDegrees(Math.atan2(-(at.x - cam.x), at.z - cam.z)), 12f};
+			});
+			if (hall != null) {
+				context.waitTicks(60);
+				look(context, CameraType.FIRST_PERSON, hall[1], hall[0]);
+				context.waitTicks(10);
+				shot(context, String.format("w%02d-library-hall", n++));
+			}
+
+			// Koh's lair, placed two hundred blocks off, seen from inside its cavern (with night vision: it is dark)
+			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = true);
+			server.runOnServer(s -> {
+				ServerPlayer p = player(s);
+				p.teleportTo(start.getX() + 200.5, start.getY() + 20, start.getZ() + 0.5);
+			});
+			context.waitTicks(40);
+			server.runCommand("execute as @a at @s positioned ~ ~-20 ~ run place structure avatarbending:kohs_lair");
+			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = false);
+			server.runCommand("effect give @a minecraft:night_vision 600 0 true");
+			float[] lair = server.computeOnServer(s -> {
+				ServerPlayer p = player(s);
+				ServerLevel level = p.level();
+				BlockPos c = find(level, start.offset(200, -40, 0), ModBlocks.KOH_LAIR_CENTER, 80, 70);
+				AvatarBending.LOGGER.info("Shots: Koh's lair heart at {}", c);
+				if (c == null) return null;
+				for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}) {
+					for (int dist = 18; dist >= 8; dist -= 2) {
+						BlockPos q = c.offset(d[0] * dist, 5, d[1] * dist);
+						if (!level.getBlockState(q).isAir() || !level.getBlockState(q.above()).isAir()) continue;
+						p.teleportTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
+						Vec3 at = Vec3.atBottomCenterOf(c);
+						return new float[] {(float) Math.toDegrees(Math.atan2(-(at.x - q.getX()), at.z - q.getZ())), -8f};
+					}
+				}
+				p.teleportTo(c.getX() + 0.5, c.getY() + 6, c.getZ() + 12.5);
+				return new float[] {180f, 0f};
+			});
+			if (lair != null) {
+				context.waitTicks(80);
+				look(context, CameraType.FIRST_PERSON, lair[1], lair[0]);
+				context.waitTicks(10);
+				shot(context, String.format("w%02d-koh-lair", n++));
+			}
+			server.runCommand("effect clear @a");
+
+			// the Fog of Lost Souls, on its ground, in survival with the madness at seventy: the meter, the shaking view
+			boolean fog = server.computeOnServer(s -> {
+				ServerPlayer p = player(s);
+				ServerLevel level = p.level();
+				for (int r = 0; r <= 48; r++) {
+					for (int i = -r; i <= r; i++) {
+						for (int[] d : new int[][] {{i, -r}, {i, r}, {-r, i}, {r, i}}) {
+							int x = start.getX() + d[0] * 64, z = start.getZ() + d[1] * 64;
+							if (!level.getBiome(new BlockPos(x, -330, z)).is(Insanity.FOG)) continue;
+							level.getChunk(x >> 4, z >> 4);
+							int y = level.getMaxY();
+							while (y > level.getMinY() && level.getBlockState(new BlockPos(x, y, z)).isAir()) y--;
+							if (!Insanity.inFog(level, new BlockPos(x, y + 1, z))) continue;
+							p.teleportTo(x + 0.5, y + 1.1, z + 0.5);
+							AvatarBending.LOGGER.info("Shots: the Fog of Lost Souls at {} {} {}", x, y + 1, z);
+							return true;
+						}
+					}
+				}
+				return false;
+			});
+			if (fog) {
+				server.runCommand("gamemode survival @a");
+				server.runCommand("effect give @a minecraft:resistance 600 4 true");
+				server.runOnServer(s -> Benders.data(player(s)).setStat(Insanity.STAT, 700));
+				context.waitTicks(100);
+				where(context, server, "fog");
+				look(context, CameraType.FIRST_PERSON, 4f, 0f);
+				context.waitTicks(10);
+				shot(context, String.format("w%02d-fog", n++));
+				look(context, CameraType.THIRD_PERSON_BACK, 12f, 120f);
+				context.waitTicks(10);
+				shot(context, String.format("w%02d-fog-third", n));
+			}
 		}
+	}
+
+	/** The first block of {@code block} in a box round {@code around} ({@code r} out, 40 down, {@code up} up), or null. */
+	private static BlockPos find(ServerLevel level, BlockPos around, net.minecraft.world.level.block.Block block, int r, int up) {
+		BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+		for (int y = Math.max(level.getMinY(), around.getY() - 40); y <= Math.min(level.getMaxY(), around.getY() + up); y++) {
+			for (int x = around.getX() - r; x <= around.getX() + r; x++) {
+				for (int z = around.getZ() - r; z <= around.getZ() + r; z++) {
+					if (level.getBlockState(m.set(x, y, z)).is(block)) return m.immutable();
+				}
+			}
+		}
+		return null;
 	}
 
 	/**

@@ -1365,7 +1365,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - he drops his face to yours and arches up behind it;
   - his face plate follows his head every frame and turns over when he changes faces.
 - **Lost souls** shuffle with their heads hanging and twitch now and then.
-- **Checked offline:** the spirits, Koh and Wan Shi Tong were looked at in Blender's previews, and Koh's jumpscare faces and the talk portraits in Blender's renders. Nothing of this round has been seen in the game yet.
+- **Checked offline:** the spirits, Koh and Wan Shi Tong were looked at in Blender's previews, and Koh's jumpscare faces and the talk portraits in Blender's renders. The CI's test screenshots show the models standing in the game (single frames, no motion): the owner has not seen any of it move yet.
 
 **Sounds** (implemented, not heard)
 
@@ -1378,11 +1378,20 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 **Not done / known issues**
 
-- **Not seen or heard in the game:** none of this round's world: the spirit wilds' look, the fog, the structures inside, the owl, Koh, the spirits, the water form, the whirlpool, the new fire and air effects. The server tests ran:
-  - the spirit wilds generate with all three biomes, the ground at the right height and the blocks solid;
-  - a library is placed for real: the chests fill with marked treasure, the owl comes, a theft seals the doorway, putting it back opens it, and treasure taken outside goes home;
-  - Koh's lair calls him up, and a stolen face blinds and stops eating;
-  - every ability is still cast for real.
+- **Not played or heard by the owner yet.** All sounds are unheard (the test client has no sound).
+  - **Seen only in software-rendered test screenshots** (the CI's shots job, a real game client):
+    - the spirit wilds' plains and dunes;
+    - Wan Shi Tong, Koh and the five wild spirits, and a lost soul;
+    - a stolen face, Koh's key prompt, his jumpscare and the talk screen;
+    - the fire and air moves, Fire Jet flying, a beam clash and the water form.
+  - **What those pictures led to fixing:** wild spirits that could not be made, the noisy turf, the ball-shaped water form, the small Fire Jet flames, the practice clash outside fighting mode, and the water form's missing setting.
+  - **Not seen at all:** the inside of the library and of Koh's lair, the Fog of Lost Souls and its insanity effects, the whirlpool, and the water form in water.
+  - **The server tests ran:**
+    - the spirit wilds generate with all three biomes, the ground at the right height and the blocks solid;
+    - a library is placed for real: the chests fill with marked treasure, the owl comes, a theft seals the doorway, putting it back opens it, and treasure taken outside goes home;
+    - Koh's lair calls him up, and a stolen face blinds and stops eating;
+    - every kind of wild spirit is made;
+    - every ability is still cast for real.
 - **The library's anti-theft** was tested against what a player can do with items. The ways in are closed: blocks, buckets, vehicles and creatures cannot be used inside. Something exotic from another mod (a mod's own teleport, a portable storage that is not a bundle or shulker box) could still slip past.
 - **A stolen face** is the same pale skin for everyone; the game gives no way to read each player's own skin colour on every client.
 - **Fire Jet's reference picture** was not among the uploaded pictures (the files named for it were the library's), so the jet follows the description only.
