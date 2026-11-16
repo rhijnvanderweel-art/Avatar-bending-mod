@@ -52,7 +52,9 @@ its creatures, Koh's screens, the moves, a clash between two dummies, a Fire Jet
 pictures found wild spirits that could not be made at all (see the API facts), a turf that read as static, a
 ball-shaped water form, tiny Fire Jet flames, a practice clash that died outside fighting mode and a missing config
 key, all fixed; it also shows the library (outside and its hall), Koh's lair and the Fog of Lost Souls. A shot taken
-20 ticks after raising the view distance shows only fog: wait about 100 ticks.
+20 ticks after raising the view distance shows only fog: wait about 100 ticks. Round 20's jar (commit `3a11a69`, CI run
+#386 passed): the draft release "Avatar Bending test build 3a11a69",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-3d4f4e4ba9aed47cad79
 Round 19 (decision 127, NOTES.md §4.29): **the Koizilla remodelled after the
 owner's three pictures**. The owner had played round 18: the giant looked weird and the sky and the sea showed
 through it. Now:

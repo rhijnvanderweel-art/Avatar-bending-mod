@@ -1407,7 +1407,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Fire Jet's reference picture** was not among the uploaded pictures (the files named for it were the library's), so the jet follows the description only.
 - **Koh's model:** the hood's opening is roundish. Wan Shi Tong's folded wings end in blocky feathers. The stag's eye sockets are flat dark patches, and the mask watcher's hem is blocky.
 - **Koh's encounter is for one visitor at a time;** others in the lair wait their turn. His fight takes on everyone near.
-- **The jar** is no longer an artifact: the account's artifact storage on GitHub is full, so the jar comes as a draft release (link below). Old artifacts were not deleted.
+- **The jar** is no longer an artifact: the account's artifact storage on GitHub is full, so the jar comes as a draft release, "Avatar Bending test build 3a11a69" (https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-3d4f4e4ba9aed47cad79, visible to the owner). Old artifacts were not deleted.
 
 **Deviations**
 
