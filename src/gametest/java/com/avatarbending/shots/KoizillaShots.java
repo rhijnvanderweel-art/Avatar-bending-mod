@@ -110,6 +110,19 @@ public class KoizillaShots implements FabricClientGameTest {
 			view(context, CameraType.THIRD_PERSON_FRONT, 10f);
 			context.waitTicks(10);
 			shot(context, "12-domain-front");
+
+			// decision 128: the water form (slot 5), poured out of the giant, by day
+			server.runCommand("time set 6000");
+			context.waitTicks(60);
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 4);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.water_form.formTicks") / 2);
+			view(context, CameraType.THIRD_PERSON_BACK, 25f);
+			shot(context, "13-water-form-pouring");
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.water_form.formTicks") / 2 + 20);
+			shot(context, "14-water-form-behind");
+			view(context, CameraType.THIRD_PERSON_FRONT, 15f);
+			context.waitTicks(10);
+			shot(context, "15-water-form-front");
 		}
 	}
 

@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
+import com.avatarbending.combat.ClashSimulator;
 
 /**
  * Screenshots of the element abilities in a real client (decision 128): each one is looped with
@@ -86,6 +87,37 @@ public class AbilityShots implements FabricClientGameTest {
 				server.runCommand("execute as @a run bending debug animtest stop");
 				context.waitTicks(30);
 			}
+
+			// a beam clash (decision 128's rebuilt look): Inferno Blast against a dummy firebender sixteen blocks ahead (in
+			// creative, so a lost clash shows no death screen)
+			server.runCommand("gamemode creative @a");
+			context.runOnClient(mc -> {
+				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+				if (mc.player != null) {
+					mc.player.setXRot(4f);
+					mc.player.xRotO = 4f;
+					mc.player.setYRot(0f);
+					mc.player.yRotO = 0f;
+				}
+			});
+			context.waitTicks(5);
+			server.runOnServer(srv -> {
+				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
+				ElementService.assign(p, Element.FIRE);
+				ElementService.max(p);
+				p.setYRot(0f);
+				p.setXRot(4f);
+				String why = ClashSimulator.start(p, Element.FIRE, false, false);
+				AvatarBending.LOGGER.info("Shots: clash started ({})", why == null ? "ok" : why);
+			});
+			context.waitTicks(5);
+			context.setScreen(() -> null);
+			context.waitTicks(35);
+			shot(context, "a90-beam_clash-40");
+			context.waitTicks(30);
+			shot(context, "a90-beam_clash-70");
+			context.waitTicks(60);
+			shot(context, "a90-beam_clash-130");
 		}
 	}
 

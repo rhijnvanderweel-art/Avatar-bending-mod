@@ -178,9 +178,9 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				return;
 			}
 			BlockPos at = mc.player.blockPosition();
-			AvatarBending.LOGGER.info("Shots: {}: client player in {} at {}, on ground {}, under them {}, screen {}", when,
+			AvatarBending.LOGGER.info("Shots: {}: client player in {} at {}, on ground {}, under them {}", when,
 					mc.level.dimension(), mc.player.position(), mc.player.onGround(),
-					BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(at.below()).getBlock()), mc.screen);
+					BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(at.below()).getBlock()));
 		});
 	}
 
