@@ -1,6 +1,5 @@
-grep (Liquid|Fluid)[A-Za-z]*Renderer[A-Za-z$]*\.class
-grep client/renderer/chunk/[A-Za-z$]*\.class
-javap net.minecraft.client.renderer.block.LiquidBlockRenderer
-javap net.minecraft.client.renderer.block.FluidRenderer
-javapg net.minecraft.client.renderer.LevelRenderer (Dirty|dirty)
-javapg net.minecraft.client.renderer.block.BlockRenderDispatcher (Liquid|liquid|Fluid|fluid)
+javapg net.minecraft.client.renderer.LevelRenderer (ection|lock|Changed|rebuild|Rebuild)
+javapg net.minecraft.client.multiplayer.ClientLevel (ection|setBlocks|Changed|Dirty)
+javapg net.minecraft.client.renderer.chunk.SectionRenderDispatcher (ompile|ebuild|irty|schedule)
+grep client/renderer/[A-Za-z$]*(ViewArea|SectionOcclusion)[A-Za-z$]*\.class
+javapg net.minecraft.client.renderer.ViewArea (irty|ection)
