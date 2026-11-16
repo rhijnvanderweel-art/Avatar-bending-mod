@@ -1382,12 +1382,20 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - **Not played or heard by the owner yet.** All sounds are unheard (the test client has no sound).
   - **Seen only in software-rendered test screenshots** (the CI's shots job, a real game client):
-    - the spirit wilds' plains and dunes;
+    - the spirit wilds' plains and dunes, and the Fog of Lost Souls with the insanity meter;
+    - Wan Shi Tong's library from outside (three domed towers) and its great hall with the owl;
+    - Koh's lair with its giant dead tree;
     - Wan Shi Tong, Koh and the five wild spirits, and a lost soul;
     - a stolen face, Koh's key prompt, his jumpscare and the talk screen;
-    - the fire and air moves, Fire Jet flying, a beam clash and the water form.
-  - **What those pictures led to fixing:** wild spirits that could not be made, the noisy turf, the ball-shaped water form, the small Fire Jet flames, the practice clash outside fighting mode, and the water form's missing setting.
-  - **Not seen at all:** the inside of the library and of Koh's lair, the Fog of Lost Souls and its insanity effects, the whirlpool, and the water form in water.
+    - the fire and air moves, Fire Jet (a dummy hovering on it, a real flight), a beam clash and the water form.
+  - **What those pictures led to fixing:**
+    - wild spirits that could not be made;
+    - the noisy turf and the ball-shaped water form;
+    - the small Fire Jet flames;
+    - the practice clash outside fighting mode;
+    - the water form's missing setting;
+    - the fog's haze over your own view.
+  - **Not seen at all:** anything moving, the whirlpool, the water form in water, Koh's scares and fight in his lair, the library's seal and the owl's flight.
   - **The server tests ran:**
     - the spirit wilds generate with all three biomes, the ground at the right height and the blocks solid;
     - a library is placed for real: the chests fill with marked treasure, the owl comes, a theft seals the doorway, putting it back opens it, and treasure taken outside goes home;

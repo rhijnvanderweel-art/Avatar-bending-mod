@@ -4,7 +4,7 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 363 classes. Read the relevant NOTES.md section before you change a system.
+one-line description of all 433 classes. Read the relevant NOTES.md section before you change a system.
 `PLAN.md` §18 has the numbered design decisions (127 so far).
 
 ## The project
@@ -51,7 +51,8 @@ yet. The shots job (`SpiritWildsShots`, `AbilityShots`, `KoizillaShots`, `BlueFi
 its creatures, Koh's screens, the moves, a clash between two dummies, a Fire Jet flight and the water form; those
 pictures found wild spirits that could not be made at all (see the API facts), a turf that read as static, a
 ball-shaped water form, tiny Fire Jet flames, a practice clash that died outside fighting mode and a missing config
-key, all fixed. A shot taken 20 ticks after raising the view distance shows only fog: wait about 100 ticks.
+key, all fixed; it also shows the library (outside and its hall), Koh's lair and the Fog of Lost Souls. A shot taken
+20 ticks after raising the view distance shows only fog: wait about 100 ticks.
 Round 19 (decision 127, NOTES.md §4.29): **the Koizilla remodelled after the
 owner's three pictures**. The owner had played round 18: the giant looked weird and the sky and the sea showed
 through it. Now:
@@ -286,6 +287,9 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   first is fine); noise JSON is `{"base_amplitude", "base_octave", "octave_count"}`; the y gradient is
   `{"type": "minecraft:gradient", "axis": "y", "from_coordinate", "from_value", "to_coordinate", "to_value"}`.
 - An entity's `tickCount` starts again on each client that sees it: time a synced animation by game time.
+- `/place structure` refuses a structure reaching into chunks that are not loaded (the library and Koh's lair are that
+  big): tests place one with `debug/StructurePlacer` (it generates every chunk first). 26.3's `Options` has no
+  `hideGui`, and a client game test's screenshot always shows the HUD: in third person the hotbar hides the feet.
 - `Mob`'s constructor calls `registerGoals()` before a subclass's constructor body runs: a field set there is still
   null in `registerGoals` (every wild spirit failed to be made this way, round 20). Add field-dependent goals in the
   constructor.

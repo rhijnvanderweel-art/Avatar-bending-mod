@@ -1144,7 +1144,10 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   `npc/Spirit` + `SpiritSpawner` (weights per biome), `client/render/SpiritRenderer` (animation start in game time).
   Trap: `Mob`'s constructor calls `registerGoals()` before a subclass's constructor has set its fields, so the
   kind-dependent goal is added in `Spirit`'s constructor (reading `kind` in `registerGoals` failed every spirit). The
-  world test (`wildSpirits`) makes every kind.
+  world test (`wildSpirits`) makes every kind. The tests place the library and Koh's lair with `debug/StructurePlacer`
+  (`/place structure` refuses structures this big when their chunks are not loaded); the screenshots
+  (`src/gametest/.../SpiritWildsShots`) show the land, the creatures, Koh's screens, the library outside and in, the
+  lair and the fog.
 - **The Fog of Lost Souls** (`spirit/Insanity`, `LostSoulSpawner`, `npc/LostSoul`, `effect/PeaceOfMindEffect`,
   `registry/ModPotions`, `spirit/PeacefulLoot`; client `client/fog/InsanityClient`): the meter is the stat
   `fog.insanity` (thousandths); food relief comes through `LivingEntityMixin.completeUsingItem`. Brewing is data:
@@ -2678,7 +2681,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `oceans_wrath`: cooldown=900; staminaCost=0.0; callTicks=30; releaseTicks=24; formCost=0.12
 - `domain`: cooldown=1200; staminaCost=0.0; cutsceneTicks=110; castTicks=40; holdTicks=50; riseTicks=60; fallTicks=50; radius=200.0; height=150.0; depth=40.0; durationTicks=900; wallThickness=8.0; wallDamagePerTick=1.0; wallPush=0.9; syncRadius=500.0; segments=160; alpha=0.72; slopeWidth=210.0; wallSink=0.08; slopePush=0.7; formCost=0.1
 - `ice_spikes`: cooldown=10; staminaCost=0.0; range=140.0; castTicks=9; count=5; stagger=2; spread=15.0; minLength=20.0; maxLength=36.0; baseRadius=3.4; maxTilt=58.0; growTicks=8; damage=34.0; hitRadius=2.5; knockback=2.2; lift=1.2; lingerTicks=150; crumbleTicks=14; satellites=3; satelliteDamage=0.6; frostRadius=2.2; frostChance=0.65; frostLineStep=6.0; frostLineTicks=5; maxBlocks=14000; slowTicks=50; formCost=0.05
-- `water_form`: cooldown=20; staminaCost=0.0; formCost=0.0; minLength=4.0; minWidth=3.0; minHeight=3.0; maxLength=70.0; maxWidth=40.0; maxHeight=28.0; startSize=0.3; sizeSteps=24; formTicks=30; regrowTicks=50; landSpeedMin=1.2; landSpeedMax=3.0; stepHeight=1.1; cameraDistanceMin=6.0; cameraDistanceMax=48.0; lightLevel=12
+- `water_form`: cooldown=20; staminaCost=0.0; staminaPerSecond=0.0; formCost=0.0; minLength=4.0; minWidth=3.0; minHeight=2.5; maxLength=70.0; maxWidth=40.0; maxHeight=18.0; startSize=0.3; sizeSteps=24; formTicks=30; regrowTicks=50; landSpeedMin=1.2; landSpeedMax=3.0; stepHeight=1.1; cameraDistanceMin=6.0; cameraDistanceMax=48.0; lightLevel=12
 - `whirlpool`: cooldown=700; staminaCost=0.0; formCost=0.14; range=120.0; castTicks=18; durationTicks=260; radius=42.0; pullRadius=70.0; coreRadius=7.0; spinSpeed=0.55; pullSpeed=0.22; sinkSpeed=0.16; damage=5.0; coreDamage=14.0; damageEvery=10; depth=16.0
 - `spirit_regeneration`: cooldown=900; staminaCost=0.0; formCost=0.0; channelTicks=30; moveTolerance=0.15; restore=0.35; waterRadius=0.28; waterFormRadius=24.0; fullWater=70; minWater=10
 
@@ -3026,6 +3029,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 - **GameplayTest**: The CI gameplay test (part of the smoke test). In arenas built far out in the Spirit World's void: Fights: every hostile bender variant gets a sturdy, motionless iron golem as its target and must hurt it within 30 seconds (its AI picks and drives real abilities with costs and cooldowns).
 - **SmokeTest**: A start-up check for CI (only when the environment variable `AVATARBENDING_SMOKE_TEST` is set): a dedicated server starts with the mod, which loads every data-pack file (dimension, biome, structures, loot tables, advancements) and the server half of the mod; then this places every overworld structure (`WorldTest`), builds the Spirit World island, runs the `GameplayTest` (NPC fights and every ability) and stops the...
+- **StructurePlacer**: Places one of the mod's structures for real at a chosen spot, whatever the ground there (site checks off), for the tests: the CI world test and the screenshots (decision 128). Unlike `/place structure`, which refuses a structure reaching into chunks that are not loaded (the library and Koh's lair are that big), this generates every chunk the structure covers first.
 - **WorldTest**: Part of the CI smoke test: every overworld structure is generated and placed for real, far away in the overworld (site checks off, whatever the ground there), and its key blocks and residents are counted; then Hama's key, Iroh's one scroll and the evil meter are tried with fake players.
 
 ### `com.avatarbending.effect` (main)
