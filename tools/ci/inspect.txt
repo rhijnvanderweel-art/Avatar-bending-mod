@@ -1,2 +1,5 @@
-javapg net.minecraft.client.Options hideGui|hideHud|guiHidden
-fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions
+lsres data/minecraft/tags/block/blocks_motion
+res data/minecraft/tags/block/blocks_motion_in_heightmap_no_leaves.json
+javapg net.minecraft.world.entity.Entity noPhysics|NoGravity|setOnGround|horizontalCollision|verticalCollision|isInWall
+javapg net.minecraft.world.entity.LivingEntity onClimbable|yBodyRot|yHeadRot
+javapg net.minecraft.world.level.biome.BiomeSource getNoiseBiome|findBiomeHorizontal
