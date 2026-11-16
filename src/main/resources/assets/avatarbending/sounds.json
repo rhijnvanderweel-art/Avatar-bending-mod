@@ -3775,6 +3775,99 @@
     ],
     "subtitle": "subtitles.avatarbending.koh.v_strike"
   },
+  "koh.v_legs": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/legs",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.v_legs"
+  },
+  "koh.creak": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/creak",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_twitch",
+        "volume": 0.4,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.creak"
+  },
+  "koh.drip": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/drip",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.drip"
+  },
+  "koh.skitter_far": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/skitter_far",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.skitter_far"
+  },
+  "koh.breath": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/breath",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.breath"
+  },
+  "koh.whisper_far": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/whisper_far",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.whisper_far"
+  },
+  "koh.whisper_behind": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/whisper_close"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.whisper_behind"
+  },
+  "koh.flicker": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/flicker",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.flicker"
+  },
+  "koh.v_drop": {
+    "sounds": [
+      {
+        "name": "avatarbending:koh/drop"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.koh.v_drop"
+  },
+  "spirit.mask_watcher_stare": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/watcher_stare",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.mask_watcher_stare"
+  },
   "koh.bite": {
     "sounds": [
       {

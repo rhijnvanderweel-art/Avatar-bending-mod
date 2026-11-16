@@ -42,7 +42,9 @@ import com.avatarbending.util.Motion;
  * <li>the lantern wisp floats and, close by, flares: a burst of light that burns and blinds everyone round it;</li>
  * <li>the hollow stag charges with its antlers lowered and throws what it hits;</li>
  * <li>the ink serpent swims through the air, spits ink from a distance (blinding, if it lands) and bites up close;</li>
- * <li>the mask watcher drifts, blinks behind its prey, touches it (weakening) and drains its life into its own;</li>
+ * <li>the mask watcher stares (decision 129): it hangs still, always facing the nearest player, and creeps closer while
+ * they look away; look straight at it for a second and it is behind your back, striking (weakening) and draining your
+ * life into its own, then gone again to stare from further off;</li>
  * <li>the stone crab is slow and hard, and slams both claws down: a shock of crystals that slows.</li>
  * </ul>
  * They only notice someone close ({@code spirits.<kind>.sight}, never far), come in ones and twos round players in the
@@ -76,6 +78,10 @@ public class Spirit extends PathfinderMob {
 
 	private final Kind kind;
 	private int cooldown, attackAge = -1, alone, blinkCooldown;
+	/** The mask watcher (decision 129): how long the player it watches has been looking straight at it. */
+	private int stared;
+	/** The mask watcher: the one it is behind, striking (a creative player too, who the blow cannot hurt). */
+	private Player struck;
 	private boolean ranged;
 	private Vec3 wander;
 
@@ -155,13 +161,17 @@ public class Spirit extends PathfinderMob {
 		}
 		if (cooldown > 0) cooldown--;
 		if (blinkCooldown > 0) blinkCooldown--;
+		if (kind == Kind.WATCHER) {
+			if (attackAge >= 0) attacking(server, struck != null && struck.isAlive() ? struck : target, c);
+			else watch(server, c);
+			return;
+		}
 		if (kind.floats) steer(server, target, c);
 		else if (target != null && attackAge < 0) getNavigation().moveTo(target, 1.15);
 		if (attackAge >= 0) {
 			attacking(server, target, c);
 		} else if (target != null && cooldown == 0) {
 			double d = distanceTo(target);
-			if (kind == Kind.WATCHER && d > c.d("blinkFrom") && blinkCooldown == 0) blink(server, target, c);
 			boolean melee = d <= c.d("attackRange");
 			boolean spit = kind == Kind.SERPENT && !melee && d <= c.d("spitRange") && hasLineOfSight(target);
 			if (melee || spit) {
@@ -272,6 +282,108 @@ public class Spirit extends PathfinderMob {
 			attackAge = -1;
 			cooldown = c.i("cooldown");
 			setAnim(MOVE);
+			if (kind == Kind.WATCHER && target != null) retreat(server, target, c);
+		}
+	}
+
+	/**
+	 * The mask watcher (decision 129, the owner's idea): it hangs still and stares at the nearest player, turning after
+	 * them; while they do not look at it, it creeps closer. Once they have looked straight at it for {@code stareTicks},
+	 * it is behind their back and strikes.
+	 */
+	private void watch(ServerLevel server, ConfigTree.Section c) {
+		Player watched = null;
+		double best = c.d("stareRange") * c.d("stareRange");
+		for (Player p : server.players()) {
+			if (p.isSpectator() || !p.isAlive() || CutsceneGuard.isProtected(p)) continue;
+			double d = p.distanceToSqr(this);
+			if (d < best) {
+				best = d;
+				watched = p;
+			}
+		}
+		if (watched == null) {
+			stared = 0;
+			steer(server, null, c);
+			return;
+		}
+		// it never takes its eyes off them
+		Vec3 eye = getEyePosition(), theirs = watched.getEyePosition();
+		Vec3 to = theirs.subtract(eye);
+		float yaw = (float) (Mth.atan2(to.z, to.x) * (180 / Math.PI)) - 90f;
+		float pitch = (float) -(Mth.atan2(to.y, Math.sqrt(to.x * to.x + to.z * to.z)) * (180 / Math.PI));
+		setYRot(Mth.approachDegrees(getYRot(), yaw, 20f));
+		setXRot(pitch);
+		this.yBodyRot = getYRot();
+		this.yHeadRot = getYRot();
+		// do they look back?
+		Vec3 back = eye.subtract(theirs);
+		double cos = watched.getViewVector(1f).dot(back.normalize());
+		boolean seen = cos > Math.cos(Math.toRadians(c.d("stareAngle"))) && watched.hasLineOfSight(this);
+		int ground = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, getBlockX(), getBlockZ());
+		double hover = ground + kind.hover + 0.2 * Mth.sin(tickCount * 0.06f) - getY();
+		if (seen) {
+			if (stared == 0) BendingSounds.play(server, position(), "spirit.mask_watcher_stare", 0.9f);
+			stared++;
+			setDeltaMovement(getDeltaMovement().scale(0.5).add(0, Mth.clamp(hover, -0.1, 0.1), 0));
+		} else {
+			stared = Math.max(0, stared - 2);
+			// unwatched, it drifts closer
+			Vec3 step = Vec3.ZERO;
+			if (Math.sqrt(best) > c.d("creepFrom")) step = new Vec3(to.x, 0, to.z).normalize().scale(c.d("speed"));
+			setDeltaMovement(getDeltaMovement().scale(0.6).add(step.scale(0.4)).add(0, Mth.clamp(hover, -0.1, 0.1) * 0.4, 0));
+		}
+		if (stared >= c.i("stareTicks") && cooldown == 0) behind(server, watched, c);
+	}
+
+	/** It is behind them: a blink, a cry, and its blow on the attack animation's frame. */
+	private void behind(ServerLevel server, Player p, ConfigTree.Section c) {
+		Vec3 back = Vec3.directionFromRotation(0, p.getYRot()).scale(-c.d("behindDistance"));
+		Vec3 spot = null;
+		for (Vec3 tryAt : new Vec3[] {back, back.yRot(0.7f), back.yRot(-0.7f), back.scale(0.6)}) {
+			Vec3 at = p.position().add(tryAt);
+			for (int dy = 1; dy >= -2 && spot == null; dy--) {
+				net.minecraft.core.BlockPos feet = net.minecraft.core.BlockPos.containing(at.x, p.getY() + dy, at.z);
+				if (server.getBlockState(feet).isAir() && server.getBlockState(feet.above()).isAir() && server.getBlockState(feet.above(2)).isAir()
+						&& !server.getBlockState(feet.below()).isAir()) {
+					spot = new Vec3(at.x, feet.getY(), at.z);
+				}
+			}
+			if (spot != null) break;
+		}
+		stared = 0;
+		if (spot == null) {
+			cooldown = 20;
+			return;
+		}
+		Fx.send(server, "spirit.watcher_blink", position().add(0, 1, 0), Vec3.ZERO, 1f, 0);
+		teleportTo(spot.x, spot.y + kind.hover, spot.z);
+		Vec3 to = p.position().subtract(spot);
+		setYRot((float) (Mth.atan2(to.z, to.x) * (180 / Math.PI)) - 90f);
+		this.yBodyRot = getYRot();
+		this.yHeadRot = getYRot();
+		Fx.send(server, "spirit.watcher_blink", position().add(0, 1, 0), Vec3.ZERO, 1.4f, 0);
+		BendingSounds.play(server, position(), "spirit.mask_watcher_blink", 1.4f);
+		BendingSounds.play(server, position(), "spirit.mask_watcher_attack", 1.2f);
+		struck = p;
+		if (!p.isCreative()) setTarget(p);
+		attackAge = 0;
+		setAnim(ATTACK);
+	}
+
+	/** After its blow it is gone again, out to where it can stare from. */
+	private void retreat(ServerLevel server, LivingEntity from, ConfigTree.Section c) {
+		for (int i = 0; i < 8; i++) {
+			double a = random.nextDouble() * Math.PI * 2, d = c.d("retreatMin") + random.nextDouble() * (c.d("retreatMax") - c.d("retreatMin"));
+			int x = Mth.floor(from.getX() + Math.cos(a) * d), z = Mth.floor(from.getZ() + Math.sin(a) * d);
+			if (!server.isLoaded(new net.minecraft.core.BlockPos(x, 0, z))) continue;
+			int y = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+			if (Math.abs(y - from.getY()) > 8) continue;
+			Fx.send(server, "spirit.watcher_blink", position().add(0, 1, 0), Vec3.ZERO, 1f, 0);
+			teleportTo(x + 0.5, y + kind.hover, z + 0.5);
+			setTarget(null);
+			struck = null;
+			return;
 		}
 	}
 
@@ -290,18 +402,6 @@ public class Spirit extends PathfinderMob {
 			}
 			Fx.send(server, "spirit.ink_splash", aim, Vec3.ZERO, 1f, 0);
 		});
-	}
-
-	/** The watcher blinks to stand just behind its prey. */
-	private void blink(ServerLevel server, LivingEntity target, ConfigTree.Section c) {
-		Vec3 behind = target.position().subtract(Vec3.directionFromRotation(0, target.getYRot()).scale(2.2));
-		int ground = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(behind.x), Mth.floor(behind.z));
-		if (Math.abs(ground - target.getY()) > 4) return;
-		Fx.send(server, "spirit.watcher_blink", position().add(0, 1, 0), Vec3.ZERO, 1f, 0);
-		teleportTo(behind.x, ground + kind.hover, behind.z);
-		Fx.send(server, "spirit.watcher_blink", position().add(0, 1, 0), Vec3.ZERO, 1f, 0);
-		BendingSounds.play(server, position(), "spirit.mask_watcher_blink", 1f);
-		blinkCooldown = c.i("blinkCooldown");
 	}
 
 	/** Who a blow at {@code at} within {@code r} hurts: players and creatures, never other spirits. */

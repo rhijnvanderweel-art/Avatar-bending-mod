@@ -750,6 +750,18 @@
   "seconds": 1.45
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/breath.ogg",
+  "category": "Koh",
+  "description": "A slow heavy breath out of the dark (decision 129)",
+  "seconds": 3.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/creak.ogg",
+  "category": "Koh",
+  "description": "The stone of Koh's lair creaking somewhere near (decision 129): slow stick-slip groans",
+  "seconds": 2.8
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/koh/crush.ogg",
   "category": "Koh",
   "description": "The monster face's blow lands: a deep crunching impact",
@@ -762,6 +774,18 @@
   "seconds": 5.0
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/drip.ogg",
+  "category": "Koh",
+  "description": "Water dripping in the dark of Koh's lair (decision 129): a single drop in a cave",
+  "seconds": 2.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/drop.ogg",
+  "category": "Koh",
+  "description": "Koh drops from the ceiling (decision 129): a rush of air and a heavy landing",
+  "seconds": 1.82
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/koh/face_back.ogg",
   "category": "Koh",
   "description": "Your face is your own again: a soft breath in and a warm tone",
@@ -772,6 +796,12 @@
   "category": "Koh",
   "description": "Koh changes his face: a wet crack and a turning whoosh",
   "seconds": 1.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/flicker.ogg",
+  "category": "Koh",
+  "description": "The dark flickers (decision 129): an electric crackle and a dying buzz",
+  "seconds": 0.35
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/koh/gather.ogg",
@@ -790,6 +820,12 @@
   "category": "Koh",
   "description": "Koh's lair: a slow dark drone, a cold draught and far-off creaks (loop)",
   "seconds": 12.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/legs.ogg",
+  "category": "Koh",
+  "description": "Koh's many legs on the stone as he crawls (decision 129): a dry chitinous rattle with knocks under it",
+  "seconds": 1.3
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/koh/notice.ogg",
@@ -846,6 +882,12 @@
   "seconds": 1.8
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/skitter_far.ogg",
+  "category": "Koh",
+  "description": "Something skittering inside the walls, far off (decision 129)",
+  "seconds": 2.6
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/koh/sting.ogg",
   "category": "Koh",
   "description": "A horror sting when Koh is suddenly face to face: a clashing cluster of high strings swelling to a hit",
@@ -862,6 +904,18 @@
   "category": "Koh",
   "description": "Koh speaks: a slow, breathy whisper close to the ear, with a low growl under it",
   "seconds": 2.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/whisper_close.ogg",
+  "category": "Koh",
+  "description": "A whisper right behind you (decision 129)",
+  "seconds": 1.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/koh/whisper_far.ogg",
+  "category": "Koh",
+  "description": "Whispers somewhere in Koh's lair, words that cannot be made out (decision 129)",
+  "seconds": 3.4
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/library/seal_close.ogg",
@@ -1198,6 +1252,12 @@
   "category": "Spirit World",
   "description": "Screen veil when leaving (UI): a falling swell",
   "seconds": 2.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/watcher_stare.ogg",
+  "category": "Spirits",
+  "description": "The mask watcher, looked at (decision 129): a thin glassy tone rising under a hush",
+  "seconds": 2.2
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg",

@@ -15,7 +15,8 @@ import net.minecraft.world.entity.HumanoidArm;
 import com.avatarbending.bender.PublicBenderState;
 
 /**
- * Water on the body, for every viewer: the Water Whip wound around the forearm while it is out (both arms at full moon).
+ * Water on the body, for every viewer: the Water Whip wound around the forearm while it is out (both arms at full moon,
+ * with one tentacle out of each hand).
  * Works for any humanoid model.
  */
 public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
@@ -41,34 +42,33 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 	}
 
 	/**
-	 * Full moon (decision 115): two water tentacles growing out of the hand, curling and swaying like an octopus's,
-	 * {@code links} pieces long. Drawn in the arm's own frame, so they follow every move of the combo.
+	 * Full moon (decisions 115, 129): one water tentacle growing out of each hand, curling and swaying like an
+	 * octopus's, {@code links} pieces long (round 21: the owner asked for one on each arm, not two). Drawn in the arm's own
+	 * frame, so it follows every move of the combo.
 	 */
 	private static void tentacles(PoseStack pose, SubmitNodeCollector collector, float age, int light, boolean right, int links) {
 		EntityRenderState st = new EntityRenderState();
 		st.ageInTicks = age;
-		for (int k = 0; k < 2; k++) {
+		pose.pushPose();
+		// out of the hand, down the arm, leaning a little outwards
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(-90f));
+		WindModels.rotate(pose, Axis.YP.rotationDegrees((right ? -1 : 1) * 14f));
+		for (int i = 0; i < links; i++) {
+			float thick = 0.28f - 0.018f * i;
+			float len = 0.38f;
 			pose.pushPose();
-			// out of the hand, down the arm, the two splayed a little apart
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(-90f + (k == 0 ? -14f : 14f)));
-			WindModels.rotate(pose, Axis.YP.rotationDegrees((right ? -1 : 1) * (k == 0 ? 10f : 22f)));
-			for (int i = 0; i < links; i++) {
-				float thick = 0.24f - 0.016f * i;
-				float len = 0.36f;
-				pose.pushPose();
-				pose.scale(thick / 0.2f, thick / 0.2f, len / 0.5f);
-				WaterModels.water(collector, WaterModels.segment(), st, pose, light, 0xE0FFFFFF);
-				pose.popPose();
-				pose.translate(0f, 0f, len * 0.92f);
-				float wave = (float) Math.sin(age * 0.18f + i * 0.7f + k * 2.1f);
-				WindModels.rotate(pose, Axis.XP.rotationDegrees(7f + wave * 9f));
-				WindModels.rotate(pose, Axis.YP.rotationDegrees(wave * 7f * (k == 0 ? 1 : -1)));
-			}
+			pose.scale(thick / 0.2f, thick / 0.2f, len / 0.5f);
+			WaterModels.water(collector, WaterModels.segment(), st, pose, light, 0xE0FFFFFF);
 			pose.popPose();
+			pose.translate(0f, 0f, len * 0.92f);
+			float wave = (float) Math.sin(age * 0.18f + i * 0.7f + (right ? 0f : 2.1f));
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(7f + wave * 9f));
+			WindModels.rotate(pose, Axis.YP.rotationDegrees(wave * 7f * (right ? 1 : -1)));
 		}
+		pose.popPose();
 	}
 
-	/** First person (full moon): shorter tentacles on the visible arm. */
+	/** First person (full moon): a shorter tentacle on the visible arm. */
 	public static void firstPersonTentacles(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, float age, int light) {
 		pose.pushPose();
 		arm.translateAndRotate(pose);

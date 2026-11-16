@@ -2073,6 +2073,92 @@ def koh_skitter():
     return s.fade(s.reverb(clicks, wet=0.4, tail=0.8))
 
 
+@sound("koh/legs", "Koh", "Koh's many legs on the stone as he crawls (decision 129): a dry chitinous rattle with knocks under it")
+def koh_legs():
+    dur = 0.6
+    clicks = s.bandpass(s.crackle(dur, 150, 0.0018), 1800, 7500) * s.env_adsr(dur, 0.03, 0.15, 0.7, 0.25)
+    knocks = s.lowpass(s.crackle(dur, 22, 0.012), 700) * s.env_adsr(dur, 0.02, 0.2, 0.6, 0.3) * 0.8
+    return s.fade(s.reverb(s.mix((clicks, 0.9, 0), (knocks, 0.7, 0)), wet=0.35, tail=0.7))
+
+
+@sound("koh/creak", "Koh", "The stone of Koh's lair creaking somewhere near (decision 129): slow stick-slip groans")
+def koh_creak():
+    dur = 1.6
+    t = s.t_axis(dur)
+    rate = 34 + 18 * np.sin(2 * np.pi * t * 0.9)
+    phase = np.cumsum(rate) / s.SR
+    pulses = (np.sin(2 * np.pi * phase) > 0.96).astype(float)
+    body = s.bandpass(pulses + 0.15 * s.brown(dur), 180, 1400) * s.env_swell(dur, 0.45, 1.6)
+    return s.fade(s.reverb(body * 1.6, wet=0.5, tail=1.2))
+
+
+@sound("koh/drip", "Koh", "Water dripping in the dark of Koh's lair (decision 129): a single drop in a cave")
+def koh_drip():
+    drop = s.osc(0.09, 900, 1900, "sine") * s.env_exp(0.09, 0.001, 0.02)
+    return s.fade(s.reverb(s.fit(drop, int(0.9 * s.SR)), room=0.8, wet=0.6, tail=1.4))
+
+
+@sound("koh/skitter_far", "Koh", "Something skittering inside the walls, far off (decision 129)")
+def koh_skitter_far():
+    dur = 1.3
+    clicks = s.lowpass(s.bandpass(s.crackle(dur, 90, 0.002), 900, 5000), 3000) * s.env_swell(dur, 0.5, 1.4)
+    return s.fade(s.reverb(clicks * 0.8, room=0.8, wet=0.65, tail=1.3))
+
+
+@sound("koh/breath", "Koh", "A slow heavy breath out of the dark (decision 129)")
+def koh_breath():
+    dur = 2.2
+    inhale = s.sweep_bandpass(s.pink(1.0), 300, 1100, q=1.4) * s.env_swell(1.0, 0.8, 1.6)
+    exhale = s.sweep_bandpass(s.pink(1.2), 900, 250, q=1.4) * s.env_swell(1.2, 0.25, 1.4)
+    rattle = s.lowpass(s.crackle(1.2, 30, 0.01), 400) * s.env_swell(1.2, 0.3, 1.5) * 0.4
+    return s.fade(s.reverb(s.mix((inhale, 0.7, 0), (exhale, 0.9, 1.0), (rattle, 0.6, 1.0)), wet=0.4, tail=1.0))
+
+
+def _whisper(dur, rate, lo, hi):
+    t = s.t_axis(dur)
+    syll = np.clip(np.sin(2 * np.pi * t * rate + 1.3 * np.sin(2 * np.pi * t * 1.7)), 0, 1) ** 2
+    hiss = s.bandpass(s.white(dur), lo, hi) * syll
+    sibil = s.highpass(s.white(dur), 4500) * (syll > 0.85) * 0.5
+    return s.mix((hiss, 1.0, 0), (sibil, 0.6, 0)) * s.env_swell(dur, 0.5, 1.4)
+
+
+@sound("koh/whisper_far", "Koh", "Whispers somewhere in Koh's lair, words that cannot be made out (decision 129)")
+def koh_whisper_far():
+    return s.fade(s.reverb(_whisper(2.0, 4.5, 600, 3200) * 0.8, room=0.8, wet=0.6, tail=1.4))
+
+
+@sound("koh/whisper_close", "Koh", "A whisper right behind you (decision 129)")
+def koh_whisper_close():
+    return s.fade(s.reverb(_whisper(1.4, 5.5, 900, 6500), wet=0.15, tail=0.4))
+
+
+@sound("koh/flicker", "Koh", "The dark flickers (decision 129): an electric crackle and a dying buzz")
+def koh_flicker():
+    dur = 0.35
+    buzz = s.bandpass(s.osc(dur, 100, 96, "saw"), 80, 2000) * s.env_exp(dur, 0.002, 0.08) * 0.6
+    crack = s.bandpass(s.crackle(dur, 200, 0.001), 2000, 8000) * s.env_exp(dur, 0.001, 0.05)
+    return s.fade(s.mix((buzz, 0.8, 0), (crack, 0.9, 0)))
+
+
+@sound("koh/drop", "Koh", "Koh drops from the ceiling (decision 129): a rush of air and a heavy landing")
+def koh_drop():
+    whoosh = s.sweep_bandpass(s.pink(0.45), 2500, 300, q=1.5) * s.env_swell(0.45, 0.8, 2.0)
+    thud = s.mix((s.osc(0.6, 70, 32, "sine") * s.env_exp(0.6, 0.002, 0.18), 1.0, 0),
+                 (s.lowpass(s.brown(0.6), 500) * s.env_exp(0.6, 0.002, 0.12), 0.8, 0))
+    return s.fade(s.reverb(s.mix((whoosh, 0.8, 0), (thud, 1.0, 0.42)), wet=0.35, tail=0.8))
+
+
+@sound("spirit/watcher_stare", "Spirits", "The mask watcher, looked at (decision 129): a thin glassy tone rising under a hush")
+def spirit_watcher_stare():
+    dur = 1.3
+    t = s.t_axis(dur)
+    tone = sum(s.osc(dur, f, f * 1.6, "sine") * w for f, w in ((660, 0.5), (990, 0.3), (1320, 0.2)))
+    trem = 0.6 + 0.4 * np.sin(2 * np.pi * t * 7)
+    hush = s.bandpass(s.white(dur), 2000, 7000) * 0.15
+    return s.fade(s.reverb(s.mix((tone * trem * s.env_swell(dur, 0.85, 1.5), 1.0, 0), (hush * s.env_swell(dur, 0.6, 1.2), 0.7, 0)),
+                           wet=0.45, tail=0.9))
+
+
 @sound("koh/rush", "Koh", "Koh rushes at you: a flurry of clicking feet and a rising hiss")
 def koh_rush():
     dur = 1.3

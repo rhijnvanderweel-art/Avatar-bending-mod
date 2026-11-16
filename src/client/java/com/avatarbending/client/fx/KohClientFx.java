@@ -62,6 +62,32 @@ public final class KohClientFx {
 			}
 			level.addParticle(net.minecraft.core.particles.ParticleTypes.EXPLOSION, c.x, c.y + 0.5, c.z, 0, 0, 0);
 		});
+		// decision 129: up on the ceiling over someone, dust and grit falling where he will land
+		FxPlayer.register("koh.drop_dust", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			Vec3 to = new Vec3(fx.dx(), fx.dy(), fx.dz());
+			for (int i = 0; i < 6; i++) {
+				Vec3 p = c.add(rnd(1.2), -0.2, rnd(1.2));
+				Vfx.spawn(Vfx.Kind.SMOKE, p, 24 + RANDOM.nextInt(12)).vel(to.x * 0.02 + rnd(0.02), -0.12 - RANDOM.nextDouble() * 0.08, to.z * 0.02 + rnd(0.02))
+						.drag(0.97f, -0.01f).size(0.25f, 2.4f).color(0x4A3E3A, 0x2A2224).alpha(0.55f).fade(0.1f, 0.5f);
+			}
+			for (int i = 0; i < 3; i++) {
+				Vfx.spawn(Vfx.Kind.SPARK, c.add(rnd(1.0), -0.2, rnd(1.0)), 16 + RANDOM.nextInt(8)).vel(rnd(0.01), -0.3, rnd(0.01)).drag(0.99f, -0.02f)
+						.size(0.05f, 1f).color(0x6A5A50, 0x3A3030).stretch(0.8f);
+			}
+		});
+		// decision 129: he lands: a ring of dust and stone thrown up round him
+		FxPlayer.register("koh.drop_land", (level, fx, q) -> {
+			Vec3 c = at(fx);
+			float r = Math.max(1f, fx.scale());
+			Vfx.spawn(Vfx.Kind.RING, c.add(0, 0.15, 0), 12).normal(0, 1, 0).size(0.5f, r * 2.4f).color(0x6A5A50, 0x2A2020).alpha(0.85f);
+			for (int i = 0; i < 26; i++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2, d = RANDOM.nextDouble() * r;
+				Vec3 p = c.add(Math.cos(a) * d, 0.2, Math.sin(a) * d);
+				Vfx.spawn(Vfx.Kind.SMOKE, p, 26 + RANDOM.nextInt(18)).vel(Math.cos(a) * 0.12, 0.05 + RANDOM.nextDouble() * 0.08, Math.sin(a) * 0.12)
+						.drag(0.9f, 0.004f).size(0.6f, 3.2f).color(0x3E3434, 0x1E1818).alpha(0.75f).fade(0.05f, 0.4f);
+			}
+		});
 		FxPlayer.register("koh.defeat", (level, fx, q) -> {
 			Vec3 c = at(fx);
 			for (int k = 0; k < Vfx.count(60); k++) {

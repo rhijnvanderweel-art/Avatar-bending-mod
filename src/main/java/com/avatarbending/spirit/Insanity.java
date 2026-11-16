@@ -99,7 +99,9 @@ public final class Insanity {
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			State s = STATES.computeIfAbsent(p.getUUID(), k -> new State());
 			float now = of(p);
-			boolean fog = !p.isSpectator() && !p.isCreative() && p.isAlive() && wilds != null && p.level() == wilds && inFog(wilds, p.blockPosition());
+			// creative players feel it too (round 21: the owner, testing in creative, saw the meter never move); the
+			// possession's harm still cannot touch them
+			boolean fog = !p.isSpectator() && p.isAlive() && wilds != null && p.level() == wilds && inFog(wilds, p.blockPosition());
 			s.inFog = fog;
 			if (fog) {
 				float rate = 100f / Math.max(1f, c.f("riseSeconds") * 20f);

@@ -6458,9 +6458,21 @@ MOTION_BLOCKING = [
 ] + [n for n in WILDS if n not in WILDS_PLANTS]
 
 
+LEAVES = {"spirit_leaves"}
+
+
 def motion_blocking_tag():
-    write_json(ROOT / "src/main/resources/data/minecraft/tags/block/blocks_motion_in_heightmap.json",
-               {"replace": False, "values": [f"avatarbending:{n}" for n in MOTION_BLOCKING]})
+    """26.3 decides "blocks motion" by tags, and only vanilla's blocks are in them: the mod's solid blocks go into all
+    four (decisions 128, 129). The heightmaps MOTION_BLOCKING and OCEAN_FLOOR read blocks_motion_in_heightmap;
+    MOTION_BLOCKING_NO_LEAVES reads blocks_motion_in_heightmap_no_leaves (round 21: missing from it, every wild spirit
+    and lost soul looked for the ground at the bottom of the world and never appeared)."""
+    tags = ROOT / "src/main/resources/data/minecraft/tags/block"
+    solid = [f"avatarbending:{n}" for n in MOTION_BLOCKING]
+    no_leaves = [f"avatarbending:{n}" for n in MOTION_BLOCKING if n not in LEAVES]
+    write_json(tags / "blocks_motion.json", {"replace": False, "values": solid})
+    write_json(tags / "blocks_motion_in_heightmap.json", {"replace": False, "values": solid})
+    write_json(tags / "blocks_motion_no_leaves.json", {"replace": False, "values": no_leaves})
+    write_json(tags / "blocks_motion_in_heightmap_no_leaves.json", {"replace": False, "values": no_leaves})
 
 
 def wilds_drops_and_tools():

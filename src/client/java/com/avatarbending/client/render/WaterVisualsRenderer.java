@@ -81,7 +81,8 @@ public final class WaterVisualsRenderer {
 
 	/**
 	 * Full-moon tentacles strike (decision 115): from the bender's arms (flags: 1 right, 2 left, 3 both) they arc out to
-	 * {@code impact} and slap down; flags 8 is the spin, four tentacles sweeping a circle {@code radius} wide around them.
+	 * {@code impact} and slap down, one tentacle from each arm; flags 8 is the spin, the two tentacles sweeping a circle
+	 * {@code radius} wide around them.
 	 * {@code fromBender} points from the bender's feet to the impact.
 	 */
 	public static void tentacles(Vec3 impact, Vec3 fromBender, float radius, int flags) {
@@ -463,10 +464,10 @@ public final class WaterVisualsRenderer {
 		Vec3 right = new Vec3(-fwd.z, 0, fwd.x);
 		Vec3 chest = feet.add(0, 1.3, 0);
 		if ((t.flags & 8) != 0) {
-			// the spin: four tentacles sweeping round at their full length
+			// the spin: the two tentacles (one from each arm, round 21) sweeping round at their full length
 			double turn = f * Math.PI * 2;
-			for (int k = 0; k < 4; k++) {
-				double a = turn + k * Math.PI / 2;
+			for (int k = 0; k < 2; k++) {
+				double a = turn + k * Math.PI;
 				Vec3 dir = new Vec3(Math.cos(a), 0, Math.sin(a));
 				Vec3 tip = chest.add(dir.scale(t.size * out)).add(0, -0.4, 0);
 				arc(pose, c, st, chest.add(dir.scale(0.4)), tip, 0.6 * out, cam, 0.34f);
@@ -477,12 +478,10 @@ public final class WaterVisualsRenderer {
 			boolean rightArm = side == 0;
 			if ((t.flags & (rightArm ? 1 : 2)) == 0) continue;
 			Vec3 hand = chest.add(right.scale(rightArm ? 0.4 : -0.4)).add(fwd.scale(0.3)).add(0, -0.15, 0);
-			for (int k = 0; k < 2; k++) {
-				Vec3 spread = right.scale((k == 0 ? 0.6 : -0.6) * t.size * 0.4);
-				Vec3 target = t.pos.add(spread);
-				Vec3 tip = hand.add(target.subtract(hand).scale(out));
-				arc(pose, c, st, hand, tip, hand.distanceTo(tip) * 0.25, cam, 0.42f);
-			}
+			// one tentacle from each arm (round 21), a little to its own side of the target
+			Vec3 target = t.pos.add(right.scale((rightArm ? 0.35 : -0.35) * t.size * 0.4));
+			Vec3 tip = hand.add(target.subtract(hand).scale(out));
+			arc(pose, c, st, hand, tip, hand.distanceTo(tip) * 0.25, cam, 0.48f);
 		}
 	}
 

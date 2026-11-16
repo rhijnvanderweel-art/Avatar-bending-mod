@@ -318,8 +318,62 @@
    1350
   ]
  ],
+ "fogOfLostSouls.soulMaxDistance": [
+  40.0
+ ],
+ "fogOfLostSouls.soulMinDistance": [
+  18.0
+ ],
+ "fogOfLostSouls.soulSpawnEveryTicks": [
+  100
+ ],
+ "fogOfLostSouls.soulsPerPlayer": [
+  5
+ ],
  "items.windStaff.boostCooldownTicks": [
   30
+ ],
+ "koh.encounter.firstScareTicks": [
+  220
+ ],
+ "koh.encounter.scareEveryTicks": [
+  220
+ ],
+ "koh.encounter.scareJitterTicks": [
+  140
+ ],
+ "koh.fight.airDamage": [
+  6.0
+ ],
+ "koh.fight.boltDamage": [
+  10.0
+ ],
+ "koh.fight.breathDamage": [
+  4.0
+ ],
+ "koh.fight.earthDamage": [
+  11.0
+ ],
+ "koh.fight.faceSeconds": [
+  12
+ ],
+ "koh.fight.health": [
+  420.0
+ ],
+ "koh.fight.healthPerExtraPlayer": [
+  180.0
+ ],
+ "koh.fight.monkeyDamage": [
+  6.0
+ ],
+ "koh.fight.monsterDamage": [
+  16.0
+ ],
+ "koh.fight.ownDamage": [
+  9.0
+ ],
+ "koh.fight.waterDamage": [
+  4.0
  ],
  "koizilla.acceleration": [
   0.08
@@ -369,6 +423,60 @@
  ],
  "spirit.talkRange": [
   6.0
+ ],
+ "spirits.hollow_stag.damage": [
+  6.0
+ ],
+ "spirits.hollow_stag.health": [
+  30.0
+ ],
+ "spirits.ink_serpent.damage": [
+  5.0
+ ],
+ "spirits.ink_serpent.health": [
+  22.0
+ ],
+ "spirits.ink_serpent.spitDamage": [
+  3.0
+ ],
+ "spirits.lantern_wisp.damage": [
+  4.0
+ ],
+ "spirits.lantern_wisp.health": [
+  14.0
+ ],
+ "spirits.mask_watcher.damage": [
+  3.0
+ ],
+ "spirits.mask_watcher.drain": [
+  4.0
+ ],
+ "spirits.mask_watcher.health": [
+  26.0
+ ],
+ "spirits.maxDistance": [
+  40.0
+ ],
+ "spirits.minDistance": [
+  22.0
+ ],
+ "spirits.perPlayer": [
+  3
+ ],
+ "spirits.spawnEveryTicks": [
+  160
+ ],
+ "spirits.stone_crab.damage": [
+  7.0
+ ],
+ "spirits.stone_crab.health": [
+  40.0
+ ],
+ "spirits.weights.spirit_dunes.mask_watcher": [
+  0
+ ],
+ "spirits.weights.spirit_plains.mask_watcher": [
+  0
  ],
  "water.sourceRange": [
   8

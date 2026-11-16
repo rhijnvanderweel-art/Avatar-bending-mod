@@ -18,7 +18,8 @@ import com.avatarbending.client.render.SummonedMoonRenderer;
 import com.avatarbending.entity.DustCloud;
 
 /**
- * Dust Veil: inside someone else's dust cloud the fog closes in to about three blocks and turns sandy. Moon Call's
+ * Dust Veil: inside someone else's dust cloud the fog closes in to about three blocks and turns sandy. Koh's lair closes
+ * in black (decision 129). Moon Call's
  * summoned moon gives the night fog a red cast (decision 115). Inside Ocean's Wrath's tsunami the water is murky
  * (decision 121).
  */
@@ -29,6 +30,8 @@ public abstract class FogRendererMixin {
 			CallbackInfoReturnable<FogData> cir) {
 		// inside Ocean's Wrath's tsunami: murky water a few blocks deep (decision 121)
 		com.avatarbending.client.water.TsunamiView.fog(cir.getReturnValue(), delta.getGameTimeDeltaPartialTick(false));
+		// Koh's lair is dark (decision 129)
+		com.avatarbending.client.koh.KohClient.fog(cir.getReturnValue());
 		DustCloud cloud = DustClouds.veiling(camera.entity(), camera.position());
 		if (cloud == null) return;
 		FogData fog = cir.getReturnValue();
@@ -45,6 +48,7 @@ public abstract class FogRendererMixin {
 			Vector4f color, CallbackInfo ci) {
 		SummonedMoonRenderer.fog(color);
 		com.avatarbending.client.water.TsunamiView.fogColor(color, partialTick);
+		com.avatarbending.client.koh.KohClient.fogColor(color);
 		DustCloud cloud = DustClouds.veiling(camera.entity(), camera.position());
 		if (cloud == null) return;
 		float k = 0.85f * cloud.density();

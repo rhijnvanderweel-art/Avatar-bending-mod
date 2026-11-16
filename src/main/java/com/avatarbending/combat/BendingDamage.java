@@ -75,7 +75,7 @@ public final class BendingDamage {
 	public static float hurt(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
 		if (target == attacker.entity() || !target.isAlive()) return 0;
 		ServerLevel level = attacker.level();
-		float amount = base * Modifiers.damage(attacker, ability) * againstCreature(target);
+		float amount = base * Modifiers.damage(attacker, ability) * againstCreature(target) * againstBeam(ability, target);
 		Vec3 from = attacker.entity().position();
 		if (kind != Kind.LIGHTNING) { // Lightning Strike goes through every shield, sphere and guard
 			for (Defense d : DEFENSES) {
@@ -100,7 +100,7 @@ public final class BendingDamage {
 	public static float pierce(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
 		if (target == attacker.entity() || !target.isAlive()) return 0;
 		ServerLevel level = attacker.level();
-		float amount = base * Modifiers.damage(attacker, ability) * againstCreature(target);
+		float amount = base * Modifiers.damage(attacker, ability) * againstCreature(target) * againstBeam(ability, target);
 		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
 				attacker.entity(), attacker.entity());
 		cookIfFire(target, kind);
@@ -109,18 +109,36 @@ public final class BendingDamage {
 		return amount;
 	}
 
+	/** The beams (decision 129): what pours damage on whoever stands in it for as long as it is held. */
+	private static final java.util.Set<String> BEAMS = java.util.Set.of("fire.inferno_blast", "fire.flame_stream", "water.water_cannon",
+			"air.gale_cannon");
+
+	/**
+	 * How much of a beam's damage reaches {@code target} (decision 129). A player can step out of a beam or shield
+	 * themselves; the mod's people cannot, so a beam melted bosses in seconds: against a bender
+	 * {@code combat.beams.vsBender} of it, against a boss (Hama, Iroh, Koh) {@code vsBoss}. Anything else takes all of it.
+	 */
+	public static float againstBeam(AbilityDef ability, LivingEntity target) {
+		if (ability == null || !BEAMS.contains(ability.id()) || target instanceof net.minecraft.world.entity.player.Player) return 1f;
+		com.avatarbending.config.ConfigTree.Section c = com.avatarbending.config.BendingConfig.get().section("combat.beams");
+		if (target instanceof com.avatarbending.spirit.koh.Koh || (target instanceof com.avatarbending.npc.BenderNpc npc
+				&& npc.variant().kind() == com.avatarbending.npc.NpcVariant.Kind.CHARACTER)) return c.f("vsBoss");
+		if (target instanceof com.avatarbending.npc.BenderNpc || target instanceof Benders.BenderProvider) return c.f("vsBender");
+		return 1f;
+	}
+
 	/** Creatures the mod treats as big game: bending hits them harder (decision 128). */
 	public static final TagKey<net.minecraft.world.entity.EntityType<?>> BIG_GAME = TagKey.create(Registries.ENTITY_TYPE, AvatarBending.id("big_game"));
 
 	/**
-	 * How much harder bending hits {@code target} than a player (decision 128): players and the mod's own people take the
-	 * plain damage (it is kept low so nobody is one-shot through armor that does not count); every other creature takes
+	 * How much harder bending hits {@code target} than a player (decision 128): players and the mod's own people (Koh
+	 * too, decision 129) take the plain damage (it is kept low so nobody is one-shot through armor that does not count); every other creature takes
 	 * {@code combat.mobs.damageMultiplier} times as much, big game ({@link #BIG_GAME}) {@code bigGameMultiplier} times,
 	 * and a creature with a lot of health a little more again.
 	 */
 	public static float againstCreature(LivingEntity target) {
 		if (target instanceof net.minecraft.world.entity.player.Player || target instanceof Benders.BenderProvider
-				|| target instanceof com.avatarbending.npc.BenderNpc) return 1f;
+				|| target instanceof com.avatarbending.npc.BenderNpc || target instanceof com.avatarbending.spirit.koh.Koh) return 1f;
 		com.avatarbending.config.ConfigTree.Section c = com.avatarbending.config.BendingConfig.get().section("combat.mobs");
 		float m = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target.getType()).is(BIG_GAME)
 				? c.f("bigGameMultiplier") : c.f("damageMultiplier");

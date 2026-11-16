@@ -35,6 +35,14 @@ public final class ClientSounds {
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(h.value(), p, 1f));
 	}
 
+	/** Plays a sound at a place, heard only by the local player (decision 129: the noises of Koh's lair round them). */
+	public static void at(String id, double x, double y, double z, float volume, float pitch) {
+		Holder<SoundEvent> h = ModSounds.get(id);
+		Minecraft mc = Minecraft.getInstance();
+		if (h == null || mc.level == null) return;
+		mc.level.playLocalSound(x, y, z, h.value(), net.minecraft.sounds.SoundSource.HOSTILE, volume, pitch, false);
+	}
+
 	/**
 	 * Starts (or keeps) a loop that follows an entity; key identifies it so it can be stopped. Callers call this every
 	 * tick while the loop is wanted, so a loop the sound engine dropped (sound reload, new audio device) starts again.

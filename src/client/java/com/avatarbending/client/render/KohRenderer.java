@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.client.render.model.MeshAsset;
@@ -53,7 +54,14 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 	public static class State extends EntityRenderState {
 		int anim, face, oldFace;
 		float yaw, frame, change = 1f, hurt, death, loom;
+		/** Decision 129: the surface he clings to, his feet on it (from his entity position) and his body's turn. */
+		net.minecraft.core.Direction surface = net.minecraft.core.Direction.UP;
+		float feetX, feetY, feetZ;
+		final Quaternionf turn = new Quaternionf();
 	}
+
+	/** The ground each Koh has covered, for his crawl loop: x, y, z last seen and the distance so far. */
+	private static final Map<Koh, double[]> COVERED = new WeakHashMap<>();
 
 	/** How far his face drops when he looms face to face (to a player's eyes), and how far his body arches up. */
 	private static final float LOOM_DROP = 1.55f, LOOM_ARCH = 22f;
@@ -86,8 +94,8 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 			case Koh.STRIKE -> Mth.clamp(since, 0f, 11f);
 			case Koh.LUNGE -> Mth.clamp(since, 0f, 7f);
 			case Koh.LOOM -> ((koh.tickCount + partialTick) / 3f) % 16f;
-			// a planted foot slides back 1.25 blocks per loop: the loop follows the ground he covers
-			case Koh.CRAWL -> (koh.walkAnimation.position(partialTick) / 0.6f / 1.25f * 16f) % 16f;
+			// a planted foot slides back 1.25 blocks per loop: the loop follows the ground he covers, up walls too
+			case Koh.CRAWL -> (float) (covered(koh, partialTick) / 1.25 * 16.0) % 16f;
 			default -> ((koh.tickCount + partialTick) / 3f) % 16f;
 		};
 		// a face change: the plate turns edge-on with the old face, and back with the new one
@@ -101,6 +109,35 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 		state.loom = state.anim == Koh.LOOM ? Math.min(1f, since / 4f) : 0f;
 		state.hurt = koh.hurtTime > 0 ? koh.hurtTime / 10f : 0f;
 		state.death = koh.deathTime > 0 ? Math.min(1f, (koh.deathTime + partialTick) / 20f) : 0f;
+		// on the floor, a wall or the ceiling: his body's up is the surface's face, his front where he heads
+		net.minecraft.core.Direction n = koh.surface();
+		state.surface = n;
+		Vec3 feet = Koh.feetOffset(n, koh.getBbWidth(), koh.getBbHeight());
+		state.feetX = (float) feet.x;
+		state.feetY = (float) feet.y;
+		state.feetZ = (float) feet.z;
+		float yaw = n.getAxis() == net.minecraft.core.Direction.Axis.Y ? state.yaw : koh.getYRot();
+		Vec3 fwd = Vec3.directionFromRotation(n.getAxis() == net.minecraft.core.Direction.Axis.Y ? 0f : koh.getXRot(), yaw);
+		Vec3 up = new Vec3(n.getStepX(), n.getStepY(), n.getStepZ());
+		fwd = fwd.subtract(up.scale(fwd.dot(up)));
+		if (fwd.lengthSqr() < 1e-4) fwd = Math.abs(up.y) > 0.5 ? new Vec3(0, 0, 1) : new Vec3(0, 1, 0);
+		fwd = fwd.normalize();
+		Vec3 side = up.cross(fwd).normalize();
+		org.joml.Matrix3f m = new org.joml.Matrix3f((float) side.x, (float) side.y, (float) side.z, (float) up.x, (float) up.y, (float) up.z,
+				(float) fwd.x, (float) fwd.y, (float) fwd.z);
+		state.turn.setFromNormalized(m);
+	}
+
+	/** The distance this Koh has covered on this client (any direction: over the floor, up a wall, along the ceiling). */
+	private static double covered(Koh koh, float partialTick) {
+		double x = Mth.lerp(partialTick, koh.xo, koh.getX()), y = Mth.lerp(partialTick, koh.yo, koh.getY()), z = Mth.lerp(partialTick, koh.zo, koh.getZ());
+		double[] c = COVERED.computeIfAbsent(koh, k -> new double[] {x, y, z, 0});
+		double d = Math.sqrt((x - c[0]) * (x - c[0]) + (y - c[1]) * (y - c[1]) + (z - c[2]) * (z - c[2]));
+		if (d < 4) c[3] += d;
+		c[0] = x;
+		c[1] = y;
+		c[2] = z;
+		return c[3];
 	}
 
 	@Override
@@ -119,8 +156,10 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 		});
 		if (body != null) {
 			pose.pushPose();
+			// his feet on the surface he clings to, his body turned to it (decision 129)
+			pose.translate(st.feetX, st.feetY, st.feetZ);
+			WindModels.rotate(pose, st.turn);
 			pose.translate(0f, -1.8f * st.death - LOOM_DROP * st.loom, 0f);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(-st.yaw));
 			// looming: the head stays at the front, low, and the body behind it arches up into the dark
 			if (st.loom > 0f) WindModels.rotate(pose, Axis.XP.rotationDegrees(LOOM_ARCH * st.loom));
 			pose.scale(SCALE, SCALE, SCALE);

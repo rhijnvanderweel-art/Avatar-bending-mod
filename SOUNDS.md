@@ -461,6 +461,15 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:koh.prompt_hit` | A key pressed in time (UI) | 0.5 | 1 ± 0.05 | synth `koh/prompt_hit` | implemented, not heard |
 | `avatarbending:koh.prompt_miss` | A key missed (UI) | 0.8 | 1 ± 0.05 | synth `koh/prompt_miss` | implemented, not heard |
 | `avatarbending:koh.v_strike` | Koh rears and strikes (layer) | 1 | 1 ± 0.05 | synth `koh/strike` | implemented, not heard |
+| `avatarbending:koh.v_legs` | Koh's many legs rattling on the stone (layer) | 0.9 | 1 ± 0.05 | synth `koh/legs` | implemented, not heard |
+| `avatarbending:koh.creak` | The lair's stone creaking somewhere near (client noise, layered with the creaking's twitch) | 0.8 | 1 ± 0.05 | synth `koh/creak`, vanilla `mob/creaking/creaking_twitch` | implemented, not heard |
+| `avatarbending:koh.drip` | Water dripping in the dark (client noise) | 0.6 | 1 ± 0.05 | synth `koh/drip` | implemented, not heard |
+| `avatarbending:koh.skitter_far` | Something skittering in the walls (client noise) | 0.7 | 1 ± 0.05 | synth `koh/skitter_far` | implemented, not heard |
+| `avatarbending:koh.breath` | A slow breath out of the dark (client noise) | 0.7 | 1 ± 0.05 | synth `koh/breath` | implemented, not heard |
+| `avatarbending:koh.whisper_far` | Whispers somewhere in the lair (client noise) | 0.7 | 1 ± 0.05 | synth `koh/whisper_far` | implemented, not heard |
+| `avatarbending:koh.whisper_behind` | Koh whispers right behind you | 1 | 1 ± 0.05 | synth `koh/whisper_close` | implemented, not heard |
+| `avatarbending:koh.flicker` | The dark flickers (UI) | 0.8 | 1 ± 0.05 | synth `koh/flicker` | implemented, not heard |
+| `avatarbending:koh.v_drop` | Koh dropping from the ceiling (layer) | 1 | 1 ± 0.05 | synth `koh/drop` | implemented, not heard |
 | `avatarbending:koh.bite` | Koh's jaws snap | 1 | 1 ± 0.05 | synth `koh/bite` | implemented, not heard |
 | `avatarbending:koh.crush` | The monster face's crushing blow | 1.1 | 1 ± 0.05 | synth `koh/crush` | implemented, not heard |
 | `avatarbending:koh.v_roar_synth` | Koh's roar (layer) | 1 | 1 ± 0.05 | synth `koh/roar` | implemented, not heard |
@@ -469,6 +478,12 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:koh.secret` | Koh tells an avatar the secret of reaching Tui and La | 0.9 | 1 ± 0.05 | synth `koh/secret` | implemented, not heard |
 | `avatarbending:koh.face_back` | A stolen face comes back | 0.8 | 1 ± 0.05 | synth `koh/face_back` | implemented, not heard |
 | `avatarbending:koh.v_gather` | The bender face gathers an element (layer) | 0.9 | 1 ± 0.05 | synth `koh/gather` | implemented, not heard |
+
+## Spirits
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:spirit.mask_watcher_stare` | The mask watcher notices you looking at it | 0.9 | 1 ± 0.05 | synth `spirit/watcher_stare` | implemented, not heard |
 
 ## Cues
 
@@ -695,6 +710,9 @@ and the subtitle strings). One line per sound event and per cue.
 | `koh.scream` | Koh's jumpscare: a tearing shriek, a shrieker and a roar | `koh.v_scream` × 1, 1, +0; `koh.v_shriek` × 0.8, 0.8, +0; `koh.v_roar` × 0.6, 1.3, +0 | implemented, not heard |
 | `koh.sting` | Koh suddenly face to face: the horror sting and a shriek | `koh.v_sting` × 1, 1, +0; `koh.v_shriek` × 0.5, 1.2, +0 | implemented, not heard |
 | `koh.skitter` | Koh's hundred feet on the stone | `koh.v_skitter` × 0.9, 1, +0; `koh.v_creak` × 0.6, 1.4, +0 | implemented, not heard |
+| `koh.legs` | Koh crawling: his many legs on the stone (every stride) | `koh.v_legs` × 1, 1, +0; `koh.v_creak` × 0.35, 1.5, +0 | implemented, not heard |
+| `koh.sting_close` | Koh's leap ends a hand from your face | `koh.v_sting` × 1, 1.2, +0; `koh.v_shriek` × 0.7, 1.4, +0 | implemented, not heard |
+| `koh.drop` | Koh drops from the ceiling | `koh.v_drop` × 1, 1, +0; `koh.v_creak` × 0.6, 0.8, +0 | implemented, not heard |
 | `koh.rush` | Koh rushes at you | `koh.v_rush` × 1, 1, +0; `koh.v_creak` × 0.7, 1.6, +0; `koh.v_creak` × 0.6, 1.3, +6 | implemented, not heard |
 | `koh.roar` | Koh roars as a fight begins | `koh.v_roar_synth` × 1, 1, +0; `koh.v_roar` × 0.9, 0.8, +0 | implemented, not heard |
 | `koh.notice` | Koh notices you | `koh.v_notice` × 1, 1, +0; `koh.v_moan` × 0.35, 0.5, +6 | implemented, not heard |

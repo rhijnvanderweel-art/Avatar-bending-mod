@@ -80,16 +80,29 @@ public class Koh extends PathfinderMob {
 	private static final EntityDataAccessor<Integer> ANIM_AT = SynchedEntityData.defineId(Koh.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> FACE = SynchedEntityData.defineId(Koh.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> FACE_AT = SynchedEntityData.defineId(Koh.class, EntityDataSerializers.INT);
+	/** The surface he clings to (decision 129): a {@link net.minecraft.core.Direction} index, the way its face looks. */
+	private static final EntityDataAccessor<Integer> SURFACE = SynchedEntityData.defineId(Koh.class, EntityDataSerializers.INT);
 	private static final Identifier MONKEY_SPEED = AvatarBending.id("koh_monkey_speed"), MONSTER_SLOW = AvatarBending.id("koh_monster_slow");
 
 	private BlockPos home;
 	private final KohEncounter encounter = new KohEncounter(this);
+	/** How he gets about: on every surface of his cave (decision 129). */
+	private final KohCrawler crawler = new KohCrawler(this);
+	/** Where he is crawling to and how fast (blocks a tick); null when he stays. */
+	private Vec3 goal;
+	private double goalSpeed;
+	/** The ground he has covered since his feet last clicked on the stone. */
+	private double stride;
+	private int still;
 	// the fight
 	private boolean fighting;
 	private final Set<UUID> foes = new HashSet<>();
 	private ServerBossEvent bar;
 	private int faceTimer, attackTimer = -1, attackKind, blinkCooldown, moveTimer = -1, moveKind, idleTicks;
-	private long nextMoveAt;
+	private long nextMoveAt, nextDropAt;
+	/** The drop from the ceiling (decision 129): where he lands, and how far along it is (-1: none). */
+	private Vec3 dropAt;
+	private int dropTimer = -1;
 	private final List<Vec3> marks = new ArrayList<>();
 	private Vec3 aim = Vec3.ZERO;
 
@@ -97,6 +110,22 @@ public class Koh extends PathfinderMob {
 		super(type, level);
 		setPersistenceRequired();
 		this.xpReward = 120;
+		// he moves himself, clinging to any surface: no gravity, no pushing, never stuck in the stone
+		this.noPhysics = true;
+		setNoGravity(true);
+	}
+
+	/** The surface he clings to: the way its face looks (UP the floor, DOWN the ceiling, a side a wall). */
+	public net.minecraft.core.Direction surface() {
+		return net.minecraft.core.Direction.from3DDataValue(this.entityData.get(SURFACE));
+	}
+
+	void setSurface(net.minecraft.core.Direction d) {
+		if (surface() != d) this.entityData.set(SURFACE, d.get3DDataValue());
+	}
+
+	KohCrawler crawler() {
+		return crawler;
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -115,6 +144,7 @@ public class Koh extends PathfinderMob {
 		builder.define(ANIM_AT, 0);
 		builder.define(FACE, FACE_OWN);
 		builder.define(FACE_AT, 0);
+		builder.define(SURFACE, net.minecraft.core.Direction.UP.get3DDataValue());
 	}
 
 	@Override
@@ -183,23 +213,56 @@ public class Koh extends PathfinderMob {
 		return fighting;
 	}
 
-	/** Where his face is: at the front of his body, a little above it. */
+	/** Where his face is: at the front of his body, a little off the surface he clings to. */
 	public Vec3 head() {
-		Vec3 fwd = Vec3.directionFromRotation(0, getYRot());
-		return position().add(fwd.scale(cfg().d("headForward"))).add(0, cfg().d("headHeight"), 0);
+		net.minecraft.core.Direction n = surface();
+		Vec3 up = KohCrawler.unit(n);
+		Vec3 fwd = Vec3.directionFromRotation(getXRot(), getYRot());
+		return position().add(feetOffset(n, getBbWidth(), getBbHeight())).add(fwd.scale(cfg().d("headForward"))).add(up.scale(cfg().d("headHeight")));
+	}
+
+	/**
+	 * Where his feet are from his entity position on a surface facing {@code n} (decision 129): the middle of the side of
+	 * his box that touches it (the bottom on the floor, the top on the ceiling, a side on a wall). The renderer stands his
+	 * model there.
+	 */
+	public static Vec3 feetOffset(net.minecraft.core.Direction n, float width, float height) {
+		Vec3 up = KohCrawler.unit(n);
+		double extent = n.getAxis() == net.minecraft.core.Direction.Axis.Y ? height * 0.5 : width * 0.5;
+		return new Vec3(0, height * 0.5, 0).subtract(up.scale(extent));
 	}
 
 	// ------------------------------------------------------------------ ticking
 
 	@Override
 	public void tick() {
+		this.noPhysics = true;
+		setDeltaMovement(Vec3.ZERO);
 		super.tick();
 		if (!(level() instanceof ServerLevel level)) return;
 		if (home == null) home = blockPosition();
+		if (tickCount == 1 || (tickCount % 20 == 0 && !crawler.fits(level, position()))) {
+			// never inside the stone: from a reload, a blink gone wrong, or blocks placed on him
+			KohCrawler.Spot free = crawler.spotNear(level, position(), 5);
+			if (free != null) crawler.place(free);
+		}
 		if (fighting) {
 			fight(level);
 		} else {
 			encounter.tick(level);
+		}
+		double moved = goal != null || crawler.leaping() ? crawler.crawl(level, goal == null ? position() : goal, goalSpeed) : 0;
+		if (goal != null && !crawler.leaping() && (position().distanceToSqr(goal) < 0.6 || moved < 0.001 && ++still > 30)) {
+			goal = null;
+			still = 0;
+		} else if (moved > 0.001) {
+			still = 0;
+		}
+		// his many feet on the stone (decision 129): a dry rattle every stride, faster and louder the faster he goes
+		stride += moved;
+		if (stride > 0.9) {
+			stride = 0;
+			BendingSounds.play(level, position(), "koh.legs", (float) Math.min(1.4, 0.55 + moved * 2.0));
 		}
 		// the crawl animation follows his movement; the attacks end on their own
 		int a = anim();
@@ -207,7 +270,7 @@ public class Koh extends PathfinderMob {
 			int len = a == STRIKE ? 12 : 8;
 			if (level.getGameTime() - animAt() >= len) setAnim(IDLE);
 		} else if (a != LOOM) {
-			boolean moving = getDeltaMovement().horizontalDistanceSqr() > 0.0004 || !getNavigation().isDone();
+			boolean moving = moved > 0.01;
 			if (moving && a != CRAWL) setAnim(CRAWL);
 			else if (!moving && a == CRAWL && ++idleTicks > 4) {
 				idleTicks = 0;
@@ -220,34 +283,57 @@ public class Koh extends PathfinderMob {
 	/** Turns to face a point (head and body). */
 	void faceTowards(Vec3 at, float maxTurn) {
 		Vec3 d = at.subtract(position());
+		net.minecraft.core.Direction n = surface();
+		if (n.getAxis() != net.minecraft.core.Direction.Axis.Y) {
+			// on a wall: his head turned along the wall towards them
+			if (d.lengthSqr() > 1e-4) crawler.face(d.normalize(), n);
+			return;
+		}
 		float want = (float) (Math.atan2(d.z, d.x) * 180 / Math.PI) - 90f;
 		float yaw = getYRot() + Mth.clamp(Mth.wrapDegrees(want - getYRot()), -maxTurn, maxTurn);
 		setYRot(yaw);
+		setXRot(0f);
 		setYHeadRot(yaw);
 		setYBodyRot(yaw);
 	}
 
-	private int repath;
-
-	/** Walks there; a new path at most every few ticks (the fight asks every tick). */
+	/**
+	 * Crawls there along the surfaces of the cave ({@link KohCrawler}); {@code speed} scales his crawl
+	 * ({@code koh.crawlSpeed} blocks a tick).
+	 */
 	void moveTo(Vec3 at, double speed) {
-		if (repath > 0 && !getNavigation().isDone()) {
-			repath--;
-			return;
-		}
-		repath = 8;
-		getNavigation().moveTo(at.x, at.y, at.z, speed);
+		goal = at;
+		goalSpeed = cfg().d("crawlSpeed") * speed;
 	}
 
-	/** Moves to a spot on the ground at once (his blinks and his face-to-face scares). */
-	void blinkTo(ServerLevel level, Vec3 at) {
-		Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
-		int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(at.x), Mth.floor(at.z));
-		double ground = Math.abs(y - at.y) < 6 ? y : at.y;
-		teleportTo(at.x, ground, at.z);
-		getNavigation().stop();
-		Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
-		BendingSounds.play(this, "koh.blink");
+	void stopMoving() {
+		goal = null;
+	}
+
+	boolean moving() {
+		return goal != null || crawler.leaping();
+	}
+
+	/**
+	 * Moves to a place at once (his blinks and his face-to-face scares): the nearest free spot on any surface round
+	 * {@code at}, never inside a block (decision 129). False if there is no room there (he stays).
+	 */
+	boolean blinkTo(ServerLevel level, Vec3 at) {
+		return blinkTo(level, at, true);
+	}
+
+	/** As {@link #blinkTo(ServerLevel, Vec3)}; {@code seen} false: he is simply there, no flash and no sound (unseen). */
+	boolean blinkTo(ServerLevel level, Vec3 at, boolean seen) {
+		KohCrawler.Spot s = crawler.spotNear(level, at, 4);
+		if (s == null) return false;
+		if (seen) Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
+		crawler.place(s);
+		goal = null;
+		if (seen) {
+			Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
+			BendingSounds.play(this, "koh.blink");
+		}
+		return true;
 	}
 
 	// ------------------------------------------------------------------ being hurt: a fight, or an emotion
@@ -269,6 +355,8 @@ public class Koh extends PathfinderMob {
 				return false;
 			}
 		}
+		// a fight with him is long (decision 129): he takes only part of every blow
+		if (fighting && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) amount *= cfg().sub("fight").f("damageTaken");
 		return super.hurtServer(level, source, amount);
 	}
 
@@ -290,6 +378,7 @@ public class Koh extends PathfinderMob {
 		bar.setPlayBossMusic(true);
 		faceTimer = 0;
 		nextMoveAt = level.getGameTime() + 60;
+		nextDropAt = level.getGameTime() + c.i("dropEvery");
 		KohTalk.sayNear(level, this, "fight_start");
 		BendingSounds.play(this, "koh.roar");
 		Cinematics.shake(level, position(), 40, 0.6f, 20);
@@ -307,6 +396,7 @@ public class Koh extends PathfinderMob {
 		}
 		attackTimer = -1;
 		moveTimer = -1;
+		dropTimer = -1;
 		setFace(FACE_OWN);
 		getAttribute(Attributes.MAX_HEALTH).setBaseValue(cfg().sub("fight").d("health"));
 		setHealth(getMaxHealth());
@@ -349,9 +439,17 @@ public class Koh extends PathfinderMob {
 			} while (next == face());
 			setFace(next);
 		}
+		if (dropTimer >= 0) {
+			drop(level, targets, c);
+			return;
+		}
 		if (moveTimer >= 0) {
 			benderMove(level, targets, c);
 			return;
+		}
+		if (attackTimer < 0 && face() != FACE_BENDER && level.getGameTime() >= nextDropAt) {
+			nextDropAt = level.getGameTime() + c.i("dropEvery") + getRandom().nextInt(60);
+			if (startDrop(level, target, c)) return;
 		}
 		if (attackTimer >= 0) {
 			attack(level, target, c);
@@ -365,7 +463,7 @@ public class Koh extends PathfinderMob {
 				// keeps away and bends
 				if (d < c.d("benderKeepAway")) moveTo(position().add(position().subtract(at).normalize().scale(6)), 1.1);
 				else if (d > c.d("benderKeepAway") + 8) moveTo(at, 1.0);
-				else getNavigation().stop();
+				else stopMoving();
 				if (level.getGameTime() >= nextMoveAt) startBenderMove(level, targets, c);
 			}
 			case FACE_MONKEY -> {
@@ -384,15 +482,70 @@ public class Koh extends PathfinderMob {
 	}
 
 	private void blinkAround(ServerLevel level, ServerPlayer target) {
-		double a = getRandom().nextDouble() * Math.PI * 2, r = 4 + getRandom().nextDouble() * 4;
-		blinkTo(level, target.position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
+		// in their sight if the cave allows (on a wall or the ceiling too), round about them otherwise
+		KohCrawler.Spot s = crawler.spotInView(level, target, 4, 9, 40);
+		if (s != null) {
+			Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
+			crawler.place(s);
+			Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
+			BendingSounds.play(this, "koh.blink");
+		} else {
+			double a = getRandom().nextDouble() * Math.PI * 2, r = 4 + getRandom().nextDouble() * 4;
+			blinkTo(level, target.position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
+		}
 		faceTowards(target.position(), 180f);
+	}
+
+	/** Up onto the ceiling over {@code target}, if the cave has one there: dust falls, the stone creaks, then he drops. */
+	private boolean startDrop(ServerLevel level, ServerPlayer target, ConfigTree.Section c) {
+		KohCrawler.Spot s = crawler.spotNear(level, target.getEyePosition().add(0, 5, 0), 4);
+		if (s == null || s.normal() != net.minecraft.core.Direction.DOWN) return false;
+		Fx.send(level, "koh.blink", position().add(0, 1.2, 0), Vec3.ZERO, 1f, 0x120A10);
+		crawler.place(s);
+		stopMoving();
+		dropAt = target.position();
+		dropTimer = 0;
+		BendingSounds.play(this, "koh.creak");
+		return true;
+	}
+
+	private void drop(ServerLevel level, List<ServerPlayer> targets, ConfigTree.Section c) {
+		dropTimer++;
+		int warn = c.i("dropTelegraph");
+		if (dropTimer < warn) {
+			// it follows them a little while he hangs there, the dust showing where he will land
+			ServerPlayer t = targets.getFirst();
+			dropAt = dropAt.add(t.position().subtract(dropAt).scale(0.15));
+			if (dropTimer % 3 == 0) Fx.send(level, "koh.drop_dust", position(), dropAt.subtract(position()), 1f, 0);
+			return;
+		}
+		if (dropTimer == warn) {
+			KohCrawler.Spot s = crawler.spotNear(level, dropAt, 3);
+			if (s != null) crawler.leap(s, 5);
+			setAnim(LUNGE);
+			BendingSounds.play(this, "koh.drop");
+			return;
+		}
+		if (dropTimer == warn + 5) {
+			Vec3 at = position();
+			Fx.send(level, "koh.drop_land", at, Vec3.ZERO, (float) c.d("dropRadius"), 0);
+			BendingSounds.play(this, "koh.roar");
+			Cinematics.shake(level, at, 18, 0.7f, 14);
+			for (ServerPlayer p : level.players()) {
+				if (p.isSpectator() || p.position().distanceTo(at) > c.d("dropRadius")) continue;
+				if (p.hurtServer(level, damageSources().mobAttack(this), c.f("dropDamage"))) {
+					Motion.add(p, p.position().subtract(at).normalize().scale(1.2).add(0, 0.5, 0));
+					dread(p);
+				}
+			}
+		}
+		if (dropTimer > warn + 14) dropTimer = -1;
 	}
 
 	private void startAttack(int kind) {
 		attackKind = kind;
 		attackTimer = 0;
-		getNavigation().stop();
+		stopMoving();
 		setAnim(kind);
 		BendingSounds.play(this, kind == STRIKE ? "koh.strike" : "koh.lunge");
 	}
@@ -401,9 +554,9 @@ public class Koh extends PathfinderMob {
 	private void attack(ServerLevel level, ServerPlayer target, ConfigTree.Section c) {
 		attackTimer++;
 		if (attackTimer < 4) faceTowards(target.position(), 20f);
-		if (attackKind == LUNGE && attackTimer == 3) {
+		if (attackKind == LUNGE && attackTimer >= 3 && attackTimer <= 5) {
 			Vec3 fwd = Vec3.directionFromRotation(0, getYRot());
-			Motion.set(this, fwd.scale(c.d("lungeSpeed")).add(0, 0.1, 0));
+			crawler.crawl(level, position().add(fwd.scale(4)), c.d("lungeSpeed"));
 		}
 		int hit = attackKind == STRIKE ? 7 : 5;
 		if (attackTimer == hit) {
@@ -434,7 +587,7 @@ public class Koh extends PathfinderMob {
 		moveKind = getRandom().nextInt(5);
 		moveTimer = 0;
 		marks.clear();
-		getNavigation().stop();
+		stopMoving();
 		setAnim(STRIKE);
 		ServerPlayer first = targets.getFirst();
 		aim = first.position().subtract(position()).normalize();
