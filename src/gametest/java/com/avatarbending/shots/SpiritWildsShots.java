@@ -15,18 +15,19 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.Benders;
+import com.avatarbending.debug.StructurePlacer;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.Insanity;
 import com.avatarbending.spirit.library.LibraryBlockEntity;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.spirit.SpiritWilds;
-import com.avatarbending.world.structure.PartsStructure;
 
 /**
  * Screenshots of round 20's spirit wilds in a real client (decision 128): the land, Wan Shi Tong, Koh, the five wild
@@ -39,6 +40,8 @@ public class SpiritWildsShots implements FabricClientGameTest {
 	private static final int WIDTH = 854, HEIGHT = 480;
 	/** Where the land shots stood: the library and the lair are placed from here (set and read on the server thread). */
 	private static BlockPos start = BlockPos.ZERO;
+	/** Where the library was placed (the server thread writes and reads it). */
+	private static BoundingBox libraryBox;
 
 	/** Who to summon and photograph: the entity id, how far in front, the camera's pitch. */
 	private record Subject(String id, double distance, float pitch) {
@@ -130,74 +133,75 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			shot(context, String.format("w%02d-talk", n++));
 			context.setScreen(() -> null);
 
-			// Wan Shi Tong's library, placed ninety blocks ahead and seen from outside it, above and to one side
-			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = true);
-			server.runCommand("execute as @a at @s positioned ~ ~ ~90 run place structure avatarbending:wan_shi_tongs_library");
-			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = false);
-			// a spectator does not fall while the view is waited for
+			// Wan Shi Tong's library, placed a hundred and twenty blocks ahead (every chunk it covers generated first: /place
+			// structure refuses one this big), seen from outside, above and to one side, then its great hall
 			server.runCommand("gamemode spectator @a");
-			server.runOnServer(s -> {
-				ServerPlayer p = player(s);
-				p.teleportTo(p.getX() + 55, p.getY() + 45, p.getZ() + 45);
-			});
-			context.waitTicks(200);
-			where(context, server, "library");
-			look(context, CameraType.FIRST_PERSON, 28f, 50f);
-			context.waitTicks(20);
-			shot(context, String.format("w%02d-library", n++));
-
-			// inside it: the great hall, from the doorway's side, looking at where the guardian stands
-			float[] hall = server.computeOnServer(s -> {
+			float[] library = server.computeOnServer(s -> {
 				ServerPlayer p = player(s);
 				ServerLevel level = p.level();
-				BlockPos g = find(level, start.offset(0, 0, 90), ModBlocks.LIBRARY_GUARDIAN, 80, 70);
-				AvatarBending.LOGGER.info("Shots: library guardian's place at {}", g);
-				if (g == null) return null;
-				BlockPos door = level.getBlockEntity(g) instanceof LibraryBlockEntity be && be.located() && !be.doorCells().isEmpty()
-						? be.doorCells().getFirst() : null;
-				Vec3 at = Vec3.atBottomCenterOf(g);
-				Vec3 way = door == null ? new Vec3(0, 0, 1) : Vec3.atBottomCenterOf(door).subtract(at).multiply(1, 0, 1).normalize();
-				Vec3 cam = at.add(way.scale(14)).add(0, 4, 0);
+				BoundingBox box = StructurePlacer.place(s, level, "wan_shi_tongs_library", start.getX(), start.getZ() + 120);
+				AvatarBending.LOGGER.info("Shots: library placed in {}", box);
+				if (box == null) return null;
+				libraryBox = box;
+				Vec3 c = new Vec3((box.minX() + box.maxX() + 1) * 0.5, (box.minY() + box.maxY() + 1) * 0.5, (box.minZ() + box.maxZ() + 1) * 0.5);
+				double reach = Math.max(box.maxX() - box.minX() + 1, box.maxZ() - box.minZ() + 1);
+				Vec3 cam = c.add(reach * 0.75, (box.maxY() - box.minY() + 1) * 0.5 + 18, -reach * 0.75);
 				p.teleportTo(cam.x, cam.y, cam.z);
-				return new float[] {(float) Math.toDegrees(Math.atan2(-(at.x - cam.x), at.z - cam.z)), 12f};
+				return aim(cam, c);
 			});
-			if (hall != null) {
-				context.waitTicks(60);
-				look(context, CameraType.FIRST_PERSON, hall[1], hall[0]);
-				context.waitTicks(10);
-				shot(context, String.format("w%02d-library-hall", n++));
+			if (library != null) {
+				context.waitTicks(160);
+				where(context, server, "library");
+				look(context, CameraType.FIRST_PERSON, library[1], library[0]);
+				context.waitTicks(20);
+				shot(context, String.format("w%02d-library", n++));
+				float[] hall = server.computeOnServer(s -> {
+					ServerPlayer p = player(s);
+					ServerLevel level = p.level();
+					BlockPos g = find(level, libraryBox, ModBlocks.LIBRARY_GUARDIAN);
+					AvatarBending.LOGGER.info("Shots: library guardian's place at {}", g);
+					if (g == null) return null;
+					BlockPos door = level.getBlockEntity(g) instanceof LibraryBlockEntity be && be.located() && !be.doorCells().isEmpty()
+							? be.doorCells().getFirst() : null;
+					Vec3 at = Vec3.atBottomCenterOf(g);
+					Vec3 way = door == null ? new Vec3(0, 0, 1) : Vec3.atBottomCenterOf(door).subtract(at).multiply(1, 0, 1).normalize();
+					Vec3 cam = at.add(way.scale(14)).add(0, 4, 0);
+					p.teleportTo(cam.x, cam.y, cam.z);
+					return aim(cam.add(0, 1.62, 0), at.add(0, 2.5, 0));
+				});
+				if (hall != null) {
+					context.waitTicks(60);
+					look(context, CameraType.FIRST_PERSON, hall[1], hall[0]);
+					context.waitTicks(10);
+					shot(context, String.format("w%02d-library-hall", n++));
+				}
 			}
 
-			// Koh's lair, placed two hundred blocks off, seen from inside its cavern (with night vision: it is dark)
-			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = true);
-			server.runOnServer(s -> {
-				ServerPlayer p = player(s);
-				p.teleportTo(start.getX() + 200.5, start.getY() + 20, start.getZ() + 0.5);
-			});
-			context.waitTicks(40);
-			server.runCommand("execute as @a at @s positioned ~ ~-20 ~ run place structure avatarbending:kohs_lair");
-			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = false);
+			// Koh's lair, placed four hundred blocks off, seen from inside its cavern (with night vision: it is dark)
 			server.runCommand("effect give @a minecraft:night_vision 600 0 true");
 			float[] lair = server.computeOnServer(s -> {
 				ServerPlayer p = player(s);
 				ServerLevel level = p.level();
-				BlockPos c = find(level, start.offset(200, -40, 0), ModBlocks.KOH_LAIR_CENTER, 80, 70);
+				BoundingBox box = StructurePlacer.place(s, level, "kohs_lair", start.getX() + 400, start.getZ());
+				AvatarBending.LOGGER.info("Shots: Koh's lair placed in {}", box);
+				if (box == null) return null;
+				BlockPos c = find(level, box, ModBlocks.KOH_LAIR_CENTER);
 				AvatarBending.LOGGER.info("Shots: Koh's lair heart at {}", c);
 				if (c == null) return null;
+				Vec3 at = Vec3.atBottomCenterOf(c).add(0, 6, 0);
 				for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}) {
 					for (int dist = 18; dist >= 8; dist -= 2) {
-						BlockPos q = c.offset(d[0] * dist, 5, d[1] * dist);
+						BlockPos q = c.offset(d[0] * dist, 4, d[1] * dist);
 						if (!level.getBlockState(q).isAir() || !level.getBlockState(q.above()).isAir()) continue;
 						p.teleportTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
-						Vec3 at = Vec3.atBottomCenterOf(c);
-						return new float[] {(float) Math.toDegrees(Math.atan2(-(at.x - q.getX()), at.z - q.getZ())), -8f};
+						return aim(Vec3.atBottomCenterOf(q).add(0, 1.62, 0), at);
 					}
 				}
 				p.teleportTo(c.getX() + 0.5, c.getY() + 6, c.getZ() + 12.5);
 				return new float[] {180f, 0f};
 			});
 			if (lair != null) {
-				context.waitTicks(80);
+				context.waitTicks(100);
 				look(context, CameraType.FIRST_PERSON, lair[1], lair[0]);
 				context.waitTicks(10);
 				shot(context, String.format("w%02d-koh-lair", n++));
@@ -241,17 +245,24 @@ public class SpiritWildsShots implements FabricClientGameTest {
 		}
 	}
 
-	/** The first block of {@code block} in a box round {@code around} ({@code r} out, 40 down, {@code up} up), or null. */
-	private static BlockPos find(ServerLevel level, BlockPos around, net.minecraft.world.level.block.Block block, int r, int up) {
+	/** The first block of {@code block} inside {@code box}, or null. */
+	private static BlockPos find(ServerLevel level, BoundingBox box, net.minecraft.world.level.block.Block block) {
 		BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-		for (int y = Math.max(level.getMinY(), around.getY() - 40); y <= Math.min(level.getMaxY(), around.getY() + up); y++) {
-			for (int x = around.getX() - r; x <= around.getX() + r; x++) {
-				for (int z = around.getZ() - r; z <= around.getZ() + r; z++) {
+		for (int y = box.minY(); y <= box.maxY(); y++) {
+			for (int x = box.minX(); x <= box.maxX(); x++) {
+				for (int z = box.minZ(); z <= box.maxZ(); z++) {
 					if (level.getBlockState(m.set(x, y, z)).is(block)) return m.immutable();
 				}
 			}
 		}
 		return null;
+	}
+
+	/** The yaw and pitch (degrees) that look from {@code from} to {@code to}. */
+	private static float[] aim(Vec3 from, Vec3 to) {
+		Vec3 d = to.subtract(from);
+		double flat = Math.sqrt(d.x * d.x + d.z * d.z);
+		return new float[] {(float) Math.toDegrees(Math.atan2(-d.x, d.z)), (float) Math.toDegrees(Math.atan2(-d.y, flat))};
 	}
 
 	/**

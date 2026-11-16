@@ -1255,6 +1255,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **Wan Shi Tong** can be removed with `/kill` like any creature (the library calls him back).
   - **`/bending creative clash`** now works outside fighting mode too: it turns fighting mode on (before, your beam stopped at once and the dummy never fired back).
   - **The water form's missing setting** (`staminaPerSecond`) is in the config; the server logged an error each time the form began.
+  - **The fog's dark haze** round someone far gone is for others to see: it no longer floats in front of your own eyes as a black blot.
+  - **Fire Jet's flames** are drawn for any flyer (a bender NPC too), not only players.
   - **The mod's blocks were never solid in 26.3** (this was hidden since the move to 26.3): the game builds the solidity of vanilla's blocks only. Water could wash the mod's blocks away like flowers, and the game looked straight through them for the ground: in the spirit wilds creatures were placed under the floor. All the mod's blocks are solid now, and the game sees them as ground (in 26.3 a block must also be in a list for that, or the spirit wilds' structures would have been buried at the bottom of the world).
 - **Fire, higher quality** (not the Fire Bow): every fire effect is redrawn with smooth painted sprites instead of Minecraft's square particles. Flames lick and curl (an animated flame), there is smoke and glowing cores, and sparks streak along their flight.
   - **Fireball and Fire Slam** are churning balls of flame with a white-hot heart, a halo and streaming flames.

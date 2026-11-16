@@ -139,12 +139,43 @@ public class AbilityShots implements FabricClientGameTest {
 			server.runCommand("kill @e[type=!player]");
 			context.waitTicks(40);
 
-			// Fire Jet for real (not the animtest): the player flies on it, seen from behind
+			// Fire Jet: a dummy firebender hovering on it four blocks up, seen side-on (the player's own camera would put the
+			// jets behind the hotbar)
+			context.runOnClient(mc -> {
+				mc.options.setCameraType(CameraType.FIRST_PERSON);
+				if (mc.player != null) {
+					mc.player.setXRot(-12f);
+					mc.player.xRotO = -12f;
+					mc.player.setYRot(0f);
+					mc.player.yRotO = 0f;
+				}
+			});
+			server.runOnServer(srv -> {
+				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
+				ServerLevel level = p.level();
+				BenderNpc npc = Npcs.TYPES.get(NpcVariant.FIRE).create(level, EntitySpawnReason.COMMAND);
+				if (npc == null) return;
+				npc.snapTo(p.getX(), p.getY() + 4, p.getZ() + 8, 90f, 0f);
+				npc.setYHeadRot(90f);
+				npc.setYBodyRot(90f);
+				npc.setNoAi(true);
+				level.addFreshEntity(npc);
+				Stamina.refill(npc.bender());
+				AbilityRunner.forceStart(npc.bender(), Abilities.FIRE_JET, false, false, false);
+			});
+			context.waitTicks(12);
+			shot(context, "a91-fire_jet-hover-12");
+			context.waitTicks(16);
+			shot(context, "a91-fire_jet-hover-28");
+			server.runCommand("kill @e[type=!player]");
+			context.waitTicks(20);
+
+			// Fire Jet for real: the player flies on it (the log says how far they went), seen from behind
 			context.runOnClient(mc -> {
 				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 				if (mc.player != null) {
-					mc.player.setXRot(-8f);
-					mc.player.xRotO = -8f;
+					mc.player.setXRot(-6f);
+					mc.player.xRotO = -6f;
 					mc.player.setYRot(0f);
 					mc.player.yRotO = 0f;
 				}
@@ -155,15 +186,18 @@ public class AbilityShots implements FabricClientGameTest {
 				ElementService.max(p);
 				ServerNetworking.setFighting(p, true);
 				p.setYRot(0f);
-				p.setXRot(-8f);
+				p.setXRot(-6f);
+				AvatarBending.LOGGER.info("Shots: Fire Jet flight from {}", p.position());
 				AbilityRunner.forceStart(new PlayerBender(p), Abilities.FIRE_JET, false, false, false);
 			});
 			context.waitTicks(4);
 			context.setScreen(() -> null);
-			context.waitTicks(12);
-			shot(context, "a91-fire_jet_flight-16");
-			context.waitTicks(20);
-			shot(context, "a91-fire_jet_flight-36");
+			context.waitTicks(26);
+			shot(context, "a92-fire_jet_flight-30");
+			server.runOnServer(srv -> AvatarBending.LOGGER.info("Shots: Fire Jet flight after 30 ticks at {} (server)",
+					srv.getPlayerList().getPlayers().get(0).position()));
+			context.runOnClient(mc -> AvatarBending.LOGGER.info("Shots: Fire Jet flight after 30 ticks at {} (client)",
+					mc.player == null ? null : mc.player.position()));
 		}
 	}
 

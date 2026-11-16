@@ -4,7 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.Benders;
@@ -17,8 +18,8 @@ import com.avatarbending.config.ConfigTree;
 /**
  * The client side of Fire Jet (decision 128). The flyer's own client pushes them where they look every tick while the
  * jet is on (its public visual), faster the longer they fly up to the cap, so the flight is as smooth as walking; the
- * server only keeps track and finds the crashes. Every client draws the jets: two roaring tongues of fire out of the
- * flyer's feet, pointing back along the flight, white-hot where they leave the feet, with embers and a trail of smoke;
+ * server only keeps track and finds the crashes. Every client draws the jets of every flyer (a player or a bender NPC):
+ * two roaring tongues of fire out of the flyer's feet, pointing back along the flight, white-hot where they leave the feet, with embers and a trail of smoke;
  * blue for a blue-fire bender.
  */
 public final class FireJetClient {
@@ -48,16 +49,17 @@ public final class FireJetClient {
 		} else {
 			startTick = -1;
 		}
-		for (Player p : mc.level.players()) {
-			PublicBenderState pub = Benders.publicState(p);
-			if (pub.visual(VISUAL) == 0 || p.isSpectator()) continue;
-			if (p.position().distanceToSqr(mc.gameRenderer.mainCamera().position()) > 128 * 128) continue;
-			jets(p, pub.blueFire());
+		Vec3 cam = mc.gameRenderer.mainCamera().position();
+		for (Entity e : mc.level.entitiesForRendering()) {
+			if (!(e instanceof LivingEntity flyer) || flyer.isSpectator()) continue;
+			PublicBenderState pub = Benders.publicState(flyer);
+			if (pub.visual(VISUAL) == 0 || flyer.position().distanceToSqr(cam) > 128 * 128) continue;
+			jets(flyer, pub.blueFire());
 		}
 	}
 
-	/** Fire out of both feet, pointing back along the flight and down. */
-	private static void jets(Player p, boolean blue) {
+	/** Fire out of both feet, pointing back along the flight and down (straight down while hovering). */
+	private static void jets(LivingEntity p, boolean blue) {
 		Vec3 motion = new Vec3(p.getX() - p.xo, p.getY() - p.yo, p.getZ() - p.zo);
 		double speed = motion.length();
 		Vec3 back = speed > 0.05 ? motion.scale(-1 / speed) : new Vec3(0, -1, 0);

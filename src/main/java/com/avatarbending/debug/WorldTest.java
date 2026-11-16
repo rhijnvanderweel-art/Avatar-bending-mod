@@ -117,38 +117,9 @@ final class WorldTest {
 
 	/** Generates one of the spirit wilds' structures for real, far out, and returns its box (or null). */
 	private static BoundingBox placeWilds(MinecraftServer server, ServerLevel wilds, String name, int x, int z, List<String> problems) {
-		var registry = server.registryAccess().lookupOrThrow(Registries.STRUCTURE);
-		Optional<Holder.Reference<Structure>> holder = registry.get(ResourceKey.create(Registries.STRUCTURE, AvatarBending.id(name)));
-		if (holder.isEmpty()) {
-			problems.add(name + ": the structure is missing");
-			return null;
-		}
-		ChunkGenerator generator = wilds.getChunkSource().getGenerator();
-		var randomState = wilds.getChunkSource().randomState();
-		PartsStructure.ignoreSiteChecks = true;
-		try {
-			StructureStart start = holder.get().value().generate(holder.get(), wilds.dimension(), server.registryAccess(), generator,
-					generator.getBiomeSource(), randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState,
-					wilds.getStructureTemplateManager(), wilds.getSeed(), new ChunkPos(x >> 4, z >> 4), 0, wilds, b -> true);
-			if (!start.isValid()) {
-				problems.add(name + ": the structure could not be generated in the spirit wilds");
-				return null;
-			}
-			BoundingBox box = start.getBoundingBox();
-			for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
-				for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) wilds.getChunk(cx, cz);
-			}
-			for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
-				for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
-					ChunkPos cp = new ChunkPos(cx, cz);
-					start.placeInChunk(wilds, wilds.structureManager(), generator, wilds.getRandom(),
-							new BoundingBox(cp.getMinBlockX(), wilds.getMinY(), cp.getMinBlockZ(), cp.getMaxBlockX(), wilds.getMaxY(), cp.getMaxBlockZ()), cp);
-				}
-			}
-			return box;
-		} finally {
-			PartsStructure.ignoreSiteChecks = false;
-		}
+		BoundingBox box = StructurePlacer.place(server, wilds, name, x, z);
+		if (box == null) problems.add(name + ": the structure is missing or could not be generated in the spirit wilds");
+		return box;
 	}
 
 	/**

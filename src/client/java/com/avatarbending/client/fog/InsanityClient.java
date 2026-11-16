@@ -46,9 +46,12 @@ public final class InsanityClient {
 		float level = own();
 		if (level > 15f && me.tickCount % 5 == 0) Cinema.localShake(me.position(), Math.min(0.9f, (level - 15f) / 85f * 0.9f), 6);
 		if (level > 60f && RANDOM.nextInt(Math.max(4, (int) (140 - level))) == 0) flicker = System.currentTimeMillis() + 90 + RANDOM.nextInt(160);
+		boolean firstPerson = mc.options.getCameraType().isFirstPerson();
 		for (Player p : mc.level.players()) {
 			int visual = Benders.publicState(p).visual(Insanity.VISUAL);
 			if (visual < 3 || RANDOM.nextInt(12 - Math.min(10, visual)) != 0) continue;
+			// the haze is for the others to see: round your own eyes it was a black blot over the view (round 20's pictures)
+			if (p == me && firstPerson) continue;
 			mc.level.addParticle(RANDOM.nextBoolean() ? ParticleTypes.SMOKE : ParticleTypes.ASH, p.getRandomX(0.6), p.getY() + 0.4 + RANDOM.nextDouble() * 1.6,
 					p.getRandomZ(0.6), 0, 0.02, 0);
 			if (visual >= 7 && RANDOM.nextInt(3) == 0) mc.level.addParticle(ParticleTypes.SOUL, p.getRandomX(0.4), p.getY() + 1.6, p.getRandomZ(0.4), 0, 0.04, 0);
