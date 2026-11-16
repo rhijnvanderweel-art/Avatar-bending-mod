@@ -227,7 +227,15 @@ public class Koh extends PathfinderMob {
 		setYBodyRot(yaw);
 	}
 
+	private int repath;
+
+	/** Walks there; a new path at most every few ticks (the fight asks every tick). */
 	void moveTo(Vec3 at, double speed) {
+		if (repath > 0 && !getNavigation().isDone()) {
+			repath--;
+			return;
+		}
+		repath = 8;
 		getNavigation().moveTo(at.x, at.y, at.z, speed);
 	}
 

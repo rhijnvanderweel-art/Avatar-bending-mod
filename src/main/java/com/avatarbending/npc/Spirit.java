@@ -83,6 +83,8 @@ public class Spirit extends PathfinderMob {
 		super(type, level);
 		this.kind = kind;
 		if (kind.floats) setNoGravity(true);
+		// Mob's constructor calls registerGoals before kind is set: the goal that depends on the kind is added here
+		else if (!level.isClientSide()) this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.xpReward = 6;
 	}
 
@@ -129,7 +131,6 @@ public class Spirit extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		if (!kind.floats) this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8f));
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));

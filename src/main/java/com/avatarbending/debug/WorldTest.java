@@ -56,6 +56,7 @@ import com.avatarbending.npc.NpcVariant;
 import com.avatarbending.npc.Npcs;
 import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModBlocks;
+import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModItems;
 import com.avatarbending.world.structure.PartsStructure;
 
@@ -78,6 +79,40 @@ final class WorldTest {
 		spiritWilds(server, problems);
 		library(server, problems);
 		koh(server, problems);
+		wildSpirits(server, problems);
+	}
+
+	/**
+	 * The wild spirits (decision 128): every kind can be made (as the spawner and {@code /summon} make them), stands on the
+	 * spirit wilds' ground and lives through a few ticks of its own.
+	 */
+	private static void wildSpirits(MinecraftServer server, List<String> problems) {
+		ServerLevel wilds = server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL);
+		if (wilds == null) return;
+		int x = FAR + 1500, z = FAR + 1500;
+		wilds.getChunk(x >> 4, z >> 4);
+		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+		int made = 0;
+		for (com.avatarbending.npc.Spirit.Kind kind : com.avatarbending.npc.Spirit.Kind.values()) {
+			try {
+				var type = ModEntities.spiritType(kind);
+				com.avatarbending.npc.Spirit spirit = type.create(wilds, EntitySpawnReason.SPAWNER);
+				if (spirit == null || spirit.kind() != kind) {
+					problems.add("wild spirits: a " + kind + " could not be made");
+					continue;
+				}
+				spirit.configure();
+				spirit.snapTo(x + 0.5 + 3 * made, ground + (kind.floats ? kind.hover : 0), z + 0.5, 0f, 0f);
+				wilds.addFreshEntity(spirit);
+				for (int t = 0; t < 5; t++) spirit.tick();
+				if (!spirit.isAlive()) problems.add("wild spirits: a " + kind + " died at once");
+				spirit.discard();
+				made++;
+			} catch (RuntimeException e) {
+				problems.add("wild spirits: making a " + kind + " failed: " + e);
+			}
+		}
+		AvatarBending.LOGGER.info("World test: {} kinds of wild spirit made on the ground at y {}", made, ground);
 	}
 
 	/** Generates one of the spirit wilds' structures for real, far out, and returns its box (or null). */

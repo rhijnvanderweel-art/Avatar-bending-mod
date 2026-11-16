@@ -104,9 +104,11 @@ public final class KohEncounter {
 
 	/** Someone new in the lair, who he has not let go lately. */
 	private void pick(ServerLevel level) {
-		if (ticks % 10 != 0) {
-			if (koh.home() != null && koh.position().distanceToSqr(Vec3.atBottomCenterOf(koh.home())) > 9) koh.moveTo(Vec3.atBottomCenterOf(koh.home()), 0.6);
-			return;
+		if (ticks % 10 != 0) return;
+		// back to his tree between visitors (a new path only now and then, never every tick)
+		if (ticks % 40 == 0 && koh.home() != null && koh.getNavigation().isDone()
+				&& koh.position().distanceToSqr(Vec3.atBottomCenterOf(koh.home())) > 9) {
+			koh.moveTo(Vec3.atBottomCenterOf(koh.home()), 0.6);
 		}
 		long now = level.getGameTime();
 		ServerPlayer best = null;
