@@ -140,8 +140,8 @@ public final class WaterVisualsRenderer {
 		Vec3 dir = e.getViewVector(pt);
 		// decision 129: in first person the water gathers low in the view, between the hands, and the jet is drawn from a
 		// little way out (it filled the middle of the view from right under the eye before)
-		double yaw = Math.toRadians(e.getViewYRot(pt));
-		Vec3 up = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw)).cross(dir);
+		double viewYaw = Math.toRadians(e.getViewYRot(pt));
+		Vec3 up = new Vec3(-Math.cos(viewYaw), 0, -Math.sin(viewYaw)).cross(dir);
 		Vec3 hands = self ? eye.add(dir.scale(1.0)).add(up.scale(-0.5)) : eye.add(dir.scale(0.7)).add(0, -0.3, 0);
 		EntityRenderState st = state(t);
 		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());

@@ -705,6 +705,16 @@
   "description": "256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/drop.png",
+  "category": "Effects",
+  "description": "64x32 flying drop of water stretched along its flight, head to the right (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/dust.png",
+  "category": "Effects",
+  "description": "512x256: 8 grainy dust puffs (white, tinted in code); smooth effect texture, decision 128"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band.png",
   "category": "Effects",
   "description": "128x128 curtain of flame tiling left to right, orange fire; smooth effect texture, decision 128"
@@ -730,6 +740,11 @@
   "description": "128x128 star flare of a flash (white); smooth effect texture, decision 128"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/foam.png",
+  "category": "Effects",
+  "description": "512x256: 8 clumps of foam (white); smooth effect texture, decision 128"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/glow.png",
   "category": "Effects",
   "description": "128x128 soft round light (white); smooth effect texture, decision 128"
@@ -745,9 +760,19 @@
   "description": "256x256 shock ring (white); smooth effect texture, decision 128"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/rock.png",
+  "category": "Effects",
+  "description": "256x128: 8 chips of rock (grey, tinted in code); smooth effect texture, decision 128"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/scorch.png",
   "category": "Effects",
   "description": "128x128 scorch mark (drawn darkening the ground); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/shard.png",
+  "category": "Effects",
+  "description": "256x128: 8 shards of ice (white); smooth effect texture, decision 128"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/smoke.png",
@@ -758,6 +783,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/spark.png",
   "category": "Effects",
   "description": "64x32 spark with a tail, stretched along its flight (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/splash.png",
+  "category": "Effects",
+  "description": "512x256: 8 splashes thrown up (white); smooth effect texture, decision 128"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/streak.png",

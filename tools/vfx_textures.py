@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Smooth effect textures for fire, air and the beam clash (decision 128).
+"""Smooth effect textures for fire, air and the beam clash (decision 128), and for water and earth (decision 129: drops,
+splashes, foam, dust, rock chips and ice shards).
 
 The rest of the mod is pixel art; these are not. Fire and wind read as cheap when they are hard-edged blocks of colour,
 so every texture here is a soft gradient: a looping flipbook of a licking flame (white-yellow core, orange body, red
@@ -444,6 +445,134 @@ def particle_air_ring(frame: int) -> Image.Image:
     radius = 0.35 + frame * 0.14
     return _down(ring(128, radius=radius, width=0.05 + frame * 0.01, fill=0.08, seed=200 + frame), 32)
 
+
+# ---------------------------------------------------------------- decision 129: water and earth
+
+
+def drop(w: int = 64, h: int = 32) -> Image.Image:
+    """A flying drop of water drawn stretched along its flight: a round head on the right with a bright glint, a thin
+    tail trailing off to the left (white; tinted in code)."""
+    x, y = grid(w, h)
+    xs = (x + 1) * 0.5 * (w / h)  # 0..2 left to right, in heights
+    head_x = w / h - 0.5
+    d = np.sqrt((xs - head_x) ** 2 + y ** 2)
+    head = 1 - smoothstep(0.32, 0.46, d)
+    tail = np.clip((xs - 0.1) / (head_x - 0.1), 0, 1) ** 1.6 * np.exp(-(y / (0.06 + 0.22 * np.clip((xs - 0.1) / head_x, 0, 1))) ** 2)
+    alpha = np.clip(np.maximum(head, tail * 0.8), 0, 1)
+    glint = np.exp(-(((xs - head_x - 0.1) / 0.09) ** 2 + ((y - 0.15) / 0.09) ** 2))
+    shade = np.clip(0.75 + 0.25 * glint + 0.1 * y, 0, 1)
+    return white(alpha, shade)
+
+
+def splash_crown(n: int, seed: int) -> np.ndarray:
+    """One splash thrown up: a fan of streams of water rising from the bottom middle and arcing out, each ending in a
+    drop, over a low churned sheet (alpha)."""
+    rng = np.random.default_rng(seed)
+    x, y = grid(n)
+    out = np.zeros_like(x)
+    for k in range(9 + seed % 4):
+        ang = (k / 10.0 - 0.45) * 2.3 + rng.normal(0, 0.12)
+        reach = 0.55 + rng.random() * 0.4
+        width = 0.06 + rng.random() * 0.05
+        ts = np.linspace(0, 1, 40)
+        px = np.sin(ang) * reach * ts
+        py = -0.85 + np.cos(ang) * reach * 1.4 * ts - 0.5 * reach * ts * ts * abs(np.sin(ang))
+        for t, cx, cy in zip(ts, px, py):
+            r = width * (1.2 - 0.6 * t)
+            out = np.maximum(out, np.exp(-(((x - cx) ** 2 + (y - cy) ** 2) / (r * r))) * (0.6 + 0.4 * t))
+        out = np.maximum(out, np.exp(-(((x - px[-1]) ** 2 + (y - py[-1]) ** 2) / (width * width * 2.4))))
+    sheet_ = np.exp(-((y + 0.85) / 0.1) ** 2) * (1 - smoothstep(0.35, 0.75, np.abs(x)))
+    # a body of water heaped up in the middle, thinning as it rises
+    body = (1 - smoothstep(0.0, 1.0, np.abs(x) / np.maximum(0.05, 0.42 * (1 - (y + 0.9) / 1.2)))) * ((y + 0.9) >= 0) * ((y + 0.9) < 1.2)
+    sheet_ = np.maximum(sheet_, body * 0.85)
+    noise = fbm(n, n, 6, 6, seed + 3, octaves=3)
+    out = np.maximum(out, sheet_ * (0.6 + 0.4 * noise))
+    return np.clip(out * (0.8 + 0.4 * noise), 0, 1)
+
+
+def foam_puff(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """A clump of foam: bubbles of many sizes packed together, each with a bright rim and a clearer middle (alpha,
+    shade)."""
+    rng = np.random.default_rng(seed)
+    x, y = grid(n)
+    alpha = np.zeros_like(x)
+    shade = np.full_like(x, 0.85)
+    for _ in range(26):
+        a = rng.random() * math.tau
+        rr = rng.random() ** 0.7 * 0.55
+        cx, cy = math.cos(a) * rr, math.sin(a) * rr * 0.75
+        r = 0.06 + rng.random() * 0.13 * (1 - rr)
+        d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / r
+        body = (d < 1).astype(float)
+        rim_ = np.exp(-((d - 0.9) / 0.12) ** 2)
+        alpha = np.maximum(alpha, body * 0.55 + rim_ * 0.45)
+        shade = np.where(d < 1, np.clip(0.8 + 0.2 * rim_ + 0.15 * (y - cy) / r, 0, 1), shade)
+    edge = 1 - smoothstep(0.7, 0.98, np.sqrt(x * x + y * y))
+    return np.clip(alpha * edge, 0, 1), shade
+
+
+def dust_puff(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """A puff of dust: like smoke, but grainy and ragged at its edge (alpha, shade)."""
+    alpha, shade = smoke_puff(n, seed)
+    grain = fbm(n, n, 16, 16, seed + 31, octaves=3, gain=0.6)
+    alpha = np.clip(alpha * (0.55 + 0.9 * grain) - 0.08 * (1 - grain), 0, 1)
+    return alpha, np.clip(shade * (0.85 + 0.25 * grain), 0, 1)
+
+
+def rock_chip(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """A chip of rock: an irregular stone with flat faces, lit from the top left, a darker crack across it (alpha,
+    shade)."""
+    rng = np.random.default_rng(seed)
+    x, y = grid(n)
+    k = 6 + seed % 3
+    angs = np.sort(rng.random(k) * math.tau)
+    rad = 0.45 + rng.random(k) * 0.4
+    theta = np.arctan2(y, x)
+    r = np.sqrt(x * x + y * y)
+    # the outline: straight edges between the corners (each face lit by its own facing)
+    edge_r = np.zeros_like(x)
+    facet = np.zeros_like(x)
+    for i in range(k):
+        a0, a1 = angs[i], angs[(i + 1) % k] + (math.tau if i == k - 1 else 0)
+        p0 = np.array([math.cos(a0) * rad[i], math.sin(a0) * rad[i]])
+        p1 = np.array([math.cos(a1) * rad[(i + 1) % k], math.sin(a1) * rad[(i + 1) % k]])
+        inside = ((theta - a0) % math.tau) <= ((a1 - a0) % math.tau)
+        # distance along the ray to the edge p0-p1
+        dvec = p1 - p0
+        nrm = np.array([dvec[1], -dvec[0]])
+        nrm = nrm / (np.linalg.norm(nrm) + 1e-9)
+        dist = abs(float(np.dot(p0, nrm)))
+        cosang = np.cos(theta) * nrm[0] + np.sin(theta) * nrm[1]
+        er = np.where(cosang > 1e-3, dist / np.maximum(cosang, 1e-3), 2.0)
+        edge_r = np.where(inside, er, edge_r)
+        light = 0.5 + 0.5 * (-nrm[0] * 0.6 + nrm[1] * 0.8)
+        facet = np.where(inside, light, facet)
+    alpha = 1 - smoothstep(edge_r - 0.04, edge_r + 0.01, r)
+    core = 1 - smoothstep(0.0, 1.0, r / np.maximum(edge_r, 0.05))
+    noise = fbm(n, n, 8, 8, seed + 5, octaves=3)
+    shade = np.clip(0.45 + 0.3 * facet * (1 - core) + 0.35 * core * (0.6 + 0.4 * (y - x) * 0.5) + 0.15 * (noise - 0.5), 0.2, 1)
+    crack = np.exp(-((y - 0.3 * x - (rng.random() - 0.5) * 0.4) / 0.025) ** 2) * (r < 0.5)
+    shade = shade * (1 - 0.5 * crack)
+    return np.clip(alpha, 0, 1), shade
+
+
+def ice_shard(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """A shard of ice: a long sharp crystal at a slant, its edges bright, its body clear with a pale core (alpha,
+    shade)."""
+    rng = np.random.default_rng(seed)
+    x, y = grid(n)
+    a = rng.random() * math.pi
+    u = x * math.cos(a) + y * math.sin(a)
+    v = -x * math.sin(a) + y * math.cos(a)
+    length = 0.75 + rng.random() * 0.2
+    width = 0.12 + rng.random() * 0.1
+    half = width * (1 - np.abs(u) / length)
+    inside = (np.abs(u) < length) & (np.abs(v) < half)
+    edge = np.exp(-((np.abs(v) - half) / 0.025) ** 2) * (np.abs(u) < length)
+    alpha = np.clip(inside * 0.45 + edge * 0.7, 0, 1)
+    shade = np.clip(0.75 + 0.25 * edge + 0.15 * (v > 0), 0, 1)
+    return alpha, shade
+
 # ---------------------------------------------------------------- output
 
 
@@ -464,6 +593,13 @@ ENTITY_TEXTURES = {
     "scorch": (scorch, "128x128 scorch mark (drawn darkening the ground)"),
     "flare": (flare, "128x128 star flare of a flash (white)"),
     "wind_band": (wind_band, "256x64 band of wind streaks tiling left to right (white)"),
+    # decision 129: water and earth
+    "drop": (drop, "64x32 flying drop of water stretched along its flight, head to the right (white)"),
+    "splash": (lambda: sheet([white(splash_crown(128, 300 + i)) for i in range(8)], 128), "512x256: 8 splashes thrown up (white)"),
+    "foam": (lambda: sheet([white(*foam_puff(128, 320 + i)) for i in range(8)], 128), "512x256: 8 clumps of foam (white)"),
+    "dust": (lambda: sheet([white(*dust_puff(128, 340 + i)) for i in range(8)], 128), "512x256: 8 grainy dust puffs (white, tinted in code)"),
+    "rock": (lambda: sheet([white(*rock_chip(64, 360 + i)) for i in range(8)], 64), "256x128: 8 chips of rock (grey, tinted in code)"),
+    "shard": (lambda: sheet([white(*ice_shard(64, 380 + i)) for i in range(8)], 64), "256x128: 8 shards of ice (white)"),
 }
 
 PARTICLE_SPRITES = {

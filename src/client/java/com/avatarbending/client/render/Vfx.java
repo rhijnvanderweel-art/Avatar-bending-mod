@@ -54,6 +54,13 @@ public final class Vfx {
 	public static final Identifier SCORCH = tex("scorch");
 	public static final Identifier FLARE = tex("flare");
 	public static final Identifier WIND_BAND = tex("wind_band");
+	// decision 129: water and earth
+	public static final Identifier DROP = tex("drop");
+	public static final Identifier SPLASH = tex("splash");
+	public static final Identifier FOAM = tex("foam");
+	public static final Identifier DUST = tex("dust");
+	public static final Identifier ROCK = tex("rock");
+	public static final Identifier SHARD = tex("shard");
 
 	private static Identifier tex(String name) {
 		return AvatarBending.id("textures/entity/vfx/" + name + ".png");
@@ -86,7 +93,19 @@ public final class Vfx {
 		/** A whirl of air lying flat across its normal. */
 		SWIRL(Vfx.SWIRL, 1, 1, Face.FLAT, 2, false),
 		/** A scorch mark on the ground (dark). */
-		SCORCH(Vfx.SCORCH, 1, 1, Face.FLAT, 1, false);
+		SCORCH(Vfx.SCORCH, 1, 1, Face.FLAT, 1, false),
+		/** Decision 129: a flying drop of water, drawn stretched along its flight. */
+		DROP(Vfx.DROP, 1, 1, Face.STRETCH, 2, false),
+		/** A splash thrown up (eight shapes), standing upright. */
+		SPLASH(Vfx.SPLASH, 4, 2, Face.UPRIGHT, 2, false),
+		/** A clump of foam (eight shapes). */
+		FOAM(Vfx.FOAM, 4, 2, Face.BILLBOARD, 2, false),
+		/** A grainy puff of dust (eight shapes), tinted the ground's colour. */
+		DUST(Vfx.DUST, 4, 2, Face.BILLBOARD, 1, false),
+		/** A chip of rock (eight shapes), tumbling as it flies. */
+		ROCK(Vfx.ROCK, 4, 2, Face.BILLBOARD, 1, false),
+		/** A shard of ice (eight shapes), tumbling as it flies. */
+		SHARD(Vfx.SHARD, 4, 2, Face.BILLBOARD, 2, false);
 
 		final Identifier texture;
 		final int cols, rows;

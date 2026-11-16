@@ -26,7 +26,8 @@ import com.avatarbending.registry.ModParticles;
 
 /**
  * Water, ice and blood particles and loop sounds on the client: splashes, spray and droplets, steam where water meets
- * fire, shards of breaking ice, frost and snowflakes, the faint red motes of bloodbending. Sources are the same as for
+ * fire, shards of breaking ice, frost and snowflakes, the faint red motes of bloodbending. Decision 129 drew the spray,
+ * drops, steam, ice shards and splashes with soft sprites ({@link MatterFx}), as fire and air were in round 20. Sources are the same as for
  * the other elements: bender visual flags (shield, whip, barrage, charging wave, bloodbending, frozen creatures),
  * effect entities (spout, wave, spikes, Icefall's water) and server bursts.
  */
@@ -296,6 +297,8 @@ public final class WaterClientFx {
 
 	private static void splash(ClientLevel level, Vec3 p, float scale, float q, Vec3 dir) {
 		Vec3 d = dir.lengthSqr() < 1e-4 ? new Vec3(0, 1, 0) : dir.normalize();
+		// decision 129: a crown of water thrown up where it lands
+		MatterFx.splash(level, p, scale);
 		for (int k = 0; k < Math.max(3, (int) (10 * q * scale)); k++) {
 			spawn(level, ModParticles.SPRAY, p.x + rnd(0.3 * scale), p.y + rnd(0.3 * scale), p.z + rnd(0.3 * scale),
 					d.x * 0.12 + rnd(0.08), d.y * 0.12 + 0.05 + rnd(0.05), d.z * 0.12 + rnd(0.08));
@@ -343,7 +346,12 @@ public final class WaterClientFx {
 		return (RANDOM.nextDouble() * 2 - 1) * r;
 	}
 
+	/** Decision 129: water's spray, drops, steam and ice are soft sprites now ({@link MatterFx}); the rest stay particles. */
 	private static void spawn(ClientLevel level, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz) {
-		AirClientFx.spawn(level, type, x, y, z, vx, vy, vz);
+		if (type == ModParticles.SPRAY) MatterFx.spray(level, x, y, z, vx, vy, vz);
+		else if (type == ModParticles.WATER_DROP) MatterFx.drop(level, x, y, z, vx, vy, vz);
+		else if (type == ModParticles.ICE_SHARD) MatterFx.shard(level, x, y, z, vx, vy, vz);
+		else if (type == ModParticles.STEAM) MatterFx.steam(level, x, y, z, vx, vy, vz);
+		else AirClientFx.spawn(level, type, x, y, z, vx, vy, vz);
 	}
 }
