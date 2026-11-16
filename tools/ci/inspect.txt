@@ -1,19 +1,14 @@
-javap net.minecraft.world.level.levelgen.structure.Structure$GenerationContext
-javapg net.minecraft.world.level.levelgen.structure.Structure (isValidBiome|generate|findValidGenerationPoint|onTopOfChunkCenter)
-src net.minecraft.world.level.levelgen.structure.Structure
-javapg net.minecraft.world.level.levelgen.feature.Feature (place|<init>|static final .*(LAKE|TREE|SIMPLE_BLOCK|DISK|BLOCK_COLUMN|RANDOM_PATCH|VEGETATION_PATCH))
-javap net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-javap net.minecraft.world.level.levelgen.NoiseRouter
-javapg net.minecraft.world.level.levelgen.NoiseGeneratorSettings (aquifer|ore|Codec|record|public)
-javapg net.minecraft.core.particles.ParticleTypes (CHERRY|LEAVES|PETAL|SPORE|FIREFLY|PALE|GLOW|DRIP|BUBBLE|SPLASH|FALLING|WHITE_ASH)
-javapg net.minecraft.world.level.biome.Climate$Sampler (sample|record|public)
-javapg net.minecraft.world.level.biome.BiomeSource (getNoiseBiome|findBiome)
-grep (class|record) .*LakeFeature
-res data/minecraft/worldgen/configured_feature/flower_cherry.json
-res data/minecraft/worldgen/configured_feature/patch_firefly_bush.json
-res data/minecraft/worldgen/configured_feature/cherry.json
-res data/minecraft/worldgen/placed_feature/patch_firefly_bush_near_water_swamp.json
-lsres data/minecraft/worldgen/configured_feature/.*(lake|pond|lily|leaf_litter|petal|firefly|moss|vines|spore|pale).*
-javapg net.minecraft.world.level.block.Blocks (PINK_PETALS|WILDFLOWERS|LEAF_LITTER|FIREFLY_BUSH|PALE_HANGING_MOSS|LILY_PAD|SPORE_BLOSSOM|GLOW_LICHEN|CAVE_VINES)
-res data/minecraft/worldgen/biome/cherry_grove.json
-res data/minecraft/worldgen/biome/swamp.json
+javap net.minecraft.world.level.levelgen.feature.Feature
+javapg net.minecraft.core.registries.BuiltInRegistries (FEATURE|PLACEMENT|BLOCK_STATE_PROVIDER)
+javapg net.minecraft.core.registries.Registries (FEATURE|PLACED|CONFIGURED)
+grep levelgen/feature/[A-Za-z]*(Spike|SimpleBlock|BlockBlob|Tree|Lake|Disk|Vegetation|RandomPatch|Huge)[A-Za-z]*\.class
+src net.minecraft.world.level.levelgen.feature.SpikeFeature
+src net.minecraft.world.level.levelgen.feature.BlockBlobFeature
+lsres data/minecraft/worldgen/feature/.*(cherry|lake|pond|lily|moss|vine|petal|leaf_litter|firefly|spore|pale_garden|dark_oak|mangrove).*
+res data/minecraft/worldgen/feature/cherry.json
+res data/minecraft/worldgen/feature/flower_cherry.json
+res data/minecraft/worldgen/feature/patch_firefly_bush.json
+res data/minecraft/worldgen/placed_feature/flower_cherry.json
+javapg net.minecraft.world.level.levelgen.placement.PlacedFeature (place|record|<init>|feature)
+grep levelgen/feature/Features?\.class
+javapg net.minecraft.world.level.WorldGenLevel (public)
