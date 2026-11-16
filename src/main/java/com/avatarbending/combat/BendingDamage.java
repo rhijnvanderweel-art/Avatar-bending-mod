@@ -1,0 +1,169 @@
+package com.avatarbending.combat;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.AbilityDef;
+import com.avatarbending.advancement.Achievements;
+import com.avatarbending.bender.Bender;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.Element;
+import com.avatarbending.config.BendingConfig;
+import com.avatarbending.util.Motion;
+
+/**
+ * Every bending hit goes through here. The damage types are tagged {@code bypasses_armor},
+ * {@code bypasses_enchantments}, {@code no_knockback} and {@code bypasses_cooldown}: armor points, toughness and armor
+ * enchantments never reduce bending damage, and knockback is applied by us with a fixed strength that ignores
+ * knockback resistance. Ability-based defenses (shields, walls, stone armor, Wind Sphere, Flame Guard) are checked
+ * first, except against lightning, which nothing blocks.
+ */
+public final class BendingDamage {
+	public static final TagKey<DamageType> BENDING_TAG = TagKey.create(Registries.DAMAGE_TYPE, AvatarBending.id("bending"));
+
+	public enum Kind {
+		AIR, WATER, FIRE, EARTH, LIGHTNING, ICE, BLOOD;
+
+		public ResourceKey<DamageType> key() {
+			return ResourceKey.create(Registries.DAMAGE_TYPE, AvatarBending.id(name().toLowerCase(java.util.Locale.ROOT)));
+		}
+
+		public static Kind of(Element element) {
+			return switch (element) {
+				case AIR -> AIR;
+				case WATER -> WATER;
+				case FIRE -> FIRE;
+				case EARTH, AVATAR -> EARTH;
+			};
+		}
+	}
+
+	/** A pluggable defense (shield, wall, armor). Returns the damage left after the defense (0 = fully blocked). */
+	public interface Defense {
+		float apply(LivingEntity target, Bender attacker, AbilityDef ability, Kind kind, float amount, Vec3 from);
+	}
+
+	private static final List<Defense> DEFENSES = new ArrayList<>();
+	/** Targets that bending knockback cannot move right now (inside a Wind Sphere, later stone armor ...). */
+	private static final List<java.util.function.Predicate<LivingEntity>> KNOCKBACK_GUARDS = new ArrayList<>();
+
+	private BendingDamage() {
+	}
+
+	public static void addDefense(Defense d) {
+		DEFENSES.add(d);
+	}
+
+	public static void addKnockbackGuard(java.util.function.Predicate<LivingEntity> guard) {
+		KNOCKBACK_GUARDS.add(guard);
+	}
+
+	/**
+	 * Damages {@code target} with a bending ability. Applies avatar/main-element/blue-fire multipliers, runs ability
+	 * defenses, then deals armor-ignoring damage. Returns the damage dealt (0 if blocked or the target was immune).
+	 */
+	public static float hurt(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
+		if (target == attacker.entity() || !target.isAlive()) return 0;
+		ServerLevel level = attacker.level();
+		float amount = base * Modifiers.damage(attacker, ability);
+		Vec3 from = attacker.entity().position();
+		if (kind != Kind.LIGHTNING) { // Lightning Strike goes through every shield, sphere and guard
+			for (Defense d : DEFENSES) {
+				amount = d.apply(target, attacker, ability, kind, amount, from);
+				if (amount <= 0) return 0;
+			}
+		}
+		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
+				attacker.entity(), attacker.entity());
+		boolean hadArmor = target.getArmorValue() > 0;
+		cookIfFire(target, kind);
+		if (!target.hurtServer(level, source, amount)) return 0;
+		if (hadArmor) Achievements.fire(attacker.player(), Achievements.ARMOR_HIT);
+		return amount;
+	}
+
+	/**
+	 * Damage that goes through every shield, sphere and guard (the Avatar State's giant moves, decision 109): the same
+	 * multipliers as {@link #hurt}, but no defense is asked.
+	 */
+	public static float pierce(Bender attacker, LivingEntity target, AbilityDef ability, Kind kind, float base) {
+		if (target == attacker.entity() || !target.isAlive()) return 0;
+		ServerLevel level = attacker.level();
+		float amount = base * Modifiers.damage(attacker, ability);
+		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(kind.key()),
+				attacker.entity(), attacker.entity());
+		cookIfFire(target, kind);
+		return target.hurtServer(level, source, amount) ? amount : 0;
+	}
+
+	/**
+	 * Animals hit by fire bending are set alight for a moment first, so one that dies drops its meat cooked (vanilla
+	 * cooks the drops of an animal that burns when it dies; decision 115).
+	 */
+	private static void cookIfFire(LivingEntity target, Kind kind) {
+		if (kind == Kind.FIRE && target instanceof net.minecraft.world.entity.animal.Animal && !target.fireImmune()) {
+			target.igniteForSeconds(Math.max(1f, target.getRemainingFireTicks() / 20f));
+		}
+	}
+
+	/**
+	 * Flame Guard turning a blocked attack back on its attacker: exactly {@code amount}, as fire from the guard. It goes
+	 * past every defense, so it can never be blocked and bounced back again (two guards would trade it forever).
+	 */
+	public static float reflect(Bender guard, LivingEntity target, float amount) {
+		if (target == guard.entity() || !target.isAlive() || amount <= 0) return 0;
+		ServerLevel level = guard.level();
+		DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(Kind.FIRE.key()),
+				guard.entity(), guard.entity());
+		cookIfFire(target, Kind.FIRE);
+		return target.hurtServer(level, source, amount) ? amount : 0;
+	}
+
+	/**
+	 * True if {@code e} shares a ride with the bender (the horse or happy ghast they sit on, someone riding with them):
+	 * bending leaves its own mount alone, as it leaves the bender alone.
+	 */
+	public static boolean sameRide(net.minecraft.world.entity.Entity bender, net.minecraft.world.entity.Entity e) {
+		return bender != e && bender.getRootVehicle() == e.getRootVehicle();
+	}
+
+	/** Sets a target on fire, unless it has Ember Skin (fire benders and fire-main avatars only burn from damage). */
+	public static void ignite(LivingEntity target, float seconds) {
+		Bender b = Benders.of(target);
+		if (b != null && b.hasPassive(Element.FIRE)) return;
+		// decision 121: bending fire burns far shorter than lava or a fire block, so spamming Fireball cannot stack up
+		// burn damage; it still burns a little (fire.igniteScale, at most fire.igniteMaxSeconds)
+		var c = com.avatarbending.config.BendingConfig.get();
+		float burn = Math.min(seconds * c.f("fire.igniteScale"), c.f("fire.igniteMaxSeconds"));
+		if (burn > 0) target.igniteForSeconds(burn);
+	}
+
+	/**
+	 * Fixed knockback: the same push for everyone (armor and knockback resistance ignored), boosted in water and
+	 * lava so it travels the same distance there.
+	 */
+	public static void knockback(Bender attacker, LivingEntity target, Vec3 direction, double strength, double lift) {
+		if (CutsceneGuard.isProtected(target)) return; // decision 118: nothing moves someone in a cutscene
+		for (var guard : KNOCKBACK_GUARDS) {
+			if (guard.test(target)) return;
+		}
+		double s = strength * Modifiers.knockback(attacker);
+		if (target.isInWater() || target.isInLava()) s *= BendingConfig.get().d("combat.fluidKnockbackCompensation");
+		Vec3 flat = new Vec3(direction.x, 0, direction.z);
+		if (flat.lengthSqr() < 1e-6) flat = new Vec3(0, 0, 0);
+		else flat = flat.normalize();
+		Vec3 push = flat.scale(s).add(0, lift, 0);
+		target.setDeltaMovement(target.getDeltaMovement().scale(0.25));
+		Motion.add(target, push); // also reaches a player target's own client
+	}
+}

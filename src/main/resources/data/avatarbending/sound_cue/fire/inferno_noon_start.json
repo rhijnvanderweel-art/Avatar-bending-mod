@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "fire.inferno_start",
+      "volume": 1.2,
+      "pitch": 0.8,
+      "pitch_jitter": 0.03,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_explode",
+      "volume": 0.5,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 16
+    },
+    {
+      "sound": "fire.v_fireball",
+      "volume": 0.8,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 16
+    }
+  ]
+}

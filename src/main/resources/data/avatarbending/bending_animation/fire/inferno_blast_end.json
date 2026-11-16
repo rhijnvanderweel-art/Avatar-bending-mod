@@ -1,0 +1,127 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Inferno Blast end: the fists drop, the body straightens out of the stance, breathing out.",
+  "length": 12,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 5,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          -8,
+          -3
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -30,
+          0,
+          10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          8,
+          3
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -30,
+          0,
+          -10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          9,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -4,
+          0,
+          11
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          0,
+          -11
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

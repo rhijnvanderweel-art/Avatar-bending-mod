@@ -1,0 +1,46 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Wind Sphere: arms rise overhead, then open wide around the body as the sphere forms ('release').",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 7
+  },
+  "cues": {
+    "release": "air.sphere_start"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-168, 0, 10], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-92, 0, 80], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [-30, 0, 30] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-168, 0, -10], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-92, 0, -80], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [-30, 0, -30] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-6, 0, 0] },
+      { "t": 7, "rot": [2, 0, 0] },
+      { "t": 12, "rot": [0, 0, 0] }
+    ],
+    "head": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-12, 0, 0] },
+      { "t": 12, "rot": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-40, 0, 8] },
+      { "t": 7, "rot": [-20, 0, 30], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [0, 0, 0] }
+    ]
+  }
+}

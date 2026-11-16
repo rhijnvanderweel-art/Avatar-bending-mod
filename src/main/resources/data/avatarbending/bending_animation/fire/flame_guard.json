@@ -1,0 +1,193 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Flame Guard: the forearms snap into an X in front of the chest (the guard is up from 'guard'), held braced, then open.",
+  "length": 16,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "events": {
+    "guard": 2
+  },
+  "cues": {
+    "guard": "fire.guard"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -80,
+          -38,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -78,
+          -36,
+          2
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -84,
+          38,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -82,
+          36,
+          -2
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -5,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -34,
+          -20,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -32,
+          -18,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

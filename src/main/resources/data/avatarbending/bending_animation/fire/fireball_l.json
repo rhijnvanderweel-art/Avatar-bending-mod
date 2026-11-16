@@ -1,0 +1,188 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fireball (left fist): mirror of fireball_r, so throws alternate between the fists.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 4
+  },
+  "cues": {
+    "release": "fire.fireball"
+  },
+  "bones": {
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          30,
+          -15,
+          -10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -95,
+          8,
+          2
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -92,
+          10,
+          4
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -15,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -40,
+          -10,
+          8
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          22,
+          -6,
+          8
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          0,
+          -20,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          4,
+          18,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          0,
+          6,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          8,
+          0,
+          4
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

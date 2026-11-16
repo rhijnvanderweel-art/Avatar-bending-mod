@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/ancient_knowledge",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "strings_attached"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.strings_attached.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.strings_attached.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "puppet": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "puppet_mob"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

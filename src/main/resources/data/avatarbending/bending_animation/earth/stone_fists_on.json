@@ -1,0 +1,157 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Stone Fists on: fists punched down at the ground, the rock climbs the forearms, then up into the boxer's guard ('ready').",
+  "length": 10,
+  "layer": "upper",
+  "attach_arms": true,
+  "hold": true,
+  "blend_in": 2,
+  "blend_out": 3,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -10,
+          0,
+          10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          24,
+          0,
+          8
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -130,
+          -30,
+          8
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -10,
+          0,
+          -10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          24,
+          0,
+          -8
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -118,
+          12,
+          -8
+        ],
+        "ease": "ease_out_back"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          16,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          6,
+          14,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          10,
+          6,
+          3
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -14,
+          6,
+          -3
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ]
+  },
+  "events": {
+    "ready": 10
+  },
+  "cues": {
+    "start": "earth.fists_on"
+  }
+}

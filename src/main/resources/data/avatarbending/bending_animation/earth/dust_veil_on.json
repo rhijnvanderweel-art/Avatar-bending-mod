@@ -1,0 +1,217 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Dust Veil: a stomp, then both arms sweep wide in a circle as the dust bursts up ('release').",
+  "length": 16,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 8
+  },
+  "cues": {
+    "release": "earth.dust_on"
+  },
+  "bones": {
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -50,
+          0,
+          6
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          4,
+          0,
+          6
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          2,
+          0,
+          -4
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          20,
+          0,
+          15
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -60,
+          -40,
+          80
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          20,
+          0,
+          -15
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -60,
+          40,
+          -80
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          12,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          8,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 11,
+        "rot": [
+          -20,
+          -10,
+          24
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "avatarbending:block/moon_dial_7",
+    "side": "avatarbending:block/moon_dial_side",
+    "top": "avatarbending:block/moon_dial_side"
+  }
+}

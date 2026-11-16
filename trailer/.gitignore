@@ -1,0 +1,8 @@
+__pycache__/
+out/*_preview.blend
+out/*.blend1
+out/frames/
+out/skins/
+*.wav
+!out/
+out/*.png

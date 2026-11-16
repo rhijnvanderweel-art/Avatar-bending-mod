@@ -1,0 +1,86 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/hamas_village",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 12,
+  "parts": [
+    {
+      "template": "avatarbending:hamas_village/well",
+      "x": -10,
+      "z": 0,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 1,
+      "blend": 6,
+      "max_slope": 5
+    },
+    {
+      "template": "avatarbending:hamas_village/house_oak",
+      "x": -10,
+      "z": -13,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 2,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:hamas_village/house_spruce",
+      "x": -11,
+      "z": 12,
+      "rotation": "180",
+      "mode": "building",
+      "ground": 2,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:hamas_village/house_small",
+      "x": -23,
+      "z": -7,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 2,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:hamas_village/house_spruce",
+      "x": 2,
+      "z": 9,
+      "rotation": "180",
+      "mode": "building",
+      "ground": 2,
+      "blend": 6,
+      "max_slope": 6
+    },
+    {
+      "template": "avatarbending:hamas_village/garden",
+      "x": -24,
+      "z": 9,
+      "rotation": "none",
+      "mode": "ground",
+      "ground": 0
+    },
+    {
+      "template": "avatarbending:hamas_village/hama_house",
+      "x": 24,
+      "z": -3,
+      "rotation": "clockwise_90",
+      "mode": "building",
+      "ground": 2,
+      "blend": 5,
+      "max_slope": 7
+    },
+    {
+      "template": "avatarbending:hamas_village/paths",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "ground",
+      "ground": 0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Gust: right palm draws back, thrusts forward on 'release' (the wind wave leaves), follows through and settles.",
+  "length": 13,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 5
+  },
+  "cues": {
+    "release": "air.gust"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 3, "rot": [25, 12, 10], "ease": "ease_out_quad" },
+      { "t": 5, "rot": [-98, -12, -4], "ease": "ease_out_expo" },
+      { "t": 8, "rot": [-102, -14, -6], "ease": "ease_out_quad" },
+      { "t": 13, "rot": [-20, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 3, "rot": [-35, 10, -8], "ease": "ease_out_quad" },
+      { "t": 5, "rot": [18, 8, -10], "ease": "ease_out_quad" },
+      { "t": 13, "rot": [0, 0, 0] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 3, "rot": [0, 18, 0], "ease": "ease_out_quad" },
+      { "t": 5, "rot": [4, -16, 0], "ease": "ease_out_expo" },
+      { "t": 13, "rot": [0, 0, 0] }
+    ],
+    "head": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [0, -6, 0], "ease": "ease_out_quad" },
+      { "t": 13, "rot": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 3, "rot": [12, 0, 6], "ease": "ease_out_quad" },
+      { "t": 5, "rot": [-32, -6, 0], "ease": "ease_out_expo" },
+      { "t": 13, "rot": [0, 0, 0] }
+    ]
+  }
+}

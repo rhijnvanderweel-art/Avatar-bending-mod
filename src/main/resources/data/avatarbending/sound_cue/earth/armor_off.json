@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.armor_off",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_tuff",
+      "volume": 0.5,
+      "pitch": 1.0,
+      "pitch_jitter": 0.1,
+      "delay": 2
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stomp Burst release: the foot slams down ('release' = blast), body drops forward, arms fling out and down, then recover.",
+  "length": 15,
+  "layer": "lower",
+  "blend_in": 1,
+  "blend_out": 5,
+  "events": {
+    "release": 3
+  },
+  "cues": {
+    "release": "air.stomp"
+  },
+  "bones": {
+    "right_leg": [
+      { "t": 0, "rot": [-80, 0, 4] },
+      { "t": 3, "rot": [8, 0, 2], "ease": "ease_in_quad" },
+      { "t": 6, "rot": [2, 0, 0], "ease": "ease_out_quad" },
+      { "t": 15, "rot": [0, 0, 0] }
+    ],
+    "left_leg": [
+      { "t": 0, "rot": [6, 0, -2] },
+      { "t": 3, "rot": [-10, 0, -2] },
+      { "t": 15, "rot": [0, 0, 0] }
+    ],
+    "body": [
+      { "t": 0, "rot": [-7, 0, 0] },
+      { "t": 3, "rot": [16, 0, 0], "ease": "ease_in_quad" },
+      { "t": 6, "rot": [12, 0, 0] },
+      { "t": 15, "rot": [0, 0, 0] }
+    ],
+    "right_arm": [
+      { "t": 0, "rot": [-44, 0, 58] },
+      { "t": 3, "rot": [22, 0, 62], "ease": "ease_in_quad" },
+      { "t": 7, "rot": [12, 0, 40] },
+      { "t": 15, "rot": [0, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-44, 0, -58] },
+      { "t": 3, "rot": [22, 0, -62], "ease": "ease_in_quad" },
+      { "t": 7, "rot": [12, 0, -40] },
+      { "t": 15, "rot": [0, 0, 0] }
+    ]
+  }
+}

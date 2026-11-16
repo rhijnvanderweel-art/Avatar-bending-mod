@@ -1,0 +1,81 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Flame Stream end: the fists pull back to the body with a shake-off and settle.",
+  "length": 10,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 5,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -88,
+          -12,
+          -4
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          18
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -88,
+          12,
+          4
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          -18
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

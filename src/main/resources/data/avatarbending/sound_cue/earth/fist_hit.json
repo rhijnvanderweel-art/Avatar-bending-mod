@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "earth.fist_hit",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_golem_hit",
+      "volume": 0.4,
+      "pitch": 1.2,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "impact.earth",
+      "volume": 0.6,
+      "pitch": 1.2,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

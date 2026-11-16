@@ -1,0 +1,39 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Gale Slash release: the hand sweeps flat across from left to right ('release' = the blade leaves), body unwinds, follow-through past the side.",
+  "length": 13,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "events": {
+    "release": 3
+  },
+  "cues": {
+    "release": "air.gale_slash"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [-72, 57, 19] },
+      { "t": 3, "rot": [-88, -48, -6], "ease": "ease_out_expo" },
+      { "t": 7, "rot": [-70, -70, -12], "ease": "ease_out_quad" },
+      { "t": 13, "rot": [-15, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-62, -24, -10] },
+      { "t": 3, "rot": [-30, 10, -20], "ease": "ease_out_quad" },
+      { "t": 13, "rot": [0, 0, 0] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 26, 0] },
+      { "t": 3, "rot": [2, -24, 0], "ease": "ease_out_expo" },
+      { "t": 7, "rot": [0, -28, 0] },
+      { "t": 13, "rot": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [-24, 26, 10] },
+      { "t": 3, "rot": [-30, -30, 0], "ease": "ease_out_expo" },
+      { "t": 13, "rot": [0, 0, 0] }
+    ]
+  }
+}

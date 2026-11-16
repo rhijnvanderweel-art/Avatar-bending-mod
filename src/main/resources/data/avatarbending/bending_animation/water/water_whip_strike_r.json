@@ -1,0 +1,131 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Whip lash (right): the arm swings back over the shoulder and cracks down and forward ('crack', when the tip lands).",
+  "length": 10,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 3,
+  "events": {
+    "crack": 5
+  },
+  "cues": {
+    "crack": "water.whip_crack"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -34,
+          10,
+          12
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -150,
+          -10,
+          30
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -60,
+          -20,
+          -10
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -20,
+          -10,
+          -6
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -34,
+          10,
+          12
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -6,
+          14,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          10,
+          -16,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -14,
+          4,
+          4
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -46,
+          0,
+          12
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -24,
+          -8,
+          -4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -14,
+          4,
+          4
+        ]
+      }
+    ]
+  }
+}

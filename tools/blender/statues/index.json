@@ -1,0 +1,155 @@
+[
+ {
+  "id": "aang",
+  "element": "air",
+  "name": "Avatar Aang",
+  "real": true,
+  "description": "Aang was the last of the Air Nomads, frozen in ice for a century before he woke to end the Hundred Year War. Gentle and playful, he found ways to win without taking a life.",
+  "height": 7.9375,
+  "glow": "eyes"
+ },
+ {
+  "id": "yangchen",
+  "element": "air",
+  "name": "Avatar Yangchen",
+  "real": true,
+  "description": "Yangchen of the Western Air Temple was a towering spiritual figure who placed the balance of the world above all else. Long after her time, the nations still kept her festivals.",
+  "height": 7.375,
+  "glow": "eyes"
+ },
+ {
+  "id": "dawa",
+  "element": "air",
+  "name": "Avatar Dawa",
+  "real": false,
+  "description": "Dawa was an Air Nomad of the Eastern Air Temple who walked the world for ninety years with nothing but his robe. He ended a famine by teaching rival valleys to share one harvest.",
+  "height": 7.9375,
+  "glow": "eyes"
+ },
+ {
+  "id": "lhamo",
+  "element": "air",
+  "name": "Avatar Lhamo",
+  "real": false,
+  "description": "Lhamo of the Northern Air Temple meditated for forty days on a single cloud to calm a storm that had raged for a year. Monks still sit in silence on the day it broke.",
+  "height": 7.625,
+  "glow": "eyes"
+ },
+ {
+  "id": "korra",
+  "element": "water",
+  "name": "Avatar Korra",
+  "real": true,
+  "description": "Korra of the Southern Water Tribe was a fearless fighter who mastered three elements as a child. She opened the spirit portals and brought spirits and people together again.",
+  "height": 7.25,
+  "glow": null
+ },
+ {
+  "id": "kuruk",
+  "element": "water",
+  "name": "Avatar Kuruk",
+  "real": true,
+  "description": "Kuruk of the Northern Water Tribe was a big-hearted wanderer who spent his life hunting dark spirits that preyed on people. He fought those battles alone, so few knew what they cost him.",
+  "height": 7.6875,
+  "glow": null
+ },
+ {
+  "id": "siku",
+  "element": "water",
+  "name": "Avatar Siku",
+  "real": false,
+  "description": "Siku was a healer of the Southern Water Tribe who mended the wounded of both sides through a long war at sea. Her bowl of water is said to have never run dry.",
+  "height": 7.25,
+  "glow": null
+ },
+ {
+  "id": "taqqiq",
+  "element": "water",
+  "name": "Avatar Taqqiq",
+  "real": false,
+  "description": "Taqqiq of the Northern Water Tribe was a hunter who led his people across the ice through the longest winter ever told. He bent the sea itself into a road home.",
+  "height": 7.875,
+  "glow": null
+ },
+ {
+  "id": "roku",
+  "element": "fire",
+  "name": "Avatar Roku",
+  "real": true,
+  "description": "Roku was born in the Fire Nation and kept the peace for decades beside his friend, Fire Lord Sozin. He died defending his island home when its volcano erupted.",
+  "height": 8.0,
+  "glow": "gem"
+ },
+ {
+  "id": "szeto",
+  "element": "fire",
+  "name": "Avatar Szeto",
+  "real": true,
+  "description": "Szeto served the Fire Lord as a royal advisor and spent his life in the work of government. He used that office to bring order and prosperity to the Fire Nation and to aid the poor.",
+  "height": 7.9375,
+  "glow": null
+ },
+ {
+  "id": "hoshen",
+  "element": "fire",
+  "name": "Avatar Hoshen",
+  "real": false,
+  "description": "Hoshen was a Fire Nation general who laid down his command the day he learned he was the Avatar. He spent the rest of his life guarding the border villages he had once raided.",
+  "height": 7.5625,
+  "glow": null
+ },
+ {
+  "id": "ryuka",
+  "element": "fire",
+  "name": "Avatar Ryuka",
+  "real": false,
+  "description": "Ryuka was a dancer from the Fire Nation's southern islands who learned firebending from the dragons. Her flames were said to be warm enough to heal and bright enough to guide ships home.",
+  "height": 7.8125,
+  "glow": null
+ },
+ {
+  "id": "kyoshi",
+  "element": "earth",
+  "name": "Avatar Kyoshi",
+  "real": true,
+  "description": "Kyoshi was an Earth Kingdom Avatar who lived for over two centuries and stood taller than most men. She split her home peninsula from the mainland to protect it, creating Kyoshi Island.",
+  "height": 7.875,
+  "glow": null
+ },
+ {
+  "id": "salai",
+  "element": "earth",
+  "name": "Avatar Salai",
+  "real": false,
+  "description": "Salai was an Earth Kingdom Avatar who travelled the kingdom's roads in a farmer's hat. They are remembered for settling a hundred quarrels with patience rather than force.",
+  "height": 8.0,
+  "glow": null
+ },
+ {
+  "id": "bao_shan",
+  "element": "earth",
+  "name": "Avatar Bao Shan",
+  "real": false,
+  "description": "Bao Shan was a quarryman from the mountain villages who could lift a house on his shoulder. As Avatar he raised the stone walls that first sheltered the farmlands of the east.",
+  "height": 7.625,
+  "glow": null
+ },
+ {
+  "id": "lan_yue",
+  "element": "earth",
+  "name": "Avatar Lan Yue",
+  "real": false,
+  "description": "Lan Yue grew up in a border fortress and was the most feared earthbender of her age. As Avatar she turned that strength to calming the earthquakes that shook the great desert cities.",
+  "height": 7.625,
+  "glow": null
+ },
+ {
+  "id": "kyoshi_island",
+  "element": "earth",
+  "name": "Avatar Kyoshi",
+  "real": true,
+  "description": "Kyoshi raised this island from the mainland to protect its people. Her warriors still train in her name with the fans she made famous.",
+  "height": 9.875,
+  "glow": null
+ }
+]

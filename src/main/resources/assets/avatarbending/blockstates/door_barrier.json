@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=true": {
+      "model": "avatarbending:block/door_barrier"
+    },
+    "open=false": {
+      "model": "avatarbending:block/door_barrier"
+    }
+  }
+}

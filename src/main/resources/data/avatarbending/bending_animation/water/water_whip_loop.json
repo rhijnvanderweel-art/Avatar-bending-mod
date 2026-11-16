@@ -1,0 +1,106 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Whip ready (loop): the right arm low and forward, the wrist rolling so the whip ripples; the left hand in a loose guard.",
+  "length": 30,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -34,
+          10,
+          12
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -40,
+          4,
+          18
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -30,
+          14,
+          8
+        ]
+      },
+      {
+        "t": 23,
+        "rot": [
+          -38,
+          8,
+          16
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -34,
+          10,
+          12
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -20,
+          18,
+          -10
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -24,
+          16,
+          -12
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -20,
+          18,
+          -10
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -14,
+          4,
+          4
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -18,
+          6,
+          8
+        ]
+      },
+      {
+        "t": 30,
+        "rot": [
+          -14,
+          4,
+          4
+        ]
+      }
+    ]
+  }
+}

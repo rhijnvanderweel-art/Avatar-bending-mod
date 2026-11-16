@@ -1,0 +1,1522 @@
+[
+ {
+  "path": "src/main/resources/assets/avatarbending/icon.png",
+  "category": "Mod icon",
+  "description": "128x128 mod icon (mod menu / launcher)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, sides and back, with a ring handle"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png",
+  "category": "Blocks",
+  "description": "16x16 Hama's locked chest, lid seen from above"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/meditation_mat.png",
+  "category": "Blocks",
+  "description": "16x16 Meditation mat in the Fire Temple"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_0.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the new moon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_1.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waxing crescent"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_2.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the first quarter"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_3.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waxing gibbous"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_4.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the full moon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_5.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waning gibbous"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_6.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the last quarter"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_7.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial face: the waning crescent"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_dial_side.png",
+  "category": "Blocks",
+  "description": "16x16 moon dial, carved white stone side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_ice.png",
+  "category": "Blocks",
+  "description": "16x16 moon ice: the clear window over the spirit oasis (translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/oasis_seal.png",
+  "category": "Blocks",
+  "description": "16x16 moon seal: carved ice with a crescent moon (translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary bricks"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_side.png",
+  "category": "Blocks",
+  "description": "16x16 fluted sanctuary pillar, side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary pillar, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_stone.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary stone (indestructible pale stone)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png",
+  "category": "Blocks",
+  "description": "16x16 sanctuary floor tiles with carved wind swirls"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World glowing bell flower, cross plant (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_bricks.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World carved stone bricks (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World grass, side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World grass, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_lantern.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World crystal lantern block (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_leaves.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World leaves, cut out (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World tree bark (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World tree rings (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit oasis grass, side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit oasis grass, top"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit oasis stone (indestructible moon-white stone)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_stone.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World stone"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_vine.png",
+  "category": "Blocks",
+  "description": "16x16 Spirit World hanging glowing vine, cross plant (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_water.png",
+  "category": "Blocks",
+  "description": "16x256 spirit oasis water, 16 animated frames (translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png",
+  "category": "Blocks",
+  "description": "16x16 statue pedestal front with its bronze plaque"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/statue_pedestal_side.png",
+  "category": "Blocks",
+  "description": "16x16 statue pedestal, carved side"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
+  "category": "Blocks",
+  "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png",
+  "category": "Effects",
+  "description": "64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/air/wind.png",
+  "category": "Effects",
+  "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png",
+  "category": "Effects",
+  "description": "32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_core.png",
+  "category": "Effects",
+  "description": "24x16 neon glow round one 2 x 1 pixel Avatar State eye (0.5 skin pixels out; premultiplied white)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_mid.png",
+  "category": "Effects",
+  "description": "40x32 neon glow round one 2 x 1 pixel Avatar State eye (1.5 skin pixels out; premultiplied white)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_wide.png",
+  "category": "Effects",
+  "description": "72x64 neon glow round one 2 x 1 pixel Avatar State eye (3.5 skin pixels out; premultiplied white)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png",
+  "category": "Effects",
+  "description": "64x64 Avatar State eye glow on the player skin layout (emissive layer, premultiplied)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/blood/blood.png",
+  "category": "Effects",
+  "description": "64x64 seamless dark-red thread texture (bloodbending strings)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/dust.png",
+  "category": "Effects",
+  "description": "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/rock.png",
+  "category": "Effects",
+  "description": "64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png",
+  "category": "Effects",
+  "description": "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/equipment/humanoid/waterskin.png",
+  "category": "Items",
+  "description": "Waterskin worn in the chest slot (strap and bag, humanoid armour layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/fire/fire.png",
+  "category": "Effects",
+  "description": "64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/fire/fire_blue.png",
+  "category": "Effects",
+  "description": "64x64 seamless blue flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png",
+  "category": "Effects",
+  "description": "64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin air_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin air_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin air_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_0.png",
+  "category": "NPC skins",
+  "description": "Air Nomad villager, master with the blue arrows, white brows and goatee, saffron and orange robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_1.png",
+  "category": "NPC skins",
+  "description": "Air Nomad villager, young monk in an orange tunic, saffron and orange robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_2.png",
+  "category": "NPC skins",
+  "description": "Air Nomad villager, young nun with a short dark bob, saffron and orange robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/blessing.png",
+  "category": "NPC skins",
+  "description": "16x16 the benders' blessing as worn on an NPC's chest (transparent; drawn by BlessingLayer)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin earth_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin earth_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/earth_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin earth_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/fire_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin fire_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/fire_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin fire_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/fire_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin fire_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/hama_0.png",
+  "category": "NPC skins",
+  "description": "Hama: old waterbender in a plum robe, silver bun with a hair stick (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/iroh_0.png",
+  "category": "NPC skins",
+  "description": "Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_0.png",
+  "category": "NPC skins",
+  "description": "Avatar Kyoshi (spirit): ornate green and gold armour, face paint, golden headdress, war fans at the belt (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_spirit.png",
+  "category": "NPC skins",
+  "description": "Avatar Kyoshi's spirit: the skin washed pale and see-through (64x64, translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_0.png",
+  "category": "NPC skins",
+  "description": "Kyoshi Warrior, hair in a bun: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_1.png",
+  "category": "NPC skins",
+  "description": "Kyoshi Warrior, ponytail, red stone in the headpiece: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_2.png",
+  "category": "NPC skins",
+  "description": "Kyoshi Warrior, bun with long locks: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/roku_0.png",
+  "category": "NPC skins",
+  "description": "Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson and gold royal robes (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/roku_spirit.png",
+  "category": "NPC skins",
+  "description": "Avatar Roku's spirit: the skin washed pale and see-through (64x64, translucent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin soldier_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin soldier_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/soldier_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin soldier_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/tribe_0.png",
+  "category": "NPC skins",
+  "description": "Northern Water Tribe villager, young woman with a braid (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/tribe_1.png",
+  "category": "NPC skins",
+  "description": "Northern Water Tribe villager, man with a wolf tail (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/tribe_2.png",
+  "category": "NPC skins",
+  "description": "Northern Water Tribe villager, elder in a fur hood (wide model); 64x64 player layout, both layers"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_0.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin water_0 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_1.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin water_1 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/npc/water_2.png",
+  "category": "NPC skins",
+  "description": "Hostile bender skin water_2 (64x64 player layout)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/sky/moon_halo.png",
+  "category": "Effects",
+  "description": "64x64 soft round glow without rings, tinted in code (emissive, premultiplied)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png",
+  "category": "Effects",
+  "description": "128x128 red glowing cracks over the summoned moon (emissive, premultiplied)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png",
+  "category": "Effects",
+  "description": "128x128 full moon disc with seas, craters and rays (Moon Call)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/spirit/la.png",
+  "category": "Entities",
+  "description": "32x32 La koi texture (box model in SpiritFishRenderer)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png",
+  "category": "Entities",
+  "description": "32x32 Tui koi texture (box model in SpiritFishRenderer)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",
+  "category": "Effects",
+  "description": "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png",
+  "category": "Effects",
+  "description": "128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/water.png",
+  "category": "Effects",
+  "description": "64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png",
+  "category": "Achievement icons",
+  "description": "16x16 tiled background of the Bending advancement tab"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.air_scooter (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.gale_slash (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.gust (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.light_step (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.staff_slash (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.twister (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of blood.blood_frenzy"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of blood.disarm (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of blood.moon_call (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of blood.moon_call"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.fire_bow (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.fireball (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.crashing_wave"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.deep_freeze"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.frost_barrage"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.icefall (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.icefall"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.oceans_wrath"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.tide_shield (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.tide_shield"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.water_bond (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.water_cannon (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.water_cannon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.water_spout (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.water_spout"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of water.water_whip (hotbar, skill tree, info panel, toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png",
+  "category": "Ability symbols",
+  "description": "32x32 night-blue full-moon symbol of water.water_whip"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/hama.png",
+  "category": "Screens",
+  "description": "48x48 dialogue portrait of Hama (head and shoulders, transparent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/iroh.png",
+  "category": "Screens",
+  "description": "48x48 dialogue portrait of Iroh (head and shoulders, transparent)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png",
+  "category": "Element symbols",
+  "description": "32x32 air element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/air_small.png",
+  "category": "Element symbols",
+  "description": "16x16 air element symbol (HUD badge, avatar skill tree nodes)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar.png",
+  "category": "Element symbols",
+  "description": "32x32 avatar element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar_small.png",
+  "category": "Element symbols",
+  "description": "16x16 avatar element symbol (HUD badge, avatar skill tree nodes)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png",
+  "category": "Element symbols",
+  "description": "32x32 earth element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth_small.png",
+  "category": "Element symbols",
+  "description": "16x16 earth element symbol (HUD badge, avatar skill tree nodes)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png",
+  "category": "Element symbols",
+  "description": "32x32 fire element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire_small.png",
+  "category": "Element symbols",
+  "description": "16x16 fire element symbol (HUD badge, avatar skill tree nodes)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png",
+  "category": "Element symbols",
+  "description": "32x32 water element symbol (element selection, skill tree header)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/element/water_small.png",
+  "category": "Element symbols",
+  "description": "16x16 water element symbol (HUD badge, avatar skill tree nodes)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/ability_bar.png",
+  "category": "HUD",
+  "description": "142x22 fighting hotbar frame with 7 slot wells"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/active_glow.png",
+  "category": "HUD",
+  "description": "18x18 ring over an active toggle (tinted, pulsing)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/charge_frame.png",
+  "category": "HUD",
+  "description": "18x4 charge meter frame inside the selected slot"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png",
+  "category": "HUD",
+  "description": "22x22 medallion behind the element symbol left of the ability bar"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png",
+  "category": "HUD",
+  "description": "24x24 corner-bracket selection frame (tinted with the element color)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png",
+  "category": "HUD",
+  "description": "142x7 stamina bar track"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_fill.png",
+  "category": "HUD",
+  "description": "140x5 stamina bar fill (grey gradient, tinted with the element color)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_overlay.png",
+  "category": "HUD",
+  "description": "142x7 stamina bar segment ticks and end caps"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_tab.png",
+  "category": "HUD",
+  "description": "20x9 raised tab above the stamina bar that shows the number"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png",
+  "category": "HUD",
+  "description": "42x22 sub-element hotbar frame (2 wells, violet trim)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (disabled)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_hover.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (hover)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_normal.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (normal)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_pressed.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice button (pressed)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice element card"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card_glow.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice card highlight (tinted with the element color)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/check.png",
+  "category": "Screens",
+  "description": "8x7 check glyph (ability is in the fighting hotbar)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/close.png",
+  "category": "Screens",
+  "description": "9x9 close button of the info panel"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/connector_dot.png",
+  "category": "Screens",
+  "description": "4x4 junction dot of skill tree connectors (tinted)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_background.png",
+  "category": "Screens",
+  "description": "32x7 nine-slice bending exp bar track"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_fill.png",
+  "category": "Screens",
+  "description": "30x5 bending exp bar fill (tinted gold)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/inset.png",
+  "category": "Screens",
+  "description": "16x16 nine-slice recessed area (info panel, lists)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/lock.png",
+  "category": "Screens",
+  "description": "7x8 lock glyph (locked node, fixed base slot)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png",
+  "category": "Screens",
+  "description": "22x22 skill tree node (unlocked)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png",
+  "category": "Screens",
+  "description": "22x22 skill tree node (locked)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png",
+  "category": "Screens",
+  "description": "26x26 ring around a selected / available node (tinted)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice window frame (skill tree, element selection)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png",
+  "category": "Screens",
+  "description": "8x20 slider handle"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle_hover.png",
+  "category": "Screens",
+  "description": "8x20 slider handle (hover)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_track.png",
+  "category": "Screens",
+  "description": "40x20 nine-slice slider track"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_hover.png",
+  "category": "Screens",
+  "description": "32x22 nine-slice tab (hover)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_normal.png",
+  "category": "Screens",
+  "description": "32x22 nine-slice tab (normal)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_selected.png",
+  "category": "Screens",
+  "description": "32x22 nine-slice tab (selected)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/dialogue_box.png",
+  "category": "Screens",
+  "description": "32x32 nine-slice spirit dialogue box (night blue, silver frame)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_marker.png",
+  "category": "Screens",
+  "description": "5x18 swinging marker of the mini-game"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_track.png",
+  "category": "Screens",
+  "description": "32x14 nine-slice track of the meditation mini-game"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_zone.png",
+  "category": "Screens",
+  "description": "8x10 nine-slice glowing zone of the mini-game (tinted)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_empty.png",
+  "category": "Screens",
+  "description": "9x9 empty moon (hits still needed in the mini-game)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_full.png",
+  "category": "Screens",
+  "description": "9x9 full moon (a hit in the mini-game)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_kyoshi.png",
+  "category": "Screens",
+  "description": "32x32 spirit dialogue portrait of Avatar Kyoshi"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_la.png",
+  "category": "Screens",
+  "description": "32x32 La portrait (black koi in a round pond)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_roku.png",
+  "category": "Screens",
+  "description": "32x32 spirit dialogue portrait of Avatar Roku"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_tui.png",
+  "category": "Screens",
+  "description": "32x32 Tui portrait (white koi in a round pond)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png",
+  "category": "Toasts",
+  "description": "160x32 background of the ability unlocked / avatar slot toast"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'a_fair_trade' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/ancient_knowledge.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'ancient_knowledge' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/apprentice.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'apprentice' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/armor_is_optional.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'armor_is_optional' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/beyond_the_veil.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'beyond_the_veil' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/chill_out.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'chill_out' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/choose_your_path.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'choose_your_path' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/duel.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'duel' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/elemental_master.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'elemental_master' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/fighting_stance.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'fighting_stance' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/first_bend.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'first_bend' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/four_in_one.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'four_in_one' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/full_potential.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'full_potential' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/glowing_eyes.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'glowing_eyes' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/grand_tour.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'grand_tour' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/high_noon.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'high_noon' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'lightning_obeys' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'moonlit' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'outnumbered' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/running_on_empty.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'running_on_empty' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/skyscraper.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'skyscraper' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/sparks_fly.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'sparks_fly' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'strings_attached' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_avatar_whole' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'true_blue' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/ungrateful_with_a_blessing.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'ungrateful_with_a_blessing' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'wind_at_your_back' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the air bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/air_nomad_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the air nomad"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/benders_blessing.png",
+  "category": "Items",
+  "description": "16x16 benders' blessing necklace: a golden chain with a pendant of the four elements"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/bloodbending_scroll.png",
+  "category": "Items",
+  "description": "Bloodbending scroll icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/earth_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the earth bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the fire bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/fire_nation_revenge_potion.png",
+  "category": "Items",
+  "description": "16x16 Fire Nation revenge potion: a dark bottle of smouldering red with a flame emblem"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the fire nation soldier"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/firebending_scroll.png",
+  "category": "Items",
+  "description": "Firebending scroll icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/hama_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of Hama"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/hamas_key.png",
+  "category": "Items",
+  "description": "Hama's key: old iron key with a blue and white charm (opens her locked chest)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/iroh_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of Iroh"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/kyoshi_warrior_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the kyoshi warrior"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png",
+  "category": "Items",
+  "description": "Lightning scroll icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of the water bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/water_tribe_bender_spawn_egg.png",
+  "category": "Items",
+  "description": "Spawn egg of Water Tribe bender"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/waterskin.png",
+  "category": "Items",
+  "description": "Waterskin (empty) icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/waterskin_full.png",
+  "category": "Items",
+  "description": "Waterskin (full) icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/wind_staff.png",
+  "category": "Items",
+  "description": "Wind staff flat icon (inventory, hotbar, ground)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/wind_staff_model.png",
+  "category": "Items",
+  "description": "Texture atlas of the wind staff's 3D in-hand model (models/item/wind_staff_in_hand.json)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/misc/sun_beam.png",
+  "category": "Effects",
+  "description": "16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png",
+  "category": "Status effects",
+  "description": "18x18 icon of the Burn-out effect"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/mob_effect/wet.png",
+  "category": "Status effects",
+  "description": "18x18 icon of the Wet effect"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_0.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_1.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_2.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_3.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_4.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 4 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_puff_5.png",
+  "category": "Particles",
+  "description": "air_puff particle, frame 5 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_0.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_1.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_2.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_3.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/air_ring_4.png",
+  "category": "Particles",
+  "description": "air_ring particle, frame 4 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ember_0.png",
+  "category": "Particles",
+  "description": "ember particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ember_1.png",
+  "category": "Particles",
+  "description": "ember particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ember_2.png",
+  "category": "Particles",
+  "description": "ember particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ember_3.png",
+  "category": "Particles",
+  "description": "ember particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/flame_0.png",
+  "category": "Particles",
+  "description": "flame particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/flame_1.png",
+  "category": "Particles",
+  "description": "flame particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/flame_2.png",
+  "category": "Particles",
+  "description": "flame particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/flame_3.png",
+  "category": "Particles",
+  "description": "flame particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/flame_4.png",
+  "category": "Particles",
+  "description": "flame particle, frame 4 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/flame_5.png",
+  "category": "Particles",
+  "description": "flame particle, frame 5 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ice_shard_0.png",
+  "category": "Particles",
+  "description": "ice_shard particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ice_shard_1.png",
+  "category": "Particles",
+  "description": "ice_shard particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/ice_shard_2.png",
+  "category": "Particles",
+  "description": "ice_shard particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_0.png",
+  "category": "Particles",
+  "description": "smoke particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_1.png",
+  "category": "Particles",
+  "description": "smoke particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_2.png",
+  "category": "Particles",
+  "description": "smoke particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_3.png",
+  "category": "Particles",
+  "description": "smoke particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_4.png",
+  "category": "Particles",
+  "description": "smoke particle, frame 4 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/smoke_5.png",
+  "category": "Particles",
+  "description": "smoke particle, frame 5 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/spark_0.png",
+  "category": "Particles",
+  "description": "spark particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/spark_1.png",
+  "category": "Particles",
+  "description": "spark particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/spark_2.png",
+  "category": "Particles",
+  "description": "spark particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_0.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_1.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_2.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/water_drop_3.png",
+  "category": "Particles",
+  "description": "water_drop particle, frame 3 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 0 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 1 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 2 (white, tinted in code)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/particle/wind_streak_3.png",
+  "category": "Particles",
+  "description": "wind_streak particle, frame 3 (white, tinted in code)"
+ }
+]

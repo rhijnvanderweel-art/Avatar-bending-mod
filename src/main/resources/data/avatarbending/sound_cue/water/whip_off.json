@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.whip_off",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_empty",
+      "volume": 0.5,
+      "pitch": 1.1,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

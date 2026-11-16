@@ -1,0 +1,181 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Rising Pillar start: a deep crouch with palms down, then the fists drive up overhead as the pillar starts to rise ('release').",
+  "length": 8,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "release": 6
+  },
+  "cues": {
+    "start": "earth.pillar_start"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          30,
+          0,
+          22
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -150,
+          -5,
+          20
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          30,
+          0,
+          -22
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -150,
+          5,
+          -20
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          18,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -6,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -2,
+          0,
+          10
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          2,
+          0,
+          -10
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          14,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -60,
+          0,
+          6
+        ],
+        "ease": "ease_out_expo"
+      }
+    ]
+  }
+}

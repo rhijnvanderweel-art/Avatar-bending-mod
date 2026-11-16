@@ -1,0 +1,3461 @@
+{
+  "ui.click": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/click",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.click"
+  },
+  "ui.hover": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/hover",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.hover"
+  },
+  "ui.tab": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/tab",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.tab"
+  },
+  "ui.screen_open": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/screen_open",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.screen_open"
+  },
+  "ui.screen_close": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/screen_close",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.screen_close"
+  },
+  "ui.fighting_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/stance_on",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.fighting_on"
+  },
+  "ui.fighting_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/stance_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.fighting_off"
+  },
+  "ui.slot": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/slot",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.slot"
+  },
+  "ui.sub_switch": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/sub_switch",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.sub_switch"
+  },
+  "ui.element_chosen": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/element_chosen",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.element_chosen"
+  },
+  "ui.unlock": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/unlock",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.unlock"
+  },
+  "ui.unlock_level": {
+    "sounds": [
+      {
+        "name": "minecraft:random/levelup",
+        "volume": 0.35,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.unlock_level"
+  },
+  "ui.keybind_set": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/keybind_set",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.keybind_set"
+  },
+  "ui.achievement": {
+    "sounds": [
+      {
+        "name": "avatarbending:ui/achievement",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.ui.achievement"
+  },
+  "status.stamina_low": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/stamina_low",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.stamina_low"
+  },
+  "status.stamina_empty": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/stamina_empty",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.stamina_empty"
+  },
+  "clash.start": {
+    "sounds": [
+      {
+        "name": "avatarbending:clash/start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.clash.start"
+  },
+  "clash.loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:clash/loop",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.clash.loop"
+  },
+  "clash.end": {
+    "sounds": [
+      {
+        "name": "avatarbending:clash/end"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.clash.end"
+  },
+  "block.sanctuary_door.open": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_open"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.sanctuary_door.open"
+  },
+  "block.sanctuary_door.close": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_close"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.sanctuary_door.close"
+  },
+  "block.statue_pedestal.read": {
+    "sounds": [
+      {
+        "name": "minecraft:block/tuff/step1",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/tuff/step2",
+        "volume": 0.7,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.statue_pedestal.read"
+  },
+  "sanctuary.awaken": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/awaken"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.awaken"
+  },
+  "sanctuary.blackout": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/blackout"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.blackout"
+  },
+  "sanctuary.door_blast": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_blast"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.door_blast"
+  },
+  "sanctuary.door_horns": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_horns"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.door_horns"
+  },
+  "sanctuary.door_unlock": {
+    "sounds": [
+      {
+        "name": "avatarbending:sanctuary/door_unlock"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.sanctuary.door_unlock"
+  },
+  "block.moon_dial.turn": {
+    "sounds": [
+      {
+        "name": "avatarbending:oasis/dial_turn",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.moon_dial.turn"
+  },
+  "block.oasis_seal.open": {
+    "sounds": [
+      {
+        "name": "avatarbending:oasis/seal_open"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.oasis_seal.open"
+  },
+  "block.oasis_seal.close": {
+    "sounds": [
+      {
+        "name": "avatarbending:oasis/seal_close",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.oasis_seal.close"
+  },
+  "spirit.avatar_appear": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/avatar_appear",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.avatar_appear"
+  },
+  "spirit.avatar_fade": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/avatar_fade",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.avatar_fade"
+  },
+  "spirit.gem_shine": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/gem_shine",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.gem_shine"
+  },
+  "status.full_moon": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/power2",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/conduit/activate",
+        "volume": 0.64,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.full_moon"
+  },
+  "status.high_noon": {
+    "sounds": [
+      {
+        "name": "minecraft:block/respawn_anchor/set_spawn1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/set_spawn2",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.high_noon"
+  },
+  "status.blue_fire": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/power3",
+        "volume": 0.8,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.blue_fire"
+  },
+  "status.cooldown_ready": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/cooldown_ready",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.cooldown_ready"
+  },
+  "status.burnout_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/burnout_start",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.burnout_start"
+  },
+  "status.burnout_fizz": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "volume": 0.6,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.burnout_fizz"
+  },
+  "status.burnout_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:status/burnout_end",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.burnout_end"
+  },
+  "fail.generic": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/generic",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.generic"
+  },
+  "fail.stamina": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/stamina",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.stamina"
+  },
+  "fail.cooldown": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/cooldown",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.cooldown"
+  },
+  "fail.no_water": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/no_water",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.no_water"
+  },
+  "fail.burn_out": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/burn_out",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.burn_out"
+  },
+  "fail.locked": {
+    "sounds": [
+      {
+        "name": "avatarbending:fail/locked",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fail.locked"
+  },
+  "air.gust": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gust",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gust"
+  },
+  "air.gust_impact": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gust_impact",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gust_impact"
+  },
+  "air.vortex_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/vortex_loop",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.vortex_loop"
+  },
+  "air.scooter_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/scooter_start",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.scooter_start"
+  },
+  "air.scooter_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/scooter_loop",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.scooter_loop"
+  },
+  "air.puff_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/puff_end",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.puff_end"
+  },
+  "air.charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/slash_charge",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.charge"
+  },
+  "air.slash": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/slash",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.slash"
+  },
+  "air.stomp": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp"
+  },
+  "air.gale_gather": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gale_gather"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gale_gather"
+  },
+  "air.gale_ready": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/gale_ready"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.gale_ready"
+  },
+  "air.stomp_crack": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp_crack"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp_crack"
+  },
+  "air.stomp_spray": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp_spray"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp_spray"
+  },
+  "air.stomp_dust": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/stomp_dust",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.stomp_dust"
+  },
+  "air.twister_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/twister_start",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.twister_start"
+  },
+  "air.twister_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/twister_loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.twister_loop"
+  },
+  "air.sphere_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_start",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_start"
+  },
+  "air.sphere_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_loop",
+        "volume": 0.22
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_loop"
+  },
+  "air.sphere_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_hit",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_hit"
+  },
+  "air.sphere_pop": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/sphere_pop",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.sphere_pop"
+  },
+  "air.tempest_launch": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/tempest_launch",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.tempest_launch"
+  },
+  "air.tempest_slice": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/tempest_slice",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.tempest_slice"
+  },
+  "air.light_step": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/light_step",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.light_step"
+  },
+  "air.v_wind_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_wind_charge"
+  },
+  "air.v_breeze_burst": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/wind_burst1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/wind_burst2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/wind_burst3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_breeze_burst"
+  },
+  "air.v_whirl": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/whirl",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_whirl"
+  },
+  "air.v_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/charge1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/charge2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/charge3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_charge"
+  },
+  "air.v_inhale": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/inhale1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/inhale2",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_inhale"
+  },
+  "air.v_jump": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/jump1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/jump2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_jump"
+  },
+  "air.v_deflect": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/deflect1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/deflect2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/deflect3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_deflect"
+  },
+  "air.v_slide": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/slide1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/slide2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/slide3",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/slide4",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_slide"
+  },
+  "air.v_smash": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_ground1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_smash"
+  },
+  "air.v_elytra": {
+    "sounds": [
+      {
+        "name": "minecraft:item/elytra/elytra_loop",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.v_elytra"
+  },
+  "fire.fireball": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/fireball",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.fireball"
+  },
+  "fire.impact": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/impact",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.impact"
+  },
+  "fire.stream_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/stream_start",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.stream_start"
+  },
+  "fire.stream_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/stream_loop",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.stream_loop"
+  },
+  "fire.stream_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/stream_end",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.stream_end"
+  },
+  "fire.kick": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/kick",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.kick"
+  },
+  "fire.guard": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/guard",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.guard"
+  },
+  "fire.guard_block": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/guard_block",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.guard_block"
+  },
+  "fire.bow_form": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_form",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_form"
+  },
+  "fire.bow_draw": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_draw",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_draw"
+  },
+  "fire.bow_full": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_full",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_full"
+  },
+  "fire.bow_release": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_release"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_release"
+  },
+  "fire.bow_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_hit",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_hit"
+  },
+  "fire.bow_reload": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_reload",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_reload"
+  },
+  "fire.bow_nock": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_nock",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_nock"
+  },
+  "fire.bow_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_off"
+  },
+  "fire.bow_fizzle": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/bow_fizzle",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.bow_fizzle"
+  },
+  "fire.slam_gather": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/slam_gather",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.slam_gather"
+  },
+  "fire.slam_throw": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/slam_throw",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.slam_throw"
+  },
+  "fire.explosion": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/explosion"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.explosion"
+  },
+  "fire.daggers_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/daggers_on",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.daggers_on"
+  },
+  "fire.daggers_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/daggers_loop",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.daggers_loop"
+  },
+  "fire.daggers_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/daggers_off",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.daggers_off"
+  },
+  "fire.dagger_swing": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/dagger_swing",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.dagger_swing"
+  },
+  "fire.inferno_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/inferno_start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.inferno_start"
+  },
+  "fire.inferno_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/inferno_loop",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.inferno_loop"
+  },
+  "fire.projectile_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/projectile_loop",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.projectile_loop"
+  },
+  "fire.ember_skin": {
+    "sounds": [
+      {
+        "name": "avatarbending:fire/ember_skin",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.ember_skin"
+  },
+  "fire.v_fireball": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ghast/fireball4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_fireball"
+  },
+  "fire.v_ignite": {
+    "sounds": [
+      {
+        "name": "minecraft:fire/ignite",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_ignite"
+  },
+  "fire.v_fire": {
+    "sounds": [
+      {
+        "name": "minecraft:fire/fire",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_fire"
+  },
+  "fire.v_crackle": {
+    "sounds": [
+      {
+        "name": "minecraft:block/campfire/crackle1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/furnace/fire_crackle1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/furnace/fire_crackle2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_crackle"
+  },
+  "fire.v_explode": {
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_explode"
+  },
+  "fire.v_fizz": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_fizz"
+  },
+  "fire.v_sweep": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/player/attack/sweep1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_sweep"
+  },
+  "fire.v_strong": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/player/attack/strong1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/player/attack/strong2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/player/attack/strong3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_strong"
+  },
+  "fire.v_blaze": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/breathe1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe3",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe4",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_blaze"
+  },
+  "fire.v_blaze_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/hit1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/hit2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/hit3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.fire.v_blaze_hit"
+  },
+  "lightning.charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/charge",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.charge"
+  },
+  "lightning.charge_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/charge_loop",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.charge_loop"
+  },
+  "lightning.strike": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/strike"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.strike"
+  },
+  "lightning.fizzle": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/fizzle",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.fizzle"
+  },
+  "lightning.redirect_ready": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/redirect_ready",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.redirect_ready"
+  },
+  "lightning.redirect": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/redirect",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.redirect"
+  },
+  "lightning.stunned": {
+    "sounds": [
+      {
+        "name": "avatarbending:lightning/stunned",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.stunned"
+  },
+  "lightning.v_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/weather/thunder1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.v_thunder"
+  },
+  "lightning.v_trident": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/thunder1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/trident/thunder2",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.v_trident"
+  },
+  "lightning.v_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:block/respawn_anchor/charge1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/charge2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/charge3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.v_charge"
+  },
+  "lightning.v_deplete": {
+    "sounds": [
+      {
+        "name": "minecraft:block/respawn_anchor/deplete1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/deplete2",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.lightning.v_deplete"
+  },
+  "earth.stomp": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/stomp",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.stomp"
+  },
+  "earth.wall_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wall_rise",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wall_rise"
+  },
+  "earth.wall_crumble": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wall_crumble",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wall_crumble"
+  },
+  "earth.boulder_throw": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/boulder_throw",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.boulder_throw"
+  },
+  "earth.boulder_impact": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/boulder_impact",
+        "volume": 0.95
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.boulder_impact"
+  },
+  "earth.boulder_fall": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/boulder_fall",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.boulder_fall"
+  },
+  "earth.pillar_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/pillar_start",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.pillar_start"
+  },
+  "earth.pillar_stop": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/pillar_stop",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.pillar_stop"
+  },
+  "earth.armor_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/armor_on",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.armor_on"
+  },
+  "earth.armor_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/armor_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.armor_off"
+  },
+  "earth.armor_break": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/armor_break",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.armor_break"
+  },
+  "earth.fists_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_on",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_on"
+  },
+  "earth.fists_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_off",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_off"
+  },
+  "earth.fists_block": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_block",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_block"
+  },
+  "earth.fists_blocked": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fists_blocked",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fists_blocked"
+  },
+  "earth.fist_swing": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fist_swing",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fist_swing"
+  },
+  "earth.fist_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fist_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fist_hit"
+  },
+  "earth.fist_finisher": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/fist_finisher",
+        "volume": 0.95
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.fist_finisher"
+  },
+  "earth.dust_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/dust_on",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.dust_on"
+  },
+  "earth.dust_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/dust_off",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.dust_off"
+  },
+  "earth.dust_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/dust_loop",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.dust_loop"
+  },
+  "earth.sky_call": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/sky_call",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.sky_call"
+  },
+  "earth.sky_crash": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/sky_crash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.sky_crash"
+  },
+  "earth.wave_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_start",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_start"
+  },
+  "earth.wave_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_loop"
+  },
+  "earth.wave_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_hit",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_hit"
+  },
+  "earth.wave_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:earth/wave_end",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.wave_end"
+  },
+  "earth.v_stone": {
+    "sounds": [
+      {
+        "name": "minecraft:dig/stone1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:dig/stone2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:dig/stone3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:dig/stone4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_stone"
+  },
+  "earth.v_stone_step": {
+    "sounds": [
+      {
+        "name": "minecraft:step/stone1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/stone6",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_stone_step"
+  },
+  "earth.v_deepslate": {
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/break4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_deepslate"
+  },
+  "earth.v_deepslate_place": {
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/place1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place5",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/deepslate/place6",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_deepslate_place"
+  },
+  "earth.v_basalt": {
+    "sounds": [
+      {
+        "name": "minecraft:block/basalt/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/basalt/break5",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_basalt"
+  },
+  "earth.v_tuff": {
+    "sounds": [
+      {
+        "name": "minecraft:block/tuff/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/tuff/break5",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_tuff"
+  },
+  "earth.v_sand": {
+    "sounds": [
+      {
+        "name": "minecraft:block/sand/sand1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/sand/sand6",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_sand"
+  },
+  "earth.v_golem_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/throw",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_golem_hit"
+  },
+  "earth.v_golem_damage": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/damage1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/irongolem/damage2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_golem_damage"
+  },
+  "earth.v_golem_repair": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/repair",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_golem_repair"
+  },
+  "earth.v_heavy_step": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/ravager/step5",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_heavy_step"
+  },
+  "earth.v_smash": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_ground1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/mace/smash_ground4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_smash"
+  },
+  "earth.v_smash_heavy": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_ground_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_smash_heavy"
+  },
+  "earth.v_smash_air": {
+    "sounds": [
+      {
+        "name": "minecraft:item/mace/smash_air1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_air2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/mace/smash_air3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.v_smash_air"
+  },
+  "water.draw": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/draw",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.draw"
+  },
+  "water.steam": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/steam",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.steam"
+  },
+  "water.shield_form": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_form",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_form"
+  },
+  "water.shield_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_hit"
+  },
+  "water.shield_hiss": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_hiss",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_hiss"
+  },
+  "water.shield_burst": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_burst"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_burst"
+  },
+  "water.shield_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_end",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_end"
+  },
+  "water.whip_on": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_on",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_on"
+  },
+  "water.whip_crack": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_crack",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_crack"
+  },
+  "water.whip_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_hit"
+  },
+  "water.whip_off": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_off",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_off"
+  },
+  "water.freeze_cast": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/freeze_cast",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.freeze_cast"
+  },
+  "water.freeze": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/freeze"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.freeze"
+  },
+  "water.ice_shatter": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/ice_shatter"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.ice_shatter"
+  },
+  "water.ice_melt": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/ice_melt",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.ice_melt"
+  },
+  "water.tentacle_swing": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tentacle_swing",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tentacle_swing"
+  },
+  "water.tentacle_slap": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tentacle_slap"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tentacle_slap"
+  },
+  "water.tentacle_sweep": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tentacle_sweep"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tentacle_sweep"
+  },
+  "water.cannon_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/cannon_charge",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.cannon_charge"
+  },
+  "water.cannon_fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/cannon_fire"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.cannon_fire"
+  },
+  "water.cannon_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/cannon_hit",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.cannon_hit"
+  },
+  "water.wave_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_charge",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_charge"
+  },
+  "water.wave_push": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_push",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_push"
+  },
+  "water.wave_release": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_release"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_release"
+  },
+  "water.wave_crash": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_crash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_crash"
+  },
+  "water.wave_full": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_full",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_full"
+  },
+  "water.spout_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spout_start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spout_start"
+  },
+  "water.spout_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spout_end",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spout_end"
+  },
+  "water.icefall_rise": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/icefall_rise",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.icefall_rise"
+  },
+  "water.icefall_freeze": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/icefall_freeze",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.icefall_freeze"
+  },
+  "water.icefall_smash": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/icefall_smash"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.icefall_smash"
+  },
+  "water.barrage_form": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/barrage_form",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.barrage_form"
+  },
+  "water.spike_fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spike_fire",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spike_fire"
+  },
+  "water.spike_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spike_hit",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spike_hit"
+  },
+  "water.spike_drop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spike_drop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spike_drop"
+  },
+  "water.spout_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/spout_loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.spout_loop"
+  },
+  "water.wave_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/wave_loop",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.wave_loop"
+  },
+  "water.shield_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/shield_loop",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.shield_loop"
+  },
+  "water.whip_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/whip_loop",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.whip_loop"
+  },
+  "water.barrage_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/barrage_loop",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.barrage_loop"
+  },
+  "water.gather_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/gather_loop",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.gather_loop"
+  },
+  "water.blob_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/blob_loop",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.blob_loop"
+  },
+  "blood.seize": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/seize",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.seize"
+  },
+  "blood.release": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/release",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.release"
+  },
+  "blood.disarm": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/disarm",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.disarm"
+  },
+  "blood.loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:blood/loop",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.loop"
+  },
+  "water.v_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/splash",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/splash2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:random/splash",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_splash"
+  },
+  "water.v_heavy_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/heavy_splash",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_heavy_splash"
+  },
+  "water.v_swim": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/swim1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/swim6",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_swim"
+  },
+  "water.v_fill": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bucket/fill1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/fill2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/fill3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_fill"
+  },
+  "water.v_empty": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bucket/empty1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/empty2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bucket/empty3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_empty"
+  },
+  "water.v_bubbles": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bubble_column/upwards_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/upwards_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/upwards_ambient3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_bubbles"
+  },
+  "water.tsunami_call": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_call"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_call"
+  },
+  "water.tsunami_catch": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_catch"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_catch"
+  },
+  "water.tsunami_slam": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_slam"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_slam"
+  },
+  "water.tsunami_underwater": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tsunami_underwater",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tsunami_underwater"
+  },
+  "water.tree_torn": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/tree_torn"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.tree_torn"
+  },
+  "water.debris_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:water/debris_hit",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.debris_hit"
+  },
+  "water.v_whirl": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bubble_column/whirlpool_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/whirlpool_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/bubble_column/whirlpool_ambient3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_whirl"
+  },
+  "water.v_dolphin": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/dolphin/splash1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/dolphin/splash2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/dolphin/splash3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_dolphin"
+  },
+  "water.v_glass": {
+    "sounds": [
+      {
+        "name": "minecraft:random/glass1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_glass"
+  },
+  "water.v_crystal": {
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_crystal"
+  },
+  "water.v_snow": {
+    "sounds": [
+      {
+        "name": "minecraft:block/powder_snow/break1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/break2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/break3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/break4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_snow"
+  },
+  "water.v_frost_step": {
+    "sounds": [
+      {
+        "name": "minecraft:step/snow1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/snow2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/snow3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:step/snow4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.water.v_frost_step"
+  },
+  "blood.v_heartbeat": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.v_heartbeat"
+  },
+  "blood.moon_pulse": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_3",
+        "volume": 0.45,
+        "pitch": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.moon_pulse"
+  },
+  "blood.v_underwater": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/underwater/enter1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/underwater/enter2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/underwater/enter3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.blood.v_underwater"
+  },
+  "avatar.state_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_start"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_start"
+  },
+  "avatar.state_ignite": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_ignite"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_ignite"
+  },
+  "avatar.state_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_end",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_end"
+  },
+  "avatar.state_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:avatar/state_loop",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.state_loop"
+  },
+  "avatar.v_beacon": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/activate",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_beacon"
+  },
+  "avatar.v_conduit": {
+    "sounds": [
+      {
+        "name": "minecraft:block/conduit/activate",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_conduit"
+  },
+  "avatar.v_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/weather/thunder1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_thunder"
+  },
+  "avatar.v_roar": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_roar"
+  },
+  "avatar.v_sonic": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/sonic_boom1",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom2",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom3",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_sonic"
+  },
+  "avatar.v_trident_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/thunder1"
+      },
+      {
+        "name": "minecraft:item/trident/thunder2"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_trident_thunder"
+  },
+  "avatar.v_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/splash",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:liquid/splash2",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_splash"
+  },
+  "avatar.v_ghast_fire": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ghast/fireball4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_ghast_fire"
+  },
+  "avatar.v_anchor": {
+    "sounds": [
+      {
+        "name": "minecraft:block/respawn_anchor/deplete1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/deplete2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_anchor"
+  },
+  "avatar.v_beacon_off": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.v_beacon_off"
+  },
+  "npc.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/pillager/hurt2",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/pillager/hurt3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.hurt"
+  },
+  "npc.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/death1"
+      },
+      {
+        "name": "minecraft:mob/pillager/death2"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.death"
+  },
+  "npc.idle": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/idle1",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/pillager/idle2",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/pillager/idle3",
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/pillager/idle4",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.idle"
+  },
+  "npc.notice_cry": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/notice",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.notice_cry"
+  },
+  "npc.v_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:damage/hit1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:damage/hit2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:damage/hit3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.v_hit"
+  },
+  "npc.hama.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/hama_voice",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.hama.voice"
+  },
+  "npc.iroh.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/iroh_voice",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.iroh.voice"
+  },
+  "avatar.quake_rumble": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/quake_rumble"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.avatar.quake_rumble"
+  },
+  "impact.air": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/air_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.air"
+  },
+  "impact.fire": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/fire_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.fire"
+  },
+  "impact.water": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/water_heavy",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.water"
+  },
+  "impact.earth": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/earth_heavy",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.earth"
+  },
+  "impact.lightning": {
+    "sounds": [
+      {
+        "name": "avatarbending:impact/lightning_heavy",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.impact.lightning"
+  },
+  "earth.seismic_sense": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "volume": 0.63,
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "volume": 0.63,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.earth.seismic_sense"
+  },
+  "raid.horn": {
+    "sounds": [
+      {
+        "name": "avatarbending:raid/horn"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.raid.horn"
+  },
+  "raid.victory": {
+    "sounds": [
+      {
+        "name": "minecraft:ui/toast/challenge_complete",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:random/levelup",
+        "volume": 0.72,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.raid.victory"
+  },
+  "npc.boss_enrage": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/sonic_charge1",
+        "volume": 0.9,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_charge2",
+        "volume": 0.9,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_enrage"
+  },
+  "npc.boss_breath": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_breath"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_breath"
+  },
+  "npc.boss_ring": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_ring"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_ring"
+  },
+  "npc.boss_grab": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_grab"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_grab"
+  },
+  "npc.boss_slam": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_slam"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_slam"
+  },
+  "npc.boss_frost": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_frost"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_frost"
+  },
+  "npc.boss_whirlpool": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/boss_whirlpool"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.boss_whirlpool"
+  },
+  "npc.air_nomad.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tribe_voice",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.air_nomad.voice"
+  },
+  "npc.kyoshi_warrior.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tribe_voice",
+        "volume": 0.8,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.kyoshi_warrior.voice"
+  },
+  "npc.tribe.voice": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tribe_voice",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.tribe.voice"
+  },
+  "npc.iroh.tea": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/tea_pour",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.iroh.tea"
+  },
+  "npc.iroh.gift": {
+    "sounds": [
+      {
+        "name": "avatarbending:npc/scroll_gift",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.npc.iroh.gift"
+  },
+  "block.hamas_chest.locked": {
+    "sounds": [
+      {
+        "name": "avatarbending:block/chest_locked",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.hamas_chest.locked"
+  },
+  "block.hamas_chest.unlock": {
+    "sounds": [
+      {
+        "name": "avatarbending:block/chest_unlock"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.hamas_chest.unlock"
+  },
+  "block.sun_lens.shimmer": {
+    "sounds": [
+      {
+        "name": "avatarbending:block/sun_shimmer",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.block.sun_lens.shimmer"
+  },
+  "item.waterskin_equip": {
+    "sounds": [
+      {
+        "name": "minecraft:item/armor/equip_leather1",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather2",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather3",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather4",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather5",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_equip"
+  },
+  "item.waterskin_fill": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/waterskin_fill",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_fill"
+  },
+  "item.waterskin_draw": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/waterskin_draw",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_draw"
+  },
+  "item.waterskin_empty": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/waterskin_empty",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.waterskin_empty"
+  },
+  "item.v_bottle_fill": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bottle/fill1",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/bottle/fill2",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/bottle/fill3",
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/bottle/fill4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_bottle_fill"
+  },
+  "item.staff_equip": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_equip",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_equip"
+  },
+  "item.staff_glide_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_glide_start",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_glide_start"
+  },
+  "item.staff_glide_loop": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_glide_loop",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_glide_loop"
+  },
+  "item.staff_boost": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/staff_boost",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.staff_boost"
+  },
+  "item.glider_charge": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/glider_charge",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.glider_charge"
+  },
+  "item.glider_charged_boost": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/glider_charged_boost"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.glider_charged_boost"
+  },
+  "item.v_firework": {
+    "sounds": [
+      {
+        "name": "minecraft:fireworks/launch1",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_firework"
+  },
+  "air.staff_slash": {
+    "sounds": [
+      {
+        "name": "avatarbending:air/staff_slash",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.air.staff_slash"
+  },
+  "item.scroll_open": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/scroll_open",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.scroll_open"
+  },
+  "item.scroll_learn": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/scroll_learn",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.scroll_learn"
+  },
+  "item.scroll_fail": {
+    "sounds": [
+      {
+        "name": "avatarbending:item/scroll_fail",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.scroll_fail"
+  },
+  "item.v_enchant": {
+    "sounds": [
+      {
+        "name": "minecraft:block/enchantment_table/enchant1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/enchantment_table/enchant2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/enchantment_table/enchant3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_enchant"
+  },
+  "item.v_bundle": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bundle/insert1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bundle/insert2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/bundle/insert3",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.item.v_bundle"
+  },
+  "dialogue.blip": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/blip",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.blip"
+  },
+  "dialogue.open": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/open",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.open"
+  },
+  "dialogue.close": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/close",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.close"
+  },
+  "dialogue.hover": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/hover",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.hover"
+  },
+  "dialogue.choose": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/choose",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.choose"
+  },
+  "dialogue.next": {
+    "sounds": [
+      {
+        "name": "avatarbending:dialogue/next",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.dialogue.next"
+  },
+  "spirit.ambience": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/ambience",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.ambience"
+  },
+  "spirit.chime": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/chime",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.chime"
+  },
+  "spirit.meditate_start": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/meditate_start",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.meditate_start"
+  },
+  "spirit.meditate_end": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/meditate_end",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.meditate_end"
+  },
+  "spirit.veil_calls": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/veil_calls",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.veil_calls"
+  },
+  "spirit.minigame_tick": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_tick",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_tick"
+  },
+  "spirit.minigame_hit": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_hit",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_hit"
+  },
+  "spirit.minigame_success": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_success",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_success"
+  },
+  "spirit.minigame_fail": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/minigame_fail",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.minigame_fail"
+  },
+  "spirit.cross": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/cross",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.cross"
+  },
+  "spirit.arrive": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/arrive",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.arrive"
+  },
+  "spirit.veil_in": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/veil_in",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.veil_in"
+  },
+  "spirit.veil_out": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/veil_out",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.veil_out"
+  },
+  "spirit.scroll_appears": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/scroll_appears",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.scroll_appears"
+  },
+  "spirit.moon_learned": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/moon_learned",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.moon_learned"
+  },
+  "spirit.trade": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/trade",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.trade"
+  }
+}

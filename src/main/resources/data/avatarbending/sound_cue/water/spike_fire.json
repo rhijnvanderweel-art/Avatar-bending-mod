@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.spike_fire",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_frost_step",
+      "volume": 0.4,
+      "pitch": 1.4,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

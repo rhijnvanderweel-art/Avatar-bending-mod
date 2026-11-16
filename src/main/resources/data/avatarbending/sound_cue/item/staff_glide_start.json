@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "item.staff_glide_start",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "air.v_wind_charge",
+      "volume": 0.5,
+      "pitch": 1.4,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

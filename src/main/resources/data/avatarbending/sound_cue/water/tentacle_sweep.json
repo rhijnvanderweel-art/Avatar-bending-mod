@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.tentacle_sweep",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.tentacle_slap",
+      "volume": 0.6,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 6
+    }
+  ]
+}

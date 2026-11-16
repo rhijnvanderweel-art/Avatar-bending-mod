@@ -1,0 +1,744 @@
+# Assets to replace
+
+Every texture and synthesized sound in the mod is a **placeholder** made by a script. Replace a file by
+dropping your own file at the same path (same size for textures, mono .ogg for sounds). Models and textures
+are separate files, so a texture can be swapped without touching any model.
+
+Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sounds.py`, then
+`python3 tools/gen_assets_todo.py` to rebuild this list. (Sounds made from vanilla sound files are listed in
+`SOUNDS.md`, not here.)
+
+## Generated placeholders
+
+### Ability symbols
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png` | 32x32 symbol of air.air_scooter (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png` | 32x32 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png` | 32x32 symbol of air.gale_slash (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 32x32 symbol of air.gust (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png` | 32x32 symbol of air.light_step (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png` | 32x32 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 32x32 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png` | 32x32 symbol of air.staff_slash (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 32x32 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png` | 32x32 symbol of air.twister (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png` | 32x32 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png` | 32x32 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png` | 32x32 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png` | 32x32 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy_moon.png` | 32x32 night-blue full-moon symbol of blood.blood_frenzy |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png` | 32x32 symbol of blood.disarm (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png` | 32x32 symbol of blood.moon_call (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call_moon.png` | 32x32 night-blue full-moon symbol of blood.moon_call |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png` | 32x32 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png` | 32x32 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png` | 32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png` | 32x32 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png` | 32x32 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png` | 32x32 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 32x32 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png` | 32x32 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/crescent_kick.png` | 32x32 symbol of fire.crescent_kick (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png` | 32x32 symbol of fire.fire_bow (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png` | 32x32 symbol of fire.fireball (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png` | 32x32 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 32x32 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 32x32 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png` | 32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png` | 32x32 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png` | 32x32 night-blue full-moon symbol of water.crashing_wave |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 32x32 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png` | 32x32 night-blue full-moon symbol of water.deep_freeze |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png` | 32x32 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png` | 32x32 night-blue full-moon symbol of water.frost_barrage |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 32x32 symbol of water.icefall (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png` | 32x32 night-blue full-moon symbol of water.icefall |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png` | 32x32 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath_moon.png` | 32x32 night-blue full-moon symbol of water.oceans_wrath |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png` | 32x32 symbol of water.tide_shield (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png` | 32x32 night-blue full-moon symbol of water.tide_shield |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png` | 32x32 symbol of water.water_bond (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon.png` | 32x32 symbol of water.water_cannon (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon_moon.png` | 32x32 night-blue full-moon symbol of water.water_cannon |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png` | 32x32 symbol of water.water_spout (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png` | 32x32 night-blue full-moon symbol of water.water_spout |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png` | 32x32 symbol of water.water_whip (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png` | 32x32 night-blue full-moon symbol of water.water_whip |
+
+### Achievement icons
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/advancements/backgrounds/bending.png` | 16x16 tiled background of the Bending advancement tab |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/a_fair_trade.png` | 16x16 icon of the 'a_fair_trade' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/ancient_knowledge.png` | 16x16 icon of the 'ancient_knowledge' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/apprentice.png` | 16x16 icon of the 'apprentice' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/armor_is_optional.png` | 16x16 icon of the 'armor_is_optional' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/beyond_the_veil.png` | 16x16 icon of the 'beyond_the_veil' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/chill_out.png` | 16x16 icon of the 'chill_out' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/choose_your_path.png` | 16x16 icon of the 'choose_your_path' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/duel.png` | 16x16 icon of the 'duel' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/elemental_master.png` | 16x16 icon of the 'elemental_master' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/fighting_stance.png` | 16x16 icon of the 'fighting_stance' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/first_bend.png` | 16x16 icon of the 'first_bend' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/four_in_one.png` | 16x16 icon of the 'four_in_one' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/full_potential.png` | 16x16 icon of the 'full_potential' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/glowing_eyes.png` | 16x16 icon of the 'glowing_eyes' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/grand_tour.png` | 16x16 icon of the 'grand_tour' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/high_noon.png` | 16x16 icon of the 'high_noon' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png` | 16x16 icon of the 'lightning_obeys' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png` | 16x16 icon of the 'moonlit' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png` | 16x16 icon of the 'outnumbered' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/running_on_empty.png` | 16x16 icon of the 'running_on_empty' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/skyscraper.png` | 16x16 icon of the 'skyscraper' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/sparks_fly.png` | 16x16 icon of the 'sparks_fly' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png` | 16x16 icon of the 'strings_attached' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png` | 16x16 icon of the 'the_avatar_whole' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png` | 16x16 icon of the 'true_blue' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/ungrateful_with_a_blessing.png` | 16x16 icon of the 'ungrateful_with_a_blessing' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/wind_at_your_back.png` | 16x16 icon of the 'wind_at_your_back' achievement (tab and toast) |
+
+### Air
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/air/gale_gather.ogg` | Gale Cannon (decision 121): all the air around is dragged into the hands, a rising, rushing roar |
+| `src/main/resources/assets/avatarbending/sounds/air/gale_ready.ogg` | Gale Cannon (decision 121): the gathered air strains to break loose, a whine climbing to the blast |
+| `src/main/resources/assets/avatarbending/sounds/air/gust.ogg` | Gust release: short sharp wind wave |
+| `src/main/resources/assets/avatarbending/sounds/air/gust_impact.ogg` | A gust or air blade hits something: soft burst of air |
+| `src/main/resources/assets/avatarbending/sounds/air/light_step.ogg` | Light Step softens a landing: soft cushion of air |
+| `src/main/resources/assets/avatarbending/sounds/air/puff_end.ogg` | An air ability ends: falling puff |
+| `src/main/resources/assets/avatarbending/sounds/air/scooter_loop.ogg` | Air Scooter loop: fast spinning whirr (loops) |
+| `src/main/resources/assets/avatarbending/sounds/air/scooter_start.ogg` | Air Scooter forms under the feet: rising swirl |
+| `src/main/resources/assets/avatarbending/sounds/air/slash.ogg` | Gale Slash release: thin slicing whoosh with a crack |
+| `src/main/resources/assets/avatarbending/sounds/air/slash_charge.ogg` | Gale Slash / Stomp Burst charging: rising pressure |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_hit.ogg` | Wind Sphere absorbs a hit: muffled thud with shimmer |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_loop.ogg` | Wind Sphere loop: soft circling hum (loops) |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_pop.ogg` | Wind Sphere bursts or is dismissed |
+| `src/main/resources/assets/avatarbending/sounds/air/sphere_start.ogg` | Wind Sphere forms: airy bubble whoosh with shimmer |
+| `src/main/resources/assets/avatarbending/sounds/air/staff_slash.ogg` | Wind staff slash: a fast, wide cut of air |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp.ogg` | Stomp Burst: deep foot thump and blast of air |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp_crack.ogg` | Stomp Burst (decision 121): the ground cracks open with a deep crunch |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp_dust.ogg` | Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops) |
+| `src/main/resources/assets/avatarbending/sounds/air/stomp_spray.ogg` | Stomp Burst (decision 122): half a second after the stamp the dust bursts out of the cracks, a pressurised blast |
+| `src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg` | Tailwind: long sweeping gale |
+| `src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg` | Sky Tempest launch: big upward whoosh |
+| `src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg` | Sky Tempest fires an air slice |
+| `src/main/resources/assets/avatarbending/sounds/air/twister_loop.ogg` | Twister loop: roaring tornado (loops, follows the twister) |
+| `src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg` | Twister forms: swirling rise |
+| `src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg` | Vortex Beam loop: swirling suction wind (loops) |
+
+### Avatar
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_end.ogg` | Avatar State fades: the chord sinks away with a long breath |
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_ignite.ogg` | Avatar State entrance (decision 121): the build-up before the burst, a deep drone, two heartbeats and air rushing in |
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg` | Avatar State held (client loop on the avatar): a low hum with a faint sung chord |
+| `src/main/resources/assets/avatarbending/sounds/avatar/state_start.ogg` | Avatar State begins: rising rush, a deep boom and a swelling sung chord |
+
+### Blocks
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg` | A locked chest tried: wood knocks and an iron padlock rattles |
+| `src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg` | A key turns with two clicks, the padlock clunks open and drops, the lid creaks |
+| `src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg` | Noon light in the Fire Temple: a soft, warm shimmer of high bells |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png` | 16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element) |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png` | 16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png` | 16x16 Hama's locked chest, sides and back, with a ring handle |
+| `src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png` | 16x16 Hama's locked chest, lid seen from above |
+| `src/main/resources/assets/avatarbending/textures/block/meditation_mat.png` | 16x16 Meditation mat in the Fire Temple |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_0.png` | 16x16 moon dial face: the new moon |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_1.png` | 16x16 moon dial face: the waxing crescent |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_2.png` | 16x16 moon dial face: the first quarter |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_3.png` | 16x16 moon dial face: the waxing gibbous |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_4.png` | 16x16 moon dial face: the full moon |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_5.png` | 16x16 moon dial face: the waning gibbous |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_6.png` | 16x16 moon dial face: the last quarter |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_7.png` | 16x16 moon dial face: the waning crescent |
+| `src/main/resources/assets/avatarbending/textures/block/moon_dial_side.png` | 16x16 moon dial, carved white stone side |
+| `src/main/resources/assets/avatarbending/textures/block/moon_ice.png` | 16x16 moon ice: the clear window over the spirit oasis (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/oasis_seal.png` | 16x16 moon seal: carved ice with a crescent moon (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png` | 16x16 sanctuary bricks |
+| `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_side.png` | 16x16 fluted sanctuary pillar, side |
+| `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png` | 16x16 sanctuary pillar, top |
+| `src/main/resources/assets/avatarbending/textures/block/sanctuary_stone.png` | 16x16 sanctuary stone (indestructible pale stone) |
+| `src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png` | 16x16 sanctuary floor tiles with carved wind swirls |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png` | 16x16 Spirit World glowing bell flower, cross plant (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_bricks.png` | 16x16 Spirit World carved stone bricks (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_grass_side.png` | 16x16 Spirit World grass, side |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_grass_top.png` | 16x16 Spirit World grass, top |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_lantern.png` | 16x16 Spirit World crystal lantern block (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_leaves.png` | 16x16 Spirit World leaves, cut out (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png` | 16x16 Spirit World tree bark (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png` | 16x16 Spirit World tree rings (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png` | 16x16 Spirit oasis grass, side |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png` | 16x16 Spirit oasis grass, top |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png` | 16x16 Spirit oasis stone (indestructible moon-white stone) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_stone.png` | 16x16 Spirit World stone |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_vine.png` | 16x16 Spirit World hanging glowing vine, cross plant (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_water.png` | 16x256 spirit oasis water, 16 animated frames (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png` | 16x16 statue pedestal front with its bronze plaque |
+| `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_side.png` | 16x16 statue pedestal, carved side |
+| `src/main/resources/assets/avatarbending/textures/block/sun_lens.png` | 16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame |
+
+### Bloodbending
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/blood/disarm.ogg` | Disarm: a sharp twist and crack |
+| `src/main/resources/assets/avatarbending/sounds/blood/loop.ogg` | Puppet Master held: a slow heartbeat over a low drone (loops) |
+| `src/main/resources/assets/avatarbending/sounds/blood/release.ogg` | Puppet Master lets go: a long fading exhale |
+| `src/main/resources/assets/avatarbending/sounds/blood/seize.ogg` | Puppet Master takes hold: a deep heartbeat and a creak of joints |
+
+### Combat
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/clash/end.ogg` | A beam clash is won: the winning beam blasts through in a huge explosion |
+| `src/main/resources/assets/avatarbending/sounds/clash/loop.ogg` | A beam clash grinding on: two roaring forces pushing against each other |
+| `src/main/resources/assets/avatarbending/sounds/clash/start.ogg` | Two beams slam into each other: a deep boom and a burst of crackling energy |
+
+### Earth
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/earth/armor_break.ogg` | Stone Armor shatters: a sharp crack and a burst of rubble |
+| `src/main/resources/assets/avatarbending/sounds/earth/armor_off.ogg` | Stone Armor falls off: plates sliding and dropping |
+| `src/main/resources/assets/avatarbending/sounds/earth/armor_on.ogg` | Stone Armor forms: rocks flying in and locking into place |
+| `src/main/resources/assets/avatarbending/sounds/earth/boulder_fall.ogg` | Sky Crash boulder falling: deep roaring rush of air and rock (loops) |
+| `src/main/resources/assets/avatarbending/sounds/earth/boulder_impact.ogg` | A boulder hits: crunching smash and scattered debris |
+| `src/main/resources/assets/avatarbending/sounds/earth/boulder_throw.ogg` | Boulder Throw: a punch and the heavy whoosh of a rock flying off |
+| `src/main/resources/assets/avatarbending/sounds/earth/dust_loop.ogg` | Inside the dust cloud: soft swirling sand hiss (loops) |
+| `src/main/resources/assets/avatarbending/sounds/earth/dust_off.ogg` | Dust Veil disperses: a long fading hiss of settling dust |
+| `src/main/resources/assets/avatarbending/sounds/earth/dust_on.ogg` | Dust Veil: a billowing burst of dust |
+| `src/main/resources/assets/avatarbending/sounds/earth/fist_finisher.ogg` | Stone fists combo finisher: a double crash |
+| `src/main/resources/assets/avatarbending/sounds/earth/fist_hit.ogg` | Stone fist connects: a crunching thud with chips flying |
+| `src/main/resources/assets/avatarbending/sounds/earth/fist_swing.ogg` | Stone fist punch: short heavy swoosh |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_block.ogg` | Stone Fists raised to block: a stone clack |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_blocked.ogg` | A hit lands on stone gauntlets: a dull stony knock |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_off.ogg` | Stone Fists crumble off the hands |
+| `src/main/resources/assets/avatarbending/sounds/earth/fists_on.ogg` | Stone Fists: rock gathers around both hands |
+| `src/main/resources/assets/avatarbending/sounds/earth/pillar_start.ogg` | Rising Pillar: a thump and stone grinding upward |
+| `src/main/resources/assets/avatarbending/sounds/earth/pillar_stop.ogg` | Rising Pillar stops: a heavy stone clunk |
+| `src/main/resources/assets/avatarbending/sounds/earth/sky_call.ogg` | Sky Crash called: a stomp and a deep rumble building from above |
+| `src/main/resources/assets/avatarbending/sounds/earth/sky_crash.ogg` | Sky Crash lands: a huge crash, boom and rolling rubble |
+| `src/main/resources/assets/avatarbending/sounds/earth/stomp.ogg` | Earthbending stomp: a heavy thud that shakes the ground |
+| `src/main/resources/assets/avatarbending/sounds/earth/wall_crumble.ogg` | Stone Wall crumbles: rocks tumbling down and settling |
+| `src/main/resources/assets/avatarbending/sounds/earth/wall_rise.ogg` | Stone Wall rises: grinding rumble that climbs, with falling grit |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_end.ogg` | Earth Wave settles: the rumble dies and rocks come to rest |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_hit.ogg` | The Earth Wave bowls someone over: a rocky thump |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_loop.ogg` | Riding the Earth Wave: rolling rumble and churning rock (loops) |
+| `src/main/resources/assets/avatarbending/sounds/earth/wave_start.ogg` | Earth Wave starts: the ground heaves up with a surge |
+
+### Effects
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png` | 64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122) |
+| `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_core.png` | 24x16 neon glow round one 2 x 1 pixel Avatar State eye (0.5 skin pixels out; premultiplied white) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_mid.png` | 40x32 neon glow round one 2 x 1 pixel Avatar State eye (1.5 skin pixels out; premultiplied white) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_wide.png` | 72x64 neon glow round one 2 x 1 pixel Avatar State eye (3.5 skin pixels out; premultiplied white) |
+| `src/main/resources/assets/avatarbending/textures/entity/avatar/eyes.png` | 64x64 Avatar State eye glow on the player skin layout (emissive layer, premultiplied) |
+| `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
+| `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
+| `src/main/resources/assets/avatarbending/textures/entity/earth/rock.png` | 64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave |
+| `src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png` | 64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit |
+| `src/main/resources/assets/avatarbending/textures/entity/fire/fire.png` | 64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
+| `src/main/resources/assets/avatarbending/textures/entity/fire/fire_blue.png` | 64x64 seamless blue flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
+| `src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png` | 64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs |
+| `src/main/resources/assets/avatarbending/textures/entity/sky/moon_halo.png` | 64x64 soft round glow without rings, tinted in code (emissive, premultiplied) |
+| `src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png` | 128x128 red glowing cracks over the summoned moon (emissive, premultiplied) |
+| `src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png` | 128x128 full moon disc with seas, craters and rays (Moon Call) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png` | 128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
+| `src/main/resources/assets/avatarbending/textures/misc/sun_beam.png` | 16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically) |
+
+### Element symbols
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/air.png` | 32x32 air element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/air_small.png` | 16x16 air element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar.png` | 32x32 avatar element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/avatar_small.png` | 16x16 avatar element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth.png` | 32x32 earth element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/earth_small.png` | 16x16 earth element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire.png` | 32x32 fire element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/fire_small.png` | 16x16 fire element symbol (HUD badge, avatar skill tree nodes) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water.png` | 32x32 water element symbol (element selection, skill tree header) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/element/water_small.png` | 16x16 water element symbol (HUD badge, avatar skill tree nodes) |
+
+### Entities
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/spirit/la.png` | 32x32 La koi texture (box model in SpiritFishRenderer) |
+| `src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png` | 32x32 Tui koi texture (box model in SpiritFishRenderer) |
+
+### Failure
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/fail/burn_out.ogg` | Tried to bend while burned out: weak sizzle |
+| `src/main/resources/assets/avatarbending/sounds/fail/cooldown.ogg` | Ability still on cooldown: tick-tock |
+| `src/main/resources/assets/avatarbending/sounds/fail/generic.ogg` | Ability refused (generic): short dull buzz |
+| `src/main/resources/assets/avatarbending/sounds/fail/locked.ogg` | Ability not unlocked yet: dull lock clunk |
+| `src/main/resources/assets/avatarbending/sounds/fail/no_water.ogg` | No water source in reach: dry hiss |
+| `src/main/resources/assets/avatarbending/sounds/fail/stamina.ogg` | Not enough stamina: two weak thuds |
+
+### Fire
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_draw.ogg` | Fire Bow: the string of fire is drawn back, a tightening hiss that climbs and a low strain under it |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_fizzle.ogg` | Fire Bow: too tired to loose the arrow, it sputters on the string |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_form.ogg` | Fire Bow (decision 121): a flame catches in the hand and is pulled out into a bow, a rising roar with a hiss along the limbs |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_full.ogg` | Fire Bow: full draw, the arrow's flame flares and hums at its highest |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_hit.ogg` | Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_nock.ogg` | Fire Bow: the new arrow is set on the string, a bright flick of flame and a click |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_off.ogg` | Fire Bow put away: the bow scatters into sparks and gutters out |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg` | Fire Bow: the string snaps and the beam tears away (decision 122: heavier): a sharp crack, a deep body blow with a sub drop, a searing streak and a long booming roar |
+| `src/main/resources/assets/avatarbending/sounds/fire/bow_reload.ogg` | Fire Bow reload: fire gathers in the palm and is kneaded into an arrow, a swelling, crackling breath |
+| `src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg` | Fire dagger swing: short flaming swish |
+| `src/main/resources/assets/avatarbending/sounds/fire/daggers_loop.ogg` | Fire Daggers loop: soft crackling hum (loops) |
+| `src/main/resources/assets/avatarbending/sounds/fire/daggers_off.ogg` | Fire Daggers go out: a snap and fizz |
+| `src/main/resources/assets/avatarbending/sounds/fire/daggers_on.ogg` | Fire Daggers ignite: two quick fwip-ignitions |
+| `src/main/resources/assets/avatarbending/sounds/fire/ember_skin.ogg` | Ember Skin: soft sizzle when fire or lava touches a firebender |
+| `src/main/resources/assets/avatarbending/sounds/fire/explosion.ogg` | Fire Slam explosion: deep boom with a long crackling tail |
+| `src/main/resources/assets/avatarbending/sounds/fire/fireball.ogg` | Fireball: a punchy whoomp of flame with crackles |
+| `src/main/resources/assets/avatarbending/sounds/fire/guard.ogg` | Flame Guard: a sudden flare of flame |
+| `src/main/resources/assets/avatarbending/sounds/fire/guard_block.ogg` | Flame Guard blocks: a fiery deflection burst |
+| `src/main/resources/assets/avatarbending/sounds/fire/impact.ogg` | Fire hits: dull thump, burst of crackle and a hiss |
+| `src/main/resources/assets/avatarbending/sounds/fire/inferno_loop.ogg` | Inferno Blast loop: massive roaring fire (loops) |
+| `src/main/resources/assets/avatarbending/sounds/fire/inferno_start.ogg` | Inferno Blast erupts: huge ignition boom into a roar |
+| `src/main/resources/assets/avatarbending/sounds/fire/kick.ogg` | Crescent Kick: heavy swoosh with a trailing arc of flame |
+| `src/main/resources/assets/avatarbending/sounds/fire/projectile_loop.ogg` | Fire in flight: fluttering flame (loops, follows the projectile) |
+| `src/main/resources/assets/avatarbending/sounds/fire/slam_gather.ogg` | Fire Slam: flames swell into a ball overhead |
+| `src/main/resources/assets/avatarbending/sounds/fire/slam_throw.ogg` | Fire Slam: the fireball is hurled down |
+| `src/main/resources/assets/avatarbending/sounds/fire/stream_end.ogg` | Flames die down: falling whoosh and sputter |
+| `src/main/resources/assets/avatarbending/sounds/fire/stream_loop.ogg` | Flame Stream loop: steady roaring flamethrower (loops) |
+| `src/main/resources/assets/avatarbending/sounds/fire/stream_start.ogg` | Flame Stream ignition: rising whoosh into a roar |
+
+### HUD
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/ability_bar.png` | 142x22 fighting hotbar frame with 7 slot wells |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/active_glow.png` | 18x18 ring over an active toggle (tinted, pulsing) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/charge_frame.png` | 18x4 charge meter frame inside the selected slot |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/element_badge.png` | 22x22 medallion behind the element symbol left of the ability bar |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/selection.png` | 24x24 corner-bracket selection frame (tinted with the element color) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_background.png` | 142x7 stamina bar track |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_fill.png` | 140x5 stamina bar fill (grey gradient, tinted with the element color) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_overlay.png` | 142x7 stamina bar segment ticks and end caps |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/stamina_tab.png` | 20x9 raised tab above the stamina bar that shows the number |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/hud/sub_bar.png` | 42x22 sub-element hotbar frame (2 wells, violet trim) |
+
+### Impacts
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/impact/air_heavy.ogg` | A heavy air hit: a concussive whump with a burst of wind |
+| `src/main/resources/assets/avatarbending/sounds/impact/earth_heavy.ogg` | A heavy earth hit: a deep crunching thud and falling grit |
+| `src/main/resources/assets/avatarbending/sounds/impact/fire_heavy.ogg` | A heavy fire hit: a deep whoomp, a flash of crackle and a short roar |
+| `src/main/resources/assets/avatarbending/sounds/impact/lightning_heavy.ogg` | A heavy lightning hit: a sharp crack over a rolling boom |
+| `src/main/resources/assets/avatarbending/sounds/impact/quake_rumble.ogg` | An aftershock: a long, deep rumble of the ground heaving |
+| `src/main/resources/assets/avatarbending/sounds/impact/water_heavy.ogg` | A heavy water hit: a deep slap and a crashing splash |
+
+### Items
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/item/glider_charge.ogg` | Glider charged boost (decision 121): the meter fills, air gathering under the wings in a rising, tightening rush |
+| `src/main/resources/assets/avatarbending/sounds/item/glider_charged_boost.ogg` | Glider charged boost (decision 121): a huge blast of air throws the glider forward, a boom and a long roaring wake |
+| `src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg` | The scroll refuses: a dull low tone and paper rustle |
+| `src/main/resources/assets/avatarbending/sounds/item/scroll_learn.ogg` | A technique learned: a warm rising chime with a breath |
+| `src/main/resources/assets/avatarbending/sounds/item/scroll_open.ogg` | A scroll unrolled: dry paper rustle |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_boost.ogg` | Wind staff boost: a strong gust thrown behind |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_equip.ogg` | Wind staff taken in hand: a light wooden swish |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_glide_loop.ogg` | Gliding: steady wind over the glider cloth (loops) |
+| `src/main/resources/assets/avatarbending/sounds/item/staff_glide_start.ogg` | Glider snaps open: a cloth snap and a rising rush of wind |
+| `src/main/resources/assets/avatarbending/sounds/item/waterskin_draw.ogg` | Waterskin uncorked: a soft pop and a slosh |
+| `src/main/resources/assets/avatarbending/sounds/item/waterskin_empty.ogg` | Waterskin empties: a last gurgle and a hollow flap |
+| `src/main/resources/assets/avatarbending/sounds/item/waterskin_fill.ogg` | Waterskin refilled: water gurgling into a leather bag |
+| `src/main/resources/assets/avatarbending/textures/entity/equipment/humanoid/waterskin.png` | Waterskin worn in the chest slot (strap and bag, humanoid armour layout) |
+| `src/main/resources/assets/avatarbending/textures/item/air_bender_spawn_egg.png` | Spawn egg of the air bender |
+| `src/main/resources/assets/avatarbending/textures/item/air_nomad_spawn_egg.png` | Spawn egg of the air nomad |
+| `src/main/resources/assets/avatarbending/textures/item/benders_blessing.png` | 16x16 benders' blessing necklace: a golden chain with a pendant of the four elements |
+| `src/main/resources/assets/avatarbending/textures/item/bloodbending_scroll.png` | Bloodbending scroll icon |
+| `src/main/resources/assets/avatarbending/textures/item/earth_bender_spawn_egg.png` | Spawn egg of the earth bender |
+| `src/main/resources/assets/avatarbending/textures/item/fire_bender_spawn_egg.png` | Spawn egg of the fire bender |
+| `src/main/resources/assets/avatarbending/textures/item/fire_nation_revenge_potion.png` | 16x16 Fire Nation revenge potion: a dark bottle of smouldering red with a flame emblem |
+| `src/main/resources/assets/avatarbending/textures/item/fire_nation_soldier_spawn_egg.png` | Spawn egg of the fire nation soldier |
+| `src/main/resources/assets/avatarbending/textures/item/firebending_scroll.png` | Firebending scroll icon |
+| `src/main/resources/assets/avatarbending/textures/item/hama_spawn_egg.png` | Spawn egg of Hama |
+| `src/main/resources/assets/avatarbending/textures/item/hamas_key.png` | Hama's key: old iron key with a blue and white charm (opens her locked chest) |
+| `src/main/resources/assets/avatarbending/textures/item/iroh_spawn_egg.png` | Spawn egg of Iroh |
+| `src/main/resources/assets/avatarbending/textures/item/kyoshi_warrior_spawn_egg.png` | Spawn egg of the kyoshi warrior |
+| `src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png` | Lightning scroll icon |
+| `src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png` | Spawn egg of the water bender |
+| `src/main/resources/assets/avatarbending/textures/item/water_tribe_bender_spawn_egg.png` | Spawn egg of Water Tribe bender |
+| `src/main/resources/assets/avatarbending/textures/item/waterskin.png` | Waterskin (empty) icon |
+| `src/main/resources/assets/avatarbending/textures/item/waterskin_full.png` | Waterskin (full) icon |
+| `src/main/resources/assets/avatarbending/textures/item/wind_staff.png` | Wind staff flat icon (inventory, hotbar, ground) |
+| `src/main/resources/assets/avatarbending/textures/item/wind_staff_model.png` | Texture atlas of the wind staff's 3D in-hand model (models/item/wind_staff_in_hand.json) |
+
+### Lightning
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/lightning/charge.ogg` | Lightning gathers: rising electric whine with crackles |
+| `src/main/resources/assets/avatarbending/sounds/lightning/charge_loop.ogg` | Lightning charging loop: buzzing crackle (loops) |
+| `src/main/resources/assets/avatarbending/sounds/lightning/fizzle.ogg` | Lightning fizzles: weak sputtering zap |
+| `src/main/resources/assets/avatarbending/sounds/lightning/redirect.ogg` | Redirect: the bolt is swallowed and spat out again |
+| `src/main/resources/assets/avatarbending/sounds/lightning/redirect_ready.ogg` | Redirect ready: a short tense crackle |
+| `src/main/resources/assets/avatarbending/sounds/lightning/strike.ogg` | Lightning strike: sharp crack with a ripping tail |
+| `src/main/resources/assets/avatarbending/sounds/lightning/stunned.ogg` | Stunned: a nasty buzzing jolt |
+
+### Meditation
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/meditate_end.ogg` | Standing up from meditation: a soft breath out |
+| `src/main/resources/assets/avatarbending/sounds/spirit/meditate_start.ogg` | Sitting down to meditate: a long breath in and a low singing bowl |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_fail.ogg` | Mini-game missed: a dull, falling tone and a sigh |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_hit.ogg` | Mini-game: a hit in the glow (a clear bell, higher each time in code) |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_success.ogg` | Mini-game won: three bells and a swelling chord, the veil opens |
+| `src/main/resources/assets/avatarbending/sounds/spirit/minigame_tick.ogg` | Mini-game: the moonbeam turns at an end of the bar (soft tick) |
+| `src/main/resources/assets/avatarbending/sounds/spirit/moon_learned.ogg` | The moon blessing is learned at the oasis: silvery shimmer and a rising chord |
+| `src/main/resources/assets/avatarbending/sounds/spirit/scroll_appears.ogg` | The firebending scroll appears in the Fire Temple: a burst of flame and a gong |
+
+### Mod icon
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/icon.png` | 128x128 mod icon (mod menu / launcher) |
+
+### NPC
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_breath.ogg` | Iroh's Dragon's Breath (decision 121): a long drawn breath, then a roaring sweep of fire |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_frost.ogg` | Hama's Ice Field (decision 121): frost creaking and crackling across the ground |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_grab.ogg` | Hama's Blood Slam (decision 121): a heartbeat swelling under a strained, rising whine |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_ring.ogg` | Iroh's Ring of Fire (decision 121): a stamp, then fire bursting outwards all round |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_slam.ogg` | Hama's Blood Slam lands (decision 121): a body hitting the ground hard |
+| `src/main/resources/assets/avatarbending/sounds/npc/boss_whirlpool.ogg` | Hama's Whirlpool (decision 121): water churning round and round, sucking inwards |
+| `src/main/resources/assets/avatarbending/sounds/npc/hama_voice.ogg` | Hama speaks: a dry, creaky murmur of an old woman, falling at the end |
+| `src/main/resources/assets/avatarbending/sounds/npc/iroh_voice.ogg` | Iroh speaks: a warm, low, amused 'hm-hm' |
+| `src/main/resources/assets/avatarbending/sounds/npc/notice.ogg` | A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance |
+| `src/main/resources/assets/avatarbending/sounds/npc/scroll_gift.ogg` | Iroh hands over a scroll: paper rustle and a warm low chime |
+| `src/main/resources/assets/avatarbending/sounds/npc/tea_pour.ogg` | Tea poured into a cup: a thin stream with bubbles, then a soft clink of the cup |
+| `src/main/resources/assets/avatarbending/sounds/npc/tribe_voice.ogg` | A Water Tribe bender speaks: a short, friendly call |
+
+### NPC skins
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_0.png` | Hostile bender skin air_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_1.png` | Hostile bender skin air_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_2.png` | Hostile bender skin air_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_0.png` | Air Nomad villager, master with the blue arrows, white brows and goatee, saffron and orange robes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_1.png` | Air Nomad villager, young monk in an orange tunic, saffron and orange robes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/air_nomad_2.png` | Air Nomad villager, young nun with a short dark bob, saffron and orange robes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/blessing.png` | 16x16 the benders' blessing as worn on an NPC's chest (transparent; drawn by BlessingLayer) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/earth_0.png` | Hostile bender skin earth_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/earth_1.png` | Hostile bender skin earth_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/earth_2.png` | Hostile bender skin earth_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/fire_0.png` | Hostile bender skin fire_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/fire_1.png` | Hostile bender skin fire_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/fire_2.png` | Hostile bender skin fire_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/hama_0.png` | Hama: old waterbender in a plum robe, silver bun with a hair stick (SLIM model, 3px arms); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/iroh_0.png` | Iroh: bald, grey beard and topknot, maroon travelling robes, olive sash (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_0.png` | Avatar Kyoshi (spirit): ornate green and gold armour, face paint, golden headdress, war fans at the belt (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_spirit.png` | Avatar Kyoshi's spirit: the skin washed pale and see-through (64x64, translucent) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_0.png` | Kyoshi Warrior, hair in a bun: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_1.png` | Kyoshi Warrior, ponytail, red stone in the headpiece: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/kyoshi_warrior_2.png` | Kyoshi Warrior, bun with long locks: green armoured kimono, white face paint, golden headpiece (SLIM model, 3px arms); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/roku_0.png` | Avatar Roku (spirit): long white hair and beard, tall golden flame crown, crimson and gold royal robes (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/roku_spirit.png` | Avatar Roku's spirit: the skin washed pale and see-through (64x64, translucent) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_0.png` | Hostile bender skin soldier_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_1.png` | Hostile bender skin soldier_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/soldier_2.png` | Hostile bender skin soldier_2 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/tribe_0.png` | Northern Water Tribe villager, young woman with a braid (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/tribe_1.png` | Northern Water Tribe villager, man with a wolf tail (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/tribe_2.png` | Northern Water Tribe villager, elder in a fur hood (wide model); 64x64 player layout, both layers |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/water_0.png` | Hostile bender skin water_0 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/water_1.png` | Hostile bender skin water_1 (64x64 player layout) |
+| `src/main/resources/assets/avatarbending/textures/entity/npc/water_2.png` | Hostile bender skin water_2 (64x64 player layout) |
+
+### Particles
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_0.png` | air_puff particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_1.png` | air_puff particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_2.png` | air_puff particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_3.png` | air_puff particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_4.png` | air_puff particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_puff_5.png` | air_puff particle, frame 5 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_0.png` | air_ring particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_1.png` | air_ring particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_2.png` | air_ring particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_3.png` | air_ring particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/air_ring_4.png` | air_ring particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_0.png` | ember particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_1.png` | ember particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_2.png` | ember particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ember_3.png` | ember particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_0.png` | flame particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_1.png` | flame particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_2.png` | flame particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_3.png` | flame particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_4.png` | flame particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/flame_5.png` | flame particle, frame 5 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ice_shard_0.png` | ice_shard particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ice_shard_1.png` | ice_shard particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/ice_shard_2.png` | ice_shard particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_0.png` | smoke particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_1.png` | smoke particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_2.png` | smoke particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_3.png` | smoke particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_4.png` | smoke particle, frame 4 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/smoke_5.png` | smoke particle, frame 5 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/spark_0.png` | spark particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/spark_1.png` | spark particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/spark_2.png` | spark particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_0.png` | water_drop particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_1.png` | water_drop particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_2.png` | water_drop particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/water_drop_3.png` | water_drop particle, frame 3 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_0.png` | wind_streak particle, frame 0 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_1.png` | wind_streak particle, frame 1 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_2.png` | wind_streak particle, frame 2 (white, tinted in code) |
+| `src/main/resources/assets/avatarbending/textures/particle/wind_streak_3.png` | wind_streak particle, frame 3 (white, tinted in code) |
+
+### Screens
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/hama.png` | 48x48 dialogue portrait of Hama (head and shoulders, transparent) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/iroh.png` | 48x48 dialogue portrait of Iroh (head and shoulders, transparent) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png` | 40x20 nine-slice button (disabled) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_hover.png` | 40x20 nine-slice button (hover) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_normal.png` | 40x20 nine-slice button (normal) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_pressed.png` | 40x20 nine-slice button (pressed) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card.png` | 32x32 nine-slice element card |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card_glow.png` | 32x32 nine-slice card highlight (tinted with the element color) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/check.png` | 8x7 check glyph (ability is in the fighting hotbar) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/close.png` | 9x9 close button of the info panel |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/connector_dot.png` | 4x4 junction dot of skill tree connectors (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_background.png` | 32x7 nine-slice bending exp bar track |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_fill.png` | 30x5 bending exp bar fill (tinted gold) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/inset.png` | 16x16 nine-slice recessed area (info panel, lists) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/lock.png` | 7x8 lock glyph (locked node, fixed base slot) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png` | 22x22 skill tree node (unlocked) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png` | 22x22 skill tree node (locked) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png` | 26x26 ring around a selected / available node (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png` | 32x32 nine-slice window frame (skill tree, element selection) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png` | 8x20 slider handle |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle_hover.png` | 8x20 slider handle (hover) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_track.png` | 40x20 nine-slice slider track |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_hover.png` | 32x22 nine-slice tab (hover) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_normal.png` | 32x22 nine-slice tab (normal) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/tab_selected.png` | 32x22 nine-slice tab (selected) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/dialogue_box.png` | 32x32 nine-slice spirit dialogue box (night blue, silver frame) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_marker.png` | 5x18 swinging marker of the mini-game |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_track.png` | 32x14 nine-slice track of the meditation mini-game |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/minigame_zone.png` | 8x10 nine-slice glowing zone of the mini-game (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_empty.png` | 9x9 empty moon (hits still needed in the mini-game) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/moon_full.png` | 9x9 full moon (a hit in the mini-game) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_kyoshi.png` | 32x32 spirit dialogue portrait of Avatar Kyoshi |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_la.png` | 32x32 La portrait (black koi in a round pond) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_roku.png` | 32x32 spirit dialogue portrait of Avatar Roku |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_tui.png` | 32x32 Tui portrait (white koi in a round pond) |
+
+### Spirit
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/avatar_appear.ogg` | A past Avatar's spirit appears: a shimmering bell swell |
+| `src/main/resources/assets/avatarbending/sounds/spirit/avatar_fade.ogg` | The spirit fades: a falling chime and a breath of wind |
+| `src/main/resources/assets/avatarbending/sounds/spirit/gem_shine.ogg` | The setting sun strikes Roku's gem: a warm ringing glint |
+
+### Spirit World
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/ambience.ogg` | Spirit World ambience (biome loop): a hushed choir-like pad, slow wind and faint shimmer |
+| `src/main/resources/assets/avatarbending/sounds/spirit/arrive.ogg` | Arriving on the spirit island (or caught after falling): a soft landing chime |
+| `src/main/resources/assets/avatarbending/sounds/spirit/chime.ogg` | A far-off chime now and then in the Spirit World (biome addition) |
+| `src/main/resources/assets/avatarbending/sounds/spirit/cross.ogg` | Crossing the veil (heard by everyone near): a deep rush and a bright chime |
+| `src/main/resources/assets/avatarbending/sounds/spirit/trade.ogg` | The trade with Tui and La: a deep pulse like a heartbeat, a dark choir and a tide rushing in |
+| `src/main/resources/assets/avatarbending/sounds/spirit/veil_calls.ogg` | The mini-game opens: the veil calls, a rising shimmer over a low hum |
+| `src/main/resources/assets/avatarbending/sounds/spirit/veil_in.ogg` | Screen veil when entering (UI): a bright swell |
+| `src/main/resources/assets/avatarbending/sounds/spirit/veil_out.ogg` | Screen veil when leaving (UI): a falling swell |
+
+### Spirit World dialogue
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg` | One letter appearing in the spirit dialogue box (pitched per speaker in code) |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/choose.ogg` | A dialogue option picked: a clear single bell |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/close.ogg` | Spirit dialogue closes: the two notes falling |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/hover.ogg` | Mouse over a dialogue option: a tiny glassy tick |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/next.ogg` | Next line of dialogue: a soft page-like puff |
+| `src/main/resources/assets/avatarbending/sounds/dialogue/open.ogg` | Spirit dialogue opens: a soft rising two-note chime |
+
+### Status
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg` | Burn-out ends: rising airy sparkle |
+| `src/main/resources/assets/avatarbending/sounds/status/burnout_start.ogg` | Burn-out begins: deep drone and swelling hiss |
+| `src/main/resources/assets/avatarbending/sounds/status/cooldown_ready.ogg` | An ability came off cooldown: light ding |
+| `src/main/resources/assets/avatarbending/sounds/status/stamina_empty.ogg` | Stamina ran out: falling tone and a tired breath |
+| `src/main/resources/assets/avatarbending/sounds/status/stamina_low.ogg` | Stamina dropped below the low threshold: soft double heartbeat |
+
+### Status effects
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png` | 18x18 icon of the Burn-out effect |
+| `src/main/resources/assets/avatarbending/textures/mob_effect/wet.png` | 18x18 icon of the Wet effect |
+
+### Toasts
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png` | 160x32 background of the ability unlocked / avatar slot toast |
+
+### UI
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/ui/achievement.ogg` | Bending achievement toast: short three-note fanfare |
+| `src/main/resources/assets/avatarbending/sounds/ui/click.ogg` | Pixel button click |
+| `src/main/resources/assets/avatarbending/sounds/ui/element_chosen.ogg` | Element chosen: rising bell arpeggio |
+| `src/main/resources/assets/avatarbending/sounds/ui/hover.ogg` | Soft tick when the mouse moves over a button or tab |
+| `src/main/resources/assets/avatarbending/sounds/ui/keybind_set.ogg` | A key binding was changed |
+| `src/main/resources/assets/avatarbending/sounds/ui/screen_close.ogg` | Closing the skill tree or element screen |
+| `src/main/resources/assets/avatarbending/sounds/ui/screen_open.ogg` | Opening the skill tree or element screen: paper swish and a soft chime |
+| `src/main/resources/assets/avatarbending/sounds/ui/slot.ogg` | Switching the selected ability slot |
+| `src/main/resources/assets/avatarbending/sounds/ui/stance_off.ogg` | Leaving fighting mode: falling whoosh |
+| `src/main/resources/assets/avatarbending/sounds/ui/stance_on.ogg` | Entering fighting mode: rising whoosh with a soft chime |
+| `src/main/resources/assets/avatarbending/sounds/ui/sub_switch.ogg` | Switching to or from the sub-element hotbar |
+| `src/main/resources/assets/avatarbending/sounds/ui/tab.ogg` | Switching a tab in the skill tree screen |
+| `src/main/resources/assets/avatarbending/sounds/ui/unlock.ogg` | Ability unlocked or avatar slot available: sparkle chime |
+
+### Water
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/water/barrage_form.ogg` | Frost Barrage: water freezing into a ring of spikes |
+| `src/main/resources/assets/avatarbending/sounds/water/barrage_loop.ogg` | Frost Barrage held: a cold crystalline hum (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/blob_loop.ogg` | Icefall's water hanging in the air: sloshing and bubbling (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/cannon_charge.ogg` | Water Cannon charging: water swirls in and is squeezed into a ball, the pressure rising |
+| `src/main/resources/assets/avatarbending/sounds/water/cannon_fire.ogg` | Water Cannon fires: a hard pressure burst into a roaring jet |
+| `src/main/resources/assets/avatarbending/sounds/water/cannon_hit.ogg` | The jet slams into someone: a heavy, wet impact |
+| `src/main/resources/assets/avatarbending/sounds/water/debris_hit.ogg` | Ocean's Wrath (decision 121): a log or a body hits you underwater, a dull, heavy thud |
+| `src/main/resources/assets/avatarbending/sounds/water/draw.ogg` | Water pulled from its source: a gurgling stream rushing upwards |
+| `src/main/resources/assets/avatarbending/sounds/water/freeze.ogg` | Something freezes solid: crackling ice closing in, and a creak |
+| `src/main/resources/assets/avatarbending/sounds/water/freeze_cast.ogg` | Deep Freeze cast: an icy shimmer |
+| `src/main/resources/assets/avatarbending/sounds/water/gather_loop.ogg` | Crashing Wave charging: water swirling round (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/ice_melt.ogg` | Ice melts: trickling drips |
+| `src/main/resources/assets/avatarbending/sounds/water/ice_shatter.ogg` | Ice shatters: a glassy crash |
+| `src/main/resources/assets/avatarbending/sounds/water/icefall_freeze.ogg` | Icefall: the hanging water freezes and cracks into spikes |
+| `src/main/resources/assets/avatarbending/sounds/water/icefall_rise.ogg` | Icefall: water rising high into the air |
+| `src/main/resources/assets/avatarbending/sounds/water/icefall_smash.ogg` | An Icefall spike smashes into the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_burst.ogg` | Tide Shield worn out: it bursts and the water crashes down |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_end.ogg` | Tide Shield let go: the water pours down to the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_form.ogg` | Tide Shield forms: a swirling whoosh that settles into a splash |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_hiss.ogg` | Fire on the Tide Shield: a splash that boils off into steam |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_hit.ogg` | A hit on the Tide Shield: a heavy slap into water |
+| `src/main/resources/assets/avatarbending/sounds/water/shield_loop.ogg` | Tide Shield held: gently churning water (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/spike_drop.ogg` | Leftover ice spikes fall to the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/spike_fire.ogg` | An ice spike shot: a sharp icy whistle |
+| `src/main/resources/assets/avatarbending/sounds/water/spike_hit.ogg` | An ice spike hits: a thunk and a small shatter |
+| `src/main/resources/assets/avatarbending/sounds/water/spout_end.ogg` | Water Spout collapses back into the water |
+| `src/main/resources/assets/avatarbending/sounds/water/spout_loop.ogg` | Water Spout: rushing, swirling water (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/spout_start.ogg` | Water Spout rises: a geyser surging up |
+| `src/main/resources/assets/avatarbending/sounds/water/steam.ogg` | Water meets fire: a sharp hiss of steam |
+| `src/main/resources/assets/avatarbending/sounds/water/tentacle_slap.ogg` | A tentacle slaps down: a huge wet smack with a thud |
+| `src/main/resources/assets/avatarbending/sounds/water/tentacle_sweep.ogg` | The tentacles sweep a full circle: a long swirling rush ending in splashes |
+| `src/main/resources/assets/avatarbending/sounds/water/tentacle_swing.ogg` | Full-moon tentacles swing: a heavy, wet whoosh |
+| `src/main/resources/assets/avatarbending/sounds/water/tree_torn.ogg` | Ocean's Wrath (decision 122): a whole tree torn out by the wave, trunk creaking and splitting, roots ripping |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_call.ogg` | Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_catch.ogg` | Ocean's Wrath (decision 121): dragged into the wave, a crash and then everything muffled |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_slam.ogg` | Ocean's Wrath (decision 121): a wall of water slams into a cliff, a deep boom and a long crashing spray |
+| `src/main/resources/assets/avatarbending/sounds/water/tsunami_underwater.ogg` | Inside the tsunami (decision 121, loop): a muffled, heaving roar, turbulent bubbles and knocks, like being underwater in a storm |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg` | Crashing Wave charging: water gathering and swirling around the bender |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_crash.ogg` | The wave smashes against a wall: a crashing boom and spray |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_full.ogg` | Crashing Wave (Full Moon) fully charged: a shimmering surge |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_loop.ogg` | A rolling wave: surf roar (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_push.ogg` | Crashing Wave released: the bender's heavy push |
+| `src/main/resources/assets/avatarbending/sounds/water/wave_release.ogg` | The wave sets off: a surging roar |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_crack.ogg` | Water Whip lash: a whip crack with a spray of water |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_hit.ogg` | The whip strikes someone: a wet slap |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_loop.ogg` | Water Whip held: soft sloshing (loops) |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_off.ogg` | Water Whip let go: the water splashes to the ground |
+| `src/main/resources/assets/avatarbending/sounds/water/whip_on.ogg` | Water Whip drawn: water spirals up around the arm |
+
+### World
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/oasis/dial_turn.ogg` | A moon dial of the oasis seal turned by hand: a short stone grind, a click and a soft chime (decision 118) |
+| `src/main/resources/assets/avatarbending/sounds/oasis/seal_close.ogg` | Ice grows back over the shrine's doorway: a rising crystal shimmer and a soft thud |
+| `src/main/resources/assets/avatarbending/sounds/oasis/seal_open.ogg` | The moon seal melts away: ice cracking, a rush of meltwater and a rising chord of bells (decision 118) |
+| `src/main/resources/assets/avatarbending/sounds/raid/horn.ogg` | A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/awaken.ogg` | The air Avatars wake: a rising chord of wind and a deep hum through the stone |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/blackout.ogg` | Everything goes dark: a soft rushing fall into silence |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_blast.ogg` | Two beams of air blasted at the sanctuary doors (decision 118): a rising double roar that holds |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_close.ogg` | The sanctuary doors swing shut and boom closed |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_horns.ogg` | The wind runs up through the great bronze horns of the doors: a deep hollow horn call over rushing air |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_open.ogg` | The sanctuary's great wooden doors grind open: a deep creak over a stone rumble |
+| `src/main/resources/assets/avatarbending/sounds/sanctuary/door_unlock.ogg` | The iron clasp at the top of the doors springs open: a ratchet, a heavy clank and a burst of air |
+
+## Still to come (generated in later phases)
+
+### UI
+
+- Spirit World mini-game bar, marker, target zone; dialogue box, speaker portraits for Tui and La
+
+### Items
+
+- Waterskin (empty / full), Wind Staff GUI icon, Wind Staff 3D hand model texture (closed and open wings)
+- Bloodbending scroll, Firebending scroll, Lightning bending scroll
+- Spawn eggs for the five hostile benders (tinted vanilla template, no texture needed)
+
+### Entities and effects
+
+- Tui and La fish (spirit oasis), spirit Tui and La (glowing see-through variant)
+- Hostile bender skins: a few per element + Fire Nation soldier
+- Effect textures: air swirl, water surface, ice, fire (orange + blue), lightning, stone, dust
+- Particles: air puff, water drop, ice shard, ember (orange + blue), spark, dust, stone chip
+- Stone armor and stone fist overlays, ice shell, avatar-state eye glow
+
+### Blocks
+
+- Spirit oasis stone, spirit oasis water, spirit grass (Spirit World island)
+
+### Synthesized sounds
+
+- Status: avatar state start/end
+- Spirit World: enter, leave, ambience loop, mini-game tick/success/fail, dialogue open/close, option hover/choose, trade confirm
+- Ability layers vanilla cannot cover (per element, added with each element phase)

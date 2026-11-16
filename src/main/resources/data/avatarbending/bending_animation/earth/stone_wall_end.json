@@ -1,0 +1,89 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Wall released: the hands drop palms-down and the wall crumbles.",
+  "length": 10,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -70,
+          -10,
+          18
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          10
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -70,
+          10,
+          -18
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          0,
+          -10
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          -2,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Puppet Master released: the arms fall and the body sags with exhaustion.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 6,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -78,
+          -14,
+          -14
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -10,
+          0,
+          6
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          6,
+          0,
+          4
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -78,
+          14,
+          14
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -10,
+          0,
+          -6
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          6,
+          0,
+          -4
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          12,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          26,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          10,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          14,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

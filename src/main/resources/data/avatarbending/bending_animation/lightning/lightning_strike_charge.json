@@ -1,0 +1,193 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Lightning Strike charge: the hands trace slow circles to gather energy (the arcs crackle around them), ending in a side stance with two fingers pointing forward and the other hand back.",
+  "length": 20,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 3,
+  "cues": {
+    "start": "lightning.charge"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -60,
+          -20,
+          40
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -40,
+          10,
+          60
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [
+          -75,
+          -10,
+          22
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          -82,
+          -15,
+          8
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -30,
+          30,
+          -50
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -60,
+          0,
+          -30
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 15,
+        "rot": [
+          -35,
+          20,
+          -55
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          12,
+          0,
+          -26
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          8,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          16,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          -12,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -24,
+          -8,
+          14
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -16,
+          4,
+          20
+        ]
+      },
+      {
+        "t": 15,
+        "rot": [
+          -28,
+          -4,
+          8
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -30,
+          -6,
+          2
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "item.glider_charged_boost",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "air.v_wind_charge",
+      "volume": 0.9,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "air.v_breeze_burst",
+      "volume": 0.6,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    },
+    {
+      "sound": "item.v_firework",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

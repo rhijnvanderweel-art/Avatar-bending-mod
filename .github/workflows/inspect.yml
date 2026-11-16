@@ -1,0 +1,31 @@
+# Development helper: on pushes to the scratch branch `ci-inspect`, resolves Minecraft 26.3 through Loom
+# and prints class signatures / resources requested in tools/ci/inspect.txt to the job log.
+# Nothing from Minecraft is committed to the repository; output only lives in the (private) job log.
+name: inspect
+on:
+  push:
+    branches:
+      - ci-inspect
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle (with cache)
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+          add-job-summary: never
+      - name: resolve minecraft
+        run: chmod +x ./gradlew && ./gradlew compileJava --no-daemon -q || true
+      - name: inspect
+        run: bash tools/ci/inspect.sh tools/ci/inspect.txt > inspect-output.txt 2>&1 || true
+      - name: print output (30 lines folded per log line, separator U+2424)
+        run: python3 -c "import sys; L=open('inspect-output.txt',encoding='utf-8',errors='replace').read().split('\n'); [print('\u2424'.join(L[i:i+30])) for i in range(0,len(L),30)]"

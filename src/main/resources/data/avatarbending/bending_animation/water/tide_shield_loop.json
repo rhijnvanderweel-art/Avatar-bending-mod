@@ -1,0 +1,148 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Tide Shield held: palms stay forward, circling slowly as if smoothing the water, the body braced.",
+  "length": 24,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -82,
+          -14,
+          6
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -86,
+          -10,
+          10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -80,
+          -16,
+          4
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          -76,
+          -12,
+          8
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          -82,
+          -14,
+          6
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -82,
+          14,
+          -6
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -76,
+          12,
+          -8
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -80,
+          16,
+          -4
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          -86,
+          10,
+          -10
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          -82,
+          14,
+          -6
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -30,
+          -6,
+          6
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -28,
+          -4,
+          8
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          -30,
+          -6,
+          6
+        ]
+      }
+    ]
+  }
+}

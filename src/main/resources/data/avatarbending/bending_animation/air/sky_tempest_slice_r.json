@@ -1,0 +1,34 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Sky Tempest slice (right hand): a fast cut from the spread pose ('release' = the slice flies), back to the spread pose.",
+  "length": 8,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 2,
+  "events": {
+    "release": 3
+  },
+  "cues": {
+    "release": "air.tempest_slice"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [-95, 0, 55] },
+      { "t": 2, "rot": [-140, 30, 40], "ease": "ease_out_quad" },
+      { "t": 3, "rot": [-70, -40, -10], "ease": "ease_out_expo" },
+      { "t": 8, "rot": [-95, 0, 55] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 3, "rot": [4, -14, 0], "ease": "ease_out_expo" },
+      { "t": 8, "rot": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [-40, 10, 10] },
+      { "t": 3, "rot": [-20, -20, 0], "ease": "ease_out_expo" },
+      { "t": 8, "rot": [0, 0, 0] }
+    ]
+  }
+}

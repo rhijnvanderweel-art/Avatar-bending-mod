@@ -1,0 +1,35 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Sky Tempest hover loop: legs loosely bent, arms spread, a slow bob (slices blend over the arms).",
+  "length": 24,
+  "layer": "lower",
+  "blend_in": 2,
+  "blend_out": 6,
+  "loop": true,
+  "bones": {
+    "right_leg": [
+      { "t": 0, "rot": [-12, 0, 2] },
+      { "t": 12, "rot": [-18, 0, 3] },
+      { "t": 24, "rot": [-12, 0, 2] }
+    ],
+    "left_leg": [
+      { "t": 0, "rot": [-20, 0, -2] },
+      { "t": 12, "rot": [-14, 0, -3] },
+      { "t": 24, "rot": [-20, 0, -2] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 12, "rot": [3, 0, 0] },
+      { "t": 24, "rot": [0, 0, 0] }
+    ],
+    "right_arm": [
+      { "t": 0, "rot": [-95, 0, 55] },
+      { "t": 12, "rot": [-90, 0, 60] },
+      { "t": 24, "rot": [-95, 0, 55] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-95, 0, -55] },
+      { "t": 12, "rot": [-90, 0, -60] },
+      { "t": 24, "rot": [-95, 0, -55] }
+    ]
+  }
+}

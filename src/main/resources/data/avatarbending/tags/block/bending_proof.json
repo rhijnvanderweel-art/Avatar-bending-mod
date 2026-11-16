@@ -1,0 +1,5 @@
+{
+  "_comment": "Blocks bending never breaks (structures add theirs, e.g. the spirit oasis). Unbreakable blocks (bedrock, barrier) and blocks harder than the configured limit are protected anyway.",
+  "replace": false,
+  "values": []
+}

@@ -1,0 +1,161 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Wall start: a short crouch with the hands low, then both palms drive up and forward as the wall rises ('release').",
+  "length": 8,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "release": 4
+  },
+  "cues": {
+    "release": "earth.wall_rise"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -78,
+          -10,
+          16
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -70,
+          -10,
+          18
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          -20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -78,
+          10,
+          -16
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -70,
+          10,
+          -18
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          14,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -4,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          14,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -30,
+          -4,
+          4
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -28,
+          -4,
+          4
+        ]
+      }
+    ]
+  }
+}

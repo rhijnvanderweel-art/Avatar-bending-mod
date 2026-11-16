@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "fire.slam_throw",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

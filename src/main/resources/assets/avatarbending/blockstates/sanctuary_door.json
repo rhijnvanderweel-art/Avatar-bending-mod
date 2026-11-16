@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,open=true,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=north,open=true,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=north,open=false,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=north,open=false,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=east,open=true,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=east,open=true,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=east,open=false,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=east,open=false,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=south,open=true,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=south,open=true,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=south,open=false,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=south,open=false,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=west,open=true,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=west,open=true,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=west,open=false,side=left": {
+      "model": "avatarbending:block/sanctuary_door"
+    },
+    "facing=west,open=false,side=right": {
+      "model": "avatarbending:block/sanctuary_door"
+    }
+  }
+}

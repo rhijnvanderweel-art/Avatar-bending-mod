@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "avatarbending:block/statue_pedestal_front",
+    "side": "avatarbending:block/statue_pedestal_side",
+    "top": "avatarbending:block/sanctuary_tiles"
+  }
+}

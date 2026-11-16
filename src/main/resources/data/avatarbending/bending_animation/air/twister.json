@@ -1,0 +1,45 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Twister: both arms sweep up and around in a big circle, then point down-forward where the tornado forms ('release').",
+  "length": 18,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 9
+  },
+  "cues": {
+    "release": "air.twister_start"
+  },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-150, 0, 40], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-120, -30, 20] },
+      { "t": 9, "rot": [-62, -10, 8], "ease": "ease_out_expo" },
+      { "t": 13, "rot": [-58, -8, 6] },
+      { "t": 18, "rot": [0, 0, 0] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-150, 0, -40], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-120, 30, -20] },
+      { "t": 9, "rot": [-62, 10, -8], "ease": "ease_out_expo" },
+      { "t": 13, "rot": [-58, 8, -6] },
+      { "t": 18, "rot": [0, 0, 0] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-6, -20, 0] },
+      { "t": 9, "rot": [8, 18, 0], "ease": "ease_out_expo" },
+      { "t": 18, "rot": [0, 0, 0] }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-50, 0, 10] },
+      { "t": 9, "rot": [-22, -6, 0], "ease": "ease_out_expo" },
+      { "t": 18, "rot": [0, 0, 0] }
+    ]
+  }
+}

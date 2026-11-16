@@ -1,0 +1,163 @@
+{
+  "_comment": "Water drawn from the worn waterskin: the right hand reaches across to the bag at the left hip, pulls the water out and swings it up in front, then the ability's own animation goes on. Overlay channel, so it plays over the ability's pose. Rotations in degrees (x = pitch: negative lifts an arm forward, y = yaw, z = roll: negative brings the right arm across the body), t in ticks.",
+  "length": 14,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -12,
+          25,
+          -38
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          -18,
+          20,
+          -34
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -75,
+          -10,
+          -8
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 14,
+        "rot": [
+          -30,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          6,
+          -14,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          0,
+          6,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          22,
+          -10,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 9,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 4,
+        "rot": [
+          25,
+          30,
+          -20
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -30,
+          -5,
+          0
+        ],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

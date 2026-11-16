@@ -1,0 +1,81 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Tide Shield released: the hands part to the sides and drop, letting the water fall.",
+  "length": 8,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -82,
+          -14,
+          6
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -50,
+          0,
+          40
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -82,
+          14,
+          -6
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -50,
+          0,
+          -40
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

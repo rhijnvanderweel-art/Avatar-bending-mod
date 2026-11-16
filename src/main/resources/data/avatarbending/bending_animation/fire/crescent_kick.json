@@ -1,0 +1,282 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Crescent Kick: the body coils, the right leg sweeps up and across in a wide arc with fire on the foot; the crescent leaves the foot on 'release'; arms out for balance; the leg comes down and the stance recovers.",
+  "length": 18,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 9
+  },
+  "cues": {
+    "start": "fire.kick_windup",
+    "release": "fire.kick"
+  },
+  "bones": {
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          12,
+          0,
+          8
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 7,
+        "rot": [
+          -72,
+          0,
+          38
+        ],
+        "ease": "ease_in_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -86,
+          0,
+          -12
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 11,
+        "rot": [
+          -60,
+          0,
+          -30
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -6,
+          0,
+          -4
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          6,
+          0,
+          -7
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          2,
+          24,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -6,
+          -30,
+          5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -30,
+          0,
+          40
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -20,
+          0,
+          62
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -40,
+          0,
+          -50
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -30,
+          0,
+          -72
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          0,
+          -10,
+          0
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -12,
+          0,
+          18
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -8,
+          0,
+          26
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

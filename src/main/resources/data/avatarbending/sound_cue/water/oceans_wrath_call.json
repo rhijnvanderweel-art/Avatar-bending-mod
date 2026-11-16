@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.tsunami_call",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_whirl",
+      "volume": 1.0,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 20
+    },
+    {
+      "sound": "water.v_heavy_splash",
+      "volume": 0.6,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 30
+    }
+  ]
+}

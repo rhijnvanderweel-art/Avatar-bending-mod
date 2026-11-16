@@ -1,0 +1,105 @@
+{
+  "_comment": "Meditation: sitting cross-legged with the hands resting in the lap, breathing slowly. The body drops 8 px (with the 2 px the sneak pose already lowers the model, the hips rest just above the ground) and the crouch is turned off while meditating (FrozenPoses), so the back is straight. Legs point forward and cross in front (yaw towards the middle); the arms reach forward and inward to the lap. The head is left to the player's view. Loops: one breath every 4 seconds. Rotations in degrees, positions in model pixels (y down), t in ticks.",
+  "length": 80,
+  "layer": "full",
+  "loop": true,
+  "blend_in": 10,
+  "blend_out": 8,
+  "bones": {
+    "root": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "pos": [0, 8, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40.0,
+        "rot": [0, 0, 0],
+        "pos": [0, 7.7, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 80,
+        "rot": [0, 0, 0],
+        "pos": [0, 8, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40.0,
+        "rot": [-2.5, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 80,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [-88, -32, 4],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 80,
+        "rot": [-88, -32, 4],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [-88, 32, -4],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 80,
+        "rot": [-88, 32, -4],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-45, -20, -10],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40.0,
+        "rot": [-47, -20, -10],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 80,
+        "rot": [-45, -20, -10],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [-45, 20, 10],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40.0,
+        "rot": [-47, 20, 10],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 80,
+        "rot": [-45, 20, 10],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

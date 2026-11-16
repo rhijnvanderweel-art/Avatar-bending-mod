@@ -1,0 +1,20 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/irohs_tea_camp",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 10,
+  "parts": [
+    {
+      "template": "avatarbending:irohs_tea_camp/camp",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 0,
+      "blend": 5,
+      "max_slope": 9
+    }
+  ]
+}

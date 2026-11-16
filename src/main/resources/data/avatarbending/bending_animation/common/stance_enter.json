@@ -1,0 +1,36 @@
+{
+  "_comment": "Played when fighting mode turns on: fists come up into a guard, then relax back. Rotations in degrees (x = pitch, y = yaw, z = roll), t in ticks.",
+  "length": 14,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": { "guard": 5 },
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [10, 0, 12], "ease": "ease_out_quad" },
+      { "t": 5, "rot": [-75, -20, -8], "ease": "ease_out_back" },
+      { "t": 10, "rot": [-70, -18, -6], "ease": "ease_in_out_sine" },
+      { "t": 14, "rot": [-20, -5, 0], "ease": "ease_in_out_sine" }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [10, 0, -12], "ease": "ease_out_quad" },
+      { "t": 6, "rot": [-65, 22, 8], "ease": "ease_out_back" },
+      { "t": 10, "rot": [-62, 20, 6], "ease": "ease_in_out_sine" },
+      { "t": 14, "rot": [-18, 5, 0], "ease": "ease_in_out_sine" }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [6, -12, 0], "ease": "ease_out_back" },
+      { "t": 14, "rot": [2, -4, 0], "ease": "ease_in_out_sine" }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 5, "rot": [-25, -10, 0], "ease": "ease_out_back" },
+      { "t": 14, "rot": [-5, 0, 0], "ease": "ease_in_out_sine" }
+    ]
+  }
+}

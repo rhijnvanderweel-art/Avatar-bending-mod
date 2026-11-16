@@ -1,0 +1,216 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Cannon firing (held while the jet lasts): arms locked straight out, leaning into the push, shuddering with the jet's recoil.",
+  "length": 12,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 3,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          7,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -30,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -30,
+          0,
+          8
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          20,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          20,
+          0,
+          -10
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          -9,
+          4
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -87,
+          -9,
+          4
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -91,
+          -8,
+          4
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -87,
+          -10,
+          4
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -90,
+          -9,
+          4
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          9,
+          -4
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -87,
+          9,
+          -4
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -91,
+          8,
+          -4
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -87,
+          10,
+          -4
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -90,
+          9,
+          -4
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -22,
+          -4,
+          2
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -20,
+          -4,
+          2
+        ]
+      },
+      {
+        "t": 6,
+        "rot": [
+          -23,
+          -4,
+          2
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -20,
+          -4,
+          2
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -22,
+          -4,
+          2
+        ]
+      }
+    ]
+  }
+}

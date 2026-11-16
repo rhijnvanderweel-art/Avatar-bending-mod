@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "choose_your_path"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.choose_your_path.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.choose_your_path.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "avatarbending:gui/advancements/backgrounds/bending"
+  },
+  "criteria": {
+    "choose": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "choose_element"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

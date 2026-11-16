@@ -1,0 +1,34 @@
+{
+  "_comment": "The Avatar State fades: the glow leaves the body, the avatar sags forward with the arms hanging and the head bowed, draws breath and straightens up. Rotations in degrees (x = pitch, y = yaw, z = roll), t in ticks.",
+  "length": 26,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 6,
+  "bones": {
+    "head": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 6, "rot": [28, 0, 0], "ease": "ease_out_quad" },
+      { "t": 16, "rot": [24, 0, 0], "ease": "ease_in_out_sine" },
+      { "t": 26, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 6, "rot": [16, 0, 0], "ease": "ease_out_quad" },
+      { "t": 11, "rot": [12, 0, 0], "ease": "ease_in_out_sine" },
+      { "t": 16, "rot": [15, 0, 0], "ease": "ease_in_out_sine" },
+      { "t": 26, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 6, "rot": [-14, 0, -4], "ease": "ease_out_quad" },
+      { "t": 16, "rot": [-10, 0, -2], "ease": "ease_in_out_sine" },
+      { "t": 26, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 6, "rot": [-14, 0, 4], "ease": "ease_out_quad" },
+      { "t": 16, "rot": [-10, 0, 2], "ease": "ease_in_out_sine" },
+      { "t": 26, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ]
+  }
+}

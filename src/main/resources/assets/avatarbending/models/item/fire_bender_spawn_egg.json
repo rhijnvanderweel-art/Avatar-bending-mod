@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "avatarbending:item/fire_bender_spawn_egg"
+  }
+}

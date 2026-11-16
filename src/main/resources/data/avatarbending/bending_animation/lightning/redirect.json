@@ -1,0 +1,179 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Redirect: two fingers of the left hand reach out to catch, the energy is drawn down through the stomach and sent out through the right arm's fingertips.",
+  "length": 18,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "cues": {
+    "start": "lightning.redirect_ready"
+  },
+  "bones": {
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -82,
+          20,
+          -10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -30,
+          -10,
+          -5
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 13,
+        "rot": [
+          20,
+          0,
+          -20
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -20,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -30,
+          10,
+          5
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 13,
+        "rot": [
+          -95,
+          -10,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          0,
+          -14,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          0,
+          16,
+          0
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -12,
+          4,
+          2
+        ]
+      },
+      {
+        "t": 13,
+        "rot": [
+          -38,
+          -4,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 18,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

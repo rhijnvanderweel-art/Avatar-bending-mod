@@ -1,0 +1,7 @@
+grep SavedDataStorage
+javap net.minecraft.world.level.saveddata.SavedDataStorage
+javap net.minecraft.world.level.storage.SavedDataStorage
+javapg net.minecraft.util.datafix.DataFixTypes (SAVED_DATA|LEVEL|public static final)
+javapg net.minecraft.client.renderer.entity.state.HumanoidRenderState (attackTime|mainArm|isCrouching|rightArmPose|public)
+javapg net.minecraft.client.renderer.entity.state.AvatarRenderState (public)
+javapg net.minecraft.core.BlockPos (CODEC|public static final)

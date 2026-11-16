@@ -1,0 +1,19 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/kyoshi_island",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 12,
+  "parts": [
+    {
+      "template": "avatarbending:kyoshi_island/island",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "sea",
+      "ground": 6,
+      "fill": "minecraft:stone"
+    }
+  ]
+}

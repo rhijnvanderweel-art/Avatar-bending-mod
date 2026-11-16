@@ -1,0 +1,100 @@
+{
+  "parent": "avatarbending:bending/choose_your_path",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "grand_tour"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.grand_tour.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.grand_tour.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_temple": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "avatarbending:fire_temple"
+            }
+          }
+        }
+      }
+    },
+    "northern_water_tribe": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "avatarbending:northern_water_tribe"
+            }
+          }
+        }
+      }
+    },
+    "hamas_village": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "avatarbending:hamas_village"
+            }
+          }
+        }
+      }
+    },
+    "irohs_tea_camp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "avatarbending:irohs_tea_camp"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_temple"
+    ],
+    [
+      "northern_water_tribe"
+    ],
+    [
+      "hamas_village"
+    ],
+    [
+      "irohs_tea_camp"
+    ]
+  ],
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

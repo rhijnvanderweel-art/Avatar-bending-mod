@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/true_blue",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "ungrateful_with_a_blessing"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.ungrateful_with_a_blessing.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.ungrateful_with_a_blessing.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "refuse": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "blue_fire_refused"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

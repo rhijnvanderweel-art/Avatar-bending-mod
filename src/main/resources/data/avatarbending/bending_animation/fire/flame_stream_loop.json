@@ -1,0 +1,148 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Flame Stream loop: fists stay forward and shake with the recoil of the flames, body leaning into it.",
+  "length": 16,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 5,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -88,
+          -12,
+          -4
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -92,
+          -10,
+          -6
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -86,
+          -13,
+          -3
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -90,
+          -11,
+          -5
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          -88,
+          -12,
+          -4
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -88,
+          12,
+          4
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -86,
+          13,
+          3
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -92,
+          10,
+          6
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -89,
+          12,
+          4
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          -88,
+          12,
+          4
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -28,
+          -6,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -31,
+          -5,
+          2
+        ]
+      },
+      {
+        "t": 16,
+        "rot": [
+          -28,
+          -6,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Sky Crash: both arms reach to the sky, the body arches back, then the arms pull down hard with a crouch as the boulder is called down ('release').",
+  "length": 20,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "release": 14
+  },
+  "cues": {
+    "start": "earth.sky_call"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -175,
+          0,
+          20
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -178,
+          0,
+          16
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -30,
+          -6,
+          10
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -175,
+          0,
+          -20
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -178,
+          0,
+          -16
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -30,
+          6,
+          -10
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -12,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -14,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          22,
+          0,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -30,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -26,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -26,
+          0,
+          -8
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -80,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -10,
+          0,
+          2
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

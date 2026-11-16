@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/first_bend",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "running_on_empty"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.running_on_empty.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.running_on_empty.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "empty": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "stamina_empty"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Blood Frenzy: both arms spread high with clawed hands, then clench and jerk down as every creature's blood is seized ('release'); the head bows.",
+  "length": 24,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 5,
+  "events": {
+    "release": 10
+  },
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 6,
+        "rot": [-16, 0, 0]
+      },
+      {
+        "t": 10,
+        "rot": [14, 0, 0],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 24,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 6,
+        "rot": [-130, 0, 60],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [-100, -10, 28],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 16,
+        "rot": [-96, -10, 26]
+      },
+      {
+        "t": 24,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 6,
+        "rot": [-130, 0, -60],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [-100, 10, -28],
+        "ease": "ease_out_back"
+      },
+      {
+        "t": 16,
+        "rot": [-96, 10, -26]
+      },
+      {
+        "t": 24,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

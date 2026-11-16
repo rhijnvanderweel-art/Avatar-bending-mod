@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/beyond_the_veil",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "a_fair_trade"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.a_fair_trade.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.a_fair_trade.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "trade": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "fair_trade"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

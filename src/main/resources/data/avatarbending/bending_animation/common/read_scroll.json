@@ -1,0 +1,169 @@
+{
+  "_comment": "Reading a scroll: both hands hold it open in front of the chest, the head bowed over it, then it is lowered. Rotations in degrees, t in ticks.",
+  "length": 36,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 6,
+  "events": {
+    "open": 2
+  },
+  "cues": {
+    "open": "item.scroll_open"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -62,
+          -18,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 28,
+        "rot": [
+          -60,
+          -16,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 36,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -62,
+          18,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 28,
+        "rot": [
+          -60,
+          16,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 36,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 6,
+        "rot": [
+          24,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 28,
+        "rot": [
+          20,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 36,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -15,
+          -10,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 28,
+        "rot": [
+          -12,
+          -8,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 36,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

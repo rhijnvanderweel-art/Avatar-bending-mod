@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/grand_tour",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "ancient_knowledge"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.ancient_knowledge.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.ancient_knowledge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scroll": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "scroll_learned"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

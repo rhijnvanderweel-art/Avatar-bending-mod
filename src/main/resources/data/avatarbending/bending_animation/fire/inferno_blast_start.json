@@ -1,0 +1,198 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Inferno Blast start: the feet plant wide, both fists chamber at the hips while the fire builds, then drive forward and the blast erupts on 'release'.",
+  "length": 10,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "release": 10
+  },
+  "cues": {
+    "start": "fire.inferno_start"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          44,
+          0,
+          12
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          46,
+          0,
+          12
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -90,
+          -8,
+          -3
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          44,
+          0,
+          -12
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          46,
+          0,
+          -12
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -90,
+          8,
+          3
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          9,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -4,
+          0,
+          11
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -4,
+          0,
+          11
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          4,
+          0,
+          -11
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          4,
+          0,
+          -11
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          16,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -30,
+          -6,
+          0
+        ],
+        "ease": "ease_out_expo"
+      }
+    ]
+  }
+}

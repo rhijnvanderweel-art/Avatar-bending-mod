@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "avatar.v_beacon_off",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

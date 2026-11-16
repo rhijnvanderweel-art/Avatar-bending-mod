@@ -1,0 +1,219 @@
+{
+  "_comment": "Refilling the waterskin: bend down towards the water, hold the bag in, straighten up. Rotations in degrees, t in ticks.",
+  "length": 22,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 5,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          28,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 14,
+        "rot": [
+          26,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          25,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 14,
+        "rot": [
+          22,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -55,
+          0,
+          6
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 9,
+        "rot": [
+          -50,
+          0,
+          4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -56,
+          0,
+          6
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -40,
+          0,
+          4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -20,
+          0,
+          -8
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 16,
+        "rot": [
+          -12,
+          0,
+          -4
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 5,
+        "rot": [
+          30,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 16,
+        "rot": [
+          20,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

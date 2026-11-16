@@ -1,0 +1,1436 @@
+[
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gale_gather.ogg",
+  "category": "Air",
+  "description": "Gale Cannon (decision 121): all the air around is dragged into the hands, a rising, rushing roar",
+  "seconds": 5.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gale_ready.ogg",
+  "category": "Air",
+  "description": "Gale Cannon (decision 121): the gathered air strains to break loose, a whine climbing to the blast",
+  "seconds": 2.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gust.ogg",
+  "category": "Air",
+  "description": "Gust release: short sharp wind wave",
+  "seconds": 0.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/gust_impact.ogg",
+  "category": "Air",
+  "description": "A gust or air blade hits something: soft burst of air",
+  "seconds": 0.32
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/light_step.ogg",
+  "category": "Air",
+  "description": "Light Step softens a landing: soft cushion of air",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/puff_end.ogg",
+  "category": "Air",
+  "description": "An air ability ends: falling puff",
+  "seconds": 0.42
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/scooter_loop.ogg",
+  "category": "Air",
+  "description": "Air Scooter loop: fast spinning whirr (loops)",
+  "seconds": 1.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/scooter_start.ogg",
+  "category": "Air",
+  "description": "Air Scooter forms under the feet: rising swirl",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/slash.ogg",
+  "category": "Air",
+  "description": "Gale Slash release: thin slicing whoosh with a crack",
+  "seconds": 0.32
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/slash_charge.ogg",
+  "category": "Air",
+  "description": "Gale Slash / Stomp Burst charging: rising pressure",
+  "seconds": 1.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_hit.ogg",
+  "category": "Air",
+  "description": "Wind Sphere absorbs a hit: muffled thud with shimmer",
+  "seconds": 0.31
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_loop.ogg",
+  "category": "Air",
+  "description": "Wind Sphere loop: soft circling hum (loops)",
+  "seconds": 1.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_pop.ogg",
+  "category": "Air",
+  "description": "Wind Sphere bursts or is dismissed",
+  "seconds": 0.41
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/sphere_start.ogg",
+  "category": "Air",
+  "description": "Wind Sphere forms: airy bubble whoosh with shimmer",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/staff_slash.ogg",
+  "category": "Air",
+  "description": "Wind staff slash: a fast, wide cut of air",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp.ogg",
+  "category": "Air",
+  "description": "Stomp Burst: deep foot thump and blast of air",
+  "seconds": 0.63
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp_crack.ogg",
+  "category": "Air",
+  "description": "Stomp Burst (decision 121): the ground cracks open with a deep crunch",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp_dust.ogg",
+  "category": "Air",
+  "description": "Stomp Burst (decision 121): dust hissing and roaring up out of the cracks (loops)",
+  "seconds": 1.85
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/stomp_spray.ogg",
+  "category": "Air",
+  "description": "Stomp Burst (decision 122): half a second after the stamp the dust bursts out of the cracks, a pressurised blast",
+  "seconds": 2.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/tailwind.ogg",
+  "category": "Air",
+  "description": "Tailwind: long sweeping gale",
+  "seconds": 1.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/tempest_launch.ogg",
+  "category": "Air",
+  "description": "Sky Tempest launch: big upward whoosh",
+  "seconds": 0.95
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/tempest_slice.ogg",
+  "category": "Air",
+  "description": "Sky Tempest fires an air slice",
+  "seconds": 0.24
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/twister_loop.ogg",
+  "category": "Air",
+  "description": "Twister loop: roaring tornado (loops, follows the twister)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/twister_start.ogg",
+  "category": "Air",
+  "description": "Twister forms: swirling rise",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/air/vortex_loop.ogg",
+  "category": "Air",
+  "description": "Vortex Beam loop: swirling suction wind (loops)",
+  "seconds": 2.15
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_end.ogg",
+  "category": "Avatar",
+  "description": "Avatar State fades: the chord sinks away with a long breath",
+  "seconds": 2.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_ignite.ogg",
+  "category": "Avatar",
+  "description": "Avatar State entrance (decision 121): the build-up before the burst, a deep drone, two heartbeats and air rushing in",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_loop.ogg",
+  "category": "Avatar",
+  "description": "Avatar State held (client loop on the avatar): a low hum with a faint sung chord",
+  "seconds": 3.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/avatar/state_start.ogg",
+  "category": "Avatar",
+  "description": "Avatar State begins: rising rush, a deep boom and a swelling sung chord",
+  "seconds": 2.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg",
+  "category": "Blocks",
+  "description": "A locked chest tried: wood knocks and an iron padlock rattles",
+  "seconds": 0.71
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg",
+  "category": "Blocks",
+  "description": "A key turns with two clicks, the padlock clunks open and drops, the lid creaks",
+  "seconds": 1.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg",
+  "category": "Blocks",
+  "description": "Noon light in the Fire Temple: a soft, warm shimmer of high bells",
+  "seconds": 3.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/disarm.ogg",
+  "category": "Bloodbending",
+  "description": "Disarm: a sharp twist and crack",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/loop.ogg",
+  "category": "Bloodbending",
+  "description": "Puppet Master held: a slow heartbeat over a low drone (loops)",
+  "seconds": 2.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/release.ogg",
+  "category": "Bloodbending",
+  "description": "Puppet Master lets go: a long fading exhale",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/blood/seize.ogg",
+  "category": "Bloodbending",
+  "description": "Puppet Master takes hold: a deep heartbeat and a creak of joints",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/clash/end.ogg",
+  "category": "Combat",
+  "description": "A beam clash is won: the winning beam blasts through in a huge explosion",
+  "seconds": 3.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/clash/loop.ogg",
+  "category": "Combat",
+  "description": "A beam clash grinding on: two roaring forces pushing against each other",
+  "seconds": 1.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/clash/start.ogg",
+  "category": "Combat",
+  "description": "Two beams slam into each other: a deep boom and a burst of crackling energy",
+  "seconds": 2.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/blip.ogg",
+  "category": "Spirit World dialogue",
+  "description": "One letter appearing in the spirit dialogue box (pitched per speaker in code)",
+  "seconds": 0.045
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/choose.ogg",
+  "category": "Spirit World dialogue",
+  "description": "A dialogue option picked: a clear single bell",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/close.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Spirit dialogue closes: the two notes falling",
+  "seconds": 1.28
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/hover.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Mouse over a dialogue option: a tiny glassy tick",
+  "seconds": 0.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/next.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Next line of dialogue: a soft page-like puff",
+  "seconds": 0.18
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/dialogue/open.ogg",
+  "category": "Spirit World dialogue",
+  "description": "Spirit dialogue opens: a soft rising two-note chime",
+  "seconds": 1.49
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_break.ogg",
+  "category": "Earth",
+  "description": "Stone Armor shatters: a sharp crack and a burst of rubble",
+  "seconds": 0.91
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_off.ogg",
+  "category": "Earth",
+  "description": "Stone Armor falls off: plates sliding and dropping",
+  "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/armor_on.ogg",
+  "category": "Earth",
+  "description": "Stone Armor forms: rocks flying in and locking into place",
+  "seconds": 0.73
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/boulder_fall.ogg",
+  "category": "Earth",
+  "description": "Sky Crash boulder falling: deep roaring rush of air and rock (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/boulder_impact.ogg",
+  "category": "Earth",
+  "description": "A boulder hits: crunching smash and scattered debris",
+  "seconds": 0.94
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/boulder_throw.ogg",
+  "category": "Earth",
+  "description": "Boulder Throw: a punch and the heavy whoosh of a rock flying off",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/dust_loop.ogg",
+  "category": "Earth",
+  "description": "Inside the dust cloud: soft swirling sand hiss (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/dust_off.ogg",
+  "category": "Earth",
+  "description": "Dust Veil disperses: a long fading hiss of settling dust",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/dust_on.ogg",
+  "category": "Earth",
+  "description": "Dust Veil: a billowing burst of dust",
+  "seconds": 1.02
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fist_finisher.ogg",
+  "category": "Earth",
+  "description": "Stone fists combo finisher: a double crash",
+  "seconds": 0.67
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fist_hit.ogg",
+  "category": "Earth",
+  "description": "Stone fist connects: a crunching thud with chips flying",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fist_swing.ogg",
+  "category": "Earth",
+  "description": "Stone fist punch: short heavy swoosh",
+  "seconds": 0.22
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_block.ogg",
+  "category": "Earth",
+  "description": "Stone Fists raised to block: a stone clack",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_blocked.ogg",
+  "category": "Earth",
+  "description": "A hit lands on stone gauntlets: a dull stony knock",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_off.ogg",
+  "category": "Earth",
+  "description": "Stone Fists crumble off the hands",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/fists_on.ogg",
+  "category": "Earth",
+  "description": "Stone Fists: rock gathers around both hands",
+  "seconds": 0.58
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/pillar_start.ogg",
+  "category": "Earth",
+  "description": "Rising Pillar: a thump and stone grinding upward",
+  "seconds": 0.83
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/pillar_stop.ogg",
+  "category": "Earth",
+  "description": "Rising Pillar stops: a heavy stone clunk",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/sky_call.ogg",
+  "category": "Earth",
+  "description": "Sky Crash called: a stomp and a deep rumble building from above",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/sky_crash.ogg",
+  "category": "Earth",
+  "description": "Sky Crash lands: a huge crash, boom and rolling rubble",
+  "seconds": 2.68
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/stomp.ogg",
+  "category": "Earth",
+  "description": "Earthbending stomp: a heavy thud that shakes the ground",
+  "seconds": 0.62
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wall_crumble.ogg",
+  "category": "Earth",
+  "description": "Stone Wall crumbles: rocks tumbling down and settling",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wall_rise.ogg",
+  "category": "Earth",
+  "description": "Stone Wall rises: grinding rumble that climbs, with falling grit",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_end.ogg",
+  "category": "Earth",
+  "description": "Earth Wave settles: the rumble dies and rocks come to rest",
+  "seconds": 1.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_hit.ogg",
+  "category": "Earth",
+  "description": "The Earth Wave bowls someone over: a rocky thump",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_loop.ogg",
+  "category": "Earth",
+  "description": "Riding the Earth Wave: rolling rumble and churning rock (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/earth/wave_start.ogg",
+  "category": "Earth",
+  "description": "Earth Wave starts: the ground heaves up with a surge",
+  "seconds": 0.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/burn_out.ogg",
+  "category": "Failure",
+  "description": "Tried to bend while burned out: weak sizzle",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/cooldown.ogg",
+  "category": "Failure",
+  "description": "Ability still on cooldown: tick-tock",
+  "seconds": 0.12
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/generic.ogg",
+  "category": "Failure",
+  "description": "Ability refused (generic): short dull buzz",
+  "seconds": 0.14
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/locked.ogg",
+  "category": "Failure",
+  "description": "Ability not unlocked yet: dull lock clunk",
+  "seconds": 0.11
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/no_water.ogg",
+  "category": "Failure",
+  "description": "No water source in reach: dry hiss",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fail/stamina.ogg",
+  "category": "Failure",
+  "description": "Not enough stamina: two weak thuds",
+  "seconds": 0.23
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_draw.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the string of fire is drawn back, a tightening hiss that climbs and a low strain under it",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_fizzle.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: too tired to loose the arrow, it sputters on the string",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_form.ogg",
+  "category": "Fire",
+  "description": "Fire Bow (decision 121): a flame catches in the hand and is pulled out into a bow, a rising roar with a hiss along the limbs",
+  "seconds": 1.37
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_full.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: full draw, the arrow's flame flares and hums at its highest",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_hit.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the beam strikes a wall, a hissing splash of fire and a short crackle",
+  "seconds": 0.72
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_nock.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the new arrow is set on the string, a bright flick of flame and a click",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_off.ogg",
+  "category": "Fire",
+  "description": "Fire Bow put away: the bow scatters into sparks and gutters out",
+  "seconds": 0.73
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_release.ogg",
+  "category": "Fire",
+  "description": "Fire Bow: the string snaps and the beam tears away (decision 122: heavier): a sharp crack, a deep body blow with a sub drop, a searing streak and a long booming roar",
+  "seconds": 2.71
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/bow_reload.ogg",
+  "category": "Fire",
+  "description": "Fire Bow reload: fire gathers in the palm and is kneaded into an arrow, a swelling, crackling breath",
+  "seconds": 2.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/dagger_swing.ogg",
+  "category": "Fire",
+  "description": "Fire dagger swing: short flaming swish",
+  "seconds": 0.22
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/daggers_loop.ogg",
+  "category": "Fire",
+  "description": "Fire Daggers loop: soft crackling hum (loops)",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/daggers_off.ogg",
+  "category": "Fire",
+  "description": "Fire Daggers go out: a snap and fizz",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/daggers_on.ogg",
+  "category": "Fire",
+  "description": "Fire Daggers ignite: two quick fwip-ignitions",
+  "seconds": 0.42
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/ember_skin.ogg",
+  "category": "Fire",
+  "description": "Ember Skin: soft sizzle when fire or lava touches a firebender",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/explosion.ogg",
+  "category": "Fire",
+  "description": "Fire Slam explosion: deep boom with a long crackling tail",
+  "seconds": 1.65
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/fireball.ogg",
+  "category": "Fire",
+  "description": "Fireball: a punchy whoomp of flame with crackles",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/guard.ogg",
+  "category": "Fire",
+  "description": "Flame Guard: a sudden flare of flame",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/guard_block.ogg",
+  "category": "Fire",
+  "description": "Flame Guard blocks: a fiery deflection burst",
+  "seconds": 0.46
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/impact.ogg",
+  "category": "Fire",
+  "description": "Fire hits: dull thump, burst of crackle and a hiss",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/inferno_loop.ogg",
+  "category": "Fire",
+  "description": "Inferno Blast loop: massive roaring fire (loops)",
+  "seconds": 2.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/inferno_start.ogg",
+  "category": "Fire",
+  "description": "Inferno Blast erupts: huge ignition boom into a roar",
+  "seconds": 1.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/kick.ogg",
+  "category": "Fire",
+  "description": "Crescent Kick: heavy swoosh with a trailing arc of flame",
+  "seconds": 0.53
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/projectile_loop.ogg",
+  "category": "Fire",
+  "description": "Fire in flight: fluttering flame (loops, follows the projectile)",
+  "seconds": 1.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/slam_gather.ogg",
+  "category": "Fire",
+  "description": "Fire Slam: flames swell into a ball overhead",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/slam_throw.ogg",
+  "category": "Fire",
+  "description": "Fire Slam: the fireball is hurled down",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/stream_end.ogg",
+  "category": "Fire",
+  "description": "Flames die down: falling whoosh and sputter",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/stream_loop.ogg",
+  "category": "Fire",
+  "description": "Flame Stream loop: steady roaring flamethrower (loops)",
+  "seconds": 1.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/fire/stream_start.ogg",
+  "category": "Fire",
+  "description": "Flame Stream ignition: rising whoosh into a roar",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/air_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy air hit: a concussive whump with a burst of wind",
+  "seconds": 1.33
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/earth_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy earth hit: a deep crunching thud and falling grit",
+  "seconds": 1.64
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/fire_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy fire hit: a deep whoomp, a flash of crackle and a short roar",
+  "seconds": 1.51
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/lightning_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy lightning hit: a sharp crack over a rolling boom",
+  "seconds": 2.22
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/quake_rumble.ogg",
+  "category": "Impacts",
+  "description": "An aftershock: a long, deep rumble of the ground heaving",
+  "seconds": 3.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/impact/water_heavy.ogg",
+  "category": "Impacts",
+  "description": "A heavy water hit: a deep slap and a crashing splash",
+  "seconds": 1.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/glider_charge.ogg",
+  "category": "Items",
+  "description": "Glider charged boost (decision 121): the meter fills, air gathering under the wings in a rising, tightening rush",
+  "seconds": 1.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/glider_charged_boost.ogg",
+  "category": "Items",
+  "description": "Glider charged boost (decision 121): a huge blast of air throws the glider forward, a boom and a long roaring wake",
+  "seconds": 2.65
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_fail.ogg",
+  "category": "Items",
+  "description": "The scroll refuses: a dull low tone and paper rustle",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_learn.ogg",
+  "category": "Items",
+  "description": "A technique learned: a warm rising chime with a breath",
+  "seconds": 2.62
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/scroll_open.ogg",
+  "category": "Items",
+  "description": "A scroll unrolled: dry paper rustle",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_boost.ogg",
+  "category": "Items",
+  "description": "Wind staff boost: a strong gust thrown behind",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_equip.ogg",
+  "category": "Items",
+  "description": "Wind staff taken in hand: a light wooden swish",
+  "seconds": 0.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_glide_loop.ogg",
+  "category": "Items",
+  "description": "Gliding: steady wind over the glider cloth (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/staff_glide_start.ogg",
+  "category": "Items",
+  "description": "Glider snaps open: a cloth snap and a rising rush of wind",
+  "seconds": 0.83
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/waterskin_draw.ogg",
+  "category": "Items",
+  "description": "Waterskin uncorked: a soft pop and a slosh",
+  "seconds": 0.49
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/waterskin_empty.ogg",
+  "category": "Items",
+  "description": "Waterskin empties: a last gurgle and a hollow flap",
+  "seconds": 0.43
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/item/waterskin_fill.ogg",
+  "category": "Items",
+  "description": "Waterskin refilled: water gurgling into a leather bag",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/charge.ogg",
+  "category": "Lightning",
+  "description": "Lightning gathers: rising electric whine with crackles",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/charge_loop.ogg",
+  "category": "Lightning",
+  "description": "Lightning charging loop: buzzing crackle (loops)",
+  "seconds": 1.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/fizzle.ogg",
+  "category": "Lightning",
+  "description": "Lightning fizzles: weak sputtering zap",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/redirect.ogg",
+  "category": "Lightning",
+  "description": "Redirect: the bolt is swallowed and spat out again",
+  "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/redirect_ready.ogg",
+  "category": "Lightning",
+  "description": "Redirect ready: a short tense crackle",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/strike.ogg",
+  "category": "Lightning",
+  "description": "Lightning strike: sharp crack with a ripping tail",
+  "seconds": 0.81
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/lightning/stunned.ogg",
+  "category": "Lightning",
+  "description": "Stunned: a nasty buzzing jolt",
+  "seconds": 0.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_breath.ogg",
+  "category": "NPC",
+  "description": "Iroh's Dragon's Breath (decision 121): a long drawn breath, then a roaring sweep of fire",
+  "seconds": 3.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_frost.ogg",
+  "category": "NPC",
+  "description": "Hama's Ice Field (decision 121): frost creaking and crackling across the ground",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_grab.ogg",
+  "category": "NPC",
+  "description": "Hama's Blood Slam (decision 121): a heartbeat swelling under a strained, rising whine",
+  "seconds": 1.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_ring.ogg",
+  "category": "NPC",
+  "description": "Iroh's Ring of Fire (decision 121): a stamp, then fire bursting outwards all round",
+  "seconds": 2.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_slam.ogg",
+  "category": "NPC",
+  "description": "Hama's Blood Slam lands (decision 121): a body hitting the ground hard",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/boss_whirlpool.ogg",
+  "category": "NPC",
+  "description": "Hama's Whirlpool (decision 121): water churning round and round, sucking inwards",
+  "seconds": 4.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/hama_voice.ogg",
+  "category": "NPC",
+  "description": "Hama speaks: a dry, creaky murmur of an old woman, falling at the end",
+  "seconds": 1.07
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/iroh_voice.ogg",
+  "category": "NPC",
+  "description": "Iroh speaks: a warm, low, amused 'hm-hm'",
+  "seconds": 0.88
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/notice.ogg",
+  "category": "NPC",
+  "description": "A hostile bender notices a player: a short, sharp 'hah!' and a swish of the stance",
+  "seconds": 0.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/scroll_gift.ogg",
+  "category": "NPC",
+  "description": "Iroh hands over a scroll: paper rustle and a warm low chime",
+  "seconds": 2.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/tea_pour.ogg",
+  "category": "NPC",
+  "description": "Tea poured into a cup: a thin stream with bubbles, then a soft clink of the cup",
+  "seconds": 1.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/npc/tribe_voice.ogg",
+  "category": "NPC",
+  "description": "A Water Tribe bender speaks: a short, friendly call",
+  "seconds": 0.76
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/oasis/dial_turn.ogg",
+  "category": "World",
+  "description": "A moon dial of the oasis seal turned by hand: a short stone grind, a click and a soft chime (decision 118)",
+  "seconds": 1.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/oasis/seal_close.ogg",
+  "category": "World",
+  "description": "Ice grows back over the shrine's doorway: a rising crystal shimmer and a soft thud",
+  "seconds": 4.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/oasis/seal_open.ogg",
+  "category": "World",
+  "description": "The moon seal melts away: ice cracking, a rush of meltwater and a rising chord of bells (decision 118)",
+  "seconds": 6.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/raid/horn.ogg",
+  "category": "World",
+  "description": "A Fire Nation war horn: a low brassy blast that swells and falls, with a drum underneath",
+  "seconds": 5.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/awaken.ogg",
+  "category": "World",
+  "description": "The air Avatars wake: a rising chord of wind and a deep hum through the stone",
+  "seconds": 4.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/blackout.ogg",
+  "category": "World",
+  "description": "Everything goes dark: a soft rushing fall into silence",
+  "seconds": 4.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_blast.ogg",
+  "category": "World",
+  "description": "Two beams of air blasted at the sanctuary doors (decision 118): a rising double roar that holds",
+  "seconds": 3.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_close.ogg",
+  "category": "World",
+  "description": "The sanctuary doors swing shut and boom closed",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_horns.ogg",
+  "category": "World",
+  "description": "The wind runs up through the great bronze horns of the doors: a deep hollow horn call over rushing air",
+  "seconds": 4.15
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_open.ogg",
+  "category": "World",
+  "description": "The sanctuary's great wooden doors grind open: a deep creak over a stone rumble",
+  "seconds": 3.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/sanctuary/door_unlock.ogg",
+  "category": "World",
+  "description": "The iron clasp at the top of the doors springs open: a ratchet, a heavy clank and a burst of air",
+  "seconds": 2.54
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/ambience.ogg",
+  "category": "Spirit World",
+  "description": "Spirit World ambience (biome loop): a hushed choir-like pad, slow wind and faint shimmer",
+  "seconds": 7.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/arrive.ogg",
+  "category": "Spirit World",
+  "description": "Arriving on the spirit island (or caught after falling): a soft landing chime",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/avatar_appear.ogg",
+  "category": "Spirit",
+  "description": "A past Avatar's spirit appears: a shimmering bell swell",
+  "seconds": 4.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/avatar_fade.ogg",
+  "category": "Spirit",
+  "description": "The spirit fades: a falling chime and a breath of wind",
+  "seconds": 3.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/chime.ogg",
+  "category": "Spirit World",
+  "description": "A far-off chime now and then in the Spirit World (biome addition)",
+  "seconds": 3.76
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/cross.ogg",
+  "category": "Spirit World",
+  "description": "Crossing the veil (heard by everyone near): a deep rush and a bright chime",
+  "seconds": 3.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/gem_shine.ogg",
+  "category": "Spirit",
+  "description": "The setting sun strikes Roku's gem: a warm ringing glint",
+  "seconds": 3.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/meditate_end.ogg",
+  "category": "Meditation",
+  "description": "Standing up from meditation: a soft breath out",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/meditate_start.ogg",
+  "category": "Meditation",
+  "description": "Sitting down to meditate: a long breath in and a low singing bowl",
+  "seconds": 3.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_fail.ogg",
+  "category": "Meditation",
+  "description": "Mini-game missed: a dull, falling tone and a sigh",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_hit.ogg",
+  "category": "Meditation",
+  "description": "Mini-game: a hit in the glow (a clear bell, higher each time in code)",
+  "seconds": 1.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_success.ogg",
+  "category": "Meditation",
+  "description": "Mini-game won: three bells and a swelling chord, the veil opens",
+  "seconds": 3.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/minigame_tick.ogg",
+  "category": "Meditation",
+  "description": "Mini-game: the moonbeam turns at an end of the bar (soft tick)",
+  "seconds": 0.06
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/moon_learned.ogg",
+  "category": "Meditation",
+  "description": "The moon blessing is learned at the oasis: silvery shimmer and a rising chord",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/scroll_appears.ogg",
+  "category": "Meditation",
+  "description": "The firebending scroll appears in the Fire Temple: a burst of flame and a gong",
+  "seconds": 3.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/trade.ogg",
+  "category": "Spirit World",
+  "description": "The trade with Tui and La: a deep pulse like a heartbeat, a dark choir and a tide rushing in",
+  "seconds": 3.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/veil_calls.ogg",
+  "category": "Spirit World",
+  "description": "The mini-game opens: the veil calls, a rising shimmer over a low hum",
+  "seconds": 2.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/veil_in.ogg",
+  "category": "Spirit World",
+  "description": "Screen veil when entering (UI): a bright swell",
+  "seconds": 2.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/veil_out.ogg",
+  "category": "Spirit World",
+  "description": "Screen veil when leaving (UI): a falling swell",
+  "seconds": 2.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_end.ogg",
+  "category": "Status",
+  "description": "Burn-out ends: rising airy sparkle",
+  "seconds": 1.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/burnout_start.ogg",
+  "category": "Status",
+  "description": "Burn-out begins: deep drone and swelling hiss",
+  "seconds": 1.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/cooldown_ready.ogg",
+  "category": "Status",
+  "description": "An ability came off cooldown: light ding",
+  "seconds": 0.45
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/stamina_empty.ogg",
+  "category": "Status",
+  "description": "Stamina ran out: falling tone and a tired breath",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/status/stamina_low.ogg",
+  "category": "Status",
+  "description": "Stamina dropped below the low threshold: soft double heartbeat",
+  "seconds": 0.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/achievement.ogg",
+  "category": "UI",
+  "description": "Bending achievement toast: short three-note fanfare",
+  "seconds": 2.54
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/click.ogg",
+  "category": "UI",
+  "description": "Pixel button click",
+  "seconds": 0.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/element_chosen.ogg",
+  "category": "UI",
+  "description": "Element chosen: rising bell arpeggio",
+  "seconds": 2.27
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/hover.ogg",
+  "category": "UI",
+  "description": "Soft tick when the mouse moves over a button or tab",
+  "seconds": 0.035
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/keybind_set.ogg",
+  "category": "UI",
+  "description": "A key binding was changed",
+  "seconds": 0.15
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/screen_close.ogg",
+  "category": "UI",
+  "description": "Closing the skill tree or element screen",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/screen_open.ogg",
+  "category": "UI",
+  "description": "Opening the skill tree or element screen: paper swish and a soft chime",
+  "seconds": 1.12
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/slot.ogg",
+  "category": "UI",
+  "description": "Switching the selected ability slot",
+  "seconds": 0.04
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/stance_off.ogg",
+  "category": "UI",
+  "description": "Leaving fighting mode: falling whoosh",
+  "seconds": 0.35
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/stance_on.ogg",
+  "category": "UI",
+  "description": "Entering fighting mode: rising whoosh with a soft chime",
+  "seconds": 1.08
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/sub_switch.ogg",
+  "category": "UI",
+  "description": "Switching to or from the sub-element hotbar",
+  "seconds": 0.125
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/tab.ogg",
+  "category": "UI",
+  "description": "Switching a tab in the skill tree screen",
+  "seconds": 0.05
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/ui/unlock.ogg",
+  "category": "UI",
+  "description": "Ability unlocked or avatar slot available: sparkle chime",
+  "seconds": 1.68
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/barrage_form.ogg",
+  "category": "Water",
+  "description": "Frost Barrage: water freezing into a ring of spikes",
+  "seconds": 0.81
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/barrage_loop.ogg",
+  "category": "Water",
+  "description": "Frost Barrage held: a cold crystalline hum (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/blob_loop.ogg",
+  "category": "Water",
+  "description": "Icefall's water hanging in the air: sloshing and bubbling (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/cannon_charge.ogg",
+  "category": "Water",
+  "description": "Water Cannon charging: water swirls in and is squeezed into a ball, the pressure rising",
+  "seconds": 1.85
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/cannon_fire.ogg",
+  "category": "Water",
+  "description": "Water Cannon fires: a hard pressure burst into a roaring jet",
+  "seconds": 0.93
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/cannon_hit.ogg",
+  "category": "Water",
+  "description": "The jet slams into someone: a heavy, wet impact",
+  "seconds": 0.48
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/debris_hit.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): a log or a body hits you underwater, a dull, heavy thud",
+  "seconds": 0.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/draw.ogg",
+  "category": "Water",
+  "description": "Water pulled from its source: a gurgling stream rushing upwards",
+  "seconds": 0.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/freeze.ogg",
+  "category": "Water",
+  "description": "Something freezes solid: crackling ice closing in, and a creak",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/freeze_cast.ogg",
+  "category": "Water",
+  "description": "Deep Freeze cast: an icy shimmer",
+  "seconds": 0.72
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/gather_loop.ogg",
+  "category": "Water",
+  "description": "Crashing Wave charging: water swirling round (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/ice_melt.ogg",
+  "category": "Water",
+  "description": "Ice melts: trickling drips",
+  "seconds": 0.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/ice_shatter.ogg",
+  "category": "Water",
+  "description": "Ice shatters: a glassy crash",
+  "seconds": 0.953
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/icefall_freeze.ogg",
+  "category": "Water",
+  "description": "Icefall: the hanging water freezes and cracks into spikes",
+  "seconds": 0.853
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/icefall_rise.ogg",
+  "category": "Water",
+  "description": "Icefall: water rising high into the air",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/icefall_smash.ogg",
+  "category": "Water",
+  "description": "An Icefall spike smashes into the ground",
+  "seconds": 0.853
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_burst.ogg",
+  "category": "Water",
+  "description": "Tide Shield worn out: it bursts and the water crashes down",
+  "seconds": 0.92
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_end.ogg",
+  "category": "Water",
+  "description": "Tide Shield let go: the water pours down to the ground",
+  "seconds": 0.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_form.ogg",
+  "category": "Water",
+  "description": "Tide Shield forms: a swirling whoosh that settles into a splash",
+  "seconds": 0.82
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_hiss.ogg",
+  "category": "Water",
+  "description": "Fire on the Tide Shield: a splash that boils off into steam",
+  "seconds": 0.85
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_hit.ogg",
+  "category": "Water",
+  "description": "A hit on the Tide Shield: a heavy slap into water",
+  "seconds": 0.47
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/shield_loop.ogg",
+  "category": "Water",
+  "description": "Tide Shield held: gently churning water (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spike_drop.ogg",
+  "category": "Water",
+  "description": "Leftover ice spikes fall to the ground",
+  "seconds": 0.513
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spike_fire.ogg",
+  "category": "Water",
+  "description": "An ice spike shot: a sharp icy whistle",
+  "seconds": 0.25
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spike_hit.ogg",
+  "category": "Water",
+  "description": "An ice spike hits: a thunk and a small shatter",
+  "seconds": 0.463
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spout_end.ogg",
+  "category": "Water",
+  "description": "Water Spout collapses back into the water",
+  "seconds": 0.92
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spout_loop.ogg",
+  "category": "Water",
+  "description": "Water Spout: rushing, swirling water (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/spout_start.ogg",
+  "category": "Water",
+  "description": "Water Spout rises: a geyser surging up",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/steam.ogg",
+  "category": "Water",
+  "description": "Water meets fire: a sharp hiss of steam",
+  "seconds": 0.8
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tentacle_slap.ogg",
+  "category": "Water",
+  "description": "A tentacle slaps down: a huge wet smack with a thud",
+  "seconds": 0.63
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tentacle_sweep.ogg",
+  "category": "Water",
+  "description": "The tentacles sweep a full circle: a long swirling rush ending in splashes",
+  "seconds": 1.02
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tentacle_swing.ogg",
+  "category": "Water",
+  "description": "Full-moon tentacles swing: a heavy, wet whoosh",
+  "seconds": 0.55
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tree_torn.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 122): a whole tree torn out by the wave, trunk creaking and splitting, roots ripping",
+  "seconds": 2.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_call.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): the sea draws back with a long hollow suck and a deep rising swell",
+  "seconds": 4.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_catch.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): dragged into the wave, a crash and then everything muffled",
+  "seconds": 1.28
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_slam.ogg",
+  "category": "Water",
+  "description": "Ocean's Wrath (decision 121): a wall of water slams into a cliff, a deep boom and a long crashing spray",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/tsunami_underwater.ogg",
+  "category": "Water",
+  "description": "Inside the tsunami (decision 121, loop): a muffled, heaving roar, turbulent bubbles and knocks, like being underwater in a storm",
+  "seconds": 3.6
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_charge.ogg",
+  "category": "Water",
+  "description": "Crashing Wave charging: water gathering and swirling around the bender",
+  "seconds": 1.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_crash.ogg",
+  "category": "Water",
+  "description": "The wave smashes against a wall: a crashing boom and spray",
+  "seconds": 1.3
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_full.ogg",
+  "category": "Water",
+  "description": "Crashing Wave (Full Moon) fully charged: a shimmering surge",
+  "seconds": 1.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_loop.ogg",
+  "category": "Water",
+  "description": "A rolling wave: surf roar (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_push.ogg",
+  "category": "Water",
+  "description": "Crashing Wave released: the bender's heavy push",
+  "seconds": 0.4
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/wave_release.ogg",
+  "category": "Water",
+  "description": "The wave sets off: a surging roar",
+  "seconds": 1.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_crack.ogg",
+  "category": "Water",
+  "description": "Water Whip lash: a whip crack with a spray of water",
+  "seconds": 0.51
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_hit.ogg",
+  "category": "Water",
+  "description": "The whip strikes someone: a wet slap",
+  "seconds": 0.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_loop.ogg",
+  "category": "Water",
+  "description": "Water Whip held: soft sloshing (loops)",
+  "seconds": 2.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_off.ogg",
+  "category": "Water",
+  "description": "Water Whip let go: the water splashes to the ground",
+  "seconds": 0.52
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/water/whip_on.ogg",
+  "category": "Water",
+  "description": "Water Whip drawn: water spirals up around the arm",
+  "seconds": 0.7
+ }
+]

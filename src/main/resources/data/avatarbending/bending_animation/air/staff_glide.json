@@ -1,0 +1,88 @@
+{
+  "_comment": "Gliding on the wind staff: lying along the flight (vanilla glide pose), both arms reach up from the back and swing in to meet at the staff over it (decision 122: the hands hold the glider's grips), swaying a little. Positive x swings an arm backwards, which points up while the body lies face down; y swings the raised arms in. Loops. Rotations in degrees, t in ticks.",
+  "length": 40,
+  "layer": "upper",
+  "loop": true,
+  "blend_in": 6,
+  "blend_out": 6,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          100,
+          24,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          98,
+          22,
+          3
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          100,
+          24,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          100,
+          -24,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 20,
+        "rot": [
+          98,
+          -22,
+          -3
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          100,
+          -24,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          -8,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 40,
+        "rot": [
+          -8,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

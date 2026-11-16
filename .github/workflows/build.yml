@@ -1,0 +1,75 @@
+# Builds the mod on every push and pull request and uploads the jar as an artifact. A pull request from a branch of
+# this repository is already built by its push, so only pull requests from forks build again (saves Actions minutes).
+# On failure, a small second job prints only the compiler errors (short log for quick reading).
+name: build
+on:
+  push:
+    branches-ignore:
+      - ci-inspect
+  pull_request:
+
+jobs:
+  build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle (with cache)
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+          add-job-summary: never
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build --no-daemon > build.log 2>&1 || (tail -40 build.log; exit 1)
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: avatarbending-jar
+          path: build/libs/
+      - name: server smoke test (starts a dedicated server with the mod, checks the data pack and the Spirit World, stops)
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          # never pause the empty server (the gameplay test runs for minutes with no player), no watchdog
+          printf "pause-when-empty-seconds=0\nmax-tick-time=-1\nonline-mode=false\n" > run/server.properties
+          AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
+          grep -E "SMOKE TEST|Smoke test|Gameplay test|Spirit World|ERROR|WARN|Exception|Caused by" server.log | head -300 || true
+          # a server crash: show the report's stack trace
+          for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
+          grep -q "SMOKE TEST PASSED" server.log
+          if grep -E "/ERROR\]|ERROR " server.log | grep -qi "avatarbending"; then echo "mod errors in the server log"; exit 1; fi
+      - name: keep server log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: server-log
+          path: server.log
+          if-no-files-found: ignore
+      - name: keep build log
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log
+          path: build.log
+
+  errors:
+    needs: build
+    if: failure()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: fetch build log
+        uses: actions/download-artifact@v7
+        with:
+          name: build-log
+      - name: compiler errors
+        run: grep -E -A3 "error:|What went wrong|Caused by" build.log | grep -v "^--$" | head -150

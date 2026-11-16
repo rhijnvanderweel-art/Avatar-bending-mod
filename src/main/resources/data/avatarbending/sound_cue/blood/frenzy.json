@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "blood.seize",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "blood.v_heartbeat",
+      "volume": 1.0,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "avatar.v_roar",
+      "volume": 0.5,
+      "pitch": 1.2,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "avatarbending:bending/first_bend",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "wind_at_your_back"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.wind_at_your_back.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.wind_at_your_back.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ride": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "scooter_distance",
+        "min": 200
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

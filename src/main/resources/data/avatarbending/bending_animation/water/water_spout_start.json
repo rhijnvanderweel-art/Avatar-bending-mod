@@ -1,0 +1,173 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Spout start: a crouch as the water gathers under the feet, then the body rises tall with both arms sweeping out to the sides for balance ('ready').",
+  "length": 10,
+  "hold": true,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "ready": 10
+  },
+  "cues": {
+    "start": "water.spout_start"
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          14,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -2,
+          0,
+          0
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -24,
+          0,
+          4
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -6,
+          0,
+          6
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          -18,
+          0,
+          -4
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -2,
+          0,
+          -6
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -30,
+          0,
+          60
+        ],
+        "ease": "ease_out_expo"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          -20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -30,
+          0,
+          -60
+        ],
+        "ease": "ease_out_expo"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -14,
+          0,
+          18
+        ],
+        "ease": "ease_out_expo"
+      }
+    ]
+  }
+}

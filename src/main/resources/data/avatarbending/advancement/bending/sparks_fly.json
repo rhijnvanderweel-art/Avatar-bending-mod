@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/first_bend",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "sparks_fly"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.sparks_fly.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.sparks_fly.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ignite": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "fireball_ignite"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

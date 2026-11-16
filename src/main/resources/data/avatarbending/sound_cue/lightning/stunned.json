@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "lightning.stunned",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "lightning.v_deplete",
+      "volume": 0.5,
+      "pitch": 1.4,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

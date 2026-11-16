@@ -1,0 +1,131 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Cannon ends: the arms drop and shake the water off as the stance relaxes.",
+  "length": 10,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 3,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -30,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          20,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          -9,
+          4
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -20,
+          0,
+          14
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          -28,
+          0,
+          18
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -90,
+          9,
+          -4
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -20,
+          0,
+          -14
+        ]
+      },
+      {
+        "t": 7,
+        "rot": [
+          -28,
+          0,
+          -18
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "_comment": "Wind staff glide boost: the staff is swept down and back to blow a gust behind, then comes forward again. Rotations in degrees, t in ticks.",
+  "length": 12,
+  "layer": "upper",
+  "blend_in": 1,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -40,
+          0,
+          8
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 3,
+        "rot": [
+          45,
+          0,
+          14
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 6,
+        "rot": [
+          35,
+          0,
+          12
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -20,
+          0,
+          -8
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 3,
+        "rot": [
+          20,
+          0,
+          -12
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 3,
+        "rot": [
+          35,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

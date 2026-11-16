@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/grand_tour",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "beyond_the_veil"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.beyond_the_veil.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.beyond_the_veil.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "spirit_world"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

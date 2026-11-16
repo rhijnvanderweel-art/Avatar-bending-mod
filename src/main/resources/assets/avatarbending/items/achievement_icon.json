@@ -1,0 +1,202 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "choose_your_path",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/choose_your_path"
+        }
+      },
+      {
+        "when": "fighting_stance",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/fighting_stance"
+        }
+      },
+      {
+        "when": "four_in_one",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/four_in_one"
+        }
+      },
+      {
+        "when": "grand_tour",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/grand_tour"
+        }
+      },
+      {
+        "when": "true_blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/true_blue"
+        }
+      },
+      {
+        "when": "first_bend",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/first_bend"
+        }
+      },
+      {
+        "when": "running_on_empty",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/running_on_empty"
+        }
+      },
+      {
+        "when": "armor_is_optional",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/armor_is_optional"
+        }
+      },
+      {
+        "when": "duel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/duel"
+        }
+      },
+      {
+        "when": "apprentice",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/apprentice"
+        }
+      },
+      {
+        "when": "wind_at_your_back",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/wind_at_your_back"
+        }
+      },
+      {
+        "when": "chill_out",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/chill_out"
+        }
+      },
+      {
+        "when": "sparks_fly",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/sparks_fly"
+        }
+      },
+      {
+        "when": "skyscraper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/skyscraper"
+        }
+      },
+      {
+        "when": "outnumbered",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/outnumbered"
+        }
+      },
+      {
+        "when": "elemental_master",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/elemental_master"
+        }
+      },
+      {
+        "when": "moonlit",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/moonlit"
+        }
+      },
+      {
+        "when": "high_noon",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/high_noon"
+        }
+      },
+      {
+        "when": "glowing_eyes",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/glowing_eyes"
+        }
+      },
+      {
+        "when": "ancient_knowledge",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/ancient_knowledge"
+        }
+      },
+      {
+        "when": "beyond_the_veil",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/beyond_the_veil"
+        }
+      },
+      {
+        "when": "lightning_obeys",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/lightning_obeys"
+        }
+      },
+      {
+        "when": "strings_attached",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/strings_attached"
+        }
+      },
+      {
+        "when": "a_fair_trade",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/a_fair_trade"
+        }
+      },
+      {
+        "when": "ungrateful_with_a_blessing",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/ungrateful_with_a_blessing"
+        }
+      },
+      {
+        "when": "full_potential",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/full_potential"
+        }
+      },
+      {
+        "when": "the_avatar_whole",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_avatar_whole"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "avatarbending:item/achievement/choose_your_path"
+    }
+  }
+}

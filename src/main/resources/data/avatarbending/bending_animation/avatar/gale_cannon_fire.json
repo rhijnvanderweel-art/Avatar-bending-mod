@@ -1,0 +1,116 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Gale Cannon fired: the arms punch fully forward as the beam leaves, the whole body thrown back by the recoil, then it settles.",
+  "length": 18,
+  "layer": "full",
+  "blend_in": 1,
+  "blend_out": 5,
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 2,
+        "rot": [-10, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [4, 0, 0]
+      },
+      {
+        "t": 2,
+        "rot": [-12, 0, 0],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [-6, 0, 0]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [-90, 12, 4]
+      },
+      {
+        "t": 2,
+        "rot": [-96, 4, 2],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [-92, 6, 2]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [-90, -12, -4]
+      },
+      {
+        "t": 2,
+        "rot": [-96, -4, -2],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [-92, -6, -2]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [-12, 0, 12]
+      },
+      {
+        "t": 2,
+        "rot": [-20, 0, 14]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [14, 0, -12]
+      },
+      {
+        "t": 2,
+        "rot": [22, 0, -14]
+      },
+      {
+        "t": 18,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Frost Barrage shot (left): a quick flick of the left hand.",
+  "length": 8,
+  "layer": "overlay",
+  "blend_in": 1,
+  "blend_out": 3,
+  "bones": {
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -46,
+          24,
+          -18
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -40,
+          -10,
+          -20
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -92,
+          6,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -46,
+          24,
+          -18
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          2,
+          8,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 8,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

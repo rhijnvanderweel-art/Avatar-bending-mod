@@ -1,0 +1,46 @@
+{
+  "layers": [
+    {
+      "sound": "fire.bow_release",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "impact.fire",
+      "volume": 1.0,
+      "pitch": 0.9,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_fireball",
+      "volume": 0.9,
+      "pitch": 0.85,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_explode",
+      "volume": 0.45,
+      "pitch": 1.5,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "avatar.v_sonic",
+      "volume": 0.3,
+      "pitch": 1.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_sweep",
+      "volume": 0.6,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

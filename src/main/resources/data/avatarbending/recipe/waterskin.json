@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:bundle",
+    "minecraft:lead",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "avatarbending:waterskin",
+    "count": 1
+  }
+}

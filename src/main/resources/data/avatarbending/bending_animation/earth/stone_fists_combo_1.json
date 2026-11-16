@@ -1,0 +1,182 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw: positive turns towards the player's right, z = roll), pos in model pixels (z negative = forward), t in ticks. attach_arms: the shoulders follow the torso's twist and arm yaw is relative to the torso. Stone Fists 1: right cross. The torso loads back, then snaps round as the right fist drives straight out ('hit'), and returns to the guard.",
+  "length": 9,
+  "layer": "overlay",
+  "attach_arms": true,
+  "blend_in": 1,
+  "blend_out": 3,
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          6,
+          14,
+          0
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          4,
+          22,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          10,
+          -24,
+          0
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 5,
+        "rot": [
+          10,
+          -26,
+          0
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          6,
+          14,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -130,
+          -30,
+          8
+        ]
+      },
+      {
+        "t": 2,
+        "rot": [
+          -124,
+          -34,
+          10
+        ],
+        "pos": [
+          0,
+          0,
+          1.5
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 4,
+        "rot": [
+          -94,
+          14,
+          0
+        ],
+        "pos": [
+          0,
+          0,
+          -2.5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 5,
+        "rot": [
+          -94,
+          14,
+          0
+        ],
+        "pos": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "t": 9,
+        "rot": [
+          -130,
+          -30,
+          8
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "root": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0,
+          -1.5
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          10,
+          6,
+          3
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          16,
+          2,
+          3
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 9,
+        "rot": [
+          10,
+          6,
+          3
+        ],
+        "ease": "ease_in_out_quad"
+      }
+    ]
+  },
+  "events": {
+    "hit": 4
+  },
+  "cues": {
+    "hit": "earth.fist_swing"
+  }
+}

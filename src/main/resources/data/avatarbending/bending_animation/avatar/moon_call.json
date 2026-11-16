@@ -1,0 +1,75 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks. Moon Call: both arms rise slowly overhead, palms to the sky, the head tipped back towards the moon ('release' when it appears), then sink.",
+  "length": 32,
+  "layer": "upper",
+  "blend_in": 3,
+  "blend_out": 5,
+  "events": {
+    "release": 14
+  },
+  "bones": {
+    "head": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 14,
+        "rot": [-36, 0, 0],
+        "ease": "ease_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [-30, 0, 0]
+      },
+      {
+        "t": 32,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 14,
+        "rot": [-170, 0, 24],
+        "ease": "ease_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [-166, 0, 22]
+      },
+      {
+        "t": 32,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      },
+      {
+        "t": 14,
+        "rot": [-170, 0, -24],
+        "ease": "ease_out_sine"
+      },
+      {
+        "t": 22,
+        "rot": [-166, 0, -22]
+      },
+      {
+        "t": 32,
+        "rot": [0, 0, 0],
+        "ease": "ease_in_out_sine"
+      }
+    ]
+  }
+}

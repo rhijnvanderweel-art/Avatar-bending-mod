@@ -1,0 +1,5 @@
+# Blender as a Python module, for tools/blender (decision 113). It needs the Python version Blender was built with
+# (3.13 for 5.2); install it in its own virtual environment. A Blender install works too: blender -b -P <script>.
+bpy==5.2.3
+pillow
+numpy

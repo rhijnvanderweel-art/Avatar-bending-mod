@@ -1,0 +1,157 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Deep Freeze: the right hand reaches out towards the target, fingers open, then the hand snaps shut and pulls back as the ice closes in ('release').",
+  "length": 14,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "events": {
+    "release": 8
+  },
+  "cues": {
+    "release": "water.freeze_cast"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -92,
+          -8,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -86,
+          -10,
+          10
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -70,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          -20,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -20,
+          0,
+          -12
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          4,
+          -10,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -2,
+          -6,
+          0
+        ]
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 5,
+        "rot": [
+          -34,
+          -4,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -30,
+          -4,
+          4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 14,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

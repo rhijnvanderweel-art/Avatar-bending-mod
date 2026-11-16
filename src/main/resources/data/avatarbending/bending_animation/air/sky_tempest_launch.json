@@ -1,0 +1,45 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Sky Tempest launch: quick crouch, then the body shoots up with arms thrown overhead ('release' = lift-off), arms open out.",
+  "length": 12,
+  "layer": "lower",
+  "blend_in": 1,
+  "blend_out": 4,
+  "events": {
+    "release": 3
+  },
+  "cues": {
+    "release": "air.tempest_launch"
+  },
+  "bones": {
+    "right_leg": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [-35, 0, 0], "ease": "ease_out_quad" },
+      { "t": 3, "rot": [4, 0, 0], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [-12, 0, 2] }
+    ],
+    "left_leg": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [-35, 0, 0], "ease": "ease_out_quad" },
+      { "t": 3, "rot": [4, 0, 0], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [-20, 0, -2] }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [18, 0, 0], "ease": "ease_out_quad" },
+      { "t": 3, "rot": [-4, 0, 0], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [0, 0, 0] }
+    ],
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [35, 0, 10] },
+      { "t": 4, "rot": [-170, 0, 10], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [-95, 0, 55] }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 2, "rot": [35, 0, -10] },
+      { "t": 4, "rot": [-170, 0, -10], "ease": "ease_out_expo" },
+      { "t": 12, "rot": [-95, 0, -55] }
+    ]
+  }
+}

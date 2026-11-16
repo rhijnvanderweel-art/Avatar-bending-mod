@@ -1,0 +1,157 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Water Whip out: the right hand reaches down and pulls the water up in a spiral around the arm, the left hand guiding it ('ready').",
+  "length": 12,
+  "hold": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 3,
+  "events": {
+    "ready": 12
+  },
+  "cues": {
+    "start": "water.whip_on"
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          16,
+          0,
+          26
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 8,
+        "rot": [
+          -70,
+          10,
+          30
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -34,
+          10,
+          12
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          10,
+          0,
+          -16
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -40,
+          20,
+          -20
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          -20,
+          18,
+          -10
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          12,
+          10,
+          0
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -4,
+          -8,
+          0
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          10,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 8,
+        "rot": [
+          -30,
+          4,
+          10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -14,
+          4,
+          4
+        ]
+      }
+    ]
+  }
+}

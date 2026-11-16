@@ -1,0 +1,27 @@
+{
+  "_comment": "Played when fighting mode turns off: shake the arms loose and drop them.",
+  "length": 10,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      { "t": 0, "rot": [-20, 0, 0] },
+      { "t": 3, "rot": [-10, 0, 25], "ease": "ease_out_quad" },
+      { "t": 6, "rot": [5, 0, 8], "ease": "ease_in_out_sine" },
+      { "t": 10, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [-20, 0, 0] },
+      { "t": 3, "rot": [-10, 0, -25], "ease": "ease_out_quad" },
+      { "t": 6, "rot": [5, 0, -8], "ease": "ease_in_out_sine" },
+      { "t": 10, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "head": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [8, 0, 0], "ease": "ease_out_quad" },
+      { "t": 10, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ]
+  },
+  "additive": ["head"]
+}

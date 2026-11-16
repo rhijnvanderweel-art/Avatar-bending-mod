@@ -1,0 +1,18 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/fn_wreck",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "max_slope": 12,
+  "parts": [
+    {
+      "template": "avatarbending:fn_wreck/wreck",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "seabed",
+      "ground": 3
+    }
+  ]
+}

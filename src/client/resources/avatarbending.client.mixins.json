@@ -1,0 +1,29 @@
+{
+	"required": true,
+	"package": "com.avatarbending.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractSoundInstanceMixin",
+		"AvatarRendererMixin",
+		"CameraMixin",
+		"ClientInputAccess",
+		"EntityRendererMixin",
+		"FirstPersonHandsMixin",
+		"FogRendererMixin",
+		"GameRendererMixin",
+		"HumanoidModelMixin",
+		"KeyboardInputMixin",
+		"LightmapExtractorMixin",
+		"LivingEntityRendererMixin",
+		"MinecraftMixin",
+		"MouseHandlerMixin",
+		"SkyRendererMixin",
+		"SoundOptionsScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

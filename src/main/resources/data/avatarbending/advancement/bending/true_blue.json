@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/choose_your_path",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "true_blue"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.true_blue.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.true_blue.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "blue": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "blue_fire"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "item.scroll_learn",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "item.v_enchant",
+      "volume": 0.7,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    },
+    {
+      "sound": "ui.unlock_level",
+      "volume": 0.4,
+      "pitch": 1.2,
+      "pitch_jitter": 0.02,
+      "delay": 6
+    }
+  ]
+}

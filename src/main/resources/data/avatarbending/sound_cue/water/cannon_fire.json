@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.cannon_fire",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_glass",
+      "volume": 0.2,
+      "pitch": 0.6,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

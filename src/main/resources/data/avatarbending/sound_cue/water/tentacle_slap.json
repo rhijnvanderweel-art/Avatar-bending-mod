@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "water.tentacle_slap",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_stone",
+      "volume": 0.4,
+      "pitch": 0.5,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "impact.water",
+      "volume": 0.85,
+      "pitch": 0.85,
+      "pitch_jitter": 0.06,
+      "delay": 0
+    }
+  ]
+}

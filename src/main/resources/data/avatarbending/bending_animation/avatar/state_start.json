@@ -1,0 +1,63 @@
+{
+  "_comment": "The Avatar State awakens: the avatar curls in for a moment, then arches back with the arms flung out and up and the head thrown back ('release' = the light bursts out), holds the pose while the shockwave rolls out, and settles into a wide stance. Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll: positive swings the right arm out to the side), t in ticks.",
+  "length": 32,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 8,
+  "events": { "release": 7 },
+  "bones": {
+    "head": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [22, 0, 0], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-32, 0, 0], "ease": "ease_out_back" },
+      { "t": 20, "rot": [-24, 0, 0], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "body": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [20, 0, 0], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-14, 0, 0], "ease": "ease_out_back" },
+      { "t": 20, "rot": [-10, 0, 0], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-50, -35, -10], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-30, 0, 118], "ease": "ease_out_back" },
+      { "t": 12, "rot": [-24, 0, 108], "ease": "ease_in_out_sine" },
+      { "t": 20, "rot": [-18, 0, 96], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, 6], "ease": "ease_in_out_sine" }
+    ],
+    "left_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-50, 35, 10], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-30, 0, -118], "ease": "ease_out_back" },
+      { "t": 12, "rot": [-24, 0, -108], "ease": "ease_in_out_sine" },
+      { "t": 20, "rot": [-18, 0, -96], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, -6], "ease": "ease_in_out_sine" }
+    ],
+    "right_leg": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-12, 0, 2], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [6, 0, 12], "ease": "ease_out_back" },
+      { "t": 20, "rot": [4, 0, 10], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ],
+    "left_leg": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-12, 0, -2], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [6, 0, -12], "ease": "ease_out_back" },
+      { "t": 20, "rot": [4, 0, -10], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      { "t": 0, "rot": [0, 0, 0] },
+      { "t": 4, "rot": [-20, -25, 0], "ease": "ease_out_quad" },
+      { "t": 7, "rot": [-55, 0, 40], "ease": "ease_out_back" },
+      { "t": 20, "rot": [-45, 0, 30], "ease": "ease_in_out_sine" },
+      { "t": 32, "rot": [0, 0, 0], "ease": "ease_in_out_sine" }
+    ]
+  }
+}

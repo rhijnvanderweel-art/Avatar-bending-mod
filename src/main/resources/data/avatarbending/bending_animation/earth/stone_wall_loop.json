@@ -1,0 +1,116 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Stone Wall held: palms stay up and forward, pushing, with a slight strain.",
+  "length": 20,
+  "loop": true,
+  "layer": "upper",
+  "blend_in": 2,
+  "blend_out": 4,
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -70,
+          -10,
+          18
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -73,
+          -9,
+          20
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -70,
+          -10,
+          18
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -70,
+          10,
+          -18
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -73,
+          9,
+          -20
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -70,
+          10,
+          -18
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          -2,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -3,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -28,
+          -4,
+          4
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -30,
+          -3,
+          5
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -28,
+          -4,
+          4
+        ]
+      }
+    ]
+  }
+}

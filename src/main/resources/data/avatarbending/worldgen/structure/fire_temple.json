@@ -1,0 +1,52 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/fire_temple",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "avatarbending:fire_nation_soldier",
+          "weight": 10,
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 2
+          }
+        }
+      ]
+    }
+  },
+  "max_slope": 14,
+  "parts": [
+    {
+      "template": "avatarbending:fire_temple/volcano",
+      "x": -39,
+      "z": 0,
+      "rotation": "none",
+      "mode": "natural",
+      "ground": 10,
+      "fill": "minecraft:blackstone"
+    },
+    {
+      "template": "avatarbending:fire_temple/temple",
+      "x": 21,
+      "z": 0,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 1,
+      "blend": 8,
+      "max_slope": 8
+    },
+    {
+      "template": "avatarbending:fire_temple/path",
+      "x": -6,
+      "z": 0,
+      "rotation": "none",
+      "mode": "ground",
+      "ground": 0
+    }
+  ]
+}

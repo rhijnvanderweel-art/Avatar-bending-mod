@@ -1,0 +1,301 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Icefall: both arms sweep up from the water and lift it high overhead ('lift' when the water starts to rise), hold it up as it freezes, then hammer down.",
+  "length": 24,
+  "layer": "full",
+  "blend_in": 2,
+  "blend_out": 5,
+  "events": {
+    "lift": 6
+  },
+  "bones": {
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          12,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -10,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 21,
+        "rot": [
+          14,
+          0,
+          0
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 24,
+        "rot": [
+          4,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -16,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          -4,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 21,
+        "rot": [
+          -20,
+          0,
+          6
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          6,
+          0,
+          -6
+        ]
+      },
+      {
+        "t": 18,
+        "rot": [
+          2,
+          0,
+          -6
+        ]
+      },
+      {
+        "t": 21,
+        "rot": [
+          10,
+          0,
+          -6
+        ]
+      },
+      {
+        "t": 24,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          20,
+          0,
+          26
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -165,
+          -10,
+          18
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -170,
+          -8,
+          12
+        ]
+      },
+      {
+        "t": 21,
+        "rot": [
+          -40,
+          -6,
+          8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 24,
+        "rot": [
+          -20,
+          0,
+          0
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          20,
+          0,
+          -26
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 10,
+        "rot": [
+          -165,
+          10,
+          -18
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -170,
+          8,
+          -12
+        ]
+      },
+      {
+        "t": 21,
+        "rot": [
+          -40,
+          6,
+          -8
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 24,
+        "rot": [
+          -20,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -60,
+          -4,
+          10
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 18,
+        "rot": [
+          -62,
+          -4,
+          8
+        ]
+      },
+      {
+        "t": 21,
+        "rot": [
+          -20,
+          0,
+          4
+        ],
+        "ease": "ease_in_expo"
+      },
+      {
+        "t": 24,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}
