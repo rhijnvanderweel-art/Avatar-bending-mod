@@ -1,10 +1,3 @@
-javapg net.minecraft.core.RegistryCodecs (homogeneousList)
-javapg net.minecraft.core.HolderSet (contains|public abstract)
-javapg net.minecraft.core.QuartPos (fromBlock)
-javapg net.minecraft.world.level.biome.BiomeResolver (getNoiseBiome)
-javapg net.minecraft.world.level.block.SoundType (MUD |AZALEA_LEAVES|LILY_PAD|WOOD;| WOOD )
-javapg net.minecraft.world.level.block.RotatedPillarBlock (AXIS)
-javapg net.minecraft.world.level.LevelHeightAccessor (getMaxY|getMinY)
-lsres data/minecraft/worldgen/material_rule/.*
-grep levelgen/material/rule/[A-Za-z$]*\.class
-res data/minecraft/worldgen/biome/swamp.json
+res data/minecraft/worldgen/material_rule/overworld/surface.json
+grep levelgen/material/[a-z]*/[A-Za-z$]*Condition[A-Za-z$]*\.class
+javapg net.minecraft.world.level.block.SoundType (MUD|MOSS)
