@@ -1253,6 +1253,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **Bending against mobs hits harder.** Players and benders still take the same low damage that ignores armour (so nobody is one-shot), but every other creature takes double, and big game (wither, ender dragon, warden, elder guardian, enderman, ravager, iron golem and more, in the `avatarbending:big_game` tag) takes 3.5 times. Anything with more than 60 health takes up to 2.5 times more again the more health it has, so bosses from other mods count too (`combat.mobs`).
   - **Wild spirits** could not be made at all: the game asked a spirit what kind it was before it had been told, so making one failed (the first spirit to appear would have stopped the server, and `/summon` refused them). They are made properly now, and the server test makes every kind.
   - **Wan Shi Tong** can be removed with `/kill` like any creature (the library calls him back).
+  - **`/bending creative clash`** now works outside fighting mode too: it turns fighting mode on (before, your beam stopped at once and the dummy never fired back).
+  - **The water form's missing setting** (`staminaPerSecond`) is in the config; the server logged an error each time the form began.
   - **The mod's blocks were never solid in 26.3** (this was hidden since the move to 26.3): the game builds the solidity of vanilla's blocks only. Water could wash the mod's blocks away like flowers, and the game looked straight through them for the ground: in the spirit wilds creatures were placed under the floor. All the mod's blocks are solid now, and the game sees them as ground (in 26.3 a block must also be in a list for that, or the spirit wilds' structures would have been buried at the bottom of the world).
 - **Fire, higher quality** (not the Fire Bow): every fire effect is redrawn with smooth painted sprites instead of Minecraft's square particles. Flames lick and curl (an animated flame), there is smoke and glowing cores, and sparks streak along their flight.
   - **Fireball and Fire Slam** are churning balls of flame with a white-hot heart, a halo and streaming flames.
@@ -1270,13 +1272,13 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - where they meet there is a turning star of light, with rings racing along the line;
   - sparks, flame and wind fly off every tick, and every push of space sends a surge;
   - it ends in a soft blast.
-- **Fire Jet** replaces Crescent Kick (it takes its slot). Hold it: fire roars out of your feet and you fly where you look, faster the longer you fly, up to a cap. Crashing into a block or a creature at speed (or slamming into the ground) leaves a crater and a blast of fire; the faster you were, the bigger both are and the more it hurts. You take no fall damage from the flight.
+- **Fire Jet** replaces Crescent Kick (it takes its slot). Hold it: fire roars a block or two out of each foot (bigger since the first in-game pictures) and you fly where you look, faster the longer you fly, up to a cap. Crashing into a block or a creature at speed (or slamming into the ground) leaves a crater and a blast of fire; the faster you were, the bigger both are and the more it hurts. You take no fall damage from the flight.
 - **The Koizilla:**
   - **Spirit bar:** a bar over the hotbar runs down while you are the Koizilla (4 minutes, faster in water form). When it is empty you change back into yourself. Its big moves cost some of it too.
   - **Hotbar waves:** new painted waves behind the hotbar show that you can transform (the old pixel waves are gone).
   - **Water Form (slot 5):** you pour into a mass of living water with La's blue light in it, for travelling: fast on land, faster in water, no fall damage.
-    - **Shape:** it never keeps one shape. It flows round whatever is near and leans and squashes as it moves.
-    - **Size:** scroll to make it bigger or smaller, from 4 × 3 blocks to 70 × 40 (and up to 28 high).
+    - **Shape:** it never keeps one shape. On the ground it slumps into a low mound whose edge bulges out and draws in all the time, its top heaving (the first in-game pictures showed a ball). It flows round whatever is near and leans and squashes as it moves.
+    - **Size:** scroll to make it bigger or smaller, from 4 × 3 blocks to 70 × 40 (and up to 18 high).
     - **Gaps:** it squeezes through any gap you could fit through lying down, even a 1 × 1 hole.
     - **In water:** the water is invisible and only the blue light shows; you see its outline so you can steer.
     - **Hits:** it can be attacked.
@@ -1287,7 +1289,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **Getting there:** break through the bedrock and fall. About 300 blocks down you are in the spirit wilds, still falling, and you land unhurt. The void does not hurt you on the way. The overworld's chunks are not loaded twice: you really change world when you pass y -215.
   - **Building:** you can build and break blocks only between y -365 and -216.
   - **Getting out:** fly back up, or ask Wan Shi Tong.
-  - **The land:** wide rolling plains of glowing spirit turf with pale grass, lilies and glowing caps, golden dunes round Wan Shi Tong's library, and the Fog of Lost Souls. 26 blocks of its own.
+  - **The land:** wide rolling plains of glowing spirit turf (a calmer moss since the first in-game pictures, where it looked like static) with pale grass, lilies and glowing caps, golden dunes round Wan Shi Tong's library, and the Fog of Lost Souls. 26 blocks of its own.
 - **The Fog of Lost Souls**, a grey stone valley in thick fog with curled stone spikes on its sides.
   - **The meter:** while you are in it, an insanity meter fills over your hotbar. The higher it gets, the slower you walk, the more your view shakes and sways, and later the world warps. Others see it on you: a dark haze and a twitching head.
   - **Possessed:** at full you are possessed and lose almost half a heart every half second until you bring it down.
@@ -1390,7 +1392,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 **Deviations**
 
-- **The water form's "40 × 70"** is read as 70 long by 40 wide, and up to 28 high.
+- **The water form's "40 × 70"** is read as 70 long by 40 wide, and up to 18 high.
 - **The library's chests** are ordinary chests once the game runs (the structure leaves markers that turn into filled chests).
 - **Putting crafted treasure back** counts as putting it back: the library only needs everything of its own back in its chests.
 - **Wan Shi Tong** carries you to the overworld's surface straight above where you stand.

@@ -202,15 +202,17 @@ LOAM = ["#271d29", "#342736", "#423344", "#514053", "#614e62", "#735f72"]
 
 
 def _turf(seed: int):
-    """Moss in small clumps (levels 0..6), and which clumps are lavender: the colour changes clump by clump, so the
-    mix has no bands that would repeat from block to block."""
-    cid, f1, f2 = cells(seed, 18, gap=2.5)
+    """Moss in soft clumps, in the middle five colours of its ramp only (the darkest and the palest made a block of
+    it look like static from a few blocks away, round 20's in-game pictures), with small patches of lavender moss
+    scattered through it (a fifth of it, from smooth noise, so no clump-sized blots repeat from block to block)."""
+    cid, f1, f2 = cells(seed, 11, gap=2.2)
     dome = np.clip(f2 - f1, 0, 1.8)
     rnd = np.random.default_rng(seed + 1)
-    tone = rnd.normal(0, 0.1, 64)[cid]
-    v = 0.85 * emboss(dome) + 0.3 * dome + 0.35 * noise(seed + 2, 0.6) + tone
-    idx = levels(v, [4, 10, 18, 25, 22, 14, 7])
-    lav = (rnd.random(64) < 0.4)[cid]
+    tone = rnd.normal(0, 0.05, 64)[cid]
+    v = 0.4 * emboss(dome) + 0.35 * dome + 0.45 * noise(seed + 2, 0.9) + 0.25 * noise(seed + 5, 2.2) + tone
+    idx = levels(v, [0, 8, 22, 34, 24, 12, 0])
+    ln = noise(seed + 3, 1.7)
+    lav = ln > np.quantile(ln, 0.8)
     return idx, lav
 
 
@@ -221,7 +223,7 @@ def _paint_turf(idx: np.ndarray, lav: np.ndarray) -> Image.Image:
 
 
 def spirit_turf_top() -> Image.Image:
-    """Teal and lavender moss in small soft clumps, sprinkled with tiny pale-cyan glowing specks."""
+    """Teal moss in soft clumps with patches of lavender, sprinkled with tiny pale-cyan glowing specks."""
     idx, lav = _turf(1280)
     img = _paint_turf(idx, lav)
     for x, y in ((3, 2), (12, 5), (6, 10), (14, 13), (9, 15)):

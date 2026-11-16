@@ -65,19 +65,22 @@ public final class FireJetClient {
 		back = back.add(0, -0.6, 0).normalize();
 		double yaw = Math.toRadians(p.yBodyRot);
 		double sx = Math.cos(yaw) * 0.16, sz = Math.sin(yaw) * 0.16;
-		float strength = (float) Mth.clamp(0.5 + speed * 0.6, 0.5, 1.6);
+		// round 20's in-game pictures: the first jets were wisps a hand long; these roar a block or two out of each foot
+		float strength = (float) Mth.clamp(0.75 + speed * 0.7, 0.75, 2.0);
 		int hot = blue ? 0xE8F4FF : 0xFFF2C0, mid = blue ? 0x3F8CF0 : 0xFF7A1A, cool = blue ? 0x1A3FA0 : 0xA0200A;
 		for (int side = -1; side <= 1; side += 2) {
 			double fx = p.getX() + sx * side, fy = p.getY() + 0.05, fz = p.getZ() + sz * side;
-			for (int k = 0; k < 3; k++) {
-				double jitter = 0.05;
-				Vec3 vel = back.scale(0.32 * strength + RANDOM.nextDouble() * 0.12).add(motion.scale(0.6))
+			for (int k = 0; k < 5; k++) {
+				double jitter = 0.08;
+				Vec3 vel = back.scale(0.42 * strength + RANDOM.nextDouble() * 0.15).add(motion.scale(0.6))
 						.add((RANDOM.nextDouble() - 0.5) * jitter, (RANDOM.nextDouble() - 0.5) * jitter, (RANDOM.nextDouble() - 0.5) * jitter);
-				Vfx.spawn(Vfx.Kind.flame(blue), fx, fy, fz, 6 + RANDOM.nextInt(4)).vel(vel).drag(0.86f, 0.004f).size(0.12f * strength, 2.6f)
-						.aspect(1.5f).color(hot, mid).alpha(0.95f).fade(0.05f, 0.45f);
+				Vfx.spawn(Vfx.Kind.flame(blue), fx, fy, fz, 7 + RANDOM.nextInt(5)).vel(vel).drag(0.84f, 0.004f).size(0.22f * strength, 2.4f)
+						.aspect(1.6f).color(hot, mid).alpha(0.95f).fade(0.04f, 0.4f);
 			}
-			// the white-hot heart of the jet, right at the sole
-			Vfx.spawn(Vfx.Kind.GLOW, fx, fy, fz, 3).size(0.28f * strength, 1.4f).color(hot, mid).alpha(0.8f);
+			// the white-hot heart of the jet, right at the sole, and its core shooting out of it
+			Vfx.spawn(Vfx.Kind.GLOW, fx, fy, fz, 3).size(0.5f * strength, 1.3f).color(hot, mid).alpha(0.85f);
+			Vfx.spawn(Vfx.Kind.SPARK, fx, fy, fz, 4).vel(back.scale(0.55 * strength).add(motion.scale(0.6))).drag(0.9f, 0f)
+					.size(0.14f * strength, 1.0f).color(hot, mid).alpha(0.9f).stretch(2.6f);
 			if (RANDOM.nextInt(3) == 0) {
 				Vfx.spawn(Vfx.Kind.SPARK, fx, fy, fz, 8 + RANDOM.nextInt(6))
 						.vel(back.scale(0.25 + RANDOM.nextDouble() * 0.2).add((RANDOM.nextDouble() - 0.5) * 0.15, -0.05, (RANDOM.nextDouble() - 0.5) * 0.15))

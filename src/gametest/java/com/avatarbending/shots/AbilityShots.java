@@ -9,12 +9,22 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 
 import net.minecraft.client.CameraType;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
-import com.avatarbending.combat.ClashSimulator;
+import com.avatarbending.bender.PlayerBender;
+import com.avatarbending.bender.Stamina;
+import com.avatarbending.ability.Abilities;
+import com.avatarbending.ability.AbilityRunner;
+import com.avatarbending.net.ServerNetworking;
+import com.avatarbending.npc.BenderNpc;
+import com.avatarbending.npc.NpcVariant;
+import com.avatarbending.npc.Npcs;
 
 /**
  * Screenshots of the element abilities in a real client (decision 128): each one is looped with
@@ -88,36 +98,72 @@ public class AbilityShots implements FabricClientGameTest {
 				context.waitTicks(30);
 			}
 
-			// a beam clash (decision 128's rebuilt look): Inferno Blast against a dummy firebender sixteen blocks ahead (in
-			// creative, so a lost clash shows no death screen)
+			// a beam clash (decision 128's rebuilt look) between two dummy firebenders sixteen blocks apart, seen from the side
+			// (the third-person camera of a player in the clash would hide it behind the player)
 			server.runCommand("gamemode creative @a");
 			context.runOnClient(mc -> {
-				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+				mc.options.setCameraType(CameraType.FIRST_PERSON);
 				if (mc.player != null) {
-					mc.player.setXRot(4f);
-					mc.player.xRotO = 4f;
+					mc.player.setXRot(3f);
+					mc.player.xRotO = 3f;
 					mc.player.setYRot(0f);
 					mc.player.yRotO = 0f;
 				}
 			});
-			context.waitTicks(5);
+			server.runOnServer(srv -> {
+				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
+				ServerLevel level = p.level();
+				Vec3 mid = p.position().add(0, 0, 14);
+				List<BenderNpc> two = new java.util.ArrayList<>();
+				for (int side = -1; side <= 1; side += 2) {
+					BenderNpc npc = Npcs.TYPES.get(NpcVariant.FIRE).create(level, EntitySpawnReason.COMMAND);
+					if (npc == null) continue;
+					float yaw = side < 0 ? -90f : 90f; // the left one faces +x, the right one -x
+					npc.snapTo(mid.x + 8 * side, mid.y, mid.z, yaw, 0f);
+					npc.setYHeadRot(yaw);
+					npc.setYBodyRot(yaw);
+					npc.setNoAi(true);
+					level.addFreshEntity(npc);
+					Stamina.refill(npc.bender());
+					two.add(npc);
+				}
+				for (BenderNpc npc : two) AbilityRunner.forceStart(npc.bender(), Abilities.INFERNO_BLAST, false, false, false);
+				AvatarBending.LOGGER.info("Shots: clash between {} dummies", two.size());
+			});
+			context.waitTicks(22);
+			shot(context, "a90-beam_clash-22");
+			context.waitTicks(20);
+			shot(context, "a90-beam_clash-42");
+			context.waitTicks(30);
+			shot(context, "a90-beam_clash-72");
+			server.runCommand("kill @e[type=!player]");
+			context.waitTicks(40);
+
+			// Fire Jet for real (not the animtest): the player flies on it, seen from behind
+			context.runOnClient(mc -> {
+				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+				if (mc.player != null) {
+					mc.player.setXRot(-8f);
+					mc.player.xRotO = -8f;
+					mc.player.setYRot(0f);
+					mc.player.yRotO = 0f;
+				}
+			});
 			server.runOnServer(srv -> {
 				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
 				ElementService.assign(p, Element.FIRE);
 				ElementService.max(p);
+				ServerNetworking.setFighting(p, true);
 				p.setYRot(0f);
-				p.setXRot(4f);
-				String why = ClashSimulator.start(p, Element.FIRE, false, false);
-				AvatarBending.LOGGER.info("Shots: clash started ({})", why == null ? "ok" : why);
+				p.setXRot(-8f);
+				AbilityRunner.forceStart(new PlayerBender(p), Abilities.FIRE_JET, false, false, false);
 			});
-			context.waitTicks(5);
+			context.waitTicks(4);
 			context.setScreen(() -> null);
-			context.waitTicks(35);
-			shot(context, "a90-beam_clash-40");
-			context.waitTicks(30);
-			shot(context, "a90-beam_clash-70");
-			context.waitTicks(60);
-			shot(context, "a90-beam_clash-130");
+			context.waitTicks(12);
+			shot(context, "a91-fire_jet_flight-16");
+			context.waitTicks(20);
+			shot(context, "a91-fire_jet_flight-36");
 		}
 	}
 

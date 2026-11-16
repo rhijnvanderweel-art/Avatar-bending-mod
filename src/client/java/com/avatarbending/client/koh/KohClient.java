@@ -154,7 +154,9 @@ public final class KohClient {
 		g.pose().pushMatrix();
 		g.pose().translate(cx, cy - 7);
 		g.pose().scale(2.5f, 2.5f);
-		g.centeredText(mc.font, net.minecraft.network.chat.Component.literal(LETTERS[promptKey]), 0, 0, 0xFF1A1014);
+		// no drop shadow: scaled up it smeared the O into a slashed zero
+		String letter = LETTERS[promptKey];
+		g.text(mc.font, letter, -mc.font.width(letter) / 2, 0, 0xFF1A1014, false);
 		g.pose().popMatrix();
 	}
 

@@ -206,17 +206,24 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 		z -= fLeanZ * up;
 		float rho2 = x * x + z * z;
 		double a = Math.atan2(x, z);
-		float reach = fShape.reach(a) * fGrow;
-		float hy = fHy * (1f - 0.35f * fSquash);
+		float s = 1f / Math.max(1f, fScale);
+		float t = fTime;
+		// its outline is never an oval: it bulges out here and draws in there, and the bulges wander round it
+		float fa = (float) a;
+		float outline = 0.15f * Mth.sin(3f * fa + t * 0.043f) + 0.1f * Mth.sin(5f * fa - t * 0.061f + 1.3f)
+				+ 0.06f * Mth.sin(8f * fa + t * 0.097f + 2.1f);
+		float reach = fShape.reach(a) * fGrow * (1f + outline);
+		// its top heaves: higher here, lower there
+		float heave = 1f + 0.22f * Mth.sin(x * 1.05f * s + t * 0.06f) * Mth.cos(z * 0.9f * s - t * 0.045f)
+				+ 0.1f * Mth.sin((x - z) * 2.2f * s + t * 0.083f);
+		float hy = fHy * heave * (1f - 0.35f * fSquash);
 		float dy = (y - fCy) / Math.max(0.3f, hy);
 		float q = rho2 / Math.max(0.09f, reach * reach) * (1f - 0.15f * fSquash) + dy * dy;
 		float f = 1f - q;
 		// slow swells running through it
-		float s = 1f / Math.max(1f, fScale);
-		float t = fTime;
 		float swell = Mth.sin(x * 0.9f * s * 3f + t * 0.11f) * Mth.sin(z * 0.8f * s * 3f - t * 0.083f) * 0.5f
 				+ Mth.sin((y * 1.1f + x * 0.7f) * s * 3f + t * 0.15f) * 0.33f + Mth.sin((z * 2.3f + y) * s * 3f + t * 0.19f) * 0.17f;
-		f += swell * 0.13f * fChurn;
+		f += swell * 0.18f * fChurn;
 		// three lobes rolling round its sides, like a slime's
 		for (int k = 0; k < 3; k++) {
 			float lx = LOBES[k * 4], ly = LOBES[k * 4 + 1], lz = LOBES[k * 4 + 2];
@@ -234,9 +241,10 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 		fTall = tall;
 		fChurn = churn;
 		fTime = time;
-		// on the ground it rests on its feet (the part under the ground is hidden by the ground); in water it floats round them
-		fCy = inWater ? 0.3f : h * 0.42f;
-		fHy = inWater ? h * 0.5f : h * 0.58f;
+		// on the ground it slumps like a slime: a low dome, widest just over the ground (the part under the ground is hidden
+		// by the ground); in water it floats round the player
+		fCy = inWater ? 0.3f : h * 0.2f;
+		fHy = inWater ? h * 0.5f : h * 0.8f;
 		fBottom = fCy - fHy;
 		fScale = Math.max(2f, Math.max(shape.halfLength, shape.halfWidth));
 		fLeanX = Mth.clamp(m.mx * 6f, -fScale * 0.4f, fScale * 0.4f);
@@ -259,7 +267,7 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 		}
 		xr = xr * grow * 1.35f + Math.abs(fLeanX) + 0.6f;
 		zr = zr * grow * 1.35f + Math.abs(fLeanZ) + 0.6f;
-		float y0 = fBottom - fHy * 0.3f - 0.5f, y1 = fCy + fHy * 1.3f + 0.5f;
+		float y0 = fBottom - fHy * 0.3f - 0.5f, y1 = fCy + fHy * 1.4f + 0.5f;
 		double volume = (2.0 * xr) * (2.0 * zr) * (y1 - y0);
 		float cell = (float) Math.max(0.2, Math.cbrt(volume / SAMPLES));
 		int nx = Math.max(2, Mth.ceil(2 * xr / cell)), ny = Math.max(2, Mth.ceil((y1 - y0) / cell)), nz = Math.max(2, Mth.ceil(2 * zr / cell));
@@ -432,7 +440,7 @@ public class KoiWaterRenderer extends EntityRenderer<KoiWaterEntity, KoiWaterRen
 	/** La's light inside the water: the core where the player is, and motes drifting round inside it. */
 	private static void lights(State st, WaterShape shape, float grow, float tall, boolean inWater) {
 		float h = shape.height * tall;
-		float cy = inWater ? 0.3f : h * 0.4f;
+		float cy = inWater ? 0.3f : h * 0.3f;
 		int n = 0;
 		st.lights[n * 4] = 0f;
 		st.lights[n * 4 + 1] = Math.min(cy, 1.2f);

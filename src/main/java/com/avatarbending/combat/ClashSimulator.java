@@ -90,7 +90,10 @@ public final class ClashSimulator {
 		SHIELDED.add(dummy.getUUID());
 		dummy.setCustomName(Component.translatable("command.avatarbending.creative.clash.dummy"));
 		level.addFreshEntity(dummy);
-		AbilityRunner.forceStart(new PlayerBender(player), mine, false, yoursFull && own == Element.WATER, yoursFull && own == Element.FIRE);
+		// outside fighting mode the runner ends a player's abilities at once: the practice beam would die unseen
+		PlayerBender you = new PlayerBender(player);
+		if (!you.fighting()) com.avatarbending.net.ServerNetworking.setFighting(player, true);
+		AbilityRunner.forceStart(you, mine, false, yoursFull && own == Element.WATER, yoursFull && own == Element.FIRE);
 		watch(player, dummy, theirs, theirsFull && opponent == Element.WATER, theirsFull && opponent == Element.FIRE, 0, false);
 		return null;
 	}

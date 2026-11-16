@@ -126,6 +126,8 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = true);
 			server.runCommand("execute as @a at @s positioned ~ ~ ~90 run place structure avatarbending:wan_shi_tongs_library");
 			server.runOnServer(s -> PartsStructure.ignoreSiteChecks = false);
+			// a spectator does not fall while the view is waited for
+			server.runCommand("gamemode spectator @a");
 			server.runOnServer(s -> {
 				ServerPlayer p = player(s);
 				p.teleportTo(p.getX() + 55, p.getY() + 45, p.getZ() + 45);

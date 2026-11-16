@@ -206,6 +206,12 @@
  "abilities.koizilla.ice_spikes.count": [
   6
  ],
+ "abilities.koizilla.water_form.maxHeight": [
+  28.0
+ ],
+ "abilities.koizilla.water_form.minHeight": [
+  3.0
+ ],
  "abilities.lightning.sky_splitter.cooldown": [
   900
  ],
