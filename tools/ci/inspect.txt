@@ -1,5 +1,2 @@
-javapg net.minecraft.client.renderer.LevelRenderer (ection|lock|Changed|rebuild|Rebuild)
-javapg net.minecraft.client.multiplayer.ClientLevel (ection|setBlocks|Changed|Dirty)
-javapg net.minecraft.client.renderer.chunk.SectionRenderDispatcher (ompile|ebuild|irty|schedule)
-grep client/renderer/[A-Za-z$]*(ViewArea|SectionOcclusion)[A-Za-z$]*\.class
-javapg net.minecraft.client.renderer.ViewArea (irty|ection)
+javap net.minecraft.client.renderer.block.FluidRenderer$Output
+javapg net.minecraft.client.renderer.block.BlockAndTintGetter (interface|public)
