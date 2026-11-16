@@ -1,14 +1,10 @@
-javap net.minecraft.world.level.levelgen.feature.Feature
-javapg net.minecraft.core.registries.BuiltInRegistries (FEATURE|PLACEMENT|BLOCK_STATE_PROVIDER)
-javapg net.minecraft.core.registries.Registries (FEATURE|PLACED|CONFIGURED)
-grep levelgen/feature/[A-Za-z]*(Spike|SimpleBlock|BlockBlob|Tree|Lake|Disk|Vegetation|RandomPatch|Huge)[A-Za-z]*\.class
-src net.minecraft.world.level.levelgen.feature.SpikeFeature
-src net.minecraft.world.level.levelgen.feature.BlockBlobFeature
-lsres data/minecraft/worldgen/feature/.*(cherry|lake|pond|lily|moss|vine|petal|leaf_litter|firefly|spore|pale_garden|dark_oak|mangrove).*
-res data/minecraft/worldgen/feature/cherry.json
-res data/minecraft/worldgen/feature/flower_cherry.json
-res data/minecraft/worldgen/feature/patch_firefly_bush.json
-res data/minecraft/worldgen/placed_feature/flower_cherry.json
-javapg net.minecraft.world.level.levelgen.placement.PlacedFeature (place|record|<init>|feature)
-grep levelgen/feature/Features?\.class
-javapg net.minecraft.world.level.WorldGenLevel (public)
+javapg net.minecraft.core.RegistryCodecs (homogeneousList)
+javapg net.minecraft.core.HolderSet (contains|public abstract)
+javapg net.minecraft.core.QuartPos (fromBlock)
+javapg net.minecraft.world.level.biome.BiomeResolver (getNoiseBiome)
+javapg net.minecraft.world.level.block.SoundType (MUD |AZALEA_LEAVES|LILY_PAD|WOOD;| WOOD )
+javapg net.minecraft.world.level.block.RotatedPillarBlock (AXIS)
+javapg net.minecraft.world.level.LevelHeightAccessor (getMaxY|getMinY)
+lsres data/minecraft/worldgen/material_rule/.*
+grep levelgen/material/rule/[A-Za-z$]*\.class
+res data/minecraft/worldgen/biome/swamp.json
