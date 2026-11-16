@@ -484,6 +484,16 @@ and the subtitle strings). One line per sound event and per cue.
 | Id | Trigger | Volume | Pitch | Source | Status |
 |---|---|---|---|---|---|
 | `avatarbending:spirit.mask_watcher_stare` | The mask watcher notices you looking at it | 0.9 | 1 ± 0.05 | synth `spirit/watcher_stare` | implemented, not heard |
+| `avatarbending:spirit.v_lurker` | The bog lurker's gurgle (layer) | 1 | 1 ± 0.05 | synth `spirit/lurker` | implemented, not heard |
+| `avatarbending:spirit.v_warden` | The root warden's wooden groan (layer) | 1 | 1 ± 0.05 | synth `spirit/warden` | implemented, not heard |
+| `avatarbending:spirit.v_swarm` | The petal swarm's wings (layer) | 0.9 | 1 ± 0.05 | synth `spirit/swarm` | implemented, not heard |
+
+## Spirit Wilds
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:spirit.marsh` | The Lantern Marsh now and then (biome ambience addition) | 0.5 | 1 ± 0.05 | synth `spirit/marsh` | implemented, not heard |
+| `avatarbending:spirit.grove` | The Elder Grove now and then (biome ambience addition) | 0.5 | 1 ± 0.05 | synth `spirit/grove` | implemented, not heard |
 
 ## Cues
 
@@ -687,6 +697,20 @@ and the subtitle strings). One line per sound event and per cue.
 | `spirit.stone_crab_hurt` | A stone crab is hurt | `earth.v_stone` × 0.8, 0.8, +0 | implemented, not heard |
 | `spirit.stone_crab_attack` | A stone crab raises its claws | `earth.v_basalt` × 0.8, 0.7, +0 | implemented, not heard |
 | `spirit.stone_crab_slam` | A stone crab slams its claws down: a shock of crystals | `earth.v_smash_heavy` × 1, 0.9, +0; `water.v_crystal` × 0.8, 1, +2 | implemented, not heard |
+| `spirit.bog_lurker_idle` | Something gurgles in the marsh | `spirit.v_lurker` × 0.6, 0.9, +0 | implemented, not heard |
+| `spirit.bog_lurker_hurt` | A bog lurker is hurt | `spirit.v_lurker` × 0.9, 1.3, +0; `water.v_splash` × 0.5, 1.2, +0 | implemented, not heard |
+| `spirit.bog_lurker_attack` | A bog lurker rises out of the water | `water.v_splash` × 1, 0.7, +0; `spirit.v_lurker` × 1.2, 0.7, +2 | implemented, not heard |
+| `spirit.bog_lurker_grab` | A bog lurker grabs hold | `spirit.v_lurker` × 1.2, 0.6, +0; `water.v_splash` × 0.8, 0.9, +0 | implemented, not heard |
+| `spirit.root_warden_idle` | Old wood creaks | `spirit.v_warden` × 0.6, 1, +0 | implemented, not heard |
+| `spirit.root_warden_hurt` | A root warden is hurt | `spirit.v_warden` × 0.9, 1.3, +0 | implemented, not heard |
+| `spirit.root_warden_attack` | A root warden raises its arms | `spirit.v_warden` × 1, 0.8, +0 | implemented, not heard |
+| `spirit.root_warden_wake` | A stump wakes and groans | `spirit.v_warden` × 1.3, 0.6, +0; `koh.creak` × 0.7, 0.8, +6 | implemented, not heard |
+| `spirit.root_warden_slam` | A root warden slams the ground | `earth.v_smash_heavy` × 1, 0.8, +0; `spirit.v_warden` × 0.8, 0.7, +2 | implemented, not heard |
+| `spirit.root_warden_roots` | Roots burst from the ground | `koh.creak` × 1, 1.2, +0; `earth.v_smash_heavy` × 0.7, 1.3, +0 | implemented, not heard |
+| `spirit.petal_swarm_idle` | Wings flutter | `spirit.v_swarm` × 0.5, 1, +0 | implemented, not heard |
+| `spirit.petal_swarm_hurt` | A petal swarm scatters | `spirit.v_swarm` × 0.8, 1.4, +0 | implemented, not heard |
+| `spirit.petal_swarm_attack` | A petal swarm stings | `spirit.v_swarm` × 0.9, 1.2, +0 | implemented, not heard |
+| `spirit.petal_swarm_split` | A petal swarm splits in two | `spirit.v_swarm` × 1, 1.6, +0; `spirit.chime` × 0.5, 1.4, +3 | implemented, not heard |
 | `spirit.fade` | A spirit fades away | `avatar.v_beacon_off` × 0.7, 1.2, +0; `spirit.chime` × 0.6, 0.8, +4 | implemented, not heard |
 | `fog.lost_soul_moan` | A lost soul moans in the fog | `npc.v_hit` × 0.25, 0.45, +0; `spirit.chime` × 0.3, 0.45, +6 | implemented, not heard |
 | `fog.possessed` | The fog has someone's mind entirely (it hurts) | `blood.v_heartbeat` × 1, 0.7, +0; `blood.v_heartbeat` × 0.9, 0.7, +8 | implemented, not heard |

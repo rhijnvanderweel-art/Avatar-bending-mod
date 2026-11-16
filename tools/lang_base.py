@@ -737,8 +737,16 @@ for bid, name in [("spirit_turf", "Spirit Turf"), ("spirit_loam", "Spirit Loam")
                   ("library_gold", "Gilded Library Trim"), ("library_dark_wood", "Library Dark Wood"),
                   ("library_bookshelf", "Library Scroll Shelf"), ("library_lamp", "Library Lamp"), ("koh_stone", "Koh's Cave Stone"),
                   ("koh_bark", "Dead Tree Bark"), ("koh_roots", "Gnarled Roots"), ("pale_moss", "Pale Moss"),
-                  ("spirit_lily", "Spirit Lily"), ("ghost_grass", "Ghost Grass"), ("wisp_cap", "Wisp Cap"), ("soul_reed", "Soul Reed")]:
+                  ("spirit_lily", "Spirit Lily"), ("ghost_grass", "Ghost Grass"), ("wisp_cap", "Wisp Cap"), ("soul_reed", "Soul Reed"),
+                  # decision 129: the Lantern Marsh, the Elder Grove and the Petal Drifts
+                  ("spirit_mud", "Spirit Mud"), ("blossom_turf", "Blossom Turf"), ("elder_log", "Elder Wood"),
+                  ("elder_leaves", "Elder Leaves"), ("blossom_leaves", "Blossom Leaves"), ("elder_vine", "Elder Vine"),
+                  ("lantern_reed", "Lantern Reed"), ("moon_lotus", "Moon Lotus")]:
     L["block.avatarbending." + bid] = name
+# the spirit wilds' biomes (decisions 128, 129), as the debug screen and the locate command name them
+for bid, name in [("spirit_plains", "Spirit Plains"), ("spirit_dunes", "Spirit Dunes"), ("fog_of_lost_souls", "Fog of Lost Souls"),
+                  ("lantern_marsh", "Lantern Marsh"), ("elder_grove", "Elder Grove"), ("petal_drifts", "Petal Drifts")]:
+    L["biome.avatarbending." + bid] = name
 for key, text in [
         ("oasis_seal.title", "The Seal of the Moon"),
         ("oasis_seal.riddle", "\"Below lies the oasis of the Moon and the Ocean. Show me the Moon as she wakes, from her first light to her full face, and the ice will let you pass.\""),
@@ -870,7 +878,8 @@ L["key.avatarbending.koizilla"] = "Become the Koizilla"
 L["message.avatarbending.spirit_wilds.fall_in"] = "The dark gives way to light: you are falling into the spirit wilds."
 L["entity.avatarbending.lost_soul"] = "Lost Soul"
 for ent, name in (("lantern_wisp", "Lantern Wisp"), ("hollow_stag", "Hollow Stag"), ("ink_serpent", "Ink Serpent"), ("mask_watcher", "Mask Watcher"),
-                  ("stone_crab", "Stone Crab")):
+                  ("stone_crab", "Stone Crab"), ("bog_lurker", "Bog Lurker"), ("root_warden", "Root Warden"),
+                  ("petal_swarm", "Petal Swarm")):
     L["entity.avatarbending." + ent] = name
 L["effect.avatarbending.peace_of_mind"] = "Peace of Mind"
 for kind, word in (("potion", "Potion"), ("splash_potion", "Splash Potion"), ("lingering_potion", "Lingering Potion")):

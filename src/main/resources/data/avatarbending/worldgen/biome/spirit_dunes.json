@@ -3,9 +3,8 @@
     "minecraft:audio/ambient_sounds": {
       "additions": {
         "sound": "avatarbending:spirit.chime",
-        "tick_chance": 0.002
-      },
-      "loop": "avatarbending:spirit.ambience"
+        "tick_chance": 0.0008
+      }
     },
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

@@ -22,66 +22,15 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
-        "biome_is": "avatarbending:spirit_plains"
-      },
-      "then_run": {
-        "type": "minecraft:sequence",
-        "sequence": [
-          {
-            "type": "minecraft:condition",
-            "if_true": "minecraft:on_floor",
-            "then_run": {
-              "type": "minecraft:sequence",
-              "sequence": [
-                {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:noise_threshold",
-                    "noise": "avatarbending:spirit_wilds_detail",
-                    "min_threshold": 0.62,
-                    "max_threshold": 1.7976931348623157e+308
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": "avatarbending:pale_moss"
-                  }
-                },
-                {
-                  "type": "minecraft:block",
-                  "result_state": "avatarbending:spirit_turf"
-                }
-              ]
-            }
-          },
-          {
-            "type": "minecraft:condition",
-            "if_true": "minecraft:under_floor",
-            "then_run": {
-              "type": "minecraft:block",
-              "result_state": "avatarbending:spirit_loam"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "minecraft:condition",
-      "if_true": {
-        "type": "minecraft:biome",
         "biome_is": "avatarbending:spirit_dunes"
       },
       "then_run": {
-        "type": "minecraft:sequence",
-        "sequence": [
-          {
-            "type": "minecraft:condition",
-            "if_true": "minecraft:under_floor",
-            "then_run": {
-              "type": "minecraft:block",
-              "result_state": "avatarbending:spirit_sand"
-            }
-          }
-        ]
+        "type": "minecraft:condition",
+        "if_true": "minecraft:under_floor",
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "avatarbending:spirit_sand"
+        }
       }
     },
     {
@@ -125,6 +74,198 @@
             "then_run": {
               "type": "minecraft:block",
               "result_state": "avatarbending:ashen_stone"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": "avatarbending:lantern_marsh"
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_floor",
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:y_above",
+                    "anchor": {
+                      "absolute": -341
+                    },
+                    "surface_depth_multiplier": 0,
+                    "add_stone_depth": false
+                  },
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "avatarbending:spirit_wilds_detail",
+                          "min_threshold": 0.35,
+                          "max_threshold": 1.7976931348623157e+308
+                        },
+                        "then_run": {
+                          "type": "minecraft:block",
+                          "result_state": "avatarbending:pale_moss"
+                        }
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "avatarbending:spirit_mud"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": "avatarbending:spirit_mud"
+                }
+              ]
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:under_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "avatarbending:spirit_mud"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "avatarbending:spirit_plains",
+          "avatarbending:elder_grove",
+          "avatarbending:petal_drifts"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_floor",
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "anchor": {
+                        "absolute": -341
+                      },
+                      "surface_depth_multiplier": 0,
+                      "add_stone_depth": false
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": "avatarbending:spirit_mud"
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": "avatarbending:petal_drifts"
+                  },
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "avatarbending:spirit_wilds_detail",
+                          "min_threshold": 0.7,
+                          "max_threshold": 1.7976931348623157e+308
+                        },
+                        "then_run": {
+                          "type": "minecraft:block",
+                          "result_state": "avatarbending:pale_moss"
+                        }
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "avatarbending:blossom_turf"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": "avatarbending:elder_grove"
+                  },
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "avatarbending:spirit_wilds_detail",
+                          "min_threshold": 0.25,
+                          "max_threshold": 1.7976931348623157e+308
+                        },
+                        "then_run": {
+                          "type": "minecraft:block",
+                          "result_state": "avatarbending:pale_moss"
+                        }
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "avatarbending:spirit_turf"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "avatarbending:spirit_wilds_detail",
+                    "min_threshold": 0.62,
+                    "max_threshold": 1.7976931348623157e+308
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": "avatarbending:pale_moss"
+                  }
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": "avatarbending:spirit_turf"
+                }
+              ]
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:under_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "avatarbending:spirit_loam"
             }
           }
         ]

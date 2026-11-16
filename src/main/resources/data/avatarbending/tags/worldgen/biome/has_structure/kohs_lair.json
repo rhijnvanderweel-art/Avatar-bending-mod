@@ -4,6 +4,10 @@
     {
       "id": "avatarbending:spirit_plains",
       "required": false
+    },
+    {
+      "id": "avatarbending:elder_grove",
+      "required": false
     }
   ]
 }

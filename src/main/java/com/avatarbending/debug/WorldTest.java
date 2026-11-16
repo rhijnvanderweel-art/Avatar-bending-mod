@@ -106,6 +106,19 @@ final class WorldTest {
 				wilds.addFreshEntity(spirit);
 				for (int t = 0; t < 5; t++) spirit.tick();
 				if (!spirit.isAlive()) problems.add("wild spirits: a " + kind + " died at once");
+				// decision 129: the lurker waits hidden and the warden asleep; a swarm that is struck splits in two
+				if ((kind == com.avatarbending.npc.Spirit.Kind.LURKER || kind == com.avatarbending.npc.Spirit.Kind.WARDEN) && !spirit.hidden()) {
+					problems.add("wild spirits: a " + kind + " did not start hidden");
+				}
+				if (kind == com.avatarbending.npc.Spirit.Kind.SWARM) {
+					var box = spirit.getBoundingBox().inflate(4);
+					spirit.hurtServer(wilds, wilds.damageSources().generic(), 4f);
+					var swarms = wilds.getEntitiesOfClass(com.avatarbending.npc.Spirit.class, box, e -> e.kind() == com.avatarbending.npc.Spirit.Kind.SWARM);
+					if (swarms.size() != 2) problems.add("wild spirits: a struck petal swarm made " + swarms.size() + " swarms, not 2");
+					for (var other : swarms) {
+						if (other != spirit) other.discard();
+					}
+				}
 				spirit.discard();
 				made++;
 			} catch (RuntimeException e) {

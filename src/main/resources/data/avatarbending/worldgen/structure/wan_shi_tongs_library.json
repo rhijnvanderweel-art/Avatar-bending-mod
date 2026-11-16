@@ -16,9 +16,14 @@
       "x": 0,
       "z": 0,
       "rotation": "none",
-      "mode": "natural",
+      "mode": "mound",
       "ground": 25,
-      "fill": "avatarbending:spirit_sand"
+      "fill": "avatarbending:spirit_sand",
+      "blend": 20
     }
-  ]
+  ],
+  "avoid_biomes": [
+    "avatarbending:fog_of_lost_souls"
+  ],
+  "avoid_radius": 200
 }

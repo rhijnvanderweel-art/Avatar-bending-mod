@@ -31,6 +31,7 @@ import com.avatarbending.block.OasisSealBlock;
 import com.avatarbending.block.OasisSealBlockEntity;
 import com.avatarbending.block.SanctuaryDoorBlock;
 import com.avatarbending.block.SanctuaryDoorBlockEntity;
+import com.avatarbending.block.MoonLotusBlock;
 import com.avatarbending.block.SpiritPlantBlock;
 import com.avatarbending.block.SpiritWaterBlock;
 import com.avatarbending.block.StatueBlock;
@@ -205,6 +206,23 @@ public final class ModBlocks {
 	public static final Block WISP_CAP = register("wisp_cap", SpiritPlantBlock::new,
 			plant().mapColor(MapColor.COLOR_CYAN).sound(SoundType.GRASS).lightLevel(s -> 10));
 	public static final Block SOUL_REED = register("soul_reed", SpiritPlantBlock::new, plant().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.GRASS));
+	// decision 129: the new lands of the spirit wilds: the Lantern Marsh, the Elder Grove and the Petal Drifts
+	public static final Block SPIRIT_MUD = register("spirit_mud", Block::new, wild(0.5f, 0.5f).mapColor(MapColor.COLOR_CYAN).sound(SoundType.MUD));
+	public static final Block BLOSSOM_TURF = register("blossom_turf", Block::new, wild(0.6f, 0.6f).mapColor(MapColor.COLOR_PINK).sound(SoundType.GRASS));
+	public static final Block ELDER_LOG = register("elder_log", RotatedPillarBlock::new,
+			wild(2f, 2f).mapColor(MapColor.TERRACOTTA_CYAN).sound(SoundType.WOOD));
+	public static final Block ELDER_LEAVES = register("elder_leaves", Block::new,
+			wild(0.2f, 0.2f).mapColor(MapColor.COLOR_CYAN).sound(SoundType.AZALEA_LEAVES).noOcclusion().lightLevel(s -> 6)
+					.isValidSpawn((s, l, p, t) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	public static final Block BLOSSOM_LEAVES = register("blossom_leaves", Block::new,
+			wild(0.2f, 0.2f).mapColor(MapColor.COLOR_PINK).sound(SoundType.CHERRY_LEAVES).noOcclusion().lightLevel(s -> 3)
+					.isValidSpawn((s, l, p, t) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	public static final Block ELDER_VINE = register("elder_vine", SpiritPlantBlock::new,
+			plant().mapColor(MapColor.COLOR_CYAN).sound(SoundType.CAVE_VINES).lightLevel(s -> 7));
+	public static final Block LANTERN_REED = register("lantern_reed", SpiritPlantBlock::new,
+			plant().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.GRASS).lightLevel(s -> 11));
+	public static final Block MOON_LOTUS = register("moon_lotus", MoonLotusBlock::new,
+			wild(0f, 0f).noOcclusion().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.LILY_PAD).lightLevel(s -> 9));
 
 	private ModBlocks() {
 	}

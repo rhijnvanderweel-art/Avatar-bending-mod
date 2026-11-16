@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/spirit_mud"
+      },
+      {
+        "model": "avatarbending:block/spirit_mud",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/spirit_mud",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/spirit_mud",
+        "y": 270
+      }
+    ]
+  }
+}

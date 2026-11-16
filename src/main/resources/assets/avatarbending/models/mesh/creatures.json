@@ -1,6 +1,15 @@
 {
  "_comment": "Rigged creature meshes made by tools/blender/build_koh.py, build_wan_shi_tong.py and build_spirits.py (decision 128). Per mesh: frames, whether it loops, suggested game ticks per frame, scale (blocks per model unit: draw with pose.scale(scale)), its texture and optional glow map (drawn additively on top), and named event frames (where a blow lands).",
  "creatures": {
+  "bog_lurker": {
+   "meshes": [
+    "bog_lurker_idle",
+    "bog_lurker_attack"
+   ],
+   "notes": "Its foot is a mass of weed and mud; in the game it rises out of the water. The glow map holds the eyes and the lure.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/bog_lurker/bog_lurker.png"
+  },
   "hollow_stag": {
    "meshes": [
     "hollow_stag_walk",
@@ -48,6 +57,15 @@
    "scale": 1.0,
    "texture": "avatarbending:textures/entity/mask_watcher/mask_watcher.png"
   },
+  "root_warden": {
+   "meshes": [
+    "root_warden_walk",
+    "root_warden_attack"
+   ],
+   "notes": "The glow map holds the eyes, the mouth's ember and the buds in the leaves.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/root_warden/root_warden.png"
+  },
   "stone_crab": {
    "meshes": [
     "stone_crab_walk",
@@ -69,6 +87,31 @@
   }
  },
  "meshes": {
+  "bog_lurker_attack": {
+   "events": {
+    "hit": 5
+   },
+   "frames": 10,
+   "glow": "avatarbending:textures/entity/bog_lurker/bog_lurker_glow.png",
+   "loop": false,
+   "notes": "Rears up (1-2), lunges with both arms (3-4), grabs on frame 5 and drags back (6-8).",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/bog_lurker/bog_lurker.png",
+   "ticksPerFrame": 1.0,
+   "triangles": 4638,
+   "vertices": 3519
+  },
+  "bog_lurker_idle": {
+   "frames": 16,
+   "glow": "avatarbending:textures/entity/bog_lurker/bog_lurker_glow.png",
+   "loop": true,
+   "notes": "Breathing and swaying, the lure swinging, the weeds stirring.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/bog_lurker/bog_lurker.png",
+   "ticksPerFrame": 2.0,
+   "triangles": 4638,
+   "vertices": 3519
+  },
   "hollow_stag_attack": {
    "events": {
     "hit": 5
@@ -231,6 +274,31 @@
    "ticksPerFrame": 2.0,
    "triangles": 2924,
    "vertices": 2569
+  },
+  "root_warden_attack": {
+   "events": {
+    "hit": 5
+   },
+   "frames": 10,
+   "glow": "avatarbending:textures/entity/root_warden/root_warden_glow.png",
+   "loop": false,
+   "notes": "Raises both branch arms high (1-3) and slams them into the ground on frame 5.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/root_warden/root_warden.png",
+   "ticksPerFrame": 1.0,
+   "triangles": 5552,
+   "vertices": 4197
+  },
+  "root_warden_walk": {
+   "frames": 16,
+   "glow": "avatarbending:textures/entity/root_warden/root_warden_glow.png",
+   "loop": true,
+   "notes": "A heavy walk on four roots; about 1.2 blocks a loop.",
+   "scale": 1.0,
+   "texture": "avatarbending:textures/entity/root_warden/root_warden.png",
+   "ticksPerFrame": 1.5,
+   "triangles": 5552,
+   "vertices": 4197
   },
   "stone_crab_attack": {
    "events": {

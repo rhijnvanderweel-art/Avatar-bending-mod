@@ -10,9 +10,44 @@
   "description": "16x16 ashen stone, the cracked dusty floor of the Fog of Lost Souls (spirit wilds, decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/blossom_leaves.png",
+  "category": "Blocks",
+  "description": "16x16 blossom leaves: pink and lavender flowers (cut out) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/blossom_turf_side.png",
+  "category": "Blocks",
+  "description": "16x16 blossom turf, side: loam under a lip of blossom moss (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/blossom_turf_top.png",
+  "category": "Blocks",
+  "description": "16x16 blossom turf, top: pink moss with fallen petals (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/chiseled_wild_stone.png",
   "category": "Blocks",
   "description": "16x16 chiselled wild stone panel (ring and diamond) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/elder_leaves.png",
+  "category": "Blocks",
+  "description": "16x16 elder leaves: teal clumps with glowing buds (cut out) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/elder_log_side.png",
+  "category": "Blocks",
+  "description": "16x16 elder wood, side: furrowed teal bark with glowing cracks (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/elder_log_top.png",
+  "category": "Blocks",
+  "description": "16x16 elder wood, cut end: pale rings round a glowing core (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/elder_vine.png",
+  "category": "Blocks",
+  "description": "16x16 elder vine: hanging strands with glowing beads (cross plant) (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/ghost_grass.png",
@@ -68,6 +103,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/koh_stone.png",
   "category": "Blocks",
   "description": "16x16 Koh's cave stone, very dark grey-blue with faint moss (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/lantern_reed.png",
+  "category": "Blocks",
+  "description": "16x16 lantern reed: reeds with a glowing lantern bulb (cross plant) (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/library_bookshelf.png",
@@ -185,6 +225,11 @@
   "description": "16x16 moon ice: the clear window over the spirit oasis (translucent)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/moon_lotus.png",
+  "category": "Blocks",
+  "description": "16x16 moon lotus: a pad with a pale glowing flower, seen from above (spirit wilds, decision 128)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/oasis_seal.png",
   "category": "Blocks",
   "description": "16x16 moon seal: carved ice with a crescent moon (translucent)"
@@ -278,6 +323,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png",
   "category": "Blocks",
   "description": "16x16 Spirit World tree rings (decision 121)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spirit_mud.png",
+  "category": "Blocks",
+  "description": "16x16 spirit mud, wet dark teal mud of the Lantern Marsh (spirit wilds, decision 128)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png",

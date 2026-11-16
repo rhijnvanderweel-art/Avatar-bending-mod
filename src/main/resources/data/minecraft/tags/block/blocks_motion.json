@@ -42,10 +42,15 @@
     "avatarbending:spirit_loam",
     "avatarbending:soul_ash",
     "avatarbending:spirit_sand",
+    "avatarbending:spirit_mud",
+    "avatarbending:blossom_turf",
     "avatarbending:library_dark_wood",
     "avatarbending:library_bookshelf",
     "avatarbending:koh_bark",
     "avatarbending:koh_roots",
-    "avatarbending:pale_moss"
+    "avatarbending:elder_log",
+    "avatarbending:pale_moss",
+    "avatarbending:elder_leaves",
+    "avatarbending:blossom_leaves"
   ]
 }

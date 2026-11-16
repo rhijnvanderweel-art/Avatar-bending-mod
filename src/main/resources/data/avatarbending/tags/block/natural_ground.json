@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "avatarbending:spirit_turf",
+    "avatarbending:spirit_loam",
+    "avatarbending:wild_stone",
+    "avatarbending:ashen_stone",
+    "avatarbending:soul_ash",
+    "avatarbending:spirit_sand",
+    "avatarbending:pale_moss",
+    "avatarbending:spirit_mud",
+    "avatarbending:blossom_turf",
+    "avatarbending:spirit_lily",
+    "avatarbending:ghost_grass",
+    "avatarbending:wisp_cap",
+    "avatarbending:soul_reed",
+    "avatarbending:lantern_reed",
+    "avatarbending:moon_lotus"
+  ]
+}

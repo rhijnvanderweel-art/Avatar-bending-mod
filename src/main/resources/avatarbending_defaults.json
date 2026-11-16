@@ -570,7 +570,7 @@
     "shipwreckPotionChance": 0.25
   },
   "spirits": {
-    "_comment": "The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher blinks behind a prey further than blinkFrom (every blinkCooldown), weakens for weakTicks and drains drain health into itself on drainTick; the crab slams within slamRadius and slows for slowTicks.",
+    "_comment": "The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher stares and strikes from behind (see its own _comment); the crab slams within slamRadius and slows for slowTicks. Decision 129 added the bog lurker, the root warden and the petal swarm (each explained in its own _comment) and weights for the Lantern Marsh, the Elder Grove and the Petal Drifts.",
     "spawnEveryTicks": 60,
     "perPlayer": 6,
     "minDistance": 12.0,
@@ -581,22 +581,62 @@
         "hollow_stag": 3,
         "ink_serpent": 1,
         "mask_watcher": 1,
-        "stone_crab": 2
+        "stone_crab": 2,
+        "bog_lurker": 0,
+        "root_warden": 1,
+        "petal_swarm": 1
       },
       "spirit_dunes": {
         "lantern_wisp": 1,
         "hollow_stag": 0,
         "ink_serpent": 2,
         "mask_watcher": 1,
-        "stone_crab": 3
+        "stone_crab": 3,
+        "bog_lurker": 0,
+        "root_warden": 0,
+        "petal_swarm": 0
       },
       "fog_of_lost_souls": {
         "lantern_wisp": 2,
         "hollow_stag": 0,
         "ink_serpent": 0,
         "mask_watcher": 4,
-        "stone_crab": 0
-      }
+        "stone_crab": 0,
+        "bog_lurker": 0,
+        "root_warden": 0,
+        "petal_swarm": 0
+      },
+      "lantern_marsh": {
+        "lantern_wisp": 3,
+        "hollow_stag": 0,
+        "ink_serpent": 2,
+        "mask_watcher": 1,
+        "stone_crab": 0,
+        "bog_lurker": 5,
+        "root_warden": 0,
+        "petal_swarm": 1
+      },
+      "elder_grove": {
+        "lantern_wisp": 2,
+        "hollow_stag": 3,
+        "ink_serpent": 0,
+        "mask_watcher": 1,
+        "stone_crab": 1,
+        "bog_lurker": 0,
+        "root_warden": 5,
+        "petal_swarm": 1
+      },
+      "petal_drifts": {
+        "lantern_wisp": 2,
+        "hollow_stag": 2,
+        "ink_serpent": 0,
+        "mask_watcher": 1,
+        "stone_crab": 0,
+        "bog_lurker": 0,
+        "root_warden": 1,
+        "petal_swarm": 5
+      },
+      "_comment": "How likely each kind is to appear in each biome of the spirit wilds (relative weights; decision 129 added the new lands and kinds)."
     },
     "lantern_wisp": {
       "health": 32.0,
@@ -668,6 +708,59 @@
       "damage": 13.0,
       "slamRadius": 2.6,
       "slowTicks": 60
+    },
+    "bog_lurker": {
+      "health": 70.0,
+      "speed": 0.2,
+      "sight": 14.0,
+      "attackRange": 2.8,
+      "attackTicks": 10,
+      "hitTick": 5,
+      "cooldown": 80,
+      "damage": 9.0,
+      "lungeSpeed": 0.45,
+      "ambushRange": 6.0,
+      "holdTicks": 80,
+      "dragDamage": 3.0,
+      "breakFree": 12.0,
+      "sinkTicks": 120,
+      "relocate": 10.0,
+      "_comment": "The bog lurker (decision 129): it waits hidden in the water (only its eyes and lure show) until someone comes within ambushRange (or hurts it); then it rises, lunges at lungeSpeed and, on hitTick, grabs whoever is within attackRange (damage): it holds them for holdTicks, dragging them down, dragDamage every second, unless they deal it breakFree damage first. Up for sinkTicks without a grab, it sinks again, into water within about relocate blocks."
+    },
+    "root_warden": {
+      "health": 120.0,
+      "speed": 0.17,
+      "sight": 16.0,
+      "attackRange": 3.2,
+      "attackTicks": 12,
+      "hitTick": 5,
+      "cooldown": 70,
+      "damage": 14.0,
+      "sweepRadius": 2.8,
+      "knockback": 1.4,
+      "wakeRange": 7.0,
+      "sleepAfter": 600,
+      "snareRange": 14.0,
+      "snareDelay": 16,
+      "snareDamage": 8.0,
+      "rootRadius": 1.8,
+      "rootTicks": 50,
+      "_comment": "The root warden (decision 129): asleep it is a stump; it wakes when someone comes within wakeRange or hurts it, and sleeps again after sleepAfter ticks with nobody to hunt. Up close it sweeps (damage within sweepRadius, thrown with knockback); from up to snareRange it slams the ground: cracks run to where they stand and, snareDelay ticks later, roots burst there (snareDamage within rootRadius, held fast for rootTicks)."
+    },
+    "petal_swarm": {
+      "health": 36.0,
+      "speed": 0.28,
+      "sight": 14.0,
+      "attackRange": 1.4,
+      "attackTicks": 10,
+      "hitTick": 5,
+      "cooldown": 20,
+      "damage": 3.0,
+      "stingEvery": 15,
+      "blindTicks": 50,
+      "splits": 2,
+      "fireMultiplier": 2.0,
+      "_comment": "The petal swarm (decision 129): a cloud of glowing moths that drifts after its prey at speed and settles on them (within attackRange), stinging every stingEvery ticks (damage and blindTicks of blindness). Each blow splits it into two smaller swarms sharing what health it has left, at most splits times; fire hurts it fireMultiplier times as much."
     }
   },
   "abilities": {

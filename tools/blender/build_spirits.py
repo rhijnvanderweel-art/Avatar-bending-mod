@@ -20,7 +20,17 @@ the same vertices (see creature_kit.py for how they are made):
   walk (16, looping: alternating tripods of legs, the body rocking), attack (10: raises both claws and slams them into
   the ground on frame 5).
 
-Run `python tools/blender/build_spirits.py [names...]` (all five without names). Writes models/mesh/<name>_<anim>.abm,
+Decision 129 added two more:
+
+- bog_lurker (2.5 blocks): a hunched thing of weed and mud rising out of the Lantern Marsh, long arms with three hooked
+  fingers, a narrow skull with a wide mouth, two small glowing eyes and a lure of light hanging from its brow. idle
+  (16, looping: it breathes and sways, the lure swings, the weeds stir), attack (10: rears up, lunges, grabs on frame 5
+  and drags back).
+- root_warden (3.4 blocks): a walking tree of the Elder Grove: a thick trunk on four root legs, a carved bark face with
+  glowing knots for eyes, heavy branch arms with twig fingers, a crown of leaf clumps with glowing buds. walk (16,
+  looping: a heavy four-root walk), attack (10: raises both arms high and slams them down on frame 5).
+
+Run `python tools/blender/build_spirits.py [names...]` (all seven without names). Writes models/mesh/<name>_<anim>.abm,
 textures/entity/<name>/<name>.png (and <name>_glow.png), the entries in models/mesh/creatures.json,
 tools/blender/blend/<name>.blend and tools/blender/previews/<name>.jpg.
 """
@@ -809,8 +819,353 @@ def stone_crab():
                 notes="The glow map holds the crystals and the eyes.")
 
 
+# ===================================================================== bog lurker (decision 129)
+
+def bog_lurker():
+    """A hunched thing of weed and mud rising out of the marsh: long arms with three hooked fingers, a narrow skull with
+    a wide mouth and two small glowing eyes, and a lure of light dangling from its brow on a thin stalk."""
+    sk = ck.Skeleton()
+    sk.add("root", None, (0, 0, 0))
+    sk.add("body", "root", (0, 0.9, 0))
+    sk.add("chest", "body", (0, 1.55, 0.1))
+    sk.add("head", "chest", (0, 1.98, 0.36))
+    sk.add("jaw", "head", (0, 1.95, 0.42))
+    sk.add("lure0", "head", (0, 2.2, 0.42))
+    sk.add("lure1", "lure0", (0, 2.55, 0.6))
+    m = ck.Model(sk)
+    # the body: a hunched column of weed and mud, wide where it rises out of the water
+    ys = np.linspace(0.0, 1.95, 22)
+    prof = np.interp(ys, [0.0, 0.25, 0.7, 1.2, 1.6, 1.85, 1.95], [0.62, 0.46, 0.36, 0.4, 0.36, 0.2, 0.12])
+    zoff = np.interp(ys, [0.0, 1.0, 1.5, 1.95], [-0.05, 0.0, 0.12, 0.32])
+    path = np.array([(0.0, y, z) for y, z in zip(ys, zoff)])
+    V, F, t, a = ck.tube(path, np.stack([prof, prof * 0.82], 1), 14, up=(0, 0, 1), tip=False)
+    yv = V[:, 1]
+    w = ck.chain_weights(yv, [0.0, 1.2, 1.9], ["body", "chest", "head"], 0.15)
+    m.add_weighted(V, F, ["body", "chest", "head"], w, "weedbody", {"y": yv})
+    # the skull and the jaw
+    prims = [ell((0, 2.04, 0.5), (0.14, 0.13, 0.34), "head", k=0.06, blend=0.05, tag="skull"),
+             ell((0, 2.13, 0.4), (0.13, 0.08, 0.2), "head", k=0.06, blend=0.05, tag="skull"),
+             ell((0, 2.12, 0.66), (0.16, 0.045, 0.08), "head", k=0.03, blend=0.05, tag="skull")]  # the brow over the eyes
+    V, F = ck.sdf_mesh(prims, [], (-0.3, 1.8, 0.1), (0.3, 2.3, 0.85), 0.018, 1400)
+    BI, W, tags = ck.prim_weights(prims, [], V, sk)
+    m.add(V, F, (BI, W), tags)
+    prims = [ell((0, 1.9, 0.52), (0.12, 0.05, 0.3), "jaw", k=0.04, blend=0.05, tag="jaw")]
+    V, F = ck.sdf_mesh(prims, [], (-0.25, 1.8, 0.2), (0.25, 2.05, 0.85), 0.016, 700)
+    BI, W, tags = ck.prim_weights(prims, [], V, sk)
+    m.add(V, F, (BI, W), tags)
+    for sgn in (1, -1):
+        V, F, t, a = sphere((sgn * 0.075, 2.08, 0.72), 0.03, 6, 8)
+        m.add(V, F, "head", "eye")
+    # the lure: a thin stalk over the brow, its bulb hanging in front of the face
+    pts = np.array([(0, 2.18, 0.42), (0, 2.38, 0.46), (0, 2.52, 0.58), (0, 2.56, 0.7), (0, 2.5, 0.82), (0, 2.38, 0.9)])
+    V, F, t, a = ck.tube(pts, np.linspace(0.03, 0.015, len(pts)), 5, tip=False)
+    ring = np.r_[np.repeat(np.linspace(0, 1, len(pts)), 5), [0.0, 1.0]]
+    m.add_weighted(V, F, ["lure0", "lure1"], ck.chain_weights(ring, [0.0, 0.5], ["lure0", "lure1"], 0.1), "stalk")
+    V, F, t, a = sphere((0, 2.31, 0.9), 0.075, 7, 9, squash=(1.0, 1.15, 1.0))
+    m.add(V, F, "lure1", "lure")
+    # the arms: long, thin, three hooked fingers each
+    arms = {}
+    for sgn in (1, -1):
+        sd = "l" if sgn > 0 else "r"
+        S = np.array([sgn * 0.36, 1.72, 0.16])
+        E = np.array([sgn * 0.6, 1.2, 0.3])
+        Wr = np.array([sgn * 0.58, 0.68, 0.46])
+        sk.add(f"sh_{sd}", "chest", S)
+        sk.add(f"el_{sd}", f"sh_{sd}", E)
+        sk.add(f"wr_{sd}", f"el_{sd}", Wr)
+        path = [S + (E - S) * u for u in np.linspace(0, 1, 6)[:-1]] + [E + (Wr - E) * u for u in np.linspace(0, 1, 6)]
+        rb = list(np.linspace(0, 1, 6)[:-1]) + list(1 + np.linspace(0, 1, 6))
+        rr = list(np.linspace(0.11, 0.075, 5)) + list(np.linspace(0.07, 0.045, 6))
+        V, F, t, a = ck.tube(np.array(path), np.array(rr), 7, tip=False)
+        ring = np.r_[np.repeat(np.array(rb), 7), [0.0, 2.0]]
+        names = [f"sh_{sd}", f"el_{sd}", f"wr_{sd}"]
+        m.add_weighted(V, F, names, ck.chain_weights(ring, [0, 1, 2], names, 0.08), "arm", {"t": ring / 2})
+        fingers = []
+        for k in range(3):
+            spread = (k - 1) * 0.12
+            base = Wr + np.array([sgn * spread * 0.4, -0.06, 0.04])
+            d = unit(np.array([sgn * spread, -1.0, 0.35]))
+            j1 = base + d * 0.2
+            tip = j1 + unit(d + np.array([0, 0.3, 0.6])) * 0.2
+            sk.add(f"f_{sd}{k}a", f"wr_{sd}", base)
+            sk.add(f"f_{sd}{k}b", f"f_{sd}{k}a", j1)
+            pts = [base + (j1 - base) * u for u in np.linspace(0, 1, 4)[:-1]] + [j1 + (tip - j1) * u for u in np.linspace(0, 1, 4)]
+            rbf = list(np.linspace(0, 0.5, 4)[:-1]) + list(0.5 + 0.5 * np.linspace(0, 1, 4))
+            V, F, t, a = ck.tube(np.array(pts), np.array([0.032, 0.03, 0.03, 0.026, 0.02, 0.012, 0.003]), 5, tip=True)
+            ring = np.r_[np.repeat(np.array(rbf), 5), [0.0, 1.0]]
+            nm = [f"f_{sd}{k}a", f"f_{sd}{k}b"]
+            m.add_weighted(V, F, nm, ck.chain_weights(ring, [0, 0.5], nm, 0.05), "claw", {"t": ring})
+            fingers.append(nm)
+        arms[sd] = (sgn, fingers)
+    # weeds hanging from the shoulders and the back
+    weeds = []
+    for k in range(12):
+        ang = 2 * math.pi * k / 12 + 0.2
+        rad = np.array([math.sin(ang), 0, math.cos(ang) * 0.8])
+        p0 = np.array([0.0, 1.62 + 0.12 * math.cos(ang), 0.1]) + rad * 0.34
+        ln = 0.45 + 0.35 * ((k * 5) % 7) / 6
+        nm = f"weed{k}"
+        sk.add(nm, "chest", p0)
+        pts = np.array([p0 + rad * 0.08 * u + np.array([0, -ln * u, 0]) for u in np.linspace(0, 1, 6)])
+        V, F, al, ac = strip(pts, 0.12 * (1 - 0.7 * np.linspace(0, 1, 6)), rad, 0.025)
+        m.add(V, F, nm, "weed", {"y": pts[0, 1] - al * ln})
+        weeds.append(nm)
+    m.build()
+
+    def pose(f, period, sway=1.0, rear=0.0, reach=0.0, grip=0.0, pull=0.0, fwd=0.0, jaw=0.3, rise=0.0):
+        w = 2 * math.pi * f / period
+        loc = {"root": M4(np.eye(3), (0, rise + 0.04 * math.sin(w) * sway, fwd)),
+               "body": rz(0.05 * math.sin(w) * sway) @ rx(-0.25 * rear + 0.35 * reach - 0.1 * pull),
+               "chest": rx(0.04 * math.sin(w + 0.5) * sway - 0.3 * rear + 0.3 * reach - 0.15 * pull),
+               "head": rz(0.08 * math.sin(w + 1.1) * sway) @ rx(0.2 * rear - 0.2 * reach),
+               "jaw": rx(jaw + 0.06 * math.sin(2 * w) * sway),
+               "lure0": rx(0.12 * math.sin(w + 0.4) * sway - 0.3 * rear) @ rz(0.1 * math.sin(w * 0.5) * sway),
+               "lure1": rx(0.25 * math.sin(w + 1.6) * sway + 0.4 * reach) @ rz(0.15 * math.cos(w) * sway)}
+        for sd, (sgn, fingers) in arms.items():
+            loc[f"sh_{sd}"] = rx(-1.0 * rear - 1.45 * reach + 0.6 * pull + 0.08 * math.sin(w + sgn) * sway) @ rz(sgn * (0.5 * rear + 0.1 * reach))
+            loc[f"el_{sd}"] = rx(-0.4 * rear - 0.3 * reach + 1.1 * pull)
+            loc[f"wr_{sd}"] = rx(-0.2 * reach)
+            for k, (fa, fb) in enumerate(fingers):
+                c = 0.2 + 1.0 * grip + 0.1 * math.sin(2 * w + k) * sway
+                loc[fa] = rx(c)
+                loc[fb] = rx(c * 1.2)
+        for k, nm in enumerate(weeds):
+            loc[nm] = rx(0.14 * math.sin(w + k * 0.7) * sway + 0.3 * reach) @ rz(0.1 * math.cos(w + k) * sway)
+        return loc
+
+    idle = [sk.solve(pose(f, 16))[0] for f in range(16)]
+    N = dict(sway=1.0, rear=0.0, reach=0.0, grip=0.0, pull=0.0, fwd=0.0, jaw=0.3, rise=0.0)
+    U = dict(sway=0.3, rear=1.0, reach=0.0, grip=0.0, pull=0.0, fwd=-0.1, jaw=0.75, rise=0.25)
+    L = dict(sway=0.2, rear=0.0, reach=1.0, grip=0.0, pull=0.0, fwd=0.7, jaw=0.7, rise=0.1)
+    G = dict(sway=0.1, rear=0.0, reach=0.95, grip=1.0, pull=0.0, fwd=0.7, jaw=0.3, rise=0.05)
+    P_ = dict(sway=0.2, rear=0.1, reach=0.4, grip=1.0, pull=1.0, fwd=0.2, jaw=0.2, rise=-0.1)
+    table = {0: (N, None, 0), 1: (N, U, 0.5), 2: (U, None, 0), 3: (U, L, 0.6), 4: (L, None, 0), 5: (G, None, 0),
+             6: (G, P_, 0.5), 7: (P_, None, 0), 8: (P_, N, 0.5), 9: (N, None, 0)}
+    att = [sk.solve(pose(f, 10, **keys(f, table)))[0] for f in range(10)]
+
+    def paint(P, N_, tag, A):
+        n = len(P)
+        col = np.zeros((n, 3))
+        glow = np.zeros((n, 3))
+        g = ck.fbm(P, 0.22, 61, 4)
+        streak = 0.5 + 0.5 * np.sin(np.arctan2(P[:, 0], P[:, 2]) * 13 + g * 4)
+        s = np.isin(tag, ["weedbody", "weed"])
+        c = mix(hexc("#1d2d24"), hexc("#3d5a3f"), 0.3 + 0.4 * streak + 0.2 * g)
+        c = mix(c, hexc("#2a231c"), ss(0.6, 0.0, P[:, 1]) * 0.8)  # mud at the foot
+        c = mix(c, hexc("#5f8a4a"), 0.3 * ss(0.55, 0.9, ck.fbm(P, 0.12, 62, 3)))  # pale weed
+        col[s] = c[s]
+        s = np.isin(tag, ["arm", "claw"])
+        c = mix(hexc("#25332a"), hexc("#3a4c3c"), 0.5 + 0.4 * g)
+        tt = A.get("t", np.zeros(n))
+        c = np.where(((tag == "claw") & (tt > 0.6))[:, None], mix(c, hexc("#141814"), 0.7), c)
+        col[s] = c[s]
+        s = np.isin(tag, ["skull", "jaw"])
+        c = mix(hexc("#2f362c"), hexc("#4c5444"), 0.4 + 0.4 * g)
+        c = mix(c, hexc("#070806"), ss(0.0, -0.06, P[:, 1] - 1.97) * (tag == "skull"))  # the mouth's shadow
+        c = mix(c, hexc("#070806"), ss(0.02, -0.02, N_[:, 1]) * (tag == "jaw"))  # the inside of the jaw
+        sock = np.hypot(np.abs(P[:, 0]) - 0.075, (P[:, 1] - 2.08) * 1.2)
+        c = mix(c, hexc("#0a0c09"), ss(0.075, 0.04, sock) * (P[:, 2] > 0.55))  # sunken sockets round the eyes
+        col[s] = c[s]
+        s = tag == "stalk"
+        col[s] = hexc("#2f3d2d")
+        s = tag == "eye"
+        col[s] = hexc("#e8fff0")
+        glow[s] = hexc("#a8ffc8")
+        s = tag == "lure"
+        col[s] = hexc("#fff6c8")
+        glow[s] = hexc("#ffe58a")
+        return col, glow, None
+
+    views = [("idle 0", "idle", 0, (2.8, 2.4, 4.0), (0, 1.4, 0.2)), ("idle 8", "idle", 8, (-2.8, 2.2, 3.8), (0, 1.4, 0.2)),
+             ("the face", "idle", 0, (0.6, 2.2, 2.0), (0, 2.05, 0.5)), ("from behind", "idle", 4, (-2.0, 2.4, -3.6), (0, 1.3, 0)),
+             ("attack 2 (rearing)", "attack", 2, (3.4, 2.4, 3.6), (0, 1.5, 0.4)), ("attack 4 (the lunge)", "attack", 4, (3.4, 2.2, 3.6), (0, 1.3, 0.8)),
+             ("attack 5 (the grab)", "attack", 5, (3.4, 2.2, 3.6), (0, 1.2, 0.8)), ("attack 7 (dragging)", "attack", 7, (3.4, 2.2, 3.6), (0, 1.2, 0.4))]
+    return dict(model=m, scale=1.0, glow=True, ao=0.3, ao_strength=0.7, ground=0.0, bake=("idle", 0),
+                anims={"idle": (idle, True, 2.0, {}, "Breathing and swaying, the lure swinging, the weeds stirring."),
+                       "attack": (att, False, 1.0, {"hit": 5}, "Rears up (1-2), lunges with both arms (3-4), grabs on frame 5 and drags back (6-8).")},
+                paint=paint, views=views, mat=dict(roughness=0.6, specular=0.4, emission_strength=5.0),
+                notes="Its foot is a mass of weed and mud; in the game it rises out of the water. The glow map holds the eyes and the lure.")
+
+
+# ===================================================================== root warden (decision 129)
+
+def root_warden():
+    """A tree that walks: a thick trunk on four root legs, a carved bark face with two glowing knots for eyes, heavy
+    branch arms ending in twig fingers, a crown of branches with clumps of glowing leaves, moss on the shoulders."""
+    sk = ck.Skeleton()
+    sk.add("root", None, (0, 0, 0))
+    sk.add("body", "root", (0, 1.1, 0))
+    sk.add("chest", "body", (0, 1.9, 0))
+    sk.add("head", "chest", (0, 2.55, 0.05))
+    m = ck.Model(sk)
+    ys = np.linspace(0.75, 3.0, 24)
+    prof = np.interp(ys, [0.75, 1.0, 1.6, 2.2, 2.6, 2.9, 3.0], [0.46, 0.56, 0.6, 0.55, 0.45, 0.32, 0.18])
+    path = np.array([(0.0, y, 0.0) for y in ys])
+    V, F, t, a = ck.tube(path, np.stack([prof, prof * 0.85], 1), 18, up=(0, 0, 1), tip=False)
+    yv = V[:, 1]
+    w = ck.chain_weights(yv, [0.9, 1.8, 2.6], ["body", "chest", "head"], 0.18)
+    m.add_weighted(V, F, ["body", "chest", "head"], w, "bark", {"y": yv})
+    # the brow over the face and the moss on the shoulders
+    prims = [ell((0, 2.48, 0.34), (0.36, 0.08, 0.16), "head", k=0.05, blend=0.05, tag="bark"),
+             ell((0.42, 2.22, 0.0), (0.3, 0.14, 0.32), "chest", k=0.08, blend=0.05, tag="moss"),
+             ell((-0.42, 2.25, 0.0), (0.3, 0.14, 0.3), "chest", k=0.08, blend=0.05, tag="moss")]
+    V, F = ck.sdf_mesh(prims, [], (-0.8, 2.0, -0.4), (0.8, 2.65, 0.6), 0.02, 1400)
+    BI, W, tags = ck.prim_weights(prims, [], V, sk)
+    m.add(V, F, (BI, W), tags)
+    for sgn in (1, -1):
+        V, F, t, a = sphere((sgn * 0.17, 2.36, 0.47), 0.07, 6, 8, squash=(1.0, 0.8, 0.6))
+        m.add(V, F, "head", "eye")
+    # four root legs splaying out
+    legs = []
+    for k, (lx, lz) in enumerate(((0.32, 0.3), (-0.32, 0.3), (0.32, -0.3), (-0.32, -0.3))):
+        hip = np.array([lx, 0.95, lz])
+        out = unit(np.array([lx, 0, lz]))
+        knee = hip + out * 0.45 + np.array([0, -0.35, 0])
+        tip = knee + out * 0.45 + np.array([0, -0.6, 0])
+        n0, n1 = f"leg{k}a", f"leg{k}b"
+        sk.add(n0, "body", hip)
+        sk.add(n1, n0, knee)
+        pts = [hip + (knee - hip) * u for u in np.linspace(0, 1, 5)[:-1]] + [knee + (tip - knee) * u for u in np.linspace(0, 1, 6)]
+        rb = list(np.linspace(0, 1, 5)[:-1]) + list(1 + np.linspace(0, 1, 6))
+        rr = [0.24, 0.22, 0.2, 0.19, 0.18, 0.16, 0.13, 0.1, 0.07, 0.02]
+        V, F, t, a = ck.tube(np.array(pts), np.array(rr), 8, tip=True)
+        ring = np.r_[np.repeat(np.array(rb), 8), [0.0, 2.0]]
+        m.add_weighted(V, F, [n0, n1], ck.chain_weights(ring, [0, 1], [n0, n1], 0.1), "rootleg", {"t": ring / 2})
+        legs.append((n0, n1, lx, lz))
+    # branch arms with twig fingers
+    arms = {}
+    for sgn in (1, -1):
+        sd = "l" if sgn > 0 else "r"
+        S = np.array([sgn * 0.55, 2.2, 0.0])
+        E = np.array([sgn * 0.98, 1.68, 0.12])
+        Wr = np.array([sgn * 1.04, 1.08, 0.3])
+        sk.add(f"sh_{sd}", "chest", S)
+        sk.add(f"el_{sd}", f"sh_{sd}", E)
+        sk.add(f"wr_{sd}", f"el_{sd}", Wr)
+        path = [S + (E - S) * u for u in np.linspace(0, 1, 6)[:-1]] + [E + (Wr - E) * u for u in np.linspace(0, 1, 6)]
+        rb = list(np.linspace(0, 1, 6)[:-1]) + list(1 + np.linspace(0, 1, 6))
+        rr = list(np.linspace(0.2, 0.15, 5)) + list(np.linspace(0.15, 0.1, 6))
+        V, F, t, a = ck.tube(np.array(path), np.array(rr), 8, tip=False)
+        ring = np.r_[np.repeat(np.array(rb), 8), [0.0, 2.0]]
+        names = [f"sh_{sd}", f"el_{sd}", f"wr_{sd}"]
+        m.add_weighted(V, F, names, ck.chain_weights(ring, [0, 1, 2], names, 0.1), "branch", {"t": ring / 2})
+        fingers = []
+        for k in range(3):
+            spread = (k - 1) * 0.35
+            base = Wr + np.array([0, -0.05, 0.02])
+            d = unit(np.array([sgn * spread * 0.6, -1.0, 0.3 + 0.2 * abs(k - 1)]))
+            j1 = base + d * 0.28
+            tip = j1 + unit(d + np.array([sgn * spread * 0.4, 0.1, 0.25])) * 0.3
+            sk.add(f"f_{sd}{k}a", f"wr_{sd}", base)
+            sk.add(f"f_{sd}{k}b", f"f_{sd}{k}a", j1)
+            pts = [base + (j1 - base) * u for u in np.linspace(0, 1, 4)[:-1]] + [j1 + (tip - j1) * u for u in np.linspace(0, 1, 4)]
+            rbf = list(np.linspace(0, 0.5, 4)[:-1]) + list(0.5 + 0.5 * np.linspace(0, 1, 4))
+            V, F, t, a = ck.tube(np.array(pts), np.array([0.07, 0.065, 0.06, 0.05, 0.04, 0.025, 0.006]), 6, tip=True)
+            ring = np.r_[np.repeat(np.array(rbf), 6), [0.0, 1.0]]
+            nm = [f"f_{sd}{k}a", f"f_{sd}{k}b"]
+            m.add_weighted(V, F, nm, ck.chain_weights(ring, [0, 0.5], nm, 0.05), "branch", {"t": 1.0 + ring})
+            fingers.append(nm)
+        arms[sd] = (sgn, fingers)
+    # the crown: short branches with clumps of leaves
+    crown = []
+    for k, (cx, cy, cz) in enumerate(((0.35, 3.25, 0.1), (-0.4, 3.2, -0.05), (0.05, 3.45, -0.25), (0.0, 3.3, 0.3), (-0.15, 3.05, -0.4))):
+        base = np.array([cx * 0.4, 2.9, cz * 0.4])
+        tipp = np.array([cx, cy, cz])
+        nm = f"crown{k}"
+        sk.add(nm, "head", base)
+        V, F, t, a = ck.tube(np.array([base + (tipp - base) * u for u in np.linspace(0, 1, 5)]), np.linspace(0.08, 0.03, 5), 6, tip=True)
+        m.add(V, F, nm, "branch")
+        prims = [ell(tipp + np.array([0, 0.08, 0]), (0.32, 0.24, 0.3), nm, k=0.05, blend=0.05, tag="leaves")]
+        lo = tipp - 0.45
+        hi = tipp + 0.45
+        V, F = ck.sdf_mesh(prims, [], lo, hi, 0.03, 260)
+        BI, W, tags = ck.prim_weights(prims, [], V, sk)
+        m.add(V, F, (BI, W), tags)
+        crown.append(nm)
+    m.build()
+
+    def pose(f, period, walk=True, raise_=0.0, slam=0.0, lean=0.0, lift=0.0):
+        w = 2 * math.pi * f / period
+        loc = {"root": M4(np.eye(3), (0, lift + (0.05 * abs(math.sin(w)) if walk else 0.0), 0)),
+               "body": rz((0.07 * math.sin(w)) if walk else 0.0) @ rx(lean * 0.4),
+               "chest": rx(-0.25 * raise_ + 0.3 * slam + lean * 0.3) @ rz((-0.04 * math.sin(w)) if walk else 0.0),
+               "head": rx(0.1 * raise_ - 0.15 * slam) @ rz((0.05 * math.sin(w + 0.6)) if walk else 0.0)}
+        for i, (n0, n1, lx, lz) in enumerate(legs):
+            if walk:
+                group = 0 if (lx > 0) == (lz > 0) else 1
+                ph = w + math.pi * group
+                up = 0.35 * max(0.0, math.sin(ph))
+                loc[n0] = rx(-0.3 * math.cos(ph) * (1 if lz > 0 else -1) * 0.5) @ rz(-up * (1 if lx > 0 else -1) * 0.6)
+                loc[n1] = rz(up * (1 if lx > 0 else -1) * 0.4)
+            else:
+                loc[n0] = rz(0.1 * slam * (1 if lx > 0 else -1))
+                loc[n1] = np.eye(3)
+        for sd, (sgn, fingers) in arms.items():
+            swing = 0.25 * math.sin(w + (0 if sgn > 0 else math.pi)) if walk else 0.0
+            loc[f"sh_{sd}"] = rx(-2.4 * raise_ - 0.9 * slam + swing) @ rz(sgn * (0.35 * raise_ - 0.1 * slam))
+            loc[f"el_{sd}"] = rx(-0.5 * raise_ - 0.2 * slam)
+            loc[f"wr_{sd}"] = rx(-0.3 * raise_ + 0.4 * slam)
+            for k, (fa, fb) in enumerate(fingers):
+                c = 0.2 + 0.4 * slam + (0.08 * math.sin(2 * w + k) if walk else 0.0)
+                loc[fa] = rx(c)
+                loc[fb] = rx(c)
+        for k, nm in enumerate(crown):
+            loc[nm] = rx(0.06 * math.sin(w + k) + 0.2 * slam) @ rz(0.06 * math.cos(w + k * 1.3))
+        return loc
+
+    walk = [sk.solve(pose(f, 16))[0] for f in range(16)]
+    N = dict(raise_=0.0, slam=0.0, lean=0.0, lift=0.0)
+    U = dict(raise_=1.0, slam=0.0, lean=-0.35, lift=0.1)
+    U2 = dict(raise_=1.1, slam=0.0, lean=-0.45, lift=0.15)
+    D = dict(raise_=0.0, slam=1.0, lean=0.5, lift=-0.08)
+    table = {0: (N, None, 0), 1: (N, U, 0.5), 2: (U, None, 0), 3: (U2, None, 0), 4: (U2, D, 0.5), 5: (D, None, 0),
+             6: (D, None, 0), 7: (D, N, 0.4), 8: (D, N, 0.75), 9: (N, None, 0)}
+    att = [sk.solve(pose(f, 10, walk=False, **keys(f, table)))[0] for f in range(10)]
+
+    def paint(P, N_, tag, A):
+        n = len(P)
+        col = np.zeros((n, 3))
+        glow = np.zeros((n, 3))
+        g = ck.fbm(P, 0.25, 71, 4)
+        ang = np.arctan2(P[:, 0], P[:, 2])
+        furrow = 0.5 + 0.5 * np.sin(ang * 11 + g * 3 + P[:, 1] * 0.8)
+        s = np.isin(tag, ["bark", "rootleg", "branch"])
+        c = mix(hexc("#2a221d"), hexc("#5a4a3c"), 0.25 + 0.5 * furrow + 0.15 * g)
+        c = mix(c, hexc("#4f7a62"), 0.45 * ss(0.5, 0.8, ck.fbm(P, 0.14, 72, 3)) * ss(0.2, 0.7, N_[:, 1]))  # moss on top faces
+        # the face: hollows round the eyes and a gash of a mouth on the front of the trunk
+        face = (P[:, 2] > 0.2) & (P[:, 1] > 1.9) & (P[:, 1] < 2.55) & (tag == "bark")
+        mouth = face & (np.abs(P[:, 1] - 2.05 - 0.04 * np.cos(P[:, 0] * 6)) < 0.045) & (np.abs(P[:, 0]) < 0.24)
+        hollow = face & (np.hypot(np.abs(P[:, 0]) - 0.17, (P[:, 1] - 2.36) * 1.3) < 0.14)
+        c = np.where(mouth[:, None], hexc("#0b0806"), c)
+        c = np.where(hollow[:, None], mix(c, hexc("#120d09"), 0.85), c)
+        glow = np.where(mouth[:, None], hexc("#3a2a10") * 0.6, glow)
+        col[s] = c[s]
+        s = tag == "moss"
+        col[s] = mix(hexc("#3c6b52"), hexc("#6aa57e"), 0.4 + 0.5 * g[s])
+        s = tag == "leaves"
+        cl = mix(hexc("#2f6f62"), hexc("#5fb39a"), 0.4 + 0.5 * g[s])
+        bud = ss(0.72, 0.85, ck.fbm(P[s], 0.06, 73, 2))
+        cl = mix(cl, hexc("#c8fff0"), bud)
+        col[s] = cl
+        glow[s] = hexc("#8ff0d8") * bud[:, None]
+        s = tag == "eye"
+        col[s] = hexc("#ffe09a")
+        glow[s] = hexc("#ffc860")
+        return col, glow, None
+
+    views = [("walk 0", "walk", 0, (3.4, 2.8, 4.6), (0, 1.7, 0)), ("walk 4", "walk", 4, (3.4, 2.8, 4.6), (0, 1.7, 0)),
+             ("the face", "walk", 0, (0.8, 2.5, 2.4), (0, 2.3, 0.3)), ("from behind", "walk", 8, (-2.6, 2.8, -4.2), (0, 1.7, 0)),
+             ("attack 2 (arms up)", "attack", 2, (3.8, 2.6, 4.2), (0, 2.0, 0.3)), ("attack 3", "attack", 3, (3.8, 2.6, 4.2), (0, 2.0, 0.3)),
+             ("attack 5 (the slam)", "attack", 5, (3.8, 2.4, 4.2), (0, 1.4, 0.6)), ("attack 7", "attack", 7, (3.8, 2.4, 4.2), (0, 1.6, 0.4))]
+    return dict(model=m, scale=1.0, glow=True, ao=0.35, ao_strength=0.75, ground=0.0, bake=("walk", 0),
+                anims={"walk": (walk, True, 1.5, {}, "A heavy walk on four roots; about 1.2 blocks a loop."),
+                       "attack": (att, False, 1.0, {"hit": 5}, "Raises both branch arms high (1-3) and slams them into the ground on frame 5.")},
+                paint=paint, views=views, mat=dict(roughness=0.85, specular=0.2, emission_strength=4.0),
+                notes="The glow map holds the eyes, the mouth's ember and the buds in the leaves.")
+
+
 SPIRITS = {"lantern_wisp": lantern_wisp, "hollow_stag": hollow_stag, "ink_serpent": ink_serpent, "mask_watcher": mask_watcher,
-           "stone_crab": stone_crab}
+           "stone_crab": stone_crab, "bog_lurker": bog_lurker, "root_warden": root_warden}
 
 
 # ===================================================================== the runner

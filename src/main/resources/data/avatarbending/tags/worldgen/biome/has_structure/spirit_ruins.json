@@ -4,6 +4,14 @@
     {
       "id": "avatarbending:spirit_plains",
       "required": false
+    },
+    {
+      "id": "avatarbending:elder_grove",
+      "required": false
+    },
+    {
+      "id": "avatarbending:petal_drifts",
+      "required": false
     }
   ]
 }

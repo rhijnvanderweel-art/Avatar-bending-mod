@@ -8,6 +8,10 @@
     {
       "id": "avatarbending:spirit_dunes",
       "required": false
+    },
+    {
+      "id": "avatarbending:petal_drifts",
+      "required": false
     }
   ]
 }

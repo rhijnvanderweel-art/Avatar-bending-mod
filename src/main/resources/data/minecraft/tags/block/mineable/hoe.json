@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "avatarbending:pale_moss"
+    "avatarbending:pale_moss",
+    "avatarbending:elder_leaves",
+    "avatarbending:blossom_leaves"
   ]
 }

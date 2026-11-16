@@ -128,6 +128,10 @@ public final class ModEntities {
 	public static final EntityType<com.avatarbending.npc.Spirit> INK_SERPENT = spirit("ink_serpent", com.avatarbending.npc.Spirit.Kind.SERPENT, 1.0f, 1.2f);
 	public static final EntityType<com.avatarbending.npc.Spirit> MASK_WATCHER = spirit("mask_watcher", com.avatarbending.npc.Spirit.Kind.WATCHER, 0.8f, 2.4f);
 	public static final EntityType<com.avatarbending.npc.Spirit> STONE_CRAB = spirit("stone_crab", com.avatarbending.npc.Spirit.Kind.CRAB, 1.6f, 1.1f);
+	// decision 129: the spirits of the Lantern Marsh, the Elder Grove and the Petal Drifts
+	public static final EntityType<com.avatarbending.npc.Spirit> BOG_LURKER = spirit("bog_lurker", com.avatarbending.npc.Spirit.Kind.LURKER, 0.9f, 2.4f);
+	public static final EntityType<com.avatarbending.npc.Spirit> ROOT_WARDEN = spirit("root_warden", com.avatarbending.npc.Spirit.Kind.WARDEN, 1.4f, 3.2f);
+	public static final EntityType<com.avatarbending.npc.Spirit> PETAL_SWARM = spirit("petal_swarm", com.avatarbending.npc.Spirit.Kind.SWARM, 1.2f, 1.2f);
 
 	private static EntityType<com.avatarbending.npc.Spirit> spirit(String id, com.avatarbending.npc.Spirit.Kind kind, float width, float height) {
 		return register(id, FabricEntityType.Builder.<com.avatarbending.npc.Spirit>createMob(
@@ -143,6 +147,9 @@ public final class ModEntities {
 			case SERPENT -> INK_SERPENT;
 			case WATCHER -> MASK_WATCHER;
 			case CRAB -> STONE_CRAB;
+			case LURKER -> BOG_LURKER;
+			case WARDEN -> ROOT_WARDEN;
+			case SWARM -> PETAL_SWARM;
 		};
 	}
 

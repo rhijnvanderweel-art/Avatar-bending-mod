@@ -417,6 +417,9 @@ class Part:
             d["max_slope"] = 6 if self.max_slope is None else self.max_slope
         if self.mode == "natural":
             d["fill"] = self.fill or "minecraft:blackstone"
+        if self.mode == "mound":
+            d["fill"] = self.fill or "minecraft:sand"
+            d["blend"] = 16 if self.blend is None else self.blend
         if self.mode == "sea":
             d["fill"] = self.fill or "minecraft:stone"
         return d
@@ -433,8 +436,8 @@ class Part:
         return {self.layout_xz(t, x, z) for (x, y, z), (s, _n) in t.blocks.items() if s != AIR}
 
 
-MODES = ("building", "ground", "natural", "sea", "seabed")
-RIGID = ("natural", "sea", "seabed")  # placed whole, without shaping the ground around them
+MODES = ("building", "ground", "natural", "sea", "seabed", "mound")
+RIGID = ("natural", "sea", "seabed", "mound")  # placed whole (a mound bends only its skin into the ground round it)
 
 
 def check_layout(name: str, parts: list[Part], templates: dict[str, Template]):
@@ -4341,7 +4344,8 @@ def owl_statue(t: Template, cx: int, y0: int, cz: int, s: float, facing: str):
 
 # ---------------------------------------------------------------------------------------------- Wan Shi Tong's library
 
-WL_S, WL_G, WL_H = 107, 25, 100  # template size (x and z), the ground layer (the main floor), height
+WL_S, WL_G, WL_H = 131, 25, 100  # template size (x and z; decision 129: room round the dunes for them to bend into the
+# land), the ground layer (the main floor), height
 WL_C = WL_S // 2
 WL_HALL = 28  # the hall's half width: the great hall and the library under it span c - 28 .. c + 28
 WL_WALL = 32  # the outer face of the main walls (four thick: 29 to 32)
@@ -4742,16 +4746,23 @@ def wl_template() -> Template:
                     put(dx, WL_L3 + 1, dz, DARK_FENCE)
                 if max(abs(dx), abs(dz)) == R - 3 and (dx + dz) % 6 == 0:
                     put(dx, WL_L3 - 1, dz, LIB_CARVED)  # corbels under its edge
+    # decision 129: lamps in the walls over the gallery's dim stretches (round 20's gallery could not be reached, its
+    # stair was blocked at head height, so the light check never walked it)
+    for u in (-9, 9):
+        for dx, dz in ((-(R + 1), u), (R + 1, u), (u, -(R + 1)), (u, R + 1)):
+            put(dx, WL_L3 + 2, dz, LIB_LAMP)
     # the stairs up to it: along the south wall either side of the doorway, through holes in the gallery
+    # (decision 129: the hole in the gallery opens over the last four steps; over three, a head stepping from the
+    # seventh step to the eighth hit the gallery floor still lying over the seventh)
     for side in (-1, 1):
         for k in range(11):
             for dz in (R - 1, R):
                 put(side * (4 + k), G + 1 + k, dz, stairs("dark_oak", "east" if side > 0 else "west"))
                 for y in range(G + 2 + k, G + 5 + k):
-                    if y != WL_L3 or k >= 8:
+                    if y != WL_L3 or k >= 7:
                         if y <= WL_L3:
                             put(side * (4 + k), y, dz, AIR)
-        for k in (8, 9):
+        for k in (7, 8, 9):
             put(side * (4 + k), WL_L3 + 1, R - 2, DARK_FENCE)
     # the ceiling: dark beams in crosses over the wells, beams across the arms, coffers with lamps, hanging lamps
     for dx in range(-R, R + 1):
@@ -4810,6 +4821,9 @@ def wl_template() -> Template:
             "N": [[(a, -3), (a, -2)] for a in (-1, 0, 1)], "E": [[(2, b), (3, b)] for b in (-1, 0, 1)]}
     corners = {"SW": [(-3, 2), (-2, 2), (-3, 3), (-2, 3)], "NW": [(-3, -3), (-2, -3), (-3, -2), (-2, -2)],
                "NE": [(2, -3), (3, -3), (2, -2), (3, -2)], "SE": [(2, 2), (3, 2), (2, 3), (3, 3)]}
+    # decision 129: a corner that rises has its step only on the row where the flight comes in; the rest is the landing
+    # where it turns (round 20 made all four cells stairs facing one way: up and down half a block twice in a row)
+    entry = {"SW": [(-2, 2), (-2, 3)], "NW": [(-3, -2), (-2, -2)], "NE": [(2, -3), (2, -2)], "SE": [(2, 2), (3, 2)]}
     climb = {"S": "west", "W": "north", "N": "east", "E": "south", "SW": "west", "NW": "north", "NE": "east", "SE": "south"}
     plan = [("S", 0), ("SW", 1), ("W", 3), ("NW", 1), ("N", 3), ("NE", 1), ("E", 3), ("SE", 1), ("S", 3),
             ("SW", 1), ("W", 3), ("NW", 1), ("N", 3), ("NE", 0), ("E", 3), ("SE", 1), ("S", 0)]
@@ -4818,7 +4832,11 @@ def wl_template() -> Template:
         steps = []
         if name in corners:
             h += rise
-            steps.append((corners[name], h, climb[name] if rise else None))
+            if rise:
+                steps.append((entry[name], h, climb[name]))
+                steps.append(([q for q in corners[name] if q not in entry[name]], h, None))
+            else:
+                steps.append((corners[name], h, None))
         elif rise == 0:
             steps.append((sum(rows[name], []), h, None))
         else:
@@ -5212,7 +5230,7 @@ def wl_template() -> Template:
 
     # ---- 10. the forecourt: a paved sunken way through the dunes to the south pavilion's niche, low walls holding the
     # sand back, lamps on posts
-    fz0, fz1 = P + 2, S - 1 - c
+    fz0, fz1 = P + 2, P + 12  # decision 129: it ends well inside the template, the dunes bend into the land beyond it
     for dz in range(P - 2, fz1 + 1):
         for dx in range(-5, 6):
             if dz < fz0 and abs(dx) <= 4:
@@ -5237,7 +5255,9 @@ def wl_template() -> Template:
         owl_statue(t, c + dx, G + 2, c + fz0 + 1, 0.42, "south")
 
     # ---- 11. the dunes: spirit sand heaped against the walls (highest on the windward north-west), rippled, sloping
-    # away to the ground and below it at the edges (only a skin of two: the game fills the sand under it)
+    # away to the ground (only a skin of two). Decision 129: the structure is a mound part, so the game does not place
+    # this skin as it is: it fills or cuts the ground to its height, bending it back to the natural ground over the last
+    # blocks before the template's edge. Beyond the dunes' reach the skin lies flat at the main floor's level.
     taken = set()
     for (x, y, z) in t.blocks:
         if G <= y <= G + 8:  # the building and its open courts (the wells' air included)
@@ -5278,9 +5298,11 @@ def wl_template() -> Template:
             if k < 1:
                 hgt = amp * (1 - k) ** 1.5 + ripple
             else:
-                hgt = -min(5.0, (d - reach) * 0.55)
+                hgt = 0.0
             if abs(dx) <= 10 and dz >= P:  # beside the forecourt: no higher than its walls
                 hgt = min(hgt, 2 + max(0, abs(dx) - 6) * 1.2)
+            if abs(dx) <= 6 and dz > fz1:  # the way out in front of it: level with its floor
+                hgt = 0.0
             top = G + int(round(hgt))
             put(dx, top, dz, SPIRIT_SAND)
             put(dx, top - 1, dz, SPIRIT_SAND)
@@ -5296,6 +5318,25 @@ def wl_template() -> Template:
         "DomeDX": WL_DOME_DOOR[0] - gx, "DomeDY": WL_DOME_DOOR[1] - gy, "DomeDZ": WL_DOME_DOOR[2] - gz,
         "RoomDX": 0 - gx, "RoomDY": WL_DOME + 1 - gy, "RoomDZ": 0 - gz})
     return t
+
+
+def check_stair_headroom(t: Template, name: str, wood: str = "minecraft:dark_oak_stairs"):
+    """Every step of a climbing flight (a stair of `wood` whose next block up the way it faces is a stair or a floor)
+    has three free blocks over it, and the top step two (decision 129: a head stepping up the library's gallery stair
+    hit the floor over the step below; the walking check never looked up)."""
+    bad = []
+    for (x, y, z), (st, _n) in t.blocks.items():
+        if _name(st) != wood or "half=bottom" not in st:
+            continue
+        f = st.split("facing=", 1)[1].split(",", 1)[0].split("]", 1)[0]
+        fx, fz = FACING_VEC[f]
+        nxt = t.get(x + fx, y + 1, z + fz)
+        flight = nxt is not None and nxt != AIR and (_name(nxt).endswith("_stairs") or _is_full(nxt))
+        for e in range(1, 4 if flight else 3):
+            above = t.get(x, y + e, z)
+            if above is not None and above != AIR and _name(above) not in MARKERS and _is_full(above):
+                bad.append(((x, y, z), e, above))
+    assert not bad, f"{name}: steps without headroom (step, blocks up, block): {bad[:6]}"
 
 
 def check_library(t: Template):
@@ -5427,7 +5468,7 @@ def walkable(t: Template, start: tuple[int, int, int]) -> set:
 
 def wan_shi_tongs_library():
     templates = {"library": wl_template()}
-    parts = [Part("library", 0, 0, mode="natural", ground=WL_G, fill=SPIRIT_SAND)]
+    parts = [Part("library", 0, 0, mode="mound", ground=WL_G, fill=SPIRIT_SAND, blend=20)]
     return templates, parts, 12, {"monster": {"bounding_box": "full", "spawns": []}}
 
 
@@ -6052,10 +6093,12 @@ STRUCTURES = {
     "fn_wreck": (fn_wreck, ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
                             "minecraft:cold_ocean", "minecraft:beach", "minecraft:stony_shore"], 80, 30, 7731207),
     # the Spirit Wilds
-    "wan_shi_tongs_library": (wan_shi_tongs_library, ["avatarbending:spirit_plains", "avatarbending:spirit_dunes"], 32, 12, 7731210),
-    "kohs_lair": (kohs_lair, ["avatarbending:spirit_plains"], 44, 14, 7731211),
+    "wan_shi_tongs_library": (wan_shi_tongs_library, ["avatarbending:spirit_plains", "avatarbending:spirit_dunes",
+                                                      "avatarbending:petal_drifts"], 32, 12, 7731210),
+    "kohs_lair": (kohs_lair, ["avatarbending:spirit_plains", "avatarbending:elder_grove"], 44, 14, 7731211),
     "fog_horn_1": (fog_horn("fog_horn_1"), ["avatarbending:fog_of_lost_souls"], 3, 1, 7731212),
-    "spirit_ruin_1": (spirit_ruin(1), ["avatarbending:spirit_plains"], 10, 4, 7731213),
+    "spirit_ruin_1": (spirit_ruin(1), ["avatarbending:spirit_plains", "avatarbending:elder_grove", "avatarbending:petal_drifts"],
+                      10, 4, 7731213),
 }
 # structures that take turns with another structure in its structure set (same biomes and spacing):
 # name: (builder, the other structure, this one's weight, the other's weight)
@@ -6075,6 +6118,9 @@ STEPS = {name: "local_modifications" for name in ("fog_horn_1", "fog_horn_2", "f
                                                     "spirit_ruin_2", "spirit_ruin_3")}
 # structure sets kept away from another set: name: (the other structure, chunks)
 EXCLUSIONS = {"kohs_lair": ("wan_shi_tongs_library", 7)}
+# decision 129: structures whose site is skipped when one of these biomes lies within so many blocks of its middle
+AVOID = {"wan_shi_tongs_library": (["avatarbending:fog_of_lost_souls"], 200),
+         "kohs_lair": (["avatarbending:fog_of_lost_souls"], 170)}
 # structure tags (tags/worldgen/structure/<tag>.json): the destinations of the wreck's treasure maps
 STRUCTURE_TAGS = {
     "fire_temple": ["fire_temple", "fire_temple_roku"],
@@ -6108,12 +6154,15 @@ def build() -> tuple[dict[str, Template], dict[str, dict]]:
         structures[name] = structure_json(name, parts, max_slope, overrides,
                                           biomes=f"#avatarbending:has_structure/{tag}" if tag else None)
         structures[name]["step"] = STEPS.get(name, "surface_structures")
+        if name in AVOID:
+            structures[name]["avoid_biomes"], structures[name]["avoid_radius"] = AVOID[name]
     check_sun_shaft(templates["fire_temple/temple"])
     check_sun_shaft(templates["fire_temple_roku/temple_roku"])
     check_roku(templates["fire_temple_roku/temple_roku"])
     check_wreck(templates["fn_wreck/wreck"])
     check_sanctuary(templates["air_temple/cave"])
     check_library(templates["wan_shi_tongs_library/library"])
+    check_stair_headroom(templates["wan_shi_tongs_library/library"], "the library")
     check_kohs_lair(templates["kohs_lair/lair"])
     templates["spirit_island"] = spirit_island()
     return templates, structures
@@ -6300,8 +6349,7 @@ def spirit_world():
     write_json(DATA / "worldgen/biome/spirit_meadow.json", {
         "attributes": {
             "minecraft:audio/ambient_sounds": {
-                "additions": {"sound": "avatarbending:spirit.chime", "tick_chance": 0.004},
-                "loop": "avatarbending:spirit.ambience",
+                "additions": {"sound": "avatarbending:spirit.chime", "tick_chance": 0.0025},
             },
             "minecraft:gameplay/natural_mob_spawns": {
                 "argument": {"spawn_costs": {}, "spawns_by_category": {k: [] for k in (
@@ -6334,14 +6382,20 @@ WILDS_TOOLS = {
     "pickaxe": ["wild_stone", "wild_stone_bricks", "chiseled_wild_stone", "ashen_stone", "horn_stone", "library_sandstone",
                 "library_bricks", "library_carved", "library_tiles", "library_pillar", "library_gold", "library_lamp",
                 "koh_stone"],
-    "shovel": ["spirit_turf", "spirit_loam", "soul_ash", "spirit_sand"],
-    "axe": ["library_dark_wood", "library_bookshelf", "koh_bark", "koh_roots"],
-    "hoe": ["pale_moss"],
+    "shovel": ["spirit_turf", "spirit_loam", "soul_ash", "spirit_sand", "spirit_mud", "blossom_turf"],
+    "axe": ["library_dark_wood", "library_bookshelf", "koh_bark", "koh_roots", "elder_log"],
+    "hoe": ["pale_moss", "elder_leaves", "blossom_leaves"],
 }
-WILDS_PLANTS = ("spirit_lily", "ghost_grass", "wisp_cap", "soul_reed")
-WILDS_PILLARS = ("horn_stone", "library_pillar", "koh_bark")  # textures <name>_top and <name>_side
-WILDS = [n for names in WILDS_TOOLS.values() for n in names] + list(WILDS_PLANTS)
-TURNED = {"spirit_turf", "spirit_loam", "ashen_stone", "soul_ash", "koh_stone", "koh_roots", "pale_moss"}
+# decision 129: the Lantern Marsh, the Elder Grove and the Petal Drifts added the last two plants, the lotus (flat on
+# the water, not a cross) and the blocks above
+WILDS_PLANTS = ("spirit_lily", "ghost_grass", "wisp_cap", "soul_reed", "elder_vine", "lantern_reed")
+WILDS_FLAT = ("moon_lotus",)
+WILDS_PILLARS = ("horn_stone", "library_pillar", "koh_bark", "elder_log")  # textures <name>_top and <name>_side
+WILDS = [n for names in WILDS_TOOLS.values() for n in names] + list(WILDS_PLANTS) + list(WILDS_FLAT)
+TURNED = {"spirit_turf", "spirit_loam", "ashen_stone", "soul_ash", "koh_stone", "koh_roots", "pale_moss", "spirit_mud", "blossom_turf"}
+# the wilds' own ground (and its plants): what a structure's mound may cut, what a tree's roots may run into
+NATURAL_GROUND = ["spirit_turf", "spirit_loam", "wild_stone", "ashen_stone", "soul_ash", "spirit_sand", "pale_moss", "spirit_mud",
+                  "blossom_turf", "spirit_lily", "ghost_grass", "wisp_cap", "soul_reed", "lantern_reed", "moon_lotus"]
 HALF_TURNED = {"wild_stone", "spirit_sand"}
 
 
@@ -6390,7 +6444,15 @@ BLOCKS = {
     **{name: _cube_all(name) for name in (
         "spirit_loam", "wild_stone", "wild_stone_bricks", "chiseled_wild_stone", "ashen_stone", "soul_ash", "spirit_sand",
         "library_bricks", "library_tiles", "library_gold", "library_dark_wood", "library_lamp", "koh_stone", "koh_roots",
-        "pale_moss")},
+        "pale_moss", "spirit_mud", "elder_leaves", "blossom_leaves")},
+    "blossom_turf": {"parent": "minecraft:block/cube_bottom_top", "textures": {
+        "top": "avatarbending:block/blossom_turf_top", "side": "avatarbending:block/blossom_turf_side",
+        "bottom": "avatarbending:block/spirit_loam"}},
+    # a pad lying flat on the water, seen from both sides
+    "moon_lotus": {"ambientocclusion": False, "textures": {"particle": "avatarbending:block/moon_lotus",
+                                                            "pad": "avatarbending:block/moon_lotus"},
+                   "elements": [{"from": [0, 0.25, 0], "to": [16, 0.25, 16], "faces": {
+                       "down": {"uv": [16, 16, 0, 0], "texture": "#pad"}, "up": {"uv": [16, 0, 0, 16], "texture": "#pad"}}}]},
     "library_sandstone": _column("library_sandstone", "library_sandstone_top"),
     "library_carved": _column("library_carved", "library_sandstone_top"),
     "library_bookshelf": _column("library_bookshelf", "library_dark_wood"),
@@ -6431,7 +6493,7 @@ def block_assets():
         write_json(ASSETS / f"models/block/{name}.json", model)
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:block/{name}"}})
     # the plants are flat pictures in the hand
-    for name in ("spirit_bloom", "spirit_vine") + WILDS_PLANTS:
+    for name in ("spirit_bloom", "spirit_vine") + WILDS_PLANTS + WILDS_FLAT:
         write_json(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"avatarbending:block/{name}"}})
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:item/{name}"}})
     # the spirit wood (and the spirit wilds' pillars, decision 128) stands any way round, like a log
@@ -6455,10 +6517,10 @@ MOTION_BLOCKING = [
     "spirit_bricks", "sun_lens", "hamas_chest", "sanctuary_stone", "sanctuary_bricks", "sanctuary_tiles", "sanctuary_pillar",
     "statue", "statue_barrier", "statue_pedestal", "sanctuary_door", "door_barrier", "moon_ice", "oasis_seal", "moon_dial",
     "library_chest", "library_seal",
-] + [n for n in WILDS if n not in WILDS_PLANTS]
+] + [n for n in WILDS if n not in WILDS_PLANTS and n not in WILDS_FLAT]
 
 
-LEAVES = {"spirit_leaves"}
+LEAVES = {"spirit_leaves", "elder_leaves", "blossom_leaves"}
 
 
 def motion_blocking_tag():
@@ -6473,6 +6535,8 @@ def motion_blocking_tag():
     write_json(tags / "blocks_motion_in_heightmap.json", {"replace": False, "values": solid})
     write_json(tags / "blocks_motion_no_leaves.json", {"replace": False, "values": no_leaves})
     write_json(tags / "blocks_motion_in_heightmap_no_leaves.json", {"replace": False, "values": no_leaves})
+    # decision 129: the wilds' ground, for the library's mound and the grown trees' roots
+    write_json(DATA / "tags/block/natural_ground.json", {"replace": False, "values": [f"avatarbending:{n}" for n in NATURAL_GROUND]})
 
 
 def wilds_drops_and_tools():

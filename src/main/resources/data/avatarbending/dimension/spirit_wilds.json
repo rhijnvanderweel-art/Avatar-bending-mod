@@ -17,34 +17,7 @@
               1.0
             ],
             "continentalness": [
-              -1.0,
-              1.0
-            ],
-            "erosion": [
-              -1.0,
-              1.0
-            ],
-            "weirdness": [
-              -0.13,
-              0.13
-            ],
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "avatarbending:spirit_plains",
-          "parameters": {
-            "temperature": [
-              -1.0,
-              0.35
-            ],
-            "humidity": [
-              -1.0,
-              1.0
-            ],
-            "continentalness": [
-              -1.0,
+              0.5,
               1.0
             ],
             "erosion": [
@@ -53,33 +26,6 @@
             ],
             "weirdness": [
               -1.0,
-              -0.13
-            ],
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "avatarbending:spirit_plains",
-          "parameters": {
-            "temperature": [
-              -1.0,
-              0.35
-            ],
-            "humidity": [
-              -1.0,
-              1.0
-            ],
-            "continentalness": [
-              -1.0,
-              1.0
-            ],
-            "erosion": [
-              -1.0,
-              1.0
-            ],
-            "weirdness": [
-              0.13,
               1.0
             ],
             "depth": 0.0,
@@ -99,7 +45,7 @@
             ],
             "continentalness": [
               -1.0,
-              1.0
+              0.5
             ],
             "erosion": [
               -1.0,
@@ -107,18 +53,18 @@
             ],
             "weirdness": [
               -1.0,
-              -0.13
+              1.0
             ],
             "depth": 0.0,
             "offset": 0.0
           }
         },
         {
-          "biome": "avatarbending:spirit_dunes",
+          "biome": "avatarbending:lantern_marsh",
           "parameters": {
             "temperature": [
-              0.35,
-              1.0
+              -1.0,
+              0.35
             ],
             "humidity": [
               -1.0,
@@ -126,14 +72,95 @@
             ],
             "continentalness": [
               -1.0,
-              1.0
+              0.5
             ],
             "erosion": [
               -1.0,
+              -0.3
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:spirit_plains",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              0.35
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              0.5
+            ],
+            "erosion": [
+              -0.3,
+              0.25
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:elder_grove",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              0.35
+            ],
+            "humidity": [
+              -1.0,
+              0.05
+            ],
+            "continentalness": [
+              -1.0,
+              0.5
+            ],
+            "erosion": [
+              0.25,
               1.0
             ],
             "weirdness": [
-              0.13,
+              -1.0,
+              1.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:petal_drifts",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              0.35
+            ],
+            "humidity": [
+              0.05,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              0.5
+            ],
+            "erosion": [
+              0.25,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
               1.0
             ],
             "depth": 0.0,

@@ -93,7 +93,9 @@ public final class ModItems {
 		// decision 128: the spirit wilds' blocks are ordinary survival blocks, so unlike the sacred ones they are in the tabs
 		addToTab("natural_blocks", blockItems(ModBlocks.SPIRIT_TURF, ModBlocks.SPIRIT_LOAM, ModBlocks.WILD_STONE, ModBlocks.ASHEN_STONE,
 				ModBlocks.SOUL_ASH, ModBlocks.HORN_STONE, ModBlocks.SPIRIT_SAND, ModBlocks.KOH_STONE, ModBlocks.KOH_BARK, ModBlocks.KOH_ROOTS,
-				ModBlocks.PALE_MOSS, ModBlocks.SPIRIT_LILY, ModBlocks.GHOST_GRASS, ModBlocks.WISP_CAP, ModBlocks.SOUL_REED));
+				ModBlocks.PALE_MOSS, ModBlocks.SPIRIT_LILY, ModBlocks.GHOST_GRASS, ModBlocks.WISP_CAP, ModBlocks.SOUL_REED,
+				ModBlocks.SPIRIT_MUD, ModBlocks.BLOSSOM_TURF, ModBlocks.ELDER_LOG, ModBlocks.ELDER_LEAVES, ModBlocks.BLOSSOM_LEAVES,
+				ModBlocks.ELDER_VINE, ModBlocks.LANTERN_REED, ModBlocks.MOON_LOTUS));
 		addToTab("building_blocks", blockItems(ModBlocks.WILD_STONE_BRICKS, ModBlocks.CHISELED_WILD_STONE, ModBlocks.LIBRARY_SANDSTONE,
 				ModBlocks.LIBRARY_BRICKS, ModBlocks.LIBRARY_CARVED, ModBlocks.LIBRARY_TILES, ModBlocks.LIBRARY_PILLAR, ModBlocks.LIBRARY_GOLD,
 				ModBlocks.LIBRARY_DARK_WOOD));

@@ -1,0 +1,72 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "avatarbending:spirit.grove",
+        "tick_chance": 0.003
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:glow"
+          },
+          "probability": 0.004
+        },
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.003
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#6f9c9a",
+    "minecraft:visual/sky_color": "#4a5f86"
+  },
+  "carvers": [],
+  "downfall": 0.7,
+  "effects": {
+    "water_color": "#5fb6d6",
+    "grass_color": "#5fc4a8",
+    "foliage_color": "#6fd0c0"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "avatarbending:spirit_wilds_elder_trees",
+      "avatarbending:spirit_wilds_ghost_grass",
+      "avatarbending:spirit_wilds_wisp_caps_dense",
+      "avatarbending:spirit_wilds_lilies"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

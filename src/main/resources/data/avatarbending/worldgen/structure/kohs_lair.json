@@ -15,5 +15,9 @@
       "ground": 30,
       "fill": "avatarbending:koh_stone"
     }
-  ]
+  ],
+  "avoid_biomes": [
+    "avatarbending:fog_of_lost_souls"
+  ],
+  "avoid_radius": 170
 }

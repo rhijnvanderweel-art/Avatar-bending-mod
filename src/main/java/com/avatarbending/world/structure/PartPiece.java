@@ -4,10 +4,12 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
+import com.avatarbending.AvatarBending;
 import com.avatarbending.mixin.StructureTemplateAccess;
 
 /**
@@ -43,6 +46,9 @@ import com.avatarbending.mixin.StructureTemplateAccess;
  * <li>Ground: every column of the template moves to the ground of that column ({@link GroundProcessor}).</li>
  * <li>Natural: the template goes in rigidly; under its lowest block of each column the gap down to the ground is
  * filled with the part's fill block.</li>
+ * <li>Mound (decision 129): like natural, but the columns of nothing but the fill block (the dunes round Wan Shi Tong's
+ * library) shape the ground instead: up to their height deep inside, bent back to the natural ground towards the
+ * template's edge.</li>
  * </ul>
  */
 public class PartPiece extends TemplateStructurePiece {
@@ -100,7 +106,7 @@ public class PartPiece extends TemplateStructurePiece {
 		return switch (mode) {
 			case BUILDING -> box.inflatedBy(blend, blend, blend);
 			case GROUND -> box.inflatedBy(0, 24, 0);
-			case NATURAL -> new BoundingBox(box.minX(), box.minY() - 24, box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+			case NATURAL, MOUND -> new BoundingBox(box.minX(), box.minY() - 24, box.minZ(), box.maxX(), box.maxY(), box.maxZ());
 			case SEA -> new BoundingBox(box.minX(), box.minY() - SEA_FILL, box.minZ(), box.maxX(), box.maxY(), box.maxZ());
 			case SEABED -> box;
 		};
@@ -134,6 +140,13 @@ public class PartPiece extends TemplateStructurePiece {
 			case NATURAL, SEA -> {
 				this.template.placeInWorld(level, this.templatePosition, referencePos, this.placeSettings, random, 2);
 				fillUnder(level, chunkBB);
+			}
+			case MOUND -> {
+				// the natural ground is read before the template goes in (its skin would hide it)
+				Mound m = measureMound(level, chunkBB);
+				this.template.placeInWorld(level, this.templatePosition, referencePos, this.placeSettings, random, 2);
+				fillUnder(level, chunkBB);
+				shapeMound(level, m);
 			}
 			case SEABED -> this.template.placeInWorld(level, this.templatePosition, referencePos, this.placeSettings, random, 2);
 			case GROUND -> {
@@ -284,9 +297,12 @@ public class PartPiece extends TemplateStructurePiece {
 		return level instanceof ServerLevel ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.OCEAN_FLOOR_WG;
 	}
 
+	/** The spirit wilds' ground and plants (decision 129; the tag is written by tools/gen_structures.py). */
+	private static final TagKey<Block> WILDS_GROUND = TagKey.create(Registries.BLOCK, AvatarBending.id("natural_ground"));
+
 	/** Natural terrain the shaping may cut or copy: soil, stone, sand, terracotta, gravel, snow, plants, trees. */
 	static boolean isNaturalGround(BlockState s) {
-		return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
+		return s.is(WILDS_GROUND) || s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
 				|| s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW) || s.is(Blocks.POWDER_SNOW)
 				|| s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(Blocks.CALCITE) || s.is(Blocks.SMOOTH_BASALT)
 				|| s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || (s.canBeReplaced() && s.getFluidState().isEmpty() && !s.isAir());
@@ -303,7 +319,7 @@ public class PartPiece extends TemplateStructurePiece {
 			for (int z = z0; z <= z1; z++) {
 				int[] l = local(x, z);
 				int lowest = f.lowest(l[0], l[1]);
-				if (lowest < 0) continue;
+				if (lowest < 0 || (mode == Part.Mode.MOUND && skin().top(l[0], l[1]) >= 0)) continue;
 				int depth = mode == Part.Mode.SEA ? SEA_FILL : 32;
 				for (int y = templatePosition.getY() + lowest - 1, n = 0; n < depth && y > level.getMinY(); y--, n++) {
 					pos.set(x, y, z);
@@ -311,6 +327,119 @@ public class PartPiece extends TemplateStructurePiece {
 					if (!here.isAir() && !here.canBeReplaced() && here.getFluidState().isEmpty()) break;
 					level.setBlock(pos, fill, 2);
 				}
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------ mound: the skin bent into the land (decision 129)
+
+	/** Per template column: the top layer of its skin (a column of nothing but the fill block), or -1. */
+	private record Skin(int sizeX, int sizeZ, int[] top) {
+		int top(int lx, int lz) {
+			if (lx < 0 || lz < 0 || lx >= sizeX || lz >= sizeZ) return -1;
+			return top[lx * sizeZ + lz];
+		}
+	}
+
+	private record SkinKey(StructureTemplate template, Block fill) {
+	}
+
+	private static final Map<SkinKey, Skin> SKINS = new java.util.HashMap<>();
+
+	private Skin skin() {
+		SkinKey key = new SkinKey(template, fill.getBlock());
+		synchronized (SKINS) {
+			return SKINS.computeIfAbsent(key, k -> computeSkin(k.template(), k.fill()));
+		}
+	}
+
+	private static Skin computeSkin(StructureTemplate template, Block fill) {
+		int sx = template.getSize().getX(), sz = template.getSize().getZ();
+		int[] top = new int[sx * sz];
+		boolean[] other = new boolean[sx * sz];
+		java.util.Arrays.fill(top, -1);
+		List<StructureTemplate.Palette> palettes = ((StructureTemplateAccess) template).avatarbending$palettes();
+		if (!palettes.isEmpty()) {
+			for (StructureTemplate.StructureBlockInfo info : palettes.getFirst().blocks()) {
+				BlockPos p = info.pos();
+				if (p.getX() < 0 || p.getZ() < 0 || p.getX() >= sx || p.getZ() >= sz) continue;
+				if (info.state().is(Blocks.STRUCTURE_VOID)) continue;
+				int k = p.getX() * sz + p.getZ();
+				if (info.state().is(fill)) {
+					top[k] = Math.max(top[k], p.getY());
+				} else {
+					other[k] = true;  // air included: a column the building opens is not skin
+				}
+			}
+		}
+		for (int k = 0; k < top.length; k++) {
+			if (other[k]) top[k] = -1;
+		}
+		return new Skin(sx, sz, top);
+	}
+
+	/** The natural ground of this chunk's skin columns before the template goes in: its top and its surface block. */
+	private record Mound(int x0, int z0, int x1, int z1, int[] top, BlockState[] surface) {
+	}
+
+	private Mound measureMound(WorldGenLevel level, BoundingBox chunkBB) {
+		int x0 = Math.max(chunkBB.minX(), boundingBox.minX()), x1 = Math.min(chunkBB.maxX(), boundingBox.maxX());
+		int z0 = Math.max(chunkBB.minZ(), boundingBox.minZ()), z1 = Math.min(chunkBB.maxZ(), boundingBox.maxZ());
+		int w = Math.max(0, x1 - x0 + 1), d = Math.max(0, z1 - z0 + 1);
+		int[] top = new int[w * d];
+		BlockState[] surface = new BlockState[w * d];
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		Skin skin = skin();
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				int[] l = local(x, z);
+				int k = (x - x0) * d + (z - z0);
+				if (skin.top(l[0], l[1]) < 0) {
+					top[k] = Integer.MIN_VALUE;
+					continue;
+				}
+				int y = level.getHeight(floor(level), x, z) - 1;
+				top[k] = y;
+				surface[k] = level.getBlockState(pos.set(x, y, z));
+			}
+		}
+		return new Mound(x0, z0, x1, z1, top, surface);
+	}
+
+	/**
+	 * Each skin column becomes ground up to a height between the skin's (deep inside the template) and the natural
+	 * ground's (at the template's edge), smoothly over {@code blend} blocks: filled with the fill block, or natural ground
+	 * cut away; the top is the fill block where the mound has the upper hand, the natural surface block towards the edge.
+	 */
+	private void shapeMound(WorldGenLevel level, Mound m) {
+		Skin skin = skin();
+		int d = m.z1() - m.z0() + 1;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int x = m.x0(); x <= m.x1(); x++) {
+			for (int z = m.z0(); z <= m.z1(); z++) {
+				int k = (x - m.x0()) * d + (z - m.z0());
+				int nat = m.top()[k];
+				if (nat == Integer.MIN_VALUE) continue;
+				int[] l = local(x, z);
+				int skinTop = templatePosition.getY() + skin.top(l[0], l[1]);
+				float edge = Math.min(Math.min(l[0], l[1]), Math.min(skin.sizeX() - 1 - l[0], skin.sizeZ() - 1 - l[1]));
+				float s = Math.clamp(edge / Math.max(1f, blend), 0f, 1f);
+				float w = s * s * (3f - 2f * s);
+				int target = Math.round(nat + (skinTop - nat) * w);
+				BlockState natural = m.surface()[k];
+				if (natural == null || !isNaturalGround(natural) || natural.is(BlockTags.LEAVES) || natural.is(BlockTags.LOGS)) natural = fill;
+				// the skin went in where the template has it: take away what lies above the new ground
+				for (int y = Math.max(skinTop, nat + 1); y > target; y--) {
+					pos.set(x, y, z);
+					BlockState here = level.getBlockState(pos);
+					if (here.is(fill.getBlock()) || isNaturalGround(here)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+				}
+				for (int y = nat + 1; y < target; y++) level.setBlock(pos.set(x, y, z), fill, 2);
+				level.setBlock(pos.set(x, target, z), w > 0.45f ? fill : natural, 2);
+				// a plant left standing on cut ground or buried by the fill would float or show through: clear it
+				pos.set(x, target + 1, z);
+				BlockState above = level.getBlockState(pos);
+				if (!above.isAir() && above.canBeReplaced() && above.getFluidState().isEmpty()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
 			}
 		}
 	}

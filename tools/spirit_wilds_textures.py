@@ -997,6 +997,187 @@ def soul_reed() -> Image.Image:
 
 # =============================================================================================== write
 
+
+# =============================================================================================== decision 129: the new lands
+
+MUD = ["#1c2a2c", "#243638", "#2d4346", "#375253", "#436262", "#557575"]
+BLOSSOM = ["#7a4a74", "#965c8c", "#b273a6", "#cc8fbe", "#e2acd4", "#f2cbe6", "#fde6f4"]
+ELDER_BARK = ["#1f3236", "#2a4147", "#365157", "#436167", "#527379", "#66888c"]
+ELDER_LEAF = ["#1d4f4e", "#256260", "#2f7671", "#3b8b82", "#4ba094", "#62b6a6", "#86ccbc"]
+GLOW = ("#d6fff6", "#8ff0e0")
+
+
+def spirit_mud() -> Image.Image:
+    """Wet dark teal mud of the Lantern Marsh: soft swells, darker hollows where water stands, a few glossy glints."""
+    smooth = noise(1501, 1.8)
+    v = 0.35 * emboss(smooth * 2.0) + 0.7 * smooth + 0.15 * noise(1502, 0.9)
+    idx = levels(v, [10, 22, 30, 22, 11, 5])
+    wet = noise(1503, 2.2)
+    idx[wet < np.quantile(wet, 0.14)] = 0  # standing water in the hollows
+    img = paint(idx, MUD)
+    for x, y in ((4, 3), (11, 8), (6, 13), (14, 1)):
+        put(img, x, y, "#7ea6a2")  # glints on the wet surface
+    return img
+
+
+def _blossom_top(seed: int) -> Image.Image:
+    """The turf's moss, but gone pink: soft clumps of blossom moss with fallen petals and a few teal shoots."""
+    idx, _lav = _turf(seed)
+    img = paint(idx, BLOSSOM)
+    rnd = np.random.default_rng(seed + 9)
+    for _ in range(7):  # fallen petals: two pixels, a pale one lit from the top left
+        x, y = int(rnd.integers(0, N - 1)), int(rnd.integers(0, N))
+        put(img, x, y, BLOSSOM[6])
+        put(img, x + 1, y, BLOSSOM[4])
+    for x, y in ((2, 9), (9, 3), (13, 11)):
+        put(img, x, y, TURF_TEAL[4])
+        put(img, x, y + 1, TURF_TEAL[2])
+    return img
+
+
+def blossom_turf_top() -> Image.Image:
+    """Blossom turf, top: pink-lavender moss with fallen petals and a few teal shoots."""
+    return _blossom_top(1510)
+
+
+def blossom_turf_side() -> Image.Image:
+    """Loam under a lip of blossom moss hanging down in uneven drips."""
+    img = spirit_loam()
+    top = _blossom_top(1511)
+    depth = [3, 3, 4, 5, 4, 3, 2, 3, 4, 6, 5, 3, 3, 4, 3, 2]
+    for x in range(N):
+        d = depth[x]
+        for y in range(d):
+            img.putpixel((x, y), top.getpixel((x, y)))
+        put(img, x, d - 1, BLOSSOM[1])
+        put(img, x, d, LOAM[0] if x % 3 else LOAM[1])
+        put(img, x, 0, BLOSSOM[5])
+    return img
+
+
+def elder_log_side() -> Image.Image:
+    """Elder bark: deep vertical furrows in teal-grey bark, faint glowing lines in the deepest cracks."""
+    yy, xx = np.mgrid[0:N, 0:N]
+    wave = np.sin((xx + 1.3 * np.sin(yy * 2 * math.pi / N * 2 + 0.7)) * 2 * math.pi / 5.33)
+    v = 0.7 * wave + 0.35 * noise(1520, (2.2, 0.6)) + 0.15 * noise(1521, 1.0)
+    idx = levels(v, [8, 18, 28, 26, 14, 6])
+    img = paint(idx, ELDER_BARK)
+    crack = wave < -0.92
+    for y in range(N):
+        for x in range(N):
+            if crack[y, x] and (x * 7 + y * 3) % 11 == 0:
+                put(img, x, y, "#5fd6c6")  # the wood's glow showing through
+    return img
+
+
+def elder_log_top() -> Image.Image:
+    """Elder wood, cut end: pale rings round a glowing core, the furrowed bark round the edge."""
+    yy, xx = np.mgrid[0:N, 0:N]
+    r = np.hypot(xx - 7.5, yy - 7.5) + 0.6 * noise(1522, 1.2)
+    img = Image.new("RGBA", (N, N))
+    ring = ["#7fa7a2", "#93bbb4", "#a8cec6", "#93bbb4"]
+    for y in range(N):
+        for x in range(N):
+            if r[y, x] > 7.2:
+                c = ELDER_BARK[1 + (x + y) % 3]
+            elif r[y, x] < 1.6:
+                c = GLOW[1] if r[y, x] > 0.8 else GLOW[0]
+            else:
+                c = ring[int(r[y, x] * 1.3) % 4]
+            put(img, x, y, c)
+    return img
+
+
+def _leaves(seed: int, ramp: list[str], specks, holes: float) -> Image.Image:
+    """Leaves in small clumps lit from the top left, with holes to see through (cut out) and bright specks."""
+    cid, f1, f2 = cells(seed, 18, gap=1.6)
+    clump = np.clip(f2 - f1, 0, 1.5)
+    v = 0.6 * emboss(clump) + 0.4 * clump + 0.3 * noise(seed + 1, 0.8)
+    idx = levels(v, [6, 12, 20, 24, 20, 12, 6])
+    img = paint(idx, ramp)
+    gap = (f2 - f1) < holes
+    a = np.array(img)
+    a[gap, 3] = 0
+    img = Image.fromarray(a, "RGBA")
+    rnd = np.random.default_rng(seed + 2)
+    for _ in range(5):
+        x, y = int(rnd.integers(0, N)), int(rnd.integers(0, N))
+        if not gap[y, x]:
+            put(img, x, y, specks[int(rnd.integers(0, len(specks)))])
+    return img
+
+
+def elder_leaves() -> Image.Image:
+    """Elder leaves: dense teal clumps with gaps, specked with glowing cyan buds."""
+    return _leaves(1530, ELDER_LEAF, GLOW, 0.22)
+
+
+def blossom_leaves() -> Image.Image:
+    """Blossom leaves: pink and lavender flowers crowded together, a few pale centres."""
+    return _leaves(1540, BLOSSOM, ("#fff4fb", "#ffe0f0", "#a8decf"), 0.2)
+
+
+def elder_vine() -> Image.Image:
+    """Three strands of vine hanging down, with glowing cyan beads along them (cross plant)."""
+    img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    for x0, ph, bead in ((3, 0.0, 4), (8, 1.7, 9), (12, 3.1, 2)):
+        for y in range(N):
+            x = int(round(x0 + 0.8 * math.sin(y * 0.55 + ph)))
+            put(img, x, y, ELDER_LEAF[2] if y % 3 else ELDER_LEAF[4])
+            if y % 4 == 1:
+                put(img, x + 1, y, ELDER_LEAF[1])  # a small leaf
+        for y in (bead, bead + 6):
+            if y < N:
+                x = int(round(x0 + 0.8 * math.sin(y * 0.55 + ph)))
+                put(img, x, y, GLOW[0])
+                put(img, x - 1, y, GLOW[1])
+    return img
+
+
+def lantern_reed() -> Image.Image:
+    """Slim reeds, the tallest carrying a glowing bulb like a paper lantern, warm gold at its heart (cross plant)."""
+    return sprite([
+        "......lLl.......",
+        ".....lYYYl......",
+        ".....LYWYL......",
+        ".....lYYYl......",
+        "......lLl.......",
+        ".......s........",
+        "..r....s....r...",
+        "..r....s...r....",
+        "...r...s...r....",
+        "...r..ss..r.....",
+        "...r..s...r..r..",
+        "....r.s..r..r...",
+        "....r.s..r..r...",
+        "....rss.r..r....",
+        ".....sR.r.r.....",
+        ".....RsRRr......",
+    ], {"W": "#fffbe0", "Y": "#ffd77a", "L": "#e8a64a", "l": "#9fe8dc", "s": "#4f9a86", "r": "#3f7d6d", "R": "#2d5e52"})
+
+
+def moon_lotus() -> Image.Image:
+    """A round pad with a notch, seen from above, and a pale glowing flower in its middle."""
+    img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    for y in range(N):
+        for x in range(N):
+            dx, dy = x - 7.5, y - 7.5
+            r = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx)
+            if r > 7.4 or (abs(ang - 0.9) < 0.22 and r > 1.5):
+                continue  # outside the pad, or its notch
+            vein = abs(math.sin(ang * 6)) < 0.18
+            c = ["#2f6d5d", "#3c8270", "#4c9682", "#5ea993"][min(3, int(r / 2.2))] if not vein else "#6fbea4"
+            put(img, x, y, c)
+    flower = {(7, 7): "#ffffff", (8, 7): "#f2f8ff", (7, 8): "#f2f8ff", (8, 8): "#e0f0ff",
+              (6, 7): "#cfe4ff", (9, 8): "#cfe4ff", (7, 6): "#cfe4ff", (8, 9): "#cfe4ff",
+              (6, 6): "#a8c8f8", (9, 6): "#a8c8f8", (6, 9): "#a8c8f8", (9, 9): "#a8c8f8",
+              (5, 7): "#8fb0ec", (10, 8): "#8fb0ec", (7, 5): "#8fb0ec", (8, 10): "#8fb0ec"}
+    for (x, y), c in flower.items():
+        put(img, x, y, c)
+    return img
+
+
 BLOCK_TEXTURES = {
     "spirit_turf_top": (spirit_turf_top, "spirit turf, top: teal and lavender moss with glowing specks"),
     "spirit_turf_side": (spirit_turf_side, "spirit turf, side: loam under a lip of moss"),
@@ -1030,6 +1211,17 @@ BLOCK_TEXTURES = {
     "ghost_grass": (ghost_grass, "ghost grass, tall pale grass (cross plant)"),
     "wisp_cap": (wisp_cap, "wisp cap, glowing mushrooms (cross plant)"),
     "soul_reed": (soul_reed, "soul reed, dead grey reeds of the fog valley (cross plant)"),
+    # decision 129: the Lantern Marsh, the Elder Grove and the Petal Drifts
+    "spirit_mud": (spirit_mud, "spirit mud, wet dark teal mud of the Lantern Marsh"),
+    "blossom_turf_top": (blossom_turf_top, "blossom turf, top: pink moss with fallen petals"),
+    "blossom_turf_side": (blossom_turf_side, "blossom turf, side: loam under a lip of blossom moss"),
+    "elder_log_side": (elder_log_side, "elder wood, side: furrowed teal bark with glowing cracks"),
+    "elder_log_top": (elder_log_top, "elder wood, cut end: pale rings round a glowing core"),
+    "elder_leaves": (elder_leaves, "elder leaves: teal clumps with glowing buds (cut out)"),
+    "blossom_leaves": (blossom_leaves, "blossom leaves: pink and lavender flowers (cut out)"),
+    "elder_vine": (elder_vine, "elder vine: hanging strands with glowing beads (cross plant)"),
+    "lantern_reed": (lantern_reed, "lantern reed: reeds with a glowing lantern bulb (cross plant)"),
+    "moon_lotus": (moon_lotus, "moon lotus: a pad with a pale glowing flower, seen from above"),
 }
 
 

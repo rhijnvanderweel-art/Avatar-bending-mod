@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "spirit.v_swarm",
+      "volume": 0.9,
+      "pitch": 1.2,
+      "pitch_jitter": 0.08,
+      "delay": 0
+    }
+  ]
+}

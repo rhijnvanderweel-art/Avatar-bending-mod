@@ -3,9 +3,8 @@
     "minecraft:audio/ambient_sounds": {
       "additions": {
         "sound": "avatarbending:spirit.chime",
-        "tick_chance": 0.003
-      },
-      "loop": "avatarbending:spirit.ambience"
+        "tick_chance": 0.0012
+      }
     },
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
@@ -65,7 +64,8 @@
     [
       "avatarbending:spirit_wilds_ghost_grass",
       "avatarbending:spirit_wilds_lilies",
-      "avatarbending:spirit_wilds_wisp_caps"
+      "avatarbending:spirit_wilds_wisp_caps",
+      "avatarbending:spirit_wilds_lone_elder"
     ],
     []
   ],

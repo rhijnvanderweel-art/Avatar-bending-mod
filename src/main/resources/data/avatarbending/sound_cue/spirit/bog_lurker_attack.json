@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "water.v_splash",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "spirit.v_lurker",
+      "volume": 1.2,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    }
+  ]
+}

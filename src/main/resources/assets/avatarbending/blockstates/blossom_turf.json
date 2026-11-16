@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/blossom_turf"
+      },
+      {
+        "model": "avatarbending:block/blossom_turf",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/blossom_turf",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/blossom_turf",
+        "y": 270
+      }
+    ]
+  }
+}

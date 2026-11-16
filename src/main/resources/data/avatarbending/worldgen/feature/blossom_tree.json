@@ -1,0 +1,9 @@
+{
+  "type": "avatarbending:spirit_tree",
+  "style": "blossom",
+  "log": "avatarbending:elder_log",
+  "leaves": "avatarbending:blossom_leaves",
+  "vine": "avatarbending:blossom_leaves",
+  "min_height": 4,
+  "max_height": 7
+}

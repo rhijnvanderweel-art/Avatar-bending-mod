@@ -1,18 +1,27 @@
 package com.avatarbending.world.structure;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.world.feature.SpiritTreeFeature;
 
-/** The structure type {@code avatarbending:parts} and its piece type (the mod's four overworld structures use it). */
+/**
+ * The structure type {@code avatarbending:parts} and its piece type (every structure of the mod uses it), and the feature
+ * types of the spirit wilds (decision 129).
+ */
 public final class ModStructures {
 	public static final StructureType<PartsStructure> PARTS = Registry.register(BuiltInRegistries.STRUCTURE_TYPE,
 			AvatarBending.id("parts"), (StructureType<PartsStructure>) () -> PartsStructure.CODEC);
 	public static final StructurePieceType PART_PIECE = Registry.register(BuiltInRegistries.STRUCTURE_PIECE,
 			AvatarBending.id("part"), (StructurePieceType.StructureTemplateType) PartPiece::new);
+	/** decision 129: the spirit wilds' grown trees (the Elder Grove's giants, the Petal Drifts' blossom trees). */
+	public static final MapCodec<SpiritTreeFeature> SPIRIT_TREE = Registry.register(BuiltInRegistries.FEATURE_TYPE,
+			AvatarBending.id("spirit_tree"), SpiritTreeFeature.CODEC);
 
 	private ModStructures() {
 	}

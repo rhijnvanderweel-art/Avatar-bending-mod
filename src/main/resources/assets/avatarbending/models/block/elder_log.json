@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "avatarbending:block/elder_log_top",
+    "side": "avatarbending:block/elder_log_side"
+  }
+}

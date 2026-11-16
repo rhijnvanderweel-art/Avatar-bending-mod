@@ -10,7 +10,12 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.codec.RegistryCodecs;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -29,13 +34,16 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * <p>
  * The site is skipped where the ground does not suit it: a building whose footprint varies by more than its
  * {@code max_slope}, building or natural parts whose ground heights differ by more than the structure's
- * {@code max_slope}, or a building standing mostly in water.
+ * {@code max_slope}, a building standing mostly in water, or (decision 129) one of the structure's {@code avoid_biomes}
+ * within {@code avoid_radius} blocks of its middle.
  */
 public final class PartsStructure extends Structure {
 	public static final MapCodec<PartsStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			settingsCodec(i),
 			Codec.INT.optionalFieldOf("max_slope", 12).forGetter(s -> s.maxSlope),
-			Part.CODEC.listOf().fieldOf("parts").forGetter(s -> s.parts)
+			Part.CODEC.listOf().fieldOf("parts").forGetter(s -> s.parts),
+			RegistryCodecs.holderSet(Registries.BIOME).optionalFieldOf("avoid_biomes").forGetter(s -> s.avoidBiomes),
+			Codec.INT.optionalFieldOf("avoid_radius", 0).forGetter(s -> s.avoidRadius)
 	).apply(i, PartsStructure::new));
 
 	/** The gameplay test places structures on whatever ground it has: the site checks are skipped while this is set. */
@@ -43,11 +51,35 @@ public final class PartsStructure extends Structure {
 
 	private final int maxSlope;
 	private final List<Part> parts;
+	private final Optional<HolderSet<Biome>> avoidBiomes;
+	private final int avoidRadius;
 
-	private PartsStructure(StructureSettings settings, int maxSlope, List<Part> parts) {
+	private PartsStructure(StructureSettings settings, int maxSlope, List<Part> parts, Optional<HolderSet<Biome>> avoidBiomes, int avoidRadius) {
 		super(settings);
 		this.maxSlope = maxSlope;
 		this.parts = List.copyOf(parts);
+		this.avoidBiomes = avoidBiomes;
+		this.avoidRadius = avoidRadius;
+	}
+
+	/**
+	 * Whether one of the biomes to avoid lies within {@code avoid_radius} of the site (decision 129: the Fog of Lost
+	 * Souls round Wan Shi Tong's library or Koh's lair): the middle and three rings of twelve points are looked at.
+	 */
+	private boolean nearAvoided(GenerationContext context, int x, int y, int z) {
+		if (avoidBiomes.isEmpty() || avoidRadius <= 0) return false;
+		HolderSet<Biome> avoid = avoidBiomes.get();
+		int qy = QuartPos.fromBlock(y);
+		if (avoid.contains(context.biomeResolver().getNoiseBiome(QuartPos.fromBlock(x), qy, QuartPos.fromBlock(z)))) return true;
+		for (int ring = 1; ring <= 3; ring++) {
+			double r = avoidRadius * ring / 3.0;
+			for (int k = 0; k < 12; k++) {
+				double a = k * Math.PI / 6 + ring * 0.4;
+				int px = x + (int) Math.round(Math.cos(a) * r), pz = z + (int) Math.round(Math.sin(a) * r);
+				if (avoid.contains(context.biomeResolver().getNoiseBiome(QuartPos.fromBlock(px), qy, QuartPos.fromBlock(pz)))) return true;
+			}
+		}
+		return false;
 	}
 
 	private record Placed(Part part, Rotation rotation, BlockPos origin) {
@@ -100,6 +132,7 @@ public final class PartsStructure extends Structure {
 			centreY = context.chunkGenerator().getFirstOccupiedHeight(cx, cz, Heightmap.Types.WORLD_SURFACE_WG,
 					context.heightAccessor(), context.randomState());
 		}
+		if (check && nearAvoided(context, cx, centreY, cz)) return Optional.empty();
 		var templates = context.structureTemplateManager();
 		int groundY = centreY;
 		return Optional.of(new GenerationStub(new BlockPos(cx, centreY, cz), builder -> {

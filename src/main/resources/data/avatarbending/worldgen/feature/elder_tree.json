@@ -1,0 +1,9 @@
+{
+  "type": "avatarbending:spirit_tree",
+  "style": "elder",
+  "log": "avatarbending:elder_log",
+  "leaves": "avatarbending:elder_leaves",
+  "vine": "avatarbending:elder_vine",
+  "min_height": 15,
+  "max_height": 25
+}

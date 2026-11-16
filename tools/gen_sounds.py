@@ -2271,6 +2271,66 @@ def koh_gather():
     return s.fade(s.reverb(s.mix((hum, 0.8, 0), (air, 0.7, 0)), wet=0.35, tail=0.6))
 
 
+# ------------------------------------------------------------------ decision 129: the new lands' spirits and ambience
+
+@sound("spirit/lurker", "Spirits", "The bog lurker (decision 129): a wet, bubbling gurgle under a low growl")
+def spirit_lurker():
+    dur = 1.1
+    t = s.t_axis(dur)
+    bubbles = s.bandpass(s.crackle(dur, 38, 0.012), 150, 900) * 1.4
+    growl = s.osc(dur, 70, 52, "saw") * (0.6 + 0.4 * np.sin(2 * np.pi * t * 23))
+    growl = s.lowpass(growl, 420) * s.env_swell(dur, 0.4, 1.4)
+    wet = s.bandpass(s.brown(dur), 120, 600) * 0.5 * s.env_swell(dur, 0.5, 1.2)
+    return s.fade(s.reverb(s.mix((bubbles, 1.0, 0), (growl, 0.9, 0), (wet, 0.8, 0)), wet=0.3, tail=0.6))
+
+
+@sound("spirit/warden", "Spirits", "The root warden (decision 129): a deep wooden groan, creaking as it bends")
+def spirit_warden():
+    dur = 1.5
+    t = s.t_axis(dur)
+    rate = 22 + 14 * np.sin(2 * np.pi * t * 0.6)
+    phase = np.cumsum(rate) / s.SR
+    creak = s.bandpass((np.sin(2 * np.pi * phase) > 0.93).astype(float) + 0.1 * s.brown(dur), 120, 1100)
+    groan = s.lowpass(s.osc(dur, 58, 44, "saw"), 300) * s.env_swell(dur, 0.5, 1.3)
+    return s.fade(s.reverb(s.mix((creak * s.env_swell(dur, 0.45, 1.5), 1.4, 0), (groan, 0.8, 0)), wet=0.35, tail=0.9))
+
+
+@sound("spirit/swarm", "Spirits", "The petal swarm (decision 129): hundreds of soft wings fluttering, a faint glassy shimmer over them")
+def spirit_swarm():
+    dur = 1.2
+    t = s.t_axis(dur)
+    flutter = s.bandpass(s.white(dur), 900, 4200) * (0.55 + 0.45 * np.sin(2 * np.pi * t * 38) ** 2)
+    shimmer = sum(s.osc(dur, f, f * 1.03, "sine") * w for f, w in ((1800, 0.3), (2700, 0.2), (3600, 0.12)))
+    return s.fade(s.reverb(s.mix((flutter * s.env_swell(dur, 0.5, 1.1), 0.9, 0), (shimmer * s.env_swell(dur, 0.6, 1.4), 0.4, 0)),
+                           wet=0.35, tail=0.7))
+
+
+@sound("spirit/marsh", "Spirit Wilds", "The Lantern Marsh now and then (decision 129, biome addition): a far croak, a drip, water moving")
+def spirit_marsh():
+    dur = 2.4
+    croak = np.zeros(int(dur * s.SR))
+    for k, at in enumerate((0.15, 0.42, 0.66)):
+        c = s.lowpass(s.osc(0.16, 180 - 20 * k, 140 - 20 * k, "saw"), 700) * s.env_exp(0.16, 0.005, 0.05)
+        i = int(at * s.SR)
+        croak[i:i + len(c)] += c
+    drip = s.osc(0.08, 1100, 2100, "sine") * s.env_exp(0.08, 0.001, 0.02)
+    drip = np.pad(drip, (int(1.6 * s.SR), 0))
+    drip = s.fit(drip, len(croak))
+    water = s.lowpass(s.brown(dur), 500) * 0.25 * s.env_swell(dur, 0.5, 1.0)
+    return s.fade(s.reverb(s.mix((croak, 1.0, 0), (drip, 0.6, 0), (water, 0.8, 0)), room=0.6, wet=0.4, tail=1.2))
+
+
+@sound("spirit/grove", "Spirit Wilds", "The Elder Grove now and then (decision 129, biome addition): an old trunk creaks, leaves stir")
+def spirit_grove():
+    dur = 2.2
+    t = s.t_axis(dur)
+    rate = 18 + 10 * np.sin(2 * np.pi * t * 0.5)
+    phase = np.cumsum(rate) / s.SR
+    creak = s.bandpass((np.sin(2 * np.pi * phase) > 0.95).astype(float), 200, 1300) * s.env_swell(dur, 0.35, 1.6)
+    leaves = s.bandpass(s.white(dur), 2500, 8000) * 0.18 * (0.5 + 0.5 * np.sin(2 * np.pi * t * 1.3)) * s.env_swell(dur, 0.6, 1.0)
+    return s.fade(s.reverb(s.mix((creak, 1.2, 0), (leaves, 1.0, 0)), room=0.7, wet=0.45, tail=1.3))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

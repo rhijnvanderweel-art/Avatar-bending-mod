@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "spirit.v_warden",
+      "volume": 0.6,
+      "pitch": 1.0,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

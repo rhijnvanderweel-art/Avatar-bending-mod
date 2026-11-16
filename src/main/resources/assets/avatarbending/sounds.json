@@ -3868,6 +3868,49 @@
     ],
     "subtitle": "subtitles.avatarbending.spirit.mask_watcher_stare"
   },
+  "spirit.v_lurker": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/lurker"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.v_lurker"
+  },
+  "spirit.v_warden": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/warden"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.v_warden"
+  },
+  "spirit.v_swarm": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/swarm",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.v_swarm"
+  },
+  "spirit.marsh": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/marsh",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.marsh"
+  },
+  "spirit.grove": {
+    "sounds": [
+      {
+        "name": "avatarbending:spirit/grove",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.spirit.grove"
+  },
   "koh.bite": {
     "sounds": [
       {

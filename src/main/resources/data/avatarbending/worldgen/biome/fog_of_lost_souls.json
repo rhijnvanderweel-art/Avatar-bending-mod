@@ -5,7 +5,6 @@
         "sound": "minecraft:ambient.soul_sand_valley.additions",
         "tick_chance": 0.012
       },
-      "loop": "minecraft:ambient.soul_sand_valley.loop",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,

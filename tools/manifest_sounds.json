@@ -1182,6 +1182,24 @@
   "seconds": 3.05
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/grove.ogg",
+  "category": "Spirit Wilds",
+  "description": "The Elder Grove now and then (decision 129, biome addition): an old trunk creaks, leaves stir",
+  "seconds": 3.5
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/lurker.ogg",
+  "category": "Spirits",
+  "description": "The bog lurker (decision 129): a wet, bubbling gurgle under a low growl",
+  "seconds": 1.7
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/marsh.ogg",
+  "category": "Spirit Wilds",
+  "description": "The Lantern Marsh now and then (decision 129, biome addition): a far croak, a drip, water moving",
+  "seconds": 3.6
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/spirit/meditate_end.ogg",
   "category": "Meditation",
   "description": "Standing up from meditation: a soft breath out",
@@ -1230,6 +1248,12 @@
   "seconds": 3.75
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/swarm.ogg",
+  "category": "Spirits",
+  "description": "The petal swarm (decision 129): hundreds of soft wings fluttering, a faint glassy shimmer over them",
+  "seconds": 1.9
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/spirit/trade.ogg",
   "category": "Spirit World",
   "description": "The trade with Tui and La: a deep pulse like a heartbeat, a dark choir and a tide rushing in",
@@ -1252,6 +1276,12 @@
   "category": "Spirit World",
   "description": "Screen veil when leaving (UI): a falling swell",
   "seconds": 2.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/spirit/warden.ogg",
+  "category": "Spirits",
+  "description": "The root warden (decision 129): a deep wooden groan, creaking as it bends",
+  "seconds": 2.4
  },
  {
   "path": "src/main/resources/assets/avatarbending/sounds/spirit/watcher_stare.ogg",
