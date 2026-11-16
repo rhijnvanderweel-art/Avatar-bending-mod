@@ -1,3 +1,6 @@
-res data/minecraft/worldgen/material_rule/overworld/surface.json
-grep levelgen/material/[a-z]*/[A-Za-z$]*Condition[A-Za-z$]*\.class
-javapg net.minecraft.world.level.block.SoundType (MUD|MOSS)
+grep (Liquid|Fluid)[A-Za-z]*Renderer[A-Za-z$]*\.class
+grep client/renderer/chunk/[A-Za-z$]*\.class
+javap net.minecraft.client.renderer.block.LiquidBlockRenderer
+javap net.minecraft.client.renderer.block.FluidRenderer
+javapg net.minecraft.client.renderer.LevelRenderer (Dirty|dirty)
+javapg net.minecraft.client.renderer.block.BlockRenderDispatcher (Liquid|liquid|Fluid|fluid)
