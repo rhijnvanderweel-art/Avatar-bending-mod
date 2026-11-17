@@ -74,12 +74,12 @@ exceptions are the official element symbols, which the owner asked for.
 build.gradle, gradle.properties, settings.gradle, gradlew   Loom 1.18-SNAPSHOT, MC 26.3, Fabric Loader 0.19.5, Fabric API 0.164.0+26.3, Java 25
 .github/workflows/build.yml     CI: build → upload jar → server smoke test (+ "errors" job printing compiler errors on failure)
 .github/workflows/inspect.yml   on pushes to branch ci-inspect: answers questions about the MC 26.3 jars (see CLAUDE.md)
-src/main/java/com/avatarbending/       common code (both sides), 205 classes
+src/main/java/com/avatarbending/       common code (both sides), 297 classes
   AvatarBending.java  ServerEvents.java
   ability/ (+ air/ water/ fire/ earth/ lightning/ blood/ avatar/)   ability framework and every ability
   advancement/  anim/  bender/  block/  combat/  command/  config/  debug/  effect/  entity/  item/  mixin/
   net/  npc/  registry/  sound/  spirit/  util/  water/  world/ (+ structure/)
-src/client/java/com/avatarbending/client/   client-only code, 102 classes
+src/client/java/com/avatarbending/client/   client-only code, 158 classes
   air/ anim/ fx/ gui/ hud/ input/ mixin/ net/ render/ (+ model/) screen/ sound/ water/  AvatarBendingClient.java  ClientState.java
 src/main/resources/
   fabric.mod.json  avatarbending.mixins.json  avatarbending_defaults.json (the config defaults)
@@ -1277,6 +1277,106 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   regeneration, the new lands (found with the level's own `getBiome`), the new spirits, the dark lair and the moves in
   first person, and log how many spirits and lost souls came. `/fill` places at most 32768 blocks at once.
 
+### 4.32 Round 22: element entrances, Spirit Passage, five new lands, water and earth revamped (decision 130)
+
+- **The fog's madness never rose** (rounds 20 and 21): `Insanity` read the level back from the player's attachment
+  every tick, rounded to thousandths, so each tick's rise (about 0.0007) was rounded away. The exact level is kept in
+  memory and only written to the attachment for syncing. Stepping into the fog adds `fog.enterJolt` at once (a whisper,
+  a heartbeat); `riseSeconds` 120. The world test drives it for a fake player.
+- **Spirits** (`spirit/SpiritSpawner`): never in the Fog of Lost Souls (`trySpawn` refuses a spot where
+  `Insanity.inFog`), a try every `spawnEveryTicks` 400 at `spawnChance` 0.5, at most `perPlayer` 3, `minDistance` 24 to
+  `maxDistance` 56.
+- **Fire**: Fire Daggers spawn no fire particles (`FireClientFx.daggerSwing` spawns nothing and the fist embers are
+  gone; the blades and their trails in `DaggerVisuals` are unchanged); Fire Jet's crash (`fire.jet_crash`) is the
+  explosion alone, without `GroundCracks`.
+- **Koh** (`spirit/koh/`): `KohCrawler` moves a smaller crawl box (2.2 by 1.6; the 3.2 by 2.6 hitbox stays for blows),
+  steps out of the stone before it crawls (a crawl that began inside never fit a step), turns gradually, steps round
+  what is in its way before climbing it and changes surface at most every half second; `Koh` no longer turns to his
+  visitor while crawling (the two fought each tick). `KohRenderer` bends his body along the path his head came
+  (`MeshAsset.submitBent` moves each vertex with a `Bend` along a trail of points kept on the client), eases turns and the settling onto a new
+  surface, and takes his heading from the server between ticks. The world test crawls him to eight spots round his
+  lair and counts any tick inside the stone.
+- **The library's edge** (`world/structure/PartPiece.fillWins`): a column of a MOUND part's blend keeps the template's
+  fill block (the yellow sand) or the natural ground by value noise (`util/ValueNoise`) against how far into the blend
+  it is, so the sand thins out in patches over the whole blend instead of ending at one line.
+- **The Potion of Spirit Passage** (`registry/ModEffects.SPIRIT_PASSAGE`, `effect/SpiritPassageEffect`,
+  `registry/ModPotions.SPIRIT_PASSAGE`, `spiritWilds.passagePotionTicks` 4800): `SpiritWilds.allowDamage` (Fabric's
+  allow-damage event) cancels `FELL_OUT_OF_WORLD` damage in the overworld for a player with the effect; without it the
+  void hurts as vanilla's and `SpiritWilds.tick` warns once (`message.avatarbending.spirit_wilds.no_passage`). It is
+  only in `loot_table/chests/water_tribe_house.json` (weight 6; `gen_structures.py`). The world test checks both ways.
+- **The element entrances** (`world/entrance/`, `block/Entrance*Block`; config `entrances`):
+  - *The temples* (`gen_structures.entrance_temple`, `entrance`; STRUCTURES `fire_entrance` .. `air_entrance`, spacing
+    64, separation 24, `ENTRANCE_BIOMES`): a one-part BUILDING structure whose template has the 3 x 3 seal at
+    `ENTRANCE_SEAL` (5, 0, 5) and the glyph in the ceiling right above it. `SHAFTS` writes `"shaft": {x, y, z,
+    element}` into the structure's JSON; `PartsStructure` turns that template position by the rigid part's rotation
+    and adds an `EntranceShaftPiece` under the seal (`ModStructures.ENTRANCE_SHAFT`, a `ContextlessType` piece that
+    saves its numbers in NBT). `gen_structures.check_entrance` fails the generator when the seal or glyph is missing.
+  - *The seal* (`EntranceSealBlock`): FACING, PART 0..8 (the tile's place in the 3 x 3; the middle is 4), OPEN. Open
+    tiles are invisible, have no shape and let light through; `TempBlocks` only places into air, so the seal opens by
+    state and a scheduled tick (`openTicks`) closes each tile (`Entrances.closeTile`: it waits `closeRetryTicks` while
+    anyone is inside). Art: `tools/entrance_textures.py` (the official symbol cut into nine tiles, 72 blockstate
+    variants), also the glyph, rune, crystal (an `AmethystClusterBlock`) and passage stone (unbreakable, in the motion
+    tags).
+  - *Opening* (`Entrances.tryOpen`, called from `AbilityRunner.input` on a right press of slot 0 before the ability
+    runs): the player stands on a seal tile (`sealUnder`, `middle`), pitch at most `-lookUpPitch` (60), and is of the
+    seal's element or the Avatar (`mayOpen`); refused: a knock and an overlay naming the element. `Entrances.open`
+    sets the tiles open, `Fx "entrance.open"` (`client/fx/EntranceClientFx`: a ring of light, a column of motes up to
+    the glyph, the seal's stone breaking, a breath of the element), `entrance.open_<element>`, the achievement
+    `the_way_below` and the `no_passage` warning for someone without the potion.
+  - *The shaft* (`ShaftShape`, `EntranceShaftPiece`): for each column a cell is OUTSIDE, OPEN, SKIN (rock touching the
+    air) or SHELL (rock behind it). The open radius `radius` with noise (`roughness`), chambers (`chamber`), ledges
+    (`ledge`), a wandering axis (`wobble`), a collar of 3 x 3 right under the seal widening over `flare` blocks, and a
+    `throat` near the bottom; everything is passage stone, so neither caves nor water reach in (the world test floods
+    a plane round it). The piece writes per chunk in two passes, rock and air, then decoration: rune bands every
+    `runeBandSpacing`, `runeChance`, element accents (`accentChance`: magma, blackstone, gilded blackstone; packed ice,
+    prismarine, sea lantern; moss, mossy cobblestone, deepslate emerald ore; calcite, diorite, pearlescent froglight),
+    element crystals facing out of the wall (`crystalChance`), glow lichen (`lichenChance`), cave vines with berries
+    (`vineChance`) and a glow over the bottom `bottomGlowDepth` blocks. It runs through the bedrock to the world's
+    bottom.
+  - *The descent* (`Entrances.tick`): while a seal is open (plus `descentGraceTicks`) a player in its opening starts a
+    `Descent`: their fall is held to `descentSpeed`, they are pulled to the middle (`descentCentring`), fall distance
+    is reset; it ends below the world's bottom or out of the shaft. Fake players are in no player list: `TESTERS` adds
+    the world test's opener.
+  - *Tests*: `WorldTest.entrances` places all four with `StructurePlacer` and checks the nine tiles and their middle,
+    the glyph as the first block above, a free fall column to the bottom of the world, a closed tube (a plane flood
+    finds no leak and no fluid), a refusal, the opening, the descent and the closing. Whether the seal never closes on
+    someone inside is a manual check (fake players are not found in chunks that are not entity-ticking).
+- **Five new lands** (`tools/gen_spirit_wilds.py`; the map preview knows them): the Still Mirror (`MIRROR_BELOW` on
+  erosion: flat pearl sand one block under the sea level; arches from `WildsFormationFeature` style `arch`), the
+  Drifting Isles (`ISLES_FROM` on the new `isles` noise, which also drives the router's `depth` channel, so the biome
+  source picks the isles by depth; islands are a 3D noise `isle_shape` in `ISLE_BAND`, tapered top and bottom, joined
+  to the terrain by `max`; the material rule makes anything above `ISLE_BAND[0] - 4` turf, loam and skystone; style
+  `isle` hangs vines and starts waterfalls at edges), the Prism Garden (style `prism`: leaning spires of
+  `PrismCrystalBlock`, HUE 0..4, see-through, `skipRendering` against itself), the Glowcap Hollows (`GLOW_FROM` on
+  humidity, sunk by `GLOW_SINK`; `SpiritTreeFeature` style `glowcap`) and the Ink-Wash Vale (`INK_BELOW` on
+  temperature; style `karst` towers with an ink pine on top, `SpiritTreeFeature` style `ink_pine`). The biome source's
+  ranges tile the climate space (`entry(..., depth=)`; overlapping or missing ranges give fuzzy or wrong borders). 16
+  new blocks (`tools/wilds_dream_textures.py`), spirit weights for each land. The density helpers `gradient`, `min_of`,
+  `max_of`, `islands` write 26.3's JSON (`minecraft:min`, `minecraft:max`, `minecraft:gradient` with `axis`).
+- **Growths only on natural ground**: `SpiritTreeFeature` and `WildsFormationFeature` (not `isle`) refuse a spot whose
+  ground is not in `avatarbending:natural_ground` (a giant glowcap grew on the library's dune and hung its cap 70
+  blocks over the world test's spot; on a roof it would have grown on the library itself). The world test reads the
+  terrain's height from the generator (`getBaseHeight`) and only asks the heightmap not to sink through it.
+- **Water and earth revamped** (`client/render/organic/`): `Organic` builds smooth meshes every frame: `tube` (a
+  polyline with radii, rings by parallel transport, the texture running along it), `blob` (a heaving sphere,
+  `wobble`, `time`, `seed`), `lens` (a bulging disc with ripples and a ragged rim), `sheet` (a grid of points),
+  `crystal` (a faceted prism with a point) and `rock` (a faceted rough ball, each seed its own shape); `shade` gives a
+  fresnel rim (brighter edge-on). `WaterShapes` draws water in two layers with `entityTranslucent`: the flowing water
+  (`textures/entity/water/flow.png`, scrolling along) and a faster foam skin (`foam.png`); ice with `crystal.png`;
+  rock with `entitySolid` and `earth/boulder.png` (textures from `tools/matter_textures.py`). Rewritten:
+  `WaterVisualsRenderer` (whip, lash, cannon, shield, gather, stream, tentacles, frost, Icefall's mark, rings),
+  `WaterBlobRenderer`, `WaterSpoutRenderer`, `WaterWaveRenderer` (a sheet curling over past `u` 0.55, a foam sheet
+  and a crest tube; the eye turned into the wave's frame for the rim), `WaterLayers` (the sleeve, the tentacles),
+  `EarthModels.rough`, `BoulderRenderer` (pebbles while it floats), `IceSpikeRenderer`; the Earth Wave's and the Titan
+  Wall's blocks are `EarthModels.block` (`Organic.block`: a superellipsoid box with lumpy faces, a seed per block; the
+  old slab model is gone). Kept: Puppet Master's strings, frozen blocks; Rising Pillar, Stone Wall and Stone Armor are
+  real blocks.
+- **Screenshots** (`src/gametest`): the game test's world is superflat with seed 1, no structures, time and weather
+  frozen and no mob spawning (`TestWorldBuilderImpl.setConsistentSettings`); `EntranceShots` keeps those settings but
+  sets the normal preset in `adjustSettings` (`WorldPresets.NORMAL`), finds dry land and places a water and a fire
+  entrance. `AbilityShots` adds Tide Shield and Stone Fists from the front and Icefall; `SpiritWildsShots` visits the
+  five new lands and looks up at the isles from the lake.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -1769,6 +1869,14 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `earth.wave_end`: earth.wave_end, earth.v_stone_step +2t
 - `earth.wave_hit`: earth.wave_hit, earth.v_stone, impact.earth
 - `earth.wave_start`: earth.wave_start, earth.v_heavy_step, earth.v_deepslate_place +3t
+- `entrance.close`: earth.v_deepslate_place, earth.v_stone_step +3t
+- `entrance.descent`: air.v_elytra, spirit.chime +10t, avatar.v_conduit +20t, spirit.chime +40t
+- `entrance.hint`: spirit.chime
+- `entrance.open_air`: earth.v_deepslate, air.v_whirl +3t, air.v_breeze_burst +6t, spirit.chime +10t, avatar.v_conduit +14t
+- `entrance.open_earth`: earth.v_deepslate, earth.v_smash_heavy +3t, earth.wall_crumble +6t, spirit.chime +10t, avatar.v_conduit +14t
+- `entrance.open_fire`: earth.v_deepslate, earth.wall_crumble +3t, fire.v_blaze +6t, spirit.chime +10t, avatar.v_conduit +14t
+- `entrance.open_water`: earth.v_deepslate, earth.wall_crumble +3t, water.v_crystal +6t, spirit.chime +10t, avatar.v_conduit +14t
+- `entrance.refuse`: earth.v_stone, koh.whisper_far +4t
 - `fire.bow_draw`: fire.bow_draw, fire.v_crackle
 - `fire.bow_fizzle`: fire.bow_fizzle, fire.v_fizz
 - `fire.bow_form`: fire.bow_form, fire.v_ignite, fire.v_blaze +6t
@@ -1809,6 +1917,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `fire.stream_end`: fire.stream_end, fire.v_fizz +2t
 - `fire.stream_start`: fire.stream_start, fire.v_blaze
 - `fog.calm`: spirit.chime, avatar.v_conduit +2t
+- `fog.enter`: koh.whisper_far, blood.v_heartbeat +4t
 - `fog.lost_soul_moan`: npc.v_hit, spirit.chime +6t
 - `fog.possessed`: blood.v_heartbeat, blood.v_heartbeat +8t
 - `item.glider_charged_boost`: item.glider_charged_boost, air.v_wind_charge, air.v_breeze_burst +2t, item.v_firework
@@ -1947,7 +2056,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `water.whip_off`: water.whip_off, water.v_empty
 - `water.whip_on`: water.whip_on, water.v_fill
 
-246 cues.
+255 cues.
 
 ## D. Config defaults
 
@@ -2475,7 +2584,7 @@ staminaSyncStep = 0.004
 
 ### `spiritWilds`
 
-The spirit wilds (decision 128): the spirit world under the overworld's bedrock, open to everyone. A player falling below transferY in the overworld is in the spirit wilds there (same x, y and z), lands unhurt (arrivalGuardTicks of no fall damage) and is not hurt by the overworld's void above voidSafeAbove on the way. Blocks can be placed and broken in the spirit wilds only from buildMin to buildMax. Flying above exitY in the spirit wilds leads back out under the overworld's bedrock.
+The spirit wilds (decision 128): the spirit world under the overworld's bedrock, open to everyone. A player falling below transferY in the overworld is in the spirit wilds there (same x, y and z), lands unhurt (arrivalGuardTicks of no fall damage) and is not hurt by the overworld's void above voidSafeAbove on the way. Blocks can be placed and broken in the spirit wilds only from buildMin to buildMax. Flying above exitY in the spirit wilds leads back out under the overworld's bedrock. Decision 130: the overworld's void spares only someone under Spirit Passage (the Potion of Spirit Passage, in the Northern Water Tribe's houses, lasts passagePotionTicks); without it the void kills on the way down. voidSafeAbove: with it, the void hurts nobody above this height.
 
 ```
 transferY = -215.0
@@ -2484,14 +2593,47 @@ buildMin = -365
 buildMax = -216
 arrivalGuardTicks = 600
 voidSafeAbove = -300.0
+passagePotionTicks = 4800
+```
+
+### `entrances`
+
+The element entrances (decision 130): four small temples (fire, water, earth, air) whose floor is a 3 x 3 seal over a rough shaft down through the bedrock into the void, the way into the spirit wilds. A bender of the seal's element (or the Avatar) standing on it, looking at least lookUpPitch degrees up, opens it by using their first slot's ability; it stays open openTicks (a seal block with someone in it closes closeRetryTicks later), and stepping on a closed seal says how it opens once every hintCooldownTicks. Whoever drops in sinks at most descentSpeed blocks a tick, drawn towards the middle by descentCentring of the distance a tick, without fall damage, until the bottom of the world (followed for descentGraceTicks after the seal closes). The shaft (worldgen): shaftRadius is the wall's mean distance from the axis, shaftRoughness how much it changes with depth and direction, shaftChamber how far the walls bulge out in a chamber, shaftLedge how far ledges reach in, shaftWobble how far the axis wanders, shaftShell how thick the unbreakable wall is; the top shaftCollar blocks are exactly the seal's opening, widening over shaftFlare blocks; over the last shaftThroat blocks above the bottom of the world the walls close in to shaftThroatRadius. Rune rings every runeBandSpacing blocks; chances per wall block: runeChance a rune stone, accentChance one of the element's stones; per open block by the wall: crystalChance a crystal (four times as many in the bottomGlowDepth blocks above the bottom), vineChance a hanging glow berry vine, lichenChance glow lichen.
+
+```
+lookUpPitch = 60.0
+openTicks = 200
+closeRetryTicks = 10
+hintCooldownTicks = 400
+descentSpeed = 0.8
+descentCentring = 0.04
+descentGraceTicks = 200
+shaftRadius = 4.2
+shaftRoughness = 1.4
+shaftChamber = 2.4
+shaftLedge = 2.2
+shaftWobble = 1.0
+shaftShell = 2.6
+shaftCollar = 3
+shaftFlare = 5
+shaftThroat = 10
+shaftThroatRadius = 3.0
+runeBandSpacing = 12
+bottomGlowDepth = 14
+runeChance = 0.03
+accentChance = 0.16
+crystalChance = 0.045
+vineChance = 0.05
+lichenChance = 0.06
 ```
 
 ### `fogOfLostSouls`
 
-The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance. Round 21 (decision 129): many more lost souls, nearer (the fog hides anything much further than 30 blocks), and the madness rises in creative too.
+The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Stepping into it takes enterJolt at once (decision 130); inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance. Round 21 (decision 129): many more lost souls, nearer (the fog hides anything much further than 30 blocks), and the madness rises in creative too. Round 22 (decision 130): the meter really rises now (rounds 20 and 21 rounded each tick's rise away).
 
 ```
-riseSeconds = 150.0
+enterJolt = 4.0
+riseSeconds = 120.0
 fallSeconds = 25.0
 peaceRiseScale = 0.25
 slowAt = 25.0
@@ -2530,13 +2672,14 @@ shipwreckPotionChance = 0.25
 
 ### `spirits`
 
-The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher stares and strikes from behind (see its own _comment); the crab slams within slamRadius and slows for slowTicks. Decision 129 added the bog lurker, the root warden and the petal swarm (each explained in its own _comment) and weights for the Lantern Marsh, the Elder Grove and the Petal Drifts.
+The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more with spawnChance, minDistance to maxDistance blocks away, never in the Fog of Lost Souls (decision 130: the fog holds only lost souls); which kind by the weights of the biome. Round 22 (decision 130): far fewer than round 21 (the owner found them everywhere). Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher stares and strikes from behind (see its own _comment); the crab slams within slamRadius and slows for slowTicks. Decision 129 added the bog lurker, the root warden and the petal swarm (each explained in its own _comment) and weights for the Lantern Marsh, the Elder Grove and the Petal Drifts.
 
 ```
-spawnEveryTicks = 60
-perPlayer = 6
-minDistance = 12.0
-maxDistance = 32.0
+spawnEveryTicks = 400
+spawnChance = 0.5
+perPlayer = 3
+minDistance = 24.0
+maxDistance = 56.0
 weights.spirit_plains.lantern_wisp = 3
 weights.spirit_plains.hollow_stag = 3
 weights.spirit_plains.ink_serpent = 1
@@ -2553,14 +2696,6 @@ weights.spirit_dunes.stone_crab = 3
 weights.spirit_dunes.bog_lurker = 0
 weights.spirit_dunes.root_warden = 0
 weights.spirit_dunes.petal_swarm = 0
-weights.fog_of_lost_souls.lantern_wisp = 2
-weights.fog_of_lost_souls.hollow_stag = 0
-weights.fog_of_lost_souls.ink_serpent = 0
-weights.fog_of_lost_souls.mask_watcher = 4
-weights.fog_of_lost_souls.stone_crab = 0
-weights.fog_of_lost_souls.bog_lurker = 0
-weights.fog_of_lost_souls.root_warden = 0
-weights.fog_of_lost_souls.petal_swarm = 0
 weights.lantern_marsh.lantern_wisp = 3
 weights.lantern_marsh.hollow_stag = 0
 weights.lantern_marsh.ink_serpent = 2
@@ -2585,6 +2720,46 @@ weights.petal_drifts.stone_crab = 0
 weights.petal_drifts.bog_lurker = 0
 weights.petal_drifts.root_warden = 1
 weights.petal_drifts.petal_swarm = 5
+weights.still_mirror.lantern_wisp = 4
+weights.still_mirror.hollow_stag = 0
+weights.still_mirror.ink_serpent = 3
+weights.still_mirror.mask_watcher = 1
+weights.still_mirror.stone_crab = 0
+weights.still_mirror.bog_lurker = 2
+weights.still_mirror.root_warden = 0
+weights.still_mirror.petal_swarm = 0
+weights.drifting_isles.lantern_wisp = 3
+weights.drifting_isles.hollow_stag = 1
+weights.drifting_isles.ink_serpent = 2
+weights.drifting_isles.mask_watcher = 1
+weights.drifting_isles.stone_crab = 0
+weights.drifting_isles.bog_lurker = 0
+weights.drifting_isles.root_warden = 1
+weights.drifting_isles.petal_swarm = 2
+weights.prism_garden.lantern_wisp = 3
+weights.prism_garden.hollow_stag = 0
+weights.prism_garden.ink_serpent = 1
+weights.prism_garden.mask_watcher = 1
+weights.prism_garden.stone_crab = 4
+weights.prism_garden.bog_lurker = 0
+weights.prism_garden.root_warden = 0
+weights.prism_garden.petal_swarm = 0
+weights.glowcap_hollows.lantern_wisp = 4
+weights.glowcap_hollows.hollow_stag = 1
+weights.glowcap_hollows.ink_serpent = 0
+weights.glowcap_hollows.mask_watcher = 2
+weights.glowcap_hollows.stone_crab = 0
+weights.glowcap_hollows.bog_lurker = 0
+weights.glowcap_hollows.root_warden = 2
+weights.glowcap_hollows.petal_swarm = 1
+weights.ink_wash_vale.lantern_wisp = 1
+weights.ink_wash_vale.hollow_stag = 2
+weights.ink_wash_vale.ink_serpent = 5
+weights.ink_wash_vale.mask_watcher = 2
+weights.ink_wash_vale.stone_crab = 0
+weights.ink_wash_vale.bog_lurker = 0
+weights.ink_wash_vale.root_warden = 1
+weights.ink_wash_vale.petal_swarm = 0
 lantern_wisp.health = 32.0
 lantern_wisp.speed = 0.16
 lantern_wisp.sight = 12.0
@@ -2887,10 +3062,10 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 ## E. Registries, payloads and data files
 
 - **Items** (`ModItems`): achievement_icon, waterskin, wind_staff, bloodbending_scroll, firebending_scroll, lightning_scroll, hamas_key, fire_nation_revenge_potion, benders_blessing; plus spawn eggs for every NPC entity type.
-- **Blocks** (`ModBlocks`): spirit_oasis_stone, spirit_oasis_grass, spirit_water, spirit_grass, spirit_stone, spirit_log, spirit_leaves, spirit_bloom, spirit_vine, spirit_lantern, spirit_bricks, meditation_mat, sun_lens, hamas_chest, sanctuary_stone, sanctuary_bricks, sanctuary_tiles, sanctuary_pillar, statue, statue_barrier, statue_pedestal, sanctuary_door, door_barrier, moon_ice, oasis_seal, moon_dial, spirit_turf, spirit_loam, wild_stone, wild_stone_bricks, chiseled_wild_stone, ashen_stone, soul_ash, horn_stone, spirit_sand, library_sandstone, library_bricks, library_carved, library_tiles, library_pillar, library_gold, library_dark_wood, library_bookshelf, library_lamp, koh_stone, koh_bark, koh_roots, library_entrance, library_dome_entrance, library_guardian, koh_lair_center, library_chest, library_seal, pale_moss, spirit_lily, ghost_grass, wisp_cap, soul_reed, spirit_mud, blossom_turf, elder_log, elder_leaves, blossom_leaves, elder_vine, lantern_reed, moon_lotus.
+- **Blocks** (`ModBlocks`): spirit_oasis_stone, spirit_oasis_grass, spirit_water, spirit_grass, spirit_stone, spirit_log, spirit_leaves, spirit_bloom, spirit_vine, spirit_lantern, spirit_bricks, meditation_mat, sun_lens, hamas_chest, sanctuary_stone, sanctuary_bricks, sanctuary_tiles, sanctuary_pillar, statue, statue_barrier, statue_pedestal, sanctuary_door, door_barrier, moon_ice, oasis_seal, moon_dial, spirit_turf, spirit_loam, wild_stone, wild_stone_bricks, chiseled_wild_stone, ashen_stone, soul_ash, horn_stone, spirit_sand, library_sandstone, library_bricks, library_carved, library_tiles, library_pillar, library_gold, library_dark_wood, library_bookshelf, library_lamp, koh_stone, koh_bark, koh_roots, library_entrance, library_dome_entrance, library_guardian, koh_lair_center, library_chest, library_seal, pale_moss, spirit_lily, ghost_grass, wisp_cap, soul_reed, spirit_mud, blossom_turf, elder_log, elder_leaves, blossom_leaves, elder_vine, lantern_reed, moon_lotus, pearl_sand, pearl_stone, skystone, prism_crystal, opal_ground, prism_bloom, glowcap_stem, glowcap_cap, glowcap_gills, spore_moss, paper_turf, ink_stone, ink_wood, ink_needles, vermilion_lily, fire_seal, water_seal, earth_seal, air_seal, fire_glyph, water_glyph, earth_glyph, air_glyph, fire_rune, water_rune, earth_rune, air_rune, fire_crystal, water_crystal, earth_crystal, air_crystal, passage_stone.
 - **Entity types** (`ModEntities`): air_projectile, twister, fire_projectile, earth_boulder, dust_cloud, water_spout, water_wave, earth_wave, ice_spike, water_blob, maelstrom, tsunami, tsunami_debris, phoenix, comet, titan_wall, earthen_moon, koizilla, koi_body, lost_soul, wan_shi_tong, koh, koi_water, whirlpool, koi_chunk, spirit_fish, avatar_spirit; NPC types (`Npcs`, one per `NpcVariant` AIR, WATER, FIRE, EARTH, SOLDIER, HAMA, IROH, TRIBE): air_bender, water_bender, fire_bender, earth_bender, fire_nation_soldier, hama, iroh, water_tribe_bender.
 - **Particles** (`ModParticles`): air_puff, wind_streak, air_ring, flame, flame_blue, ember, ember_blue, smoke, spark, spark_blue, dust, water_drop, spray, steam, ice_shard, blood_mote.
-- **Mob effects** (`ModEffects`): burn_out, wet, peace_of_mind.
+- **Mob effects** (`ModEffects`): burn_out, wet, peace_of_mind, spirit_passage.
 - **Game rules** (`ModGameRules`): do_burn_out.
 - **Attachments** (`ModAttachments`): bender, runtime, public, spirit_return, possession_backup, possessed_mode, disguise.
 - **Structure type** `avatarbending:parts`, piece type `avatarbending:part` (`world/structure/ModStructures`).
@@ -2932,17 +3107,17 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 
 ### Data-pack and asset files
 
-- `structure/` (35): `air_temple/cave.nbt`, `air_temple/gate.nbt`, `air_temple/path.nbt`, `air_temple/peak.nbt`, `fire_temple/path.nbt`, `fire_temple/temple.nbt`, `fire_temple/volcano.nbt`, `fire_temple_roku/temple_roku.nbt`, `fn_wreck/wreck.nbt`, `fog_horn_1/horn.nbt`, `fog_horn_2/horn.nbt`, `fog_horn_3/horn.nbt`, `fog_horn_4/horn.nbt`, `hamas_village/garden.nbt`, `hamas_village/hama_house.nbt`, `hamas_village/house_oak.nbt`, `hamas_village/house_small.nbt`, `hamas_village/house_spruce.nbt`, `hamas_village/paths.nbt`, `hamas_village/well.nbt`, `irohs_tea_camp/camp.nbt`, `kohs_lair/lair.nbt`, `kyoshi_island/island.nbt`, `northern_water_tribe/canal.nbt`, `northern_water_tribe/gate.nbt`, `northern_water_tribe/ice_house.nbt`, `northern_water_tribe/ice_hut.nbt`, `northern_water_tribe/palace.nbt`, `northern_water_tribe/streets.nbt`, `northern_water_tribe/wall.nbt`, `spirit_island.nbt`, `spirit_ruin_1/ruin.nbt`, `spirit_ruin_2/ruin.nbt`, `spirit_ruin_3/ruin.nbt`, `wan_shi_tongs_library/library.nbt`
-- `worldgen/` (70): `biome/elder_grove.json`, `biome/fog_of_lost_souls.json`, `biome/lantern_marsh.json`, `biome/petal_drifts.json`, `biome/spirit_dunes.json`, `biome/spirit_meadow.json`, `biome/spirit_plains.json`, `feature/blossom_tree.json`, `feature/elder_tree.json`, `feature/fog_spire.json`, `feature/ghost_grass.json`, `feature/lantern_reed.json`, `feature/moon_lotus.json`, `feature/soul_reed.json`, `feature/spirit_lily.json`, `feature/spirit_wilds_rock.json`, `feature/wisp_cap.json`, `material_rule/spirit_wilds.json`, `noise/spirit_wilds_climate.json`, `noise/spirit_wilds_detail.json`, `noise/spirit_wilds_dunes.json`, `noise/spirit_wilds_fog.json`, `noise/spirit_wilds_hills.json`, `noise/spirit_wilds_realm.json`, `noise/spirit_wilds_valley.json`, `noise_settings/spirit_wilds.json`, `placed_feature/fog_spire.json`, `placed_feature/spirit_wilds_blossom_trees.json`, `placed_feature/spirit_wilds_dune_grass.json`, `placed_feature/spirit_wilds_elder_trees.json`, `placed_feature/spirit_wilds_ghost_grass.json`, `placed_feature/spirit_wilds_lantern_reeds.json`, `placed_feature/spirit_wilds_lilies.json`, `placed_feature/spirit_wilds_lone_elder.json`, `placed_feature/spirit_wilds_marsh_grass.json`, `placed_feature/spirit_wilds_moon_lotus.json`, `placed_feature/spirit_wilds_petal_lilies.json`, `placed_feature/spirit_wilds_petals.json`, `placed_feature/spirit_wilds_rock.json`, `placed_feature/spirit_wilds_soul_reeds.json`, `placed_feature/spirit_wilds_wisp_caps.json`, `placed_feature/spirit_wilds_wisp_caps_dense.json`, `structure/air_temple.json`, `structure/fire_temple.json`, `structure/fire_temple_roku.json`, `structure/fn_wreck.json`, `structure/fog_horn_1.json`, `structure/fog_horn_2.json`, `structure/fog_horn_3.json`, `structure/fog_horn_4.json`, `structure/hamas_village.json`, `structure/irohs_tea_camp.json`, `structure/kohs_lair.json`, `structure/kyoshi_island.json`, `structure/northern_water_tribe.json`, `structure/spirit_ruin_1.json`, `structure/spirit_ruin_2.json`, `structure/spirit_ruin_3.json`, `structure/wan_shi_tongs_library.json`, `structure_set/air_temple.json`, `structure_set/fire_temple.json`, `structure_set/fn_wreck.json`, `structure_set/fog_horns.json`, `structure_set/hamas_village.json`, `structure_set/irohs_tea_camp.json`, `structure_set/kohs_lair.json`, `structure_set/kyoshi_island.json`, `structure_set/northern_water_tribe.json`, `structure_set/spirit_ruins.json`, `structure_set/wan_shi_tongs_library.json`
-- `loot_table/` (42): `blocks/ashen_stone.json`, `blocks/blossom_leaves.json`, `blocks/blossom_turf.json`, `blocks/chiseled_wild_stone.json`, `blocks/elder_leaves.json`, `blocks/elder_log.json`, `blocks/elder_vine.json`, `blocks/ghost_grass.json`, `blocks/horn_stone.json`, `blocks/koh_bark.json`, `blocks/koh_roots.json`, `blocks/koh_stone.json`, `blocks/lantern_reed.json`, `blocks/library_bookshelf.json`, `blocks/library_bricks.json`, `blocks/library_carved.json`, `blocks/library_dark_wood.json`, `blocks/library_gold.json`, `blocks/library_lamp.json`, `blocks/library_pillar.json`, `blocks/library_sandstone.json`, `blocks/library_tiles.json`, `blocks/moon_lotus.json`, `blocks/pale_moss.json`, `blocks/soul_ash.json`, `blocks/soul_reed.json`, `blocks/spirit_lily.json`, `blocks/spirit_loam.json`, `blocks/spirit_mud.json`, `blocks/spirit_sand.json`, `blocks/spirit_turf.json`, `blocks/wild_stone.json`, `blocks/wild_stone_bricks.json`, `blocks/wisp_cap.json`, `chests/air_temple.json`, `chests/fire_temple.json`, `chests/fn_wreck.json`, `chests/fn_wreck_treasure.json`, `chests/hama_house.json`, `chests/irohs_tea_camp.json`, `chests/kyoshi_island.json`, `chests/water_tribe_house.json`
-- `tags/` (27): `block/bending_proof.json`, `block/natural_ground.json`, `damage_type/bending.json`, `entity_type/big_game.json`, `timeline/in_spirit_wilds.json`, `timeline/in_spirit_world.json`, `worldgen/biome/has_structure/air_temple.json`, `worldgen/biome/has_structure/fire_temple.json`, `worldgen/biome/has_structure/fn_wreck.json`, `worldgen/biome/has_structure/fog_horns.json`, `worldgen/biome/has_structure/hamas_village.json`, `worldgen/biome/has_structure/irohs_tea_camp.json`, `worldgen/biome/has_structure/kohs_lair.json`, `worldgen/biome/has_structure/kyoshi_island.json`, `worldgen/biome/has_structure/northern_water_tribe.json`, `worldgen/biome/has_structure/spirit_ruins.json`, `worldgen/biome/has_structure/wan_shi_tongs_library.json`, `worldgen/biome/npc_spawns/air.json`, `worldgen/biome/npc_spawns/earth.json`, `worldgen/biome/npc_spawns/fire.json`, `worldgen/biome/npc_spawns/water.json`, `worldgen/structure/air_temple.json`, `worldgen/structure/fire_temple.json`, `worldgen/structure/hamas_village.json`, `worldgen/structure/irohs_tea_camp.json`, `worldgen/structure/kyoshi_island.json`, `worldgen/structure/northern_water_tribe.json`
+- `structure/` (39): `air_entrance/temple.nbt`, `air_temple/cave.nbt`, `air_temple/gate.nbt`, `air_temple/path.nbt`, `air_temple/peak.nbt`, `earth_entrance/temple.nbt`, `fire_entrance/temple.nbt`, `fire_temple/path.nbt`, `fire_temple/temple.nbt`, `fire_temple/volcano.nbt`, `fire_temple_roku/temple_roku.nbt`, `fn_wreck/wreck.nbt`, `fog_horn_1/horn.nbt`, `fog_horn_2/horn.nbt`, `fog_horn_3/horn.nbt`, `fog_horn_4/horn.nbt`, `hamas_village/garden.nbt`, `hamas_village/hama_house.nbt`, `hamas_village/house_oak.nbt`, `hamas_village/house_small.nbt`, `hamas_village/house_spruce.nbt`, `hamas_village/paths.nbt`, `hamas_village/well.nbt`, `irohs_tea_camp/camp.nbt`, `kohs_lair/lair.nbt`, `kyoshi_island/island.nbt`, `northern_water_tribe/canal.nbt`, `northern_water_tribe/gate.nbt`, `northern_water_tribe/ice_house.nbt`, `northern_water_tribe/ice_hut.nbt`, `northern_water_tribe/palace.nbt`, `northern_water_tribe/streets.nbt`, `northern_water_tribe/wall.nbt`, `spirit_island.nbt`, `spirit_ruin_1/ruin.nbt`, `spirit_ruin_2/ruin.nbt`, `spirit_ruin_3/ruin.nbt`, `wan_shi_tongs_library/library.nbt`, `water_entrance/temple.nbt`
+- `worldgen/` (108): `biome/drifting_isles.json`, `biome/elder_grove.json`, `biome/fog_of_lost_souls.json`, `biome/glowcap_hollows.json`, `biome/ink_wash_vale.json`, `biome/lantern_marsh.json`, `biome/petal_drifts.json`, `biome/prism_garden.json`, `biome/spirit_dunes.json`, `biome/spirit_meadow.json`, `biome/spirit_plains.json`, `biome/still_mirror.json`, `feature/blossom_tree.json`, `feature/elder_tree.json`, `feature/fog_spire.json`, `feature/ghost_grass.json`, `feature/glowcap.json`, `feature/ink_karst.json`, `feature/ink_pine.json`, `feature/isle_dressing.json`, `feature/lantern_reed.json`, `feature/moon_lotus.json`, `feature/pearl_arch.json`, `feature/prism_bloom.json`, `feature/prism_spires.json`, `feature/soul_reed.json`, `feature/spirit_lily.json`, `feature/spirit_wilds_rock.json`, `feature/vermilion_lily.json`, `feature/wisp_cap.json`, `material_rule/spirit_wilds.json`, `noise/spirit_wilds_climate.json`, `noise/spirit_wilds_detail.json`, `noise/spirit_wilds_dunes.json`, `noise/spirit_wilds_fog.json`, `noise/spirit_wilds_hills.json`, `noise/spirit_wilds_isle_shape.json`, `noise/spirit_wilds_isles.json`, `noise/spirit_wilds_realm.json`, `noise/spirit_wilds_valley.json`, `noise_settings/spirit_wilds.json`, `placed_feature/fog_spire.json`, `placed_feature/spirit_wilds_blossom_trees.json`, `placed_feature/spirit_wilds_dune_grass.json`, `placed_feature/spirit_wilds_elder_trees.json`, `placed_feature/spirit_wilds_ghost_grass.json`, `placed_feature/spirit_wilds_glowcap_small.json`, `placed_feature/spirit_wilds_glowcaps.json`, `placed_feature/spirit_wilds_ink_grass.json`, `placed_feature/spirit_wilds_ink_karst.json`, `placed_feature/spirit_wilds_ink_pines.json`, `placed_feature/spirit_wilds_isle_dressing.json`, `placed_feature/spirit_wilds_isle_grass.json`, `placed_feature/spirit_wilds_isle_lilies.json`, `placed_feature/spirit_wilds_isle_trees.json`, `placed_feature/spirit_wilds_lantern_reeds.json`, `placed_feature/spirit_wilds_lilies.json`, `placed_feature/spirit_wilds_lone_elder.json`, `placed_feature/spirit_wilds_marsh_grass.json`, `placed_feature/spirit_wilds_mirror_arches.json`, `placed_feature/spirit_wilds_mirror_lotus.json`, `placed_feature/spirit_wilds_mirror_reeds.json`, `placed_feature/spirit_wilds_moon_lotus.json`, `placed_feature/spirit_wilds_petal_lilies.json`, `placed_feature/spirit_wilds_petals.json`, `placed_feature/spirit_wilds_prism_blooms.json`, `placed_feature/spirit_wilds_prism_spires.json`, `placed_feature/spirit_wilds_rock.json`, `placed_feature/spirit_wilds_soul_reeds.json`, `placed_feature/spirit_wilds_vermilion.json`, `placed_feature/spirit_wilds_wisp_caps.json`, `placed_feature/spirit_wilds_wisp_caps_dense.json`, `structure/air_entrance.json`, `structure/air_temple.json`, `structure/earth_entrance.json`, `structure/fire_entrance.json`, `structure/fire_temple.json`, `structure/fire_temple_roku.json`, `structure/fn_wreck.json`, `structure/fog_horn_1.json`, `structure/fog_horn_2.json`, `structure/fog_horn_3.json`, `structure/fog_horn_4.json`, `structure/hamas_village.json`, `structure/irohs_tea_camp.json`, `structure/kohs_lair.json`, `structure/kyoshi_island.json`, `structure/northern_water_tribe.json`, `structure/spirit_ruin_1.json`, `structure/spirit_ruin_2.json`, `structure/spirit_ruin_3.json`, `structure/wan_shi_tongs_library.json`, `structure/water_entrance.json`, `structure_set/air_entrance.json`, `structure_set/air_temple.json`, `structure_set/earth_entrance.json`, `structure_set/fire_entrance.json`, `structure_set/fire_temple.json`, `structure_set/fn_wreck.json`, `structure_set/fog_horns.json`, `structure_set/hamas_village.json`, `structure_set/irohs_tea_camp.json`, `structure_set/kohs_lair.json`, `structure_set/kyoshi_island.json`, `structure_set/northern_water_tribe.json`, `structure_set/spirit_ruins.json`, `structure_set/wan_shi_tongs_library.json`, `structure_set/water_entrance.json`
+- `loot_table/` (57): `blocks/ashen_stone.json`, `blocks/blossom_leaves.json`, `blocks/blossom_turf.json`, `blocks/chiseled_wild_stone.json`, `blocks/elder_leaves.json`, `blocks/elder_log.json`, `blocks/elder_vine.json`, `blocks/ghost_grass.json`, `blocks/glowcap_cap.json`, `blocks/glowcap_gills.json`, `blocks/glowcap_stem.json`, `blocks/horn_stone.json`, `blocks/ink_needles.json`, `blocks/ink_stone.json`, `blocks/ink_wood.json`, `blocks/koh_bark.json`, `blocks/koh_roots.json`, `blocks/koh_stone.json`, `blocks/lantern_reed.json`, `blocks/library_bookshelf.json`, `blocks/library_bricks.json`, `blocks/library_carved.json`, `blocks/library_dark_wood.json`, `blocks/library_gold.json`, `blocks/library_lamp.json`, `blocks/library_pillar.json`, `blocks/library_sandstone.json`, `blocks/library_tiles.json`, `blocks/moon_lotus.json`, `blocks/opal_ground.json`, `blocks/pale_moss.json`, `blocks/paper_turf.json`, `blocks/pearl_sand.json`, `blocks/pearl_stone.json`, `blocks/prism_bloom.json`, `blocks/prism_crystal.json`, `blocks/skystone.json`, `blocks/soul_ash.json`, `blocks/soul_reed.json`, `blocks/spirit_lily.json`, `blocks/spirit_loam.json`, `blocks/spirit_mud.json`, `blocks/spirit_sand.json`, `blocks/spirit_turf.json`, `blocks/spore_moss.json`, `blocks/vermilion_lily.json`, `blocks/wild_stone.json`, `blocks/wild_stone_bricks.json`, `blocks/wisp_cap.json`, `chests/air_temple.json`, `chests/fire_temple.json`, `chests/fn_wreck.json`, `chests/fn_wreck_treasure.json`, `chests/hama_house.json`, `chests/irohs_tea_camp.json`, `chests/kyoshi_island.json`, `chests/water_tribe_house.json`
+- `tags/` (31): `block/bending_proof.json`, `block/natural_ground.json`, `damage_type/bending.json`, `entity_type/big_game.json`, `timeline/in_spirit_wilds.json`, `timeline/in_spirit_world.json`, `worldgen/biome/has_structure/air_entrance.json`, `worldgen/biome/has_structure/air_temple.json`, `worldgen/biome/has_structure/earth_entrance.json`, `worldgen/biome/has_structure/fire_entrance.json`, `worldgen/biome/has_structure/fire_temple.json`, `worldgen/biome/has_structure/fn_wreck.json`, `worldgen/biome/has_structure/fog_horns.json`, `worldgen/biome/has_structure/hamas_village.json`, `worldgen/biome/has_structure/irohs_tea_camp.json`, `worldgen/biome/has_structure/kohs_lair.json`, `worldgen/biome/has_structure/kyoshi_island.json`, `worldgen/biome/has_structure/northern_water_tribe.json`, `worldgen/biome/has_structure/spirit_ruins.json`, `worldgen/biome/has_structure/wan_shi_tongs_library.json`, `worldgen/biome/has_structure/water_entrance.json`, `worldgen/biome/npc_spawns/air.json`, `worldgen/biome/npc_spawns/earth.json`, `worldgen/biome/npc_spawns/fire.json`, `worldgen/biome/npc_spawns/water.json`, `worldgen/structure/air_temple.json`, `worldgen/structure/fire_temple.json`, `worldgen/structure/hamas_village.json`, `worldgen/structure/irohs_tea_camp.json`, `worldgen/structure/kyoshi_island.json`, `worldgen/structure/northern_water_tribe.json`
 - `dimension/` (2): `spirit_wilds.json`, `spirit_world.json`
 - `dimension_type/` (2): `spirit_wilds.json`, `spirit_world.json`
 - `damage_type/` (8): `air.json`, `blood.json`, `earth.json`, `fire.json`, `ice.json`, `lightning.json`, `lost_mind.json`, `water.json`
 - `function/` (1): `achievement_sound.mcfunction`
 - `recipe/` (44): `brewing/lingering_potion_awkward_moss_block.json`, `brewing/lingering_potion_peaceful_allium.json`, `brewing/lingering_potion_peaceful_azure_bluet.json`, `brewing/lingering_potion_peaceful_blue_orchid.json`, `brewing/lingering_potion_peaceful_cornflower.json`, `brewing/lingering_potion_peaceful_dandelion.json`, `brewing/lingering_potion_peaceful_lily_of_the_valley.json`, `brewing/lingering_potion_peaceful_orange_tulip.json`, `brewing/lingering_potion_peaceful_oxeye_daisy.json`, `brewing/lingering_potion_peaceful_pink_tulip.json`, `brewing/lingering_potion_peaceful_poppy.json`, `brewing/lingering_potion_peaceful_red_tulip.json`, `brewing/lingering_potion_peaceful_redstone.json`, `brewing/lingering_potion_peaceful_white_tulip.json`, `brewing/potion_awkward_moss_block.json`, `brewing/potion_peaceful_allium.json`, `brewing/potion_peaceful_azure_bluet.json`, `brewing/potion_peaceful_blue_orchid.json`, `brewing/potion_peaceful_cornflower.json`, `brewing/potion_peaceful_dandelion.json`, `brewing/potion_peaceful_lily_of_the_valley.json`, `brewing/potion_peaceful_orange_tulip.json`, `brewing/potion_peaceful_oxeye_daisy.json`, `brewing/potion_peaceful_pink_tulip.json`, `brewing/potion_peaceful_poppy.json`, `brewing/potion_peaceful_red_tulip.json`, `brewing/potion_peaceful_redstone.json`, `brewing/potion_peaceful_white_tulip.json`, `brewing/splash_potion_awkward_moss_block.json`, `brewing/splash_potion_peaceful_allium.json`, `brewing/splash_potion_peaceful_azure_bluet.json`, `brewing/splash_potion_peaceful_blue_orchid.json`, `brewing/splash_potion_peaceful_cornflower.json`, `brewing/splash_potion_peaceful_dandelion.json`, `brewing/splash_potion_peaceful_lily_of_the_valley.json`, `brewing/splash_potion_peaceful_orange_tulip.json`, `brewing/splash_potion_peaceful_oxeye_daisy.json`, `brewing/splash_potion_peaceful_pink_tulip.json`, `brewing/splash_potion_peaceful_poppy.json`, `brewing/splash_potion_peaceful_red_tulip.json`, `brewing/splash_potion_peaceful_redstone.json`, `brewing/splash_potion_peaceful_white_tulip.json`, `waterskin.json`, `wind_staff.json`
-- `advancement/` (51): bending/a_face_like_stone, bending/a_fair_trade, bending/a_moon_of_stone, bending/a_ride_home, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/clash_of_wills, bending/duel, bending/elemental_master, bending/every_achievement, bending/eye_of_the_storm, bending/face_to_face, bending/faceless, bending/fighting_stance, bending/first_bend, bending/flying_too_close, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/he_who_knows, bending/high_noon, bending/into_the_wilds, bending/koizilla, bending/last_stand, bending/lightning_obeys, bending/lost_in_the_fog, bending/moonlit, bending/outnumbered, bending/peace_of_mind, bending/push_and_pull, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/spirit_hunter, bending/strings_attached, bending/the_avatar_whole, bending/the_face_stealer_falls, bending/the_oceans_wrath, bending/the_sky_falls, bending/the_state_mastered, bending/the_stronger_will, bending/true_blue, bending/ungrateful_with_a_blessing, bending/walls_of_titans, bending/wind_at_your_back, bending/you_can_look
-- `assets/avatarbending/textures/` (477 png): block/ (80), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/bog_lurker/ (2), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/hollow_stag/ (1), entity/ink_serpent/ (2), entity/koh/ (7), entity/koizilla/ (8), entity/lantern_wisp/ (2), entity/mask_watcher/ (1), entity/npc/ (35), entity/root_warden/ (2), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/stone_crab/ (2), entity/vfx/ (22), entity/wan_shi_tong/ (1), entity/water/ (4), gui/advancements/backgrounds/ (1), gui/koh/ (4), gui/koizilla/ (6), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/koizilla/ (7), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/talk/ (5), gui/sprites/toast/ (1), item/ (20), item/achievement/ (51), misc/ (1), mob_effect/ (3), particle/ (41)
+- `advancement/` (52): bending/a_face_like_stone, bending/a_fair_trade, bending/a_moon_of_stone, bending/a_ride_home, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/clash_of_wills, bending/duel, bending/elemental_master, bending/every_achievement, bending/eye_of_the_storm, bending/face_to_face, bending/faceless, bending/fighting_stance, bending/first_bend, bending/flying_too_close, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/he_who_knows, bending/high_noon, bending/into_the_wilds, bending/koizilla, bending/last_stand, bending/lightning_obeys, bending/lost_in_the_fog, bending/moonlit, bending/outnumbered, bending/peace_of_mind, bending/push_and_pull, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/spirit_hunter, bending/strings_attached, bending/the_avatar_whole, bending/the_face_stealer_falls, bending/the_oceans_wrath, bending/the_sky_falls, bending/the_state_mastered, bending/the_stronger_will, bending/the_way_below, bending/true_blue, bending/ungrateful_with_a_blessing, bending/walls_of_titans, bending/wind_at_your_back, bending/you_can_look
+- `assets/avatarbending/textures/` (559 png): block/ (156), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/bog_lurker/ (2), entity/comet/ (2), entity/earth/ (6), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/hollow_stag/ (1), entity/ink_serpent/ (2), entity/koh/ (7), entity/koizilla/ (8), entity/lantern_wisp/ (2), entity/mask_watcher/ (1), entity/npc/ (35), entity/root_warden/ (2), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/stone_crab/ (2), entity/vfx/ (22), entity/wan_shi_tong/ (1), entity/water/ (7), gui/advancements/backgrounds/ (1), gui/koh/ (4), gui/koizilla/ (6), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/koizilla/ (7), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/talk/ (5), gui/sprites/toast/ (1), item/ (20), item/achievement/ (52), misc/ (1), mob_effect/ (4), particle/ (41)
 - `assets/avatarbending/sounds/` (281 ogg, own synthesized placeholders; others point at vanilla files)
 
 
@@ -2976,6 +3151,7 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/ci/inspect.sh`: Development helper used by .github/workflows/inspect.yml. Reads one command per line from the request file and prints the answer. jars                    list the Minecraft jars Loom resolved findjars                list every jar under the Gradle/Loom caches 
 - `tools/ci/unfold_log.py`: Turns a saved GitHub job log into plain text: python3 tools/ci/unfold_log.py <in> <out>. <in> is either the JSON the GitHub MCP tool get_job_logs saved (its "logs_content") or a raw log.
 - `tools/ci/waitci.sh`: Waits for the GitHub Actions run of a commit and prints "<status> <conclusion> <run id> #<run number>". tools/ci/waitci.sh <sha> [workflow name, default: build]     (use "inspect" for the ci-inspect branch) Only push runs count (a pull request from this branch
+- `tools/entrance_textures.py`: Round 22 art (decision 130; original pixel art, the official element symbols in reference/symbols/ are the one allowed exception): the four element entrances, the small temples whose floor opens on a rough shaft down through the bedrock into the void, the w...
 - `tools/fmt_json.py`: Pretty-prints JSON files with 2-space indent but keeps arrays of numbers/strings on one line (easier to tune).
 - `tools/gen_advancements.py`: Generates the "Bending" advancement tab (data/avatarbending/advancement/bending/*.json) and the item model that gives every achievement its own icon. Each achievement lists the phase that builds what it needs; only achievements up to ACTIVE_PHASE are writte...
 - `tools/gen_assets_todo.py`: Builds ASSETS_TODO.md from the texture/sound manifests plus the list of placeholders still to come. Run from the repository root after the generators: python3 tools/gen_assets_todo.py
@@ -2995,6 +3171,7 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/koizilla_frames/run.sh`: Runs the Koizilla's real animation code (KoizillaPoser, KoizillaRig and RigAsset from src/client) outside the game, through every action, and renders the frames with Blender (decision 127). Gradle cannot run here, so this is the one way to see the animations b
 - `tools/koizilla_water_textures.py`: Textures of the Koizilla's water (decision 128): the water form, the whirlpool, and the high-resolution waves that lap round the fighting hotbar of someone who can become the Koizilla. Run through tools/gen_textures.py.
 - `tools/lang_base.py`: English texts of the mod (everything except sound subtitles, which tools/sound_defs.py adds). Run tools/gen_lang.py to write src/main/resources/assets/avatarbending/lang/en_us.json.
+- `tools/matter_textures.py`: Round 22 art (decision 130; original): the tileable textures of the water and earth revamp, laid over the smooth shapes the client builds for the water and earth moves (client/render/organic/Organic.java). - water/flow.png: see-through blue water flowing on...
 - `tools/nbt.py`: A tiny NBT writer (big endian, gzip) for structure templates. Values are Python types wrapped where the NBT type is not obvious: dict = compound, str = string, Int/Byte/Double/...
 - `tools/npc_skins.py`: NPC skins (player skin layout, 64x64, both layers) and their spawn eggs (16x16). All original pixel art.
 - `tools/oasis_textures.py`: Round 10 art for the way down to the spirit oasis (decision 118; original placeholders): - moon ice: the clear, pale blue ice of the window in the palace hall's floor (translucent, frost streaks); - the moon seal: thick carved ice with a crescent moon and w...
@@ -3011,6 +3188,7 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/synth.py`: Tiny synthesizer for placeholder sound effects (numpy + scipy), encoded to Ogg Vorbis with ffmpeg. All sounds are mono 44.1 kHz so Minecraft can play them positionally.
 - `tools/ui_textures.py`: HUD, screen and toast sprites (original stone-and-bronze pixel style). Called from tools/gen_textures.py.
 - `tools/vfx_textures.py`: Smooth effect textures for fire, air and the beam clash (decision 128), and for water and earth (decision 129: drops, splashes, foam, dust, rock chips and ice shards). The rest of the mod is pixel art; these are not.
+- `tools/wilds_dream_textures.py`: Round 22 art (decision 130; all original pixel art): the blocks of the spirit wilds' five new lands. - the Still Mirror: pearl sand under a sheet of still water, pearl stone for its lonely arches; - the Drifting Isles: skystone, the pale blue rock of the is...
 - `tools/wilds_map_preview.py`: A rough map of the spirit wilds' biomes and ground (decision 129), to tune the dimension's noises and biome ranges without starting the game. The game's noises (vanilla NormalNoise: two Perlin stacks of `octave_count` octaves from `base_octave`, the second ...
 
 
@@ -3182,6 +3360,9 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 - **DoorBarrierBlock**: The invisible body of the sanctuary doors (decision 115): it fills the doorway behind the drawn leaves and blocks the way while they are shut; open, it lets everything through. A right click on it acts like one on the doors.
 - **DoorMarkerBlock**: The bottom middle of one of Wan Shi Tong's openings (decision 128): the library's 3 x 4 doorway, or the opening into its dome room. Invisible and open; its facing points out of the opening (the structure turns it with the building), so the library knows which twelve cells to seal (`LibraryBlockEntity`).
+- **EntranceCrystalBlock**: An element crystal (decision 130): glowing clusters growing out of the walls of an entrance's shaft, the lights one falls past on the way down to the void. Shaped and attached like an amethyst cluster (it points away from the wall it grows on); motes of its element drift off its tip (`EntranceMotes`).
+- **EntranceLightBlock**: A glowing stone of an element entrance (decision 130): the glyph in the temple's ceiling right above the seal (the one looks up at to open it) and the rune stones round it and in the shaft's walls. Now and then a mote of its element drifts off a free face (`EntranceMotes`).
+- **EntranceSealBlock**: The seal of an element entrance (decision 130): nine of these are the 3 x 3 floor of the small temple's well, the official symbol of their element spread over them. `part` picks the tile (row by row from the north-west corner) and `facing` turns the picture with the temple, so a temple built turned still shows the emblem whole.
 - **HamasChestBlock**: Hama's locked chest (decision 102). Only Hama's key opens it: the key is used up, the lock falls off and it becomes an ordinary chest holding Hama's things and her bloodbending scroll (loot table `chests/hama_house`), opened for the player right away.
 - **InvisibleBarrierBlock**: The invisible body of an Avatar statue (decision 115): solid to walk into, but with no outline and no picture (the statue's mesh is drawn by its statue block), so clicks and looks pass through to what is behind. Indestructible.
 - **KohLairBlock**: The heart of Koh's lair, in front of the dead tree (decision 128): an invisible marker whose block entity keeps Koh there (`KohLairBlockEntity`).
@@ -3193,6 +3374,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **MoonLotusBlock**: The moon lotus of the Lantern Marsh (decision 129): a glowing pad with a pale flower lying on still water, thin enough to stand on, like a lily pad. Worldgen lays it on the marsh's pools; it breaks at once and drops itself.
 - **OasisSealBlock**: The moon seal (decision 118): a wall of carved ice closing the doorway of the shrine in the Northern Water Tribe's palace hall, behind which the tunnel winds down to the spirit oasis. `facing` points out of the shrine, into the hall.
 - **OasisSealBlockEntity**: The state of one moon seal (decision 118), kept by its key block: when it last opened. An open seal closes again after `world.oasis.sealOpenTicks` once nobody stands in or right behind the doorway, and the dials are turned to new faces, so everyone who comes later solves the riddle again.
+- **PrismCrystalBlock**: Prism crystal (decision 130): the see-through, softly glowing crystal of the Prism Garden in the spirit wilds, in five hues (`hue`: rose, amber, mint, azure, violet). The garden's spires are built of it, each spire one hue.
 - **SanctuaryDoorBlock**: The hinge of one leaf of the sanctuary's great doors (decision 115). The doorway is 8 blocks wide and 12 high: two leaves of 4, each drawn as a Blender mesh by its hinge block's renderer, the rest of the opening filled with invisible `DoorBarrierBlock`s.
 - **SanctuaryDoorBlockEntity**: One leaf of the sanctuary's doors (decision 115), kept by the block at its hinge. It knows whether it stands open and since when (clients swing the Blender mesh from that), opens the whole doorway (both leaves and the invisible barrier blocks) and shuts it again after `world.sanctuary.doorOpenTicks`.
 - **SpiritMarkerBlock**: A marker the spirit wilds' structures leave for the game to read (decision 128): invisible, nothing to bump into or click, indestructible. Wan Shi Tong's library has three of them (its doorway and the dome room's opening, which a `DoorMarkerBlock` marks with the way out, and the guardian's place, `LibraryGuardianBlock`); Koh's lair one (`KohLairBlock`).
@@ -3237,6 +3419,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 - **BurnOutEffect**: Burn-out: the bender overdid it and cannot use any ability until it wears off. The ability runner checks for it (only while the `avatarbending:do_burn_out` game rule is on).
 - **PeaceOfMindEffect**: Peace of Mind (decision 128), from the Potion of Peaceful: while it lasts the Fog of Lost Souls eats at the mind far more slowly (`fogOfLostSouls.peaceRiseScale`). Drinking the potion also takes most of the insanity away at once.
+- **SpiritPassageEffect**: Spirit Passage (decision 130), from the Potion of Spirit Passage the Northern Water Tribe keeps: while it lasts the overworld's void cannot hurt its drinker, who falls through it into the spirit wilds unharmed. Without it the void kills on the way down (`spirit/SpiritWilds#allowDamage`).
 - **WetEffect**: Soaked by waterbending. Deep Freeze only works on wet targets; the client draws dripping water.
 
 ### `com.avatarbending.entity` (main)
@@ -3322,7 +3505,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 - **ModAttachments**: Per-entity data. Everything about a bender is stored on the player (or NPC), never on the world.
 - **ModBlocks**: Hama's locked chest, and the sacred blocks of the structures: the spirit oasis (stone, grass, water), the Spirit World island (grass, stone), the Fire Temple's meditation mat, and the air temple sanctuary (decision 115: its stone, the Avatar statues, their pedestals and invisible bodies, the great doors and the doorway's invisible barrier), and the way down to the oasis (decision 118: the moon ice window, the moon...
-- **ModEffects**: The mod's mob effects: `burn_out` (cannot bend, after running out of stamina), `wet` (soaked by water bending) and `peace_of_mind` (the Potion of Peaceful's calm, decision 128).
+- **ModEffects**: The mod's mob effects: `burn_out` (cannot bend, after running out of stamina), `wet` (soaked by water bending), `peace_of_mind` (the Potion of Peaceful's calm, decision 128) and `spirit_passage` (the void cannot hurt, decision 130).
 - **ModEntities**: Effect entities (none of them are saved; all update every tick so other players see them move smoothly) and the spirit fish.
 - **ModGameRules**: The game rule `avatarbending:do_burn_out` (default true): whether running out of stamina burns a bender out.
 - **ModItems**: The mod's items (waterskin and its `avatarbending:water` component, wind staff, the three scrolls, Hama's key, the hidden achievement icon item) and their places in the creative tabs, with the block items of the spirit wilds (decision 128; the blocks and their items are registered in `ModBlocks`).
@@ -3373,6 +3556,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **Attr**: Transient attribute modifiers (never saved, so a crash or relog can never leave them behind). Attributes are synced to the client, so speed, jump and gravity changes feel smooth for players, unlike velocity pushes.
 - **Codecs**: Codec helpers shared by saved data and network sync.
 - **Motion**: Velocity changes that reach every client, the moved player's own included. Players move client-side: a plain `push` only tells the players watching (vanilla's `needsSync`); `syncVelocity` (what a hit sets) also sends the new velocity to the player themselves.
+- **ValueNoise**: Small deterministic noise for world generation (decision 130): a hash of a block position to [0, 1) and smooth 2D value noise (hashed lattice values, eased bilinear blend). The same inputs give the same numbers in every chunk and every run, so things drawn from it line up across chunk borders.
 
 ### `com.avatarbending.water` (main)
 
@@ -3390,9 +3574,17 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **TempLights**: Light from fire and lightning: vanilla has no dynamic light, so fire effects place invisible `minecraft:light` blocks in air (or water, waterlogged) along their path and refresh them while they burn. Every light expires a few ticks after its source stops refreshing it, all are removed when the server stops, and the positions are kept in saved data so lights left behind by a crash are removed on the next start.
 - **TimeConditions**: Full moon and noon, from vanilla's own clock and moon phase. Debug commands can force either on.
 
+### `com.avatarbending.world.entrance` (main)
+
+- **EntranceMotes**: The motes of light that drift off an element entrance's glowing stones and crystals (decision 130), drawn where they are (display ticks, so every player near sees their own): embers for fire, glowing droplets of light for water, green sparks for earth, white glints for air. They drift slowly up the shaft, the way one falls down it.
+- **EntranceShaftPiece**: The shaft under an element entrance's seal (decision 130), down through the bedrock into the void: the way into the spirit wilds. Its shape is `ShaftShape`; this piece carves it chunk by chunk and dresses it: the wall is passage stone (unbreakable: the only way in is through the seal), its inner layer broken up with the element's own stones (magma and gilded blackstone for fire, packed ice, prismarine and sea lant...
+- **Entrances**: The element entrances (decision 130): small temples, one per element, whose floor is a 3 x 3 seal over a rough shaft down through the bedrock into the void, the way into the spirit wilds. Opening: a bender of the seal's element (or the Avatar) stands on it, looks straight up at the glyph in the ceiling (`lookUpPitch`) and uses their first slot's ability (`#tryOpen`, called before the ability would start).
+- **ShaftShape**: The shape of an element entrance's shaft (decision 130), a pure function of the block position so every chunk the shaft runs through carves its own part of the same rock: `EntranceShaftPiece` builds it, the world test checks it. Seen from the seal down: the collar: the first few blocks under the seal are exactly its 3 x 3 opening; the flare: then the walls open out to the shaft's width; the shaft: rough rock walls...
+
 ### `com.avatarbending.world.feature` (main)
 
 - **SpiritTreeFeature**: The trees of the spirit wilds (decision 129), grown by code so they can be as big and strange as the place. `elder` (the Elder Grove): a giant with a flared, slowly winding trunk, buttress roots running into the ground, great boughs that curve out and up, each carrying a wide dome of glowing leaves, and vines hanging from the domes.
+- **WildsFormationFeature**: The rock and crystal formations of the spirit wilds' new lands (decision 130), grown by code like the trees (`SpiritTreeFeature`): `prism` (the Prism Garden): a cluster of three to seven leaning crystal spires, each one hue of `main` (prism crystal), the tallest in the middle, small shards and crystal blooms (`accent`) round its foot; `karst` (the Ink-Wash Vale): a tall narrow tower of ink stone (`main`) like the ...
 
 ### `com.avatarbending.world.oasis` (main)
 
@@ -3411,7 +3603,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.world.structure` (main)
 
 - **GroundProcessor**: Moves every column of a ground part onto the ground of that column: the template layer `ground` replaces the top block. Unlike vanilla's gravity processor it reads the ground as it is now (after the buildings of the same structure filled and cut it), looking down from the natural surface.
-- **ModStructures**: The structure type `avatarbending:parts` and its piece type (every structure of the mod uses it), and the feature types of the spirit wilds (decision 129).
+- **ModStructures**: The structure type `avatarbending:parts` and its piece type (every structure of the mod uses it), the element entrances' shaft piece (decision 130), and the feature types of the spirit wilds (decision 129).
 - **Part**: One template of a `PartsStructure`: where its centre lands in the layout (`x`, `z`, before the structure's random rotation), its own extra rotation, and how it meets the ground (`Mode`). @param ground the template layer that sits at ground level (it replaces the top surface block) @param blend building: how far around its pad the ground is sloped back to the natural terrain; mound: how far inside the template's ed...
 - **PartPiece**: One part of a `PartsStructure`, placed chunk by chunk. Building: before the template goes in, the ground under its pad (the columns where the template has a block on its ground layer) is filled up to the floor with the local soil and cut down to it, and within `blend` blocks around the pad the fill and cut follow a 1:1 slope back to the natural ground.
 - **PartsStructure**: A structure made of several template parts, each placed at its own ground height instead of on one flat platform (decision 101). The layout is turned by a random rotation as a whole; every part then meets the ground its own way (`Part.Mode`): buildings get their ground filled and cut to their floor with a slope back to the natural terrain (`PartPiece`), ground parts (paths, walls) follow the terrain column by colu...
@@ -3454,6 +3646,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **CutsceneTrack**: A cutscene shot in Blender (decision 113), read from `assets/avatarbending/cutscene/ .json` (written by `tools/blender/build_cutscenes.py`). One sample per game tick: the camera position and look direction in the avatar's frame (x right, y up, z forward of where they faced when it began), roll, vertical field of view and an extra shake; the shots (where the cuts are and whether a shot follows the avatar or stays w...
 - **DustClouds**: Client view of Dust Veil clouds, refreshed every tick: who is veiled (thick dust fog for everyone inside except the cloud's owner), whom the owner sees outlined, and whose name tag is hidden (anyone inside a cloud).
 - **EarthClientFx**: Earth particles, debris and loop sounds on the client: block debris of the actual ground (the Fx colour carries the block state id), dust, and rock chunks that fly and fall (drawn by `EarthVisualsRenderer`). Sources are the same as for the other elements: bender visual flags (Earth Wave), effect entities (boulders, dust clouds) and server bursts.
+- **EntranceClientFx**: The element entrances' seals (decision 130), for everyone around. Opening: a ring of the element's light runs out over the seal, a column of motes climbs to the glyph in the ceiling (dy: how high it is) and flares round it, the seal's stone breaks into chips that tumble down the shaft, and a breath of the element rises out of the dark.
 - **FireClientFx**: Fire and lightning effects on the client. Like the air effects, everything comes from synced state that every client sees: benders' public visual flags (Flame Stream, Inferno Blast, Flame Guard, Fire Daggers, the Fire Bow, the Fire Slam fireball, a charging Lightning Strike, an open Redirect), fire projectiles, and server bursts.
 - **FireParticle**: Fire particles from white sprites, coloured in code so the same sprites serve orange and blue fire: flames that rise, shrink and cool from white-yellow to red (or white-cyan to deep blue); embers that drift up and flicker; smoke that rises, grows and fades; short lightning sparks; sandy earthbending dust that billows out and settles. Flames, embers and sparks are fully lit, so they glow at night.
 - **FxPlayer**: Client-side effect bursts. Each element registers handlers by effect id; the server only sends the id, position, direction, scale, colour and a seed, so every client spawns the same effect at its own quality setting.
@@ -3531,7 +3724,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **BenderVisualsRenderer**: 3D effects drawn around benders from their public visual flags, in world space so they also show in first person: the Air Scooter ball the bender rides, the Wind Sphere shell, and the rings of the Vortex Beam (fire and lightning: `FireVisualsRenderer`). Also short-lived shockwave rings (Air Stomp, Wind Sphere pop) started by server bursts.
 - **BlessingLayer**: The benders' blessing necklace on an NPC (decision 115), drawn only when it has been made visible with `/bending blessing`: a golden chain hanging down the chest with a pendant of the four elements, a flat picture just in front of the body that moves with it.
 - **BlockCubes**: Real Minecraft blocks drawn as loose cubes (decision 120): each face wears the sprite and tint of that face of a block state's own model, so a piece made of these looks like the very block it was torn from: the debris the tsunami carries (decision 121). Faces are drawn with the block atlas in an entity render type (cut out, back faces culled), lit by the light at the effect.
-- **BoulderRenderer**: A lumpy boulder: turns slowly while it floats, tumbles while it flies or falls. Lit by the world.
+- **BoulderRenderer**: A rough boulder (decision 130: a lumpy, faceted rock of its own shape): turns slowly while it floats, pebbles circling it, tumbles while it flies or falls. Lit by the world.
 - **ClashRenderer**: Beam clashes on the client (decisions 115, 125). Everyone near a clash sees both beams running from their benders' hands to the clash point, drawn live from the meter the server sends, and the two benders themselves get a side view of the whole clash (CameraMixin), the meter across the top of the screen, and every press of the jump key is sent to the server.
 - **CombatArms**: First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (decision 122: the left fist on the grip of a full-size bow pointing where it shoots, the right fist on the string, coming back to the jaw as it is drawn). Vanilla only draws the main hand and swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has its own first-...
 - **CometRenderer**: Comet Fall's meteor (decisions 109, 115): the rock modelled in Blender (`models/mesh/comet.abm`, dark basalt with molten cracks), tumbling, its cracks and a ragged mantle of flame glowing on top (`comet_glow.abm`, drawn emissive), and a tail of the same flame stretched out behind it, fading. No rings any more: the fire shell made of the shared wind ball read as rings around the rock.
@@ -3553,7 +3746,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **GliderLayer**: The open wind-staff glider on a gliding bender's model (decision 122): attached to the body, so it follows every turn, pitch and bank of the vanilla glide pose exactly instead of being placed from the view in world space (which let the body drift out from under it in turns). The staff runs along the body over its back, where the fists of `air/staff_glide` meet; the wings spread over it.
 - **GliderVisuals**: The wind staff opened into a glider while its owner glides (decisions 115, 121, 122). It is drawn by GliderLayer on the gliding bender's own model, held in both fists over the back (animation `air/staff_glide`), so it turns, pitches and banks exactly with the body and can never drift off it in a turn.
 - **GroundCracks**: Cracks torn into the ground (decisions 121, 122: Stomp Burst): jagged dark lines running out from a point in every direction, forking, narrowing towards their ends. They lie on the top of the ground block by block and, where the ground steps up or down, run down or up the step's face, so they follow uneven ground; a step too high, a drop or water ends a crack.
-- **IceSpikeRenderer**: An ice spike, point first along its flight; a dropped one lies on the ground and shrinks as it melts.
+- **IceSpikeRenderer**: An ice spike (decision 130: a faceted crystal of see-through ice), point first along its flight; a dropped one lies on the ground and shrinks as it melts.
 - **KohRenderer**: Draws Koh (decision 128) from his Blender meshes (`tools/blender/build_koh.py`): his body resting (`koh_idle`), crawling (`koh_crawl`, the loop following the ground he covers so his feet do not slide), striking and lunging (from the tick the blow began, so it lands on the server's frame), and on his head the face plate (`koh_face`) placed on every frame by `koh_head_track.json`, painted with the face he wears: his...
 - **KoiChunkRenderer**: The piece of ground a Koizilla threw (decision 126): its real blocks, joined as they lay, turning over slowly as the lump flies.
 - **KoiWaterRenderer**: Draws a Koizilla's water form (decision 128): a mass of living water round its player, never the same shape twice. The water is the surface of a field worked out every frame: a soft ellipsoid as long and wide as the space round it allows in each of the `WaterShape` directions, with slow swells running through it, a few lobes rolling round its sides like a slime's, its top dragging behind when it moves and squashin...
@@ -3596,6 +3789,11 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **MeshAsset**: An animated mesh modelled in Blender (decision 113): frames of one mesh with the same vertices and triangles, written by `tools/blender/abx.py` as a `.abm` file under `assets/avatarbending/models/mesh/`. Per vertex a UV and a colour (with alpha); per frame a position and a normal.
 - **RigAsset**: A rigged mesh modelled in Blender (decisions 126, 127): one mesh, a skeleton, and for every vertex up to four bones that carry it, written by `tools/blender/build_koizilla.py` as a gzipped `.abr` file ("ABR2") under `assets/avatarbending/models/rig/`. Unlike a `MeshAsset` it has no frames: the game poses the bones itself and `#skin` moves the vertices with them.
 - **VoxelAsset**: A shape modelled in Blender and turned into blocks (decision 113): the cells of a grid, written by `tools/blender/abx.py` as a `.abv` file under `assets/avatarbending/models/voxel/`. Per cell its position, a build order (0-255: the shape grows by showing every cell up to a threshold), a material region (0-255, smooth noise) and its depth below the surface.
+
+### `com.avatarbending.client.render.organic` (client)
+
+- **Organic**: Smooth, living shapes for the water and earth moves (decision 130: the owner asked for water and earth to be revamped, not just given new effects). Until round 21 every water and earth body was built from boxes; these are real surfaces, rebuilt every frame so they can move: `#tube`: a round tube along a curve, its radius changing along it (a whip, a jet, a stream, a spout), the texture running along it so the wate...
+- **WaterShapes**: Water bodies drawn with `Organic`'s shapes (decision 130), each in two layers: the water itself (see-through, the flow texture running along it, brighter where seen edge-on) and over it a skin of foam streaks running faster, so the water looks alive and churning rather than glassy. Coordinates are relative to the camera (the eye at the origin), the pose the plain world pose the transients are drawn with.
 
 ### `com.avatarbending.client.screen` (client)
 

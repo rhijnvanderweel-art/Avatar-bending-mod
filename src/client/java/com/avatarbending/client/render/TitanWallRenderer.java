@@ -81,7 +81,7 @@ public class TitanWallRenderer extends EntityRenderer<TitanWallEntity, TitanWall
 				pose.scale(cw * 1.04f, rh * 1.04f, thick * (0.85f + 0.3f * jitter));
 				int shade = 0xFF000000 | (int) (0x8A * (0.85f + 0.3f * jitter)) << 16 | (int) (0x78 * (0.85f + 0.3f * jitter)) << 8
 						| (int) (0x66 * (0.85f + 0.3f * jitter));
-				EarthModels.rock(collector, EarthModels.slab(), state, pose, state.lightCoords, shade);
+				EarthModels.block(collector, pose, r * 37 + k, state.lightCoords, shade);
 				pose.popPose();
 			}
 		}

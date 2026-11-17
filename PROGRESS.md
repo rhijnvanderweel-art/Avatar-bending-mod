@@ -1555,7 +1555,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **Crashing Wave:** one sheet of water curling over at its crest, foam along its lip; its gathering a set of water ribbons spiralling up the legs;
   - **Icefall:** the hanging drop a heaving ball frosting over; its mark a ring of ice crystals; **Frost Barrage**, the ice spikes and **Deep Freeze's** frost are faceted crystals of ice;
   - the water spout: one twisting column with foam bands and a rolling cup; streams of water are smooth ropes;
-  - **Boulder Throw** and **Sky Crash:** rough faceted rocks, each its own shape, pebbles circling a floating one; rock chips, the Earthen Moon's rocks and the Stone Fists gauntlets are rough rocks too.
+  - **Boulder Throw** and **Sky Crash:** rough faceted rocks, each its own shape, pebbles circling a floating one; rock chips, the Earthen Moon's rocks and the Stone Fists gauntlets are rough rocks too;
+  - **Earth Wave** and **Titan Wall:** their blocks are rough lumpy blocks of earth and rock, each its own shape, no longer boxes.
 
 **Animations** (implemented, not visually verified)
 
@@ -1574,7 +1575,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   - **What the screenshots showed:** see below (the CI's in-game screenshots of the new lands, the water entrance and its shaft, and the revamped water and earth moves).
 - **Only new land changes:** the five new lands, the entrances and the library's softer edge only appear in chunks generated now; places already visited keep what they had.
 - **The old ways in still work in creative:** a player who breaks the bedrock in creative and falls still needs the potion to survive the void.
-- **Kept as boxes:** the slabs of the Earth Wave and the Titan Wall, Puppet Master's strings and the blocks of frozen ice; Rising Pillar, Stone Wall and Stone Armor are real blocks as before.
+- **Kept as they were:** Puppet Master's strings and the blocks of frozen ice; Rising Pillar, Stone Wall and Stone Armor are real blocks as before (they are the world's own blocks, raised and lowered).
 - **The new lands borrow their sounds** (chimes, the grove's creak) and particles from what the game has.
 - **gen_sounds.py:** two synth helpers shared a name, so `koh/voice` and `koh/notice` could not be generated again; fixed, but the sound files were not regenerated this round (they are unchanged).
 

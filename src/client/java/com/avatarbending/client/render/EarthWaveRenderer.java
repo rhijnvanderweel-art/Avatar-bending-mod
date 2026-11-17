@@ -125,7 +125,7 @@ public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveR
 					WindModels.rotate(pose, Axis.XP.rotationDegrees(rand(seed + k * 11) * 24f - 12f + lean * (1f - k * 0.3f)));
 					WindModels.rotate(pose, Axis.ZP.rotationDegrees(rand(seed + k * 13) * 24f - 12f));
 					pose.scale(size, size, size);
-					EarthModels.rock(collector, EarthModels.slab(), s, pose, light, k == 0 ? s.top : s.body);
+					EarthModels.block(collector, pose, seed * 7 + k, light, k == 0 ? s.top : s.body);
 					pose.popPose();
 				}
 			}

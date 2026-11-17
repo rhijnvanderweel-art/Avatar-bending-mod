@@ -1202,6 +1202,7 @@ Setup: a creative or survival world, normal difficulty. The new lands, the entra
 - [ ] **Frost Barrage, Deep Freeze, the Koizilla's ice spikes**: ice as faceted crystals, not boxes.
 - [ ] **Water spouts** (the full-moon spout, the Koizilla's water): one twisting column with foam bands and a rolling cup at the top.
 - [ ] **Boulder Throw and Sky Crash**: rough faceted rocks, each its own shape, a few pebbles circling a floating one; rock chips and the Stone Fists gauntlets look like real rock too.
+- [ ] **Earth Wave and Titan Wall** (the wall as the Avatar in the Avatar State, Earth 1-3: `/element @s avatar`, `/bending debug avatarstate start`): the wave's mound and the wall are built of rough lumpy blocks of earth and rock, each a different shape, no plain boxes.
 
 **2 players**
 

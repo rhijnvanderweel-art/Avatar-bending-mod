@@ -125,7 +125,7 @@ Fire bending sets targets alight only briefly (far shorter than lava or a fire b
 | Sky Crash | Tap: drop a boulder from the sky on your target |
 | Earth Wave | Toggle: ride a wave of earth (it rolls up and down single steps) |
 
-Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined. Thrown boulders, rock chips and the stone fists are rough faceted rocks, each boulder its own shape.
+Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined. Thrown boulders, rock chips and the stone fists are rough faceted rocks, each boulder its own shape, and the Earth Wave and the Titan Wall heave up rough blocks of earth.
 
 ### Sub-bending
 

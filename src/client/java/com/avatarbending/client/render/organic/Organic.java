@@ -250,4 +250,28 @@ public final class Organic {
 		}
 		grid(p, b, pos, rings, segs, uvScale * 2, uvScale, 0f, argb, 0f, Vec3.ZERO, light, false);
 	}
+
+	/**
+	 * A rough block of earth or rock one block across (half size 0.5 round the origin): a box with rounded edges (a
+	 * superellipsoid) whose faces bulge and dip, each {@code seed} its own shape; {@code rough} how lumpy. The Earth
+	 * Wave's heaved blocks and the Titan Wall's quarried ones (decision 130: they were plain boxes).
+	 */
+	public static void block(PoseStack.Pose p, VertexConsumer b, int seed, float rough, float uvScale, int argb, int light) {
+		int rings = 10, segs = 16;
+		float[][][] pos = new float[rings + 1][segs + 1][];
+		for (int i = 0; i <= rings; i++) {
+			double th = Math.PI * i / rings;
+			for (int j = 0; j <= segs; j++) {
+				// the corners on the diagonals, so each face gets a column of the grid
+				double ph = 2 * Math.PI * (j % segs) / segs + Math.PI / segs;
+				double sx = Math.sin(th) * Math.cos(ph), sy = Math.cos(th), sz = Math.sin(th) * Math.sin(ph);
+				double box = Math.pow(Math.pow(Math.abs(sx), 6) + Math.pow(Math.abs(sy), 6) + Math.pow(Math.abs(sz), 6), -1.0 / 6);
+				double lump = Math.sin(6.1 * sx + seed) * Math.cos(5.3 * sy + seed * 0.7) * Math.sin(5.7 * sz + seed * 1.3)
+						+ 0.4 * Math.sin(11.3 * sx + 9.1 * sz + seed * 2.1) * Math.cos(10.7 * sy + seed);
+				double r = 0.5 * box * (1 + rough * lump);
+				pos[i][j] = new float[]{(float) (sx * r), (float) (sy * r), (float) (sz * r)};
+			}
+		}
+		grid(p, b, pos, rings, segs, uvScale * 2, uvScale, 0f, argb, 0f, Vec3.ZERO, light, false);
+	}
 }
