@@ -32,7 +32,7 @@ import com.avatarbending.world.structure.ModStructures;
  * <ul>
  * <li>the wall is passage stone (unbreakable: the only way in is through the seal), its inner layer broken up with
  * the element's own stones (magma and gilded blackstone for fire, packed ice, prismarine and sea lanterns for water,
- * moss and jade for earth, calcite and pearl froglights for air);</li>
+ * moss and jade for earth, calcite, diorite and pearl froglights for air);</li>
  * <li>rings of glowing rune stones every few blocks, and right under the seal;</li>
  * <li>the element's crystals growing out of the walls, glow lichen, glow berry vines hanging off the overhangs;</li>
  * <li>near the bottom of the world many more crystals and runes, a glow from below like the light at the end.</li>
@@ -144,7 +144,7 @@ public class EntranceShaftPiece extends StructurePiece {
 			case FIRE -> (h < 0.45 ? Blocks.MAGMA_BLOCK : h < 0.8 ? Blocks.BLACKSTONE : Blocks.GILDED_BLACKSTONE).defaultBlockState();
 			case WATER -> (h < 0.45 ? Blocks.PACKED_ICE : h < 0.875 ? Blocks.PRISMARINE : Blocks.SEA_LANTERN).defaultBlockState();
 			case EARTH -> (h < 0.5 ? Blocks.MOSS_BLOCK : h < 0.875 ? Blocks.MOSSY_COBBLESTONE : Blocks.DEEPSLATE_EMERALD_ORE).defaultBlockState();
-			default -> (h < 0.55 ? Blocks.CALCITE : h < 0.875 ? Blocks.WHITE_TERRACOTTA : Blocks.PEARLESCENT_FROGLIGHT).defaultBlockState();
+			default -> (h < 0.55 ? Blocks.CALCITE : h < 0.875 ? Blocks.DIORITE : Blocks.PEARLESCENT_FROGLIGHT).defaultBlockState();
 		};
 	}
 
