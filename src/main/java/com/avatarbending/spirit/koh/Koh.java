@@ -293,6 +293,9 @@ public class Koh extends PathfinderMob {
 	 */
 	public int[] crawlCheck(ServerLevel level, int goals, int ticksEach) {
 		int inside = 0, reached = 0;
+		// where his first tick in the game would put him (he may have been called up inside the stone)
+		KohCrawler.Spot startAt = crawler.spotNear(level, position(), 5);
+		if (startAt != null) crawler.place(startAt);
 		for (int g = 0; g < goals; g++) {
 			Vec3 at = position().add(getRandom().nextGaussian() * 12, getRandom().nextGaussian() * 6, getRandom().nextGaussian() * 12);
 			KohCrawler.Spot s = crawler.spotNear(level, at, 5);

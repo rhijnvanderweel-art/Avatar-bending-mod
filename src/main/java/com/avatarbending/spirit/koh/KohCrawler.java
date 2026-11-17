@@ -89,6 +89,13 @@ final class KohCrawler {
 		sinceSurfaceChange++;
 		Direction n = koh.surface();
 		Vec3 pos = koh.position();
+		// inside the stone (blocks placed on him, a reload): out onto the nearest free spot first, or no step of his could
+		// ever fit and he would only turn from surface to surface where he is (decision 130)
+		if (!fits(level, pos)) {
+			Spot free = spotNear(level, pos, 5);
+			if (free != null) place(free);
+			return 0;
+		}
 		if (!held(level, pos, n)) return fall(level);
 		fallSpeed = 0;
 		Vec3 nv = unit(n);
