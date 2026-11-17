@@ -1417,3 +1417,99 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Wan Shi Tong** carries you to the overworld's surface straight above where you stand.
 - **Koh's keys** are Y, U, I, O, H, J, N, M, Z and V (unused by Minecraft in survival and by the mod). If you bound one of them to something, he may ask you to press it anyway.
 - **Peace of Mind** (the potion's effect) also slows the fog's madness while it lasts, so the potion lasts longer than one drink.
+
+## Requests round 21 (the owner's first play of round 20: Koizilla transitions, a real whirlpool, the spirit wilds remade, a scarier Koh, water and earth redrawn)
+
+**Done** (decision 129)
+
+- **Fixes from the owner's play:**
+  - **No spirits and no lost souls anywhere:** none could find the ground. 26.3 looks for the ground of creatures through its own list of solid blocks, and the mod's blocks were not on it, so every spirit and lost soul was placed under the world and never appeared. The mod's blocks are on all four of the game's lists now. A second fault showed in the test screenshots: spirits were only placed where the spot was empty air, and the plains are covered in ghost grass, so most tries there failed; a spot a creature can stand in is enough now. Spirits also come far more often (every 3 seconds, up to 6 round a player, 12 to 32 blocks away) and are about twice as strong. Lost souls fill the fog: one every 1.5 seconds, up to 12 round you, 8 to 24 blocks away.
+  - **The insanity meter never rose:** it skipped creative players, and the owner was testing in creative. It rises for everyone now (not in spectator).
+  - **The full-moon Water Whip** drew two tentacles on each arm; it has one on each arm now.
+  - **Beams were too strong against NPCs:** Inferno Blast, Flame Stream, Water Cannon and Gale Cannon now do 40 percent of their damage to bender NPCs and 22 percent to bosses (Hama, Iroh, Koh). Players take the same as before, since they can dodge and run (`combat.beams`).
+  - **Koh stood inside blocks:** he is only ever placed where his whole body fits.
+  - **Music:** no droning loop in the spirit wilds (the lands now only chime, croak or creak now and then), nor in the Spirit World's meadow; no lair drone and no boss music for Koh.
+- **The mask watcher, the owner's idea:** it hangs still and stares at the nearest player from up to 28 blocks, creeping closer while they look away. Look straight at it for a second and it is gone, and then right behind you: it strikes, drains your life and weakens you, then slips off to stare again. It is much stronger (60 health, 11 damage and 7 drained).
+- **Koh, scarier and harder:**
+  - **He crawls everywhere:** on the floor, up the walls and across the ceiling, wrapping round edges and leaping across gaps, his many legs rattling on the stone as he goes.
+  - **He stays in sight:** while he stalks you and while he talks he keeps where you can see him, 4.5 to 9 blocks off. If he is hidden from you (a wall, or you look away or down at his feet) for more than a second, he moves to where you see him.
+  - **Six scares, over and over:**
+    - his face suddenly right before yours;
+    - a leap straight at your camera that stops a hand from your face;
+    - a drop from the ceiling in front of you;
+    - the dark flickering, with him closer each time;
+    - a whisper right behind you: turn round and he is in your face;
+    - a burst of keys one after another.
+  - **Four jumpscares:** when he takes your face, his face lunges in, strobes, slides in from the side or rises from below, a different one each time.
+  - **His lair is dark:** black fog closes in round you and the edges of the view are dim. Instead of music, whispers far off, stone creaking, water dripping, things skittering in the walls and slow breathing all round you, and your heartbeat while he talks.
+  - **His fight is harder:** 720 health plus 260 for every other player near, he takes only three quarters of every blow, his blows hit harder, and every 9 seconds he is up on the ceiling over someone, dust falling where he will land, and drops on them.
+- **The spirit wilds, remade:**
+  - **The Fog of Lost Souls is rare and comes as one big area:** about 5 percent of the land, roughly one area every 1.5 km, each 400 to 750 blocks across, in a shallow basin, instead of many small patches joined by thin lines.
+  - **Never round the library or Koh's lair:** Wan Shi Tong's library is never built within 200 blocks of the fog, and Koh's lair never within 170.
+  - **Rivers:** fewer, narrower valleys, with rivers in them.
+  - **Three new lands:**
+    - the **Lantern Marsh**, sunk down to the water: pools everywhere (about half its ground is under water, with mud islands between), moon lotuses, lantern reeds and spirit mud;
+    - the **Elder Grove**, giant spirit trees 15 to 25 blocks tall with flared trunks, roots like buttresses, great boughs, glowing crowns and hanging vines;
+    - the **Petal Drifts**, blossom turf strewn with petals and small blossom trees.
+  - **Eight new blocks:** spirit mud, blossom turf, elder wood, elder leaves, blossom leaves, elder vines, lantern reeds and moon lotuses.
+- **Three new spirits:**
+  - the **bog lurker** (Lantern Marsh) hides under the water with only its eyes and a glowing lure showing. Come close and it rises, lunges and grabs you, dragging you down into the water and hurting you, until you break free (hit it hard enough, or after 4 seconds).
+  - the **root warden** (Elder Grove) sleeps as an old stump until you come near. Then it wakes, sweeps you away up close and, from further off, slams the ground: cracks run along the ground to you, and a moment later roots burst up round you and hold you.
+  - the **petal swarm** (Petal Drifts) is a cloud of glowing moths that settles on you, stings and blinds you. Strike it and it splits into two smaller swarms (twice at most); fire hurts it double.
+- **Wan Shi Tong's library:**
+  - **It sits in the land:** its dunes now bend into the ground round it, no longer a square cut into the landscape as if printed into the world.
+  - **The stair to the second level:** you hit your head on the gallery floor at the seventh step. It has head room now; a new check looks for this on every stair of every structure.
+  - **The dome's spiral stair:** its corners were patches of stairs going up and down twice; now each corner is a step and a landing.
+  - **Light:** lamps light the gallery's dark stretches.
+- **The Koizilla:**
+  - **Becoming water:** the giant keeps its size and slumps down into a great pool of water as big as itself. The pool then slowly draws in to the size you steer (over 5.5 seconds) instead of the giant shrinking away.
+  - **Becoming the giant again:** the water swells up into a tower as tall as the giant, the giant's shape forms in it out of water, and the giant stands there at full height with the water running off it (6 seconds).
+  - **When the form ends** (sneaking, the spirit bar running out), the giant also slumps into a pool of water instead of shrinking.
+  - **The camera watches it:** while the giant melts, while the pool draws in and while the water swells back into the giant, the camera stands as far off as the giant's own camera and only then eases in (or out). The first test screenshots were taken from the water form's close camera, which ended up inside the hundred-block body of water and showed nothing of the change.
+  - **The hotbar waves** reach the bottom of the screen, and they are only there while you are the Koizilla (they stayed behind after untransforming).
+  - **The whirlpool** is a real hole in the sea now, no longer a flat plate: the sea's surface is not drawn inside it, and a turning funnel of water goes down into the sea, steepening into a dark shaft with La's light far below.
+  - **Spirit Regeneration** draws thick streams of water up out of the sea all round you, one after another. They arc up and pour into La's light in your chest, with beads of light running along them, and the light swells as more of them arrive.
+- **Water and earth redrawn** like fire and air (not Rising Pillar or Stone Armor, as asked): smooth painted sprites instead of square particles. Water sends up soft mist, drops stretched along their flight, splash crowns, foam, steam and tumbling ice shards; earth sends up grainy dust in the colour of the ground it came from and chips of rock. Both are dimmer where it is dark.
+- **Fire Daggers** look as they did in round 17 again: the blades' glow, the embers at the fists and the old streaks on the stabs, without this round's flame effects.
+- **First person:**
+  - smooth sprites fade out when they come right up to your eye, where they used to fill the view; drops flying past fade by their whole length;
+  - Flame Stream and Inferno Blast come from your fists low in the view. Their hot roots are soft glows (the test screenshots showed the old strips, seen end-on, as two pale wedges in the middle of the view), and your own flames start a little further out, smaller and see-through, so you can see what you aim at;
+  - Water Cannon gathers low between your hands and its jet starts a little way out.
+- **Debris from grass** is the colour of earth (it came out lime green).
+
+**Animations** (implemented, not visually verified)
+
+- **The Koizilla:** the giant slumping into water and the pool drawing in; the water swelling into a tower and the giant forming in it and standing up wet. The whirlpool's turning funnel and the regeneration's streams are drawn as moving shapes. Checked only in the CI's in-game screenshots (still frames).
+- **Koh:** crawling on walls and ceilings (his body turned to the surface he is on), his leaps, his drop from the ceiling, his leap at the camera, and the four jumpscares.
+- **The mask watcher:** its stare, its vanishing and appearing behind you.
+- **The new spirits** (Blender models for the lurker and the warden, sprites for the swarm):
+  - the lurker hiding, rising, grabbing and sinking;
+  - the warden waking, sweeping and slamming;
+  - the swarm's moths settling, stinging and splitting.
+- **Water and earth sprites:** their drift, stretch, spin and fade. Fire Daggers keep round 17's animation.
+
+**Sounds** (implemented, not heard)
+
+- **Koh:** his legs on the stone, his lair's noises (stone creaking, water dripping, something skittering, breathing, whispers far off), a whisper right behind you, the dark flickering, his leap and his drop from the ceiling.
+- **Spirits:** the mask watcher noticing you look back; the bog lurker's gurgle, rise and grab; the root warden's groan, its waking, its slam and the roots bursting up; the petal swarm's wings, its sting and its splitting.
+- **The new lands:** now and then the Lantern Marsh croaks and the Elder Grove's old trees creak.
+- **Removed:** the spirit wilds' and the Spirit World's music loops, Koh's lair drone and his boss music.
+
+**Not done / known issues**
+
+- **Not played or heard by the owner yet.** The test client has no sound. The CI's in-game screenshots (software rendering) were taken of the Koizilla's transitions, the whirlpool, the regeneration, the new lands, the new spirits and the water, earth and first-person fire moves (see TESTING.md).
+- **Only new land changes:** the remade spirit wilds (rarer fog, rivers, the new lands, the library's dunes) only appear in chunks generated now. Places already visited keep their old land, and a library or lair already built stays as it was (stairs included). A fresh world, or wilds not yet visited, shows the new ones.
+- **The moon lotus** can be placed on any block, not only on water.
+- **The new water and earth sprites** are only dimmed by the block light where they are, not by night.
+- **The whirlpool's hole:** while it is open the sea's own water is not drawn in a round column round it (the game redraws those chunks when it opens and closes). Seen from under the water, or from the side, the sea ends there in a sharp round wall.
+- **The hidden bog lurker** shows only its eyes and lure; you cannot see its body under the water until it rises.
+- **Koh's crawling** on very rough walls may look jerky: he steps from one flat spot to the next.
+- **Inferno Blast in first person** still fills much of the view with fire once the cone opens out; it is lighter than before but you are standing at the point of a cone of fire.
+
+**Deviations**
+
+- **"Get rid of the music when you enter the spirit world"** was read as both spirit worlds: the spirit wilds and the Spirit World's meadow have no music loop now.
+- **The hotbar waves** show only while you are the Koizilla, no longer while you merely could transform.
+- **The bog lurker's hold** breaks after 12 damage or 4 seconds. The swarm splits at most twice. The root warden falls asleep again after 30 seconds without prey.
+- **Where structures may stand:** the library may now also stand in the Petal Drifts, and Koh's lair in the Elder Grove.
+- **Beams against NPCs:** the four beams are weaker against NPCs and bosses only; their damage to players and to other mobs is unchanged.

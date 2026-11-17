@@ -1195,6 +1195,80 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 - **Achievements**: `Achievements.stateMove` (a bit mask stat `avatar_moves_used`), `checkAll` (every 5 seconds:
   every `bending/` achievement but `every_achievement` done). The new event names are constants in `Achievements`.
 
+### 4.31 Round 21: Koizilla transitions, the whirlpool, the spirit wilds remade, a scarier Koh, water and earth (decision 129)
+
+- **Heightmap tags** (the reason the owner met no spirits): 26.3's motion heightmaps read block tags, and each its
+  own: `MOTION_BLOCKING` reads `minecraft:blocks_motion_in_heightmap`, `MOTION_BLOCKING_NO_LEAVES` reads
+  `minecraft:blocks_motion_in_heightmap_no_leaves` (which includes `minecraft:blocks_motion_no_leaves`). Round 20 had
+  filled only the first, so every spawn that asked `MOTION_BLOCKING_NO_LEAVES` for the ground got the bottom of the
+  world. `gen_structures.motion_blocking_tag` now puts every solid block of the mod in all four motion tags
+  (`blocks_motion`, `blocks_motion_no_leaves`, `blocks_motion_in_heightmap`, `blocks_motion_in_heightmap_no_leaves`;
+  leaves left out of the two no-leaves tags).
+  `SpiritSpawner` also accepts a spot without collision, not only air (the heightmap stops under plants).
+- **Small fixes**: `Insanity.tick` counts creative players; the full-moon Water Whip draws one tentacle per arm
+  (`WaterLayers`, `WaterVisualsRenderer`); `BendingDamage.againstBeam` scales the four held beams (a set of ability
+  ids) against NPC benders (`combat.beams.vsBender`) and bosses (`vsBoss`: `NpcVariant.Kind.CHARACTER` and Koh);
+  Koh's boss bar plays no music (`setPlayBossMusic(false)`), the lair no loop, the wilds' biomes no music (rare
+  ambient additions only).
+- **The mask watcher** (`npc/Spirit`, kind WATCHER): stares from up to `stareRange`; a player looking within
+  `stareAngle` degrees of it for `stareTicks` sends it behind them (`behindDistance`), it strikes and drains, then
+  retreats `retreatMin..retreatMax` to stare again; it creeps closer (from `creepFrom`) while unwatched.
+- **Koh** (`spirit/koh/`): `KohCrawler` keeps him on a surface (floor, wall or ceiling: it finds surface spots, wraps
+  round edges and leaps across gaps, and only places him where his box fits); `Koh` turns his body to the surface.
+  `KohEncounter` keeps him in the visitor's sight (out of sight for `relocateUnseenTicks` and he moves into it,
+  `inViewMin..inViewMax` off) and runs six scares (face to face, a leap at the camera, a drop from the ceiling,
+  flickers, a whisper behind, key bursts). `KohClient` draws the jumpscare four ways (`jumpStyle`), the flicker, the
+  dark (`fog`/`fogColor` through `FogRendererMixin`, a dim vignette) and plays the lair's noises
+  (`koh.creak/drip/skitter_far/breath/whisper_far`). The fight: `damageTaken`, drops from the ceiling (`dropEvery`).
+- **The spirit wilds' data is generated** (`tools/gen_spirit_wilds.py`; never hand-edit
+  `dimension/spirit_wilds.json`, `worldgen/noise_settings/spirit_wilds.json`, `worldgen/noise/spirit_wilds_*`,
+  `worldgen/biome/*` of the wilds, their features and placed features). Its constants are the knobs: the fog's own
+  noise and `FOG_FROM`, the realm noise for the marsh (`MARSH_BELOW`, `MARSH_SINK`, `MARSH_POOLS`, `MARSH_RAMP`) and
+  the high lands (`HIGH_FROM`, `PETALS_FROM` on humidity), the valleys (`VALLEY_WIDTH`, `VALLEY_DEPTH`, sea level -340:
+  rivers). `tools/wilds_map_preview.py` imitates vanilla's NormalNoise (same octaves and value factor, not the seed's
+  permutations) and prints each biome's share, how much is under water and the fog areas' sizes; its `ground()` copies
+  `final_density` by hand: change both together.
+- **Features** (`world/feature/SpiritTreeFeature`): a 26.3 feature is an interface; a record implementing it with a
+  `MapCodec` is registered in `BuiltInRegistries.FEATURE_TYPE` (`ModStructures.SPIRIT_TREE`), and its JSON fields sit
+  flat beside `"type"`. The trees write only within one chunk of their origin (a feature may touch its 3 x 3 chunks).
+- **Structures**: `PartsStructure` takes `avoid_biomes` (a biome holder set, `RegistryCodecs.holderSet` from
+  `net.minecraft.core.registries.codec`) and `avoid_radius` and samples the biome resolver round a site before
+  accepting it. `Part.Mode.MOUND` (the library): columns of the template made only of its fill block are not placed
+  but shape the ground (`PartPiece.measureMound`, `shapeMound`; a skin cache), filled or cut to their height inside and
+  bent back to the natural ground over the last blocks before the template's edge; natural ground is the tag
+  `avatarbending:natural_ground` (`gen_structures.py`). `gen_structures.check_stair_headroom` fails the generator when
+  a climbing step lacks three free blocks above it.
+- **New spirits** (`npc/Spirit` kinds LURKER, WARDEN, SWARM; synced `HIDDEN`, `GENERATION`): the lurker hides (only its
+  eyes and lure drawn), rises, holds (`HOLD` animation, `holdTicks`, `breakFree` damage) and sinks; the warden sleeps
+  hidden as a stump, wakes (`wakeRange`), sweeps and snares (`KOH_ROOTS` through `TempBlocks`, removed after
+  `rootTicks`); the swarm splits when hurt (`splits`, `generation`) and takes `fireMultiplier`. Models from
+  `tools/blender/build_spirits.py` (`bog_lurker`, `root_warden`); the swarm is sprites (`SpiritClientFx.tickSwarms`).
+- **The Koizilla's transitions**: `KoizillaEntity.melt` (an ending body melts, it no longer shrinks; the renderer
+  collapses its vertices into a spreading pool drawn as water), `setupRisen`/`risenAge` (a body made from the water
+  stands at once, its wet overlay clearing), `KoiWaterRenderer` (FORMING: from the pool `poolReach` x `poolHeight` to
+  the steered size over `formTicks`; REGROW: the tower, then `KoizillaRenderer.submitWaterGiant` forming in it),
+  `KoizillaClient.transitionCamera` (the camera as far off as the giant's while it changes; `cameraHoldTicks`).
+  `FightingHud.koiWaves` only while in the form, painted to the bottom of the screen.
+- **The whirlpool's hole**: `client/water/WhirlpoolHoles` keeps the open whirlpools as an immutable array (read by the
+  section builder's threads); `client/mixin/FluidRendererMixin` cancels `FluidRenderer.tesselate` for water inside one;
+  `ClientLevel.setSectionRangeDirty` rebuilds the sections when one opens or closes. `WhirlpoolRenderer` draws the
+  funnel (wall, sea ring, shaft, shimmer, rim, eye; `drop()` the depth profile).
+- **Spirit Regeneration**: `client/render/KoizillaRegenVisuals` (streams as tubes along cubic arcs into the chest,
+  beads, the swelling light), fed by `KoizillaClientFx.regenStreams` from the ability's effect.
+- **Water and earth with soft sprites**: `client/fx/MatterFx` (spray, drop, steam, shard, splash, dust, rock; colours
+  shaded by `lit`; `colour` maps grass and plants to dirt); the new `Vfx` kinds DROP (stretched), SPLASH, FOAM, DUST,
+  ROCK, SHARD (textures in `tools/vfx_textures.py`); `WaterClientFx.spawn` and `EarthClientFx.spawn` route the old
+  particle calls there. Rising Pillar and Stone Armor are untouched.
+- **First person**: `Vfx.render` fades a sprite within about its size of the eye (a stretched one by its length);
+  `FireVisualsRenderer.jet` draws its own bender's roots as glows from fists low in the view; `FireClientFx.torrent`
+  starts its own bender's flames 1.5 blocks out, smaller and see-through; `WaterVisualsRenderer.cannon` gathers low
+  between the hands. Fire Daggers are round 17's again (`DaggerVisuals`, `FireClientFx.daggerSwing`).
+- **Tests**: the world test checks the lurker and warden start hidden and a struck swarm's generation and health (a
+  swarm split in a chunk that is only loaded, not entity-ticking, is not found by `getEntitiesOfClass`). The shots
+  (`KoizillaShots`, `SpiritWildsShots`, `AbilityShots`) show the transitions, the whirlpool on a poured sea, the
+  regeneration, the new lands (found with the level's own `getBiome`), the new spirits, the dark lair and the moves in
+  first person, and log how many spirits and lost souls came. `/fill` places at most 32768 blocks at once.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -1737,7 +1811,9 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `item.waterskin_fill`: item.waterskin_fill, item.v_bottle_fill
 - `koh.air_gather`: koh.v_gather, air.gust +8t
 - `koh.defeat`: koh.v_defeat, koh.v_moan
+- `koh.drop`: koh.v_drop, koh.v_creak
 - `koh.earth_gather`: koh.v_gather, koh.v_creak
+- `koh.legs`: koh.v_legs, koh.v_creak
 - `koh.lunge`: koh.v_strike, koh.v_skitter
 - `koh.notice`: koh.v_notice, koh.v_moan +6t
 - `koh.roar`: koh.v_roar_synth, koh.v_roar
@@ -1745,6 +1821,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `koh.scream`: koh.v_scream, koh.v_shriek, koh.v_roar
 - `koh.skitter`: koh.v_skitter, koh.v_creak
 - `koh.sting`: koh.v_sting, koh.v_shriek
+- `koh.sting_close`: koh.v_sting, koh.v_shriek
 - `koh.strike`: koh.v_strike, koh.v_creak
 - `koh.voice`: koh.v_voice, koh.v_listen
 - `koizilla.chunk_impact`: earth.v_smash_heavy, fire.v_explode, earth.v_deepslate +4t
@@ -1787,6 +1864,10 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `lightning.strike`: lightning.strike, lightning.v_trident, lightning.v_thunder +2t
 - `lightning.stunned`: lightning.stunned, lightning.v_deplete
 - `npc.notice`: npc.notice_cry, ui.fighting_on +2t
+- `spirit.bog_lurker_attack`: water.v_splash, spirit.v_lurker +2t
+- `spirit.bog_lurker_grab`: spirit.v_lurker, water.v_splash
+- `spirit.bog_lurker_hurt`: spirit.v_lurker, water.v_splash
+- `spirit.bog_lurker_idle`: spirit.v_lurker
 - `spirit.fade`: avatar.v_beacon_off, spirit.chime +4t
 - `spirit.hollow_stag_attack`: earth.v_heavy_step, air.v_whirl +3t
 - `spirit.hollow_stag_hurt`: npc.v_hit, earth.v_basalt
@@ -1801,6 +1882,16 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `spirit.mask_watcher_blink`: air.v_deflect, avatar.v_beacon_off
 - `spirit.mask_watcher_hurt`: npc.v_hit
 - `spirit.mask_watcher_idle`: blood.v_underwater
+- `spirit.petal_swarm_attack`: spirit.v_swarm
+- `spirit.petal_swarm_hurt`: spirit.v_swarm
+- `spirit.petal_swarm_idle`: spirit.v_swarm
+- `spirit.petal_swarm_split`: spirit.v_swarm, spirit.chime +3t
+- `spirit.root_warden_attack`: spirit.v_warden
+- `spirit.root_warden_hurt`: spirit.v_warden
+- `spirit.root_warden_idle`: spirit.v_warden
+- `spirit.root_warden_roots`: koh.creak, earth.v_smash_heavy
+- `spirit.root_warden_slam`: earth.v_smash_heavy, spirit.v_warden +2t
+- `spirit.root_warden_wake`: spirit.v_warden, koh.creak +6t
 - `spirit.stone_crab_attack`: earth.v_basalt
 - `spirit.stone_crab_hurt`: earth.v_stone
 - `spirit.stone_crab_idle`: earth.v_stone_step
@@ -1848,7 +1939,7 @@ A cue (`data/avatarbending/sound_cue/<group>/<name>.json`, id `<group>.<name>`) 
 - `water.whip_off`: water.whip_off, water.v_empty
 - `water.whip_on`: water.whip_on, water.v_fill
 
-229 cues.
+246 cues.
 
 ## D. Config defaults
 
@@ -2114,6 +2205,8 @@ mobs.bigGameMultiplier = 3.5
 mobs.healthFrom = 60.0
 mobs.healthPer = 200.0
 mobs.healthBonusMax = 1.5
+beams.vsBender = 0.4
+beams.vsBoss = 0.22
 beamClash.pressesToWin = 36
 beamClash.empoweredMultiplier = 1.25
 beamClash.avatarStateMultiplier = 1.2
@@ -2329,7 +2422,7 @@ irohHostile = 10.0
 
 ### `koizilla`
 
-The Koizilla form (decision 126): La the ocean spirit and a bender as one giant of glowing water, height blocks tall. Granted with /bending creative koizilla; the Koizilla key transforms. La circles the player for transformTicks (two rounds, then up and down into the head); the burst of light grows for flashTicks and fades over flashFadeTicks while the giant rises over growTicks (the player's own cutscene lasts cutsceneTicks). It melts away over revertTicks when the form ends: shiftPresses sneak presses within shiftWindowTicks, death, or leaving. As the giant the player has bonusHealth more health, takes damageTaken of every hit (0.3 = 70 percent resistance), heals healPerSecond and cannot use items. It walks at walkSpeed blocks a tick (acceleration is how fast it gathers speed; decision 127 doubled it), striding every walkStrideBlocks (swimStrideBlocks when it swims) in its animation, turns turnDegrees a tick after its rider's eyes and rises or sinks at most riseSpeed a tick. Its foot is sensed over a ring footprint (in body heights) wide; where at least 7 of 9 spots there are water swimDepth or deeper it swims: swimSpeed, sunk swimSubmerge of its height (to the waist), nothing drawn below the water. clingTop (in body heights) is how high the water clings to it there (to the stomach), clingBand how tall that clinging skirt is at most, in blocks. rootTicks: how long a cast keeps it from walking. cameraDistance and cameraHeight: the third-person camera of the giant's player, that far behind the resting seat and that high above its eyes (the view switches to third person by itself; first person stays possible; decision 127 brought it closer, inside the usual view distance, never further than about two thirds of the view distance, and high enough that the crosshair passes over the giant's crest with its head and shoulders below it, above the hotbar; its solid body would otherwise hide everything before it). Its glowing rim and its water shimmer are drawn within glowDistance of the camera (shimmer: false leaves the shimmer out). Every lightEvery ticks it lights the ground round its foot and its hands (lightLevel). farRadius: how far its bursts and shakes are sent. hudWaveSpeed: the waves round the ability bar of someone who can transform, in pixels a tick. Spirit (decision 128): the form has a bar of its own that empties in staminaSeconds of being the giant (staminaWaterDrain of that speed as water, staminaInWaterDrain while standing in deep water) and faster with every move (each move's formCost); when it is empty the player becomes themselves again. Below staminaLow the bar pulses and a warning sounds. Clients hear of it in steps of staminaSyncStep.
+The Koizilla form (decision 126): La the ocean spirit and a bender as one giant of glowing water, height blocks tall. Granted with /bending creative koizilla; the Koizilla key transforms. La circles the player for transformTicks (two rounds, then up and down into the head); the burst of light grows for flashTicks and fades over flashFadeTicks while the giant rises over growTicks (the player's own cutscene lasts cutsceneTicks). It melts away over revertTicks when the form ends (decision 129: it keeps its size and slumps into a pool of water, it no longer shrinks): shiftPresses sneak presses within shiftWindowTicks, death, or leaving. As the giant the player has bonusHealth more health, takes damageTaken of every hit (0.3 = 70 percent resistance), heals healPerSecond and cannot use items. It walks at walkSpeed blocks a tick (acceleration is how fast it gathers speed; decision 127 doubled it), striding every walkStrideBlocks (swimStrideBlocks when it swims) in its animation, turns turnDegrees a tick after its rider's eyes and rises or sinks at most riseSpeed a tick. Its foot is sensed over a ring footprint (in body heights) wide; where at least 7 of 9 spots there are water swimDepth or deeper it swims: swimSpeed, sunk swimSubmerge of its height (to the waist), nothing drawn below the water. clingTop (in body heights) is how high the water clings to it there (to the stomach), clingBand how tall that clinging skirt is at most, in blocks. rootTicks: how long a cast keeps it from walking. cameraDistance and cameraHeight: the third-person camera of the giant's player, that far behind the resting seat and that high above its eyes (the view switches to third person by itself; first person stays possible; decision 127 brought it closer, inside the usual view distance, never further than about two thirds of the view distance, and high enough that the crosshair passes over the giant's crest with its head and shoulders below it, above the hotbar; its solid body would otherwise hide everything before it). Its glowing rim and its water shimmer are drawn within glowDistance of the camera (shimmer: false leaves the shimmer out). Every lightEvery ticks it lights the ground round its foot and its hands (lightLevel). farRadius: how far its bursts and shakes are sent. hudWaveSpeed: the waves round the ability bar of someone who can transform, in pixels a tick. Spirit (decision 128): the form has a bar of its own that empties in staminaSeconds of being the giant (staminaWaterDrain of that speed as water, staminaInWaterDrain while standing in deep water) and faster with every move (each move's formCost); when it is empty the player becomes themselves again. Below staminaLow the bar pulses and a warning sounds. Clients hear of it in steps of staminaSyncStep.
 
 ```
 height = 100.0
@@ -2338,7 +2431,7 @@ flashTicks = 14
 flashFadeTicks = 26
 growTicks = 34
 cutsceneTicks = 150
-revertTicks = 24
+revertTicks = 50
 shiftPresses = 3
 shiftWindowTicks = 30
 bonusHealth = 180.0
@@ -2387,7 +2480,7 @@ voidSafeAbove = -300.0
 
 ### `fogOfLostSouls`
 
-The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance.
+The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance. Round 21 (decision 129): many more lost souls, nearer (the fog hides anything much further than 30 blocks), and the madness rises in creative too.
 
 ```
 riseSeconds = 150.0
@@ -2419,71 +2512,104 @@ otherDrink = 4.0
 peacefulPotion = 70.0
 fatiguePerMeal = 1.0
 fatigueRecoverSeconds = 40.0
-soulSpawnEveryTicks = 100
-soulsPerPlayer = 5
-soulMinDistance = 18.0
-soulMaxDistance = 40.0
+soulSpawnEveryTicks = 30
+soulsPerPlayer = 12
+soulMinDistance = 8.0
+soulMaxDistance = 24.0
 soulMinY = -372
 shipwreckPotionChance = 0.25
 ```
 
 ### `spirits`
 
-The wild spirits of the spirit wilds (decision 128). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher blinks behind a prey further than blinkFrom (every blinkCooldown), weakens for weakTicks and drains drain health into itself on drainTick; the crab slams within slamRadius and slows for slowTicks.
+The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher stares and strikes from behind (see its own _comment); the crab slams within slamRadius and slows for slowTicks. Decision 129 added the bog lurker, the root warden and the petal swarm (each explained in its own _comment) and weights for the Lantern Marsh, the Elder Grove and the Petal Drifts.
 
 ```
-spawnEveryTicks = 160
-perPlayer = 3
-minDistance = 22.0
-maxDistance = 40.0
+spawnEveryTicks = 60
+perPlayer = 6
+minDistance = 12.0
+maxDistance = 32.0
 weights.spirit_plains.lantern_wisp = 3
 weights.spirit_plains.hollow_stag = 3
 weights.spirit_plains.ink_serpent = 1
-weights.spirit_plains.mask_watcher = 0
+weights.spirit_plains.mask_watcher = 1
 weights.spirit_plains.stone_crab = 2
+weights.spirit_plains.bog_lurker = 0
+weights.spirit_plains.root_warden = 1
+weights.spirit_plains.petal_swarm = 1
 weights.spirit_dunes.lantern_wisp = 1
 weights.spirit_dunes.hollow_stag = 0
 weights.spirit_dunes.ink_serpent = 2
-weights.spirit_dunes.mask_watcher = 0
+weights.spirit_dunes.mask_watcher = 1
 weights.spirit_dunes.stone_crab = 3
+weights.spirit_dunes.bog_lurker = 0
+weights.spirit_dunes.root_warden = 0
+weights.spirit_dunes.petal_swarm = 0
 weights.fog_of_lost_souls.lantern_wisp = 2
 weights.fog_of_lost_souls.hollow_stag = 0
 weights.fog_of_lost_souls.ink_serpent = 0
 weights.fog_of_lost_souls.mask_watcher = 4
 weights.fog_of_lost_souls.stone_crab = 0
-lantern_wisp.health = 14.0
+weights.fog_of_lost_souls.bog_lurker = 0
+weights.fog_of_lost_souls.root_warden = 0
+weights.fog_of_lost_souls.petal_swarm = 0
+weights.lantern_marsh.lantern_wisp = 3
+weights.lantern_marsh.hollow_stag = 0
+weights.lantern_marsh.ink_serpent = 2
+weights.lantern_marsh.mask_watcher = 1
+weights.lantern_marsh.stone_crab = 0
+weights.lantern_marsh.bog_lurker = 5
+weights.lantern_marsh.root_warden = 0
+weights.lantern_marsh.petal_swarm = 1
+weights.elder_grove.lantern_wisp = 2
+weights.elder_grove.hollow_stag = 3
+weights.elder_grove.ink_serpent = 0
+weights.elder_grove.mask_watcher = 1
+weights.elder_grove.stone_crab = 1
+weights.elder_grove.bog_lurker = 0
+weights.elder_grove.root_warden = 5
+weights.elder_grove.petal_swarm = 1
+weights.petal_drifts.lantern_wisp = 2
+weights.petal_drifts.hollow_stag = 2
+weights.petal_drifts.ink_serpent = 0
+weights.petal_drifts.mask_watcher = 1
+weights.petal_drifts.stone_crab = 0
+weights.petal_drifts.bog_lurker = 0
+weights.petal_drifts.root_warden = 1
+weights.petal_drifts.petal_swarm = 5
+lantern_wisp.health = 32.0
 lantern_wisp.speed = 0.16
 lantern_wisp.sight = 12.0
 lantern_wisp.attackRange = 4.0
 lantern_wisp.attackTicks = 10
 lantern_wisp.hitTick = 4
 lantern_wisp.cooldown = 60
-lantern_wisp.damage = 4.0
+lantern_wisp.damage = 8.0
 lantern_wisp.burstRadius = 4.0
 lantern_wisp.blindTicks = 60
-hollow_stag.health = 30.0
+hollow_stag.health = 64.0
 hollow_stag.speed = 0.28
 hollow_stag.sight = 14.0
 hollow_stag.attackRange = 5.5
 hollow_stag.attackTicks = 12
 hollow_stag.hitTick = 5
 hollow_stag.cooldown = 70
-hollow_stag.damage = 6.0
+hollow_stag.damage = 12.0
 hollow_stag.chargeSpeed = 0.85
 hollow_stag.knockback = 1.3
-ink_serpent.health = 22.0
+ink_serpent.health = 46.0
 ink_serpent.speed = 0.18
 ink_serpent.sight = 12.0
 ink_serpent.attackRange = 2.6
 ink_serpent.attackTicks = 12
 ink_serpent.hitTick = 5
 ink_serpent.cooldown = 45
-ink_serpent.damage = 5.0
+ink_serpent.damage = 10.0
 ink_serpent.spitRange = 10.0
 ink_serpent.spitSpeed = 0.9
-ink_serpent.spitDamage = 3.0
+ink_serpent.spitDamage = 6.0
 ink_serpent.inkTicks = 60
-mask_watcher.health = 26.0
+mask_watcher.health = 60.0
 mask_watcher.speed = 0.12
 mask_watcher.sight = 12.0
 mask_watcher.attackRange = 2.6
@@ -2491,21 +2617,70 @@ mask_watcher.attackTicks = 12
 mask_watcher.hitTick = 4
 mask_watcher.drainTick = 6
 mask_watcher.cooldown = 70
-mask_watcher.damage = 3.0
-mask_watcher.drain = 4.0
+mask_watcher.damage = 11.0
+mask_watcher.drain = 7.0
 mask_watcher.weakTicks = 100
-mask_watcher.blinkFrom = 6.0
-mask_watcher.blinkCooldown = 140
-stone_crab.health = 40.0
+mask_watcher.stareRange = 28.0
+mask_watcher.stareAngle = 11.0
+mask_watcher.stareTicks = 20
+mask_watcher.behindDistance = 1.8
+mask_watcher.creepFrom = 9.0
+mask_watcher.retreatMin = 12.0
+mask_watcher.retreatMax = 18.0
+stone_crab.health = 84.0
 stone_crab.speed = 0.18
 stone_crab.sight = 10.0
 stone_crab.attackRange = 3.0
 stone_crab.attackTicks = 12
 stone_crab.hitTick = 5
 stone_crab.cooldown = 60
-stone_crab.damage = 7.0
+stone_crab.damage = 13.0
 stone_crab.slamRadius = 2.6
 stone_crab.slowTicks = 60
+bog_lurker.health = 70.0
+bog_lurker.speed = 0.2
+bog_lurker.sight = 14.0
+bog_lurker.attackRange = 2.8
+bog_lurker.attackTicks = 10
+bog_lurker.hitTick = 5
+bog_lurker.cooldown = 80
+bog_lurker.damage = 9.0
+bog_lurker.lungeSpeed = 0.45
+bog_lurker.ambushRange = 6.0
+bog_lurker.holdTicks = 80
+bog_lurker.dragDamage = 3.0
+bog_lurker.breakFree = 12.0
+bog_lurker.sinkTicks = 120
+bog_lurker.relocate = 10.0
+root_warden.health = 120.0
+root_warden.speed = 0.17
+root_warden.sight = 16.0
+root_warden.attackRange = 3.2
+root_warden.attackTicks = 12
+root_warden.hitTick = 5
+root_warden.cooldown = 70
+root_warden.damage = 14.0
+root_warden.sweepRadius = 2.8
+root_warden.knockback = 1.4
+root_warden.wakeRange = 7.0
+root_warden.sleepAfter = 600
+root_warden.snareRange = 14.0
+root_warden.snareDelay = 16
+root_warden.snareDamage = 8.0
+root_warden.rootRadius = 1.8
+root_warden.rootTicks = 50
+petal_swarm.health = 36.0
+petal_swarm.speed = 0.28
+petal_swarm.sight = 14.0
+petal_swarm.attackRange = 1.4
+petal_swarm.attackTicks = 10
+petal_swarm.hitTick = 5
+petal_swarm.cooldown = 20
+petal_swarm.damage = 3.0
+petal_swarm.stingEvery = 15
+petal_swarm.blindTicks = 50
+petal_swarm.splits = 2
+petal_swarm.fireMultiplier = 2.0
 ```
 
 ### `library`
@@ -2526,7 +2701,7 @@ carryFallGuardTicks = 200
 
 ### `koh`
 
-Koh, the Face Stealer (decision 128), in his lair in the spirit wilds. facelessSeconds: how long a stolen face stays stolen (or until he is beaten). waitChecks: half-second checks the lair waits for him to load before calling him up. returnMinutes: how long he is gone after he is beaten. headForward and headHeight: where his face is, from where he stands.
+Koh, the Face Stealer (decision 128), in his lair in the spirit wilds. facelessSeconds: how long a stolen face stays stolen (or until he is beaten). waitChecks: half-second checks the lair waits for him to load before calling him up. returnMinutes: how long he is gone after he is beaten. headForward and headHeight: where his face is, from where he stands. Round 21 (decision 129): he crawls on the floor, the walls and the ceiling at crawlSpeed blocks a tick (times the speed asked), and is never inside a block.
 
 ```
 facelessSeconds = 180
@@ -2534,6 +2709,7 @@ waitChecks = 12
 returnMinutes = 20
 headForward = 0.0
 headHeight = 3.2
+crawlSpeed = 0.22
 encounter.lairRadius = 46.0
 encounter.approachSpeed = 0.9
 encounter.approachGiveUpTicks = 900
@@ -2558,9 +2734,9 @@ encounter.promptJitterTicks = 60
 encounter.promptWindowStart = 46
 encounter.promptWindowEnd = 24
 encounter.answerSlackTicks = 12
-encounter.firstScareTicks = 220
-encounter.scareEveryTicks = 220
-encounter.scareJitterTicks = 140
+encounter.firstScareTicks = 100
+encounter.scareEveryTicks = 130
+encounter.scareJitterTicks = 90
 encounter.faceToFaceDistance = 2.2
 encounter.faceToFaceTicks = 40
 encounter.rushSpeed = 2.6
@@ -2570,19 +2746,28 @@ encounter.burstKeys = 4
 encounter.burstWindow = 22
 encounter.burstGapTicks = 6
 encounter.jumpscareTicks = 34
-fight.health = 420.0
-fight.healthPerExtraPlayer = 180.0
+encounter.relocateUnseenTicks = 25
+encounter.stalkMax = 18.0
+encounter.inViewMin = 4.5
+encounter.inViewMax = 9.0
+encounter.rushLeapTicks = 6
+encounter.dropWaitTicks = 20
+encounter.flickerEveryTicks = 10
+encounter.flickers = 4
+encounter.behindTicks = 80
+fight.health = 720.0
+fight.healthPerExtraPlayer = 260.0
 fight.leash = 56.0
-fight.faceSeconds = 12
+fight.faceSeconds = 10
 fight.secondWindFaster = 0.7
-fight.ownDamage = 9.0
+fight.ownDamage = 12.0
 fight.monkeySpeed = 2.1
-fight.monkeyDamage = 6.0
+fight.monkeyDamage = 9.0
 fight.monkeyBlinkEvery = 60
 fight.monkeyBlinkCooldown = 30
 fight.monkeyDodgeChance = 0.35
 fight.monsterSpeed = 0.8
-fight.monsterDamage = 16.0
+fight.monsterDamage = 21.0
 fight.monsterKnockback = 1.8
 fight.strikeReach = 5.0
 fight.strikeRadius = 3.2
@@ -2593,17 +2778,22 @@ fight.benderKeepAway = 10.0
 fight.benderGap = 70
 fight.benderWindup = 20
 fight.breathRange = 11.0
-fight.breathDamage = 4.0
+fight.breathDamage = 6.0
 fight.airRadius = 9.0
-fight.airDamage = 6.0
+fight.airDamage = 8.0
 fight.airKnockback = 2.2
 fight.earthRadius = 2.6
-fight.earthDamage = 11.0
+fight.earthDamage = 14.0
 fight.waterRadius = 12.0
 fight.waterPull = 0.12
-fight.waterDamage = 4.0
+fight.waterDamage = 6.0
 fight.boltRadius = 2.4
-fight.boltDamage = 10.0
+fight.boltDamage = 13.0
+fight.damageTaken = 0.75
+fight.dropEvery = 180
+fight.dropTelegraph = 18
+fight.dropDamage = 18.0
+fight.dropRadius = 3.6
 ```
 
 ### `abilities`
@@ -2681,7 +2871,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 - `oceans_wrath`: cooldown=900; staminaCost=0.0; callTicks=30; releaseTicks=24; formCost=0.12
 - `domain`: cooldown=1200; staminaCost=0.0; cutsceneTicks=110; castTicks=40; holdTicks=50; riseTicks=60; fallTicks=50; radius=200.0; height=150.0; depth=40.0; durationTicks=900; wallThickness=8.0; wallDamagePerTick=1.0; wallPush=0.9; syncRadius=500.0; segments=160; alpha=0.72; slopeWidth=210.0; wallSink=0.08; slopePush=0.7; formCost=0.1
 - `ice_spikes`: cooldown=10; staminaCost=0.0; range=140.0; castTicks=9; count=5; stagger=2; spread=15.0; minLength=20.0; maxLength=36.0; baseRadius=3.4; maxTilt=58.0; growTicks=8; damage=34.0; hitRadius=2.5; knockback=2.2; lift=1.2; lingerTicks=150; crumbleTicks=14; satellites=3; satelliteDamage=0.6; frostRadius=2.2; frostChance=0.65; frostLineStep=6.0; frostLineTicks=5; maxBlocks=14000; slowTicks=50; formCost=0.05
-- `water_form`: cooldown=20; staminaCost=0.0; staminaPerSecond=0.0; formCost=0.0; minLength=4.0; minWidth=3.0; minHeight=2.5; maxLength=70.0; maxWidth=40.0; maxHeight=18.0; startSize=0.3; sizeSteps=24; formTicks=30; regrowTicks=50; landSpeedMin=1.2; landSpeedMax=3.0; stepHeight=1.1; cameraDistanceMin=6.0; cameraDistanceMax=48.0; lightLevel=12
+- `water_form`: cooldown=20; staminaCost=0.0; staminaPerSecond=0.0; formCost=0.0; minLength=4.0; minWidth=3.0; minHeight=2.5; maxLength=70.0; maxWidth=40.0; maxHeight=18.0; startSize=0.3; sizeSteps=24; formTicks=110; regrowTicks=120; poolReach=30.0; poolHeight=24.0; landSpeedMin=1.2; landSpeedMax=3.0; stepHeight=1.1; cameraDistanceMin=6.0; cameraDistanceMax=48.0; cameraHoldTicks=20; lightLevel=12
 - `whirlpool`: cooldown=700; staminaCost=0.0; formCost=0.14; range=120.0; castTicks=18; durationTicks=260; radius=42.0; pullRadius=70.0; coreRadius=7.0; spinSpeed=0.55; pullSpeed=0.22; sinkSpeed=0.16; damage=5.0; coreDamage=14.0; damageEvery=10; depth=16.0
 - `spirit_regeneration`: cooldown=900; staminaCost=0.0; formCost=0.0; channelTicks=30; moveTolerance=0.15; restore=0.35; waterRadius=0.28; waterFormRadius=24.0; fullWater=70; minWater=10
 
@@ -2689,7 +2879,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 ## E. Registries, payloads and data files
 
 - **Items** (`ModItems`): achievement_icon, waterskin, wind_staff, bloodbending_scroll, firebending_scroll, lightning_scroll, hamas_key, fire_nation_revenge_potion, benders_blessing; plus spawn eggs for every NPC entity type.
-- **Blocks** (`ModBlocks`): spirit_oasis_stone, spirit_oasis_grass, spirit_water, spirit_grass, spirit_stone, spirit_log, spirit_leaves, spirit_bloom, spirit_vine, spirit_lantern, spirit_bricks, meditation_mat, sun_lens, hamas_chest, sanctuary_stone, sanctuary_bricks, sanctuary_tiles, sanctuary_pillar, statue, statue_barrier, statue_pedestal, sanctuary_door, door_barrier, moon_ice, oasis_seal, moon_dial, spirit_turf, spirit_loam, wild_stone, wild_stone_bricks, chiseled_wild_stone, ashen_stone, soul_ash, horn_stone, spirit_sand, library_sandstone, library_bricks, library_carved, library_tiles, library_pillar, library_gold, library_dark_wood, library_bookshelf, library_lamp, koh_stone, koh_bark, koh_roots, library_entrance, library_dome_entrance, library_guardian, koh_lair_center, library_chest, library_seal, pale_moss, spirit_lily, ghost_grass, wisp_cap, soul_reed.
+- **Blocks** (`ModBlocks`): spirit_oasis_stone, spirit_oasis_grass, spirit_water, spirit_grass, spirit_stone, spirit_log, spirit_leaves, spirit_bloom, spirit_vine, spirit_lantern, spirit_bricks, meditation_mat, sun_lens, hamas_chest, sanctuary_stone, sanctuary_bricks, sanctuary_tiles, sanctuary_pillar, statue, statue_barrier, statue_pedestal, sanctuary_door, door_barrier, moon_ice, oasis_seal, moon_dial, spirit_turf, spirit_loam, wild_stone, wild_stone_bricks, chiseled_wild_stone, ashen_stone, soul_ash, horn_stone, spirit_sand, library_sandstone, library_bricks, library_carved, library_tiles, library_pillar, library_gold, library_dark_wood, library_bookshelf, library_lamp, koh_stone, koh_bark, koh_roots, library_entrance, library_dome_entrance, library_guardian, koh_lair_center, library_chest, library_seal, pale_moss, spirit_lily, ghost_grass, wisp_cap, soul_reed, spirit_mud, blossom_turf, elder_log, elder_leaves, blossom_leaves, elder_vine, lantern_reed, moon_lotus.
 - **Entity types** (`ModEntities`): air_projectile, twister, fire_projectile, earth_boulder, dust_cloud, water_spout, water_wave, earth_wave, ice_spike, water_blob, maelstrom, tsunami, tsunami_debris, phoenix, comet, titan_wall, earthen_moon, koizilla, koi_body, lost_soul, wan_shi_tong, koh, koi_water, whirlpool, koi_chunk, spirit_fish, avatar_spirit; NPC types (`Npcs`, one per `NpcVariant` AIR, WATER, FIRE, EARTH, SOLDIER, HAMA, IROH, TRIBE): air_bender, water_bender, fire_bender, earth_bender, fire_nation_soldier, hama, iroh, water_tribe_bender.
 - **Particles** (`ModParticles`): air_puff, wind_streak, air_ring, flame, flame_blue, ember, ember_blue, smoke, spark, spark_blue, dust, water_drop, spray, steam, ice_shard, blood_mote.
 - **Mob effects** (`ModEffects`): burn_out, wet, peace_of_mind.
@@ -2735,17 +2925,17 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 ### Data-pack and asset files
 
 - `structure/` (35): `air_temple/cave.nbt`, `air_temple/gate.nbt`, `air_temple/path.nbt`, `air_temple/peak.nbt`, `fire_temple/path.nbt`, `fire_temple/temple.nbt`, `fire_temple/volcano.nbt`, `fire_temple_roku/temple_roku.nbt`, `fn_wreck/wreck.nbt`, `fog_horn_1/horn.nbt`, `fog_horn_2/horn.nbt`, `fog_horn_3/horn.nbt`, `fog_horn_4/horn.nbt`, `hamas_village/garden.nbt`, `hamas_village/hama_house.nbt`, `hamas_village/house_oak.nbt`, `hamas_village/house_small.nbt`, `hamas_village/house_spruce.nbt`, `hamas_village/paths.nbt`, `hamas_village/well.nbt`, `irohs_tea_camp/camp.nbt`, `kohs_lair/lair.nbt`, `kyoshi_island/island.nbt`, `northern_water_tribe/canal.nbt`, `northern_water_tribe/gate.nbt`, `northern_water_tribe/ice_house.nbt`, `northern_water_tribe/ice_hut.nbt`, `northern_water_tribe/palace.nbt`, `northern_water_tribe/streets.nbt`, `northern_water_tribe/wall.nbt`, `spirit_island.nbt`, `spirit_ruin_1/ruin.nbt`, `spirit_ruin_2/ruin.nbt`, `spirit_ruin_3/ruin.nbt`, `wan_shi_tongs_library/library.nbt`
-- `worldgen/` (52): `biome/fog_of_lost_souls.json`, `biome/spirit_dunes.json`, `biome/spirit_meadow.json`, `biome/spirit_plains.json`, `feature/fog_spire.json`, `feature/ghost_grass.json`, `feature/soul_reed.json`, `feature/spirit_lily.json`, `feature/spirit_wilds_rock.json`, `feature/wisp_cap.json`, `material_rule/spirit_wilds.json`, `noise/spirit_wilds_climate.json`, `noise/spirit_wilds_detail.json`, `noise/spirit_wilds_dunes.json`, `noise/spirit_wilds_hills.json`, `noise/spirit_wilds_valley.json`, `noise_settings/spirit_wilds.json`, `placed_feature/fog_spire.json`, `placed_feature/spirit_wilds_dune_grass.json`, `placed_feature/spirit_wilds_ghost_grass.json`, `placed_feature/spirit_wilds_lilies.json`, `placed_feature/spirit_wilds_rock.json`, `placed_feature/spirit_wilds_soul_reeds.json`, `placed_feature/spirit_wilds_wisp_caps.json`, `structure/air_temple.json`, `structure/fire_temple.json`, `structure/fire_temple_roku.json`, `structure/fn_wreck.json`, `structure/fog_horn_1.json`, `structure/fog_horn_2.json`, `structure/fog_horn_3.json`, `structure/fog_horn_4.json`, `structure/hamas_village.json`, `structure/irohs_tea_camp.json`, `structure/kohs_lair.json`, `structure/kyoshi_island.json`, `structure/northern_water_tribe.json`, `structure/spirit_ruin_1.json`, `structure/spirit_ruin_2.json`, `structure/spirit_ruin_3.json`, `structure/wan_shi_tongs_library.json`, `structure_set/air_temple.json`, `structure_set/fire_temple.json`, `structure_set/fn_wreck.json`, `structure_set/fog_horns.json`, `structure_set/hamas_village.json`, `structure_set/irohs_tea_camp.json`, `structure_set/kohs_lair.json`, `structure_set/kyoshi_island.json`, `structure_set/northern_water_tribe.json`, `structure_set/spirit_ruins.json`, `structure_set/wan_shi_tongs_library.json`
-- `loot_table/` (34): `blocks/ashen_stone.json`, `blocks/chiseled_wild_stone.json`, `blocks/ghost_grass.json`, `blocks/horn_stone.json`, `blocks/koh_bark.json`, `blocks/koh_roots.json`, `blocks/koh_stone.json`, `blocks/library_bookshelf.json`, `blocks/library_bricks.json`, `blocks/library_carved.json`, `blocks/library_dark_wood.json`, `blocks/library_gold.json`, `blocks/library_lamp.json`, `blocks/library_pillar.json`, `blocks/library_sandstone.json`, `blocks/library_tiles.json`, `blocks/pale_moss.json`, `blocks/soul_ash.json`, `blocks/soul_reed.json`, `blocks/spirit_lily.json`, `blocks/spirit_loam.json`, `blocks/spirit_sand.json`, `blocks/spirit_turf.json`, `blocks/wild_stone.json`, `blocks/wild_stone_bricks.json`, `blocks/wisp_cap.json`, `chests/air_temple.json`, `chests/fire_temple.json`, `chests/fn_wreck.json`, `chests/fn_wreck_treasure.json`, `chests/hama_house.json`, `chests/irohs_tea_camp.json`, `chests/kyoshi_island.json`, `chests/water_tribe_house.json`
-- `tags/` (26): `block/bending_proof.json`, `damage_type/bending.json`, `entity_type/big_game.json`, `timeline/in_spirit_wilds.json`, `timeline/in_spirit_world.json`, `worldgen/biome/has_structure/air_temple.json`, `worldgen/biome/has_structure/fire_temple.json`, `worldgen/biome/has_structure/fn_wreck.json`, `worldgen/biome/has_structure/fog_horns.json`, `worldgen/biome/has_structure/hamas_village.json`, `worldgen/biome/has_structure/irohs_tea_camp.json`, `worldgen/biome/has_structure/kohs_lair.json`, `worldgen/biome/has_structure/kyoshi_island.json`, `worldgen/biome/has_structure/northern_water_tribe.json`, `worldgen/biome/has_structure/spirit_ruins.json`, `worldgen/biome/has_structure/wan_shi_tongs_library.json`, `worldgen/biome/npc_spawns/air.json`, `worldgen/biome/npc_spawns/earth.json`, `worldgen/biome/npc_spawns/fire.json`, `worldgen/biome/npc_spawns/water.json`, `worldgen/structure/air_temple.json`, `worldgen/structure/fire_temple.json`, `worldgen/structure/hamas_village.json`, `worldgen/structure/irohs_tea_camp.json`, `worldgen/structure/kyoshi_island.json`, `worldgen/structure/northern_water_tribe.json`
+- `worldgen/` (70): `biome/elder_grove.json`, `biome/fog_of_lost_souls.json`, `biome/lantern_marsh.json`, `biome/petal_drifts.json`, `biome/spirit_dunes.json`, `biome/spirit_meadow.json`, `biome/spirit_plains.json`, `feature/blossom_tree.json`, `feature/elder_tree.json`, `feature/fog_spire.json`, `feature/ghost_grass.json`, `feature/lantern_reed.json`, `feature/moon_lotus.json`, `feature/soul_reed.json`, `feature/spirit_lily.json`, `feature/spirit_wilds_rock.json`, `feature/wisp_cap.json`, `material_rule/spirit_wilds.json`, `noise/spirit_wilds_climate.json`, `noise/spirit_wilds_detail.json`, `noise/spirit_wilds_dunes.json`, `noise/spirit_wilds_fog.json`, `noise/spirit_wilds_hills.json`, `noise/spirit_wilds_realm.json`, `noise/spirit_wilds_valley.json`, `noise_settings/spirit_wilds.json`, `placed_feature/fog_spire.json`, `placed_feature/spirit_wilds_blossom_trees.json`, `placed_feature/spirit_wilds_dune_grass.json`, `placed_feature/spirit_wilds_elder_trees.json`, `placed_feature/spirit_wilds_ghost_grass.json`, `placed_feature/spirit_wilds_lantern_reeds.json`, `placed_feature/spirit_wilds_lilies.json`, `placed_feature/spirit_wilds_lone_elder.json`, `placed_feature/spirit_wilds_marsh_grass.json`, `placed_feature/spirit_wilds_moon_lotus.json`, `placed_feature/spirit_wilds_petal_lilies.json`, `placed_feature/spirit_wilds_petals.json`, `placed_feature/spirit_wilds_rock.json`, `placed_feature/spirit_wilds_soul_reeds.json`, `placed_feature/spirit_wilds_wisp_caps.json`, `placed_feature/spirit_wilds_wisp_caps_dense.json`, `structure/air_temple.json`, `structure/fire_temple.json`, `structure/fire_temple_roku.json`, `structure/fn_wreck.json`, `structure/fog_horn_1.json`, `structure/fog_horn_2.json`, `structure/fog_horn_3.json`, `structure/fog_horn_4.json`, `structure/hamas_village.json`, `structure/irohs_tea_camp.json`, `structure/kohs_lair.json`, `structure/kyoshi_island.json`, `structure/northern_water_tribe.json`, `structure/spirit_ruin_1.json`, `structure/spirit_ruin_2.json`, `structure/spirit_ruin_3.json`, `structure/wan_shi_tongs_library.json`, `structure_set/air_temple.json`, `structure_set/fire_temple.json`, `structure_set/fn_wreck.json`, `structure_set/fog_horns.json`, `structure_set/hamas_village.json`, `structure_set/irohs_tea_camp.json`, `structure_set/kohs_lair.json`, `structure_set/kyoshi_island.json`, `structure_set/northern_water_tribe.json`, `structure_set/spirit_ruins.json`, `structure_set/wan_shi_tongs_library.json`
+- `loot_table/` (42): `blocks/ashen_stone.json`, `blocks/blossom_leaves.json`, `blocks/blossom_turf.json`, `blocks/chiseled_wild_stone.json`, `blocks/elder_leaves.json`, `blocks/elder_log.json`, `blocks/elder_vine.json`, `blocks/ghost_grass.json`, `blocks/horn_stone.json`, `blocks/koh_bark.json`, `blocks/koh_roots.json`, `blocks/koh_stone.json`, `blocks/lantern_reed.json`, `blocks/library_bookshelf.json`, `blocks/library_bricks.json`, `blocks/library_carved.json`, `blocks/library_dark_wood.json`, `blocks/library_gold.json`, `blocks/library_lamp.json`, `blocks/library_pillar.json`, `blocks/library_sandstone.json`, `blocks/library_tiles.json`, `blocks/moon_lotus.json`, `blocks/pale_moss.json`, `blocks/soul_ash.json`, `blocks/soul_reed.json`, `blocks/spirit_lily.json`, `blocks/spirit_loam.json`, `blocks/spirit_mud.json`, `blocks/spirit_sand.json`, `blocks/spirit_turf.json`, `blocks/wild_stone.json`, `blocks/wild_stone_bricks.json`, `blocks/wisp_cap.json`, `chests/air_temple.json`, `chests/fire_temple.json`, `chests/fn_wreck.json`, `chests/fn_wreck_treasure.json`, `chests/hama_house.json`, `chests/irohs_tea_camp.json`, `chests/kyoshi_island.json`, `chests/water_tribe_house.json`
+- `tags/` (27): `block/bending_proof.json`, `block/natural_ground.json`, `damage_type/bending.json`, `entity_type/big_game.json`, `timeline/in_spirit_wilds.json`, `timeline/in_spirit_world.json`, `worldgen/biome/has_structure/air_temple.json`, `worldgen/biome/has_structure/fire_temple.json`, `worldgen/biome/has_structure/fn_wreck.json`, `worldgen/biome/has_structure/fog_horns.json`, `worldgen/biome/has_structure/hamas_village.json`, `worldgen/biome/has_structure/irohs_tea_camp.json`, `worldgen/biome/has_structure/kohs_lair.json`, `worldgen/biome/has_structure/kyoshi_island.json`, `worldgen/biome/has_structure/northern_water_tribe.json`, `worldgen/biome/has_structure/spirit_ruins.json`, `worldgen/biome/has_structure/wan_shi_tongs_library.json`, `worldgen/biome/npc_spawns/air.json`, `worldgen/biome/npc_spawns/earth.json`, `worldgen/biome/npc_spawns/fire.json`, `worldgen/biome/npc_spawns/water.json`, `worldgen/structure/air_temple.json`, `worldgen/structure/fire_temple.json`, `worldgen/structure/hamas_village.json`, `worldgen/structure/irohs_tea_camp.json`, `worldgen/structure/kyoshi_island.json`, `worldgen/structure/northern_water_tribe.json`
 - `dimension/` (2): `spirit_wilds.json`, `spirit_world.json`
 - `dimension_type/` (2): `spirit_wilds.json`, `spirit_world.json`
 - `damage_type/` (8): `air.json`, `blood.json`, `earth.json`, `fire.json`, `ice.json`, `lightning.json`, `lost_mind.json`, `water.json`
 - `function/` (1): `achievement_sound.mcfunction`
 - `recipe/` (44): `brewing/lingering_potion_awkward_moss_block.json`, `brewing/lingering_potion_peaceful_allium.json`, `brewing/lingering_potion_peaceful_azure_bluet.json`, `brewing/lingering_potion_peaceful_blue_orchid.json`, `brewing/lingering_potion_peaceful_cornflower.json`, `brewing/lingering_potion_peaceful_dandelion.json`, `brewing/lingering_potion_peaceful_lily_of_the_valley.json`, `brewing/lingering_potion_peaceful_orange_tulip.json`, `brewing/lingering_potion_peaceful_oxeye_daisy.json`, `brewing/lingering_potion_peaceful_pink_tulip.json`, `brewing/lingering_potion_peaceful_poppy.json`, `brewing/lingering_potion_peaceful_red_tulip.json`, `brewing/lingering_potion_peaceful_redstone.json`, `brewing/lingering_potion_peaceful_white_tulip.json`, `brewing/potion_awkward_moss_block.json`, `brewing/potion_peaceful_allium.json`, `brewing/potion_peaceful_azure_bluet.json`, `brewing/potion_peaceful_blue_orchid.json`, `brewing/potion_peaceful_cornflower.json`, `brewing/potion_peaceful_dandelion.json`, `brewing/potion_peaceful_lily_of_the_valley.json`, `brewing/potion_peaceful_orange_tulip.json`, `brewing/potion_peaceful_oxeye_daisy.json`, `brewing/potion_peaceful_pink_tulip.json`, `brewing/potion_peaceful_poppy.json`, `brewing/potion_peaceful_red_tulip.json`, `brewing/potion_peaceful_redstone.json`, `brewing/potion_peaceful_white_tulip.json`, `brewing/splash_potion_awkward_moss_block.json`, `brewing/splash_potion_peaceful_allium.json`, `brewing/splash_potion_peaceful_azure_bluet.json`, `brewing/splash_potion_peaceful_blue_orchid.json`, `brewing/splash_potion_peaceful_cornflower.json`, `brewing/splash_potion_peaceful_dandelion.json`, `brewing/splash_potion_peaceful_lily_of_the_valley.json`, `brewing/splash_potion_peaceful_orange_tulip.json`, `brewing/splash_potion_peaceful_oxeye_daisy.json`, `brewing/splash_potion_peaceful_pink_tulip.json`, `brewing/splash_potion_peaceful_poppy.json`, `brewing/splash_potion_peaceful_red_tulip.json`, `brewing/splash_potion_peaceful_redstone.json`, `brewing/splash_potion_peaceful_white_tulip.json`, `waterskin.json`, `wind_staff.json`
 - `advancement/` (51): bending/a_face_like_stone, bending/a_fair_trade, bending/a_moon_of_stone, bending/a_ride_home, bending/ancient_knowledge, bending/apprentice, bending/armor_is_optional, bending/beyond_the_veil, bending/chill_out, bending/choose_your_path, bending/clash_of_wills, bending/duel, bending/elemental_master, bending/every_achievement, bending/eye_of_the_storm, bending/face_to_face, bending/faceless, bending/fighting_stance, bending/first_bend, bending/flying_too_close, bending/four_in_one, bending/full_potential, bending/glowing_eyes, bending/grand_tour, bending/he_who_knows, bending/high_noon, bending/into_the_wilds, bending/koizilla, bending/last_stand, bending/lightning_obeys, bending/lost_in_the_fog, bending/moonlit, bending/outnumbered, bending/peace_of_mind, bending/push_and_pull, bending/running_on_empty, bending/skyscraper, bending/sparks_fly, bending/spirit_hunter, bending/strings_attached, bending/the_avatar_whole, bending/the_face_stealer_falls, bending/the_oceans_wrath, bending/the_sky_falls, bending/the_state_mastered, bending/the_stronger_will, bending/true_blue, bending/ungrateful_with_a_blessing, bending/walls_of_titans, bending/wind_at_your_back, bending/you_can_look
-- `assets/avatarbending/textures/` (457 png): block/ (70), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/hollow_stag/ (1), entity/ink_serpent/ (2), entity/koh/ (7), entity/koizilla/ (8), entity/lantern_wisp/ (2), entity/mask_watcher/ (1), entity/npc/ (35), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/stone_crab/ (2), entity/vfx/ (16), entity/wan_shi_tong/ (1), entity/water/ (4), gui/advancements/backgrounds/ (1), gui/koh/ (4), gui/koizilla/ (6), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/koizilla/ (7), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/talk/ (5), gui/sprites/toast/ (1), item/ (20), item/achievement/ (51), misc/ (1), mob_effect/ (3), particle/ (41)
-- `assets/avatarbending/sounds/` (266 ogg, own synthesized placeholders; others point at vanilla files)
+- `assets/avatarbending/textures/` (477 png): block/ (80), entity/air/ (2), entity/avatar/ (5), entity/blood/ (1), entity/bog_lurker/ (2), entity/comet/ (2), entity/earth/ (5), entity/equipment/humanoid/ (1), entity/fire/ (5), entity/glider/ (1), entity/hollow_stag/ (1), entity/ink_serpent/ (2), entity/koh/ (7), entity/koizilla/ (8), entity/lantern_wisp/ (2), entity/mask_watcher/ (1), entity/npc/ (35), entity/root_warden/ (2), entity/sanctuary/ (1), entity/sky/ (3), entity/spirit/ (2), entity/statue/ (22), entity/stone_crab/ (2), entity/vfx/ (22), entity/wan_shi_tong/ (1), entity/water/ (4), gui/advancements/backgrounds/ (1), gui/koh/ (4), gui/koizilla/ (6), gui/sprites/ability/air/ (12), gui/sprites/ability/avatar/ (1), gui/sprites/ability/blood/ (6), gui/sprites/ability/earth/ (11), gui/sprites/ability/fire/ (11), gui/sprites/ability/koizilla/ (7), gui/sprites/ability/lightning/ (3), gui/sprites/ability/water/ (19), gui/sprites/dialogue/ (2), gui/sprites/element/ (10), gui/sprites/hud/ (10), gui/sprites/screen/ (23), gui/sprites/spirit/ (10), gui/sprites/talk/ (5), gui/sprites/toast/ (1), item/ (20), item/achievement/ (51), misc/ (1), mob_effect/ (3), particle/ (41)
+- `assets/avatarbending/sounds/` (281 ogg, own synthesized placeholders; others point at vanilla files)
 
 
 ## F. Tools (`tools/`)
@@ -2788,6 +2978,7 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/gen_notes_index.py`: Regenerates the reference appendix of NOTES.md from the source tree. Everything between the generated:begin and generated:end comment markers in NOTES.md is replaced: abilities (from Abilities.java + en_us.json), animations (every bending_animation JSON wit...
 - `tools/gen_scooter_anims.py`: Generates the Air Scooter animations: standing balanced on the ball (reference img. 2), arms out, a gentle sway.
 - `tools/gen_sounds.py`: Generates every synthesized placeholder sound (.ogg Vorbis) and records it in tools/manifest_sounds.json. Run from the repository root: python3 tools/gen_sounds.py Sounds that can be built from vanilla sound files are NOT made here; they are defined in soun...
+- `tools/gen_spirit_wilds.py`: The spirit wilds' world generation data (decisions 128, 129): the dimension's biome layout, its terrain, the ground of each biome, the biomes themselves and their plants and trees. Writes (all under src/main/resources/data/avatarbending/): dimension/spirit_...
 - `tools/gen_structures.py`: Builds the structure templates (.nbt) and their worldgen JSON from code. The world structures are `avatarbending:parts` structures (worldgen/structure/<name>.json): each is laid out as several template PARTS (structure/<name>/<part>.nbt) that the game place...
 - `tools/gen_textures.py`: Generates every placeholder texture of the mod and records it in tools/manifest_textures.json. Run from the repository root: python3 tools/gen_textures.py Every output is original placeholder pixel art (nothing copied from the show or other mods), except th...
 - `tools/item_textures.py`: Item art (all original pixel art, placeholders): the waterskin (empty and full), the wind staff's flat icon and the texture of its 3D in-hand model, the three scrolls, and the waterskin as worn on the body (equipment layer). Called from tools/gen_textures.p...
@@ -2811,7 +3002,8 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/structure_preview.py`: Offline previews of the structures built by tools/gen_structures.py, as isometric voxel pictures (PIL + numpy only): (a) one template, seen from a corner (and optionally cut open to show the inside), and (b) a whole `avatarbending:parts` structure, placed o...
 - `tools/synth.py`: Tiny synthesizer for placeholder sound effects (numpy + scipy), encoded to Ogg Vorbis with ffmpeg. All sounds are mono 44.1 kHz so Minecraft can play them positionally.
 - `tools/ui_textures.py`: HUD, screen and toast sprites (original stone-and-bronze pixel style). Called from tools/gen_textures.py.
-- `tools/vfx_textures.py`: Smooth effect textures for fire, air and the beam clash (decision 128). The rest of the mod is pixel art; these are not.
+- `tools/vfx_textures.py`: Smooth effect textures for fire, air and the beam clash (decision 128), and for water and earth (decision 129: drops, splashes, foam, dust, rock chips and ice shards). The rest of the mod is pixel art; these are not.
+- `tools/wilds_map_preview.py`: A rough map of the spirit wilds' biomes and ground (decision 129), to tune the dimension's noises and biome ranges without starting the game. The game's noises (vanilla NormalNoise: two Perlin stacks of `octave_count` octaves from `base_octave`, the second ...
 
 
 ## G. Class index
@@ -2990,6 +3182,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **MeditationMatBlock**: The woven mat in the middle of the Fire Temple's main room: flat like a carpet, cannot be broken.
 - **MoonDialBlock**: A moon dial of the oasis seal (decision 118): a carved stone disc set in the shrine wall, showing one of the eight faces of the moon (`phase` 0 new, 1 waxing crescent, 2 first quarter, 3 waxing gibbous, 4 full, 5 waning gibbous, 6 last quarter, 7 waning crescent). A right click turns it on to the next face, a right click while sneaking back to the one before; then `OasisSeals` looks whether the dials beside the se...
 - **MoonIceBlock**: Moon ice (decision 118): the clear, indestructible ice of the window in the palace hall's floor, through which the spirit oasis glows far below and the moonlight falls down to it. It lets light through like glass and hides its faces against its own kind, so the window reads as one pane.
+- **MoonLotusBlock**: The moon lotus of the Lantern Marsh (decision 129): a glowing pad with a pale flower lying on still water, thin enough to stand on, like a lily pad. Worldgen lays it on the marsh's pools; it breaks at once and drops itself.
 - **OasisSealBlock**: The moon seal (decision 118): a wall of carved ice closing the doorway of the shrine in the Northern Water Tribe's palace hall, behind which the tunnel winds down to the spirit oasis. `facing` points out of the shrine, into the hall.
 - **OasisSealBlockEntity**: The state of one moon seal (decision 118), kept by its key block: when it last opened. An open seal closes again after `world.oasis.sealOpenTicks` once nobody stands in or right behind the doorway, and the dials are turned to new faces, so everyone who comes later solves the riddle again.
 - **SanctuaryDoorBlock**: The hinge of one leaf of the sanctuary's great doors (decision 115). The doorway is 8 blocks wide and 12 high: two leaves of 4, each drawn as a Blender mesh by its hinge block's renderer, the rest of the opening filled with invisible `DoorBarrierBlock`s.
@@ -3153,7 +3346,8 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 
 - **FaceTheft**: What Koh does to whoever shows him emotion (decision 128): he takes their face. For `koh.facelessSeconds` (or until they beat him in a fight) their face is smooth skin with nothing on it (the public visual `#VISUAL`, drawn on their head for everyone by the client's FacelessLayer), they are blind and they cannot eat or drink: they have no mouth.
 - **Koh**: Koh, the Face Stealer (decision 128): a vast pale centipede of a spirit, fourteen blocks long, with a human mask for a face that he changes for the faces he has stolen (his Blender model: `koh_idle`, `koh_crawl`, `koh_strike` and `koh_lunge`, and the face plate `koh_face` in four looks). He lives in his lair round a dead tree (`KohLairBlockEntity`).
-- **KohEncounter**: Koh coming for someone who walks into his lair (decision 128). One visitor at a time: Approach.
+- **KohCrawler**: How Koh gets about (decision 129): he crawls on anything in his cave, the floor, the walls and the ceiling, the way a centipede does, and he is never inside a block. He clings to one surface at a time (`Koh#surface()`: the way its face looks, `UP` for the floor, `DOWN` for the ceiling, a side for a wall).
+- **KohEncounter**: Koh coming for someone who walks into his lair (decisions 128, 129). One visitor at a time: Approach.
 - **KohLairBlockEntity**: The heart of Koh's lair (decision 128), the invisible marker in front of the dead tree: it keeps Koh there (calls him up the first time, adopts him after a reload, and brings him back `koh.returnMinutes` after he was beaten) and tells the clients of everyone in the lair to play its music and its sounds of dread.
 - **KohTalk**: What Koh says (decision 128): his lines in the chat while he stalks someone (`npc.avatarbending.koh.*`), and the questions he answers when right-clicked while he talks to them (the talk screen, `talk.avatarbending.koh.*`): where the nearest of Wan Shi Tong's libraries is: he gives its coordinates; to an avatar only: about Tui and La, the moon and the ocean. He talks about them, and at the end, if they asked him fo...
 
@@ -3187,6 +3381,10 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **TempLights**: Light from fire and lightning: vanilla has no dynamic light, so fire effects place invisible `minecraft:light` blocks in air (or water, waterlogged) along their path and refresh them while they burn. Every light expires a few ticks after its source stops refreshing it, all are removed when the server stops, and the positions are kept in saved data so lights left behind by a crash are removed on the next start.
 - **TimeConditions**: Full moon and noon, from vanilla's own clock and moon phase. Debug commands can force either on.
 
+### `com.avatarbending.world.feature` (main)
+
+- **SpiritTreeFeature**: The trees of the spirit wilds (decision 129), grown by code so they can be as big and strange as the place. `elder` (the Elder Grove): a giant with a flared, slowly winding trunk, buttress roots running into the ground, great boughs that curve out and up, each carrying a wide dome of glowing leaves, and vines hanging from the domes.
+
 ### `com.avatarbending.world.oasis` (main)
 
 - **OasisSeals**: The riddle of the spirit oasis (decision 118). The oasis lies deep under the Northern Water Tribe's palace; the way down starts in a shrine in the palace hall, closed by a moon seal of carved ice.
@@ -3204,8 +3402,8 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.world.structure` (main)
 
 - **GroundProcessor**: Moves every column of a ground part onto the ground of that column: the template layer `ground` replaces the top block. Unlike vanilla's gravity processor it reads the ground as it is now (after the buildings of the same structure filled and cut it), looking down from the natural surface.
-- **ModStructures**: The structure type `avatarbending:parts` and its piece type (the mod's four overworld structures use it).
-- **Part**: One template of a `PartsStructure`: where its centre lands in the layout (`x`, `z`, before the structure's random rotation), its own extra rotation, and how it meets the ground (`Mode`). @param ground the template layer that sits at ground level (it replaces the top surface block) @param blend building: how far around its pad the ground is sloped back to the natural terrain @param maxSlope building: the most the n...
+- **ModStructures**: The structure type `avatarbending:parts` and its piece type (every structure of the mod uses it), and the feature types of the spirit wilds (decision 129).
+- **Part**: One template of a `PartsStructure`: where its centre lands in the layout (`x`, `z`, before the structure's random rotation), its own extra rotation, and how it meets the ground (`Mode`). @param ground the template layer that sits at ground level (it replaces the top surface block) @param blend building: how far around its pad the ground is sloped back to the natural terrain; mound: how far inside the template's ed...
 - **PartPiece**: One part of a `PartsStructure`, placed chunk by chunk. Building: before the template goes in, the ground under its pad (the columns where the template has a block on its ground layer) is filled up to the floor with the local soil and cut down to it, and within `blend` blocks around the pad the fill and cut follow a 1:1 slope back to the natural ground.
 - **PartsStructure**: A structure made of several template parts, each placed at its own ground height instead of on one flat platform (decision 101). The layout is turned by a random rotation as a whole; every part then meets the ground its own way (`Part.Mode`): buildings get their ground filled and cut to their floor with a slope back to the natural terrain (`PartPiece`), ground parts (paths, walls) follow the terrain column by colu...
 
@@ -3254,11 +3452,12 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **KohClientFx**: Koh's effects (decision 128): the dark flash when he changes faces, the smoke he leaves and comes out of when he blinks somewhere else, the shock of his strikes, stone bursting up under his bender face's marks, and the darkness he sinks into when he is beaten.
 - **KoizillaClientFx**: The Koizilla's bursts (decision 126): what its transformation and its blows look like on every client. The big shapes (La's swim, the burst of light, the crowns of water its blows throw up) are drawn at their real size by `KoizillaVisuals`, because the giant's own player watches from far off; spray, ice and bits of the broken ground are added as particles for whoever stands near.
 - **LibraryClientFx**: Wan Shi Tong's library (decision 128): his seal closing over an opening (a sheet of gold glyph light drawn across the doorway, sparks and dust shaken from the frame) and opening again (the light breaking up and drifting away), and the feathers he sheds when he takes off and lands.
+- **MatterFx**: Water and earth drawn with the soft sprites fire and air got in round 20 (decision 129, the owner's request): spray as soft mist, flying drops stretched along their flight, splashes thrown up, foam, steam, shards of ice tumbling, puffs of grainy dust in the ground's own colour and chips of rock. The water and earth effects send their old particles here (`WaterClientFx`, `EarthClientFx`); matter is not light, so it...
 - **OasisClientFx**: The moon seal of the oasis shrine (decision 118), for everyone around: when the riddle is solved the ice melts away (mist rising off the doorway, meltwater and shards of ice falling); when it closes, frost gathers out of the air and the ice grows back.
 - **SanctuaryClientFx**: The client side of the sanctuary and of the spirits of past Avatars (decision 115): the wind bursting from the air statues when they wake, the blackout that follows (the screen goes black, holds, and slowly comes back), the beam of the setting sun on Roku's gem, the mist Kyoshi rises from, and the glow in which the spirits appear and fade. Also the burst when a boss (Hama, Iroh) gets its second wind.
 - **SanctuaryDoorFx**: What everyone around sees of the sanctuary doors' cutscene (decision 118): two beams of air from the bender's hands into the mouths of the doors' two great bronze horns, the wind racing up through the horns round the emblem (a bright head with a glowing trail along each horn, the path read from `models/mesh/sanctuary_door_horns.json`, written by `tools/blender/build_cutscenes.py` from the door model), the clasp at...
-- **SpiritClientFx**: The wild spirits' bursts (decision 128), drawn with the mod's soft sprites: the lantern wisp's flare of light, the hollow stag's blow, the ink serpent's spit flying and splashing, the mask watcher's blink and the life it draws in, the stone crab's slam of crystals, and a spirit fading when it dies.
-- **WaterClientFx**: Water, ice and blood particles and loop sounds on the client: splashes, spray and droplets, steam where water meets fire, shards of breaking ice, frost and snowflakes, the faint red motes of bloodbending. Sources are the same as for the other elements: bender visual flags (shield, whip, barrage, charging wave, bloodbending, frozen creatures), effect entities (spout, wave, spikes, Icefall's water) and server bursts.
+- **SpiritClientFx**: The wild spirits' bursts (decision 128), drawn with the mod's soft sprites: the lantern wisp's flare of light, the hollow stag's blow, the ink serpent's spit flying and splashing, the mask watcher's blink and the life it draws in, the stone crab's slam of crystals, and a spirit fading when it dies. Decision 129: the bog lurker's splashes, the root warden waking, slamming, its cracks running ahead of the roots and ...
+- **WaterClientFx**: Water, ice and blood particles and loop sounds on the client: splashes, spray and droplets, steam where water meets fire, shards of breaking ice, frost and snowflakes, the faint red motes of bloodbending. Decision 129 drew the spray, drops, steam, ice shards and splashes with soft sprites (`MatterFx`), as fire and air were in round 20.
 - **WaterParticle**: Water particles from white sprites, coloured in code: droplets that fall and stretch, spray that bursts out and fades, white steam that rises and swells (water meeting fire), ice shards that tumble and fall, and the faint dark-red motes of bloodbending. All are lit by the world except the blood motes, which glow a little.
 
 ### `com.avatarbending.client.gui` (client)
@@ -3297,7 +3496,8 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **ClientInputAccess**: Lets Deep Freeze and Puppet Master replace the movement the keyboard produced.
 - **EntityRendererMixin**: Dust Veil: name tags of everyone inside a dust cloud are hidden. Puppet Master: a bloodbender inside a mob is hidden.
 - **FirstPersonHandsMixin**: First person: with Stone Fists or Fire Daggers up, both empty hands are drawn in a guard (see CombatArms).
-- **FogRendererMixin**: Dust Veil: inside someone else's dust cloud the fog closes in to about three blocks and turns sandy. Moon Call's summoned moon gives the night fog a red cast (decision 115).
+- **FluidRendererMixin**: Leaves the sea undrawn inside an open whirlpool (decision 129): its funnel (`WhirlpoolRenderer`) is drawn in its place, a real hole turning down into the water instead of a disc lying on it.
+- **FogRendererMixin**: Dust Veil: inside someone else's dust cloud the fog closes in to about three blocks and turns sandy. Koh's lair closes in black (decision 129).
 - **GameRendererMixin**: Air Scooter: the view banks into turns and bobs with the ball (after vanilla's own hurt tilt). Cutscenes and the phoenix camera hide the hand.
 - **HumanoidModelMixin**: Applies bending animations on top of vanilla's pose for every humanoid model (players, NPC benders, their armor layers). Runs after vanilla set up walking/sneaking/swimming, so unowned bones keep their normal motion.
 - **KeyboardInputMixin**: Frozen: the keys do nothing. Bloodbent: the bloodbender's keys walk the body instead of the player's own.
@@ -3349,6 +3549,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **KoiChunkRenderer**: The piece of ground a Koizilla threw (decision 126): its real blocks, joined as they lay, turning over slowly as the lump flies.
 - **KoiWaterRenderer**: Draws a Koizilla's water form (decision 128): a mass of living water round its player, never the same shape twice. The water is the surface of a field worked out every frame: a soft ellipsoid as long and wide as the space round it allows in each of the `WaterShape` directions, with slow swells running through it, a few lobes rolling round its sides like a slime's, its top dragging behind when it moves and squashin...
 - **KoizillaPoser**: The Koizilla's animations (decisions 126, 127): what its skeleton does at every moment. There are no keyframe files; every motion is written here as a few poses and the timing between them, because each one is aimed: the punch lands on the point the player looked at, the smash on that spot of the ground, the grab closes on the thing itself.
+- **KoizillaRegenVisuals**: Spirit Regeneration drawn as the giant (or its water form) drinking in the water round it (decision 129; round 20 scattered drops along lines, which the owner found weak): thick streams of glowing water rise out of the sea at points all round it, one after another, arc up and spiral into La's light in its chest. Beads of light run along them towards the chest, the light there swells as more of them arrive, and whe...
 - **KoizillaRenderer**: Draws the Koizilla (decisions 126, 127): a giant of glowing water, a hundred blocks tall, from a rigged model made in Blender (`tools/blender/build_koizilla.py`, `models/rig/koizilla.abr`) with a painted texture. Every frame the skeleton is posed for what the giant is doing (`KoizillaPoser`, `KoizillaRig`) and the mesh is moved with it here on the CPU.
 - **KoizillaRig**: Poses the Koizilla's skeleton (decisions 126, 127). The same sums as `solve` in `tools/blender/build_koizilla.py`, where the previews are made: keep the two in step.
 - **KoizillaVisuals**: What the Koizilla draws into the world besides its body (decision 126). The transformation : La, the ocean spirit's black koi, glowing, swims twice round the one who transforms while rising from their feet to their head, climbs in a tightening turn high above them, and dives into their head (`koizilla.transformTicks` in all), trailing light.
@@ -3373,12 +3574,12 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **Vfx**: Soft effect sprites (decision 128): the licking flames, smoke, wind wisps, glows, sparks, streaks, shock rings and scorch marks that fire, air and the beam clash are built from. Vanilla particles are small square sprites on one shared budget; these are the mod's own, drawn in world space once a frame from `BenderVisualsRenderer`, so a flame can be a looping flipbook that leans the way it flies, a spark a streak al...
 - **WanShiTongRenderer**: Draws Wan Shi Tong (decision 128) from his Blender meshes (`tools/blender/build_wan_shi_tong.py`): breathing and turning his head at rest (`wan_shi_tong_idle`, 16 frames of 3 ticks), turning to the listener with his beak moving while he speaks (`_talk`, 12 frames of 1.5 ticks, from the tick it began), beating his wings in flight (`_fly`, 12 frames a tick). The animation's start is in game time, so every client sho...
 - **WaterBlobRenderer**: Icefall's water: a wobbling ball of water that squashes and stretches, frosting over while it hangs.
-- **WaterLayers**: Water on the body, for every viewer: the Water Whip wound around the forearm while it is out (both arms at full moon). Works for any humanoid model.
+- **WaterLayers**: Water on the body, for every viewer: the Water Whip wound around the forearm while it is out (both arms at full moon, with one tentacle out of each hand). Works for any humanoid model.
 - **WaterModels**: Water, ice and blood shapes built from boxes in the Minecraft style with original textures. Water is drawn see-through with its texture flowing along (lit by the world, so it is dark at night); ice is see-through and lit; the strings of bloodbending glow faintly.
 - **WaterSpoutRenderer**: The Water Spout as a water tornado (reference img. 3 and 4), kept simple: a swirl opens on the water first, then the column rises out of it (the rider rising on top, see `WaterSpout#currentHeight`): narrow low down and widening towards the top, spinning, with two bands of white foam winding up around it, and a shallow cup of water around the rider's feet with a few splashes thrown off its rim.
 - **WaterVisualsRenderer**: Water drawn in world space from public visual flags: the Tide Shield in front of a bender, the ice spikes of Frost Barrage floating around them, water gathering for a Crashing Wave, the glowing strings of Puppet Master, and blocks of hacked ice around frozen creatures, modelled in Blender (one shared block for a full-moon freeze; decision 118). Plus short-lived shapes started by server bursts: water flowing from i...
 - **WaterWaveRenderer**: Crashing Wave: block-wide slices of a curling wave side by side across its width, each rising and falling a little out of step so the crest ripples, with white foam on the crest and the curl. Smashing against a wall it rears up and collapses; rolling out it sinks into a flat sheet of water.
-- **WhirlpoolRenderer**: Draws the Koizilla's whirlpool (decision 128). The sea's own surface stays where it is (a hole cut into it would only show under the flat water), so the whirlpool is drawn lying on the water: a wide disc of dark, turning sea painted with spiral arms that sink towards a black eye, a second disc of foam streaks turning faster over it, light rippling over both, a ring of churning foam heaped up round the rim, and La'...
+- **WhirlpoolRenderer**: Draws the Koizilla's whirlpool as a real funnel in the sea (decision 129; round 20 laid a turning disc on the water, which the owner called a 2D plate). The sea's own surface is not drawn inside it (`WhirlpoolHoles` and the fluid renderer's mixin), and in its place a funnel of water turns down into the sea: shallow at the rim, steeper and steeper towards the eye, `depth` blocks down at the throat, where it narrows...
 - **WindModels**: The 3D shapes of air effects, drawn with a scrolling translucent wind texture (the same render type vanilla uses for wind charges and breezes, with an original texture). All shapes are built from boxes in the Minecraft style: a swirling ball (Air Scooter, Wind Sphere, Gust), a ring (Twister, Vortex Beam) and a crescent blade (Gale Slash, Sky Tempest slices).
 
 ### `com.avatarbending.client.render.model` (client)
@@ -3416,5 +3617,6 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **LocalRestraint**: The local player's own body when someone else holds it. Frozen by Deep Freeze: no movement, no turning, no attacking or using items (the server enforces the same).
 - **TsunamiClient**: Ocean's Wrath's tsunamis as this client knows them (decision 122), from the server's `Payloads.Tsunami` messages rather than from the entity: the wave is hundreds of blocks across, and vanilla stops tracking an entity once its centre leaves the player's view distance, so a wave drawn from its entity vanished long before it was gone. Each wave is moved on between messages, measures the ground under its columns itse...
 - **TsunamiView**: Inside Ocean's Wrath's tsunami (decisions 121, 123), on the local client: the water is thick with churned-up silt, so the fog closes in to `insideSight` blocks (enough to see the blocks and trees tumbling round you) and turns a murky green-blue, the screen darkens towards its edges, sediment and bubbles swirl past, the view lurches and rolls with the turbulence, and the roar of the wave is heard the way it sounds ...
+- **WhirlpoolHoles**: Where the sea's own surface is not drawn because a whirlpool's funnel is there instead (decision 129). Every client tick the open whirlpools in view are gathered; the fluid renderer's mixin asks `#hides` for every block of water it is about to draw (on the section builder's threads, so the holes are handed over as one immutable array), and the sections round a whirlpool are rebuilt when it opens and when it is gone.
 
 <!-- generated:end -->

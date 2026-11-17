@@ -1107,3 +1107,61 @@ Setup: a creative or survival world. `/time set night` helps to see glows. To re
 - [ ] Koh: resting, crawling with planted feet, rearing to strike, coiling to lunge, dropping his face to yours with his body arched up behind; his mask turning over at a face change; sinking when beaten.
 - [ ] Lost souls: shuffling with heads hanging, twitching now and then.
 - [ ] The Koizilla: the whirlpool's stir and the regeneration's gathering.
+
+## Requests round 21 (Koizilla transitions, the whirlpool, the spirit wilds remade, a scarier Koh, water and earth redrawn)
+
+Setup: a creative or survival world, normal difficulty. The remade spirit wilds only show in chunks generated now: use a new world, or go somewhere in the wilds you have not been. `/tp @s ~ -220 ~` in the overworld drops you in; `/locate biome avatarbending:lantern_marsh` (and `elder_grove`, `petal_drifts`, `fog_of_lost_souls`) finds the lands; `/locate structure avatarbending:wan_shi_tongs_library` and `kohs_lair`.
+
+- [ ] **Spirits appear**: walk the plains in the spirit wilds (creative is fine): within a minute spirits come, up to six round you, from 12 to 32 blocks away; they hit hard (about twice round 20).
+- [ ] **Lost souls**: stand in the Fog of Lost Souls: grey figures come out of the fog all round you, a new one every second and a half, up to twelve.
+- [ ] **Insanity in creative**: in creative, stand in the fog: the meter over the hotbar fills.
+- [ ] **The mask watcher** (`/summon avatarbending:mask_watcher ~ ~ ~10`): it hangs still and stares at you; look away and it creeps closer; look straight at it for a second: it is gone, then behind you, striking and draining; then it slips off to stare again.
+- [ ] **The full-moon Water Whip**: on a full-moon night, Water Whip: one tentacle on each arm.
+- [ ] **Beams against NPCs**: hold Inferno Blast on a fire bender NPC and on Iroh: the NPC loses health far slower than in round 20, Iroh slower still. On a player the damage is unchanged.
+- [ ] **No music**: in the spirit wilds, in the Spirit World's meadow and in Koh's lair (also while fighting him) no music plays. The marsh croaks and the grove's trees creak now and then.
+- [ ] **The Fog of Lost Souls, rare and big**: fly over the wilds (or `/locate biome`): the fog is a single large grey area now and then (hundreds of blocks across), not patches joined by thin lines.
+- [ ] **Never round the library or lair**: at several libraries and lairs (`/locate structure`), no fog within about 200 blocks.
+- [ ] **Rivers**: the valleys hold rivers.
+- [ ] **The Lantern Marsh**: dark mud and pools everywhere, mud islands between them, moon lotuses on the water, glowing lantern reeds at the edges.
+- [ ] **The Elder Grove**: giant trees 15 to 25 blocks tall: flared trunks with roots like buttresses, great boughs, glowing crowns, vines hanging.
+- [ ] **The Petal Drifts**: pink blossom turf, petals falling, small blossom trees.
+- [ ] **The bog lurker** (marsh): only two eyes and a glowing lure on the water; come close: it rises and grabs you, dragging you under, until you hit it hard enough or four seconds pass.
+- [ ] **The root warden** (grove): a stump that wakes as you come near; up close it sweeps you away; from further it slams the ground: cracks run to you, then roots burst up round you and hold you.
+- [ ] **The petal swarm** (petals): a cloud of glowing moths that settles on you, stings and blinds; hit it: two smaller swarms; hit one: two smaller again; fire burns it fast.
+- [ ] **The library in the land**: walk round a library: its dunes slope down into the land on every side, no square cut.
+- [ ] **The library's stairs**: climb the stair to the second level without hitting your head; climb the spiral stair in the dome: each corner is a step and a landing.
+- [ ] **Koh crawls everywhere** (his lair, non-spectator): he walks the floor, climbs the walls, crosses the ceiling, never stuck in a block, his legs rattling.
+- [ ] **Koh in sight**: turn away from him or hide behind a pillar while he stalks you: within about a second he is somewhere you can see him again.
+- [ ] **Koh's scares**: over a few minutes in his lair: his face before yours, a leap at the camera stopping a hand from your face, a drop from the ceiling in front of you, the screen flickering black with him closer each time, a whisper behind you (turn round: he is there), bursts of keys.
+- [ ] **Jumpscares**: lose to him four times: his face lunges in, strobes, slides in from the side, rises from below.
+- [ ] **The dark lair**: inside, the fog closes in black and the edges of the screen dim; whispers, creaks, drips, skittering and breathing all round.
+- [ ] **Koh's fight**: a long fight (720 health alone, more with others); every 9 seconds dust falls over someone and he drops from the ceiling there.
+- [ ] **The Koizilla into water** (`/bending creative koizilla @s`, B, then slot 5): the camera pulls back as far as the giant's; the giant slumps into a great pool its own size; the camera eases in while the pool slowly draws in to the water form.
+- [ ] **Back into the giant** (slot 5 again, open sky): the camera pulls back; the water swells into a tower, the giant's shape forms in it, the giant stands with water running off it.
+- [ ] **Ending the form** (three sneaks): the giant slumps into water, seen from far off; the hotbar waves go.
+- [ ] **Hotbar waves**: they reach the bottom edge of the screen and show only while you are the Koizilla.
+- [ ] **The whirlpool** (swimming in deep sea): a real hole in the sea: no flat water surface inside it, a turning funnel going down to a dark shaft with La's light far below; when it closes the sea is whole again.
+- [ ] **Spirit Regeneration** (in the sea): thick streams of water rise out of the sea all round, one after another, arc up and pour into La's light; beads of light run along them; the light swells.
+- [ ] **Water sprites**: Water Whip, Crashing Wave, Water Cannon, Frost Barrage, Tide Shield: soft mist, stretched drops, splash crowns where water lands, foam, steam, tumbling ice shards; no square particles.
+- [ ] **Earth sprites**: Boulder Throw, Earth Wave, Sky Crash, Dust Veil and the rest (not Rising Pillar or Stone Armor): grainy dust the colour of the ground, chips of rock; from grass they are earth brown, not green.
+- [ ] **Fire Daggers**: as in round 17: the glowing blades, embers at the fists, the old streaks on the stabs.
+- [ ] **First person**: Flame Stream and Inferno Blast come from your fists low in the view, with no flat pale shapes in the middle, and you can see what you aim at through your own flames; Water Cannon gathers low between your hands; nothing fills the view when it comes right up to the eye.
+
+**2 players**
+
+- [ ] B watches A turn into water and back: B sees the giant slump into the pool, the pool draw in, the tower swell and the giant form in it.
+- [ ] B sees A's whirlpool as a hole in the sea and A's regeneration streams.
+- [ ] Both in the fog: lost souls come round each of them; both meters fill.
+- [ ] Both in Koh's lair: the lair is dark for both; Koh stalks one at a time and stays in that one's sight.
+- [ ] B sees A's water and earth sprites and A's Fire Daggers.
+- [ ] A petal swarm on A splits when B hits it; a bog lurker holding A lets go when B hits it hard enough.
+
+**Animation review**
+
+- [ ] The Koizilla melting: the body sinks and spreads into water over about two and a half seconds; the pool draws in smoothly.
+- [ ] The regrow: the tower swells, the giant forms in it, the giant stands up wet.
+- [ ] The whirlpool's funnel turns; the regeneration's streams flow upward.
+- [ ] Koh: crawling on a wall and on the ceiling (his body turned to the surface), his leaps between surfaces, his drop, his leap at the camera; the four jumpscares.
+- [ ] The mask watcher's stare, its vanishing and appearing behind you.
+- [ ] The bog lurker hiding, rising, grabbing and sinking; the root warden waking, sweeping and slamming; the petal swarm settling, stinging and splitting.
+- [ ] Water and earth sprites: drift, stretch, spin, fade.
