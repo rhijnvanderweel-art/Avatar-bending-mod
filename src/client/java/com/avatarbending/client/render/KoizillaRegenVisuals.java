@@ -106,6 +106,13 @@ public final class KoizillaRegenVisuals {
 					float front = front(age, k);
 					if (front <= 0f) continue;
 					if (front >= 1f) arrived++;
+					// a soft glow all along what has risen: from far off (a giant's camera stands far back) the stream reads as
+					// glowing water against the giant and the sky (the CI's pictures: the bare pale tubes hardly showed)
+					for (int j = 0; j <= 6; j++) {
+						float t = front * j / 6f;
+						Vec3 q = point(c, k, t, core, cam, age);
+						SoftGlow.blob(p, buffer, (float) q.x, (float) q.y, (float) q.z, thick * (2.4f - 0.9f * t), KoizillaRenderer.scale(0x5FD0FF, 0.4f * fade));
+					}
 					for (int i = 0; i < 4; i++) {
 						float t = (float) ((now * 0.05 + i / 4.0 + c.phase[k] * 0.1) % 1.0);
 						if (t > front) continue;
@@ -163,7 +170,7 @@ public final class KoizillaRegenVisuals {
 			rad[i] = thick * (1.25f - 0.75f * t) * head * fade;
 		}
 		float flow = age * 0.06f;
-		int alpha = (int) (200 * fade);
+		int alpha = (int) (235 * fade);
 		for (int i = 0; i < ALONG; i++) {
 			Vec3 a = pts[i], b = pts[i + 1];
 			Vec3 tan = b.subtract(a);
@@ -185,9 +192,9 @@ public final class KoizillaRegenVisuals {
 		double cos = Math.cos(g), sin = Math.sin(g);
 		float x = (float) (c.x + (n.x * cos + m.x * sin) * r), y = (float) (c.y + (n.y * cos + m.y * sin) * r),
 				z = (float) (c.z + (n.z * cos + m.z * sin) * r);
-		// pale where it faces up, deeper blue below
+		// bright where it faces up, a deeper blue below
 		float up = (float) Math.max(0, n.y * cos + m.y * sin);
-		int rgb = 0x60C8F0 + ((int) (40 * up) << 16) + ((int) (30 * up) << 8);
+		int rgb = 0x48B4F4 + ((int) (90 * up) << 16) + ((int) (60 * up) << 8);
 		buffer.addVertex(p, x, y, z).setColor(Mth.clamp(alpha, 0, 255) << 24 | rgb).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
 				.setLight(WindModels.FULL_BRIGHT).setNormal(p, (float) (n.x * cos + m.x * sin), (float) (n.y * cos + m.y * sin),
 						(float) (n.z * cos + m.z * sin));

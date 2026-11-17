@@ -181,16 +181,18 @@ public class KoizillaShots implements FabricClientGameTest {
 			view(context, CameraType.THIRD_PERSON_BACK, 60f);
 			context.waitTicks(10);
 			shot(context, "20-whirlpool-above");
-			view(context, CameraType.THIRD_PERSON_BACK, 20f);
+			// looking down at the giant, so the water round its feet and the streams rising from it are above the hotbar
+			view(context, CameraType.THIRD_PERSON_BACK, 35f);
 			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 6);
-			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") / 2);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") * 2 / 3 + 2);
 			// what runs on the server and what the client draws of it, for the log
 			server.runOnServer(s -> step("Spirit Regeneration running on the server: "
 					+ (AbilityRunner.active(new com.avatarbending.bender.PlayerBender(player(s)), com.avatarbending.ability.Abilities.KOI_REGEN.id()) != null)));
 			context.runOnClient(mc -> step("regeneration streams at client time " + (mc.level == null ? -1 : mc.level.getGameTime()) + ": "
 					+ com.avatarbending.client.render.KoizillaRegenVisuals.describe()));
 			shot(context, "21-regeneration");
-			view(context, CameraType.THIRD_PERSON_FRONT, 10f);
+			// (the front camera looks the other way up: a raised head is a camera looking down)
+			view(context, CameraType.THIRD_PERSON_FRONT, -30f);
 			context.waitTicks(6);
 			shot(context, "21b-regeneration-front");
 			context.waitTicks(30);
