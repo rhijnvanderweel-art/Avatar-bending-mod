@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "koh.whisper_far",
+      "volume": 0.7,
+      "pitch": 0.8,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    },
+    {
+      "sound": "blood.v_heartbeat",
+      "volume": 0.6,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 4
+    }
+  ]
+}

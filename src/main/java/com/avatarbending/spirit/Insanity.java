@@ -71,6 +71,8 @@ public final class Insanity {
 		final Map<Item, Float> fatigue = new HashMap<>();
 		int sentStat = -1, sentVisual = -1;
 		boolean inFog;
+		/** The exact level (0..100); the stat only saves and syncs it, rounded to thousandths. */
+		float level = Float.NaN;
 	}
 
 	private static final Map<UUID, State> STATES = new HashMap<>();
@@ -83,35 +85,35 @@ public final class Insanity {
 		return SpiritWilds.isWilds(level) && level.getBiome(pos).is(FOG);
 	}
 
-	/** Insanity of {@code p}, 0..100 (server side; clients read their own from the data synced to them). */
+	/**
+	 * Insanity of {@code p}, 0..100 (server side; clients read their own from the data synced to them). Decision 130: the
+	 * exact level is kept in memory. Rounds 20 and 21 read the stat back every tick, rounded to thousandths, and a tick's
+	 * rise (a thirtieth of a percent) always rounded away again: the meter never rose. A stat changed from outside (a
+	 * command, a test) wins over the remembered level.
+	 */
 	public static float of(ServerPlayer p) {
-		return (float) (Benders.data(p).stat(STAT) / 10.0);
+		double stat = Benders.data(p).stat(STAT);
+		State s = STATES.get(p.getUUID());
+		if (s != null && !Float.isNaN(s.level) && Math.abs(stat - s.level * 10.0) <= 1.0) return s.level;
+		return (float) (stat / 10.0);
 	}
 
 	private static void set(ServerPlayer p, float value) {
+		float v = Mth.clamp(value, 0f, 100f);
+		STATES.computeIfAbsent(p.getUUID(), k -> new State()).level = v;
 		BenderData d = Benders.data(p);
-		d.setStat(STAT, Math.round(Mth.clamp(value, 0f, 100f) * 10f));
+		d.setStat(STAT, Math.round(v * 10f));
 	}
 
 	public static void tick(MinecraftServer server) {
 		ServerLevel wilds = server.getLevel(SpiritWilds.LEVEL);
 		ConfigTree.Section c = BendingConfig.get().section(CFG);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-			State s = STATES.computeIfAbsent(p.getUUID(), k -> new State());
-			float now = of(p);
 			// creative players feel it too (round 21: the owner, testing in creative, saw the meter never move); the
 			// possession's harm still cannot touch them
 			boolean fog = !p.isSpectator() && p.isAlive() && wilds != null && p.level() == wilds && inFog(wilds, p.blockPosition());
-			s.inFog = fog;
-			if (fog) {
-				float rate = 100f / Math.max(1f, c.f("riseSeconds") * 20f);
-				if (p.hasEffect(ModEffects.PEACE_OF_MIND)) rate *= c.f("peaceRiseScale");
-				now = Math.min(100f, now + rate);
-			} else if (now > 0f) {
-				now = Math.max(0f, now - 100f / Math.max(1f, c.f("fallSeconds") * 20f));
-			}
-			if (now != of(p)) set(p, now);
-			effects(p, now, c);
+			float now = update(p, fog, c);
+			State s = STATES.get(p.getUUID());
 			// the fatigue of every food wears off slowly
 			if (server.getTickCount() % 20 == 0 && !s.fatigue.isEmpty()) {
 				float rec = 1f / Math.max(1f, c.f("fatigueRecoverSeconds"));
@@ -121,6 +123,32 @@ public final class Insanity {
 			sync(p, s, now);
 		}
 		if (wilds != null && server.getTickCount() % Math.max(1, c.i("soulSpawnEveryTicks")) == 0) LostSoulSpawner.tick(wilds, c);
+	}
+
+	/**
+	 * One tick of {@code p}'s madness, in the fog or not, and its effects; returns the new level (the world test drives
+	 * it for a fake player, decision 130).
+	 */
+	public static float update(ServerPlayer p, boolean fog, ConfigTree.Section c) {
+		State s = STATES.computeIfAbsent(p.getUUID(), k -> new State());
+		float now = of(p);
+		boolean entered = fog && !s.inFog;
+		s.inFog = fog;
+		if (fog) {
+			if (entered) {
+				// it takes hold the moment you step in (decision 130: the owner wants to see it at once)
+				now = Math.min(100f, now + c.f("enterJolt"));
+				BendingSounds.play(p, "fog.enter", 1f);
+			}
+			float rate = 100f / Math.max(1f, c.f("riseSeconds") * 20f);
+			if (p.hasEffect(ModEffects.PEACE_OF_MIND)) rate *= c.f("peaceRiseScale");
+			now = Math.min(100f, now + rate);
+		} else if (now > 0f) {
+			now = Math.max(0f, now - 100f / Math.max(1f, c.f("fallSeconds") * 20f));
+		}
+		if (now != of(p)) set(p, now);
+		effects(p, now, c);
+		return now;
 	}
 
 	/** Slowness, warping, and the possession's harm. */

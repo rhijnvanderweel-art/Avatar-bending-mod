@@ -29,8 +29,8 @@ public final class SpiritSpawner {
 		if (wilds.getGameTime() % Math.max(1, c.i("spawnEveryTicks")) != 0) return;
 		for (ServerPlayer p : wilds.players()) {
 			if (p.isSpectator()) continue;
-			int near = wilds.getEntitiesOfClass(Spirit.class, p.getBoundingBox().inflate(c.d("maxDistance") + 8)).size();
-			if (near >= c.i("perPlayer")) continue;
+			int near = wilds.getEntitiesOfClass(Spirit.class, p.getBoundingBox().inflate(c.d("maxDistance") + 16)).size();
+			if (near >= c.i("perPlayer") || wilds.getRandom().nextFloat() >= c.f("spawnChance")) continue;
 			trySpawn(wilds, p.position(), c);
 		}
 	}
@@ -51,6 +51,8 @@ public final class SpiritSpawner {
 		BlockPos at = new BlockPos(x, y, z);
 		// the heightmap stops under plants (the plains are full of ghost grass): a spot a creature can stand in is enough
 		if (y < wilds.getMinY() + 8 || !wilds.getBlockState(at).getCollisionShape(wilds, at).isEmpty()) return null;
+		// the Fog of Lost Souls holds only lost souls (decision 130)
+		if (Insanity.inFog(wilds, at)) return null;
 		Spirit.Kind kind = pick(wilds, at, c);
 		double sy = y + (kind.floats ? kind.hover : 0);
 		if (kind == Spirit.Kind.LURKER) {

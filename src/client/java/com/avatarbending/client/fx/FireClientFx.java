@@ -59,10 +59,8 @@ public final class FireClientFx {
 		FxPlayer.register("fire.burst", FireClientFx::burst);
 		// Fire Jet (decision 128): the take-off and the crash
 		FxPlayer.register("fire.jet_start", FireClientFx::jetStart);
-		FxPlayer.register("fire.jet_crash", (level, fx, q) -> {
-			explosion(level, fx, q);
-			com.avatarbending.client.render.GroundCracks.add(level, new Vec3(fx.x(), fx.y(), fx.z()), fx.scale() * 1.6f, 160, fx.seed());
-		});
+		// (decision 130: no black cracks on the ground any more, the owner asked them gone)
+		FxPlayer.register("fire.jet_crash", FireClientFx::explosion);
 		FxPlayer.register("fire.fade", FireClientFx::fade);
 		FxPlayer.register("fire.cut", FireClientFx::cut);
 		FxPlayer.register("fire.explosion", FireClientFx::explosion);
@@ -243,14 +241,8 @@ public final class FireClientFx {
 			}
 		}
 		if (pub.visual("fire.fire_daggers") != 0) {
-			// decision 129: back to round 17's daggers (the owner preferred them to round 20's flames licking off the blades):
-			// a few flames and embers at the fists
-			for (int side = -1; side <= 1; side += 2) {
-				if (RANDOM.nextFloat() < 0.5f * q) {
-					Vec3 h = hand(e, side);
-					spawn(level, RANDOM.nextFloat() < 0.4f ? ember(blue) : flame(blue), h.x + rnd(0.08), h.y, h.z + rnd(0.08), 0, 0.02, 0);
-				}
-			}
+			// decision 130: no fire particles at all (the owner asked for them gone); the blades themselves (DaggerVisuals)
+			// are the daggers' only fire
 			loop(loops, "daggers:" + e.getId(), e, "fire.daggers_loop", 0.6f, 1f);
 		}
 		if (run && pub.visual("fire.fire_slam") != 0) gathering(e, blue);
@@ -571,44 +563,11 @@ public final class FireClientFx {
 	 * over the head, the finisher drives two streaks, the rip throws two fans of fire out to the sides. Decision 129 put
 	 * back these round 17 strikes in place of round 20's soft-sprite slashes.
 	 */
+	/**
+	 * A stab of the Fire Daggers. Decision 130: no particles any more (the owner wanted the flames and sparks that flew off
+	 * the stabs gone); the blades' own trails (DaggerVisuals) show the stroke.
+	 */
 	private static void daggerSwing(ClientLevel level, Payloads.Fx fx, float q) {
-		// decision 129: round 17's strikes again (the owner preferred them to round 20's soft-sprite flames)
-		boolean blue = FireModels.isBlue(fx.color());
-		Vec3 dir = new Vec3(fx.dx(), fx.dy(), fx.dz());
-		Vec3 at = new Vec3(fx.x(), fx.y(), fx.z());
-		int index = Math.round(fx.scale());
-		// the particle count follows the quality setting; the reach of the streak does not
-		int count = Math.max(5, (int) (14 * q));
-		if (index == 4) {
-			for (int side = -1; side <= 1; side += 2) {
-				for (int k = 0; k < count; k++) {
-					double t = k / (double) (count - 1);
-					Vec3 out = rotateY(dir, side * (0.25 + 1.15 * t));
-					Vec3 p = at.add(out.scale(1.3));
-					spawn(level, k % 3 == 0 ? spark(blue) : flame(blue), p.x, p.y + rnd(0.1), p.z, out.x * 0.22, 0.03, out.z * 0.22);
-				}
-			}
-			return;
-		}
-		double reach = index == 0 ? 1.7 : index == 2 ? 1.5 : 2.4;
-		for (int k = 0; k < count; k++) {
-			double t = k / (double) (count - 1);
-			Vec3 p = at.add(dir.scale(t * reach));
-			// the plunge comes down from over the head
-			if (index == 2) p = p.add(0, (1 - t) * 1.2, 0);
-			double speed = 0.12 + 0.2 * t;
-			spawn(level, k % 3 == 0 ? ember(blue) : k % 3 == 1 ? spark(blue) : flame(blue), p.x + rnd(0.05), p.y + rnd(0.05), p.z + rnd(0.05),
-					dir.x * speed, dir.y * speed - (index == 2 ? 0.1 : 0), dir.z * speed);
-		}
-		if (index == 3) {
-			// both blades: a second spear beside the first
-			Vec3 side = rotateY(dir, Math.PI / 2).scale(0.35);
-			for (int k = 0; k < count; k++) {
-				double t = k / (double) (count - 1);
-				Vec3 p = at.add(dir.scale(t * reach)).add(side.scale(k % 2 == 0 ? 1 : -1));
-				spawn(level, k % 2 == 0 ? spark(blue) : flame(blue), p.x, p.y, p.z, dir.x * 0.3, dir.y * 0.3, dir.z * 0.3);
-			}
-		}
 	}
 
 	private static void bolt(ClientLevel level, Payloads.Fx fx, float q) {

@@ -325,6 +325,9 @@
    1350
   ]
  ],
+ "fogOfLostSouls.riseSeconds": [
+  150.0
+ ],
  "fogOfLostSouls.soulMaxDistance": [
   40.0
  ],
@@ -465,16 +468,19 @@
   26.0
  ],
  "spirits.maxDistance": [
-  40.0
+  40.0,
+  32.0
  ],
  "spirits.minDistance": [
-  22.0
+  22.0,
+  12.0
  ],
  "spirits.perPlayer": [
-  3
+  6
  ],
  "spirits.spawnEveryTicks": [
-  160
+  160,
+  60
  ],
  "spirits.stone_crab.damage": [
   7.0

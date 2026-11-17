@@ -883,6 +883,8 @@ CUES: list[Cue] = [
     Cue("fog.lost_soul_moan", "A lost soul moans in the fog", [Layer("npc.v_hit", 0.25, 0.45, 0.1), Layer("spirit.chime", 0.3, 0.45, 0.1, 6)]),
     Cue("fog.possessed", "The fog has someone's mind entirely (it hurts)", [Layer("blood.v_heartbeat", 1.0, 0.7, 0.05), Layer("blood.v_heartbeat", 0.9, 0.7, 0.05, 8)]),
     Cue("fog.calm", "Eating or drinking calms a mind the fog is taking", [Layer("spirit.chime", 0.6, 1.2, 0.05), Layer("avatar.v_conduit", 0.4, 1.3, 0.05, 2)]),
+    # decision 130: the fog takes hold the moment someone steps in
+    Cue("fog.enter", "The fog closes round you, whispering", [Layer("koh.whisper_far", 0.7, 0.8, 0.1), Layer("blood.v_heartbeat", 0.6, 0.8, 0.05, 4)]),
     # decision 128: Fire Jet (it replaced Crescent Kick)
     Cue("fire.jet_start", "Fire Jet: fire bursts out of the feet and the bender takes off",
         [Layer("fire.v_ignite", 1.0, 0.8, 0.05), Layer("fire.v_fireball", 0.9, 0.7, 0.05), Layer("fire.v_blaze", 0.8, 0.8, 0.05, 2),

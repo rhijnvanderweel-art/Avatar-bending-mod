@@ -530,8 +530,9 @@
     "voidSafeAbove": -300.0
   },
   "fogOfLostSouls": {
-    "_comment": "The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance. Round 21 (decision 129): many more lost souls, nearer (the fog hides anything much further than 30 blocks), and the madness rises in creative too.",
-    "riseSeconds": 150.0,
+    "_comment": "The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Stepping into it takes enterJolt at once (decision 130); inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance. Round 21 (decision 129): many more lost souls, nearer (the fog hides anything much further than 30 blocks), and the madness rises in creative too. Round 22 (decision 130): the meter really rises now (rounds 20 and 21 rounded each tick's rise away).",
+    "enterJolt": 4.0,
+    "riseSeconds": 120.0,
     "fallSeconds": 25.0,
     "peaceRiseScale": 0.25,
     "slowAt": 25.0,
@@ -570,11 +571,12 @@
     "shipwreckPotionChance": 0.25
   },
   "spirits": {
-    "_comment": "The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more, minDistance to maxDistance blocks away; which kind by the weights of the biome. Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher stares and strikes from behind (see its own _comment); the crab slams within slamRadius and slows for slowTicks. Decision 129 added the bog lurker, the root warden and the petal swarm (each explained in its own _comment) and weights for the Lantern Marsh, the Elder Grove and the Petal Drifts.",
-    "spawnEveryTicks": 60,
-    "perPlayer": 6,
-    "minDistance": 12.0,
-    "maxDistance": 32.0,
+    "_comment": "The wild spirits of the spirit wilds (decisions 128, 129: round 21 made them spawn far more often, closer, and about twice as strong). Every spawnEveryTicks a player there with fewer than perPlayer spirits round them gets one more with spawnChance, minDistance to maxDistance blocks away, never in the Fog of Lost Souls (decision 130: the fog holds only lost souls); which kind by the weights of the biome. Round 22 (decision 130): far fewer than round 21 (the owner found them everywhere). Each kind: health, speed (blocks a tick for the floating kinds, the attribute for the walking ones), sight (it only notices a player this close), attackRange, attackTicks (its attack animation) with the blow on hitTick, cooldown between attacks, damage and its own: the wisp flares within burstRadius and blinds for blindTicks; the stag charges at chargeSpeed and throws with knockback; the serpent bites up close and spits from up to spitRange (spitSpeed blocks a tick, spitDamage, inkTicks of blindness or slowness); the watcher stares and strikes from behind (see its own _comment); the crab slams within slamRadius and slows for slowTicks. Decision 129 added the bog lurker, the root warden and the petal swarm (each explained in its own _comment) and weights for the Lantern Marsh, the Elder Grove and the Petal Drifts.",
+    "spawnEveryTicks": 400,
+    "spawnChance": 0.5,
+    "perPlayer": 3,
+    "minDistance": 24.0,
+    "maxDistance": 56.0,
     "weights": {
       "spirit_plains": {
         "lantern_wisp": 3,
@@ -592,16 +594,6 @@
         "ink_serpent": 2,
         "mask_watcher": 1,
         "stone_crab": 3,
-        "bog_lurker": 0,
-        "root_warden": 0,
-        "petal_swarm": 0
-      },
-      "fog_of_lost_souls": {
-        "lantern_wisp": 2,
-        "hollow_stag": 0,
-        "ink_serpent": 0,
-        "mask_watcher": 4,
-        "stone_crab": 0,
         "bog_lurker": 0,
         "root_warden": 0,
         "petal_swarm": 0

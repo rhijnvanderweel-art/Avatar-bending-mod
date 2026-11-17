@@ -80,6 +80,7 @@ final class WorldTest {
 		library(server, problems);
 		koh(server, problems);
 		wildSpirits(server, problems);
+		insanityRises(server, problems);
 	}
 
 	/**
@@ -133,6 +134,28 @@ final class WorldTest {
 			}
 		}
 		AvatarBending.LOGGER.info("World test: {} kinds of wild spirit made on the ground at y {}", made, ground);
+	}
+
+	/**
+	 * The fog's madness really rises (decision 130): rounds 20 and 21 read it back every tick rounded to thousandths,
+	 * and a tick's rise always rounded away, so in the game it never moved. A fake player is driven through a hundred
+	 * ticks in the fog and forty out of it.
+	 */
+	private static void insanityRises(MinecraftServer server, List<String> problems) {
+		ServerLevel wilds = server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL);
+		if (wilds == null) return;
+		ServerPlayer p = player(wilds, "fog_test");
+		var c = com.avatarbending.config.BendingConfig.get().section("fogOfLostSouls");
+		float level = 0f;
+		for (int t = 0; t < 100; t++) level = com.avatarbending.spirit.Insanity.update(p, true, c);
+		float expect = c.f("enterJolt") + 100 * 100f / (c.f("riseSeconds") * 20f);
+		float after = level;
+		for (int t = 0; t < 40; t++) after = com.avatarbending.spirit.Insanity.update(p, false, c);
+		AvatarBending.LOGGER.info("World test: the fog's madness after 100 ticks in it {} (expected {}), 40 ticks out {}", level, expect, after);
+		if (Math.abs(level - expect) > 0.5f) problems.add("fog: after 100 ticks in the fog the madness is at " + level + ", not " + expect);
+		if (after >= level) problems.add("fog: the madness did not drain outside the fog (" + level + " to " + after + ")");
+		com.avatarbending.spirit.Insanity.forget(p);
+		com.avatarbending.bender.Benders.data(p).setStat(com.avatarbending.spirit.Insanity.STAT, 0);
 	}
 
 	/** Generates one of the spirit wilds' structures for real, far out, and returns its box (or null). */
