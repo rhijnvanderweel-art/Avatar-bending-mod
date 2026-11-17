@@ -145,9 +145,12 @@ public final class KoizillaRegenVisuals {
 		Vec3 from = new Vec3(c.core.x + Math.cos(a) * d - cam.x, c.foot - cam.y, c.core.z + Math.sin(a) * d - cam.z);
 		Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
 		Vec3 to = core.add(c.front);
-		double h = Math.max(4.0, to.y - from.y);
-		Vec3 p1 = from.add(out.scale(d * 0.6)).add(0, h * 0.6, 0);
-		Vec3 p2 = to.add(out.scale(d * 0.75)).add(0, h * 0.35, 0);
+		// it climbs at least half as high as it is far out (the water form's light is near the water), and bulges out the
+		// more, the higher it climbs: round a giant well clear of its body, round the water form a gentle fountain
+		double h = Math.max(d * 0.5, to.y - from.y);
+		double bulge = d * Math.min(0.6, 0.3 * h / d);
+		Vec3 p1 = from.add(out.scale(bulge)).add(0, h * 0.6, 0);
+		Vec3 p2 = to.add(out.scale(bulge * 1.25)).add(0, h * 0.35, 0);
 		double u = 1 - t;
 		Vec3 q = from.scale(u * u * u).add(p1.scale(3 * u * u * t)).add(p2.scale(3 * u * t * t)).add(to.scale(t * t * t));
 		// it twists round its own path as it goes, less near the chest

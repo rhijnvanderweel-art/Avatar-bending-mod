@@ -102,7 +102,12 @@ final class WorldTest {
 					continue;
 				}
 				spirit.configure();
-				spirit.snapTo(x + 0.5 + 3 * made, ground + (kind.floats ? kind.hover : 0), z + 0.5, 0f, 0f);
+				// on the ground of its own column (a spirit put into the ground suffocates: a swarm hurt that way had split
+				// before the test struck it, decision 129)
+				int px = x + 3 * made;
+				wilds.getChunk(px >> 4, z >> 4);
+				int own = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, px, z);
+				spirit.snapTo(px + 0.5, own + (kind.floats ? kind.hover : 0), z + 0.5, 0f, 0f);
 				wilds.addFreshEntity(spirit);
 				for (int t = 0; t < 5; t++) spirit.tick();
 				if (!spirit.isAlive()) problems.add("wild spirits: a " + kind + " died at once");

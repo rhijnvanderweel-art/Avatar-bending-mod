@@ -195,6 +195,17 @@ public class KoizillaShots implements FabricClientGameTest {
 			view(context, CameraType.THIRD_PERSON_FRONT, -30f);
 			context.waitTicks(6);
 			shot(context, "21b-regeneration-front");
+
+			// the regeneration again as water, where the camera stands close (from the giant's far camera its chest lies
+			// at the hotbar's edge and the streams below it)
+			view(context, CameraType.THIRD_PERSON_BACK, 25f);
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 4);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.water_form.formTicks") + 20);
+			server.runOnServer(s -> com.avatarbending.bender.Benders.runtime(player(s)).clearCooldowns());
+			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 6);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") * 2 / 3);
+			context.runOnClient(mc -> step("water form regeneration: " + com.avatarbending.client.render.KoizillaRegenVisuals.describe()));
+			shot(context, "22-regeneration-water-form");
 			context.waitTicks(30);
 		}
 	}
