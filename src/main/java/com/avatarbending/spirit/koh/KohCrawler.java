@@ -32,6 +32,10 @@ final class KohCrawler {
 	}
 
 	private final Koh koh;
+	/** The way he heads, turned a little each step (decision 130: a crawl that snapped round every tick looked like a glitch). */
+	private Vec3 heading;
+	/** Ticks since he last changed surfaces: he does not flip from floor to wall and back again tick after tick. */
+	private int sinceSurfaceChange = 100;
 	// a leap in progress
 	private Spot leapTo;
 	private Vec3 leapFrom;
@@ -46,9 +50,10 @@ final class KohCrawler {
 		return leapTo != null;
 	}
 
-	/** His box with its feet at {@code pos}. */
-	private AABB box(Vec3 pos) {
-		return koh.getBoundingBox().move(pos.subtract(koh.position()));
+	/** The box he crawls in, its feet at {@code pos} ({@link Koh#CRAWL_WIDTH} by {@link Koh#CRAWL_HEIGHT}). */
+	private static AABB box(Vec3 pos) {
+		double w = Koh.CRAWL_WIDTH * 0.5;
+		return new AABB(pos.x - w, pos.y, pos.z - w, pos.x + w, pos.y + Koh.CRAWL_HEIGHT, pos.z + w);
 	}
 
 	/** True if he fits at {@code pos}: no block in his box. */
@@ -81,6 +86,7 @@ final class KohCrawler {
 	 */
 	double crawl(ServerLevel level, Vec3 goal, double speed) {
 		if (leapTo != null) return leapTick(level);
+		sinceSurfaceChange++;
 		Direction n = koh.surface();
 		Vec3 pos = koh.position();
 		if (!held(level, pos, n)) return fall(level);
@@ -90,7 +96,12 @@ final class KohCrawler {
 		Vec3 plane = to.subtract(nv.scale(to.dot(nv)));
 		double len = plane.length();
 		if (len < 0.05) return 0;
-		Vec3 dir = plane.scale(1 / len);
+		Vec3 want = plane.scale(1 / len);
+		// he turns towards his way a little each step (his heading kept in the plane of the surface he holds)
+		Vec3 h = heading == null ? want : heading.subtract(nv.scale(heading.dot(nv)));
+		Vec3 dir = h.lengthSqr() < 0.25 ? want : h.normalize().scale(0.6).add(want.scale(0.4));
+		dir = dir.lengthSqr() < 1e-6 ? want : dir.normalize();
+		heading = dir;
 		double step = Math.min(speed, len);
 		Vec3 next = pos.add(dir.scale(step));
 		if (fits(level, next)) {
@@ -103,6 +114,8 @@ final class KohCrawler {
 			Vec3 around = next.subtract(nv.scale(0.9)).add(dir.scale(0.4));
 			if (wrap != n && wrap != n.getOpposite() && fits(level, around) && held(level, around, wrap)) {
 				koh.setSurface(wrap);
+				sinceSurfaceChange = 0;
+				heading = null;
 				move(around, dir, wrap);
 				return step;
 			}
@@ -120,7 +133,8 @@ final class KohCrawler {
 			// nothing holds him past it: he stays at the edge
 			return 0;
 		}
-		// something in the way: a step up on the floor, otherwise its face is the surface he climbs
+		// something in the way: a step up on the floor, a step round it to either side, otherwise (and not just after
+		// another change) its face is the surface he climbs
 		if (n == Direction.UP) {
 			for (double up = 0.5; up <= 1.5; up += 0.5) {
 				Vec3 higher = next.add(0, up, 0);
@@ -130,12 +144,33 @@ final class KohCrawler {
 				}
 			}
 		}
+		for (double turn : SIDESTEPS) {
+			Vec3 aside = turn(dir, nv, turn);
+			Vec3 alt = pos.add(aside.scale(step));
+			if (fits(level, alt) && held(level, alt, n)) {
+				heading = aside;
+				move(alt, aside, n);
+				return step;
+			}
+		}
+		if (sinceSurfaceChange < 10) return 0;
 		Direction climb = nearest(dir.scale(-1));
 		if (climb != n && climb != n.getOpposite() && held(level, pos, climb)) {
 			koh.setSurface(climb);
+			sinceSurfaceChange = 0;
+			heading = null;
 			face(dir, climb);
 		}
 		return 0;
+	}
+
+	/** Side steps round something in his way: turns of his heading about the surface's normal, the smaller first. */
+	private static final double[] SIDESTEPS = {0.55, -0.55, 1.1, -1.1};
+
+	/** {@code v} turned by {@code angle} radians round the unit axis {@code axis}. */
+	private static Vec3 turn(Vec3 v, Vec3 axis, double angle) {
+		double c = Math.cos(angle), s = Math.sin(angle);
+		return v.scale(c).add(axis.cross(v).scale(s)).add(axis.scale(axis.dot(v) * (1 - c))).normalize();
 	}
 
 	private double fall(ServerLevel level) {
@@ -182,6 +217,8 @@ final class KohCrawler {
 		koh.setSurface(s.normal());
 		koh.setPos(s.pos().x, s.pos().y, s.pos().z);
 		leapTo = null;
+		heading = null;
+		sinceSurfaceChange = 0;
 	}
 
 	/** A leap from where he is to {@code to} over {@code ticks}, in an arc (the scare of a sudden rush). */
@@ -286,7 +323,7 @@ final class KohCrawler {
 			if (s == null) continue;
 			double d = s.pos().distanceTo(eye);
 			if (d < minD || d > maxD + 2) continue;
-			Vec3 head = s.pos().add(0, koh.getBbHeight() * 0.6, 0);
+			Vec3 head = s.pos().add(0, Koh.CRAWL_HEIGHT * 0.8, 0);
 			BlockHitResult sight = level.clip(new ClipContext(eye, head, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, p));
 			if (sight.getType() == HitResult.Type.BLOCK && sight.getLocation().distanceTo(head) > 1.6) continue;
 			double off = Math.acos(Mth.clamp(look.dot(head.subtract(eye).normalize()), -1, 1));
@@ -310,7 +347,7 @@ final class KohCrawler {
 	/** True if {@code p} can see his face now: in front of them, within {@code cone} degrees, nothing in between. */
 	static boolean seenBy(ServerLevel level, Koh koh, ServerPlayer p, double cone) {
 		Vec3 eye = p.getEyePosition();
-		Vec3 head = koh.position().add(0, koh.getBbHeight() * 0.6, 0);
+		Vec3 head = koh.position().add(0, Koh.CRAWL_HEIGHT * 0.8, 0);
 		Vec3 to = head.subtract(eye);
 		if (to.lengthSqr() < 1e-4) return true;
 		if (p.getViewVector(1f).dot(to.normalize()) < Math.cos(Math.toRadians(cone))) return false;

@@ -275,6 +275,12 @@ final class WorldTest {
 		List<com.avatarbending.spirit.koh.Koh> found = wilds.getEntitiesOfClass(com.avatarbending.spirit.koh.Koh.class,
 				new net.minecraft.world.phys.AABB(lair.getBlockPos()).inflate(48));
 		if (found.size() != 1) problems.add("koh: " + found.size() + " Kohs in the lair (want 1)");
+		if (!found.isEmpty()) {
+			// decision 130: he crawls about his lair, over the floor, the walls and the ceiling, and is never inside the stone
+			int[] crawl = found.getFirst().crawlCheck(wilds, 8, 240);
+			AvatarBending.LOGGER.info("World test: Koh crawled to {} of 8 spots in his lair, {} ticks inside the stone", crawl[1], crawl[0]);
+			if (crawl[0] > 0) problems.add("koh: crawling about his lair he was inside the stone for " + crawl[0] + " ticks");
+		}
 		FakePlayer p = player(wilds, "BendingTestKoh");
 		com.avatarbending.spirit.koh.FaceTheft.take(p);
 		boolean blind = p.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS);

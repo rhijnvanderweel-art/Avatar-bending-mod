@@ -266,7 +266,7 @@ public final class KohEncounter {
 				if (scareTicks == c.i("dropWaitTicks")) {
 					Vec3 eye = p.getEyePosition();
 					Vec3 flat = flat(p.getLookAngle());
-					KohCrawler.Spot s = koh.crawler().spotNear(level, eye.add(flat.scale(c.d("faceToFaceDistance"))).add(0, -koh.getBbHeight() * 0.6, 0), 3);
+					KohCrawler.Spot s = koh.crawler().spotNear(level, eye.add(flat.scale(c.d("faceToFaceDistance"))).add(0, -Koh.CRAWL_HEIGHT * 0.6, 0), 3);
 					if (s != null) koh.crawler().leap(s, 4);
 					BendingSounds.play(koh, "koh.drop");
 				}

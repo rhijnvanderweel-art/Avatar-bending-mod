@@ -126,6 +126,43 @@ public final class MeshAsset {
 		}
 	}
 
+	/** Moves one vertex and turns its normal (model space: x y z in {@code v[0..2]}, the normal in {@code n[0..2]}). */
+	@FunctionalInterface
+	public interface Bend {
+		void apply(float[] v, float[] n);
+	}
+
+	/**
+	 * Like {@link #submit}, but every vertex is moved and its normal turned by {@code bend} first (decision 130: Koh's
+	 * long body follows the path his head took, round corners and up walls, instead of trailing straight behind his head
+	 * into the rock).
+	 */
+	public void submitBent(PoseStack.Pose p, VertexConsumer buffer, float frame, int tint, float alpha, int light, Bend bend) {
+		float f = Math.max(0f, Math.min(frames - 1, frame));
+		int a = Math.min(frames - 1, (int) f), b = Math.min(frames - 1, a + 1);
+		float t = f - a;
+		int baseA = a * vertices * 3, baseB = b * vertices * 3;
+		float[] v = new float[3], n = new float[3];
+		for (int i = 0; i < vertices; i++) {
+			int ka = baseA + i * 3, kb = baseB + i * 3, s = i * 6;
+			for (int c = 0; c < 3; c++) {
+				v[c] = (pos[ka + c] + (pos[kb + c] - pos[ka + c]) * t) / 8192f;
+				n[c] = (nrm[ka + c] + (nrm[kb + c] - nrm[ka + c]) * t) / 127f;
+			}
+			bend.apply(v, n);
+			scratch[s] = v[0];
+			scratch[s + 1] = v[1];
+			scratch[s + 2] = v[2];
+			scratch[s + 3] = n[0];
+			scratch[s + 4] = n[1];
+			scratch[s + 5] = n[2];
+		}
+		float tr = ((tint >> 16) & 0xFF) / 255f, tg = ((tint >> 8) & 0xFF) / 255f, tb = (tint & 0xFF) / 255f;
+		for (int i = 0; i < tris.length; i += 3) {
+			for (int k : QUAD_CORNERS) vertex(p, buffer, tris[i + k], 0f, 0f, tr, tg, tb, alpha, light);
+		}
+	}
+
 	/** Moves one vertex (model space, x y z in {@code v[0..2]}) before it is drawn. */
 	@FunctionalInterface
 	public interface Warp {

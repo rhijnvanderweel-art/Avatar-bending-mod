@@ -106,6 +106,12 @@ public class Koh extends PathfinderMob {
 	private final List<Vec3> marks = new ArrayList<>();
 	private Vec3 aim = Vec3.ZERO;
 
+	/**
+	 * The box he crawls in (decision 130): smaller than his hitbox (3.2 by 2.6, for blows), so a rough cave does not stop
+	 * every other step of his. His body is drawn clinging to this box's face on the surface he holds.
+	 */
+	public static final float CRAWL_WIDTH = 2.2f, CRAWL_HEIGHT = 1.6f;
+
 	public Koh(EntityType<? extends Koh> type, Level level) {
 		super(type, level);
 		setPersistenceRequired();
@@ -218,7 +224,7 @@ public class Koh extends PathfinderMob {
 		net.minecraft.core.Direction n = surface();
 		Vec3 up = KohCrawler.unit(n);
 		Vec3 fwd = Vec3.directionFromRotation(getXRot(), getYRot());
-		return position().add(feetOffset(n, getBbWidth(), getBbHeight())).add(fwd.scale(cfg().d("headForward"))).add(up.scale(cfg().d("headHeight")));
+		return position().add(feetOffset(n, CRAWL_WIDTH, CRAWL_HEIGHT)).add(fwd.scale(cfg().d("headForward"))).add(up.scale(cfg().d("headHeight")));
 	}
 
 	/**
@@ -280,8 +286,34 @@ public class Koh extends PathfinderMob {
 		if (bar != null) bar.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0f, 1f));
 	}
 
-	/** Turns to face a point (head and body). */
+	/**
+	 * For the world test (decision 130): crawls him to {@code goals} spots round where he is, one after another, at most
+	 * {@code ticksEach} ticks each. Returns how many ticks he spent inside the stone (it must be none) and how many spots
+	 * he reached.
+	 */
+	public int[] crawlCheck(ServerLevel level, int goals, int ticksEach) {
+		int inside = 0, reached = 0;
+		for (int g = 0; g < goals; g++) {
+			Vec3 at = position().add(getRandom().nextGaussian() * 12, getRandom().nextGaussian() * 6, getRandom().nextGaussian() * 12);
+			KohCrawler.Spot s = crawler.spotNear(level, at, 5);
+			if (s == null) continue;
+			moveTo(s.pos(), 1.0);
+			for (int t = 0; t < ticksEach && goal != null; t++) {
+				crawler.crawl(level, goal, goalSpeed);
+				if (!crawler.fits(level, position())) inside++;
+				if (position().distanceToSqr(goal) < 0.6) {
+					goal = null;
+					reached++;
+				}
+			}
+			goal = null;
+		}
+		return new int[] {inside, reached};
+	}
+
+	/** Turns to face a point (head and body); not while he crawls, which turns him along his way (decision 130). */
 	void faceTowards(Vec3 at, float maxTurn) {
+		if (moving()) return;
 		Vec3 d = at.subtract(position());
 		net.minecraft.core.Direction n = surface();
 		if (n.getAxis() != net.minecraft.core.Direction.Axis.Y) {
