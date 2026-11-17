@@ -40,8 +40,8 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
 All 12 planned phases and twenty-one request rounds after them are finished.
 
 **Current state**: requests round 21 (decision 129) is done (NOTES.md §4.31, PROGRESS.md "Requests round 21"), the
-owner's first play of round 20: **why nothing appeared** (26.3's `MOTION_BLOCKING_NO_LEAVES` heightmap reads its own
-tag, and the spawner refused spots under plants: see the API facts), insanity in creative, the mask watcher that
+owner's first play of round 20: **why nothing appeared** (the spawners asked `isLoaded` at y 0, outside the wilds;
+26.3's `MOTION_BLOCKING_NO_LEAVES` heightmap reads its own tag; spots under plants were refused: see the API facts), insanity in creative, the mask watcher that
 strikes from behind once stared at, one tentacle per arm, beams weaker against NPCs and bosses, no music in either
 spirit world or Koh's lair; **Koh** crawling on walls and ceilings (`KohCrawler`), keeping in sight, six scares, four
 jumpscares, a dark lair with its own noises and a harder fight; **the spirit wilds remade** (`tools/gen_spirit_wilds.py`,
@@ -53,7 +53,8 @@ whirlpool hole (`FluidRendererMixin`, `WhirlpoolHoles`), regeneration streams, h
 **water and earth with soft sprites** (`client/fx/MatterFx`), round 17's Fire Daggers again, fire and beams that look
 right in first person. Two shots runs: the first found the transformations filmed from inside the water, a dry marsh,
 spirits refused on grassy ground, flat pale wedges in first-person fire, lime green rock chips and a test sea poured in
-the air; all fixed, and a second run (commit `a733585`) photographs them again. Nothing of round 21 has been seen or heard by the owner yet. The jar comes
+the air; the second found that no spirit or lost soul was ever made (`isLoaded` at y 0) and that the marsh's pools
+were lava (vanilla's fluid picker); all fixed, and the world test now makes spirits and souls and looks for lava. Nothing of round 21 has been seen or heard by the owner yet. The jar comes
 as a draft release (a commit with `[release]`; see Building).
 Round 20 (decision 128, NOTES.md §4.30): **the spirit wilds** (fall through the bedrock; three biomes, 26 blocks, wild spirits; the Fog of Lost Souls with its
 insanity meter and the Potion of Peaceful; Wan Shi Tong's library with marked treasure that never leaves, his seal and
@@ -302,6 +303,11 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   missed it, so every spawn asking it found the bottom of the world). Every solid block of the mod must be in all four
   motion tags (`gen_structures.py`, `MOTION_BLOCKING`, `motion_blocking_tag`), or the ground reads as what lies under
   it. A heightmap stops under plants: a spawn spot there is a plant, not air.
+- Worldgen fluids (decision 129): `NoiseBasedChunkGenerator.createFluidPicker` makes every fluid below
+  `min(-54, sea level)` lava, whatever `default_fluid` says: a dimension with water under y -54 needs a mixin
+  (`NoiseBasedChunkGeneratorMixin` does it for the spirit wilds).
+- `Level.isLoaded(pos)` is false for any y outside the world's height: never ask about a column at y 0 (the spirit
+  wilds span -384 to -1; round 20's spawners did, and never made a spirit or a lost soul: decision 129).
 - Brewing is data (decision 128): `data/<ns>/recipe/brewing/<container>_<input>_<reagent>.json` (`tools/gen_brewing.py`).
 - Dimensions (decision 128): a noise router has `chunk_surface_level` and `final_density` (a constant 0 for the
   first is fine); noise JSON is `{"base_amplitude", "base_octave", "octave_count"}`; the y gradient is

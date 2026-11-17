@@ -1197,14 +1197,19 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 
 ### 4.31 Round 21: Koizilla transitions, the whirlpool, the spirit wilds remade, a scarier Koh, water and earth (decision 129)
 
-- **Heightmap tags** (the reason the owner met no spirits): 26.3's motion heightmaps read block tags, and each its
+- **Heightmap tags** (one reason the owner met no spirits): 26.3's motion heightmaps read block tags, and each its
   own: `MOTION_BLOCKING` reads `minecraft:blocks_motion_in_heightmap`, `MOTION_BLOCKING_NO_LEAVES` reads
   `minecraft:blocks_motion_in_heightmap_no_leaves` (which includes `minecraft:blocks_motion_no_leaves`). Round 20 had
   filled only the first, so every spawn that asked `MOTION_BLOCKING_NO_LEAVES` for the ground got the bottom of the
   world. `gen_structures.motion_blocking_tag` now puts every solid block of the mod in all four motion tags
   (`blocks_motion`, `blocks_motion_no_leaves`, `blocks_motion_in_heightmap`, `blocks_motion_in_heightmap_no_leaves`;
   leaves left out of the two no-leaves tags).
-  `SpiritSpawner` also accepts a spot without collision, not only air (the heightmap stops under plants).
+- **`Level.isLoaded` and y**: it is false for any position outside the world's height. The spawners asked at y 0, which
+  lies outside the spirit wilds (y -384 to -1), so round 20 never made a spirit or a lost soul. Ask at the height the
+  search starts from. `SpiritSpawner.trySpawn` and `Insanity.spawnSoulNear` make one try and return what they made (the
+  world test's `spawners` calls them); a spot without collision is enough (the heightmap stops under plants), and bog
+  lurkers only appear in water. The mask watcher's retreat and the bog lurker's relocation had the same y 0 check, and
+  the watcher's spot behind a player asked for air (never found on grass or reeds).
 - **Small fixes**: `Insanity.tick` counts creative players; the full-moon Water Whip draws one tentacle per arm
   (`WaterLayers`, `WaterVisualsRenderer`); `BendingDamage.againstBeam` scales the four held beams (a set of ability
   ids) against NPC benders (`combat.beams.vsBender`) and bosses (`vsBoss`: `NpcVariant.Kind.CHARACTER` and Koh);
@@ -1228,6 +1233,9 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   rivers). `tools/wilds_map_preview.py` imitates vanilla's NormalNoise (same octaves and value factor, not the seed's
   permutations) and prints each biome's share, how much is under water and the fog areas' sizes; its `ground()` copies
   `final_density` by hand: change both together.
+- **Water, not lava** (`mixin/NoiseBasedChunkGeneratorMixin`): vanilla's `createFluidPicker` makes every fluid below
+  `min(-54, sea level)` lava; for the wilds' settings (default block wild stone) it returns water at every depth. Any
+  dimension of the mod with a sea under y -54 needs the same.
 - **Features** (`world/feature/SpiritTreeFeature`): a 26.3 feature is an interface; a record implementing it with a
   `MapCodec` is registered in `BuiltInRegistries.FEATURE_TYPE` (`ModStructures.SPIRIT_TREE`), and its JSON fields sit
   flat beside `"type"`. The trees write only within one chunk of their origin (a feature may touch its 3 x 3 chunks).
@@ -3278,6 +3286,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **MannequinAccess**: Lets Puppet Master's possession dress a mannequin as the bloodbender's own body (decision 107).
 - **MobAccess**: Lets Deep Freeze and Puppet Master switch a mob's AI movement off at once instead of within five ticks.
 - **MobMixin**: A frozen or bloodbent mob does not think for itself: its whole AI step (sensing, targeting, goals, the brain of piglins, wardens, breezes and the like, navigation and its move/look/jump controls) is skipped. The freeze holds it still; Puppet Master runs its move and jump controls itself.
+- **NoiseBasedChunkGeneratorMixin**: The spirit wilds' rivers and pools are water at every depth (decision 129). Vanilla's noise generator fills every fluid below `min(-54, sea level)` with lava; the wilds lie hundreds of blocks under that (sea level -340), so their rivers and the Lantern Marsh's pools came out of the generator as lava (the CI's screenshots).
 - **PistonBaseBlockMixin**: Temporary bending blocks (Stone Wall) cannot be pushed by pistons: a pushed block would escape cleanup.
 - **PlayerMixin**: Players have their own `actuallyHurt` (it does not call LivingEntity's), so the damage reducers hook in here too. And (decision 126) sneaking never takes a player out of a Koizilla: not the one who became it (three sneaks end the form instead) and not someone it holds in its hand.
 - **ServerGamePacketListenerImplMixin**: A player possessed by Puppet Master is a spectator who can only watch: the spectator teleport menu does nothing (decision 107).

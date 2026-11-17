@@ -271,12 +271,41 @@ final class WorldTest {
 			return;
 		}
 		java.util.Map<String, Integer> biomes = new java.util.TreeMap<>();
+		net.minecraft.core.BlockPos plains = null, fog = null, marsh = null;
 		for (int gx = 0; gx < 24; gx++) {
 			for (int gz = 0; gz < 24; gz++) {
 				// the level's own biome lookup: from the generator where no chunk is loaded (nothing is loaded for it)
-				var biome = wilds.getBiome(new net.minecraft.core.BlockPos(gx * 160, -330, gz * 160));
-				biomes.merge(biome.unwrapKey().map(k -> k.identifier().getPath()).orElse("?"), 1, Integer::sum);
+				net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(gx * 160, -330, gz * 160);
+				String name = wilds.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("?");
+				biomes.merge(name, 1, Integer::sum);
+				if (plains == null && name.equals("spirit_plains")) plains = at;
+				if (fog == null && name.equals("fog_of_lost_souls")) fog = at;
+				if (marsh == null && name.equals("lantern_marsh")) marsh = at;
 			}
+		}
+		spawners(wilds, problems, plains, fog);
+		// decision 129: the wilds' pools and rivers are water (vanilla makes every fluid below y -54 lava; the generator's
+		// mixin keeps the wilds' water)
+		if (marsh != null) {
+			int water = 0, lava = 0;
+			int cx0 = (marsh.getX() >> 4) - 1, cz0 = (marsh.getZ() >> 4) - 1;
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) wilds.getChunk(cx0 + i, cz0 + j);
+			}
+			net.minecraft.core.BlockPos.MutableBlockPos m = new net.minecraft.core.BlockPos.MutableBlockPos();
+			for (int x = cx0 << 4; x < (cx0 + 3) << 4; x++) {
+				for (int z = cz0 << 4; z < (cz0 + 3) << 4; z++) {
+					for (int y = -360; y <= -330; y++) {
+						var fluid = wilds.getFluidState(m.set(x, y, z));
+						if (fluid.is(net.minecraft.tags.FluidTags.LAVA)) lava++;
+						else if (fluid.is(net.minecraft.tags.FluidTags.WATER)) water++;
+					}
+				}
+			}
+			AvatarBending.LOGGER.info("World test: the Lantern Marsh round {}: {} blocks of water, {} of lava", marsh.toShortString(), water, lava);
+			if (lava > 0) problems.add("spirit wilds: " + lava + " blocks of lava in the Lantern Marsh round " + marsh.toShortString() + " (its pools must be water)");
+		} else {
+			AvatarBending.LOGGER.info("World test: no Lantern Marsh found to look at its water");
 		}
 		wilds.getChunk(0, 0);
 		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8);
@@ -290,6 +319,53 @@ final class WorldTest {
 			problems.add("spirit wilds: the ground at 8, 8 is at y " + ground + " (" + top + "), not near -330; " + wildsReport(wilds) + "; biomes " + biomes);
 		}
 		if (biomes.size() < 2) problems.add("spirit wilds: only " + biomes + " found");
+	}
+
+	/**
+	 * The spawners really make wild spirits and lost souls (decision 129): forty tries each round a spot on the plains and
+	 * one in the Fog of Lost Souls. Round 20 asked whether a column was loaded at y 0, which lies outside the spirit wilds
+	 * (-384 to -1), so it never made one and the owner met none. What they make is removed again.
+	 */
+	private static void spawners(ServerLevel wilds, List<String> problems, net.minecraft.core.BlockPos plains, net.minecraft.core.BlockPos fog) {
+		if (plains != null) {
+			Vec3 at = loadRound(wilds, plains);
+			var c = com.avatarbending.config.BendingConfig.get().section("spirits");
+			java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+			for (int i = 0; i < 40; i++) {
+				com.avatarbending.npc.Spirit s = com.avatarbending.spirit.SpiritSpawner.trySpawn(wilds, at, c);
+				if (s == null) continue;
+				kinds.merge(s.kind().id, 1, Integer::sum);
+				s.discard();
+			}
+			AvatarBending.LOGGER.info("World test: 40 tries round {} on the plains made wild spirits {}", plains.toShortString(), kinds);
+			if (kinds.isEmpty()) problems.add("wild spirits: 40 tries round " + plains.toShortString() + " on the plains made none");
+		} else {
+			AvatarBending.LOGGER.info("World test: no plains found to try the spirit spawner on");
+		}
+		if (fog != null) {
+			Vec3 at = loadRound(wilds, fog);
+			var c = com.avatarbending.config.BendingConfig.get().section("fogOfLostSouls");
+			int made = 0;
+			for (int i = 0; i < 40; i++) {
+				com.avatarbending.npc.LostSoul soul = com.avatarbending.spirit.Insanity.spawnSoulNear(wilds, at, c);
+				if (soul == null) continue;
+				made++;
+				soul.discard();
+			}
+			AvatarBending.LOGGER.info("World test: 40 tries round {} in the fog made {} lost souls", fog.toShortString(), made);
+			if (made == 0) problems.add("lost souls: 40 tries round " + fog.toShortString() + " in the Fog of Lost Souls made none");
+		} else {
+			AvatarBending.LOGGER.info("World test: no Fog of Lost Souls found to try the lost soul spawner in");
+		}
+	}
+
+	/** Loads the chunks round {@code at} (as far as a spawner looks) and returns the ground there. */
+	private static Vec3 loadRound(ServerLevel wilds, net.minecraft.core.BlockPos at) {
+		for (int i = -3; i <= 3; i++) {
+			for (int j = -3; j <= 3; j++) wilds.getChunk((at.getX() >> 4) + i, (at.getZ() >> 4) + j);
+		}
+		int y = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+		return new Vec3(at.getX() + 0.5, y + 0.1, at.getZ() + 0.5);
 	}
 
 	private static String blockName(ServerLevel level, net.minecraft.core.BlockPos pos) {

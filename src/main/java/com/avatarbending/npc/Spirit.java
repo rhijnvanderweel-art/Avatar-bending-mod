@@ -496,7 +496,8 @@ public class Spirit extends PathfinderMob {
 		Fx.send(server, "spirit.lurker_splash", position(), Vec3.ZERO, 1.2f, 0);
 		for (int i = 0; i < 10; i++) {
 			int x = Mth.floor(getX() + random.nextGaussian() * c.d("relocate")), z = Mth.floor(getZ() + random.nextGaussian() * c.d("relocate"));
-			if (!server.isLoaded(new net.minecraft.core.BlockPos(x, 0, z))) continue;
+			// (a column's loaded check at the creature's own height: y 0 lies outside the spirit wilds, -384 to -1)
+			if (!server.isLoaded(new net.minecraft.core.BlockPos(x, getBlockY(), z))) continue;
 			int y = server.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
 			if (!server.getFluidState(new net.minecraft.core.BlockPos(x, y, z)).isEmpty()) {
 				teleportTo(x + 0.5, y, z + 0.5);
@@ -657,6 +658,11 @@ public class Spirit extends PathfinderMob {
 		if (stared >= c.i("stareTicks") && cooldown == 0) behind(server, watched, c);
 	}
 
+	/** Nothing to bump into at {@code pos} (air, a plant, grass). */
+	private static boolean open(ServerLevel level, net.minecraft.core.BlockPos pos) {
+		return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+	}
+
 	/** It is behind them: a blink, a cry, and its blow on the attack animation's frame. */
 	private void behind(ServerLevel server, Player p, ConfigTree.Section c) {
 		Vec3 back = Vec3.directionFromRotation(0, p.getYRot()).scale(-c.d("behindDistance"));
@@ -665,8 +671,9 @@ public class Spirit extends PathfinderMob {
 			Vec3 at = p.position().add(tryAt);
 			for (int dy = 1; dy >= -2 && spot == null; dy--) {
 				net.minecraft.core.BlockPos feet = net.minecraft.core.BlockPos.containing(at.x, p.getY() + dy, at.z);
-				if (server.getBlockState(feet).isAir() && server.getBlockState(feet.above()).isAir() && server.getBlockState(feet.above(2)).isAir()
-						&& !server.getBlockState(feet.below()).isAir()) {
+				// room to stand (plants do not count: the plains and the fog are full of them, and asking for air there
+				// kept it from ever reaching anyone, decision 129) and ground under it
+				if (open(server, feet) && open(server, feet.above()) && open(server, feet.above(2)) && !open(server, feet.below())) {
 					spot = new Vec3(at.x, feet.getY(), at.z);
 				}
 			}
@@ -697,7 +704,7 @@ public class Spirit extends PathfinderMob {
 		for (int i = 0; i < 8; i++) {
 			double a = random.nextDouble() * Math.PI * 2, d = c.d("retreatMin") + random.nextDouble() * (c.d("retreatMax") - c.d("retreatMin"));
 			int x = Mth.floor(from.getX() + Math.cos(a) * d), z = Mth.floor(from.getZ() + Math.sin(a) * d);
-			if (!server.isLoaded(new net.minecraft.core.BlockPos(x, 0, z))) continue;
+			if (!server.isLoaded(new net.minecraft.core.BlockPos(x, from.getBlockY(), z))) continue;
 			int y = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 			if (Math.abs(y - from.getY()) > 8) continue;
 			Fx.send(server, "spirit.watcher_blink", position().add(0, 1, 0), Vec3.ZERO, 1f, 0);

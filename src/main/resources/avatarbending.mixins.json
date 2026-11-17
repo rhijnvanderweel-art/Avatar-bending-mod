@@ -11,6 +11,7 @@
 		"MannequinAccess",
 		"MobAccess",
 		"MobMixin",
+		"NoiseBasedChunkGeneratorMixin",
 		"PistonBaseBlockMixin",
 		"PlayerMixin",
 		"ServerGamePacketListenerImplMixin",

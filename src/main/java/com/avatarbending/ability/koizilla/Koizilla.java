@@ -628,7 +628,9 @@ public final class Koizilla {
 
 	/** Where to stand in a column: on top of whatever is highest there (the ground, or the water's surface); {@code fallback} where it is not loaded. */
 	private static double ground(ServerLevel level, double x, double from, double z, double fallback) {
-		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(net.minecraft.util.Mth.floor(x), 0, net.minecraft.util.Mth.floor(z));
+		// asked at the height it starts from: isLoaded is false for a y outside the world (y 0 in the spirit wilds)
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(net.minecraft.util.Mth.floor(x), net.minecraft.util.Mth.floor(from),
+				net.minecraft.util.Mth.floor(z));
 		if (!level.isLoaded(pos)) return fallback;
 		return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
 	}

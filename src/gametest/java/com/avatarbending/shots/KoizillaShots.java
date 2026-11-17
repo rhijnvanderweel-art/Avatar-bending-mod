@@ -148,16 +148,23 @@ public class KoizillaShots implements FabricClientGameTest {
 				int x = p.getBlockX(), z = p.getBlockZ();
 				// the ground away from the craters the smashes left
 				int y = p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x - 60, z - 60);
-				return new int[] {x, y, z};
+				return new int[] {x, y, z, p.level().getMinY()};
 			});
 			int sx = sea[0], sy = sea[1], sz = sea[2];
+			// (the test world is flat: its ground lies four blocks over the bottom of the world, where a fill must stop; the
+			// bottom layer stays, so the sea has a floor)
+			int floor = Math.max(sy - 6, sea[3] + 1);
+			step("a sea from y " + floor + " to " + (sy - 1));
 			// the game fills at most 32768 blocks at once: slices 20 blocks deep
 			for (int z0 = sz - 30; z0 <= sz + 70; z0 += 20) {
 				int z1 = Math.min(sz + 70, z0 + 19);
-				server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:water", sx - 30, sy - 6, z0, sx + 70, sy - 1, z1));
+				server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:water", sx - 30, floor, z0, sx + 70, sy - 1, z1));
 				server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:air", sx - 30, sy, z0, sx + 70, sy + 12, z1));
 			}
-			context.waitTicks(40);
+			// from the giant's camera, high over its crest, the ground lies beyond the fog of eight chunks: the fog moves out
+			// (the chunks already drawn are what the pictures need)
+			context.runOnClient(mc -> mc.options.renderDistance().set(14));
+			context.waitTicks(100);
 			server.runOnServer(s -> {
 				ServerPlayer p = player(s);
 				com.avatarbending.entity.WhirlpoolEntity pool = com.avatarbending.registry.ModEntities.WHIRLPOOL.create(p.level(),

@@ -19,7 +19,7 @@ final class LostSoulSpawner {
 		for (ServerPlayer p : wilds.players()) {
 			if (p.isSpectator() || !Insanity.inFog(wilds, p.blockPosition())) continue;
 			int near = wilds.getEntitiesOfClass(LostSoul.class, p.getBoundingBox().inflate(c.d("soulMaxDistance") + 16.0)).size();
-			if (near < c.i("soulsPerPlayer")) Insanity.spawnSoulNear(wilds, p, c);
+			if (near < c.i("soulsPerPlayer")) Insanity.spawnSoulNear(wilds, p.position(), c);
 		}
 	}
 }

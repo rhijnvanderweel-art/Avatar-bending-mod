@@ -284,7 +284,9 @@ public final class FireClientFx {
 		int life = Mth.clamp((int) Math.round(6 + range * 0.3), 8, 26);
 		double speed = range / life;
 		float endSize = (float) Math.max(0.5, radius * 0.75);
-		int n = Math.min(30, Vfx.count((float) (7 + radius * 1.2) * weight));
+		// its own bender, in first person, gets about half as many (the CI's second pictures: Inferno Blast still a wall
+		// of fire from edge to edge)
+		int n = Math.min(30, Vfx.count((float) (7 + radius * 1.2) * weight * (self ? 0.5f : 1f)));
 		for (int k = 0; k < n; k++) {
 			Vec3 from = hand(e, k % 2 == 0 ? 1 : -1);
 			double a = RANDOM.nextDouble() * Math.PI * 2;
@@ -295,8 +297,8 @@ public final class FireClientFx {
 			// edge to edge): its own bender's flames start further out, stay smaller and let the view through (decision 129)
 			Vec3 at = from.add(v.scale(RANDOM.nextDouble())).add(dir.scale(self ? 1.5 : 0.05));
 			float s0 = 0.11f + 0.04f * weight;
-			float grow = endSize / s0 * (0.7f + 0.5f * RANDOM.nextFloat()) * (self ? 0.6f : 1f);
-			fireSprite(blue, at, s0, grow, life + RANDOM.nextInt(4)).vel(v).drag(0.97f, 0.008f).alpha(self ? 0.55f : 0.95f);
+			float grow = endSize / s0 * (0.7f + 0.5f * RANDOM.nextFloat()) * (self ? 0.5f : 1f);
+			fireSprite(blue, at, s0, grow, life + RANDOM.nextInt(4)).vel(v).drag(0.97f, 0.008f).alpha(self ? 0.45f : 0.95f);
 		}
 		int embers = Vfx.count((float) (2 + radius * 0.4));
 		for (int k = 0; k < embers; k++) {

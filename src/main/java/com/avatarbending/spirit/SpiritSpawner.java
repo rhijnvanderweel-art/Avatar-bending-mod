@@ -3,9 +3,11 @@ package com.avatarbending.spirit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
@@ -29,22 +31,39 @@ public final class SpiritSpawner {
 			if (p.isSpectator()) continue;
 			int near = wilds.getEntitiesOfClass(Spirit.class, p.getBoundingBox().inflate(c.d("maxDistance") + 8)).size();
 			if (near >= c.i("perPlayer")) continue;
-			double a = wilds.getRandom().nextDouble() * Math.PI * 2;
-			double d = c.d("minDistance") + wilds.getRandom().nextDouble() * (c.d("maxDistance") - c.d("minDistance"));
-			int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
-			BlockPos column = new BlockPos(x, 0, z);
-			if (!wilds.isLoaded(column)) continue;
-			int y = wilds.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-			BlockPos at = new BlockPos(x, y, z);
-			// the heightmap stops under plants (the plains are full of ghost grass): a spot a creature can stand in is enough
-			if (y < wilds.getMinY() + 8 || !wilds.getBlockState(at).getCollisionShape(wilds, at).isEmpty()) continue;
-			Spirit.Kind kind = pick(wilds, at, c);
-			Spirit s = ModEntities.spiritType(kind).create(wilds, EntitySpawnReason.NATURAL);
-			if (s == null) continue;
-			s.snapTo(x + 0.5, y + (kind.floats ? kind.hover : 0), z + 0.5, wilds.getRandom().nextFloat() * 360f, 0f);
-			s.configure();
-			wilds.addFreshEntity(s);
+			trySpawn(wilds, p.position(), c);
 		}
+	}
+
+	/**
+	 * One try to bring a wild spirit {@code minDistance} to {@code maxDistance} blocks from {@code from} (the world test
+	 * calls it too, decision 129); the spirit, or null where the spot would not do.
+	 */
+	public static Spirit trySpawn(ServerLevel wilds, Vec3 from, ConfigTree.Section c) {
+		double a = wilds.getRandom().nextDouble() * Math.PI * 2;
+		double d = c.d("minDistance") + wilds.getRandom().nextDouble() * (c.d("maxDistance") - c.d("minDistance"));
+		int x = Mth.floor(from.x + Math.cos(a) * d), z = Mth.floor(from.z + Math.sin(a) * d);
+		// the column is asked at the height it is tried from: Level.isLoaded is false for any y outside the world, and
+		// the spirit wilds span -384 to -1 (round 20 asked at y 0, so no spirit was ever made: decision 129)
+		BlockPos column = new BlockPos(x, Mth.floor(from.y), z);
+		if (!wilds.isLoaded(column)) return null;
+		int y = wilds.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+		BlockPos at = new BlockPos(x, y, z);
+		// the heightmap stops under plants (the plains are full of ghost grass): a spot a creature can stand in is enough
+		if (y < wilds.getMinY() + 8 || !wilds.getBlockState(at).getCollisionShape(wilds, at).isEmpty()) return null;
+		Spirit.Kind kind = pick(wilds, at, c);
+		double sy = y + (kind.floats ? kind.hover : 0);
+		if (kind == Spirit.Kind.LURKER) {
+			// the bog lurker waits in the water with its eyes at the surface, never on dry mud
+			if (!wilds.getFluidState(at.below()).is(FluidTags.WATER)) return null;
+			sy = y - 1.6;
+		}
+		Spirit s = ModEntities.spiritType(kind).create(wilds, EntitySpawnReason.NATURAL);
+		if (s == null) return null;
+		s.snapTo(x + 0.5, sy, z + 0.5, wilds.getRandom().nextFloat() * 360f, 0f);
+		s.configure();
+		wilds.addFreshEntity(s);
+		return s;
 	}
 
 	/** A kind for the land at {@code at}, by the weights of its biome. */

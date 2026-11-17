@@ -196,20 +196,26 @@ public final class Insanity {
 		Attr.clear(p, Attributes.MOVEMENT_SPEED, SLOW);
 	}
 
-	/** Spawns a lost soul somewhere round {@code p} in the fog (the spawner's helper). */
-	static void spawnSoulNear(ServerLevel level, ServerPlayer p, ConfigTree.Section c) {
+	/**
+	 * One try to bring a lost soul out of the fog somewhere round {@code from} (the spawner's helper; the world test calls
+	 * it too, decision 129); the soul, or null where the spot would not do.
+	 */
+	public static com.avatarbending.npc.LostSoul spawnSoulNear(ServerLevel level, net.minecraft.world.phys.Vec3 from, ConfigTree.Section c) {
 		double a = level.getRandom().nextDouble() * Math.PI * 2;
 		double d = c.d("soulMinDistance") + level.getRandom().nextDouble() * (c.d("soulMaxDistance") - c.d("soulMinDistance"));
-		int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
-		BlockPos at = new BlockPos(x, 0, z);
-		if (!level.isLoaded(at)) return;
+		int x = Mth.floor(from.x + Math.cos(a) * d), z = Mth.floor(from.z + Math.sin(a) * d);
+		// asked at the height it is tried from: y 0 lies outside the spirit wilds, where isLoaded is always false
+		// (decision 129: round 20 never made a lost soul)
+		BlockPos at = new BlockPos(x, Mth.floor(from.y), z);
+		if (!level.isLoaded(at)) return null;
 		int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 		BlockPos pos = new BlockPos(x, y, z);
-		if (!inFog(level, pos) || y < c.i("soulMinY")) return;
+		if (!inFog(level, pos) || y < c.i("soulMinY")) return null;
 		var soul = ModEntities.LOST_SOUL.create(level, EntitySpawnReason.NATURAL);
-		if (soul == null) return;
+		if (soul == null) return null;
 		soul.snapTo(x + 0.5, y, z + 0.5, level.getRandom().nextFloat() * 360f, 30f);
 		soul.setVariant(level.getRandom().nextInt(com.avatarbending.npc.LostSoul.VARIANTS));
 		level.addFreshEntity(soul);
+		return soul;
 	}
 }
