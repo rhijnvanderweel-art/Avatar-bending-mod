@@ -144,7 +144,7 @@ final class WorldTest {
 	private static void insanityRises(MinecraftServer server, List<String> problems) {
 		ServerLevel wilds = server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL);
 		if (wilds == null) return;
-		ServerPlayer p = player(wilds, "fog_test");
+		var p = player(wilds, "fog_test");
 		var c = com.avatarbending.config.BendingConfig.get().section("fogOfLostSouls");
 		float level = 0f;
 		for (int t = 0; t < 100; t++) level = com.avatarbending.spirit.Insanity.update(p, true, c);
