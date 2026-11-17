@@ -1,6 +1,7 @@
-javapg net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator FluidPicker|fluidPicker|createFluid
-grep createFluidPicker
-src net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
-javap net.minecraft.world.level.levelgen.Aquifer$FluidStatus
-javap net.minecraft.world.level.levelgen.Aquifer$FluidPicker
-javapg net.minecraft.world.level.levelgen.NoiseGeneratorSettings defaultBlock|defaultFluid|seaLevel|aquifersEnabled
+javap net.minecraft.world.level.levelgen.structure.StructurePiece
+javap net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType
+javap net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType$ContextlessType
+javap net.minecraft.world.level.block.AmethystClusterBlock
+javapg net.minecraft.world.level.block.AmethystClusterBlock FACING|WATERLOGGED|CODEC
+javapg net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder addPiece
+javapg net.minecraft.world.level.block.state.BlockBehaviour$Properties lightLevel|noOcclusion|emissiveRendering|instabreak|strength|sound
