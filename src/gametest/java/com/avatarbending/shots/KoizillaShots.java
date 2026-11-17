@@ -139,18 +139,24 @@ public class KoizillaShots implements FabricClientGameTest {
 			shot(context, "18-risen-wet");
 			context.waitTicks(30);
 
-			// decision 129: a sea poured out in front of the giant, a whirlpool opened on it (the sea is not drawn inside the
-			// funnel) and Spirit Regeneration drawing the water up
+			// decision 129: a sea poured out round the giant on the ground (the first try filled it at the rider's height, in
+			// the air), a whirlpool opened on it off to the front right (so the giant does not hide it) and Spirit
+			// Regeneration drawing the sea up into the giant
 			int[] sea = server.computeOnServer(s -> {
 				ServerPlayer p = player(s);
 				p.setYRot(0f);
-				int x = p.getBlockX(), y = p.getBlockY(), z = p.getBlockZ();
+				int x = p.getBlockX(), z = p.getBlockZ();
+				// the ground away from the craters the smashes left
+				int y = p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x - 60, z - 60);
 				return new int[] {x, y, z};
 			});
 			int sx = sea[0], sy = sea[1], sz = sea[2];
-			// (it starts close enough to the giant's foot for Spirit Regeneration to find it)
-			server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:water", sx - 30, sy - 8, sz + 14, sx + 30, sy - 1, sz + 74));
-			server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:air", sx - 30, sy, sz + 14, sx + 30, sy + 12, sz + 74));
+			// the game fills at most 32768 blocks at once: slices 20 blocks deep
+			for (int z0 = sz - 30; z0 <= sz + 70; z0 += 20) {
+				int z1 = Math.min(sz + 70, z0 + 19);
+				server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:water", sx - 30, sy - 6, z0, sx + 70, sy - 1, z1));
+				server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:air", sx - 30, sy, z0, sx + 70, sy + 12, z1));
+			}
 			context.waitTicks(40);
 			server.runOnServer(s -> {
 				ServerPlayer p = player(s);
@@ -158,20 +164,23 @@ public class KoizillaShots implements FabricClientGameTest {
 						net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
 				if (pool == null) return;
 				pool.init(new com.avatarbending.bender.PlayerBender(p), com.avatarbending.ability.Abilities.KOI_WHIRLPOOL, true);
-				pool.setPos(sx + 0.5, sy - 0.1, sz + 48.5);
+				pool.setPos(sx + 40.5, sy - 0.1, sz + 40.5);
 				pool.setup(24f, 12f, 600);
 				p.level().addFreshEntity(pool);
 			});
-			view(context, CameraType.THIRD_PERSON_BACK, 30f);
+			view(context, CameraType.THIRD_PERSON_BACK, 40f);
 			context.waitTicks(60);
 			shot(context, "19-whirlpool-behind");
-			view(context, CameraType.THIRD_PERSON_BACK, 55f);
+			view(context, CameraType.THIRD_PERSON_BACK, 60f);
 			context.waitTicks(10);
 			shot(context, "20-whirlpool-above");
 			view(context, CameraType.THIRD_PERSON_BACK, 20f);
 			press(server, 10f, InputAction.RIGHT_PRESS, InputAction.RIGHT_RELEASE, 6);
-			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") * 2 / 3);
+			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") / 2);
 			shot(context, "21-regeneration");
+			view(context, CameraType.THIRD_PERSON_FRONT, 10f);
+			context.waitTicks(6);
+			shot(context, "21b-regeneration-front");
 			context.waitTicks(30);
 		}
 	}

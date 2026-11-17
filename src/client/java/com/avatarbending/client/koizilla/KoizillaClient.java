@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -20,6 +21,7 @@ import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
+import com.avatarbending.entity.KoiWaterEntity;
 import com.avatarbending.entity.KoizillaEntity;
 import com.avatarbending.net.Payloads;
 
@@ -32,6 +34,8 @@ import com.avatarbending.net.Payloads;
 public final class KoizillaClient {
 	private static int lastForm;
 	private static CameraType before;
+	/** The giant this player last rode (it melts after the form ends) and their water form, by entity id, or -1. */
+	private static int lastBody = -1, waterId = -1;
 
 	private KoizillaClient() {
 	}
@@ -78,6 +82,22 @@ public final class KoizillaClient {
 			before = null;
 		}
 		lastForm = form;
+		// which giant and which water are this player's, for the camera of their transformations
+		KoizillaEntity riding = KoizillaEntity.of(player);
+		if (riding != null) {
+			lastBody = riding.getId();
+		} else if (lastBody >= 0 && (mc.level == null || !(mc.level.getEntity(lastBody) instanceof KoizillaEntity k) || k.isRemoved())) {
+			lastBody = -1;
+		}
+		waterId = -1;
+		if (form == 2 && riding == null && mc.level != null) {
+			for (Entity e : mc.level.entitiesForRendering()) {
+				if (e instanceof KoiWaterEntity w && w.player() == player && !w.isRemoved()) {
+					waterId = w.getId();
+					break;
+				}
+			}
+		}
 	}
 
 	/**
@@ -107,5 +127,63 @@ public final class KoizillaClient {
 		Vec3 at = hit.getLocation();
 		double d = Math.max(4.0, at.distanceTo(focus) - 1.0);
 		return focus.subtract(look.scale(d));
+	}
+
+	/**
+	 * Where the camera stands while this player's giant turns into water or back, or melts as the form ends (decision
+	 * 129), or null. From the water form's own camera a body of water a hundred blocks tall is only water seen from inside
+	 * (the CI's pictures of the first try), so the camera stands as far off as the giant's own while the giant slumps into
+	 * its pool, and eases in to the water form's camera as the pool draws in ({@code cameraHoldTicks}, {@code formTicks});
+	 * turning back it eases out again while the water swells, so the giant is seen taking shape in it. When the form ends
+	 * it stays out there while the giant melts. {@code vanilla}: where the game itself put the camera.
+	 */
+	public static Vec3 transitionCamera(float pt, Vec3 look, Vec3 vanilla) {
+		Minecraft mc = Minecraft.getInstance();
+		LocalPlayer player = mc.player;
+		if (player == null || mc.level == null || Cinema.inCutscene()) return null;
+		ConfigTree.Section c = BendingConfig.get().section("koizilla");
+		ConfigTree.Section w = BendingConfig.get().section("abilities.koizilla.water_form");
+		float k;
+		Vec3 foot;
+		double yaw;
+		Entity found = waterId >= 0 && form() == 2 ? mc.level.getEntity(waterId) : null;
+		if (found instanceof KoiWaterEntity water && !water.isRemoved()) {
+			float age = water.phaseAge(pt);
+			if (water.phase() == KoiWaterEntity.FORMING) {
+				float hold = w.f("cameraHoldTicks");
+				k = 1f - smooth(Mth.clamp((age - hold) / Math.max(1f, w.f("formTicks") - hold), 0f, 1f));
+			} else if (water.phase() == KoiWaterEntity.REGROW) {
+				k = smooth(Mth.clamp(age / Math.max(1f, w.f("regrowTicks") * 0.4f), 0f, 1f));
+			} else {
+				return null;
+			}
+			foot = water.feet(pt);
+			yaw = Math.toRadians(Mth.rotLerp(pt, player.yRotO, player.getYRot()));
+		} else {
+			Entity old = lastBody >= 0 && KoizillaEntity.of(player) == null ? mc.level.getEntity(lastBody) : null;
+			if (!(old instanceof KoizillaEntity body) || body.isRemoved() || !body.ending()) return null;
+			k = 1f - smooth(Mth.clamp((body.melt(pt) - 0.55f) / 0.45f, 0f, 1f));
+			// the body stands on its seat: its foot is a full seat below it
+			foot = new Vec3(Mth.lerp(pt, body.xo, body.getX()), Mth.lerp(pt, body.yo, body.getY()) - seat(c), Mth.lerp(pt, body.zo, body.getZ()));
+			yaw = Math.toRadians(Mth.rotLerp(pt, body.yRotO, body.getYRot()));
+		}
+		if (k <= 0.001f) return null;
+		// the giant's own camera: cameraDistance behind its chest along the look, cameraHeight above the rider's eyes
+		double far = Math.min(c.d("cameraDistance"), Math.max(30.0, mc.options.getEffectiveRenderDistance() * 16 * 0.65));
+		double off = KoizillaEntity.RIDER_Z * c.d("height") / KoizillaEntity.MODEL_HEIGHT;
+		Vec3 focus = new Vec3(foot.x - Math.sin(yaw) * off, foot.y + seat(c) + 0.72 + c.d("cameraHeight"), foot.z + Math.cos(yaw) * off);
+		Vec3 want = focus.subtract(look.scale(far));
+		HitResult hit = mc.level.clip(new ClipContext(focus, want, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
+		if (hit.getType() != HitResult.Type.MISS) want = focus.subtract(look.scale(Math.max(4.0, hit.getLocation().distanceTo(focus) - 1.0)));
+		return vanilla.add(want.subtract(vanilla).scale(k));
+	}
+
+	/** How high the giant's seat is over its foot at its full height. */
+	private static double seat(ConfigTree.Section c) {
+		return Math.max(0.9, KoizillaEntity.CHEST * c.d("height") / KoizillaEntity.MODEL_HEIGHT);
+	}
+
+	private static float smooth(float t) {
+		return t * t * (3f - 2f * t);
 	}
 }

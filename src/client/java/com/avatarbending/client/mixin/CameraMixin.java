@@ -107,6 +107,14 @@ public abstract class CameraMixin {
 			setPosition(koi);
 			detached = true;
 		}
+		// the Koizilla turning into water or back, or melting as the form ends: seen from as far as the giant's camera
+		// (decision 129)
+		Vec3 turn = scene == null && ride == null && clash == null && koi == null
+				? com.avatarbending.client.koizilla.KoizillaClient.transitionCamera(partialTicks, avatarbending$look(), position()) : null;
+		if (turn != null) {
+			setPosition(turn);
+			detached = true;
+		}
 		float[] shake = Cinema.shake(position(), partialTicks);
 		if (shake != null) {
 			setRotation(yRot() + shake[0], xRot() + shake[1]);

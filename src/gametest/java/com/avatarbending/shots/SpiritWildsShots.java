@@ -126,6 +126,13 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				look(context, CameraType.FIRST_PERSON, 6f, 120f);
 				context.waitTicks(10);
 				shot(context, String.format("b%02d-%s-look", t++, land));
+				// decision 129: the wild spirits that came in those seconds (the owner met none in round 20)
+				server.runOnServer(s -> {
+					ServerPlayer p = player(s);
+					var spirits = p.level().getEntitiesOfClass(com.avatarbending.npc.Spirit.class, p.getBoundingBox().inflate(48.0));
+					AvatarBending.LOGGER.info("Shots: {} wild spirits within 48 blocks in {}: {}", spirits.size(), land,
+							spirits.stream().map(e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()).toList());
+				});
 			}
 			server.runOnServer(s -> player(s).teleport(new TeleportTransition(s.getLevel(SpiritWilds.LEVEL), Vec3.atBottomCenterOf(start).add(0, 0.1, 0),
 					Vec3.ZERO, 0f, 0f, TeleportTransition.DO_NOTHING)));
@@ -239,6 +246,13 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				look(context, CameraType.FIRST_PERSON, lair[1], lair[0]);
 				context.waitTicks(10);
 				shot(context, String.format("w%02d-koh-lair", n++));
+				// decision 129: the lair closes in black round anyone who is not a spectator (night vision still on, so the
+				// software renderer shows something); out again before Koh's rules begin
+				server.runCommand("gamemode creative @a");
+				context.waitTicks(60);
+				shot(context, String.format("w%02d-koh-lair-dark", n++));
+				server.runCommand("gamemode spectator @a");
+				context.waitTicks(20);
 			}
 			server.runCommand("effect clear @a");
 
@@ -274,7 +288,26 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				shot(context, String.format("w%02d-fog", n++));
 				look(context, CameraType.THIRD_PERSON_BACK, 12f, 120f);
 				context.waitTicks(10);
-				shot(context, String.format("w%02d-fog-third", n));
+				shot(context, String.format("w%02d-fog-third", n++));
+				// decision 129: the lost souls the fog brings (the owner found none in round 20): how many, and the nearest
+				float[] toward = server.computeOnServer(s -> {
+					ServerPlayer p = player(s);
+					var souls = p.level().getEntitiesOfClass(com.avatarbending.npc.LostSoul.class, p.getBoundingBox().inflate(48.0));
+					AvatarBending.LOGGER.info("Shots: {} lost souls within 48 blocks of the player in the fog", souls.size());
+					com.avatarbending.npc.LostSoul nearest = null;
+					for (var soul : souls) {
+						if (nearest == null || soul.distanceToSqr(p) < nearest.distanceToSqr(p)) nearest = soul;
+					}
+					if (nearest == null) return null;
+					double dx = nearest.getX() - p.getX(), dz = nearest.getZ() - p.getZ();
+					return new float[] {(float) Math.toDegrees(Math.atan2(-dx, dz)), nearest.distanceTo(p)};
+				});
+				if (toward != null) {
+					AvatarBending.LOGGER.info("Shots: the nearest lost soul is {} blocks off", toward[1]);
+					look(context, CameraType.FIRST_PERSON, 6f, toward[0]);
+					context.waitTicks(10);
+					shot(context, String.format("w%02d-fog-soul", n));
+				}
 			}
 		}
 	}

@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.client.render.Vfx;
@@ -102,7 +103,11 @@ public final class MatterFx {
 
 	/** The colour of a block, as dust or rock of it. */
 	public static int colour(ClientLevel level, BlockState state, double x, double y, double z) {
-		int c = state.getMapColor(level, BlockPos.containing(x, y, z)).col;
+		MapColor map = state.getMapColor(level, BlockPos.containing(x, y, z));
+		// a grassy block shows its grass on the map, but what flies off it is the earth under it (the CI's pictures had
+		// lime green chips of rock)
+		if (map == MapColor.GRASS || map == MapColor.PLANT) map = MapColor.DIRT;
+		int c = map.col;
 		return c == 0 ? 0x8A7A64 : c;
 	}
 }

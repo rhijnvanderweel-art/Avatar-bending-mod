@@ -36,7 +36,8 @@ public final class SpiritSpawner {
 			if (!wilds.isLoaded(column)) continue;
 			int y = wilds.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 			BlockPos at = new BlockPos(x, y, z);
-			if (y < wilds.getMinY() + 8 || !wilds.getBlockState(at).isAir()) continue;
+			// the heightmap stops under plants (the plains are full of ghost grass): a spot a creature can stand in is enough
+			if (y < wilds.getMinY() + 8 || !wilds.getBlockState(at).getCollisionShape(wilds, at).isEmpty()) continue;
 			Spirit.Kind kind = pick(wilds, at, c);
 			Spirit s = ModEntities.spiritType(kind).create(wilds, EntitySpawnReason.NATURAL);
 			if (s == null) continue;

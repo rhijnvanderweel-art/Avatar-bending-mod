@@ -358,7 +358,13 @@ public final class Vfx {
 			// decision 129: a sprite right at the camera filled the whole view (a bender's own flames in first person, which
 			// the owner found weird): it fades out as it comes within about its own size of the eye
 			float near = Mth.sqrt(x * x + y * y + z * z);
-			float keep = Mth.clamp((near - 0.3f) / (0.7f + size * 1.2f), 0f, 1f);
+			// a streak reaches as far as its length (the CI's first-person pictures: drops flying past the eye were long
+			// white needles across the view)
+			float reach = size;
+			if (s.kind.face == Face.STRETCH) {
+				reach = Math.max(size, (size * 4f + Mth.sqrt((float) (s.vx * s.vx + s.vy * s.vy + s.vz * s.vz)) * s.stretch) * 0.8f);
+			}
+			float keep = Mth.clamp((near - 0.3f) / (0.7f + reach * 1.2f), 0f, 1f);
 			a *= keep * keep * (3f - 2f * keep);
 			if (a <= 0.004f) continue;
 			int rgb = lerpRgb(s.rgb0, s.rgb1, f);

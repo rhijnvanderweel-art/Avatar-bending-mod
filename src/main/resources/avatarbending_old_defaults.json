@@ -207,7 +207,8 @@
   6
  ],
  "abilities.koizilla.water_form.formTicks": [
-  30
+  30,
+  90
  ],
  "abilities.koizilla.water_form.maxHeight": [
   28.0

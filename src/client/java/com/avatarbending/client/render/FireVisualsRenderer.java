@@ -139,13 +139,24 @@ public final class FireVisualsRenderer {
 					: eye.add(dir.scale(0.5)).add(right.scale(0.3 * side)).add(0, -0.35, 0).subtract(cam);
 			Vec3 to = fist.add(dir.scale(rootLen)).add(right.scale(-0.3 * side * 0.8)).add(self ? up.scale(0.3) : Vec3.ZERO);
 			int steps = 4;
-			for (int i = 0; i < steps; i++) {
-				float f0 = i / (float) steps, f1 = (i + 1) / (float) steps;
-				Vec3 a = fist.add(to.subtract(fist).scale(f0)), b = fist.add(to.subtract(fist).scale(f1));
-				float w0 = (0.1f + 0.28f * f0) * weight * thin, w1 = (0.1f + 0.28f * f1) * weight * thin;
-				int ca = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f0)), cb = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f1));
-				// v along the jet, scrolling out: the curtain's tongues lick forward
-				band.strip(a, b, w0, w1, 0f, 1f, 1f - f0 * 0.9f + flow, 1f - f1 * 0.9f + flow, ca, cb);
+			if (self) {
+				// a strip along the aim is seen end-on from the eye: in the CI's first-person pictures each root was a flat
+				// pale wedge in the middle of the view. Soft glows along the root instead (decision 129)
+				for (int i = 0; i <= steps; i++) {
+					float f = i / (float) steps;
+					Vec3 q = fist.add(to.subtract(fist).scale(f));
+					float r = (0.07f + 0.15f * f) * weight;
+					light.billboard((float) q.x, (float) q.y, (float) q.z, r, r, 0f, Vfx.light(hot(blue), 0.5f * (1f - 0.6f * f)));
+				}
+			} else {
+				for (int i = 0; i < steps; i++) {
+					float f0 = i / (float) steps, f1 = (i + 1) / (float) steps;
+					Vec3 a = fist.add(to.subtract(fist).scale(f0)), b = fist.add(to.subtract(fist).scale(f1));
+					float w0 = (0.1f + 0.28f * f0) * weight * thin, w1 = (0.1f + 0.28f * f1) * weight * thin;
+					int ca = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f0)), cb = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f1));
+					// v along the jet, scrolling out: the curtain's tongues lick forward
+					band.strip(a, b, w0, w1, 0f, 1f, 1f - f0 * 0.9f + flow, 1f - f1 * 0.9f + flow, ca, cb);
+				}
 			}
 			float glowSize = (self ? 0.2f : 0.32f) * weight;
 			light.billboard((float) fist.x, (float) fist.y, (float) fist.z, glowSize, glowSize, 0f, Vfx.light(hot(blue), self ? 0.45f : 0.9f));

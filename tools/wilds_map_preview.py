@@ -116,10 +116,11 @@ def ground(n, c, x, z):
     import gen_spirit_wilds as g
     hot = clamp((c["temperature"] - 0.3) / 0.2, 0, 1)
     fog = clamp((c["continentalness"] - 0.42) / 0.125, 0, 1)
-    marsh = clamp((c["erosion"] + 0.22) / -0.167, 0, 1) * (1 - hot) * (1 - fog)
+    lo, hi = g.MARSH_RAMP
+    marsh = clamp((c["erosion"] - lo) / (hi - lo), 0, 1) * (1 - hot) * (1 - fog)
     v = c["weirdness"]
     w2 = g.VALLEY_WIDTH ** 2
-    d = (n["hills"](x, z) * g.HILLS * (1 - g.MARSH_FLAT * marsh) + n["detail"](x, z) * 0.08
+    d = (n["hills"](x, z) * g.HILLS * (1 - g.MARSH_FLAT * marsh) + n["detail"](x, z) * (0.08 + g.MARSH_POOLS * marsh)
          + clamp(w2 - v * v, 0, w2) * -g.VALLEY_DEPTH / w2 + hot * n["dunes"](x, z) * g.DUNES - marsh * g.MARSH_SINK - fog * g.FOG_SINK)
     return -330 + d * 16
 

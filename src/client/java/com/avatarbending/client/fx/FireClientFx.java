@@ -291,10 +291,12 @@ public final class FireClientFx {
 			double spread = radius / range * Math.sqrt(RANDOM.nextDouble()) * 0.85;
 			Vec3 d = dir.add(perp(dir, a).scale(spread)).normalize();
 			Vec3 v = d.scale(speed * (0.75 + 0.45 * RANDOM.nextDouble()));
-			Vec3 at = from.add(v.scale(RANDOM.nextDouble())).add(dir.scale(self ? 0.8 : 0.05));
+			// in first person the eye looks down the cone and every flame in it overlaps (the CI's pictures were fire from
+			// edge to edge): its own bender's flames start further out, stay smaller and let the view through (decision 129)
+			Vec3 at = from.add(v.scale(RANDOM.nextDouble())).add(dir.scale(self ? 1.5 : 0.05));
 			float s0 = 0.11f + 0.04f * weight;
-			fireSprite(blue, at, s0, endSize / s0 * (0.7f + 0.5f * RANDOM.nextFloat()), life + RANDOM.nextInt(4)).vel(v).drag(0.97f, 0.008f)
-					.alpha(0.95f);
+			float grow = endSize / s0 * (0.7f + 0.5f * RANDOM.nextFloat()) * (self ? 0.6f : 1f);
+			fireSprite(blue, at, s0, grow, life + RANDOM.nextInt(4)).vel(v).drag(0.97f, 0.008f).alpha(self ? 0.55f : 0.95f);
 		}
 		int embers = Vfx.count((float) (2 + radius * 0.4));
 		for (int k = 0; k < embers; k++) {
@@ -307,7 +309,8 @@ public final class FireClientFx {
 		for (int k = 0; k < smokes; k++) {
 			double f = 0.5 + 0.5 * RANDOM.nextDouble();
 			Vec3 at = e.getEyePosition().add(dir.scale(range * f)).add(perp(dir, RANDOM.nextDouble() * Math.PI * 2).scale(radius * f * 0.8));
-			smokeSprite(blue, at, (float) (0.25 + radius * 0.35), 26 + RANDOM.nextInt(18), 0.32f + 0.1f * weight).vel(dir.scale(speed * 0.15).add(0, 0.04, 0));
+			smokeSprite(blue, at, (float) (0.25 + radius * 0.35), 26 + RANDOM.nextInt(18), (0.32f + 0.1f * weight) * (self ? 0.5f : 1f))
+					.vel(dir.scale(speed * 0.15).add(0, 0.04, 0));
 		}
 	}
 

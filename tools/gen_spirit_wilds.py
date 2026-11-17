@@ -34,8 +34,10 @@ SEA_LEVEL = -340
 VALLEY_WIDTH = 0.05     # the valleys lie where |valley noise| is below this ...
 VALLEY_DEPTH = 1.0      # ... sunk this deep in the middle (16 blocks: their bottoms are rivers)
 HILLS = 0.5             # the rolling ground (times the hills noise)
-MARSH_SINK = 0.62       # the Lantern Marsh sinks to the water line ...
-MARSH_FLAT = 0.7        # ... with its hills flattened this much
+MARSH_SINK = 0.64       # the Lantern Marsh sinks to just under the water line ...
+MARSH_FLAT = 0.7        # ... with its hills flattened this much ...
+MARSH_POOLS = 0.2       # ... and small bumps and hollows of its own: pools and mud islands everywhere
+MARSH_RAMP = (-0.22, -0.33)  # the realm noise over which the marsh sinks (the biome begins at MARSH_BELOW)
 FOG_SINK = 0.25         # the Fog of Lost Souls' shallow basin
 DUNES = 0.3             # dune ridges on the hot lands
 
@@ -118,13 +120,13 @@ def final_density() -> dict:
     marsh sunk to the water line and the fog's shallow basin."""
     hot = ramp(noise("climate"), 0.3, 0.5)              # 0 at 0.3, 1 at 0.5 (the dunes begin at 0.35)
     fog = ramp(noise("fog"), 0.42, 0.545)               # the fog's basin (the biome begins at 0.5)
-    marsh = mul(mul(ramp(noise("realm"), -0.22, -0.387), one_minus(hot)), one_minus(fog))
+    marsh = mul(mul(ramp(noise("realm"), *MARSH_RAMP), one_minus(hot)), one_minus(fog))
     valley = noise("valley")
     return add(
         {"type": "minecraft:gradient", "axis": "y", "from_coordinate": -394, "from_value": 4.0, "to_coordinate": -266,
          "to_value": -4.0},
         mul(mul(noise("hills"), HILLS), add(1.0, mul(marsh, -MARSH_FLAT))),
-        mul(noise("detail"), 0.08),
+        mul(noise("detail"), add(0.08, mul(marsh, MARSH_POOLS))),
         mul(clamp(add(VALLEY_WIDTH ** 2, mul(mul(valley, valley), -1.0)), 0.0, VALLEY_WIDTH ** 2), -VALLEY_DEPTH / VALLEY_WIDTH ** 2),
         mul(hot, mul(noise("dunes"), DUNES)),
         mul(marsh, -MARSH_SINK),
