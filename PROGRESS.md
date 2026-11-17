@@ -1579,6 +1579,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Kept as they were:** Puppet Master's strings and the blocks of frozen ice; Rising Pillar, Stone Wall and Stone Armor are real blocks as before (they are the world's own blocks, raised and lowered).
 - **The new lands borrow their sounds** (chimes, the grove's creak) and particles from what the game has.
 - **gen_sounds.py:** two synth helpers shared a name, so `koh/voice` and `koh/notice` could not be generated again; fixed, but the sound files were not regenerated this round (they are unchanged).
+- **The jar:** the draft release "Avatar Bending test build 9c6bc0f" (CI run #416), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-8765ef7220ac99f20ffd (visible to the owner).
 
 **Deviations**
 
