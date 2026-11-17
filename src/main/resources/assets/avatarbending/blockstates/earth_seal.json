@@ -1,0 +1,247 @@
+{
+  "variants": {
+    "facing=north,open=false,part=0": {
+      "model": "avatarbending:block/earth_seal_0"
+    },
+    "facing=north,open=true,part=0": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=1": {
+      "model": "avatarbending:block/earth_seal_1"
+    },
+    "facing=north,open=true,part=1": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=2": {
+      "model": "avatarbending:block/earth_seal_2"
+    },
+    "facing=north,open=true,part=2": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=3": {
+      "model": "avatarbending:block/earth_seal_3"
+    },
+    "facing=north,open=true,part=3": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=4": {
+      "model": "avatarbending:block/earth_seal_4"
+    },
+    "facing=north,open=true,part=4": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=5": {
+      "model": "avatarbending:block/earth_seal_5"
+    },
+    "facing=north,open=true,part=5": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=6": {
+      "model": "avatarbending:block/earth_seal_6"
+    },
+    "facing=north,open=true,part=6": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=7": {
+      "model": "avatarbending:block/earth_seal_7"
+    },
+    "facing=north,open=true,part=7": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=north,open=false,part=8": {
+      "model": "avatarbending:block/earth_seal_8"
+    },
+    "facing=north,open=true,part=8": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=0": {
+      "model": "avatarbending:block/earth_seal_0",
+      "y": 90
+    },
+    "facing=east,open=true,part=0": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=1": {
+      "model": "avatarbending:block/earth_seal_1",
+      "y": 90
+    },
+    "facing=east,open=true,part=1": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=2": {
+      "model": "avatarbending:block/earth_seal_2",
+      "y": 90
+    },
+    "facing=east,open=true,part=2": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=3": {
+      "model": "avatarbending:block/earth_seal_3",
+      "y": 90
+    },
+    "facing=east,open=true,part=3": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=4": {
+      "model": "avatarbending:block/earth_seal_4",
+      "y": 90
+    },
+    "facing=east,open=true,part=4": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=5": {
+      "model": "avatarbending:block/earth_seal_5",
+      "y": 90
+    },
+    "facing=east,open=true,part=5": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=6": {
+      "model": "avatarbending:block/earth_seal_6",
+      "y": 90
+    },
+    "facing=east,open=true,part=6": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=7": {
+      "model": "avatarbending:block/earth_seal_7",
+      "y": 90
+    },
+    "facing=east,open=true,part=7": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=east,open=false,part=8": {
+      "model": "avatarbending:block/earth_seal_8",
+      "y": 90
+    },
+    "facing=east,open=true,part=8": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=0": {
+      "model": "avatarbending:block/earth_seal_0",
+      "y": 180
+    },
+    "facing=south,open=true,part=0": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=1": {
+      "model": "avatarbending:block/earth_seal_1",
+      "y": 180
+    },
+    "facing=south,open=true,part=1": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=2": {
+      "model": "avatarbending:block/earth_seal_2",
+      "y": 180
+    },
+    "facing=south,open=true,part=2": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=3": {
+      "model": "avatarbending:block/earth_seal_3",
+      "y": 180
+    },
+    "facing=south,open=true,part=3": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=4": {
+      "model": "avatarbending:block/earth_seal_4",
+      "y": 180
+    },
+    "facing=south,open=true,part=4": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=5": {
+      "model": "avatarbending:block/earth_seal_5",
+      "y": 180
+    },
+    "facing=south,open=true,part=5": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=6": {
+      "model": "avatarbending:block/earth_seal_6",
+      "y": 180
+    },
+    "facing=south,open=true,part=6": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=7": {
+      "model": "avatarbending:block/earth_seal_7",
+      "y": 180
+    },
+    "facing=south,open=true,part=7": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=south,open=false,part=8": {
+      "model": "avatarbending:block/earth_seal_8",
+      "y": 180
+    },
+    "facing=south,open=true,part=8": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=0": {
+      "model": "avatarbending:block/earth_seal_0",
+      "y": 270
+    },
+    "facing=west,open=true,part=0": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=1": {
+      "model": "avatarbending:block/earth_seal_1",
+      "y": 270
+    },
+    "facing=west,open=true,part=1": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=2": {
+      "model": "avatarbending:block/earth_seal_2",
+      "y": 270
+    },
+    "facing=west,open=true,part=2": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=3": {
+      "model": "avatarbending:block/earth_seal_3",
+      "y": 270
+    },
+    "facing=west,open=true,part=3": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=4": {
+      "model": "avatarbending:block/earth_seal_4",
+      "y": 270
+    },
+    "facing=west,open=true,part=4": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=5": {
+      "model": "avatarbending:block/earth_seal_5",
+      "y": 270
+    },
+    "facing=west,open=true,part=5": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=6": {
+      "model": "avatarbending:block/earth_seal_6",
+      "y": 270
+    },
+    "facing=west,open=true,part=6": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=7": {
+      "model": "avatarbending:block/earth_seal_7",
+      "y": 270
+    },
+    "facing=west,open=true,part=7": {
+      "model": "avatarbending:block/earth_seal_open"
+    },
+    "facing=west,open=false,part=8": {
+      "model": "avatarbending:block/earth_seal_8",
+      "y": 270
+    },
+    "facing=west,open=true,part=8": {
+      "model": "avatarbending:block/earth_seal_open"
+    }
+  }
+}

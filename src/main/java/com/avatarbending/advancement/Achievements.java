@@ -31,6 +31,8 @@ public final class Achievements {
 	public static final String SPIRIT_WORLD = "spirit_world";
 	/** Decision 128: fell into the spirit wilds under the bedrock. */
 	public static final String SPIRIT_WILDS = "spirit_wilds";
+	/** Decision 130: opened the seal of an element entrance. */
+	public static final String ENTRANCE_OPENED = "entrance_opened";
 	public static final String FAIR_TRADE = "fair_trade";
 	public static final String AVATAR_STATE = "avatar_state";
 	public static final String BLUE_FIRE = "blue_fire";

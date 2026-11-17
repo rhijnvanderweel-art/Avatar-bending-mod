@@ -138,6 +138,8 @@ public final class AbilityRunner {
 			}
 			case RIGHT_PRESS -> {
 				if (!b.fighting()) return;
+				// decision 130: on an element entrance's seal, looking straight up, the first slot opens the seal instead
+				if (!sub && slot == 0 && b.player() != null && com.avatarbending.world.entrance.Entrances.tryOpen(b.player(), b)) return;
 				// a Koizilla's slots 1-4 are its own four moves, whatever the layout holds (decision 126)
 				if (Koizilla.involved(b.entity())) {
 					pressKoizilla(b, s, sub, slot, sneaking);

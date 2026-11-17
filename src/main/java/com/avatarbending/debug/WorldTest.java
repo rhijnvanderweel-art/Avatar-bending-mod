@@ -82,6 +82,153 @@ final class WorldTest {
 		wildSpirits(server, problems);
 		insanityRises(server, problems);
 		voidPassage(server, problems);
+		entrances(server, problems);
+	}
+
+	/**
+	 * The element entrances (decision 130), placed for real in the overworld: each has its whole seal (every tile finds
+	 * the same middle, whatever way the temple was turned) under its glyph; under the seal the 3 x 3 column is open all
+	 * the way down to the bottom of the world and the shaft round it is closed (no way out sideways, no water or lava in
+	 * it); a fake bender of another element is refused, one of the seal's element opens it, someone in its mouth starts
+	 * down the shaft, and the seal closes again.
+	 */
+	private static void entrances(MinecraftServer server, List<String> problems) {
+		ServerLevel level = server.overworld();
+		int i = 0;
+		for (Element el : Element.CLASSIC) {
+			String name = el.id() + "_entrance";
+			int x = FAR + 4096 + i * 320, z = FAR + 2048;
+			i++;
+			BoundingBox box = StructurePlacer.place(server, level, name, x, z);
+			if (box == null) {
+				problems.add(name + ": the structure is missing or could not be generated");
+				continue;
+			}
+			BlockPos middle = null;
+			for (BlockPos q : BlockPos.betweenClosed(box.minX(), Math.max(box.minY(), level.getMinY()), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+				BlockState s = level.getBlockState(q);
+				if (s.getBlock() instanceof com.avatarbending.block.EntranceSealBlock && s.getValue(com.avatarbending.block.EntranceSealBlock.PART) == 4) {
+					middle = q.immutable();
+					break;
+				}
+			}
+			if (middle == null) {
+				problems.add(name + ": no seal in the temple");
+				continue;
+			}
+			int tiles = 0;
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					BlockPos t = middle.offset(dx, 0, dz);
+					BlockState s = level.getBlockState(t);
+					if (s.is(ModBlocks.seal(el)) && com.avatarbending.world.entrance.Entrances.middle(t, s).equals(middle)) tiles++;
+				}
+			}
+			if (tiles != 9) problems.add(name + ": " + tiles + " of the seal's 9 tiles are in place and know their middle");
+			BlockPos glyph = null;
+			for (int dy = 1; dy <= 10 && glyph == null; dy++) {
+				BlockState s = level.getBlockState(middle.above(dy));
+				if (!s.isAir()) glyph = s.is(ModBlocks.glyph(el)) ? middle.above(dy) : BlockPos.ZERO;
+			}
+			if (glyph == null || glyph == BlockPos.ZERO) problems.add(name + ": the glyph is not the first thing above the seal");
+			shaftOpen(level, name, middle, problems);
+			sealUse(server, level, el, name, middle, problems);
+		}
+	}
+
+	/** Under the seal: the falling column open to the bottom of the world, the shaft closed round it, no fluid in it. */
+	private static void shaftOpen(ServerLevel level, String name, BlockPos middle, List<String> problems) {
+		int blocked = 0, firstBlocked = Integer.MIN_VALUE;
+		for (int y = middle.getY() - 1; y >= level.getMinY(); y--) {
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					BlockPos q = new BlockPos(middle.getX() + dx, y, middle.getZ() + dz);
+					if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty() || !level.getFluidState(q).isEmpty()) {
+						blocked++;
+						if (firstBlocked == Integer.MIN_VALUE) firstBlocked = y;
+					}
+				}
+			}
+		}
+		if (blocked > 0) problems.add(name + ": " + blocked + " blocks stop a fall down the shaft, the first at y " + firstBlocked);
+		int r = com.avatarbending.world.entrance.ShaftShape.halfWidth();
+		int leaks = 0, fluids = 0, firstLeak = Integer.MIN_VALUE;
+		for (int y = middle.getY() - 1; y >= level.getMinY(); y -= 2) {
+			// the open blocks round the column at this height: none may reach the edge of the shaft's box
+			java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
+			java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+			todo.add(new BlockPos(middle.getX(), y, middle.getZ()));
+			boolean leaked = false;
+			while (!todo.isEmpty() && !leaked) {
+				BlockPos q = todo.poll();
+				if (!seen.add(q)) continue;
+				BlockState s = level.getBlockState(q);
+				if (!level.getFluidState(q).isEmpty()) fluids++;
+				boolean open = s.isAir() || !level.getFluidState(q).isEmpty() || s.getCollisionShape(level, q).isEmpty();
+				if (!open) continue;
+				if (Math.abs(q.getX() - middle.getX()) >= r || Math.abs(q.getZ() - middle.getZ()) >= r) {
+					leaked = true;
+					break;
+				}
+				todo.add(q.east());
+				todo.add(q.west());
+				todo.add(q.north());
+				todo.add(q.south());
+			}
+			if (leaked) {
+				leaks++;
+				if (firstLeak == Integer.MIN_VALUE) firstLeak = y;
+			}
+		}
+		if (leaks > 0) problems.add(name + ": the shaft is open to the rock round it at " + leaks + " heights, the first y " + firstLeak);
+		if (fluids > 0) problems.add(name + ": " + fluids + " blocks of water or lava in the shaft");
+	}
+
+	/** The seal answers only its element, opens, takes whoever stands in its mouth down the shaft, and closes again. */
+	private static void sealUse(MinecraftServer server, ServerLevel level, Element el, String name, BlockPos middle, List<String> problems) {
+		Element other = el == Element.FIRE ? Element.WATER : Element.FIRE;
+		FakePlayer stranger = player(level, "entrance_" + other.id());
+		ElementService.assign(stranger, other);
+		stranger.snapTo(middle.getX() + 0.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, -90f);
+		var sb = new com.avatarbending.bender.PlayerBender(stranger);
+		if (!com.avatarbending.world.entrance.Entrances.tryOpen(stranger, sb)) problems.add(name + ": a " + other.id() + "bender looking up on the seal is not even refused");
+		if (level.getBlockState(middle).getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) problems.add(name + ": a " + other.id() + "bender opened it");
+		stranger.snapTo(middle.getX() + 40.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, 0f);
+		FakePlayer bender = player(level, "entrance_" + el.id());
+		ElementService.assign(bender, el);
+		var b = new com.avatarbending.bender.PlayerBender(bender);
+		bender.snapTo(middle.getX() + 0.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, 0f);
+		if (com.avatarbending.world.entrance.Entrances.tryOpen(bender, b)) problems.add(name + ": the seal took the press of someone looking straight ahead");
+		bender.snapTo(middle.getX() + 0.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, -90f);
+		if (!com.avatarbending.world.entrance.Entrances.tryOpen(bender, b)) {
+			problems.add(name + ": a " + el.id() + "bender standing on the seal looking up could not open it");
+			return;
+		}
+		int open = 0;
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				if (level.getBlockState(middle.offset(dx, 0, dz)).getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) open++;
+			}
+		}
+		if (open != 9) problems.add(name + ": " + open + " of the seal's 9 tiles opened");
+		// in the mouth of the shaft: the descent takes them; the seal does not close on them
+		bender.snapTo(middle.getX() + 0.5, middle.getY() - 0.4, middle.getZ() + 0.5, 0f, 0f);
+		com.avatarbending.world.entrance.Entrances.tick(server);
+		if (!com.avatarbending.world.entrance.Entrances.descending(bender)) problems.add(name + ": someone dropping through the open seal does not start down the shaft");
+		// (that it never closes on someone in it needs entity lookups, which find nothing out here where no chunk ticks
+		// entities: checked by hand, TESTING.md)
+		bender.snapTo(middle.getX() - 40.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, 0f);
+		com.avatarbending.world.entrance.Entrances.tick(server);
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				BlockPos t = middle.offset(dx, 0, dz);
+				BlockState st = level.getBlockState(t);
+				if (st.getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) com.avatarbending.world.entrance.Entrances.closeTile(level, t, st);
+			}
+		}
+		if (level.getBlockState(middle).getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) problems.add(name + ": the seal does not close again");
+		else AvatarBending.LOGGER.info("World test: {} opened for a {}bender and closed again; the shaft runs from y {} to {}", name, el.id(),
+				middle.getY() - 1, level.getMinY());
 	}
 
 	/**

@@ -194,6 +194,13 @@
         }
       },
       {
+        "when": "the_way_below",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_way_below"
+        }
+      },
+      {
         "when": "into_the_wilds",
         "model": {
           "type": "minecraft:model",

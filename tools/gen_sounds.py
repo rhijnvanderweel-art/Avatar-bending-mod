@@ -2114,7 +2114,9 @@ def koh_breath():
     return s.fade(s.reverb(s.mix((inhale, 0.7, 0), (exhale, 0.9, 1.0), (rattle, 0.6, 1.0)), wet=0.4, tail=1.0))
 
 
-def _whisper(dur, rate, lo, hi):
+def _far_whisper(dur, rate, lo, hi):
+    """Round 21's whispers in the lair: hissing syllables at a set rate, sibilants on their peaks (its own name: it
+    shadowed _whisper above, so koh/voice and koh/notice failed to generate)."""
     t = s.t_axis(dur)
     syll = np.clip(np.sin(2 * np.pi * t * rate + 1.3 * np.sin(2 * np.pi * t * 1.7)), 0, 1) ** 2
     hiss = s.bandpass(s.white(dur), lo, hi) * syll
@@ -2124,12 +2126,12 @@ def _whisper(dur, rate, lo, hi):
 
 @sound("koh/whisper_far", "Koh", "Whispers somewhere in Koh's lair, words that cannot be made out (decision 129)")
 def koh_whisper_far():
-    return s.fade(s.reverb(_whisper(2.0, 4.5, 600, 3200) * 0.8, room=0.8, wet=0.6, tail=1.4))
+    return s.fade(s.reverb(_far_whisper(2.0, 4.5, 600, 3200) * 0.8, room=0.8, wet=0.6, tail=1.4))
 
 
 @sound("koh/whisper_close", "Koh", "A whisper right behind you (decision 129)")
 def koh_whisper_close():
-    return s.fade(s.reverb(_whisper(1.4, 5.5, 900, 6500), wet=0.15, tail=0.4))
+    return s.fade(s.reverb(_far_whisper(1.4, 5.5, 900, 6500), wet=0.15, tail=0.4))
 
 
 @sound("koh/flicker", "Koh", "The dark flickers (decision 129): an electric crackle and a dying buzz")

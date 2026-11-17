@@ -51,6 +51,19 @@
     "avatarbending:elder_log",
     "avatarbending:pale_moss",
     "avatarbending:elder_leaves",
-    "avatarbending:blossom_leaves"
+    "avatarbending:blossom_leaves",
+    "avatarbending:fire_seal",
+    "avatarbending:fire_glyph",
+    "avatarbending:fire_rune",
+    "avatarbending:water_seal",
+    "avatarbending:water_glyph",
+    "avatarbending:water_rune",
+    "avatarbending:earth_seal",
+    "avatarbending:earth_glyph",
+    "avatarbending:earth_rune",
+    "avatarbending:air_seal",
+    "avatarbending:air_glyph",
+    "avatarbending:air_rune",
+    "avatarbending:passage_stone"
   ]
 }

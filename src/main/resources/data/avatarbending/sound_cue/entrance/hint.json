@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "spirit.chime",
+      "volume": 0.5,
+      "pitch": 1.2,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

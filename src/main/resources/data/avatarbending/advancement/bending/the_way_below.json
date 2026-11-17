@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/beyond_the_veil",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_way_below"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_way_below.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_way_below.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "entrance_opened"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

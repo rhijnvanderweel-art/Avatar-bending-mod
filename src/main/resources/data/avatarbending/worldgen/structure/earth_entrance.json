@@ -1,0 +1,31 @@
+{
+  "type": "avatarbending:parts",
+  "biomes": "#avatarbending:has_structure/earth_entrance",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "max_slope": 6,
+  "parts": [
+    {
+      "template": "avatarbending:earth_entrance/temple",
+      "x": 0,
+      "z": 0,
+      "rotation": "none",
+      "mode": "building",
+      "ground": 0,
+      "blend": 4,
+      "max_slope": 5
+    }
+  ],
+  "shaft": {
+    "x": 5,
+    "y": 0,
+    "z": 5,
+    "element": "earth"
+  }
+}

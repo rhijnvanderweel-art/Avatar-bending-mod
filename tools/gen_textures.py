@@ -28,6 +28,7 @@ import sky_textures  # noqa: E402
 import sanctuary_textures  # noqa: E402
 import oasis_textures  # noqa: E402
 import spirit_wilds_textures  # noqa: E402
+import entrance_textures  # noqa: E402
 import koizilla_water_textures  # noqa: E402
 import koh_textures  # noqa: E402
 import vfx_textures  # noqa: E402
@@ -341,6 +342,17 @@ def _a28(c):
     c.ellipse(4, 11, 12, 15, fill=hexc("#c8f4ff"))
     c.rect(7.2, 5.5, 8.8, 10, hexc("#e0b088"))
     c.ellipse(6.6, 4.6, 9.4, 7, fill=hexc("#e0b088"))
+
+
+@ach("the_way_below")
+def _a28b(c):
+    # a small temple roof over a round seal, light rising from the shaft beneath it
+    c.poly([(2, 6), (8, 1.5), (14, 6)], fill=hexc("#6b2a24"))
+    c.rect(3.5, 6, 12.5, 9, hexc("#d9c7a0"))
+    c.ellipse(4, 9, 12, 15.5, fill=hexc("#1a1622"))
+    c.ellipse(5.5, 10.5, 10.5, 14.5, fill=hexc("#5fc8ff"))
+    c.ellipse(7, 11.6, 9, 13.4, fill=hexc("#effcff"))
+    c.ellipse(7.2, 3.4, 8.8, 5, fill=hexc("#ffd768"))
 
 
 @ach("lost_in_the_fog")
@@ -1244,6 +1256,7 @@ def main() -> None:
     sanctuary_textures.generate(TEX, register)
     oasis_textures.generate(TEX, register)
     spirit_wilds_textures.generate(TEX, register)
+    entrance_textures.generate(TEX, register)
     koizilla_water_textures.generate(TEX, register)
     koh_textures.generate(TEX, register)
     vfx_textures.generate(TEX, register)

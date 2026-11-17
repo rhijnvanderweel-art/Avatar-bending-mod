@@ -690,6 +690,14 @@ COLORS.update({_AB + k: v for k, v in {
     "spirit_lily": (232, 240, 255), "ghost_grass": (188, 208, 220), "wisp_cap": (150, 232, 255), "soul_reed": (118, 150, 140),
     "library_chest": (176, 126, 52), "library_entrance": (255, 70, 200), "library_dome_entrance": (255, 70, 200),
     "library_guardian": (255, 255, 255), "koh_lair_center": (255, 40, 40)}.items()})
+# decision 130: the element entrances' seals, glyphs and rune stones
+COLORS.update({
+    _AB + "fire_seal": (150, 52, 40), _AB + "water_seal": (176, 200, 228), _AB + "earth_seal": (84, 112, 80), _AB + "air_seal": (222, 196, 140),
+    _AB + "fire_glyph": (255, 140, 60), _AB + "water_glyph": (110, 200, 255), _AB + "earth_glyph": (120, 230, 130),
+    _AB + "air_glyph": (255, 228, 140), _AB + "passage_stone": (36, 34, 48),
+    **{_AB + f"{el}_rune": (60, 52, 70) for el in ("fire", "water", "earth", "air")},
+    "minecraft:waxed_oxidized_copper": (82, 162, 132)})
+EMISSIVE |= {_AB + f"{el}_glyph" for el in ("fire", "water", "earth", "air")}
 TRANSPARENT.update({_AB + "library_entrance": 0.45, _AB + "library_dome_entrance": 0.45, _AB + "library_guardian": 0.5,
                     _AB + "koh_lair_center": 0.6})
 EMISSIVE |= {_AB + "library_lamp", _AB + "wisp_cap", "minecraft:ochre_froglight"}

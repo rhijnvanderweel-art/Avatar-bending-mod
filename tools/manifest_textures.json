@@ -5,6 +5,71 @@
   "description": "128x128 mod icon (mod menu / launcher)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_crystal.png",
+  "category": "Blocks",
+  "description": "16x16 air crystal cluster (cross sprite) lighting the shaft (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_glyph.png",
+  "category": "Blocks",
+  "description": "16x16 air glyph: the air symbol glowing in the entrance's ceiling (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_rune.png",
+  "category": "Blocks",
+  "description": "16x16 air rune stone: passage stone with a glowing carved sign (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_0.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 0 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_1.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 1 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_2.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 2 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_3.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 3 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_4.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 4 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_5.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 5 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_6.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 6 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_7.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 7 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_8.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, tile 8 of 9 (the official air symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/air_seal_side.png",
+  "category": "Blocks",
+  "description": "16x16 air seal, side of its slabs (decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/ashen_stone.png",
   "category": "Blocks",
   "description": "16x16 ashen stone, the cracked dusty floor of the Fog of Lost Souls (spirit wilds, decision 128)"
@@ -30,6 +95,71 @@
   "description": "16x16 chiselled wild stone panel (ring and diamond) (spirit wilds, decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_crystal.png",
+  "category": "Blocks",
+  "description": "16x16 earth crystal cluster (cross sprite) lighting the shaft (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_glyph.png",
+  "category": "Blocks",
+  "description": "16x16 earth glyph: the earth symbol glowing in the entrance's ceiling (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_rune.png",
+  "category": "Blocks",
+  "description": "16x16 earth rune stone: passage stone with a glowing carved sign (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_0.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 0 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_1.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 1 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_2.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 2 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_3.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 3 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_4.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 4 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_5.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 5 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_6.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 6 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_7.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 7 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_8.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, tile 8 of 9 (the official earth symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/earth_seal_side.png",
+  "category": "Blocks",
+  "description": "16x16 earth seal, side of its slabs (decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/elder_leaves.png",
   "category": "Blocks",
   "description": "16x16 elder leaves: teal clumps with glowing buds (cut out) (spirit wilds, decision 128)"
@@ -48,6 +178,71 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/elder_vine.png",
   "category": "Blocks",
   "description": "16x16 elder vine: hanging strands with glowing beads (cross plant) (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_crystal.png",
+  "category": "Blocks",
+  "description": "16x16 fire crystal cluster (cross sprite) lighting the shaft (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_glyph.png",
+  "category": "Blocks",
+  "description": "16x16 fire glyph: the fire symbol glowing in the entrance's ceiling (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_rune.png",
+  "category": "Blocks",
+  "description": "16x16 fire rune stone: passage stone with a glowing carved sign (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_0.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 0 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_1.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 1 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_2.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 2 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_3.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 3 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_4.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 4 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_5.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 5 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_6.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 6 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_7.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 7 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_8.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, tile 8 of 9 (the official fire symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/fire_seal_side.png",
+  "category": "Blocks",
+  "description": "16x16 fire seal, side of its slabs (decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/ghost_grass.png",
@@ -240,6 +435,11 @@
   "description": "16x16 sickly pale moss of Koh's lair (spirit wilds, decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/passage_stone.png",
+  "category": "Blocks",
+  "description": "16x16 passage stone: the dark unbreakable rock lining the entrances' shafts (decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png",
   "category": "Blocks",
   "description": "16x16 sanctuary bricks"
@@ -388,6 +588,71 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
   "category": "Blocks",
   "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_crystal.png",
+  "category": "Blocks",
+  "description": "16x16 water crystal cluster (cross sprite) lighting the shaft (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_glyph.png",
+  "category": "Blocks",
+  "description": "16x16 water glyph: the water symbol glowing in the entrance's ceiling (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_rune.png",
+  "category": "Blocks",
+  "description": "16x16 water rune stone: passage stone with a glowing carved sign (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_0.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 0 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_1.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 1 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_2.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 2 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_3.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 3 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_4.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 4 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_5.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 5 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_6.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 6 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_7.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 7 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_8.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, tile 8 of 9 (the official water symbol in a carved ring, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/water_seal_side.png",
+  "category": "Blocks",
+  "description": "16x16 water seal, side of its slabs (decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/wild_stone.png",
@@ -1718,6 +1983,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_stronger_will.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'the_stronger_will' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_way_below.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_way_below' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png",

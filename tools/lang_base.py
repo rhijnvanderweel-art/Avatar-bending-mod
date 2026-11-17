@@ -816,7 +816,8 @@ ACHIEVEMENTS = [
     ("full_potential", "Full Potential", "Learn the full potential of an element for the Avatar State."),
     ("the_avatar_whole", "The Avatar, Whole", "Learn the full potential of all four elements."),
     # round 20 (decision 128)
-    ("into_the_wilds", "Through the Bottom of the World", "Break through the bedrock and fall into the spirit wilds."),
+    ("the_way_below", "The Way Below", "Stand on the seal of an element entrance, look up to its glyph and open it with your bending."),
+    ("into_the_wilds", "Through the Bottom of the World", "Fall through the bottom of the world into the spirit wilds."),
     ("lost_in_the_fog", "Lost in the Fog", "Let the Fog of Lost Souls possess you."),
     ("peace_of_mind", "Peace of Mind", "Bring your mind back from the brink with food, drink or the Potion of Peaceful."),
     ("spirit_hunter", "Spirit Hunter", "Defeat a wild spirit of the spirit wilds."),
@@ -891,6 +892,22 @@ for kind, word in (("potion", "Potion"), ("splash_potion", "Splash Potion"), ("l
     L[f"item.minecraft.{kind}.effect.spirit_passage"] = f"{word} of Spirit Passage"
 L["item.minecraft.tipped_arrow.effect.spirit_passage"] = "Arrow of Spirit Passage"
 L["message.avatarbending.spirit_wilds.no_passage"] = "The void tears at you: only the Potion of Spirit Passage carries you through to the spirit world"
+# decision 130: the element entrances
+ELEMENT_WORD = {"fire": ("Fire", "fire", "firebender", "firebending"), "water": ("Water", "water", "waterbender", "waterbending"),
+                "earth": ("Earth", "earth", "earthbender", "earthbending"), "air": ("Air", "air", "airbender", "airbending")}
+for el, (Big, small, bender, bending) in ELEMENT_WORD.items():
+    L[f"block.avatarbending.{el}_seal"] = f"{Big} Seal"
+    L[f"block.avatarbending.{el}_glyph"] = f"{Big} Glyph"
+    L[f"block.avatarbending.{el}_rune"] = f"{Big} Rune Stone"
+    L[f"block.avatarbending.{el}_crystal"] = f"{Big} Crystal"
+    L[f"message.avatarbending.entrance.hint.{el}"] = (f"A seal of {small} over a deep well. Look straight up at the glyph and use your "
+                                                       f"first ability to open it.")
+    L[f"message.avatarbending.entrance.hint_other.{el}"] = f"A seal of {small} over a deep well. Only a {bender} can open it."
+    L[f"message.avatarbending.entrance.refuse.{el}"] = f"The seal does not stir: it answers only to {bending}."
+    L[f"message.avatarbending.entrance.opened.{el}"] = f"The {small} seal opens. The way below lies open."
+L["block.avatarbending.passage_stone"] = "Passage Stone"
+L["message.avatarbending.entrance.no_passage"] = ("A cold wind rises from the void far below. Without Spirit Passage it will tear you apart "
+                                                  "before you reach the spirit world.")
 L["death.attack.avatarbending.lost_mind"] = "%1$s lost their mind in the fog"
 L["death.attack.avatarbending.lost_mind.player"] = "%1$s lost their mind in the fog, fleeing %2$s"
 L["hud.avatarbending.insanity"] = "Insanity"

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "avatarbending:block/air_seal_7",
+    "bottom": "avatarbending:block/air_seal_side",
+    "side": "avatarbending:block/air_seal_side",
+    "particle": "avatarbending:block/air_seal_side"
+  }
+}

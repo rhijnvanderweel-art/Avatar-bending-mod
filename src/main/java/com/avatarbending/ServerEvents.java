@@ -91,6 +91,7 @@ public final class ServerEvents {
 			com.avatarbending.spirit.AvatarSpirits.clear();
 			com.avatarbending.world.raid.FireNationRaid.clear();
 			com.avatarbending.ability.earth.SeismicSense.clear();
+			com.avatarbending.world.entrance.Entrances.clear();
 			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
@@ -282,6 +283,7 @@ public final class ServerEvents {
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
 		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
 		com.avatarbending.spirit.SpiritWilds.tick(server);
+		com.avatarbending.world.entrance.Entrances.tick(server);
 		com.avatarbending.spirit.library.Library.tick(server);
 		com.avatarbending.spirit.koh.FaceTheft.tick(server);
 		com.avatarbending.advancement.Achievements.checkAll(server);

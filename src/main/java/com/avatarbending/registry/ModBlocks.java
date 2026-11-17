@@ -17,8 +17,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.bender.Element;
 import com.avatarbending.block.DoorBarrierBlock;
 import com.avatarbending.block.DoorMarkerBlock;
+import com.avatarbending.block.EntranceCrystalBlock;
+import com.avatarbending.block.EntranceLightBlock;
+import com.avatarbending.block.EntranceSealBlock;
 import com.avatarbending.block.KohLairBlock;
 import com.avatarbending.block.LibraryChestBlock;
 import com.avatarbending.block.LibraryGuardianBlock;
@@ -224,12 +228,90 @@ public final class ModBlocks {
 	public static final Block MOON_LOTUS = register("moon_lotus", MoonLotusBlock::new,
 			wild(0f, 0f).noOcclusion().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.LILY_PAD).lightLevel(s -> 9));
 
+	// ------------------------------------------------------------------ the element entrances (decision 130)
+	/** The four seals: the 3 x 3 floor of an entrance's well, opened by a bender of their element looking up. */
+	public static final Block FIRE_SEAL = register("fire_seal", p -> new EntranceSealBlock(Element.FIRE, p), seal(MapColor.NETHER));
+	public static final Block WATER_SEAL = register("water_seal", p -> new EntranceSealBlock(Element.WATER, p), seal(MapColor.ICE));
+	public static final Block EARTH_SEAL = register("earth_seal", p -> new EntranceSealBlock(Element.EARTH, p), seal(MapColor.COLOR_GREEN));
+	public static final Block AIR_SEAL = register("air_seal", p -> new EntranceSealBlock(Element.AIR, p), seal(MapColor.SAND));
+	/** The glowing symbol in each entrance's ceiling, right over its seal. */
+	public static final Block FIRE_GLYPH = register("fire_glyph", p -> new EntranceLightBlock(Element.FIRE, 0.4f, p), glow(MapColor.FIRE, 12));
+	public static final Block WATER_GLYPH = register("water_glyph", p -> new EntranceLightBlock(Element.WATER, 0.4f, p), glow(MapColor.WATER, 12));
+	public static final Block EARTH_GLYPH = register("earth_glyph", p -> new EntranceLightBlock(Element.EARTH, 0.4f, p), glow(MapColor.EMERALD, 12));
+	public static final Block AIR_GLYPH = register("air_glyph", p -> new EntranceLightBlock(Element.AIR, 0.4f, p), glow(MapColor.GOLD, 12));
+	/** Rune stones: round the glyph and in rings down the shafts' walls. */
+	public static final Block FIRE_RUNE = register("fire_rune", p -> new EntranceLightBlock(Element.FIRE, 0.12f, p), glow(MapColor.COLOR_BLACK, 8));
+	public static final Block WATER_RUNE = register("water_rune", p -> new EntranceLightBlock(Element.WATER, 0.12f, p), glow(MapColor.COLOR_BLACK, 8));
+	public static final Block EARTH_RUNE = register("earth_rune", p -> new EntranceLightBlock(Element.EARTH, 0.12f, p), glow(MapColor.COLOR_BLACK, 8));
+	public static final Block AIR_RUNE = register("air_rune", p -> new EntranceLightBlock(Element.AIR, 0.12f, p), glow(MapColor.COLOR_BLACK, 8));
+	/** Crystal clusters growing out of the shafts' walls. */
+	public static final Block FIRE_CRYSTAL = register("fire_crystal", p -> new EntranceCrystalBlock(Element.FIRE, p), crystal(MapColor.FIRE));
+	public static final Block WATER_CRYSTAL = register("water_crystal", p -> new EntranceCrystalBlock(Element.WATER, p), crystal(MapColor.WATER));
+	public static final Block EARTH_CRYSTAL = register("earth_crystal", p -> new EntranceCrystalBlock(Element.EARTH, p), crystal(MapColor.EMERALD));
+	public static final Block AIR_CRYSTAL = register("air_crystal", p -> new EntranceCrystalBlock(Element.AIR, p), crystal(MapColor.GOLD));
+	/** The dark rock lining the shafts, unbreakable, so the only way down is through the seal. */
+	public static final Block PASSAGE_STONE = register("passage_stone", Block::new, sacred().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE));
+
+	public static Block seal(Element e) {
+		return switch (e) {
+			case FIRE -> FIRE_SEAL;
+			case WATER -> WATER_SEAL;
+			case EARTH -> EARTH_SEAL;
+			default -> AIR_SEAL;
+		};
+	}
+
+	public static Block glyph(Element e) {
+		return switch (e) {
+			case FIRE -> FIRE_GLYPH;
+			case WATER -> WATER_GLYPH;
+			case EARTH -> EARTH_GLYPH;
+			default -> AIR_GLYPH;
+		};
+	}
+
+	public static Block rune(Element e) {
+		return switch (e) {
+			case FIRE -> FIRE_RUNE;
+			case WATER -> WATER_RUNE;
+			case EARTH -> EARTH_RUNE;
+			default -> AIR_RUNE;
+		};
+	}
+
+	public static Block crystal(Element e) {
+		return switch (e) {
+			case FIRE -> FIRE_CRYSTAL;
+			case WATER -> WATER_CRYSTAL;
+			case EARTH -> EARTH_CRYSTAL;
+			default -> AIR_CRYSTAL;
+		};
+	}
+
 	private ModBlocks() {
 	}
 
 	/** Unbreakable like bedrock (pistons never move blocks with a destroy time of -1), blast-proof, no drops. */
 	private static BlockBehaviour.Properties sacred() {
 		return BlockBehaviour.Properties.of().strength(-1f, 3600000f).noLootTable();
+	}
+
+	/** decision 130: an entrance's seal: unbreakable, see-through for neighbours (it is drawn away when open), never spawned on. */
+	private static BlockBehaviour.Properties seal(MapColor color) {
+		return sacred().mapColor(color).sound(SoundType.STONE).noOcclusion()
+				.lightLevel(s -> s.getValue(EntranceSealBlock.OPEN) ? 0 : 3).isValidSpawn((s, l, p, t) -> false)
+				.isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false);
+	}
+
+	/** decision 130: an entrance's glowing stone (its glyph, its rune stones). */
+	private static BlockBehaviour.Properties glow(MapColor color, int light) {
+		return sacred().mapColor(color).sound(SoundType.STONE).lightLevel(s -> light).isValidSpawn((s, l, p, t) -> false);
+	}
+
+	/** decision 130: a crystal cluster in a shaft's wall: unbreakable, glowing, not a full block. */
+	private static BlockBehaviour.Properties crystal(MapColor color) {
+		return sacred().mapColor(color).sound(SoundType.AMETHYST_CLUSTER).noOcclusion().forceSolidOn().lightLevel(s -> 10)
+				.isValidSpawn((s, l, p, t) -> false);
 	}
 
 	/** A structure's marker (decision 128): unbreakable, nothing to bump into, never spawned on, no drops. */

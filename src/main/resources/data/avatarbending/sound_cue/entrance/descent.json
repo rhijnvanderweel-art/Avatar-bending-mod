@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "air.v_elytra",
+      "volume": 0.8,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "spirit.chime",
+      "volume": 0.7,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 10
+    },
+    {
+      "sound": "avatar.v_conduit",
+      "volume": 0.5,
+      "pitch": 0.5,
+      "pitch_jitter": 0.05,
+      "delay": 20
+    },
+    {
+      "sound": "spirit.chime",
+      "volume": 0.6,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 40
+    }
+  ]
+}

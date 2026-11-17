@@ -36,6 +36,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * {@code max_slope}, building or natural parts whose ground heights differ by more than the structure's
  * {@code max_slope}, a building standing mostly in water, or (decision 129) one of the structure's {@code avoid_biomes}
  * within {@code avoid_radius} blocks of its middle.
+ * <p>
+ * Decision 130: a structure with a {@code shaft} (the element entrances) also gets the rough shaft under its seal,
+ * down through the bedrock ({@link com.avatarbending.world.entrance.EntranceShaftPiece}).
  */
 public final class PartsStructure extends Structure {
 	public static final MapCodec<PartsStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -43,8 +46,22 @@ public final class PartsStructure extends Structure {
 			Codec.INT.optionalFieldOf("max_slope", 12).forGetter(s -> s.maxSlope),
 			Part.CODEC.listOf().fieldOf("parts").forGetter(s -> s.parts),
 			RegistryCodecs.holderSet(Registries.BIOME).optionalFieldOf("avoid_biomes").forGetter(s -> s.avoidBiomes),
-			Codec.INT.optionalFieldOf("avoid_radius", 0).forGetter(s -> s.avoidRadius)
+			Codec.INT.optionalFieldOf("avoid_radius", 0).forGetter(s -> s.avoidRadius),
+			Shaft.CODEC.optionalFieldOf("shaft").forGetter(s -> s.shaft)
 	).apply(i, PartsStructure::new));
+
+	/**
+	 * Decision 130: a shaft under a seal (the element entrances). {@code x, y, z}: the seal's middle block in the first
+	 * rigid part's template; the shaft runs from right under it down to the bottom of the world.
+	 */
+	public record Shaft(int x, int y, int z, String element) {
+		public static final Codec<Shaft> CODEC = RecordCodecBuilder.create(i -> i.group(
+				Codec.INT.fieldOf("x").forGetter(Shaft::x),
+				Codec.INT.fieldOf("y").forGetter(Shaft::y),
+				Codec.INT.fieldOf("z").forGetter(Shaft::z),
+				Codec.STRING.fieldOf("element").forGetter(Shaft::element)
+		).apply(i, Shaft::new));
+	}
 
 	/** The gameplay test places structures on whatever ground it has: the site checks are skipped while this is set. */
 	public static volatile boolean ignoreSiteChecks;
@@ -53,13 +70,16 @@ public final class PartsStructure extends Structure {
 	private final List<Part> parts;
 	private final Optional<HolderSet<Biome>> avoidBiomes;
 	private final int avoidRadius;
+	private final Optional<Shaft> shaft;
 
-	private PartsStructure(StructureSettings settings, int maxSlope, List<Part> parts, Optional<HolderSet<Biome>> avoidBiomes, int avoidRadius) {
+	private PartsStructure(StructureSettings settings, int maxSlope, List<Part> parts, Optional<HolderSet<Biome>> avoidBiomes, int avoidRadius,
+			Optional<Shaft> shaft) {
 		super(settings);
 		this.maxSlope = maxSlope;
 		this.parts = List.copyOf(parts);
 		this.avoidBiomes = avoidBiomes;
 		this.avoidRadius = avoidRadius;
+		this.shaft = shaft;
 	}
 
 	/**
@@ -135,11 +155,21 @@ public final class PartsStructure extends Structure {
 		if (check && nearAvoided(context, cx, centreY, cz)) return Optional.empty();
 		var templates = context.structureTemplateManager();
 		int groundY = centreY;
+		// decision 130: the seal's middle block, where the first rigid part put it; its shaft is carved after the parts
+		BlockPos seal = shaft.isPresent() && !rigid.isEmpty()
+				? rigid.get(0).origin().offset(new BlockPos(shaft.get().x(), shaft.get().y(), shaft.get().z()).rotate(rigid.get(0).rotation()))
+				: null;
+		long shaftSeed = context.random().nextLong();
+		int worldBottom = context.heightAccessor().getMinY();
 		return Optional.of(new GenerationStub(new BlockPos(cx, centreY, cz), builder -> {
 			// buildings and natural parts first: the ground parts then follow the reshaped ground
 			for (Placed p : rigid) builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin()));
 			for (Placed p : ground) {
 				builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin().atY(groundY - p.part().ground())));
+			}
+			if (seal != null) {
+				builder.addPiece(new com.avatarbending.world.entrance.EntranceShaftPiece(seal.getX(), seal.getY() - 1, seal.getZ(), worldBottom,
+						com.avatarbending.bender.Element.byName(shaft.get().element()), shaftSeed));
 			}
 		}));
 	}

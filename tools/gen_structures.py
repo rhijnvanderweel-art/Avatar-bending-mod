@@ -6077,6 +6077,154 @@ def spirit_ruin(kind: int):
     return builder
 
 
+# =============================================================================================== the element entrances
+
+# decision 130: four small temples, one per element, each a covered well whose floor is a seal of that element. A
+# bender of the element who stands on it, looks straight up at the glyph in the ceiling and uses their first slot's
+# ability opens it; under it a rough shaft (EntranceShaftPiece, made in code) falls through the bedrock into the void,
+# the way into the spirit wilds. Rare: one chance in a region of 64 x 64 chunks, and only in their element's lands.
+ENTRANCE_STYLE = {
+    "fire": {
+        "apron": "minecraft:polished_blackstone", "floor": "minecraft:polished_blackstone_bricks", "ring": "minecraft:gilded_blackstone",
+        "curb": "minecraft:polished_blackstone_brick_slab[type=bottom,waterlogged=false]", "wall": "minecraft:red_nether_bricks",
+        "base": "minecraft:polished_blackstone_bricks", "band": "minecraft:gilded_blackstone", "pillar": "minecraft:polished_basalt[axis=y]",
+        "ceiling": "minecraft:polished_blackstone", "roof": "nether_brick", "roof_fill": "minecraft:nether_bricks",
+        "cap": "minecraft:red_nether_bricks", "finial": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]",
+        "window": "minecraft:iron_bars", "lintel": "minecraft:chiseled_polished_blackstone", "hanging": HANGING_LANTERN,
+        "post": "minecraft:polished_blackstone_wall", "post_top": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]",
+        "rug": "minecraft:red_carpet",
+    },
+    "water": {
+        "apron": "minecraft:snow_block", "floor": "minecraft:smooth_quartz", "ring": "minecraft:blue_ice",
+        "curb": "minecraft:prismarine_brick_slab[type=bottom,waterlogged=false]", "wall": "minecraft:packed_ice",
+        "base": "minecraft:blue_ice", "band": "minecraft:quartz_bricks", "pillar": "minecraft:quartz_pillar[axis=y]",
+        "ceiling": "minecraft:quartz_bricks", "roof": "quartz", "roof_fill": "minecraft:quartz_block",
+        "cap": "minecraft:blue_ice", "finial": "minecraft:sea_lantern",
+        "window": "minecraft:light_blue_stained_glass_pane", "lintel": "minecraft:chiseled_quartz_block", "hanging": SOUL_HANGING,
+        "post": "minecraft:quartz_pillar[axis=y]", "post_top": "minecraft:sea_lantern",
+        "rug": "minecraft:light_blue_carpet",
+    },
+    "earth": {
+        "apron": "minecraft:mossy_cobblestone", "floor": "minecraft:polished_andesite", "ring": "minecraft:mossy_stone_bricks",
+        "curb": "minecraft:stone_brick_slab[type=bottom,waterlogged=false]", "wall": "minecraft:stone_bricks",
+        "base": "minecraft:mossy_stone_bricks", "band": "minecraft:green_terracotta", "pillar": "minecraft:stripped_dark_oak_log[axis=y]",
+        "ceiling": "minecraft:dark_oak_planks", "roof": "waxed_oxidized_cut_copper", "roof_fill": "minecraft:waxed_oxidized_cut_copper",
+        "cap": "minecraft:waxed_oxidized_copper", "finial": "minecraft:emerald_block",
+        "window": "minecraft:green_stained_glass_pane", "lintel": "minecraft:chiseled_stone_bricks", "hanging": HANGING_LANTERN,
+        "post": "minecraft:mossy_stone_brick_wall", "post_top": LANTERN,
+        "rug": "minecraft:moss_carpet",
+    },
+    "air": {
+        "apron": "minecraft:smooth_sandstone", "floor": "minecraft:smooth_sandstone", "ring": "minecraft:cut_sandstone",
+        "curb": "minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]", "wall": "minecraft:calcite",
+        "base": "minecraft:orange_terracotta", "band": "minecraft:yellow_terracotta", "pillar": "minecraft:white_terracotta",
+        "ceiling": "minecraft:smooth_sandstone", "roof": "prismarine_brick", "roof_fill": "minecraft:prismarine_bricks",
+        "cap": "minecraft:dark_prismarine", "finial": "minecraft:end_rod[facing=up]",
+        "window": AIR, "lintel": "minecraft:chiseled_sandstone", "hanging": HANGING_LANTERN,
+        "post": "minecraft:sandstone_wall", "post_top": LANTERN,
+        "rug": "minecraft:orange_carpet",
+    },
+}
+# where the seal's middle block lies in the template (x, y, z): the shaft starts right under it
+ENTRANCE_SEAL = (5, 0, 5)
+# the lands of each entrance (decision 130)
+ENTRANCE_BIOMES = {
+    "fire": ["minecraft:badlands", "minecraft:eroded_badlands", "minecraft:wooded_badlands", "minecraft:desert", "minecraft:savanna",
+             "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+    "water": ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:ice_spikes", "minecraft:snowy_beach", "minecraft:swamp",
+              "minecraft:mangrove_swamp"],
+    "earth": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:forest", "minecraft:birch_forest", "minecraft:dark_forest",
+              "minecraft:old_growth_birch_forest", "minecraft:taiga", "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga"],
+    "air": ["minecraft:meadow", "minecraft:cherry_grove", "minecraft:grove", "minecraft:snowy_slopes", "minecraft:windswept_hills",
+            "minecraft:windswept_gravelly_hills", "minecraft:windswept_forest", "minecraft:stony_peaks"],
+}
+
+
+def entrance_temple(el: str) -> Template:
+    """One element's entrance (decision 130): an 11 x 11 temple of that element's stone, its walls round a covered
+    well. The floor's middle is the 3 x 3 seal (the official symbol over nine blocks) inside a curb of slabs; the
+    ceiling right above it holds the element's glyph between four rune stones; a doorway on the south side between two
+    lamps, small windows, lanterns hanging in the corners, and a stepped roof with the element's finial on top."""
+    st = ENTRANCE_STYLE[el]
+    S, H = 11, 13
+    c = S // 2
+    t = Template(S, H, S)
+    g = 0
+    for x in range(S):
+        for z in range(S):
+            for y in range(g + 1, H):
+                t.set(x, y, z, AIR)
+            inner = 1 <= x <= S - 2 and 1 <= z <= S - 2
+            t.set(x, g, z, st["floor"] if inner else st["apron"])
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            x, z = c + dx, c + dz
+            if max(abs(dx), abs(dz)) == 2:
+                t.set(x, g, z, st["ring"])
+                t.set(x, g + 1, z, st["curb"])
+            else:
+                part = (dz + 1) * 3 + (dx + 1)
+                t.set(x, g, z, f"avatarbending:{el}_seal[facing=north,open=false,part={part}]")
+    # the walls: a base course, the wall, a band under the ceiling, pillars on the corners
+    lo, hi = 1, S - 2
+    for x in range(lo, hi + 1):
+        for z in range(lo, hi + 1):
+            if x not in (lo, hi) and z not in (lo, hi):
+                continue
+            for y in range(g + 1, g + 6):
+                corner = x in (lo, hi) and z in (lo, hi)
+                s = st["pillar"] if corner else (st["base"] if y == g + 1 else st["band"] if y == g + 5 else st["wall"])
+                t.set(x, y, z, s)
+    # the doorway on the south side, its lintel, and small windows in the three other walls
+    for x in range(c - 1, c + 2):
+        for y in range(g + 1, g + 4):
+            t.set(x, y, hi, AIR)
+        t.set(x, g + 4, hi, st["lintel"])
+    for (x, z) in ((lo, c), (hi, c), (c, lo)):
+        t.set(x, g + 3, z, st["window"])
+    # a rug from the doorway to the curb
+    for z in range(c + 3, hi):
+        t.set(c, g + 1, z, st["rug"])
+    # the ceiling: the glyph over the seal, four rune stones round it, lanterns hanging in the corners
+    for x in range(lo, hi + 1):
+        for z in range(lo, hi + 1):
+            t.set(x, g + 6, z, st["ceiling"])
+    t.set(c, g + 6, c, f"avatarbending:{el}_glyph")
+    for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+        t.set(c + dx, g + 6, c + dz, f"avatarbending:{el}_rune")
+    for x, z in ((lo + 1, lo + 1), (hi - 1, lo + 1), (lo + 1, hi - 1), (hi - 1, hi - 1)):
+        t.set(x, g + 5, z, st["hanging"])
+    # the roof: stepped rings of stairs rising to a cap and the finial; the lowest ring overhangs the walls
+    for k, y in enumerate(range(g + 7, g + 11)):
+        r = c - k  # the ring's distance from the middle: 5, 4, 3, 2
+        for x in range(c - r, c + r + 1):
+            for z in range(c - r, c + r + 1):
+                dx, dz = x - c, z - c
+                if max(abs(dx), abs(dz)) < r:
+                    t.set(x, y, z, st["roof_fill"])
+                    continue
+                if abs(dx) == r and abs(dz) == r:
+                    t.set(x, y, z, st["cap"])
+                    continue
+                facing = "south" if dz == -r else "north" if dz == r else "east" if dx == -r else "west"
+                t.set(x, y, z, stairs(st["roof"], facing))
+    t.fill(c - 1, g + 11, c - 1, c + 1, g + 11, c + 1, st["cap"])
+    t.set(c, g + 12, c, st["finial"])
+    # two lamps by the doorway
+    for x in (c - 3, c + 3):
+        t.set(x, g + 1, S - 1, st["post"])
+        t.set(x, g + 2, S - 1, st["post_top"])
+    return t
+
+
+def entrance(el: str):
+    def build():
+        templates = {"temple": entrance_temple(el)}
+        parts = [Part("temple", 0, 0, ground=0, blend=4, max_slope=5)]
+        return templates, parts, 6, {"monster": {"bounding_box": "full", "spawns": []}}
+    return build
+
+
 # =============================================================================================== worldgen JSON
 
 STRUCTURES = {
@@ -6099,7 +6247,14 @@ STRUCTURES = {
     "fog_horn_1": (fog_horn("fog_horn_1"), ["avatarbending:fog_of_lost_souls"], 3, 1, 7731212),
     "spirit_ruin_1": (spirit_ruin(1), ["avatarbending:spirit_plains", "avatarbending:elder_grove", "avatarbending:petal_drifts"],
                       10, 4, 7731213),
+    # decision 130: the four element entrances, rare
+    "fire_entrance": (entrance("fire"), ENTRANCE_BIOMES["fire"], 64, 24, 7731220),
+    "water_entrance": (entrance("water"), ENTRANCE_BIOMES["water"], 64, 24, 7731221),
+    "earth_entrance": (entrance("earth"), ENTRANCE_BIOMES["earth"], 64, 24, 7731222),
+    "air_entrance": (entrance("air"), ENTRANCE_BIOMES["air"], 64, 24, 7731223),
 }
+# decision 130: the structures with a shaft under a seal: (the seal's element, its middle block in the template)
+SHAFTS = {f"{el}_entrance": (el, ENTRANCE_SEAL) for el in ("fire", "water", "earth", "air")}
 # structures that take turns with another structure in its structure set (same biomes and spacing):
 # name: (builder, the other structure, this one's weight, the other's weight)
 VARIANTS = {
@@ -6156,6 +6311,10 @@ def build() -> tuple[dict[str, Template], dict[str, dict]]:
         structures[name]["step"] = STEPS.get(name, "surface_structures")
         if name in AVOID:
             structures[name]["avoid_biomes"], structures[name]["avoid_radius"] = AVOID[name]
+        if name in SHAFTS:
+            el, (sx, sy, sz) = SHAFTS[name]
+            structures[name]["shaft"] = {"x": sx, "y": sy, "z": sz, "element": el}
+            check_entrance(tmpls["temple"], el)
     check_sun_shaft(templates["fire_temple/temple"])
     check_sun_shaft(templates["fire_temple_roku/temple_roku"])
     check_roku(templates["fire_temple_roku/temple_roku"])
@@ -6166,6 +6325,25 @@ def build() -> tuple[dict[str, Template], dict[str, dict]]:
     check_kohs_lair(templates["kohs_lair/lair"])
     templates["spirit_island"] = spirit_island()
     return templates, structures
+
+
+def check_entrance(t: Template, el: str):
+    """decision 130: the seal's nine tiles lie round ENTRANCE_SEAL with their parts in order, the glyph is right above
+    its middle with nothing in between, and the curb rings it."""
+    sx, sy, sz = ENTRANCE_SEAL
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            want = f"avatarbending:{el}_seal[facing=north,open=false,part={(dz + 1) * 3 + dx + 1}]"
+            got = t.get(sx + dx, sy, sz + dz)
+            if got != want:
+                raise SystemExit(f"{el}_entrance: {got} at the seal's tile ({dx}, {dz}), not {want}")
+    ys = [y for y in range(sy + 1, t.size[1]) if t.get(sx, y, sz) not in (None, AIR)]
+    if not ys or t.get(sx, ys[0], sz) != f"avatarbending:{el}_glyph":
+        raise SystemExit(f"{el}_entrance: the first block over the seal is {t.get(sx, ys[0], sz) if ys else None}, not the glyph")
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            if max(abs(dx), abs(dz)) == 2 and "_slab" not in (t.get(sx + dx, sy + 1, sz + dz) or ""):
+                raise SystemExit(f"{el}_entrance: no curb at ({dx}, {dz})")
 
 
 def write_json(path: Path, obj) -> None:
@@ -6524,7 +6702,9 @@ MOTION_BLOCKING = [
     "spirit_bricks", "sun_lens", "hamas_chest", "sanctuary_stone", "sanctuary_bricks", "sanctuary_tiles", "sanctuary_pillar",
     "statue", "statue_barrier", "statue_pedestal", "sanctuary_door", "door_barrier", "moon_ice", "oasis_seal", "moon_dial",
     "library_chest", "library_seal",
-] + [n for n in WILDS if n not in WILDS_PLANTS and n not in WILDS_FLAT]
+] + [n for n in WILDS if n not in WILDS_PLANTS and n not in WILDS_FLAT] + [
+    # decision 130: the entrances' seals, glyphs, rune stones and the shafts' passage stone
+    f"{el}_{kind}" for el in ("fire", "water", "earth", "air") for kind in ("seal", "glyph", "rune")] + ["passage_stone"]
 
 
 LEAVES = {"spirit_leaves", "elder_leaves", "blossom_leaves"}

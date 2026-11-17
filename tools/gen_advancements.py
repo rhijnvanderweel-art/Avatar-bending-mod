@@ -67,7 +67,9 @@ ACHIEVEMENTS: "OrderedDict[str, tuple]" = OrderedDict([
     ("full_potential", ("glowing_eyes", GOAL, False, 11, {"one": bending("full_potential", 1)})),
     ("the_avatar_whole", ("full_potential", CHALLENGE, False, 11, {"four": bending("full_potential", 4)})),
     # round 20 (decision 128): the spirit wilds, Wan Shi Tong, Koh, the Koizilla, clashes, the Avatar State's moves
-    ("into_the_wilds", ("beyond_the_veil", TASK, False, 11, {"fall": bending("spirit_wilds")})),
+    # decision 130: an element entrance's seal opened; the spirit wilds lie at the bottom of its shaft
+    ("the_way_below", ("beyond_the_veil", TASK, False, 11, {"open": bending("entrance_opened")})),
+    ("into_the_wilds", ("the_way_below", TASK, False, 11, {"fall": bending("spirit_wilds")})),
     ("lost_in_the_fog", ("into_the_wilds", TASK, False, 11, {"possessed": bending("fog_possessed")})),
     ("peace_of_mind", ("lost_in_the_fog", GOAL, False, 11, {"calmed": bending("fog_calmed")})),
     ("spirit_hunter", ("into_the_wilds", TASK, False, 11, {"slain": bending("spirit_slain")})),

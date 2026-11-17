@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "avatarbending:block/water_crystal"
+    },
+    "facing=down": {
+      "model": "avatarbending:block/water_crystal",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "avatarbending:block/water_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "avatarbending:block/water_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avatarbending:block/water_crystal",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "avatarbending:block/water_crystal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
