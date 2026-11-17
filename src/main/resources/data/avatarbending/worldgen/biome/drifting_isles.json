@@ -1,0 +1,72 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "avatarbending:spirit.chime",
+        "tick_chance": 0.002
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.004
+        },
+        {
+          "particle": {
+            "type": "minecraft:glow"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#cfe6f8",
+    "minecraft:visual/sky_color": "#7fb4e8"
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "water_color": "#5fb6e6",
+    "grass_color": "#8fe0c0",
+    "foliage_color": "#a8e8d0"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "avatarbending:spirit_wilds_isle_dressing",
+      "avatarbending:spirit_wilds_isle_trees",
+      "avatarbending:spirit_wilds_isle_grass",
+      "avatarbending:spirit_wilds_isle_lilies"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.6
+}

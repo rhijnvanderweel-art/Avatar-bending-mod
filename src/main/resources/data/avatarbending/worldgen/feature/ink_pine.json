@@ -1,0 +1,9 @@
+{
+  "type": "avatarbending:spirit_tree",
+  "style": "ink_pine",
+  "log": "avatarbending:ink_wood",
+  "leaves": "avatarbending:ink_needles",
+  "vine": "avatarbending:ink_needles",
+  "min_height": 5,
+  "max_height": 10
+}

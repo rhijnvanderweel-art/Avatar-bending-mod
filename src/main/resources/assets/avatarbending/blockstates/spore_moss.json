@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/spore_moss"
+      },
+      {
+        "model": "avatarbending:block/spore_moss",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/spore_moss",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/spore_moss",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -741,11 +741,19 @@ for bid, name in [("spirit_turf", "Spirit Turf"), ("spirit_loam", "Spirit Loam")
                   # decision 129: the Lantern Marsh, the Elder Grove and the Petal Drifts
                   ("spirit_mud", "Spirit Mud"), ("blossom_turf", "Blossom Turf"), ("elder_log", "Elder Wood"),
                   ("elder_leaves", "Elder Leaves"), ("blossom_leaves", "Blossom Leaves"), ("elder_vine", "Elder Vine"),
-                  ("lantern_reed", "Lantern Reed"), ("moon_lotus", "Moon Lotus")]:
+                  ("lantern_reed", "Lantern Reed"), ("moon_lotus", "Moon Lotus"),
+                  # decision 130: the Still Mirror, the Drifting Isles, the Prism Garden, the Glowcap Hollows, the Ink-Wash Vale
+                  ("pearl_sand", "Pearl Sand"), ("pearl_stone", "Pearl Stone"), ("skystone", "Skystone"),
+                  ("prism_crystal", "Prism Crystal"), ("opal_ground", "Opal Ground"), ("prism_bloom", "Prism Bloom"),
+                  ("glowcap_stem", "Glowcap Stem"), ("glowcap_cap", "Glowcap Cap"), ("glowcap_gills", "Glowcap Gills"),
+                  ("spore_moss", "Spore Moss"), ("paper_turf", "Paper Turf"), ("ink_stone", "Ink Stone"), ("ink_wood", "Ink Wood"),
+                  ("ink_needles", "Ink Needles"), ("vermilion_lily", "Vermilion Lily")]:
     L["block.avatarbending." + bid] = name
 # the spirit wilds' biomes (decisions 128, 129), as the debug screen and the locate command name them
 for bid, name in [("spirit_plains", "Spirit Plains"), ("spirit_dunes", "Spirit Dunes"), ("fog_of_lost_souls", "Fog of Lost Souls"),
-                  ("lantern_marsh", "Lantern Marsh"), ("elder_grove", "Elder Grove"), ("petal_drifts", "Petal Drifts")]:
+                  ("lantern_marsh", "Lantern Marsh"), ("elder_grove", "Elder Grove"), ("petal_drifts", "Petal Drifts"),
+                  ("still_mirror", "Still Mirror"), ("drifting_isles", "Drifting Isles"), ("prism_garden", "Prism Garden"),
+                  ("glowcap_hollows", "Glowcap Hollows"), ("ink_wash_vale", "Ink-Wash Vale")]:
     L["biome.avatarbending." + bid] = name
 for key, text in [
         ("oasis_seal.title", "The Seal of the Moon"),

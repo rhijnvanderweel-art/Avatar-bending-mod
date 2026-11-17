@@ -35,6 +35,12 @@ COLOURS = {
     "avatarbending:lantern_marsh": (70, 140, 128),
     "avatarbending:elder_grove": (60, 110, 84),
     "avatarbending:petal_drifts": (226, 168, 206),
+    # decision 130
+    "avatarbending:still_mirror": (236, 226, 244),
+    "avatarbending:drifting_isles": (140, 196, 240),
+    "avatarbending:prism_garden": (196, 150, 240),
+    "avatarbending:glowcap_hollows": (40, 70, 130),
+    "avatarbending:ink_wash_vale": (30, 30, 34),
 }
 
 
@@ -107,21 +113,35 @@ def clamp(v, lo, hi):
 def climate(n, x, z) -> dict:
     """The router's climate values (noise_settings/spirit_wilds.json)."""
     return {"temperature": n["climate"](x, z), "humidity": n["hills"](x * 0.5, z * 0.5), "continentalness": n["fog"](x, z),
-            "erosion": n["realm"](x, z), "weirdness": n["valley"](x, z)}
+            "erosion": n["realm"](x, z), "weirdness": n["valley"](x, z), "depth": n["isles"](x, z)}
 
 
 def ground(n, c, x, z):
     """The ground's height: where final_density crosses 0 (16 blocks a unit from -330), with the terms and constants of
     tools/gen_spirit_wilds.py."""
     import gen_spirit_wilds as g
-    hot = clamp((c["temperature"] - 0.3) / 0.2, 0, 1)
-    fog = clamp((c["continentalness"] - 0.42) / 0.125, 0, 1)
+
+    def ramp(v, lo, hi):
+        return clamp((v - lo) / (hi - lo), 0, 1)
+    hot = ramp(c["temperature"], 0.3, 0.5)
+    cold = ramp(c["temperature"], g.COLD_BELOW + 0.05, g.COLD_BELOW - 0.1)
+    fog = ramp(c["continentalness"], 0.42, 0.545)
+    mirror = ramp(c["continentalness"], -0.42, -0.545)
+    isles = ramp(c["depth"], g.ISLES_FROM - 0.1, g.ISLES_FROM + 0.05)
+    plain = (1 - hot) * (1 - fog) * (1 - cold) * (1 - mirror) * (1 - isles)
     lo, hi = g.MARSH_RAMP
-    marsh = clamp((c["erosion"] - lo) / (hi - lo), 0, 1) * (1 - hot) * (1 - fog)
+    marsh = ramp(c["erosion"], lo, hi) * plain
+    high = ramp(c["erosion"], g.HIGH_FROM - 0.05, g.HIGH_FROM + 0.05)
+    ink = ramp(c["humidity"], g.INK_BELOW + 0.05, g.INK_BELOW - 0.08) * high * plain
+    glow = ramp(c["humidity"], g.GLOW_FROM - 0.05, g.GLOW_FROM + 0.08) * ramp(c["erosion"], g.MARSH_BELOW - 0.05, g.MARSH_BELOW + 0.05) \
+        * (1 - high) * plain
     v = c["weirdness"]
     w2 = g.VALLEY_WIDTH ** 2
-    d = (n["hills"](x, z) * g.HILLS * (1 - g.MARSH_FLAT * marsh) + n["detail"](x, z) * (0.08 + g.MARSH_POOLS * marsh)
-         + clamp(w2 - v * v, 0, w2) * -g.VALLEY_DEPTH / w2 + hot * n["dunes"](x, z) * g.DUNES - marsh * g.MARSH_SINK - fog * g.FOG_SINK)
+    hills = n["hills"](x, z)
+    d = (hills * g.HILLS * (1 - g.MARSH_FLAT * marsh - g.MIRROR_FLAT * mirror) + hills * g.INK_HILLS * ink
+         + n["detail"](x, z) * (0.08 + g.MARSH_POOLS * marsh + g.GLOW_ROUGH * glow)
+         + clamp(w2 - v * v, 0, w2) * -g.VALLEY_DEPTH / w2 + hot * n["dunes"](x, z) * g.DUNES - marsh * g.MARSH_SINK - fog * g.FOG_SINK
+         - mirror * g.MIRROR_SINK - isles * g.ISLES_SINK - glow * g.GLOW_SINK)
     return -330 + d * 16
 
 
@@ -150,7 +170,8 @@ def main():
     entries = []
     for e in dim["generator"]["biome_source"]["biomes"]:
         p = e["parameters"]
-        entries.append((e["biome"], {k: tuple(p[k]) for k in ("temperature", "humidity", "continentalness", "erosion", "weirdness")}))
+        entries.append((e["biome"], {k: tuple(p[k]) if isinstance(p[k], list) else (p[k], p[k])
+                                     for k in ("temperature", "humidity", "continentalness", "erosion", "weirdness", "depth")}))
     step = 8
     xs = np.arange(-size // 2, size // 2, step, dtype=float)
     x, z = np.meshgrid(xs, xs, indexing="xy")
@@ -164,7 +185,7 @@ def main():
         img[b == name] = col
     shade = clamp((h - (sea - 6)) / 24, 0, 1)[..., None] * 0.45 + 0.75
     img = img * shade
-    img[wet] = (40, 70, 130)
+    img[wet] = img[wet] * 0.55 + np.array((40, 70, 130)) * 0.45
     OUT.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(clamp(img, 0, 255).astype(np.uint8)).resize((min(1024, x.shape[1] * 2),) * 2, Image.NEAREST).save(OUT)
     total = b.size

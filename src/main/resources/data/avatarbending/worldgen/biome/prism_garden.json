@@ -1,0 +1,71 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "avatarbending:spirit.chime",
+        "tick_chance": 0.005
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.004
+        },
+        {
+          "particle": {
+            "type": "minecraft:glow"
+          },
+          "probability": 0.003
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#e0d0f8",
+    "minecraft:visual/sky_color": "#b8a0e8"
+  },
+  "carvers": [],
+  "downfall": 0.3,
+  "effects": {
+    "water_color": "#a0e8ff",
+    "grass_color": "#d0c8f0",
+    "foliage_color": "#e0c8f0"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "avatarbending:spirit_wilds_prism_spires"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "avatarbending:spirit_wilds_prism_blooms"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.2
+}

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "karst",
+  "main": "avatarbending:ink_stone",
+  "accent": "avatarbending:paper_turf",
+  "extra": "avatarbending:ink_needles",
+  "detail": "avatarbending:ink_wood",
+  "min_size": 16,
+  "max_size": 42
+}

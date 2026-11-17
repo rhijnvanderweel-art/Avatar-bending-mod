@@ -6274,8 +6274,8 @@ STEPS = {name: "local_modifications" for name in ("fog_horn_1", "fog_horn_2", "f
 # structure sets kept away from another set: name: (the other structure, chunks)
 EXCLUSIONS = {"kohs_lair": ("wan_shi_tongs_library", 7)}
 # decision 129: structures whose site is skipped when one of these biomes lies within so many blocks of its middle
-AVOID = {"wan_shi_tongs_library": (["avatarbending:fog_of_lost_souls"], 200),
-         "kohs_lair": (["avatarbending:fog_of_lost_souls"], 170)}
+AVOID = {"wan_shi_tongs_library": (["avatarbending:fog_of_lost_souls", "avatarbending:drifting_isles"], 200),
+         "kohs_lair": (["avatarbending:fog_of_lost_souls", "avatarbending:drifting_isles"], 170)}  # decision 130: no island through a dome
 # structure tags (tags/worldgen/structure/<tag>.json): the destinations of the wreck's treasure maps
 STRUCTURE_TAGS = {
     "fire_temple": ["fire_temple", "fire_temple_roku"],
@@ -6566,22 +6566,27 @@ def spirit_world():
 WILDS_TOOLS = {
     "pickaxe": ["wild_stone", "wild_stone_bricks", "chiseled_wild_stone", "ashen_stone", "horn_stone", "library_sandstone",
                 "library_bricks", "library_carved", "library_tiles", "library_pillar", "library_gold", "library_lamp",
-                "koh_stone"],
-    "shovel": ["spirit_turf", "spirit_loam", "soul_ash", "spirit_sand", "spirit_mud", "blossom_turf"],
-    "axe": ["library_dark_wood", "library_bookshelf", "koh_bark", "koh_roots", "elder_log"],
-    "hoe": ["pale_moss", "elder_leaves", "blossom_leaves"],
+                "koh_stone", "pearl_stone", "skystone", "prism_crystal", "opal_ground", "ink_stone"],
+    "shovel": ["spirit_turf", "spirit_loam", "soul_ash", "spirit_sand", "spirit_mud", "blossom_turf", "pearl_sand", "spore_moss",
+               "paper_turf"],
+    "axe": ["library_dark_wood", "library_bookshelf", "koh_bark", "koh_roots", "elder_log", "glowcap_stem", "ink_wood"],
+    "hoe": ["pale_moss", "elder_leaves", "blossom_leaves", "glowcap_cap", "glowcap_gills", "ink_needles"],
 }
 # decision 129: the Lantern Marsh, the Elder Grove and the Petal Drifts added the last two plants, the lotus (flat on
 # the water, not a cross) and the blocks above
-WILDS_PLANTS = ("spirit_lily", "ghost_grass", "wisp_cap", "soul_reed", "elder_vine", "lantern_reed")
+WILDS_PLANTS = ("spirit_lily", "ghost_grass", "wisp_cap", "soul_reed", "elder_vine", "lantern_reed",
+                "prism_bloom", "vermilion_lily")  # decision 130: the last two
 WILDS_FLAT = ("moon_lotus",)
-WILDS_PILLARS = ("horn_stone", "library_pillar", "koh_bark", "elder_log")  # textures <name>_top and <name>_side
+WILDS_PILLARS = ("horn_stone", "library_pillar", "koh_bark", "elder_log", "glowcap_stem", "ink_wood")  # textures <name>_top and <name>_side
 WILDS = [n for names in WILDS_TOOLS.values() for n in names] + list(WILDS_PLANTS) + list(WILDS_FLAT)
-TURNED = {"spirit_turf", "spirit_loam", "ashen_stone", "soul_ash", "koh_stone", "koh_roots", "pale_moss", "spirit_mud", "blossom_turf"}
+TURNED = {"spirit_turf", "spirit_loam", "ashen_stone", "soul_ash", "koh_stone", "koh_roots", "pale_moss", "spirit_mud", "blossom_turf",
+          "spore_moss", "opal_ground", "skystone", "glowcap_cap", "glowcap_gills"}
 # the wilds' own ground (and its plants): what a structure's mound may cut, what a tree's roots may run into
 NATURAL_GROUND = ["spirit_turf", "spirit_loam", "wild_stone", "ashen_stone", "soul_ash", "spirit_sand", "pale_moss", "spirit_mud",
-                  "blossom_turf", "spirit_lily", "ghost_grass", "wisp_cap", "soul_reed", "lantern_reed", "moon_lotus"]
-HALF_TURNED = {"wild_stone", "spirit_sand"}
+                  "blossom_turf", "spirit_lily", "ghost_grass", "wisp_cap", "soul_reed", "lantern_reed", "moon_lotus",
+                  # decision 130: the new lands' ground and plants
+                  "pearl_sand", "skystone", "opal_ground", "spore_moss", "paper_turf", "ink_stone", "prism_bloom", "vermilion_lily"]
+HALF_TURNED = {"wild_stone", "spirit_sand", "pearl_sand", "ink_stone"}
 
 
 def _cube_all(name: str) -> dict:
@@ -6633,6 +6638,15 @@ BLOCKS = {
     "blossom_turf": {"parent": "minecraft:block/cube_bottom_top", "textures": {
         "top": "avatarbending:block/blossom_turf_top", "side": "avatarbending:block/blossom_turf_side",
         "bottom": "avatarbending:block/spirit_loam"}},
+    # decision 130: the new lands (prism crystal, a block with five hues, is written in block_assets)
+    **{name: _cube_all(name) for name in ("pearl_sand", "pearl_stone", "skystone", "opal_ground", "glowcap_cap", "glowcap_gills",
+                                          "ink_stone", "ink_needles")},
+    "spore_moss": {"parent": "minecraft:block/cube_bottom_top", "textures": {
+        "top": "avatarbending:block/spore_moss_top", "side": "avatarbending:block/spore_moss_side",
+        "bottom": "avatarbending:block/spirit_loam"}},
+    "paper_turf": {"parent": "minecraft:block/cube_bottom_top", "textures": {
+        "top": "avatarbending:block/paper_turf_top", "side": "avatarbending:block/paper_turf_side",
+        "bottom": "avatarbending:block/ink_stone"}},
     # a pad lying flat on the water, seen from both sides
     "moon_lotus": {"ambientocclusion": False, "textures": {"particle": "avatarbending:block/moon_lotus",
                                                             "pad": "avatarbending:block/moon_lotus"},
@@ -6691,6 +6705,14 @@ def block_assets():
             "axis=z": {"model": f"avatarbending:block/{name}_horizontal", "x": 90},
             "axis=x": {"model": f"avatarbending:block/{name}_horizontal", "x": 90, "y": 90}}})
         write_json(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"avatarbending:block/{name}"}})
+    # decision 130: prism crystal, one model per hue, see-through (drawn as a translucent block)
+    for h in range(5):
+        tex = f"avatarbending:block/prism_crystal_{h}"
+        write_json(ASSETS / f"models/block/prism_crystal_{h}.json", {"parent": "minecraft:block/cube_all", "textures": {
+            "all": {"force_translucent": True, "sprite": tex}, "particle": tex}})
+    write_json(ASSETS / "blockstates/prism_crystal.json", {"variants": {
+        f"hue={h}": {"model": f"avatarbending:block/prism_crystal_{h}"} for h in range(5)}})
+    write_json(ASSETS / "items/prism_crystal.json", {"model": {"type": "minecraft:model", "model": "avatarbending:block/prism_crystal_0"}})
     wilds_drops_and_tools()
 
 
@@ -6707,7 +6729,7 @@ MOTION_BLOCKING = [
     f"{el}_{kind}" for el in ("fire", "water", "earth", "air") for kind in ("seal", "glyph", "rune")] + ["passage_stone"]
 
 
-LEAVES = {"spirit_leaves", "elder_leaves", "blossom_leaves"}
+LEAVES = {"spirit_leaves", "elder_leaves", "blossom_leaves", "ink_needles"}
 
 
 def motion_blocking_tag():

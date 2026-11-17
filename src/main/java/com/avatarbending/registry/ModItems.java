@@ -95,10 +95,14 @@ public final class ModItems {
 				ModBlocks.SOUL_ASH, ModBlocks.HORN_STONE, ModBlocks.SPIRIT_SAND, ModBlocks.KOH_STONE, ModBlocks.KOH_BARK, ModBlocks.KOH_ROOTS,
 				ModBlocks.PALE_MOSS, ModBlocks.SPIRIT_LILY, ModBlocks.GHOST_GRASS, ModBlocks.WISP_CAP, ModBlocks.SOUL_REED,
 				ModBlocks.SPIRIT_MUD, ModBlocks.BLOSSOM_TURF, ModBlocks.ELDER_LOG, ModBlocks.ELDER_LEAVES, ModBlocks.BLOSSOM_LEAVES,
-				ModBlocks.ELDER_VINE, ModBlocks.LANTERN_REED, ModBlocks.MOON_LOTUS));
+				ModBlocks.ELDER_VINE, ModBlocks.LANTERN_REED, ModBlocks.MOON_LOTUS,
+				// decision 130: the new lands
+				ModBlocks.PEARL_SAND, ModBlocks.SKYSTONE, ModBlocks.OPAL_GROUND, ModBlocks.PRISM_CRYSTAL, ModBlocks.PRISM_BLOOM,
+				ModBlocks.GLOWCAP_STEM, ModBlocks.GLOWCAP_CAP, ModBlocks.GLOWCAP_GILLS, ModBlocks.SPORE_MOSS, ModBlocks.PAPER_TURF,
+				ModBlocks.INK_STONE, ModBlocks.INK_WOOD, ModBlocks.INK_NEEDLES, ModBlocks.VERMILION_LILY));
 		addToTab("building_blocks", blockItems(ModBlocks.WILD_STONE_BRICKS, ModBlocks.CHISELED_WILD_STONE, ModBlocks.LIBRARY_SANDSTONE,
 				ModBlocks.LIBRARY_BRICKS, ModBlocks.LIBRARY_CARVED, ModBlocks.LIBRARY_TILES, ModBlocks.LIBRARY_PILLAR, ModBlocks.LIBRARY_GOLD,
-				ModBlocks.LIBRARY_DARK_WOOD));
+				ModBlocks.LIBRARY_DARK_WOOD, ModBlocks.PEARL_STONE));
 		addToTab("functional_blocks", blockItems(ModBlocks.LIBRARY_BOOKSHELF, ModBlocks.LIBRARY_LAMP));
 	}
 

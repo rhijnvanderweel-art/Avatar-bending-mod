@@ -606,6 +606,7 @@
     "minDistance": 24.0,
     "maxDistance": 56.0,
     "weights": {
+      "_comment": "How likely each kind is to appear in each biome of the spirit wilds (relative weights; decision 129 added the new lands and kinds, decision 130 the Still Mirror, the Drifting Isles, the Prism Garden, the Glowcap Hollows and the Ink-Wash Vale).",
       "spirit_plains": {
         "lantern_wisp": 3,
         "hollow_stag": 3,
@@ -656,7 +657,56 @@
         "root_warden": 1,
         "petal_swarm": 5
       },
-      "_comment": "How likely each kind is to appear in each biome of the spirit wilds (relative weights; decision 129 added the new lands and kinds)."
+      "still_mirror": {
+        "lantern_wisp": 4,
+        "hollow_stag": 0,
+        "ink_serpent": 3,
+        "mask_watcher": 1,
+        "stone_crab": 0,
+        "bog_lurker": 2,
+        "root_warden": 0,
+        "petal_swarm": 0
+      },
+      "drifting_isles": {
+        "lantern_wisp": 3,
+        "hollow_stag": 1,
+        "ink_serpent": 2,
+        "mask_watcher": 1,
+        "stone_crab": 0,
+        "bog_lurker": 0,
+        "root_warden": 1,
+        "petal_swarm": 2
+      },
+      "prism_garden": {
+        "lantern_wisp": 3,
+        "hollow_stag": 0,
+        "ink_serpent": 1,
+        "mask_watcher": 1,
+        "stone_crab": 4,
+        "bog_lurker": 0,
+        "root_warden": 0,
+        "petal_swarm": 0
+      },
+      "glowcap_hollows": {
+        "lantern_wisp": 4,
+        "hollow_stag": 1,
+        "ink_serpent": 0,
+        "mask_watcher": 2,
+        "stone_crab": 0,
+        "bog_lurker": 0,
+        "root_warden": 2,
+        "petal_swarm": 1
+      },
+      "ink_wash_vale": {
+        "lantern_wisp": 1,
+        "hollow_stag": 2,
+        "ink_serpent": 5,
+        "mask_watcher": 2,
+        "stone_crab": 0,
+        "bog_lurker": 0,
+        "root_warden": 1,
+        "petal_swarm": 0
+      }
     },
     "lantern_wisp": {
       "health": 32.0,

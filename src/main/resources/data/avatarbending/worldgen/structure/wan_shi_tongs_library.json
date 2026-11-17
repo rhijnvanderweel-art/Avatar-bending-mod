@@ -23,7 +23,8 @@
     }
   ],
   "avoid_biomes": [
-    "avatarbending:fog_of_lost_souls"
+    "avatarbending:fog_of_lost_souls",
+    "avatarbending:drifting_isles"
   ],
   "avoid_radius": 200
 }

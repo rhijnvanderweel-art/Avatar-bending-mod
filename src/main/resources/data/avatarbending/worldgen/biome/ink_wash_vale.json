@@ -1,0 +1,75 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "avatarbending:spirit.chime",
+        "tick_chance": 0.0015
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.008
+        },
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.003
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#efebe0",
+    "minecraft:visual/sky_color": "#e8e4da",
+    "minecraft:visual/fog_start_distance": 16.0,
+    "minecraft:visual/fog_end_distance": 140.0
+  },
+  "carvers": [],
+  "downfall": 0.3,
+  "effects": {
+    "water_color": "#2a2a30",
+    "grass_color": "#9a9a98",
+    "foliage_color": "#585858"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "avatarbending:spirit_wilds_ink_karst"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "avatarbending:spirit_wilds_ink_pines",
+      "avatarbending:spirit_wilds_vermilion",
+      "avatarbending:spirit_wilds_ink_grass"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

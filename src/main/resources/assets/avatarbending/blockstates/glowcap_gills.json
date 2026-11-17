@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/glowcap_gills"
+      },
+      {
+        "model": "avatarbending:block/glowcap_gills",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/glowcap_gills",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/glowcap_gills",
+        "y": 270
+      }
+    ]
+  }
+}

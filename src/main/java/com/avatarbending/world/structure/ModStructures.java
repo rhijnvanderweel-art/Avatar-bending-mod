@@ -25,6 +25,9 @@ public final class ModStructures {
 	/** decision 129: the spirit wilds' grown trees (the Elder Grove's giants, the Petal Drifts' blossom trees). */
 	public static final MapCodec<SpiritTreeFeature> SPIRIT_TREE = Registry.register(BuiltInRegistries.FEATURE_TYPE,
 			AvatarBending.id("spirit_tree"), SpiritTreeFeature.CODEC);
+	/** decision 130: the new lands' formations (crystal spires, ink towers, pearl arches, the floating islands' dressing). */
+	public static final MapCodec<com.avatarbending.world.feature.WildsFormationFeature> WILDS_FORMATION = Registry.register(
+			BuiltInRegistries.FEATURE_TYPE, AvatarBending.id("wilds_formation"), com.avatarbending.world.feature.WildsFormationFeature.CODEC);
 
 	private ModStructures() {
 	}

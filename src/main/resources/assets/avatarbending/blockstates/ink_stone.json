@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/ink_stone"
+      },
+      {
+        "model": "avatarbending:block/ink_stone",
+        "y": 180
+      }
+    ]
+  }
+}

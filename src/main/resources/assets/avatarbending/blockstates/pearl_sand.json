@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/pearl_sand"
+      },
+      {
+        "model": "avatarbending:block/pearl_sand",
+        "y": 180
+      }
+    ]
+  }
+}

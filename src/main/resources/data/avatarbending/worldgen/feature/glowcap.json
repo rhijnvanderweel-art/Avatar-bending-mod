@@ -1,0 +1,9 @@
+{
+  "type": "avatarbending:spirit_tree",
+  "style": "glowcap",
+  "log": "avatarbending:glowcap_stem",
+  "leaves": "avatarbending:glowcap_cap",
+  "vine": "avatarbending:glowcap_gills",
+  "min_height": 7,
+  "max_height": 16
+}

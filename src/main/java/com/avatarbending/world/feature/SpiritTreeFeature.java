@@ -30,6 +30,11 @@ import com.avatarbending.AvatarBending;
  * domes.</li>
  * <li>{@code blossom} (the Petal Drifts): a small crooked tree with two or three short branches under an umbrella of
  * blossom that droops at the rim.</li>
+ * <li>{@code glowcap} (the Glowcap Hollows, decision 130): a giant glowing mushroom, its pale stem gently bent, a wide
+ * dome of glowing cap ({@code leaves}) with its rim curled down and glowing gills ({@code vine}) under it, a smaller
+ * cap or two sprouting from the stem.</li>
+ * <li>{@code ink_pine} (the Ink-Wash Vale, decision 130): a crooked pine as an ink painting draws one, a black trunk
+ * leaning and stepping aside, flat sprays of needles held out on short branches.</li>
  * </ul>
  * Wood goes into air, plants and the wilds' soft ground (roots run into it); leaves and vines only into air and plants.
  * Nothing is written further than one chunk from the chunk being decorated (the region the game lets a feature
@@ -60,10 +65,11 @@ public record SpiritTreeFeature(String style, BlockState log, BlockState leaves,
 		BlockPos below = base.below();
 		if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP) || !level.getFluidState(base).isEmpty()) return false;
 		Grower g = new Grower(level, random, base, origin.getX() >> 4, origin.getZ() >> 4);
-		if ("blossom".equals(style)) {
-			blossom(g);
-		} else {
-			elder(g);
+		switch (style) {
+			case "blossom" -> blossom(g);
+			case "glowcap" -> glowcap(g);
+			case "ink_pine" -> inkPine(g);
+			default -> elder(g);
 		}
 		return true;
 	}
@@ -272,5 +278,95 @@ public record SpiritTreeFeature(String style, BlockState log, BlockState leaves,
 		}
 		// the umbrella droops at its rim
 		for (Vec3 c : crowns) g.hang(c, 3.6, 1.7, 0.18, 2);
+	}
+
+	/** The Glowcap Hollows' giant mushroom (decision 130). */
+	private void glowcap(Grower g) {
+		RandomSource r = g.random;
+		int h = minHeight + r.nextInt(Math.max(1, maxHeight - minHeight + 1));
+		double lean = r.nextDouble() * Math.PI * 2, leanBy = 0.6 + r.nextDouble() * 1.6;
+		double stem = 1.0 + h / 14.0;
+		Vec3 top = Vec3.ZERO;
+		for (int y = -1; y <= h; y++) {
+			double t = Math.max(0, y) / (double) h;
+			double ox = Math.cos(lean) * leanBy * Math.sin(t * Math.PI * 0.5), oz = Math.sin(lean) * leanBy * Math.sin(t * Math.PI * 0.5);
+			g.disc(ox, y, oz, stem * (1.15 - 0.25 * t) + (y < 1 ? 0.6 : 0));
+			top = new Vec3(ox, y, oz);
+		}
+		cap(g, top.add(0, 1, 0), 3.8 + h * 0.3 + r.nextDouble() * 1.5);
+		// a smaller cap or two sprouting from the stem
+		int babies = r.nextInt(3);
+		for (int k = 0; k < babies; k++) {
+			double a = r.nextDouble() * Math.PI * 2;
+			int y = 2 + r.nextInt(Math.max(1, h / 2));
+			Vec3 at = new Vec3(Math.cos(a) * (stem + 0.8), y, Math.sin(a) * (stem + 0.8));
+			g.wood(at.x, at.y, at.z, Math.abs(Math.cos(a)) > 0.7 ? Direction.Axis.X : Direction.Axis.Z);
+			Vec3 out = at.add(Math.cos(a), 1, Math.sin(a));
+			g.wood(out.x, out.y, out.z, Direction.Axis.Y);
+			cap(g, out.add(0, 1, 0), 1.6 + r.nextDouble());
+		}
+	}
+
+	/** A dome of cap blocks round c, its rim curled down, gills under it. */
+	private void cap(Grower g, Vec3 c, double radius) {
+		double rise = Math.max(1.5, radius * 0.45);
+		int n = (int) Math.ceil(radius) + 1;
+		for (int a = -n; a <= n; a++) {
+			for (int b = -n; b <= n; b++) {
+				double d = Math.sqrt(a * a + b * b);
+				if (d > radius + 0.3) continue;
+				double t = d / radius;
+				int y = (int) Math.round(rise * (1 - t * t));
+				g.light(c.x + a, c.y + y, c.z + b, leaves);
+				if (t > 0.55) g.light(c.x + a, c.y + y - 1, c.z + b, leaves);  // a thicker shell towards the rim
+				if (t > 0.85) g.light(c.x + a, c.y + y - 2, c.z + b, leaves);  // the rim curls down
+				if (t < 0.82) g.light(c.x + a, c.y + y - (t > 0.55 ? 2 : 1), c.z + b, vine);  // the gills under it
+			}
+		}
+	}
+
+	/** The Ink-Wash Vale's pine (decision 130). */
+	private void inkPine(Grower g) {
+		RandomSource r = g.random;
+		int h = minHeight + r.nextInt(Math.max(1, maxHeight - minHeight + 1));
+		double lean = r.nextDouble() * Math.PI * 2;
+		double x = 0, z = 0;
+		List<Vec3> trunk = new ArrayList<>();
+		for (int y = 0; y <= h; y++) {
+			if (y > 1 && r.nextDouble() < 0.33) {
+				x += Math.cos(lean);
+				z += Math.sin(lean);
+			}
+			g.wood(x, y, z, Direction.Axis.Y);
+			trunk.add(new Vec3(x, y, z));
+		}
+		// short branches holding flat sprays out, more of them high up
+		int branches = 3 + r.nextInt(3);
+		for (int k = 0; k < branches; k++) {
+			int at = (int) (h * (0.45 + 0.5 * k / Math.max(1, branches - 1)));
+			Vec3 from = trunk.get(Math.min(h, at));
+			double a = lean + Math.PI * (k % 2 == 0 ? 0.5 : -0.5) + (r.nextDouble() - 0.5) * 1.2;
+			int len = 2 + r.nextInt(3);
+			Vec3 end = from;
+			for (int i = 1; i <= len; i++) {
+				end = from.add(Math.cos(a) * i, i > len - 1 ? 1 : 0, Math.sin(a) * i);
+				g.wood(end.x, end.y, end.z, Math.abs(Math.cos(a)) > 0.7 ? Direction.Axis.X : Direction.Axis.Z);
+			}
+			spray(g, end.add(0, 1, 0), 2.2 + r.nextDouble() * 1.4);
+		}
+		spray(g, trunk.get(h).add(0, 1, 0), 2.0 + r.nextDouble());
+	}
+
+	/** A flat spray of needles: a wide, thin cushion. */
+	private void spray(Grower g, Vec3 c, double rx) {
+		int n = (int) Math.ceil(rx);
+		for (int a = -n; a <= n; a++) {
+			for (int b = -n; b <= n; b++) {
+				double q = (a * a + b * b) / (rx * rx);
+				if (q > 1.0) continue;
+				g.light(c.x + a, c.y, c.z + b, leaves);
+				if (q < 0.35) g.light(c.x + a, c.y + 1, c.z + b, leaves);
+			}
+		}
 	}
 }

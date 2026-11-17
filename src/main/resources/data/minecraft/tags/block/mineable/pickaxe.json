@@ -13,6 +13,11 @@
     "avatarbending:library_pillar",
     "avatarbending:library_gold",
     "avatarbending:library_lamp",
-    "avatarbending:koh_stone"
+    "avatarbending:koh_stone",
+    "avatarbending:pearl_stone",
+    "avatarbending:skystone",
+    "avatarbending:prism_crystal",
+    "avatarbending:opal_ground",
+    "avatarbending:ink_stone"
   ]
 }

@@ -6,6 +6,36 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
+          "biome": "avatarbending:drifting_isles",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.4,
+              1.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
           "biome": "avatarbending:fog_of_lost_souls",
           "parameters": {
             "temperature": [
@@ -28,7 +58,40 @@
               -1.0,
               1.0
             ],
-            "depth": 0.0,
+            "depth": [
+              -1.0,
+              0.4
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:still_mirror",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              -0.5
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              -1.0,
+              0.4
+            ],
             "offset": 0.0
           }
         },
@@ -44,7 +107,7 @@
               1.0
             ],
             "continentalness": [
-              -1.0,
+              -0.5,
               0.5
             ],
             "erosion": [
@@ -55,7 +118,40 @@
               -1.0,
               1.0
             ],
-            "depth": 0.0,
+            "depth": [
+              -1.0,
+              0.4
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:prism_garden",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              -0.38
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -0.5,
+              0.5
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              -1.0,
+              0.4
+            ],
             "offset": 0.0
           }
         },
@@ -63,7 +159,7 @@
           "biome": "avatarbending:lantern_marsh",
           "parameters": {
             "temperature": [
-              -1.0,
+              -0.38,
               0.35
             ],
             "humidity": [
@@ -71,7 +167,7 @@
               1.0
             ],
             "continentalness": [
-              -1.0,
+              -0.5,
               0.5
             ],
             "erosion": [
@@ -82,7 +178,10 @@
               -1.0,
               1.0
             ],
-            "depth": 0.0,
+            "depth": [
+              -1.0,
+              0.4
+            ],
             "offset": 0.0
           }
         },
@@ -90,15 +189,15 @@
           "biome": "avatarbending:spirit_plains",
           "parameters": {
             "temperature": [
-              -1.0,
+              -0.38,
               0.35
             ],
             "humidity": [
               -1.0,
-              1.0
+              0.2
             ],
             "continentalness": [
-              -1.0,
+              -0.5,
               0.5
             ],
             "erosion": [
@@ -109,7 +208,70 @@
               -1.0,
               1.0
             ],
-            "depth": 0.0,
+            "depth": [
+              -1.0,
+              0.4
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:glowcap_hollows",
+          "parameters": {
+            "temperature": [
+              -0.38,
+              0.35
+            ],
+            "humidity": [
+              0.2,
+              1.0
+            ],
+            "continentalness": [
+              -0.5,
+              0.5
+            ],
+            "erosion": [
+              -0.3,
+              0.25
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              -1.0,
+              0.4
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "avatarbending:ink_wash_vale",
+          "parameters": {
+            "temperature": [
+              -0.38,
+              0.35
+            ],
+            "humidity": [
+              -1.0,
+              -0.16
+            ],
+            "continentalness": [
+              -0.5,
+              0.5
+            ],
+            "erosion": [
+              0.25,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              -1.0,
+              0.4
+            ],
             "offset": 0.0
           }
         },
@@ -117,15 +279,15 @@
           "biome": "avatarbending:elder_grove",
           "parameters": {
             "temperature": [
-              -1.0,
+              -0.38,
               0.35
             ],
             "humidity": [
-              -1.0,
-              0.05
+              -0.16,
+              0.1
             ],
             "continentalness": [
-              -1.0,
+              -0.5,
               0.5
             ],
             "erosion": [
@@ -136,7 +298,10 @@
               -1.0,
               1.0
             ],
-            "depth": 0.0,
+            "depth": [
+              -1.0,
+              0.4
+            ],
             "offset": 0.0
           }
         },
@@ -144,15 +309,15 @@
           "biome": "avatarbending:petal_drifts",
           "parameters": {
             "temperature": [
-              -1.0,
+              -0.38,
               0.35
             ],
             "humidity": [
-              0.05,
+              0.1,
               1.0
             ],
             "continentalness": [
-              -1.0,
+              -0.5,
               0.5
             ],
             "erosion": [
@@ -163,7 +328,10 @@
               -1.0,
               1.0
             ],
-            "depth": 0.0,
+            "depth": [
+              -1.0,
+              0.4
+            ],
             "offset": 0.0
           }
         }

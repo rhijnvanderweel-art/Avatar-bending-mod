@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "avatarbending:block/spore_moss_top",
+    "side": "avatarbending:block/spore_moss_side",
+    "bottom": "avatarbending:block/spirit_loam"
+  }
+}

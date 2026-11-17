@@ -33,6 +33,7 @@ import com.avatarbending.block.MoonDialBlock;
 import com.avatarbending.block.MoonIceBlock;
 import com.avatarbending.block.OasisSealBlock;
 import com.avatarbending.block.OasisSealBlockEntity;
+import com.avatarbending.block.PrismCrystalBlock;
 import com.avatarbending.block.SanctuaryDoorBlock;
 import com.avatarbending.block.SanctuaryDoorBlockEntity;
 import com.avatarbending.block.MoonLotusBlock;
@@ -227,6 +228,38 @@ public final class ModBlocks {
 			plant().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.GRASS).lightLevel(s -> 11));
 	public static final Block MOON_LOTUS = register("moon_lotus", MoonLotusBlock::new,
 			wild(0f, 0f).noOcclusion().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.LILY_PAD).lightLevel(s -> 9));
+
+	// decision 130: the spirit wilds' five new lands. The Still Mirror:
+	public static final Block PEARL_SAND = register("pearl_sand", Block::new, wild(0.5f, 0.5f).mapColor(MapColor.QUARTZ).sound(SoundType.SAND));
+	public static final Block PEARL_STONE = register("pearl_stone", Block::new, rock(1.5f).mapColor(MapColor.QUARTZ).sound(SoundType.CALCITE));
+	// the Drifting Isles' undersides
+	public static final Block SKYSTONE = register("skystone", Block::new, rock(1.5f).mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.STONE));
+	// the Prism Garden
+	public static final Block PRISM_CRYSTAL = register("prism_crystal", PrismCrystalBlock::new,
+			wild(1.2f, 1.2f).mapColor(MapColor.COLOR_PINK).sound(SoundType.AMETHYST).noOcclusion().lightLevel(s -> 7)
+					.isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false)
+					.isViewBlocking((s, l, p, a) -> false));
+	public static final Block OPAL_GROUND = register("opal_ground", Block::new, wild(0.8f, 0.8f).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.CALCITE));
+	public static final Block PRISM_BLOOM = register("prism_bloom", SpiritPlantBlock::new,
+			plant().mapColor(MapColor.COLOR_PINK).sound(SoundType.SMALL_AMETHYST_BUD).lightLevel(s -> 7));
+	// the Glowcap Hollows
+	public static final Block GLOWCAP_STEM = register("glowcap_stem", RotatedPillarBlock::new,
+			wild(1.5f, 1.5f).mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).sound(SoundType.STEM).lightLevel(s -> 4));
+	public static final Block GLOWCAP_CAP = register("glowcap_cap", Block::new,
+			wild(0.4f, 0.4f).mapColor(MapColor.COLOR_CYAN).sound(SoundType.WART_BLOCK).lightLevel(s -> 13));
+	public static final Block GLOWCAP_GILLS = register("glowcap_gills", Block::new,
+			wild(0.4f, 0.4f).mapColor(MapColor.COLOR_PURPLE).sound(SoundType.WART_BLOCK).lightLevel(s -> 7));
+	public static final Block SPORE_MOSS = register("spore_moss", Block::new,
+			wild(0.6f, 0.6f).mapColor(MapColor.COLOR_BLUE).sound(SoundType.MOSS).lightLevel(s -> 3));
+	// the Ink-Wash Vale
+	public static final Block PAPER_TURF = register("paper_turf", Block::new, wild(0.6f, 0.6f).mapColor(MapColor.SNOW).sound(SoundType.GRASS));
+	public static final Block INK_STONE = register("ink_stone", Block::new, rock(1.5f).mapColor(MapColor.COLOR_BLACK).sound(SoundType.DEEPSLATE));
+	public static final Block INK_WOOD = register("ink_wood", RotatedPillarBlock::new, wild(2f, 2f).mapColor(MapColor.COLOR_BLACK).sound(SoundType.WOOD));
+	public static final Block INK_NEEDLES = register("ink_needles", Block::new,
+			wild(0.2f, 0.2f).mapColor(MapColor.COLOR_GRAY).sound(SoundType.AZALEA_LEAVES).noOcclusion()
+					.isValidSpawn((s, l, p, t) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, a) -> false));
+	public static final Block VERMILION_LILY = register("vermilion_lily", SpiritPlantBlock::new,
+			plant().mapColor(MapColor.COLOR_RED).sound(SoundType.GRASS).lightLevel(s -> 2));
 
 	// ------------------------------------------------------------------ the element entrances (decision 130)
 	/** The four seals: the 3 x 3 floor of an entrance's well, opened by a bender of their element looking up. */

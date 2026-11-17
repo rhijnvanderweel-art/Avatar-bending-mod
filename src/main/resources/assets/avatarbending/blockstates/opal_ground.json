@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/opal_ground"
+      },
+      {
+        "model": "avatarbending:block/opal_ground",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/opal_ground",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/opal_ground",
+        "y": 270
+      }
+    ]
+  }
+}

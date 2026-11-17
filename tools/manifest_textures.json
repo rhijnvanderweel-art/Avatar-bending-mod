@@ -250,6 +250,26 @@
   "description": "16x16 ghost grass, tall pale grass (cross plant) (spirit wilds, decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/glowcap_cap.png",
+  "category": "Blocks",
+  "description": "16x16 giant glowcap cap: teal-blue with spots of light (glows) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/glowcap_gills.png",
+  "category": "Blocks",
+  "description": "16x16 giant glowcap gills: dark violet, glowing spores (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/glowcap_stem_side.png",
+  "category": "Blocks",
+  "description": "16x16 giant glowcap stem, side: pale fibres with glowing threads (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/glowcap_stem_top.png",
+  "category": "Blocks",
+  "description": "16x16 giant glowcap stem, cut: rings round a glowing pith (spirit wilds, decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png",
   "category": "Blocks",
   "description": "16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element)"
@@ -278,6 +298,26 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/horn_stone_top.png",
   "category": "Blocks",
   "description": "16x16 horn stone, end: growth layers round a dark core (spirit wilds, decision 128)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/ink_needles.png",
+  "category": "Blocks",
+  "description": "16x16 ink needles: grey-black pine sprays (cut out) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/ink_stone.png",
+  "category": "Blocks",
+  "description": "16x16 ink stone: black rock in brush strokes (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/ink_wood_side.png",
+  "category": "Blocks",
+  "description": "16x16 ink wood, side: black bark in dry brush strokes (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/ink_wood_top.png",
+  "category": "Blocks",
+  "description": "16x16 ink wood, cut: brushed rings (spirit wilds, decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/koh_bark_side.png",
@@ -430,14 +470,69 @@
   "description": "16x16 moon seal: carved ice with a crescent moon (translucent)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/opal_ground.png",
+  "category": "Blocks",
+  "description": "16x16 opal ground, the Prism Garden's crazed lilac-white crust (spirit wilds, decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/pale_moss.png",
   "category": "Blocks",
   "description": "16x16 sickly pale moss of Koh's lair (spirit wilds, decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/paper_turf_side.png",
+  "category": "Blocks",
+  "description": "16x16 paper turf, side: ink stone under the paper's edge (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/paper_turf_top.png",
+  "category": "Blocks",
+  "description": "16x16 paper turf, top: cream rice-paper ground with dry ink marks (spirit wilds, decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/passage_stone.png",
   "category": "Blocks",
   "description": "16x16 passage stone: the dark unbreakable rock lining the entrances' shafts (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/pearl_sand.png",
+  "category": "Blocks",
+  "description": "16x16 pearl sand, the Still Mirror's pale opalescent floor (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/pearl_stone.png",
+  "category": "Blocks",
+  "description": "16x16 pearl stone, white with nacre veins (the Still Mirror's arches) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/prism_bloom.png",
+  "category": "Blocks",
+  "description": "16x16 prism bloom, a crystal flower of five hues (cross plant) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/prism_crystal_0.png",
+  "category": "Blocks",
+  "description": "16x16 prism crystal, rose (see-through, glowing) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/prism_crystal_1.png",
+  "category": "Blocks",
+  "description": "16x16 prism crystal, amber (see-through, glowing) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/prism_crystal_2.png",
+  "category": "Blocks",
+  "description": "16x16 prism crystal, mint (see-through, glowing) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/prism_crystal_3.png",
+  "category": "Blocks",
+  "description": "16x16 prism crystal, azure (see-through, glowing) (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/prism_crystal_4.png",
+  "category": "Blocks",
+  "description": "16x16 prism crystal, violet (see-through, glowing) (spirit wilds, decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png",
@@ -463,6 +558,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png",
   "category": "Blocks",
   "description": "16x16 sanctuary floor tiles with carved wind swirls"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/skystone.png",
+  "category": "Blocks",
+  "description": "16x16 skystone, the Drifting Isles' pale blue undersides with veins of light (spirit wilds, decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/soul_ash.png",
@@ -575,6 +675,16 @@
   "description": "16x256 spirit oasis water, 16 animated frames (translucent)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spore_moss_side.png",
+  "category": "Blocks",
+  "description": "16x16 spore moss, side: soil under a lip of moss (spirit wilds, decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/spore_moss_top.png",
+  "category": "Blocks",
+  "description": "16x16 spore moss, top: indigo moss with glowing spores (spirit wilds, decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png",
   "category": "Blocks",
   "description": "16x16 statue pedestal front with its bronze plaque"
@@ -588,6 +698,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/block/sun_lens.png",
   "category": "Blocks",
   "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/vermilion_lily.png",
+  "category": "Blocks",
+  "description": "16x16 vermilion lily, the Ink-Wash Vale's one red flower (cross plant) (spirit wilds, decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/block/water_crystal.png",

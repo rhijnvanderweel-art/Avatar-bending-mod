@@ -29,6 +29,7 @@ import sanctuary_textures  # noqa: E402
 import oasis_textures  # noqa: E402
 import spirit_wilds_textures  # noqa: E402
 import entrance_textures  # noqa: E402
+import wilds_dream_textures  # noqa: E402
 import koizilla_water_textures  # noqa: E402
 import koh_textures  # noqa: E402
 import vfx_textures  # noqa: E402
@@ -1257,6 +1258,7 @@ def main() -> None:
     oasis_textures.generate(TEX, register)
     spirit_wilds_textures.generate(TEX, register)
     entrance_textures.generate(TEX, register)
+    wilds_dream_textures.generate(TEX, register)
     koizilla_water_textures.generate(TEX, register)
     koh_textures.generate(TEX, register)
     vfx_textures.generate(TEX, register)

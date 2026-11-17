@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "avatarbending:block/skystone"
+      },
+      {
+        "model": "avatarbending:block/skystone",
+        "y": 90
+      },
+      {
+        "model": "avatarbending:block/skystone",
+        "y": 180
+      },
+      {
+        "model": "avatarbending:block/skystone",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "hue=0": {
+      "model": "avatarbending:block/prism_crystal_0"
+    },
+    "hue=1": {
+      "model": "avatarbending:block/prism_crystal_1"
+    },
+    "hue=2": {
+      "model": "avatarbending:block/prism_crystal_2"
+    },
+    "hue=3": {
+      "model": "avatarbending:block/prism_crystal_3"
+    },
+    "hue=4": {
+      "model": "avatarbending:block/prism_crystal_4"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "avatarbending:block/glowcap_stem_top",
+    "side": "avatarbending:block/glowcap_stem_side"
+  }
+}

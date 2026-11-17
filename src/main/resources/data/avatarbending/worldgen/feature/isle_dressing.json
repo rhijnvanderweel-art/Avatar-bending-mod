@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "isle",
+  "main": "avatarbending:elder_vine",
+  "accent": "minecraft:air",
+  "extra": "minecraft:air",
+  "detail": "minecraft:air",
+  "min_size": 0,
+  "max_size": 0
+}

@@ -407,9 +407,24 @@ public class PartPiece extends TemplateStructurePiece {
 	}
 
 	/**
+	 * Decision 130: whether the mound's own block tops a column whose skin weighs {@code w} (0 at the template's edge, 1
+	 * where the blend ends). Not one sharp line (round 21 changed from sand to turf where w passed 0.45, and the owner saw
+	 * the library's sand end in a hard edge): over the whole blend the fill thins out into the land in patches (smooth
+	 * noise six blocks across) with a grain of single blocks (a hash) at their rims.
+	 */
+	private static boolean fillWins(int x, int z, float w) {
+		double p = Math.clamp((w - 0.08) / 0.84, 0.0, 1.0);
+		p = p * p * (3 - 2 * p);
+		double n = 0.7 * com.avatarbending.util.ValueNoise.noise(0x5A4D1E5L, x / 6.0, z / 6.0)
+				+ 0.3 * com.avatarbending.util.ValueNoise.hash(0x5A4D1E6L, x, z);
+		return n < p;
+	}
+
+	/**
 	 * Each skin column becomes ground up to a height between the skin's (deep inside the template) and the natural
 	 * ground's (at the template's edge), smoothly over {@code blend} blocks: filled with the fill block, or natural ground
-	 * cut away; the top is the fill block where the mound has the upper hand, the natural surface block towards the edge.
+	 * cut away; the top is the fill block where the mound has the upper hand, the natural surface block towards the edge,
+	 * mixed in patches between ({@link #fillWins}).
 	 */
 	private void shapeMound(WorldGenLevel level, Mound m) {
 		Skin skin = skin();
@@ -435,7 +450,7 @@ public class PartPiece extends TemplateStructurePiece {
 					if (here.is(fill.getBlock()) || isNaturalGround(here)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
 				}
 				for (int y = nat + 1; y < target; y++) level.setBlock(pos.set(x, y, z), fill, 2);
-				level.setBlock(pos.set(x, target, z), w > 0.45f ? fill : natural, 2);
+				level.setBlock(pos.set(x, target, z), fillWins(x, z, w) ? fill : natural, 2);
 				// a plant left standing on cut ground or buried by the fill would float or show through: clear it
 				pos.set(x, target + 1, z);
 				BlockState above = level.getBlockState(pos);

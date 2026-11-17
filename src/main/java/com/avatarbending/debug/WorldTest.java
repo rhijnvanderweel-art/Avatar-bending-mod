@@ -474,11 +474,13 @@ final class WorldTest {
 		}
 		java.util.Map<String, Integer> biomes = new java.util.TreeMap<>();
 		net.minecraft.core.BlockPos plains = null, fog = null, marsh = null;
+		String[][] grid = new String[24][24];
 		for (int gx = 0; gx < 24; gx++) {
 			for (int gz = 0; gz < 24; gz++) {
 				// the level's own biome lookup: from the generator where no chunk is loaded (nothing is loaded for it)
 				net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(gx * 160, -330, gz * 160);
 				String name = wilds.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("?");
+				grid[gx][gz] = name;
 				biomes.merge(name, 1, Integer::sum);
 				if (plains == null && name.equals("spirit_plains")) plains = at;
 				if (fog == null && name.equals("fog_of_lost_souls")) fog = at;
@@ -486,6 +488,7 @@ final class WorldTest {
 			}
 		}
 		spawners(wilds, problems, plains, fog);
+		newLands(wilds, grid, problems);
 		// decision 129: the wilds' pools and rivers are water (vanilla makes every fluid below y -54 lava; the generator's
 		// mixin keeps the wilds' water)
 		if (marsh != null) {
@@ -512,15 +515,79 @@ final class WorldTest {
 		wilds.getChunk(0, 0);
 		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8);
 		String top = blockName(wilds, new net.minecraft.core.BlockPos(8, ground - 1, 8));
+		// decision 130: over the Drifting Isles the first thing from above may be a floating island
+		boolean isles = wilds.getBiome(new net.minecraft.core.BlockPos(8, -330, 8)).unwrapKey()
+				.map(k -> k.identifier().getPath().equals("drifting_isles")).orElse(false);
 		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 3840 blocks: {}", ground, top, biomes);
 		// 26.3 builds block state caches only for vanilla's blocks; ModBlocks.init builds them for the mod's own
 		if (!ModBlocks.WILD_STONE.defaultBlockState().isSolid() || !ModBlocks.SPIRIT_OASIS_STONE.defaultBlockState().isSolid()) {
 			problems.add("the mod's blocks are not solid: their block state caches were never built");
 		}
-		if (ground < -372 || ground > -290) {
+		if (ground < -372 || ground > (isles ? -250 : -290)) {
 			problems.add("spirit wilds: the ground at 8, 8 is at y " + ground + " (" + top + "), not near -330; " + wildsReport(wilds) + "; biomes " + biomes);
 		}
 		if (biomes.size() < 2) problems.add("spirit wilds: only " + biomes + " found");
+	}
+
+	/**
+	 * Decision 130: the five new lands are all there (in the biome sample over 3840 blocks), and each, generated round
+	 * the sample deepest inside it, has its own ground (pearl sand, skystone islands, opal ground, spore moss, paper
+	 * turf) and its own growths (lotuses, the islands' vines, crystal spires, giant glowcaps, ink pines); the counts are
+	 * logged, a missing ground block is a problem.
+	 */
+	private static void newLands(ServerLevel wilds, String[][] grid, List<String> problems) {
+		record Land(String biome, net.minecraft.world.level.block.Block ground, net.minecraft.world.level.block.Block growth) {
+		}
+		List<Land> lands = List.of(new Land("still_mirror", ModBlocks.PEARL_SAND, ModBlocks.MOON_LOTUS),
+				new Land("drifting_isles", ModBlocks.SKYSTONE, ModBlocks.ELDER_VINE),
+				new Land("prism_garden", ModBlocks.OPAL_GROUND, ModBlocks.PRISM_CRYSTAL),
+				new Land("glowcap_hollows", ModBlocks.SPORE_MOSS, ModBlocks.GLOWCAP_CAP),
+				new Land("ink_wash_vale", ModBlocks.PAPER_TURF, ModBlocks.INK_WOOD));
+		int n = grid.length;
+		for (Land land : lands) {
+			int best = -1, bx = 0, bz = 0;
+			for (int gx = 0; gx < n; gx++) {
+				for (int gz = 0; gz < n; gz++) {
+					if (!land.biome().equals(grid[gx][gz])) continue;
+					int same = 0;
+					for (int dx = -1; dx <= 1; dx++) {
+						for (int dz = -1; dz <= 1; dz++) {
+							int x = gx + dx, z = gz + dz;
+							if (x >= 0 && z >= 0 && x < n && z < n && land.biome().equals(grid[x][z])) same++;
+						}
+					}
+					if (same > best) {
+						best = same;
+						bx = gx;
+						bz = gz;
+					}
+				}
+			}
+			if (best < 0) {
+				problems.add("spirit wilds: no " + land.biome() + " in 3840 blocks (decision 130's new land is missing from the layout)");
+				continue;
+			}
+			int cx = (bx * 160) >> 4, cz = (bz * 160) >> 4;
+			int ground = 0, growth = 0;
+			net.minecraft.core.BlockPos.MutableBlockPos m = new net.minecraft.core.BlockPos.MutableBlockPos();
+			for (int i = -1; i <= 1; i++) {
+				for (int j = -1; j <= 1; j++) {
+					wilds.getChunk(cx + i, cz + j);
+					for (int x = 0; x < 16; x++) {
+						for (int z = 0; z < 16; z++) {
+							for (int y = -366; y <= -240; y++) {
+								BlockState st = wilds.getBlockState(m.set(((cx + i) << 4) + x, y, ((cz + j) << 4) + z));
+								if (st.is(land.ground())) ground++;
+								else if (st.is(land.growth())) growth++;
+							}
+						}
+					}
+				}
+			}
+			AvatarBending.LOGGER.info("World test: {} round {}, {}: {} blocks of {}, {} of {}", land.biome(), bx * 160, bz * 160, ground,
+					land.ground(), growth, land.growth());
+			if (ground == 0) problems.add("spirit wilds: the " + land.biome() + " round " + bx * 160 + ", " + bz * 160 + " has no " + land.ground());
+		}
 	}
 
 	/**
