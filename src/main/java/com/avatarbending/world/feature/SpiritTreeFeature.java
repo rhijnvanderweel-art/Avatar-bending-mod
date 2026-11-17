@@ -295,7 +295,8 @@ public record SpiritTreeFeature(String style, BlockState log, BlockState leaves,
 			g.disc(ox, y, oz, stem * (1.15 - 0.25 * t) + (y < 1 ? 0.6 : 0));
 			top = new Vec3(ox, y, oz);
 		}
-		cap(g, top.add(0, 1, 0), 3.8 + h * 0.3 + r.nextDouble() * 1.5);
+		// decision 130: caps wide enough to shade the hollows under them, not to roof the land over (the first ones did)
+		cap(g, top.add(0, 1, 0), 2.8 + h * 0.22 + r.nextDouble() * 1.2);
 		// a smaller cap or two sprouting from the stem
 		int babies = r.nextInt(3);
 		for (int k = 0; k < babies; k++) {

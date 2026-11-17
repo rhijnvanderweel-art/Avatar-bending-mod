@@ -110,18 +110,18 @@ public class WaterWaveRenderer extends EntityRenderer<WaterWave, WaterWaveRender
 		collector.order(1).submitCustomGeometry(pose,
 				net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FLOW),
 				(pp, b) -> com.avatarbending.client.render.organic.Organic.sheet(pp, b, pts, s.width / 2f, 1f, -flow, a << 24 | 0xFFFFFF, 0.9f,
-						eye, s.lightCoords));
+						eye, com.avatarbending.client.render.organic.WaterShapes.lit(s.lightCoords)));
 		collector.order(2).submitCustomGeometry(pose,
 				net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FOAM),
 				(pp, b) -> com.avatarbending.client.render.organic.Organic.sheet(pp, b, pts, s.width / 3f, 1.5f, -flow * 2f,
-						(int) (a * 0.35f) << 24 | 0xFFFFFF, 0.4f, eye, s.lightCoords));
+						(int) (a * 0.35f) << 24 | 0xFFFFFF, 0.4f, eye, com.avatarbending.client.render.organic.WaterShapes.lit(s.lightCoords)));
 		net.minecraft.world.phys.Vec3[] crest = new net.minecraft.world.phys.Vec3[cols + 1];
 		float[] froth = new float[cols + 1];
 		for (int j = 0; j <= cols; j++) {
 			crest[j] = new net.minecraft.world.phys.Vec3(lip[j][0], lip[j][1], lip[j][2]);
 			froth[j] = 0.22f * (s.big ? 1.3f : 1f) * (0.8f + 0.2f * (float) Math.sin(t * 0.7f + j));
 		}
-		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, crest, froth, t * 2f, Math.min(255, a + 20), s.lightCoords,
+		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, crest, froth, t * 2f, Math.min(255, a + 20), com.avatarbending.client.render.organic.WaterShapes.lit(s.lightCoords),
 				true, eye, 0.6f);
 		pose.popPose();
 		super.submit(s, pose, collector, camera);

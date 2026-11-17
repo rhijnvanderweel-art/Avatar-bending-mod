@@ -16,14 +16,24 @@ public final class WaterShapes {
 	private WaterShapes() {
 	}
 
+	/**
+	 * The light bending water is drawn with: never darker than block light 7 (decision 130: under the night sky the
+	 * screenshots showed it nearly black; water held up by a bender catches what light there is).
+	 */
+	public static int lit(int light) {
+		int block = (light >> 4) & 0xF;
+		return block >= 7 ? light : (light & ~0xF0) | (7 << 4);
+	}
+
 	/** A tube of water along {@code pts} with {@code radii}; {@code flow} scrolls it (ticks), foam over it if {@code foam}. */
 	public static void tube(SubmitNodeCollector c, PoseStack pose, Vec3[] pts, float[] radii, float flow, int alpha, int light, boolean foam) {
 		tube(c, pose, pts, radii, flow, alpha, light, foam, Vec3.ZERO, 0.9f);
 	}
 
 	/** The same, the eye at {@code eye} in the pose's coordinates (for the rim), {@code rim} how bright the rim gets. */
-	public static void tube(SubmitNodeCollector c, PoseStack pose, Vec3[] pts, float[] radii, float flow, int alpha, int light, boolean foam,
+	public static void tube(SubmitNodeCollector c, PoseStack pose, Vec3[] pts, float[] radii, float flow, int alpha, int rawLight, boolean foam,
 			Vec3 eye, float rim) {
+		int light = lit(rawLight);
 		Vec3[] p = pts.clone();
 		float[] r = radii.clone();
 		int a = Math.max(0, Math.min(255, alpha));
@@ -45,7 +55,8 @@ public final class WaterShapes {
 
 	/** The same, the eye at {@code eye} in the pose's coordinates. */
 	public static void blob(SubmitNodeCollector c, PoseStack pose, Vec3 at, float radius, float wobble, float time, int seed, int alpha,
-			int light, boolean foam, Vec3 eye) {
+			int rawLight, boolean foam, Vec3 eye) {
+		int light = lit(rawLight);
 		float x = (float) at.x, y = (float) at.y, z = (float) at.z;
 		int a = Math.max(0, Math.min(255, alpha));
 		c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(Organic.FLOW), (pp, b) ->
@@ -58,7 +69,8 @@ public final class WaterShapes {
 	}
 
 	/** A churning ball of white foam (a jet's head, a splash's heart): foam only, brighter. */
-	public static void foamBall(SubmitNodeCollector c, PoseStack pose, Vec3 at, float radius, float time, int seed, int alpha, int light) {
+	public static void foamBall(SubmitNodeCollector c, PoseStack pose, Vec3 at, float radius, float time, int seed, int alpha, int rawLight) {
+		int light = lit(rawLight);
 		float x = (float) at.x, y = (float) at.y, z = (float) at.z;
 		int a = Math.max(0, Math.min(255, alpha));
 		c.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucent(Organic.FOAM), (pp, b) ->
@@ -66,7 +78,8 @@ public final class WaterShapes {
 	}
 
 	/** A crystal of ice (already placed and turned by the pose) in see-through ice, its edges catching light. */
-	public static void crystal(SubmitNodeCollector c, PoseStack pose, float len, float radius, int alpha, int light) {
+	public static void crystal(SubmitNodeCollector c, PoseStack pose, float len, float radius, int alpha, int rawLight) {
+		int light = lit(rawLight);
 		int a = Math.max(0, Math.min(255, alpha));
 		c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(Organic.CRYSTAL), (pp, b) ->
 				Organic.crystal(pp, b, len, radius, 6, a << 24 | 0xFFFFFF, light));

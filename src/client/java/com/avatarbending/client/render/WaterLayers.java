@@ -25,7 +25,8 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 	}
 
 	@Override
-	public void submit(PoseStack pose, SubmitNodeCollector collector, int light, S state, float yRot, float xRot) {
+	public void submit(PoseStack pose, SubmitNodeCollector collector, int rawLight, S state, float yRot, float xRot) {
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(rawLight);
 		PublicBenderState pub = state.getData(DaggerLayer.PUBLIC);
 		if (pub == null) return;
 		int whip = pub.visual("water.water_whip");
@@ -69,7 +70,8 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 	}
 
 	/** First person (full moon): a shorter tentacle on the visible arm. */
-	public static void firstPersonTentacles(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, float age, int light) {
+	public static void firstPersonTentacles(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, float age, int rawLight) {
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(rawLight);
 		pose.pushPose();
 		arm.translateAndRotate(pose);
 		pose.translate((right ? -1f : 1f) / 16f, 10f / 16f, 0f);
@@ -78,7 +80,8 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 	}
 
 	/** First person: the water on the visible arm. */
-	public static void firstPersonSleeve(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, float age, int light) {
+	public static void firstPersonSleeve(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, float age, int rawLight) {
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(rawLight);
 		pose.pushPose();
 		arm.translateAndRotate(pose);
 		pose.translate((right ? -1f : 1f) / 16f, 5f / 16f, 0f);

@@ -51,8 +51,9 @@ MARSH_RAMP = (-0.22, -0.33)  # the realm noise over which the marsh sinks (the b
 FOG_SINK = 0.25         # the Fog of Lost Souls' shallow basin
 DUNES = 0.3             # dune ridges on the hot lands
 # decision 130: the five new lands
-MIRROR_SINK = 0.69      # the Still Mirror sinks to one block under the water line ...
-MIRROR_FLAT = 0.95      # ... with its hills all but gone (the small detail is left: sandbars and islets)
+MIRROR_SINK = 0.72      # the Still Mirror sinks to one block and a half under the water line ...
+MIRROR_FLAT = 0.95      # ... with its hills all but gone ...
+MIRROR_CALM = 0.045     # ... and half its small detail (a sandbar now and then; the first screenshots showed half of it dry)
 ISLES_SINK = 0.9        # the lake under the Drifting Isles
 GLOW_SINK = 0.2         # the Glowcap Hollows lie a little low ...
 GLOW_ROUGH = 0.15       # ... and lumpy
@@ -202,7 +203,7 @@ def final_density() -> dict:
         gradient(-394, 4.0, -266, -4.0),
         mul(mul(noise("hills"), HILLS), add(1.0, add(mul(marsh, -MARSH_FLAT), mul(mirror, -MIRROR_FLAT)))),
         mul(mul(noise("hills"), INK_HILLS), ink),
-        mul(noise("detail"), add(0.08, add(mul(marsh, MARSH_POOLS), mul(glow, GLOW_ROUGH)))),
+        mul(noise("detail"), add(0.08, add(add(mul(marsh, MARSH_POOLS), mul(glow, GLOW_ROUGH)), mul(mirror, -MIRROR_CALM)))),
         mul(clamp(add(VALLEY_WIDTH ** 2, mul(mul(valley, valley), -1.0)), 0.0, VALLEY_WIDTH ** 2), -VALLEY_DEPTH / VALLEY_WIDTH ** 2),
         mul(hot, mul(noise("dunes"), DUNES)),
         mul(marsh, -MARSH_SINK),

@@ -76,7 +76,7 @@ public class WaterSpoutRenderer extends EntityRenderer<WaterSpout, WaterSpoutRen
 	@Override
 	public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		float t = s.ageInTicks;
-		int light = s.lightCoords;
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(s.lightCoords);
 		float h = s.height;
 		float formed = s.fullHeight <= 0 ? 1f : Mth.clamp(h / s.fullHeight, 0f, 1f);
 		// decision 130: one smooth twisting column of water (round 21's stack of box rings), the water running up it

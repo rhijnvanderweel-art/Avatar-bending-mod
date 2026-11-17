@@ -92,6 +92,9 @@ public class AbilityShots implements FabricClientGameTest {
 						ElementService.assign(p, e);
 						ElementService.max(p);
 					});
+					// decision 130: water and earth by day (at night the first pictures were too dark to judge them, and the
+					// full moon turned every water move into its full-moon variant); fire and air at dusk for their glow
+					server.runCommand(e == Element.WATER || e == Element.EARTH ? "time set 6000" : "time set 13000");
 					context.waitTicks(5);
 					context.setScreen(() -> null);
 				}

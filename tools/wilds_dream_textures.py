@@ -181,15 +181,14 @@ def glowcap_stem_top() -> Image.Image:
 
 
 def glowcap_cap() -> Image.Image:
-    """The glowing cap: deep teal-blue skin in soft swells, round spots of white light scattered over it."""
+    """The glowing cap: deep teal-blue skin in soft swells, a few soft round spots of pale light on it (decision 130:
+    the first spots were white crosses six to a tile, and a canopy of caps read as glitter)."""
     v = 0.5 * noise(2510, 1.8) + 0.3 * emboss(noise(2511, 1.2)) * 2 + 0.2 * noise(2512, 0.6)
-    img = paint(levels(v, [4, 12, 26, 30, 20, 8]), CAP).copy()
-    for (x, y, r) in ((3, 3, 1.6), (11, 5, 1.2), (6, 11, 1.4), (13, 13, 1.0), (1, 9, 0.8), (9, 1, 0.7)):
-        for yy in range(-2, 3):
-            for xx in range(-2, 3):
-                d = math.hypot(xx, yy)
-                if d <= r:
-                    put(img, x + xx, y + yy, "#ffffff" if d < r * 0.5 else "#b8f4ff")
+    img = paint(levels(v, [8, 16, 28, 26, 16, 6]), CAP).copy()
+    for (x, y) in ((3, 4), (10, 10), (12, 2)):
+        # a round spot two pixels across: a pale heart in a soft cyan glow
+        for (dx, dy, c) in ((0, 0, "#dff9ff"), (1, 0, "#9fe4f4"), (0, 1, "#9fe4f4"), (1, 1, "#7cd2ea")):
+            put(img, x + dx, y + dy, c)
     return img
 
 

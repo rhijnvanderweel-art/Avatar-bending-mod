@@ -139,7 +139,7 @@ def ground(n, c, x, z):
     w2 = g.VALLEY_WIDTH ** 2
     hills = n["hills"](x, z)
     d = (hills * g.HILLS * (1 - g.MARSH_FLAT * marsh - g.MIRROR_FLAT * mirror) + hills * g.INK_HILLS * ink
-         + n["detail"](x, z) * (0.08 + g.MARSH_POOLS * marsh + g.GLOW_ROUGH * glow)
+         + n["detail"](x, z) * (0.08 + g.MARSH_POOLS * marsh + g.GLOW_ROUGH * glow - g.MIRROR_CALM * mirror)
          + clamp(w2 - v * v, 0, w2) * -g.VALLEY_DEPTH / w2 + hot * n["dunes"](x, z) * g.DUNES - marsh * g.MARSH_SINK - fog * g.FOG_SINK
          - mirror * g.MIRROR_SINK - isles * g.ISLES_SINK - glow * g.GLOW_SINK)
     return -330 + d * 16

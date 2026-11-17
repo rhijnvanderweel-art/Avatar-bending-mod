@@ -144,7 +144,7 @@ public final class WaterVisualsRenderer {
 		double viewYaw = Math.toRadians(e.getViewYRot(pt));
 		Vec3 up = new Vec3(-Math.cos(viewYaw), 0, -Math.sin(viewYaw)).cross(dir);
 		Vec3 hands = self ? eye.add(dir.scale(1.0)).add(up.scale(-0.5)) : eye.add(dir.scale(0.7)).add(0, -0.3, 0);
-		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(e.level(), e.position()));
 		if (k < 200) {
 			// decision 130: a heaving ball of water between the hands, streams of water spiralling up into it
 			float charge = Math.max(0, k - 1) / 100f;
@@ -216,7 +216,7 @@ public final class WaterVisualsRenderer {
 		Vec3 eye = e.getEyePosition(pt);
 		Vec3 center = eye.add(e.getViewVector(pt).scale(cfg.d("distance"))).add(0, -0.3, 0).subtract(cam);
 		float t = e.tickCount + pt;
-		int light = EarthVisualsRenderer.lightAt(e.level(), center.add(cam));
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(e.level(), center.add(cam)));
 		int alpha = Math.max(40, (self ? 120 : 210) - wear * 30);
 		float ragged = Math.min(0.35f, wear * 0.12f);
 		// decision 130: a lens of water bulging towards the threat, rings rippling out over it, a rolling rim of foam
@@ -256,7 +256,7 @@ public final class WaterVisualsRenderer {
 		Vec3 at = lerpPos(e, pt);
 		float size = big ? 1.9f : 1f;
 		EntityRenderState st = state(spin);
-		int light = EarthVisualsRenderer.lightAt(e.level(), at.add(0, 1, 0));
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(e.level(), at.add(0, 1, 0)));
 		for (int i = 0; i < n; i++) {
 			Vec3 p = FrostBarrage.orbit(e, i, n, time, big, yaw).subtract(e.position()).add(at);
 			if (self && p.distanceToSqr(e.getEyePosition(pt)) < 0.4) continue; // keep the view clear
@@ -278,7 +278,7 @@ public final class WaterVisualsRenderer {
 	private static void gather(PoseStack pose, SubmitNodeCollector c, LivingEntity e, boolean full, Vec3 cam, float pt) {
 		float t = e.tickCount + pt;
 		Vec3 feet = lerpPos(e, pt);
-		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(e.level(), e.position()));
 		// decision 130: ribbons of water spiralling up round the legs, faster and higher once the wave is full
 		int bands = full ? 3 : 2;
 		for (int k = 0; k < bands; k++) {
@@ -345,7 +345,7 @@ public final class WaterVisualsRenderer {
 		}
 		Vec3 center = box.getCenter().subtract(cam);
 		float t = e.tickCount + pt;
-		int light = EarthVisualsRenderer.lightAt(e.level(), box.getCenter());
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(e.level(), box.getCenter()));
 		float pad = group >= 2 ? 1.25f : 1.18f;
 		float sx = (float) box.getXsize() * pad + 0.15f, sy = (float) box.getYsize() * pad + 0.1f, sz = (float) box.getZsize() * pad + 0.15f;
 		// decision 118: hacked ice modelled in Blender, grown out of the ground; tall for people, a block for the rest
@@ -412,7 +412,7 @@ public final class WaterVisualsRenderer {
 				case FROST -> frostLine(pose, c, st, t, f, cam, level);
 				case TARGET -> {
 					// decision 130: a ring of ice crystals growing up out of the ground where the ice will fall
-					int light = EarthVisualsRenderer.lightAt(level, t.pos);
+					int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(level, t.pos));
 					float grow = Math.min(1f, f * 5f);
 					int n = Math.max(8, (int) (t.size * 5));
 					for (int j = 0; j < n; j++) {
@@ -462,7 +462,7 @@ public final class WaterVisualsRenderer {
 			float w = i / (float) n;
 			radii[i] = 0.05f + 0.09f * Mth.sin(w * (float) Math.PI) + (i == n ? 0.03f : 0f);
 		}
-		int light = EarthVisualsRenderer.lightAt(level, t.pos);
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(level, t.pos));
 		WaterShapes.tube(c, pose, pts, radii, st.ageInTicks * 3f, 0xE0, light, true);
 		WaterShapes.blob(c, pose, pts[n], 0.11f, 0.3f, st.ageInTicks, (int) t.start, 0xE0, light, false);
 	}
@@ -500,7 +500,7 @@ public final class WaterVisualsRenderer {
 			pts[i] = t.pos.add(dir.scale(reach * u)).add(side.scale(wave * (left ? -1 : 1))).add(up.scale(Math.sin(u * Math.PI) * 0.25)).subtract(cam);
 			radii[i] = (moon ? 0.2f : 0.15f) * (1f - 0.7f * u) + 0.02f;
 		}
-		int light = EarthVisualsRenderer.lightAt(level, t.pos);
+		int light = com.avatarbending.client.render.organic.WaterShapes.lit(EarthVisualsRenderer.lightAt(level, t.pos));
 		WaterShapes.tube(c, pose, pts, radii, age * 4f, 0xE8, light, true);
 		WaterShapes.blob(c, pose, pts[n], moon ? 0.14f : 0.1f, 0.35f, age * 2f, (int) t.start, 0xE8, light, false);
 		float crack = 1f - Math.abs(age - delay) / 2f;

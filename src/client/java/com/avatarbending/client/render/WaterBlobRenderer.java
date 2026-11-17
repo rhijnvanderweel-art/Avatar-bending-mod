@@ -51,14 +51,14 @@ public class WaterBlobRenderer extends EntityRenderer<WaterBlob, WaterBlobRender
 		float t = s.ageInTicks;
 		// decision 130: one heaving ball of water with foam over it; frost creeping over it while it hangs
 		net.minecraft.world.phys.Vec3 middle = new net.minecraft.world.phys.Vec3(0, s.size * 0.5, 0);
-		com.avatarbending.client.render.organic.WaterShapes.blob(collector, pose, middle, s.size * 0.5f, 0.28f, t, s.seed, 0xE0, s.lightCoords,
+		com.avatarbending.client.render.organic.WaterShapes.blob(collector, pose, middle, s.size * 0.5f, 0.28f, t, s.seed, 0xE0, com.avatarbending.client.render.organic.WaterShapes.lit(s.lightCoords),
 				true, s.eye);
 		if (s.stage == WaterBlob.HANGING) {
 			float r = s.size * 0.53f;
 			collector.order(2).submitCustomGeometry(pose,
 					net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.CRYSTAL),
 					(pp, b) -> com.avatarbending.client.render.organic.Organic.blob(pp, b, 0f, s.size * 0.5f, 0f, r, 0.12f, t * 0.3f, s.seed, 9, 14,
-							2f, 0f, 0x80FFFFFF, 0.6f, s.eye, s.lightCoords));
+							2f, 0f, 0x80FFFFFF, 0.6f, s.eye, com.avatarbending.client.render.organic.WaterShapes.lit(s.lightCoords)));
 		}
 		super.submit(s, pose, collector, camera);
 	}

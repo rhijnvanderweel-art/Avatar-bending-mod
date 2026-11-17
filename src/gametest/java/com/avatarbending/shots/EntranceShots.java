@@ -53,14 +53,20 @@ public class EntranceShots implements FabricClientGameTest {
 				mc.options.renderDistance().set(8);
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 			});
-			int n = entrance(context, world, server, Element.WATER, 96, 0);
-			entrance(context, world, server, Element.FIRE, -96, n);
+			int n = 0;
+			for (Element element : new Element[] {Element.WATER, Element.FIRE}) {
+				// one entrance failing (a timeout, a spot not found) must not stop the shots after it
+				try {
+					n = entrance(context, server, element, element == Element.WATER ? 96 : -96, n);
+				} catch (Throwable t) {
+					AvatarBending.LOGGER.warn("Shots: the {} entrance's pictures failed: {}", element, t.toString());
+				}
+			}
 		}
 	}
 
 	/** One entrance placed on land {@code away} blocks from the player, photographed; returns the next picture number. */
-	private static int entrance(ClientGameTestContext context, TestSingleplayerContext world, TestServerContext server, Element element,
-			int away, int n) {
+	private static int entrance(ClientGameTestContext context, TestServerContext server, Element element, int away, int n) {
 		String name = element.name().toLowerCase(java.util.Locale.ROOT);
 		BlockPos seal = server.computeOnServer(srv -> {
 			ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
@@ -84,9 +90,9 @@ public class EntranceShots implements FabricClientGameTest {
 		Vec3 middle = Vec3.atCenterOf(seal);
 		// outside, looking at the temple
 		view(server, seal, new Vec3(10.5, 6, 10.5), middle.add(0, 2, 0));
-		context.waitTicks(20);
-		world.getConnection().waitForChunksRender();
-		context.waitTicks(60);
+		// a few hundred blocks from where the world began: give the chunks time to arrive and be drawn (waiting for every
+		// chunk to render timed out under software rendering in the first run)
+		context.waitTicks(200);
 		shot(context, String.format("e%02d-%s-outside", n++, name));
 		// on the seal, looking straight up at the glyph
 		view(server, seal, new Vec3(0.5, 1, 0.5), middle.add(0, 8, 0.01));

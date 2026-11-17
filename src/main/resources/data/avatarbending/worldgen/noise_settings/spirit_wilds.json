@@ -557,40 +557,103 @@
                             "right": {
                               "type": "minecraft:add",
                               "left": {
-                                "type": "minecraft:mul",
+                                "type": "minecraft:add",
                                 "left": {
                                   "type": "minecraft:mul",
                                   "left": {
-                                    "type": "minecraft:clamp",
-                                    "input": {
-                                      "type": "minecraft:mul",
-                                      "left": {
-                                        "type": "minecraft:add",
-                                        "left": {
-                                          "type": "minecraft:cache",
-                                          "input": {
-                                            "type": "minecraft:noise",
-                                            "noise": "avatarbending:spirit_wilds_realm",
-                                            "xz_scale": 1.0,
-                                            "y_scale": 0.0
-                                          }
-                                        },
-                                        "right": 0.22
-                                      },
-                                      "right": -9.09090909090909
-                                    },
-                                    "min": 0.0,
-                                    "max": 1.0
-                                  },
-                                  "right": {
                                     "type": "minecraft:mul",
                                     "left": {
+                                      "type": "minecraft:clamp",
+                                      "input": {
+                                        "type": "minecraft:mul",
+                                        "left": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:cache",
+                                            "input": {
+                                              "type": "minecraft:noise",
+                                              "noise": "avatarbending:spirit_wilds_realm",
+                                              "xz_scale": 1.0,
+                                              "y_scale": 0.0
+                                            }
+                                          },
+                                          "right": 0.22
+                                        },
+                                        "right": -9.09090909090909
+                                      },
+                                      "min": 0.0,
+                                      "max": 1.0
+                                    },
+                                    "right": {
                                       "type": "minecraft:mul",
                                       "left": {
                                         "type": "minecraft:mul",
                                         "left": {
                                           "type": "minecraft:mul",
                                           "left": {
+                                            "type": "minecraft:mul",
+                                            "left": {
+                                              "type": "minecraft:add",
+                                              "left": 1.0,
+                                              "right": {
+                                                "type": "minecraft:mul",
+                                                "left": {
+                                                  "type": "minecraft:clamp",
+                                                  "input": {
+                                                    "type": "minecraft:mul",
+                                                    "left": {
+                                                      "type": "minecraft:add",
+                                                      "left": {
+                                                        "type": "minecraft:cache",
+                                                        "input": {
+                                                          "type": "minecraft:noise",
+                                                          "noise": "avatarbending:spirit_wilds_climate",
+                                                          "xz_scale": 1.0,
+                                                          "y_scale": 0.0
+                                                        }
+                                                      },
+                                                      "right": -0.3
+                                                    },
+                                                    "right": 5.0
+                                                  },
+                                                  "min": 0.0,
+                                                  "max": 1.0
+                                                },
+                                                "right": -1.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "minecraft:add",
+                                              "left": 1.0,
+                                              "right": {
+                                                "type": "minecraft:mul",
+                                                "left": {
+                                                  "type": "minecraft:clamp",
+                                                  "input": {
+                                                    "type": "minecraft:mul",
+                                                    "left": {
+                                                      "type": "minecraft:add",
+                                                      "left": {
+                                                        "type": "minecraft:cache",
+                                                        "input": {
+                                                          "type": "minecraft:noise",
+                                                          "noise": "avatarbending:spirit_wilds_fog",
+                                                          "xz_scale": 1.0,
+                                                          "y_scale": 0.0
+                                                        }
+                                                      },
+                                                      "right": -0.42
+                                                    },
+                                                    "right": 7.9999999999999964
+                                                  },
+                                                  "min": 0.0,
+                                                  "max": 1.0
+                                                },
+                                                "right": -1.0
+                                              }
+                                            }
+                                          },
+                                          "right": {
                                             "type": "minecraft:add",
                                             "left": 1.0,
                                             "right": {
@@ -610,39 +673,9 @@
                                                         "y_scale": 0.0
                                                       }
                                                     },
-                                                    "right": -0.3
+                                                    "right": 0.33
                                                   },
-                                                  "right": 5.0
-                                                },
-                                                "min": 0.0,
-                                                "max": 1.0
-                                              },
-                                              "right": -1.0
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "minecraft:add",
-                                            "left": 1.0,
-                                            "right": {
-                                              "type": "minecraft:mul",
-                                              "left": {
-                                                "type": "minecraft:clamp",
-                                                "input": {
-                                                  "type": "minecraft:mul",
-                                                  "left": {
-                                                    "type": "minecraft:add",
-                                                    "left": {
-                                                      "type": "minecraft:cache",
-                                                      "input": {
-                                                        "type": "minecraft:noise",
-                                                        "noise": "avatarbending:spirit_wilds_fog",
-                                                        "xz_scale": 1.0,
-                                                        "y_scale": 0.0
-                                                      }
-                                                    },
-                                                    "right": -0.42
-                                                  },
-                                                  "right": 7.9999999999999964
+                                                  "right": -6.666666666666668
                                                 },
                                                 "min": 0.0,
                                                 "max": 1.0
@@ -666,14 +699,14 @@
                                                     "type": "minecraft:cache",
                                                     "input": {
                                                       "type": "minecraft:noise",
-                                                      "noise": "avatarbending:spirit_wilds_climate",
+                                                      "noise": "avatarbending:spirit_wilds_fog",
                                                       "xz_scale": 1.0,
                                                       "y_scale": 0.0
                                                     }
                                                   },
-                                                  "right": 0.33
+                                                  "right": 0.42
                                                 },
-                                                "right": -6.666666666666668
+                                                "right": -7.9999999999999964
                                               },
                                               "min": 0.0,
                                               "max": 1.0
@@ -697,14 +730,14 @@
                                                   "type": "minecraft:cache",
                                                   "input": {
                                                     "type": "minecraft:noise",
-                                                    "noise": "avatarbending:spirit_wilds_fog",
+                                                    "noise": "avatarbending:spirit_wilds_isles",
                                                     "xz_scale": 1.0,
                                                     "y_scale": 0.0
                                                   }
                                                 },
-                                                "right": 0.42
+                                                "right": -0.30000000000000004
                                               },
-                                              "right": -7.9999999999999964
+                                              "right": 6.666666666666668
                                             },
                                             "min": 0.0,
                                             "max": 1.0
@@ -712,11 +745,17 @@
                                           "right": -1.0
                                         }
                                       }
-                                    },
-                                    "right": {
-                                      "type": "minecraft:add",
-                                      "left": 1.0,
-                                      "right": {
+                                    }
+                                  },
+                                  "right": 0.2
+                                },
+                                "right": {
+                                  "type": "minecraft:mul",
+                                  "left": {
+                                    "type": "minecraft:mul",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": {
                                         "type": "minecraft:mul",
                                         "left": {
                                           "type": "minecraft:clamp",
@@ -728,84 +767,19 @@
                                                 "type": "minecraft:cache",
                                                 "input": {
                                                   "type": "minecraft:noise",
-                                                  "noise": "avatarbending:spirit_wilds_isles",
-                                                  "xz_scale": 1.0,
+                                                  "noise": "avatarbending:spirit_wilds_hills",
+                                                  "xz_scale": 0.5,
                                                   "y_scale": 0.0
                                                 }
                                               },
-                                              "right": -0.30000000000000004
+                                              "right": -0.15000000000000002
                                             },
-                                            "right": 6.666666666666668
+                                            "right": 7.692307692307692
                                           },
                                           "min": 0.0,
                                           "max": 1.0
                                         },
-                                        "right": -1.0
-                                      }
-                                    }
-                                  }
-                                },
-                                "right": 0.2
-                              },
-                              "right": {
-                                "type": "minecraft:mul",
-                                "left": {
-                                  "type": "minecraft:mul",
-                                  "left": {
-                                    "type": "minecraft:mul",
-                                    "left": {
-                                      "type": "minecraft:mul",
-                                      "left": {
-                                        "type": "minecraft:clamp",
-                                        "input": {
-                                          "type": "minecraft:mul",
-                                          "left": {
-                                            "type": "minecraft:add",
-                                            "left": {
-                                              "type": "minecraft:cache",
-                                              "input": {
-                                                "type": "minecraft:noise",
-                                                "noise": "avatarbending:spirit_wilds_hills",
-                                                "xz_scale": 0.5,
-                                                "y_scale": 0.0
-                                              }
-                                            },
-                                            "right": -0.15000000000000002
-                                          },
-                                          "right": 7.692307692307692
-                                        },
-                                        "min": 0.0,
-                                        "max": 1.0
-                                      },
-                                      "right": {
-                                        "type": "minecraft:clamp",
-                                        "input": {
-                                          "type": "minecraft:mul",
-                                          "left": {
-                                            "type": "minecraft:add",
-                                            "left": {
-                                              "type": "minecraft:cache",
-                                              "input": {
-                                                "type": "minecraft:noise",
-                                                "noise": "avatarbending:spirit_wilds_realm",
-                                                "xz_scale": 1.0,
-                                                "y_scale": 0.0
-                                              }
-                                            },
-                                            "right": 0.35
-                                          },
-                                          "right": 10.000000000000002
-                                        },
-                                        "min": 0.0,
-                                        "max": 1.0
-                                      }
-                                    },
-                                    "right": {
-                                      "type": "minecraft:add",
-                                      "left": 1.0,
-                                      "right": {
-                                        "type": "minecraft:mul",
-                                        "left": {
+                                        "right": {
                                           "type": "minecraft:clamp",
                                           "input": {
                                             "type": "minecraft:mul",
@@ -820,26 +794,115 @@
                                                   "y_scale": 0.0
                                                 }
                                               },
-                                              "right": -0.2
+                                              "right": 0.35
                                             },
                                             "right": 10.000000000000002
                                           },
                                           "min": 0.0,
                                           "max": 1.0
-                                        },
-                                        "right": -1.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "minecraft:add",
+                                        "left": 1.0,
+                                        "right": {
+                                          "type": "minecraft:mul",
+                                          "left": {
+                                            "type": "minecraft:clamp",
+                                            "input": {
+                                              "type": "minecraft:mul",
+                                              "left": {
+                                                "type": "minecraft:add",
+                                                "left": {
+                                                  "type": "minecraft:cache",
+                                                  "input": {
+                                                    "type": "minecraft:noise",
+                                                    "noise": "avatarbending:spirit_wilds_realm",
+                                                    "xz_scale": 1.0,
+                                                    "y_scale": 0.0
+                                                  }
+                                                },
+                                                "right": -0.2
+                                              },
+                                              "right": 10.000000000000002
+                                            },
+                                            "min": 0.0,
+                                            "max": 1.0
+                                          },
+                                          "right": -1.0
+                                        }
                                       }
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "minecraft:mul",
-                                    "left": {
+                                    },
+                                    "right": {
                                       "type": "minecraft:mul",
                                       "left": {
                                         "type": "minecraft:mul",
                                         "left": {
                                           "type": "minecraft:mul",
                                           "left": {
+                                            "type": "minecraft:mul",
+                                            "left": {
+                                              "type": "minecraft:add",
+                                              "left": 1.0,
+                                              "right": {
+                                                "type": "minecraft:mul",
+                                                "left": {
+                                                  "type": "minecraft:clamp",
+                                                  "input": {
+                                                    "type": "minecraft:mul",
+                                                    "left": {
+                                                      "type": "minecraft:add",
+                                                      "left": {
+                                                        "type": "minecraft:cache",
+                                                        "input": {
+                                                          "type": "minecraft:noise",
+                                                          "noise": "avatarbending:spirit_wilds_climate",
+                                                          "xz_scale": 1.0,
+                                                          "y_scale": 0.0
+                                                        }
+                                                      },
+                                                      "right": -0.3
+                                                    },
+                                                    "right": 5.0
+                                                  },
+                                                  "min": 0.0,
+                                                  "max": 1.0
+                                                },
+                                                "right": -1.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "minecraft:add",
+                                              "left": 1.0,
+                                              "right": {
+                                                "type": "minecraft:mul",
+                                                "left": {
+                                                  "type": "minecraft:clamp",
+                                                  "input": {
+                                                    "type": "minecraft:mul",
+                                                    "left": {
+                                                      "type": "minecraft:add",
+                                                      "left": {
+                                                        "type": "minecraft:cache",
+                                                        "input": {
+                                                          "type": "minecraft:noise",
+                                                          "noise": "avatarbending:spirit_wilds_fog",
+                                                          "xz_scale": 1.0,
+                                                          "y_scale": 0.0
+                                                        }
+                                                      },
+                                                      "right": -0.42
+                                                    },
+                                                    "right": 7.9999999999999964
+                                                  },
+                                                  "min": 0.0,
+                                                  "max": 1.0
+                                                },
+                                                "right": -1.0
+                                              }
+                                            }
+                                          },
+                                          "right": {
                                             "type": "minecraft:add",
                                             "left": 1.0,
                                             "right": {
@@ -859,39 +922,9 @@
                                                         "y_scale": 0.0
                                                       }
                                                     },
-                                                    "right": -0.3
+                                                    "right": 0.33
                                                   },
-                                                  "right": 5.0
-                                                },
-                                                "min": 0.0,
-                                                "max": 1.0
-                                              },
-                                              "right": -1.0
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "minecraft:add",
-                                            "left": 1.0,
-                                            "right": {
-                                              "type": "minecraft:mul",
-                                              "left": {
-                                                "type": "minecraft:clamp",
-                                                "input": {
-                                                  "type": "minecraft:mul",
-                                                  "left": {
-                                                    "type": "minecraft:add",
-                                                    "left": {
-                                                      "type": "minecraft:cache",
-                                                      "input": {
-                                                        "type": "minecraft:noise",
-                                                        "noise": "avatarbending:spirit_wilds_fog",
-                                                        "xz_scale": 1.0,
-                                                        "y_scale": 0.0
-                                                      }
-                                                    },
-                                                    "right": -0.42
-                                                  },
-                                                  "right": 7.9999999999999964
+                                                  "right": -6.666666666666668
                                                 },
                                                 "min": 0.0,
                                                 "max": 1.0
@@ -915,14 +948,14 @@
                                                     "type": "minecraft:cache",
                                                     "input": {
                                                       "type": "minecraft:noise",
-                                                      "noise": "avatarbending:spirit_wilds_climate",
+                                                      "noise": "avatarbending:spirit_wilds_fog",
                                                       "xz_scale": 1.0,
                                                       "y_scale": 0.0
                                                     }
                                                   },
-                                                  "right": 0.33
+                                                  "right": 0.42
                                                 },
-                                                "right": -6.666666666666668
+                                                "right": -7.9999999999999964
                                               },
                                               "min": 0.0,
                                               "max": 1.0
@@ -946,14 +979,14 @@
                                                   "type": "minecraft:cache",
                                                   "input": {
                                                     "type": "minecraft:noise",
-                                                    "noise": "avatarbending:spirit_wilds_fog",
+                                                    "noise": "avatarbending:spirit_wilds_isles",
                                                     "xz_scale": 1.0,
                                                     "y_scale": 0.0
                                                   }
                                                 },
-                                                "right": 0.42
+                                                "right": -0.30000000000000004
                                               },
-                                              "right": -7.9999999999999964
+                                              "right": 6.666666666666668
                                             },
                                             "min": 0.0,
                                             "max": 1.0
@@ -961,40 +994,36 @@
                                           "right": -1.0
                                         }
                                       }
-                                    },
-                                    "right": {
-                                      "type": "minecraft:add",
-                                      "left": 1.0,
-                                      "right": {
-                                        "type": "minecraft:mul",
-                                        "left": {
-                                          "type": "minecraft:clamp",
-                                          "input": {
-                                            "type": "minecraft:mul",
-                                            "left": {
-                                              "type": "minecraft:add",
-                                              "left": {
-                                                "type": "minecraft:cache",
-                                                "input": {
-                                                  "type": "minecraft:noise",
-                                                  "noise": "avatarbending:spirit_wilds_isles",
-                                                  "xz_scale": 1.0,
-                                                  "y_scale": 0.0
-                                                }
-                                              },
-                                              "right": -0.30000000000000004
-                                            },
-                                            "right": 6.666666666666668
-                                          },
-                                          "min": 0.0,
-                                          "max": 1.0
-                                        },
-                                        "right": -1.0
-                                      }
                                     }
-                                  }
+                                  },
+                                  "right": 0.15
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": {
+                                  "type": "minecraft:clamp",
+                                  "input": {
+                                    "type": "minecraft:mul",
+                                    "left": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:cache",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "avatarbending:spirit_wilds_fog",
+                                          "xz_scale": 1.0,
+                                          "y_scale": 0.0
+                                        }
+                                      },
+                                      "right": 0.42
+                                    },
+                                    "right": -7.9999999999999964
+                                  },
+                                  "min": 0.0,
+                                  "max": 1.0
                                 },
-                                "right": 0.15
+                                "right": -0.045
                               }
                             }
                           }
@@ -1321,7 +1350,7 @@
                   "min": 0.0,
                   "max": 1.0
                 },
-                "right": -0.69
+                "right": -0.72
               }
             },
             "right": {
