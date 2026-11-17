@@ -55,8 +55,10 @@ rough shaft of unbreakable passage stone with runes, crystals, lichen and vines 
 **five new lands** in the spirit wilds (the Still Mirror, the Drifting Isles, the Prism Garden, the Glowcap Hollows,
 the Ink-Wash Vale; 16 blocks, `WildsFormationFeature`, two growth styles; growths only on natural ground); **water and
 earth revamped** as smooth meshes rebuilt every frame (`client/render/organic/Organic`, `WaterShapes`; textures from
-`tools/matter_textures.py`). Nothing of round 22 has been seen or heard by the owner yet; what the screenshots showed
-is in PROGRESS.md.
+`tools/matter_textures.py`). Two shots runs: the first found glowcap caps roofing their land over, a half-dry Still
+Mirror, water nearly black at night and an entrance test that timed out waiting for far chunks (all fixed); the second
+(CI run #415) photographed the water and fire entrances and their shafts (`EntranceShots`, a normal-preset world), the
+water and earth moves by day and the retuned lands. Nothing of round 22 has been seen or heard by the owner yet.
 
 Round 21 (decision 129, NOTES.md §4.31), the owner's first play of round 20: **why nothing appeared** (the spawners asked `isLoaded` at y 0, outside the wilds;
 26.3's `MOTION_BLOCKING_NO_LEAVES` heightmap reads its own tag; spots under plants were refused: see the API facts), insanity in creative, the mask watcher that
