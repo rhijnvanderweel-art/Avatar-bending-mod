@@ -40,6 +40,8 @@ import com.avatarbending.sound.BendingSounds;
 public final class SpiritWilds {
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, AvatarBending.id("spirit_wilds"));
 	private static final String CFG = "spiritWilds";
+	/** Who has been told, this fall, that the void will kill them without the Potion of Spirit Passage. */
+	private static final java.util.Set<java.util.UUID> WARNED = new java.util.HashSet<>();
 
 	private SpiritWilds() {
 	}
@@ -62,6 +64,15 @@ public final class SpiritWilds {
 		if (wilds == null) return;
 		ConfigTree.Section c = BendingConfig.get().section(CFG);
 		for (ServerPlayer p : new ArrayList<>(over.players())) {
+			// decision 130: under the bedrock without the Potion of Spirit Passage the void tears at them; they are told why
+			if (p.getY() < over.getMinY() && !p.isSpectator() && !p.hasEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE)) {
+				if (WARNED.add(p.getUUID())) {
+					p.sendOverlayMessage(Component.translatable("message.avatarbending.spirit_wilds.no_passage"));
+					BendingSounds.play(p, "fog.enter", 1f);
+				}
+			} else if (p.getY() >= over.getMinY()) {
+				WARNED.remove(p.getUUID());
+			}
 			if (p.isSpectator() || p.isPassenger() || p.getY() >= c.d("transferY")) continue;
 			fallIn(p, wilds, c);
 		}
@@ -91,12 +102,13 @@ public final class SpiritWilds {
 	}
 
 	/**
-	 * The overworld's void does not hurt someone falling through it towards the spirit wilds (they will be there before it
-	 * could matter). Returns false to cancel the damage.
+	 * The overworld's void does not hurt someone falling through it towards the spirit wilds, if they drank the Potion of
+	 * Spirit Passage (decision 130: without it the void kills before they get there). Returns false to cancel the damage.
 	 */
 	public static boolean allowDamage(LivingEntity e, DamageSource source) {
 		if (!(e instanceof Player) || !source.is(DamageTypes.FELL_OUT_OF_WORLD)) return true;
 		if (e.level().dimension() != Level.OVERWORLD) return true;
+		if (!e.hasEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE)) return true;
 		return e.getY() < BendingConfig.get().d(CFG + ".voidSafeAbove");
 	}
 }

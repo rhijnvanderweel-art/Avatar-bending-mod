@@ -152,6 +152,17 @@
               "id": "avatarbending:peaceful"
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "avatarbending:spirit_passage"
+            }
+          ]
         }
       ]
     }

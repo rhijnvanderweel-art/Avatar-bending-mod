@@ -6255,6 +6255,13 @@ def treasure_map(dest: tuple[str, str, str]) -> dict:
     ]}
 
 
+def passage_potion(weight: int) -> dict:
+    """Decision 130: the Potion of Spirit Passage (the overworld's void cannot hurt you: the way into the spirit wilds),
+    only in the Northern Water Tribe's houses."""
+    return {"type": "minecraft:item", "name": "minecraft:potion", "weight": weight,
+            "functions": [{"function": "minecraft:set_potion", "id": "avatarbending:spirit_passage"}]}
+
+
 def peaceful_potion(weight: int) -> dict:
     """Decision 128: the Potion of Peaceful (it calms the mind in the Fog of Lost Souls) as a chest loot entry."""
     return {"type": "minecraft:item", "name": "minecraft:potion", "weight": weight,
@@ -6301,7 +6308,7 @@ def loot_tables():
             pool((2, 5), [item("minecraft:cod", 6, (2, 5)), item("minecraft:salmon", 5, (1, 4)), item("minecraft:dried_kelp", 5, (2, 6)),
                           item("minecraft:snowball", 4, (2, 8)), item("minecraft:leather", 4, (1, 3)), item("minecraft:bone", 3, (1, 3)),
                           item("minecraft:white_wool", 3, (1, 2)), item("minecraft:prismarine_shard", 2, (1, 3)), item("minecraft:candle", 3),
-                          peaceful_potion(3)])],
+                          peaceful_potion(3), passage_potion(6)])],
         "fn_wreck_treasure": [
             pool((3, 5), [item("minecraft:gold_ingot", 6, (2, 6)), item("minecraft:gold_nugget", 5, (4, 12)), item("minecraft:emerald", 5, (1, 4)),
                           item("minecraft:diamond", 2, (1, 2)), item("minecraft:iron_ingot", 4, (2, 5)), item("minecraft:red_dye", 2, (2, 4))]),

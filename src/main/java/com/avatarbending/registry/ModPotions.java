@@ -21,6 +21,14 @@ public final class ModPotions {
 	public static final Holder<Potion> LONG_PEACEFUL = Registry.registerForHolder(BuiltInRegistries.POTION, AvatarBending.id("long_peaceful"),
 			new Potion("peaceful", new MobEffectInstance(ModEffects.PEACE_OF_MIND, 9600)));
 
+	/**
+	 * Decision 130: the Potion of Spirit Passage, found only in the Northern Water Tribe's houses: the overworld's void
+	 * cannot hurt its drinker for {@code spiritWilds.passagePotionTicks}, the way into the spirit wilds.
+	 */
+	public static final Holder<Potion> SPIRIT_PASSAGE = Registry.registerForHolder(BuiltInRegistries.POTION, AvatarBending.id("spirit_passage"),
+			new Potion("spirit_passage", new MobEffectInstance(ModEffects.SPIRIT_PASSAGE,
+					com.avatarbending.config.BendingConfig.get().i("spiritWilds.passagePotionTicks"))));
+
 	private ModPotions() {
 	}
 

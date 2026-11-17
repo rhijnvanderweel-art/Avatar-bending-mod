@@ -1860,6 +1860,11 @@
   "description": "18x18 icon of the Peace of Mind effect (decision 128)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/mob_effect/spirit_passage.png",
+  "category": "Status effects",
+  "description": "18x18 icon of the Spirit Passage effect (decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/mob_effect/wet.png",
   "category": "Status effects",
   "description": "18x18 icon of the Wet effect"

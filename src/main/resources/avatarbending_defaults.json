@@ -521,13 +521,14 @@
     "staminaSyncStep": 0.004
   },
   "spiritWilds": {
-    "_comment": "The spirit wilds (decision 128): the spirit world under the overworld's bedrock, open to everyone. A player falling below transferY in the overworld is in the spirit wilds there (same x, y and z), lands unhurt (arrivalGuardTicks of no fall damage) and is not hurt by the overworld's void above voidSafeAbove on the way. Blocks can be placed and broken in the spirit wilds only from buildMin to buildMax. Flying above exitY in the spirit wilds leads back out under the overworld's bedrock.",
+    "_comment": "The spirit wilds (decision 128): the spirit world under the overworld's bedrock, open to everyone. A player falling below transferY in the overworld is in the spirit wilds there (same x, y and z), lands unhurt (arrivalGuardTicks of no fall damage) and is not hurt by the overworld's void above voidSafeAbove on the way. Blocks can be placed and broken in the spirit wilds only from buildMin to buildMax. Flying above exitY in the spirit wilds leads back out under the overworld's bedrock. Decision 130: the overworld's void spares only someone under Spirit Passage (the Potion of Spirit Passage, in the Northern Water Tribe's houses, lasts passagePotionTicks); without it the void kills on the way down. voidSafeAbove: with it, the void hurts nobody above this height.",
     "transferY": -215.0,
     "exitY": -205.0,
     "buildMin": -365,
     "buildMax": -216,
     "arrivalGuardTicks": 600,
-    "voidSafeAbove": -300.0
+    "voidSafeAbove": -300.0,
+    "passagePotionTicks": 4800
   },
   "fogOfLostSouls": {
     "_comment": "The Fog of Lost Souls (decision 128), the spirit wilds' grey valley. Stepping into it takes enterJolt at once (decision 130); inside it insanity rises from nothing to full in riseSeconds (peaceRiseScale of that speed under Peace of Mind); outside it drains in fallSeconds. From slowAt it slows its player, up to slowMax slower at full; from nauseaAt the world warps (nausea); at full it hurts possessedDamage every possessedEveryTicks until it is brought down. Eating or drinking brings it down: foods lists how much (the item id), otherFood for any other food, otherDrink for any other drink, peacefulPotion for the Potion of Peaceful, an enchanted golden apple all of it. Every time the same thing is eaten it helps less (it helps base / (1 + fatigue), and each meal adds fatiguePerMeal for that food); fatigue wears off by one meal's worth every fatigueRecoverSeconds. Lost souls: every soulSpawnEveryTicks, a player in the fog with fewer than soulsPerPlayer round them gets one more, soulMinDistance to soulMaxDistance blocks away (not below soulMinY). Shipwreck supply and treasure chests hold a Potion of Peaceful with shipwreckPotionChance. Round 21 (decision 129): many more lost souls, nearer (the fog hides anything much further than 30 blocks), and the madness rises in creative too. Round 22 (decision 130): the meter really rises now (rounds 20 and 21 rounded each tick's rise away).",

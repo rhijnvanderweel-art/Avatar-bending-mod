@@ -81,6 +81,7 @@ final class WorldTest {
 		koh(server, problems);
 		wildSpirits(server, problems);
 		insanityRises(server, problems);
+		voidPassage(server, problems);
 	}
 
 	/**
@@ -156,6 +157,26 @@ final class WorldTest {
 		if (after >= level) problems.add("fog: the madness did not drain outside the fog (" + level + " to " + after + ")");
 		com.avatarbending.spirit.Insanity.forget(p);
 		com.avatarbending.bender.Benders.data(p).setStat(com.avatarbending.spirit.Insanity.STAT, 0);
+	}
+
+	/**
+	 * The overworld's void spares only someone under Spirit Passage (decision 130): a fake player under the bedrock is
+	 * hurt by it without the potion's effect and spared with it.
+	 */
+	private static void voidPassage(MinecraftServer server, List<String> problems) {
+		ServerLevel over = server.overworld();
+		var p = player(over, "void_test");
+		p.setPos(p.getX(), over.getMinY() - 90, p.getZ());
+		var source = new net.minecraft.world.damagesource.DamageSource(over.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+				.getOrThrow(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD));
+		boolean without = com.avatarbending.spirit.SpiritWilds.allowDamage(p, source);
+		p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE, 200));
+		boolean with = com.avatarbending.spirit.SpiritWilds.allowDamage(p, source);
+		p.removeEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE);
+		if (!without || with) {
+			problems.add("the void: without Spirit Passage it " + (without ? "hurts" : "spares") + ", with it it " + (with ? "hurts" : "spares")
+					+ " (it must hurt without and spare with)");
+		}
 	}
 
 	/** Generates one of the spirit wilds' structures for real, far out, and returns its box (or null). */

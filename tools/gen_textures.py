@@ -616,6 +616,18 @@ def gen_effect_icons() -> None:
     path = TEX / "mob_effect/peace_of_mind.png"
     save(img, path)
     register(path, "Status effects", "18x18 icon of the Peace of Mind effect (decision 128)")
+    # decision 130: Spirit Passage (the void cannot hurt you): a pale veil of light falling through a dark ring
+    c = Canvas(18, 18)
+    c.ellipse(1.5, 1.5, 16.5, 16.5, fill=hexc("#1a1f3a"))
+    c.ellipse(3.5, 3.5, 14.5, 14.5, fill=hexc("#2d3a6e"))
+    c.poly([(7, 2), (11, 2), (12.5, 16), (5.5, 16)], fill=hexc("#b9c9ff"))
+    c.poly([(8.2, 2), (9.8, 2), (10.4, 16), (7.6, 16)], fill=hexc("#f2f6ff"))
+    for x, y in [(4.5, 6), (13, 8.5), (5.5, 12.5), (12.5, 13.5)]:
+        c.ellipse(x - 0.7, y - 0.7, x + 0.7, y + 0.7, fill=hexc("#dfe8ff"))
+    img = outline(shade(c.reduce()), hexc("#0c0f22"))
+    path = TEX / "mob_effect/spirit_passage.png"
+    save(img, path)
+    register(path, "Status effects", "18x18 icon of the Spirit Passage effect (decision 130)")
 
 
 # ---------------------------------------------------------------- particles

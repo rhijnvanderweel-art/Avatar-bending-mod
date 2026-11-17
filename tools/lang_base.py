@@ -885,6 +885,12 @@ L["effect.avatarbending.peace_of_mind"] = "Peace of Mind"
 for kind, word in (("potion", "Potion"), ("splash_potion", "Splash Potion"), ("lingering_potion", "Lingering Potion")):
     L[f"item.minecraft.{kind}.effect.peaceful"] = f"{word} of Peaceful"
 L["item.minecraft.tipped_arrow.effect.peaceful"] = "Arrow of Peace"
+# decision 130: the Potion of Spirit Passage (the void cannot hurt you: the way into the spirit wilds)
+L["effect.avatarbending.spirit_passage"] = "Spirit Passage"
+for kind, word in (("potion", "Potion"), ("splash_potion", "Splash Potion"), ("lingering_potion", "Lingering Potion")):
+    L[f"item.minecraft.{kind}.effect.spirit_passage"] = f"{word} of Spirit Passage"
+L["item.minecraft.tipped_arrow.effect.spirit_passage"] = "Arrow of Spirit Passage"
+L["message.avatarbending.spirit_wilds.no_passage"] = "The void tears at you: only the Potion of Spirit Passage carries you through to the spirit world"
 L["death.attack.avatarbending.lost_mind"] = "%1$s lost their mind in the fog"
 L["death.attack.avatarbending.lost_mind.player"] = "%1$s lost their mind in the fog, fleeing %2$s"
 L["hud.avatarbending.insanity"] = "Insanity"
