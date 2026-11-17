@@ -71,6 +71,17 @@ public final class KoizillaRegenVisuals {
 		CHANNELS.clear();
 	}
 
+	/** What is being drawn now (the CI's screenshots log it). */
+	public static String describe() {
+		StringBuilder out = new StringBuilder(CHANNELS.size() + " channels");
+		for (Map.Entry<Integer, Channel> e : CHANNELS.entrySet()) {
+			Channel c = e.getValue();
+			out.append(String.format(" | %d: core %.1f %.1f %.1f, foot %.1f, radius %.1f, front %.1f %.1f, started %.0f, seen %.0f", e.getKey(), c.core.x,
+					c.core.y, c.core.z, c.foot, c.radius, c.front.x, c.front.z, c.started, c.seen));
+		}
+		return out.toString();
+	}
+
 	public static void render(PoseStack pose, SubmitNodeCollector collector, double now, Vec3 cam) {
 		Iterator<Map.Entry<Integer, Channel>> it = CHANNELS.entrySet().iterator();
 		while (it.hasNext()) {
