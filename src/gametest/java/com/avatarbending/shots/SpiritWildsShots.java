@@ -103,7 +103,9 @@ public class SpiritWildsShots implements FabricClientGameTest {
 
 			// decision 129: the new lands (and the Fog of Lost Souls), each found by its biome and seen on arrival
 			int t = 0;
-			for (String land : List.of("lantern_marsh", "elder_grove", "petal_drifts", "fog_of_lost_souls")) {
+			for (String land : List.of("lantern_marsh", "elder_grove", "petal_drifts", "fog_of_lost_souls",
+					// decision 130: the five new lands
+					"still_mirror", "drifting_isles", "prism_garden", "glowcap_hollows", "ink_wash_vale")) {
 				boolean found = server.computeOnServer(s -> {
 					ServerLevel wilds = s.getLevel(SpiritWilds.LEVEL);
 					BlockPos b = findLand(wilds, land, start);
@@ -126,6 +128,19 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				look(context, CameraType.FIRST_PERSON, 6f, 120f);
 				context.waitTicks(10);
 				shot(context, String.format("b%02d-%s-look", t++, land));
+				if (land.equals("drifting_isles")) {
+					// decision 130: the floating islands seen from the lake under them
+					server.runOnServer(s -> {
+						ServerPlayer p = player(s);
+						p.getAbilities().flying = true;
+						p.onUpdateAbilities();
+						p.teleport(new TeleportTransition(p.level(), new Vec3(p.getX(), -338, p.getZ()), Vec3.ZERO, 0f, -35f, TeleportTransition.DO_NOTHING));
+					});
+					context.waitTicks(20);
+					look(context, CameraType.FIRST_PERSON, -35f, 0f);
+					context.waitTicks(10);
+					shot(context, String.format("b%02d-%s-up", t++, land));
+				}
 				// decision 129: the wild spirits that came in those seconds (the owner met none in round 20)
 				server.runOnServer(s -> {
 					ServerPlayer p = player(s);

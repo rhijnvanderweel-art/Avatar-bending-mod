@@ -9,6 +9,7 @@
 		"fabric-client-gametest": [
 			"com.avatarbending.shots.SpiritWildsShots",
 			"com.avatarbending.shots.AbilityShots",
+			"com.avatarbending.shots.EntranceShots",
 			"com.avatarbending.shots.KoizillaShots",
 			"com.avatarbending.shots.BlueFireChecks"
 		]

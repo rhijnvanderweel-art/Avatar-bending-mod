@@ -68,6 +68,8 @@ public record WildsFormationFeature(String style, BlockState main, BlockState ac
 			base = base.below();
 		}
 		if (!level.getBlockState(base.below()).isFaceSturdy(level, base.below(), Direction.UP)) return false;
+		// only on the wilds' own ground, never on a structure's roof
+		if (!level.getBlockState(base.below()).is(GROUND)) return false;
 		switch (style) {
 			case "prism" -> prism(w, base);
 			case "karst" -> karst(w, base);

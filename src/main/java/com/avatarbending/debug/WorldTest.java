@@ -523,8 +523,17 @@ final class WorldTest {
 		if (!ModBlocks.WILD_STONE.defaultBlockState().isSolid() || !ModBlocks.SPIRIT_OASIS_STONE.defaultBlockState().isSolid()) {
 			problems.add("the mod's blocks are not solid: their block state caches were never built");
 		}
-		if (ground < -372 || ground > (isles ? -250 : -290)) {
-			problems.add("spirit wilds: the ground at 8, 8 is at y " + ground + " (" + top + "), not near -330; " + wildsReport(wilds) + "; biomes " + biomes);
+		// decision 130: what grows on the ground or a structure's mound may stand far above it (a giant glowcap's cap on the
+		// library's dune once hung 70 blocks over 8, 8), so the terrain's height is the generator's own, and the heightmap
+		// only has to stand on it or on something over it, never sink through it (decisions 128, 129)
+		int terrain = wilds.getChunkSource().getGenerator().getBaseHeight(8, 8, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+				wilds, wilds.getChunkSource().randomState());
+		if (terrain < -372 || terrain > (isles ? -250 : -290)) {
+			problems.add("spirit wilds: the terrain at 8, 8 is at y " + terrain + ", not near -330; " + wildsReport(wilds) + "; biomes " + biomes);
+		}
+		if (ground < -372 || ground < terrain - 12) {
+			problems.add("spirit wilds: the heightmap at 8, 8 is at y " + ground + " (" + top + "), under the terrain at " + terrain
+					+ " (it reads through the ground); " + wildsReport(wilds) + "; biomes " + biomes);
 		}
 		if (biomes.size() < 2) problems.add("spirit wilds: only " + biomes + " found");
 	}

@@ -1523,3 +1523,64 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **The bog lurker's hold** breaks after 12 damage or 4 seconds. The swarm splits at most twice. The root warden falls asleep again after 30 seconds without prey.
 - **Where structures may stand:** the library may now also stand in the Petal Drifts, and Koh's lair in the Elder Grove.
 - **Beams against NPCs:** the four beams are weaker against NPCs and bosses only; their damage to players and to other mobs is unchanged.
+
+## Requests round 22 (the owner's play of round 21: element entrances into the spirit wilds, the Potion of Spirit Passage, five new lands, water and earth revamped)
+
+**Done** (decision 130)
+
+- **Fixes from the owner's play:**
+  - **Koh glitching and stuck in his cave:** he crawled with his full fighting box, so a rough cave stopped every other step and he flipped between surfaces each tick; and his turning and his crawl fought each other. He crawls with a smaller box now, steps out of the stone before he moves, turns smoothly, steps round things before climbing them, changes surface at most twice a second, and his body bends along the way he came instead of sticking straight back into the rock.
+  - **The fog's madness never rose:** the meter was rounded away every tick. It now jumps up the moment you step into the Fog of Lost Souls (with a whisper) and fills in about two minutes.
+  - **Spirits:** none in the Fog of Lost Souls, and far fewer everywhere else (at most three round you, 24 to 56 blocks away, a try every 20 seconds).
+  - **Fire Daggers** have no fire particles any more; **Fire Jet's** crash leaves no black cracks.
+  - **Wan Shi Tong's library:** its yellow sand no longer stops in a hard line; it thins out into the land round it in patches.
+- **The Potion of Spirit Passage:** the new way into the spirit wilds. Under its effect (four minutes) the overworld's void does not hurt you; without it the void hurts as usual and kills you long before you reach the spirit wilds (dropping under the bedrock without it tells you so). Found only in the chests of the Northern Water Tribe's houses.
+- **Four element entrances** (rare, each only in its element's lands: fire in badlands, deserts and savannas; water in snowy lands and swamps; earth in plains, forests and taigas; air in meadows, groves, slopes, stony peaks and windswept hills):
+  - a small temple of its element's stone round a covered well; the floor's middle is a 3 by 3 seal carved with the official symbol, the ceiling above it a glowing glyph of the same;
+  - a bender of that element (or the Avatar) stands on the seal, looks straight up at the glyph and uses their first ability: the floor opens (ten seconds) and they drop in; anyone else is told whose seal it is;
+  - underneath, a rough shaft falls through the bedrock into the void: dark, unbreakable rock with chambers and ledges, rings of glowing runes, crystals of the element growing out of the walls, glow lichen, glow berry vines, the element's own stones (magma, ice and sea lanterns, moss and jade, calcite and pearl lights), and a glow at the bottom;
+  - you sink slowly down the middle (no fall damage), so you see it go by; out of the bottom you fall into the void, so drink the Potion of Spirit Passage first;
+  - a new achievement, **The Way Below**.
+- **Five new lands in the spirit wilds:**
+  - **The Still Mirror:** a vast plain of pale pearl sand under still water one block deep, lone pearl arches with lanterns hanging under them, lotuses and glowing reeds; as rare and as wide as the Fog of Lost Souls.
+  - **The Drifting Isles:** floating islands with pointed undersides of pale skystone, hung with glowing vines, waterfalls pouring off their edges into the lake below, blossom trees on top.
+  - **The Prism Garden:** pale opal ground grown with leaning spires of see-through crystal in five colours, crystal flowers, sparkles in the air.
+  - **The Glowcap Hollows:** dim, misty hollows of indigo spore moss under giant glowing mushrooms, spores drifting.
+  - **The Ink-Wash Vale:** an ink painting: paper-white ground over black ink stone, tall ink towers with pines on their heads, crooked ink pines, a red lily here and there, ash drifting like ink.
+  - 16 new blocks (all can be mined and are in the creative tabs), wild spirits for each land.
+- **Water and earth fully revamped:** every water and earth body was built from boxes; now they are smooth shapes that move:
+  - **Water Whip:** one rope of water uncoiling in a travelling S to a heavy drop that cracks into foam; the water round the arm is a spiral, the full-moon tentacles smooth;
+  - **Water Cannon:** a heaving ball of water fed by spiralling streams, then a churning jet that swells and shudders, a spiral of water wound round it and a head of foam;
+  - **Tide Shield:** a lens of water bulging at the threat, rings rippling out over it and a rolling rim of foam, torn at the edge as it wears;
+  - **Crashing Wave:** one sheet of water curling over at its crest, foam along its lip; its gathering a set of water ribbons spiralling up the legs;
+  - **Icefall:** the hanging drop a heaving ball frosting over; its mark a ring of ice crystals; **Frost Barrage**, the ice spikes and **Deep Freeze's** frost are faceted crystals of ice;
+  - the water spout: one twisting column with foam bands and a rolling cup; streams of water are smooth ropes;
+  - **Boulder Throw** and **Sky Crash:** rough faceted rocks, each its own shape, pebbles circling a floating one; rock chips, the Earthen Moon's rocks and the Stone Fists gauntlets are rough rocks too.
+
+**Animations** (implemented, not visually verified)
+
+- **Water and earth:** the whip's travelling wave and crack, the cannon's heaving ball and shuddering jet, the shield's ripples and torn rim, the wave's curl, the spout's twist, the frost growing, the boulder's pebbles circling.
+- **The entrances:** the seal's opening (a ring of light over it, a column of motes up to the glyph, the seal's stone breaking into the shaft, a breath of the element rising out of it), the slow sink down the shaft, motes drifting off the runes and crystals. The opening itself needs no new body animation (you look up and use your ability as usual).
+- **Koh:** his body bending along his path, his eased turns.
+
+**Sounds** (implemented, not heard)
+
+- **The entrances:** each seal opening with its own element's sound (flame, ringing ice, a deep split, a howl of wind) over grinding stone and chimes; the seal closing; a dull knock and a whisper when it refuses you; a chime when you step on it; wind and crystals ringing as you sink.
+- **The fog:** a whisper and a heartbeat the moment you step in.
+
+**Not done / known issues**
+
+- **Not played or heard by the owner yet.** The test client has no sound.
+  - **What the screenshots showed:** see below (the CI's in-game screenshots of the new lands, the water entrance and its shaft, and the revamped water and earth moves).
+- **Only new land changes:** the five new lands, the entrances and the library's softer edge only appear in chunks generated now; places already visited keep what they had.
+- **The old ways in still work in creative:** a player who breaks the bedrock in creative and falls still needs the potion to survive the void.
+- **Kept as boxes:** the slabs of the Earth Wave and the Titan Wall, Puppet Master's strings and the blocks of frozen ice; Rising Pillar, Stone Wall and Stone Armor are real blocks as before.
+- **The new lands borrow their sounds** (chimes, the grove's creak) and particles from what the game has.
+- **gen_sounds.py:** two synth helpers shared a name, so `koh/voice` and `koh/notice` could not be generated again; fixed, but the sound files were not regenerated this round (they are unchanged).
+
+**Deviations**
+
+- **"Use your first slot ability"** is read as the first ability slot (the base slot), with fighting mode on as for any ability.
+- **The shaft's walls cannot be broken** (otherwise anyone could dig round the seal and the rule that only its element opens it would mean nothing). In creative they break as anything does.
+- **The Avatar** can open all four seals.
+- **The potion is called Spirit Passage**, lasts four minutes (`spiritWilds.passagePotionTicks`) and is the only thing that stops the void; nothing else was changed about the way down.

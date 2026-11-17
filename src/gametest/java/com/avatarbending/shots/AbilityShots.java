@@ -65,7 +65,11 @@ public class AbilityShots implements FabricClientGameTest {
 			new Shot("earth.boulder_throw", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24),
 			new Shot("earth.earth_wave", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 12, 30),
 			new Shot("earth.sky_crash", Element.EARTH, CameraType.THIRD_PERSON_BACK, 15f, 20, 40),
-			new Shot("earth.dust_veil", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24));
+			new Shot("earth.dust_veil", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24),
+			// decision 130: water and earth revamped (smooth water, faceted ice, rough rock)
+			new Shot("water.tide_shield", Element.WATER, CameraType.THIRD_PERSON_FRONT, 5f, 10, 24),
+			new Shot("water.icefall", Element.WATER, CameraType.THIRD_PERSON_BACK, 10f, 10, 30),
+			new Shot("earth.stone_fists", Element.EARTH, CameraType.THIRD_PERSON_FRONT, 5f, 10, 20));
 
 	@Override
 	public void runTest(ClientGameTestContext context) {

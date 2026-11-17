@@ -64,6 +64,8 @@ public record SpiritTreeFeature(String style, BlockState log, BlockState leaves,
 		while (base.getY() > level.getMinY() + 4 && level.isEmptyBlock(base.below())) base = base.below();
 		BlockPos below = base.below();
 		if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP) || !level.getFluidState(base).isEmpty()) return false;
+		// decision 130: only on the wilds' own ground, never on a structure's roof (a giant glowcap once grew on the library)
+		if (!level.getBlockState(below).is(GROUND)) return false;
 		Grower g = new Grower(level, random, base, origin.getX() >> 4, origin.getZ() >> 4);
 		switch (style) {
 			case "blossom" -> blossom(g);

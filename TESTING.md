@@ -1165,3 +1165,55 @@ Setup: a creative or survival world, normal difficulty. The remade spirit wilds 
 - [ ] The mask watcher's stare, its vanishing and appearing behind you.
 - [ ] The bog lurker hiding, rising, grabbing and sinking; the root warden waking, sweeping and slamming; the petal swarm settling, stinging and splitting.
 - [ ] Water and earth sprites: drift, stretch, spin, fade.
+
+## Requests round 22 (element entrances, the Potion of Spirit Passage, five new lands, water and earth revamped)
+
+Setup: a creative or survival world, normal difficulty. The new lands, the entrances and the library's softer edge only show in chunks generated now: use a new world, or go somewhere you have not been. `/locate structure avatarbending:water_entrance` (and `fire_entrance`, `earth_entrance`, `air_entrance`) finds the entrances (rare: they can be far); `/locate biome avatarbending:still_mirror` (and `drifting_isles`, `prism_garden`, `glowcap_hollows`, `ink_wash_vale`) the new lands. `/give @s minecraft:potion[minecraft:potion_contents={potion:"avatarbending:spirit_passage"}]` gives the potion (in survival find it in the chests of the Northern Water Tribe's houses).
+
+- [ ] **Koh in his cave**: in his lair, watch Koh crawl for a few minutes (floor, walls, ceiling): no jitter or twitching between surfaces, never stuck in the rock, his body bends along the way he came; in his fight too.
+- [ ] **The fog's madness**: walk into the Fog of Lost Souls: the meter jumps up at once with a whisper and a heartbeat, and keeps filling (full in about two minutes); in creative too.
+- [ ] **No spirits in the fog**: stand in the fog for a minute: no wild spirits (lost souls still come).
+- [ ] **Far fewer spirits**: walk the plains for a few minutes: a spirit now and then, never more than three round you, never right next to you when they appear.
+- [ ] **Fire Daggers**: no fire particles round the blades or the fists (the blades themselves are unchanged).
+- [ ] **Fire Jet**: crash into the ground at speed: a crater and dust, no black cracks.
+- [ ] **The library's edge**: walk off a library's yellow sand into the land round it: the sand thins out in patches, no hard line.
+- [ ] **The void without the potion** (survival): `/tp @s ~ -70 ~` below the bedrock somewhere: the void hurts as usual and kills you before you get far; a message says the potion is needed.
+- [ ] **Spirit Passage**: drink the potion (four minutes) and drop into the void (`/tp @s ~ -70 ~`): no void damage; you reach the spirit wilds. When the effect runs out in the void, it hurts again.
+- [ ] **The potion in the Water Tribe**: open the chests in the Northern Water Tribe's houses (a new world): one sometimes holds a Potion of Spirit Passage.
+- [ ] **An entrance**: each of the four: a small temple of its element's stone round a covered well, a 3 by 3 seal of the element's symbol in the floor, a glowing glyph in the ceiling right above it, little motes drifting off it; stepping on the seal shows a hint.
+- [ ] **Opening it**: as a bender of the temple's element (`/element @s water`, fighting mode on), stand on the seal, look straight up at the glyph and use your first ability: a ring of light, a column of motes, the seal breaks open with the element's own sound, you drop in. Looking up but not far enough, or using another slot, does nothing.
+- [ ] **Refused**: a bender of another element (not the Avatar) tries the same: a dull knock, "this seal answers only to ..."; nothing opens. The Avatar opens all four.
+- [ ] **The descent**: you sink slowly down the middle of the shaft (no fall damage); the walls are rough dark rock with chambers and ledges, rings of glowing runes every dozen blocks, crystals of the element sticking out of the walls, glow lichen, hanging glow berry vines, the element's own stones (fire: magma and gilded blackstone; water: ice, prismarine, sea lanterns; earth: moss, emerald ore; air: calcite and pearl lights) and a glow at the bottom.
+- [ ] **Through the bedrock**: the shaft goes through the bedrock into the void; with the potion you fall on into the spirit wilds; without it the void kills you.
+- [ ] **It closes**: after about ten seconds the seal closes again, but never on someone standing in the opening.
+- [ ] **The shaft's rock**: it cannot be broken in survival; in creative it can.
+- [ ] **The Way Below**: opening a seal gives the achievement.
+- [ ] **The Still Mirror**: a huge plain of pale pearl sand under still water one block deep that mirrors the sky; pearl arches standing alone with lanterns under them; lotuses, glowing reeds.
+- [ ] **The Drifting Isles**: islands floating over a lake, their undersides pointed and pale, glowing vines hanging from them, waterfalls pouring off their edges, blossom trees on top.
+- [ ] **The Prism Garden**: pale opal ground, leaning spires of see-through crystal in five colours (you can see through them), crystal flowers, sparkles.
+- [ ] **The Glowcap Hollows**: dim misty hollows, indigo spore moss, giant glowing mushrooms (no mushroom on top of the library or another building), spores drifting.
+- [ ] **The Ink-Wash Vale**: white paper ground over black ink stone, tall black towers with pines on top, crooked black pines, red lilies, drifting ash.
+- [ ] **New blocks**: the 16 new blocks are in the creative tab and can be mined.
+- [ ] **Water Whip**: one smooth rope of water uncoiling from your hand in a travelling S to a heavy drop at the tip that cracks into foam where it hits; the water round your arm is a spiral; on a full moon the tentacles are smooth too.
+- [ ] **Water Cannon**: while charging, a ball of water that heaves and swells, fed by spiralling streams; the shot a thick churning jet with a spiral of water round it and a head of foam.
+- [ ] **Tide Shield**: a curved lens of water in front of you, bulging towards the threat, rings rippling out over it, a rolling rim of foam; as it wears the edge tears.
+- [ ] **Crashing Wave**: ribbons of water spiral up your legs; the wave is one sheet curling over at its top with foam along its lip.
+- [ ] **Icefall**: a heaving ball of water hanging above you frosting over; the mark on the ground a ring of ice crystals; the ice falls as before.
+- [ ] **Frost Barrage, Deep Freeze, the Koizilla's ice spikes**: ice as faceted crystals, not boxes.
+- [ ] **Water spouts** (the full-moon spout, the Koizilla's water): one twisting column with foam bands and a rolling cup at the top.
+- [ ] **Boulder Throw and Sky Crash**: rough faceted rocks, each its own shape, a few pebbles circling a floating one; rock chips and the Stone Fists gauntlets look like real rock too.
+
+**2 players**
+
+- [ ] B watches A open a seal: B sees the ring of light, the motes and the seal open, and hears it; B can drop in after A while it is open.
+- [ ] B (another element) tries the seal A opened after it closed: refused.
+- [ ] Both sink down the shaft together: neither takes fall damage; both are carried down the middle.
+- [ ] B sees A's Water Whip, Water Cannon, Tide Shield, Crashing Wave, Icefall and A's boulders exactly as A does.
+- [ ] Both in the fog: both meters jump at once.
+- [ ] Only one of them drank Spirit Passage: in the void only the other one is hurt.
+
+**Animation review**
+
+- [ ] The Water Whip's travelling wave and the crack at its tip; the cannon's heaving ball and shuddering jet; the shield's ripples and its torn rim; the wave's curl; the spout's twist; the frost spreading on the Icefall drop; pebbles circling a boulder.
+- [ ] The seal opening (ring, motes, the breath of the element rising), the slow sink down the shaft, motes off the runes and crystals.
+- [ ] Koh bending along his path and turning smoothly.
