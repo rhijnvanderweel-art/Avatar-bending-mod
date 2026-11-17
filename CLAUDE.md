@@ -56,8 +56,9 @@ spirits refused on grassy ground, flat pale wedges in first-person fire, lime gr
 the air; the second found that no spirit or lost soul was ever made (`isLoaded` at y 0) and that the marsh's pools
 were lava (vanilla's fluid picker); later ones the regeneration counting no water near a world's bottom, its streams
 running inside the giant's body, and a world test that buried a petal swarm. All are fixed, and the world test now
-makes spirits and souls and looks for lava. Nothing of round 21 has been seen or heard by the owner yet. The jar comes
-as a draft release (a commit with `[release]`; see Building).
+makes spirits and souls and looks for lava. Nothing of round 21 has been seen or heard by the owner yet. Round 21's
+jar (commit `5cc3cc7`, CI run #401 passed): the draft release "Avatar Bending test build 5cc3cc7",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-9b9b00358b860f2af091
 Round 20 (decision 128, NOTES.md §4.30): **the spirit wilds** (fall through the bedrock; three biomes, 26 blocks, wild spirits; the Fog of Lost Souls with its
 insanity meter and the Potion of Peaceful; Wan Shi Tong's library with marked treasure that never leaves, his seal and
 the ride home; Koh with his emotion rules, keys, jumpscares, face theft, questions, the secret of Tui and La (now

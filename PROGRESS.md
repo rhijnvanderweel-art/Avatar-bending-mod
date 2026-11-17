@@ -1514,6 +1514,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **The hidden bog lurker** shows only its eyes and lure; you cannot see its body under the water until it rises.
 - **Koh's crawling** on very rough walls may look jerky: he steps from one flat spot to the next.
 - **Inferno Blast in first person** still fills much of the view with fire once the cone opens out; it is lighter than before but you are standing at the point of a cone of fire.
+- **The jar:** the draft release "Avatar Bending test build 5cc3cc7" (CI run #401), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-9b9b00358b860f2af091 (visible to the owner).
 
 **Deviations**
 
