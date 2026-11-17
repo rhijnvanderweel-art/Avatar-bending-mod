@@ -1,7 +1,14 @@
-javap net.minecraft.world.level.levelgen.structure.StructurePiece
-javap net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType
-javap net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType$ContextlessType
-javap net.minecraft.world.level.block.AmethystClusterBlock
-javapg net.minecraft.world.level.block.AmethystClusterBlock FACING|WATERLOGGED|CODEC
-javapg net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder addPiece
-javapg net.minecraft.world.level.block.state.BlockBehaviour$Properties lightLevel|noOcclusion|emissiveRendering|instabreak|strength|sound
+javapg net.minecraft.world.level.block.state.BlockBehaviour tick|stepOn|getRenderShape|rotate|mirror|neighborChanged|updateShape|onPlace|getLightDampening|useShapeForLightOcclusion
+javapg net.minecraft.world.level.block.Block stepOn|fallOn|animateTick
+javapg net.minecraft.world.level.ScheduledTickAccess scheduleTick
+javapg net.minecraft.world.level.LevelAccessor scheduleTick
+javapg net.minecraft.world.level.block.MultifaceBlock getFaceProperty|hasFace|FACE|isFaceSupported
+javapg net.minecraft.world.level.block.CaveVines BERRIES|SHAPE
+javapg net.minecraft.world.level.block.CaveVinesBlock AGE|<init>
+javapg net.minecraft.core.particles.DustParticleOptions <init>|SCALE
+javap net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
+javapg net.minecraft.world.level.block.HorizontalDirectionalBlock rotate|mirror|FACING
+javapg net.minecraft.world.level.block.state.BlockBehaviour$Properties pushReaction|noLootTable|replaceable|forceSolidOn|isValidSpawn
+javapg net.minecraft.world.level.levelgen.structure.Structure$GenerationContext heightAccessor|chunkGenerator
+javapg net.minecraft.world.level.LevelHeightAccessor getMinY|getMaxY|getHeight
+javapg net.minecraft.world.entity.Entity checkBelowWorld|onBelowWorld|resetFallDistance|fallDistance
