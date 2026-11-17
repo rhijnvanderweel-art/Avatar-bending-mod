@@ -169,7 +169,13 @@ public final class KoizillaClientFx {
 		double radius = Math.max(4, fx.scale());
 		// decision 129: the streams themselves are drawn whole (KoizillaRegenVisuals); here the water round them answers:
 		// rings of light drawn in over the water towards the one drinking it, and spray where the streams leave it
-		com.avatarbending.client.render.KoizillaRegenVisuals.refresh(fx.color(), core, foot, radius, level.getGameTime());
+		// a giant's streams go in at the front of its chest (its light shows through the window there)
+		Vec3 front = Vec3.ZERO;
+		if (body != null) {
+			double yaw = Math.toRadians(body.getYRot());
+			front = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw)).scale(body.fullHeight() * 0.05);
+		}
+		com.avatarbending.client.render.KoizillaRegenVisuals.refresh(fx.color(), core, foot, radius, front, level.getGameTime());
 		Vec3 centre = new Vec3(core.x, foot + 0.15, core.z);
 		com.avatarbending.client.render.Vfx.spawn(com.avatarbending.client.render.Vfx.Kind.RING_LIGHT, centre, 22).normal(0, 1, 0)
 				.size((float) radius * 2.2f, 0.08f).color(0xBFF0FF, 0x3F9EEF).alpha(0.5f);

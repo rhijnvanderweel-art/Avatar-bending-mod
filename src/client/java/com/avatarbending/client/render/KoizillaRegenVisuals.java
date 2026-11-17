@@ -32,7 +32,7 @@ public final class KoizillaRegenVisuals {
 	private static final float REACH_TICKS = 18f, LINGER = 9f;
 
 	private static final class Channel {
-		Vec3 core;
+		Vec3 core, front = Vec3.ZERO;
 		double foot, radius;
 		double started, seen;
 		final float[] angle = new float[STREAMS], dist = new float[STREAMS], phase = new float[STREAMS];
@@ -44,20 +44,24 @@ public final class KoizillaRegenVisuals {
 	private KoizillaRegenVisuals() {
 	}
 
-	/** The channel of entity {@code id} goes on (or begins): the light it pours into, the water's height, how far out. */
-	public static void refresh(int id, Vec3 core, double foot, double radius, double now) {
+	/**
+	 * The channel of entity {@code id} goes on (or begins): the light it pours into, the water's height, how far out, and
+	 * {@code front}: from the light to where the streams go in (the front of a giant's chest; zero for the water form).
+	 */
+	public static void refresh(int id, Vec3 core, double foot, double radius, Vec3 front, double now) {
 		Channel c = CHANNELS.get(id);
 		if (c == null || now - c.seen > LINGER) {
 			c = new Channel();
 			c.started = now;
 			for (int k = 0; k < STREAMS; k++) {
 				c.angle[k] = (float) (k * Math.PI * 2 / STREAMS + RANDOM.nextDouble() * 0.5);
-				c.dist[k] = 0.5f + 0.45f * RANDOM.nextFloat();
+				c.dist[k] = 0.8f + 0.35f * RANDOM.nextFloat();
 				c.phase[k] = RANDOM.nextFloat() * 6.28f;
 			}
 			CHANNELS.put(id, c);
 		}
 		c.core = core;
+		c.front = front;
 		c.foot = foot;
 		c.radius = radius;
 		c.seen = now;
@@ -79,7 +83,7 @@ public final class KoizillaRegenVisuals {
 			// the streams drain back down once the channel stops
 			float fade = since <= LINGER ? 1f : 1f - (float) ((since - LINGER) / REACH_TICKS);
 			float age = (float) (now - c.started);
-			float thick = (float) Mth.clamp(c.radius * 0.028, 0.25, 1.8);
+			float thick = (float) Mth.clamp(c.radius * 0.04, 0.25, 2.0);
 			Vec3 core = c.core.subtract(cam);
 			collector.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WATER), (p, buffer) -> {
 				for (int k = 0; k < STREAMS; k++) stream(p, buffer, c, k, core, cam, age, fade, thick);
@@ -111,18 +115,23 @@ public final class KoizillaRegenVisuals {
 		return Mth.clamp((age - k * 3.5f) / REACH_TICKS, 0f, 1f);
 	}
 
-	/** A point of stream {@code k} at {@code t} (0 the water, 1 the chest), relative to the camera. */
+	/**
+	 * A point of stream {@code k} at {@code t} (0 the water, 1 the chest), relative to the camera. A cubic arc that bulges
+	 * out and up away from the body and comes in to the front of the chest from above and outside: the CI's pictures
+	 * showed round 21's first arcs (straight up close by, then into the light at the body's middle) running inside a
+	 * hundred-block giant's solid body, where nothing of them showed.
+	 */
 	private static Vec3 point(Channel c, int k, float t, Vec3 core, Vec3 cam, float age) {
 		double a = c.angle[k] + age * 0.012;
 		double d = c.radius * c.dist[k];
 		Vec3 from = new Vec3(c.core.x + Math.cos(a) * d - cam.x, c.foot - cam.y, c.core.z + Math.sin(a) * d - cam.z);
 		Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
-		double rise = Math.max(4.0, (core.y - from.y) * 0.9);
-		// a cubic arc: straight up out of the water, then over and into the chest from a little above
-		Vec3 p1 = from.add(0, rise, 0);
-		Vec3 p2 = core.add(out.scale(d * 0.35)).add(0, rise * 0.35, 0);
+		Vec3 to = core.add(c.front);
+		double h = Math.max(4.0, to.y - from.y);
+		Vec3 p1 = from.add(out.scale(d * 0.6)).add(0, h * 0.6, 0);
+		Vec3 p2 = to.add(out.scale(d * 0.75)).add(0, h * 0.35, 0);
 		double u = 1 - t;
-		Vec3 q = from.scale(u * u * u).add(p1.scale(3 * u * u * t)).add(p2.scale(3 * u * t * t)).add(core.scale(t * t * t));
+		Vec3 q = from.scale(u * u * u).add(p1.scale(3 * u * u * t)).add(p2.scale(3 * u * t * t)).add(to.scale(t * t * t));
 		// it twists round its own path as it goes, less near the chest
 		Vec3 side = new Vec3(-out.z, 0, out.x);
 		double wob = Math.sin(t * 9.0 + age * 0.25 + c.phase[k]) * d * 0.04 * (1 - t);
