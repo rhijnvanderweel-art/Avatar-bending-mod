@@ -72,9 +72,12 @@ final class KoizillaRegeneration extends ActiveAbility {
 		for (int dx = -ri; dx <= ri; dx += step) {
 			for (int dz = -ri; dz <= ri; dz += step) {
 				if (dx * dx + dz * dz > r * r) continue;
+				// the column's chunk, asked at the foot's own height (a height outside the world is never loaded: near the
+				// bottom of a world the scan below the foot used to end every column at once)
+				if (!level.isLoaded(p.set(Mth.floor(foot.x) + dx, fy, Mth.floor(foot.z) + dz))) continue;
 				for (int dy = -5; dy <= 3; dy++) {
+					if (fy + dy < level.getMinY() || fy + dy > level.getMaxY()) continue;
 					p.set(Mth.floor(foot.x) + dx, fy + dy, Mth.floor(foot.z) + dz);
-					if (!level.isLoaded(p)) break;
 					if (level.getFluidState(p).is(FluidTags.WATER)) {
 						n++;
 						break;
