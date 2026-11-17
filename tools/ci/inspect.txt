@@ -1,6 +1,4 @@
-src net.minecraft.world.level.levelgen.SurfaceRules
-grep levelgen/DensityFunctions
-javapg net.minecraft.world.level.levelgen.DensityFunctions max|min|gradient|Gradient|yClampedGradient
-lsres data/minecraft/worldgen/noise_settings
-javapg net.minecraft.world.level.biome.Climate$Sampler depth|sample
-javapg net.minecraft.world.level.levelgen.NoiseRouter depth|.*
+res data/minecraft/worldgen/noise_settings/floating_islands.json
+ls net/minecraft/world/level/levelgen/densityfunction
+ls net/minecraft/world/level/levelgen/surface
+res data/minecraft/worldgen/noise_settings/overworld.json
