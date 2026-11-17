@@ -16,6 +16,9 @@ public class WaterBlobRenderer extends EntityRenderer<WaterBlob, WaterBlobRender
 	public static class State extends EntityRenderState {
 		float size;
 		int stage;
+		/** The camera relative to the blob's foot (decision 130: its rim brightens where seen edge-on). */
+		net.minecraft.world.phys.Vec3 eye = net.minecraft.world.phys.Vec3.ZERO;
+		int seed;
 	}
 
 	public WaterBlobRenderer(EntityRendererProvider.Context context) {
@@ -32,6 +35,10 @@ public class WaterBlobRenderer extends EntityRenderer<WaterBlob, WaterBlobRender
 		super.extractRenderState(entity, state, partialTick);
 		state.size = entity.size();
 		state.stage = entity.state();
+		state.seed = entity.getId();
+		net.minecraft.world.phys.Vec3 cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera().position();
+		state.eye = cam.subtract(net.minecraft.util.Mth.lerp(partialTick, entity.xo, entity.getX()),
+				net.minecraft.util.Mth.lerp(partialTick, entity.yo, entity.getY()), net.minecraft.util.Mth.lerp(partialTick, entity.zo, entity.getZ()));
 	}
 
 	@Override
@@ -42,18 +49,17 @@ public class WaterBlobRenderer extends EntityRenderer<WaterBlob, WaterBlobRender
 	@Override
 	public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		float t = s.ageInTicks;
-		float wob = 0.12f * (float) Math.sin(t * 0.7f);
-		pose.pushPose();
-		pose.translate(0f, s.size * 0.5f, 0f);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees((t * 6f) % 360f));
-		pose.scale(s.size * (1f + wob), s.size * (1f - wob), s.size * (1f + wob));
-		WaterModels.water(collector, WaterModels.blob(), s, pose, s.lightCoords, 0xE0FFFFFF);
+		// decision 130: one heaving ball of water with foam over it; frost creeping over it while it hangs
+		net.minecraft.world.phys.Vec3 middle = new net.minecraft.world.phys.Vec3(0, s.size * 0.5, 0);
+		com.avatarbending.client.render.organic.WaterShapes.blob(collector, pose, middle, s.size * 0.5f, 0.28f, t, s.seed, 0xE0, s.lightCoords,
+				true, s.eye);
 		if (s.stage == WaterBlob.HANGING) {
-			// frost creeping over it before it breaks into spikes
-			pose.scale(1.06f, 1.06f, 1.06f);
-			WaterModels.ice(collector, WaterModels.blob(), s, pose, s.lightCoords, 0x70FFFFFF);
+			float r = s.size * 0.53f;
+			collector.order(2).submitCustomGeometry(pose,
+					net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.CRYSTAL),
+					(pp, b) -> com.avatarbending.client.render.organic.Organic.blob(pp, b, 0f, s.size * 0.5f, 0f, r, 0.12f, t * 0.3f, s.seed, 9, 14,
+							2f, 0f, 0x80FFFFFF, 0.6f, s.eye, s.lightCoords));
 		}
-		pose.popPose();
 		super.submit(s, pose, collector, camera);
 	}
 }

@@ -28,6 +28,8 @@ public class WaterSpoutRenderer extends EntityRenderer<WaterSpout, WaterSpoutRen
 		/** Height right now (it grows while the spout forms) and its full height. */
 		float height, fullHeight;
 		float driftX, driftZ;
+		/** The camera relative to the spout's foot (decision 130). */
+		net.minecraft.world.phys.Vec3 eye = net.minecraft.world.phys.Vec3.ZERO;
 	}
 
 	public WaterSpoutRenderer(EntityRendererProvider.Context context) {
@@ -46,6 +48,9 @@ public class WaterSpoutRenderer extends EntityRenderer<WaterSpout, WaterSpoutRen
 		state.fullHeight = entity.height();
 		state.driftX = (float) entity.driftX();
 		state.driftZ = (float) entity.driftZ();
+		net.minecraft.world.phys.Vec3 cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera().position();
+		state.eye = cam.subtract(Mth.lerp(partialTick, entity.xo, entity.getX()), Mth.lerp(partialTick, entity.yo, entity.getY()),
+				Mth.lerp(partialTick, entity.zo, entity.getZ()));
 	}
 
 	@Override
@@ -73,70 +78,70 @@ public class WaterSpoutRenderer extends EntityRenderer<WaterSpout, WaterSpoutRen
 		float t = s.ageInTicks;
 		int light = s.lightCoords;
 		float h = s.height;
-		// 0 while the swirl opens on the water, 1 once the column stands at full height
 		float formed = s.fullHeight <= 0 ? 1f : Mth.clamp(h / s.fullHeight, 0f, 1f);
-
-		// the foot: the swirl opens on the water first, then churns where the column leaves it
+		// decision 130: one smooth twisting column of water (round 21's stack of box rings), the water running up it
+		int n = Math.max(6, Math.round(h * 3f));
+		net.minecraft.world.phys.Vec3[] axis = new net.minecraft.world.phys.Vec3[n + 1];
+		float[] radii = new float[n + 1];
+		for (int k = 0; k <= n; k++) {
+			float f = k / (float) n;
+			float[] c = centre(s, f, t);
+			axis[k] = new net.minecraft.world.phys.Vec3(c[0], f * h, c[1]);
+			radii[k] = radius(f) + 0.04f * (float) Math.sin(t * 0.45f + k * 0.9f);
+		}
+		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, axis, radii, -t * 4f, 0xC8, light, true, s.eye, 0.9f);
+		// the foot: a swirl opening on the water
 		float[] foot = centre(s, 0f, t);
 		float open = Math.min(1f, t / 6f);
+		float w = 0.5f + 0.9f * open + 0.06f * (float) Math.sin(t * 0.3f);
 		pose.pushPose();
 		pose.translate(foot[0], -0.04f, foot[1]);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees((t * 14f) % 360f));
-		float w = 0.5f + 0.9f * open + 0.06f * (float) Math.sin(t * 0.3f);
-		pose.scale(w / TUBE_RADIUS, 0.2f, w / TUBE_RADIUS);
-		WaterModels.water(collector, WaterModels.tube(), s, pose, light, 0xB0E8F4FF);
+		WindModels.rotate(pose, Axis.XP.rotationDegrees(-90f));
+		WindModels.rotate(pose, Axis.ZP.rotationDegrees((t * 14f) % 360f));
+		collector.order(1).submitCustomGeometry(pose,
+				net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FOAM),
+				(pp, b) -> com.avatarbending.client.render.organic.Organic.lens(pp, b, w, 0.15f, 0.08f, 0.15f, t * 2f, 6, 24, 0xB0FFFFFF, 0f,
+						net.minecraft.world.phys.Vec3.ZERO, light));
 		pose.popPose();
-
-		// the spinning column: rings, each turning a little faster than the one above
-		int rings = Math.max(3, Math.round(h * 2f));
-		float ringH = h / rings;
-		for (int i = 0; i < rings; i++) {
-			float f = (i + 0.5f) / rings;
-			float[] c = centre(s, f, t);
-			float r = radius(f) + 0.03f * (float) Math.sin(t * 0.45f + i * 0.9f);
-			pose.pushPose();
-			pose.translate(c[0], i * ringH, c[1]);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees((t * (26f - 10f * f) + i * 23f) % 360f));
-			pose.scale(r / TUBE_RADIUS, ringH * 1.12f, r / TUBE_RADIUS);
-			WaterModels.water(collector, WaterModels.tube(), s, pose, light, 0xC8FFFFFF);
-			pose.popPose();
-		}
-
-		// two bands of foam winding up around the column
-		int steps = Math.max(6, Math.round(h * 4f));
+		// two bands of foam winding up round the column
+		int steps = Math.max(8, Math.round(h * 5f));
 		for (int band = 0; band < 2; band++) {
 			float phase = band * TWO_PI / 2f - t * 0.22f;
-			float[] prev = null;
+			net.minecraft.world.phys.Vec3[] pts = new net.minecraft.world.phys.Vec3[steps + 1];
+			float[] thin = new float[steps + 1];
 			for (int k = 0; k <= steps; k++) {
 				float f = k / (float) steps;
 				float[] c = centre(s, f, t);
 				float a = phase + f * TWO_PI * 2f;
 				float r = radius(f) + 0.06f;
-				float[] p = {c[0] + (float) Math.cos(a) * r, f * h, c[1] + (float) Math.sin(a) * r};
-				if (prev != null) link(pose, collector, s, light, prev, p, 0.9f, 0xC8F2FBFF);
-				prev = p;
+				pts[k] = new net.minecraft.world.phys.Vec3(c[0] + Math.cos(a) * r, f * h, c[1] + Math.sin(a) * r);
+				thin[k] = 0.06f;
 			}
+			com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, pts, thin, -t * 6f, 0xC0, light, false, s.eye, 0.5f);
 		}
-
-		// the cup around the rider's feet: two wider rings at the top of the column
-		for (int i = 0; i < 2; i++) {
-			float r = radius(1f) + 0.15f + i * 0.2f;
-			pose.pushPose();
-			pose.translate(0f, h - 0.2f + i * 0.3f, 0f);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees((-t * (30f + i * 8f) + i * 40f) % 360f));
-			pose.scale(r / TUBE_RADIUS, 0.3f, r / TUBE_RADIUS);
-			WaterModels.water(collector, WaterModels.tube(), s, pose, light, i == 1 ? 0xB8FFFFFF : 0xC8FFFFFF);
-			pose.popPose();
+		// the cup round the rider's feet: a rolling ring of water at the top
+		int m = 28;
+		float cup = radius(1f) + 0.25f;
+		net.minecraft.world.phys.Vec3[] ring = new net.minecraft.world.phys.Vec3[m + 1];
+		float[] fat = new float[m + 1];
+		for (int k = 0; k <= m; k++) {
+			double a = k * Math.PI * 2 / m - t * 0.3;
+			ring[k] = new net.minecraft.world.phys.Vec3(Math.cos(a) * cup, h - 0.05 + 0.08 * Math.sin(a * 3 + t * 0.4), Math.sin(a) * cup);
+			fat[k] = 0.16f;
 		}
-		// a few splashes thrown off the rim once the column stands
+		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, ring, fat, t * 3f, 0xC8, light, true, s.eye, 0.9f);
+		// splashes thrown off the rim once the column stands
 		if (formed > 0.8f) {
 			for (int k = 0; k < 4; k++) {
 				float a = k * TWO_PI / 4f + t * 0.3f;
-				float lift = 0.2f + 0.18f * (float) Math.sin(t * 0.5f + k * 1.7f);
-				float r0 = radius(1f) + 0.5f;
-				float[] from = {(float) Math.cos(a) * r0, h + 0.4f, (float) Math.sin(a) * r0};
-				float[] to = {(float) Math.cos(a + 0.45f) * (r0 + 0.35f), h + 0.4f + lift, (float) Math.sin(a + 0.45f) * (r0 + 0.35f)};
-				link(pose, collector, s, light, from, to, 1.1f, 0xD0F2FBFF);
+				float lift = 0.25f + 0.2f * (float) Math.sin(t * 0.5f + k * 1.7f);
+				float r0 = cup + 0.2f;
+				net.minecraft.world.phys.Vec3 from = new net.minecraft.world.phys.Vec3(Math.cos(a) * r0, h, Math.sin(a) * r0);
+				net.minecraft.world.phys.Vec3 to = new net.minecraft.world.phys.Vec3(Math.cos(a + 0.45f) * (r0 + 0.5f), h + lift, Math.sin(a + 0.45f) * (r0 + 0.5f));
+				net.minecraft.world.phys.Vec3[] arc = com.avatarbending.client.render.organic.WaterShapes.arc(from, to, 0.2, 5,
+						net.minecraft.world.phys.Vec3.ZERO);
+				com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, arc,
+						com.avatarbending.client.render.organic.WaterShapes.taper(0.07f, 0.02f, 5), t * 4f, 0xC0, light, false, s.eye, 0.5f);
 			}
 		}
 		super.submit(s, pose, collector, camera);

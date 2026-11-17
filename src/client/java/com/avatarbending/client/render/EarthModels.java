@@ -119,13 +119,35 @@ public final class EarthModels {
 
 	/** Solid rock, lit by the world at {@code light}. */
 	public static void rock(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light) {
-		collector.submitModel(model, state, pose, RenderTypes.entitySolid(ROCK), light, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
+		rock(collector, model, state, pose, light, 0xFFFFFFFF);
 	}
 
-	/** Solid rock tinted by {@code argb} (the colour of the ground it was torn from). */
+	/**
+	 * Solid rock tinted by {@code argb} (the colour of the ground it was torn from). Decision 130: the boulder, the rock
+	 * chips and the Stone Fists' gauntlet are real rough rocks now ({@link com.avatarbending.client.render.organic.Organic#rock},
+	 * lumpy and faceted), no longer boxes; the slabs stay slabs.
+	 */
 	public static void rock(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light, int argb) {
+		float radius = model == boulder ? 0.5f : model == chunk ? 0.26f : model == gauntlet ? 0.19f : -1f;
+		if (radius > 0f) {
+			rough(collector, pose, radius, model == boulder ? 3 : model == chunk ? 11 : 7, model == gauntlet, light, argb);
+			return;
+		}
 		collector.submitModel(model, state, pose, RenderTypes.entitySolid(ROCK), light, OverlayTexture.NO_OVERLAY, argb, null,
 				EntityRenderState.NO_OUTLINE);
+	}
+
+	/** A rough rock of {@code radius} under the pose (decision 130); a gauntlet is stretched down the arm round the fist. */
+	public static void rough(SubmitNodeCollector collector, PoseStack pose, float radius, int seed, boolean gauntlet, int light, int argb) {
+		pose.pushPose();
+		if (gauntlet) {
+			pose.translate(0f, 0.06f, 0f);
+			pose.scale(1f, 1.55f, 1f);
+		}
+		float rough = gauntlet ? 0.16f : 0.24f;
+		collector.submitCustomGeometry(pose, RenderTypes.entitySolid(com.avatarbending.client.render.organic.Organic.BOULDER), (p, b) ->
+				com.avatarbending.client.render.organic.Organic.rock(p, b, radius, seed, rough, radius * 0.16f, Math.max(0.5f, radius * 2f), argb, light));
+		pose.popPose();
 	}
 
 	/** Translucent drifting dust. */

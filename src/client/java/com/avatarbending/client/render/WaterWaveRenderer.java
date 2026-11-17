@@ -24,6 +24,8 @@ public class WaterWaveRenderer extends EntityRenderer<WaterWave, WaterWaveRender
 		int stage;
 		int stageAge;
 		boolean big;
+		/** The camera relative to the wave's foot, in the wave's own turned frame (decision 130). */
+		net.minecraft.world.phys.Vec3 eye = net.minecraft.world.phys.Vec3.ZERO;
 	}
 
 	public WaterWaveRenderer(EntityRendererProvider.Context context) {
@@ -44,6 +46,12 @@ public class WaterWaveRenderer extends EntityRenderer<WaterWave, WaterWaveRender
 		state.stage = entity.state();
 		state.stageAge = entity.stateAge();
 		state.big = entity.big();
+		net.minecraft.world.phys.Vec3 cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera().position();
+		net.minecraft.world.phys.Vec3 rel = cam.subtract(net.minecraft.util.Mth.lerp(partialTick, entity.xo, entity.getX()),
+				net.minecraft.util.Mth.lerp(partialTick, entity.yo, entity.getY()), net.minecraft.util.Mth.lerp(partialTick, entity.zo, entity.getZ()));
+		// into the frame the wave is drawn in (turned by its yaw round y)
+		double a = Math.toRadians(state.yaw);
+		state.eye = new net.minecraft.world.phys.Vec3(rel.x * Math.cos(a) + rel.z * Math.sin(a), rel.y, -rel.x * Math.sin(a) + rel.z * Math.cos(a));
 	}
 
 	@Override
@@ -55,7 +63,6 @@ public class WaterWaveRenderer extends EntityRenderer<WaterWave, WaterWaveRender
 	public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		float t = s.ageInTicks;
 		float rise = Math.min(1f, t / 6f);
-		float hScale = s.height / 1.75f * rise;
 		float crash = s.stage == WaterWave.CRASHING ? Math.min(1f, s.stageAge / (float) WaterWave.CRASH_TICKS) : 0f;
 		float fade = s.stage == WaterWave.FADING ? Math.min(1f, s.stageAge / (float) WaterWave.FADE_TICKS) : 0f;
 		// crashing: the wave rears up for a moment, then falls apart; fading: it flattens out
@@ -63,22 +70,59 @@ public class WaterWaveRenderer extends EntityRenderer<WaterWave, WaterWaveRender
 		float flatten = 1f - fade * 0.95f;
 		int alpha = (int) (225 * (1f - Math.max(fade, crash > 0.6f ? (crash - 0.6f) / 0.4f : 0f)));
 		if (alpha <= 4) return;
-		int slices = Math.max(1, Math.round(s.width));
-		float sliceW = s.width / slices;
+		float depth = (s.big ? 1.25f : 1f) * (0.85f + 0.3f * rise);
+		// decision 130: one smooth sheet of water curling over at its crest (round 21: block-wide box slices), its
+		// profile from the low back up over the crest and down into the lip, rippling along its width, foam along the lip
+		int cols = Math.max(6, Math.round(s.width * 3f));
+		int rows = 14;
+		float[][][] pts = new float[rows + 1][cols + 1][];
+		float[][] lip = new float[cols + 1][];
+		for (int j = 0; j <= cols; j++) {
+			float x = -s.width / 2f + s.width * j / cols;
+			float edge = Math.abs(x) / (s.width / 2f);
+			float swell = 1f + 0.12f * (float) Math.sin(t * 0.45f + j * 0.6f);
+			float h = s.height * rise * swell * rear * flatten * (1f - 0.45f * edge * edge);
+			float curl = (0.55f + 0.25f * (float) Math.sin(t * 0.3f + j * 0.8f)) * (1f - fade);
+			for (int i = 0; i <= rows; i++) {
+				float u = i / (float) rows;
+				// the profile: up the long back to the crest, then a curl forward and down (an arc from the crest)
+				float y, z;
+				if (u <= 0.55f) {
+					float v = u / 0.55f;
+					z = depth * (-0.9f + 1.15f * v);
+					y = h * (float) Math.sin(v * Math.PI / 2);
+				} else {
+					float v = (u - 0.55f) / 0.45f;
+					double phi = v * Math.PI * (0.5 + 0.6 * curl);
+					float rc = 0.45f * h;
+					z = depth * 0.25f + rc * (float) Math.sin(phi);
+					y = h - rc * (1f - (float) Math.cos(phi));
+				}
+				pts[i][j] = new float[]{x, Math.max(0f, y), z};
+			}
+			lip[j] = pts[rows][j];
+		}
+		float flow = t * 0.04f;
+		net.minecraft.world.phys.Vec3 eye = s.eye;
+		int a = alpha;
 		pose.pushPose();
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(-s.yaw));
-		for (int i = 0; i < slices; i++) {
-			float off = (i + 0.5f) * sliceW - s.width / 2f;
-			float edge = Math.abs(off) / (s.width / 2f); // lower towards the ends of the wave
-			float swell = 1f + 0.12f * (float) Math.sin(t * 0.45f + i * 0.9f);
-			float sh = hScale * swell * rear * flatten * (1f - 0.45f * edge * edge);
-			pose.pushPose();
-			pose.translate(off, 0f, 0.15f * (float) Math.sin(t * 0.3f + i * 1.3f));
-			pose.scale(sliceW * 1.02f, sh, (s.big ? 1.25f : 1f) * (0.85f + 0.3f * rise));
-			WaterModels.water(collector, WaterModels.waveBody(), s, pose, s.lightCoords, alpha << 24 | 0xFFFFFF);
-			WaterModels.water(collector, WaterModels.waveFoam(), s, pose, s.lightCoords, Math.min(255, alpha + 20) << 24 | 0xF2FAFF);
-			pose.popPose();
+		collector.order(1).submitCustomGeometry(pose,
+				net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FLOW),
+				(pp, b) -> com.avatarbending.client.render.organic.Organic.sheet(pp, b, pts, s.width / 2f, 1f, -flow, a << 24 | 0xFFFFFF, 0.9f,
+						eye, s.lightCoords));
+		collector.order(2).submitCustomGeometry(pose,
+				net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FOAM),
+				(pp, b) -> com.avatarbending.client.render.organic.Organic.sheet(pp, b, pts, s.width / 3f, 1.5f, -flow * 2f,
+						(int) (a * 0.35f) << 24 | 0xFFFFFF, 0.4f, eye, s.lightCoords));
+		net.minecraft.world.phys.Vec3[] crest = new net.minecraft.world.phys.Vec3[cols + 1];
+		float[] froth = new float[cols + 1];
+		for (int j = 0; j <= cols; j++) {
+			crest[j] = new net.minecraft.world.phys.Vec3(lip[j][0], lip[j][1], lip[j][2]);
+			froth[j] = 0.22f * (s.big ? 1.3f : 1f) * (0.8f + 0.2f * (float) Math.sin(t * 0.7f + j));
 		}
+		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, crest, froth, t * 2f, Math.min(255, a + 20), s.lightCoords,
+				true, eye, 0.6f);
 		pose.popPose();
 		super.submit(s, pose, collector, camera);
 	}

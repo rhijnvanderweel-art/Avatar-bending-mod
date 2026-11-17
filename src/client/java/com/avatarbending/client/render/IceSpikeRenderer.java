@@ -11,7 +11,10 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 
 import com.avatarbending.entity.IceSpike;
 
-/** An ice spike, point first along its flight; a dropped one lies on the ground and shrinks as it melts. */
+/**
+ * An ice spike (decision 130: a faceted crystal of see-through ice), point first along its flight; a dropped one lies on the
+ * ground and shrinks as it melts.
+ */
 public class IceSpikeRenderer extends EntityRenderer<IceSpike, IceSpikeRenderer.State> {
 	public static class State extends EntityRenderState {
 		float size;
@@ -66,8 +69,8 @@ public class IceSpikeRenderer extends EntityRenderer<IceSpike, IceSpikeRenderer.
 		if (s.kind == IceSpike.SHOT) WindModels.rotate(pose, Axis.ZP.rotationDegrees((s.ageInTicks * 25f) % 360f));
 		// the model's base sits at the origin; centre the spike on the entity
 		pose.translate(0f, 0f, -0.6f * scale);
-		pose.scale(scale, scale, scale);
-		WaterModels.ice(collector, WaterModels.spike(), s, pose, s.lightCoords, alpha << 24 | 0xFFFFFF);
+		// decision 130: a real crystal of ice, six flat faces and long points (round 21: a box spike)
+		com.avatarbending.client.render.organic.WaterShapes.crystal(collector, pose, 1.25f * scale, 0.15f * scale, alpha, s.lightCoords);
 		pose.popPose();
 		super.submit(s, pose, collector, camera);
 	}

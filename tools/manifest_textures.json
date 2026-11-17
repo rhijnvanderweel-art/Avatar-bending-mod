@@ -825,6 +825,11 @@
   "description": "64x64 seamless dark-red thread texture (bloodbending strings)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/boulder.png",
+  "category": "Entities",
+  "description": "64x64 rough rock plates with cracks, flecks and moss (boulders, gauntlets, chips) (decision 130)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/earth/dust.png",
   "category": "Effects",
   "description": "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)"
@@ -1188,6 +1193,21 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/wisp.png",
   "category": "Effects",
   "description": "512x256: 8 curls of wind (white); smooth effect texture, decision 128"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/crystal.png",
+  "category": "Entities",
+  "description": "64x64 ice crystal with facet lines and bright edges (Frost Barrage, Deep Freeze) (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/flow.png",
+  "category": "Entities",
+  "description": "64x64 flowing see-through water, streaks along v (the water revamp's tubes and sheets) (decision 130)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/water/foam.png",
+  "category": "Entities",
+  "description": "64x64 white foam lace with holes (crests, rims, jet heads) (decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",

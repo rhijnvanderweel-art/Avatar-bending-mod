@@ -24,6 +24,7 @@ import com.avatarbending.ability.water.FrostBarrage;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.render.model.MeshAsset;
+import com.avatarbending.client.render.organic.WaterShapes;
 import com.avatarbending.config.BendingConfig;
 
 /**
@@ -143,21 +144,25 @@ public final class WaterVisualsRenderer {
 		double viewYaw = Math.toRadians(e.getViewYRot(pt));
 		Vec3 up = new Vec3(-Math.cos(viewYaw), 0, -Math.sin(viewYaw)).cross(dir);
 		Vec3 hands = self ? eye.add(dir.scale(1.0)).add(up.scale(-0.5)) : eye.add(dir.scale(0.7)).add(0, -0.3, 0);
-		EntityRenderState st = state(t);
 		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());
 		if (k < 200) {
+			// decision 130: a heaving ball of water between the hands, streams of water spiralling up into it
 			float charge = Math.max(0, k - 1) / 100f;
-			float size = (0.62f - 0.3f * charge) * (moon ? 1.5f : 1f) * (self ? 0.65f : 1f);
-			Vec3 at = hands.subtract(cam);
-			pose.pushPose();
-			pose.translate(at.x, at.y, at.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(t * (12f + 30f * charge) % 360f));
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(t * 7f % 360f));
-			pose.scale(size, size, size);
-			WaterModels.water(c, WindModels.ball(), st, pose, light, (self ? 0xB0 : 0xE6) << 24 | 0xFFFFFF);
-			pose.scale(1.5f, 0.35f, 1.5f);
-			WaterModels.water(c, WaterModels.tube(), st, pose, light, 0x90FFFFFF);
-			pose.popPose();
+			float radius = (0.32f + 0.12f * charge) * (moon ? 1.5f : 1f) * (self ? 0.65f : 1f);
+			WaterShapes.blob(c, pose, hands.subtract(cam), radius, 0.22f + 0.25f * charge, t * (1f + charge), e.getId(), self ? 0xB0 : 0xE6, light, true);
+			int streams = self ? 2 : 3;
+			for (int s = 0; s < streams; s++) {
+				Vec3[] pts = new Vec3[9];
+				float[] radii = new float[9];
+				for (int i = 0; i <= 8; i++) {
+					float u = i / 8f;
+					double a = s * Math.PI * 2 / streams + u * 3.2 + t * 0.32;
+					double rr = (1.15 - charge * 0.3) * (1 - u) + radius * 0.6 * u;
+					pts[i] = hands.add(Math.cos(a) * rr, -1.1 * (1 - u) * (1 - u), Math.sin(a) * rr).subtract(cam);
+					radii[i] = 0.05f + 0.06f * u;
+				}
+				WaterShapes.tube(c, pose, pts, radii, t * 2f, self ? 0x90 : 0xC8, light, false);
+			}
 			return;
 		}
 		double length = (k - 200) / 2.0;
@@ -168,40 +173,33 @@ public final class WaterVisualsRenderer {
 			from = hands.add(dir.scale(1.2));
 			length -= 1.2;
 		}
-		float yaw = (float) Math.toDegrees(Math.atan2(dir.x, dir.z));
-		float pitch = (float) Math.toDegrees(-Math.asin(Mth.clamp(dir.y, -1, 1)));
-		Vec3 rel = from.subtract(cam);
-		pose.pushPose();
-		pose.translate(rel.x, rel.y, rel.z);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(yaw));
-		WindModels.rotate(pose, Axis.XP.rotationDegrees(pitch));
-		// the core: a solid jet, slightly pulsing with the pressure
+		// decision 130: a churning jet (its radius swells and shudders along it), a spiral of water wound round it and a
+		// head of white foam where it ends
+		int n = Math.max(6, (int) (length * 2.5));
+		Vec3[] axis = new Vec3[n + 1];
+		float[] radii = new float[n + 1];
 		float pulse = 1f + 0.08f * Mth.sin(t * 1.7f);
-		pose.pushPose();
-		pose.scale(radius * 2f / 0.2f * pulse, radius * 2f / 0.2f * pulse, (float) (length / 0.5));
-		WaterModels.water(c, WaterModels.segment(), st, pose, WindModels.FULL_BRIGHT, (self ? 0xC0 : 0xF0) << 24 | 0xFFFFFF);
-		pose.popPose();
-		// rings spinning along it
-		double spacing = 1.4;
-		double flow = (t * 0.9) % spacing;
-		for (double d = flow; d < length; d += spacing) {
-			if (self && d < 1.2) continue;
-			pose.pushPose();
-			pose.translate(0, 0, d);
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(90f));
-			WindModels.rotate(pose, Axis.YP.rotationDegrees((float) (t * 25f + d * 40f) % 360f));
-			float r = radius * 2.6f;
-			pose.scale(r, r * 0.6f, r);
-			WaterModels.water(c, WaterModels.tube(), st, pose, WindModels.FULL_BRIGHT, 0x88FFFFFF);
-			pose.popPose();
+		for (int i = 0; i <= n; i++) {
+			float u = i / (float) n;
+			axis[i] = from.add(dir.scale(length * u)).subtract(cam);
+			radii[i] = radius * pulse * (1f + 0.18f * Mth.sin(u * 12f - t * 1.3f) + 0.1f * Mth.sin(u * 29f + t * 2.1f)) * (0.8f + 0.2f * Math.min(1f, u * 6f));
 		}
-		// foam where it ends
-		pose.translate(0, 0, length);
-		float f = radius * 2.4f;
-		pose.scale(f, f, f);
-		WindModels.rotate(pose, Axis.ZP.rotationDegrees(t * 30f % 360f));
-		WaterModels.foam(c, WindModels.ball(), st, pose, WindModels.FULL_BRIGHT, 0xD0FFFFFF);
-		pose.popPose();
+		WaterShapes.tube(c, pose, axis, radii, t * 3f, self ? 0xC0 : 0xF0, WindModels.FULL_BRIGHT, true);
+		Vec3 side = dir.cross(new Vec3(0, 1, 0));
+		if (side.lengthSqr() < 1e-4) side = new Vec3(1, 0, 0);
+		side = side.normalize();
+		Vec3 lift = side.cross(dir).normalize();
+		int m = Math.max(8, (int) (length * 6));
+		Vec3[] spiral = new Vec3[m + 1];
+		float[] thin = new float[m + 1];
+		for (int i = 0; i <= m; i++) {
+			double d = length * i / m;
+			double a = d * 2.2 - t * 0.6;
+			spiral[i] = from.add(dir.scale(d)).add(side.scale(Math.cos(a) * radius * 1.45)).add(lift.scale(Math.sin(a) * radius * 1.45)).subtract(cam);
+			thin[i] = radius * 0.22f;
+		}
+		if (!self || length > 2) WaterShapes.tube(c, pose, spiral, thin, t * 4f, 0xA0, WindModels.FULL_BRIGHT, false);
+		WaterShapes.foamBall(c, pose, from.add(dir.scale(length)).subtract(cam), radius * 2.2f, t, e.getId(), 0xD8, WindModels.FULL_BRIGHT);
 	}
 
 	private static Vec3 lerpPos(Entity e, float pt) {
@@ -218,16 +216,35 @@ public final class WaterVisualsRenderer {
 		Vec3 eye = e.getEyePosition(pt);
 		Vec3 center = eye.add(e.getViewVector(pt).scale(cfg.d("distance"))).add(0, -0.3, 0).subtract(cam);
 		float t = e.tickCount + pt;
-		EntityRenderState st = state(t);
+		int light = EarthVisualsRenderer.lightAt(e.level(), center.add(cam));
+		int alpha = Math.max(40, (self ? 120 : 210) - wear * 30);
+		float ragged = Math.min(0.35f, wear * 0.12f);
+		// decision 130: a lens of water bulging towards the threat, rings rippling out over it, a rolling rim of foam
 		pose.pushPose();
 		pose.translate(center.x, center.y, center.z);
 		WindModels.rotate(pose, Axis.YP.rotationDegrees(-e.getViewYRot(pt)));
 		WindModels.rotate(pose, Axis.XP.rotationDegrees(e.getViewXRot(pt)));
 		WindModels.rotate(pose, Axis.ZP.rotationDegrees((t * 3f) % 360f));
 		float wobble = 1f + 0.03f * (float) Math.sin(t * 0.5f);
-		pose.scale(radius * wobble, radius / wobble, radius);
-		int alpha = (self ? 120 : 200) - wear * 30;
-		WaterModels.water(c, WaterModels.shield(), st, pose, EarthVisualsRenderer.lightAt(e.level(), center.add(cam)), alpha << 24 | 0xFFFFFF);
+		float r = radius * wobble;
+		c.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FLOW), (pp, b) ->
+				com.avatarbending.client.render.organic.Organic.lens(pp, b, r, radius * 0.28f, 0.06f, ragged, t, 10, 28, alpha << 24 | 0xFFFFFF, 0f,
+						Vec3.ZERO, light));
+		c.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FOAM), (pp, b) ->
+				com.avatarbending.client.render.organic.Organic.lens(pp, b, r * 1.02f, radius * 0.3f, 0.09f, ragged, t * 1.6f, 6, 24,
+						(int) (alpha * 0.45f) << 24 | 0xFFFFFF, 0f, Vec3.ZERO, light));
+		int n = 32;
+		Vec3[] rim = new Vec3[n + 1];
+		float[] rr = new float[n + 1];
+		for (int i = 0; i <= n; i++) {
+			double a = 2 * Math.PI * i / n;
+			float tear = 1f - ragged * (0.5f + 0.5f * Mth.sin((float) (a * 7 + t * 0.13)));
+			rim[i] = new Vec3(Math.cos(a) * r * tear, Math.sin(a) * r * tear, 0.02);
+			rr[i] = 0.07f + 0.03f * Mth.sin((float) (a * 5 + t * 0.4));
+		}
+		c.order(2).submitCustomGeometry(pose, RenderTypes.entityTranslucent(com.avatarbending.client.render.organic.Organic.FOAM), (pp, b) ->
+				com.avatarbending.client.render.organic.Organic.tube(pp, b, rim, rr, 6, 1f, 0.6f, -t * 0.05f, (int) (alpha * 0.9f) << 24 | 0xFFFFFF,
+						0f, Vec3.ZERO, light));
 		pose.popPose();
 	}
 
@@ -251,8 +268,8 @@ public final class WaterVisualsRenderer {
 			WindModels.rotate(pose, Axis.ZP.rotationDegrees((spin * 4f + i * 50f) % 360f));
 			float s = size * 0.55f;
 			pose.translate(0f, 0f, -0.6f * s);
-			pose.scale(s, s, s);
-			WaterModels.ice(c, WaterModels.spike(), st, pose, light, (self ? 0xA0 : 0xE6) << 24 | 0xFFFFFF);
+			// decision 130: a real crystal of ice, six flat faces and long points, not a box
+			WaterShapes.crystal(c, pose, 1.25f * s, 0.15f * s, self ? 0xA8 : 0xE6, light);
 			pose.popPose();
 		}
 	}
@@ -260,17 +277,23 @@ public final class WaterVisualsRenderer {
 	/** Crashing Wave charging: water swirling up around the bender's legs, a bright surge once fully charged. */
 	private static void gather(PoseStack pose, SubmitNodeCollector c, LivingEntity e, boolean full, Vec3 cam, float pt) {
 		float t = e.tickCount + pt;
-		Vec3 rel = lerpPos(e, pt).subtract(cam);
-		EntityRenderState st = state(t);
+		Vec3 feet = lerpPos(e, pt);
 		int light = EarthVisualsRenderer.lightAt(e.level(), e.position());
-		for (int k = 0; k < (full ? 3 : 2); k++) {
-			pose.pushPose();
-			pose.translate(rel.x, rel.y + 0.1 + k * 0.45, rel.z);
-			WindModels.rotate(pose, Axis.YP.rotationDegrees((t * (18f + k * 6f) * (k % 2 == 0 ? 1 : -1)) % 360f));
-			float w = (full ? 2.2f : 1.6f) - k * 0.35f;
-			pose.scale(w, 0.32f, w);
-			WaterModels.water(c, WaterModels.tube(), st, pose, light, (full ? 0xE8 : 0xB8) << 24 | 0xFFFFFF);
-			pose.popPose();
+		// decision 130: ribbons of water spiralling up round the legs, faster and higher once the wave is full
+		int bands = full ? 3 : 2;
+		for (int k = 0; k < bands; k++) {
+			int n = 28;
+			Vec3[] pts = new Vec3[n + 1];
+			float[] radii = new float[n + 1];
+			float w = (full ? 1.15f : 0.85f) - k * 0.15f;
+			float spin = (0.22f + 0.06f * k) * (k % 2 == 0 ? 1 : -1);
+			for (int i = 0; i <= n; i++) {
+				float u = i / (float) n;
+				double a = u * Math.PI * 3 + t * spin + k * 2.1;
+				pts[i] = feet.add(Math.cos(a) * w, 0.12 + k * 0.32 + u * (full ? 0.9 : 0.55), Math.sin(a) * w).subtract(cam);
+				radii[i] = (full ? 0.13f : 0.1f) * Mth.sin(u * (float) Math.PI) + 0.02f;
+			}
+			WaterShapes.tube(c, pose, pts, radii, t * 2f, full ? 0xE8 : 0xB8, light, true);
 		}
 	}
 
@@ -388,25 +411,34 @@ public final class WaterVisualsRenderer {
 				case LASH -> lash(pose, c, st, t, (float) age, cam, level);
 				case FROST -> frostLine(pose, c, st, t, f, cam, level);
 				case TARGET -> {
-					Vec3 rel = t.pos.subtract(cam);
-					pose.pushPose();
-					pose.translate(rel.x, rel.y + 0.05, rel.z);
-					WindModels.rotate(pose, Axis.YP.rotationDegrees((float) (age * 5 % 360)));
-					float s = t.size * (1f + 0.05f * (float) Math.sin(age * 0.6)) / 0.5f;
-					pose.scale(s, 0.4f, s);
-					WaterModels.ice(c, WaterModels.tube(), st, pose, EarthVisualsRenderer.lightAt(level, t.pos),
-							(int) (170 * Math.min(1f, f * 5f)) << 24 | 0xFFFFFF);
-					pose.popPose();
+					// decision 130: a ring of ice crystals growing up out of the ground where the ice will fall
+					int light = EarthVisualsRenderer.lightAt(level, t.pos);
+					float grow = Math.min(1f, f * 5f);
+					int n = Math.max(8, (int) (t.size * 5));
+					for (int j = 0; j < n; j++) {
+						double a = j * Math.PI * 2 / n + age * 0.02;
+						Vec3 rel = t.pos.add(Math.cos(a) * t.size, 0.02, Math.sin(a) * t.size).subtract(cam);
+						pose.pushPose();
+						pose.translate(rel.x, rel.y, rel.z);
+						WindModels.rotate(pose, Axis.YP.rotationDegrees((float) Math.toDegrees(-a) + 90f));
+						WindModels.rotate(pose, Axis.XP.rotationDegrees(-70f - (j % 3) * 6f));
+						WaterShapes.crystal(c, pose, (0.45f + 0.2f * (j % 3)) * grow, 0.08f * grow, 0xC8, light);
+						pose.popPose();
+					}
 				}
 				case RING -> {
+					// decision 130: a ring of water rolling outward, thinning as it goes
 					float ease = 1f - (1f - f) * (1f - f);
-					Vec3 rel = t.pos.subtract(cam);
-					pose.pushPose();
-					pose.translate(rel.x, rel.y, rel.z);
-					float s = (0.5f + ease * (t.size - 0.5f)) / 0.5f;
-					pose.scale(s, 0.35f * (1f - f) + 0.05f, s);
-					WaterModels.water(c, WaterModels.tube(), st, pose, EarthVisualsRenderer.lightAt(level, t.pos), (int) (210 * (1f - f)) << 24 | 0xFFFFFF);
-					pose.popPose();
+					float r = 0.5f + ease * (t.size - 0.5f);
+					int n = 40;
+					Vec3[] ring = new Vec3[n + 1];
+					float[] radii = new float[n + 1];
+					for (int j = 0; j <= n; j++) {
+						double a = j * Math.PI * 2 / n;
+						ring[j] = t.pos.add(Math.cos(a) * r, 0.12 * (1 - f) + 0.05 * Math.sin(a * 6 + age * 0.5), Math.sin(a) * r).subtract(cam);
+						radii[j] = 0.22f * (1f - f) + 0.04f;
+					}
+					WaterShapes.tube(c, pose, ring, radii, (float) age * 3f, (int) (220 * (1f - f)), EarthVisualsRenderer.lightAt(level, t.pos), true);
 				}
 				case TENTACLE -> tentacleStrike(pose, c, st, t, f, cam);
 				default -> {
@@ -420,14 +452,19 @@ public final class WaterVisualsRenderer {
 		float head = Math.min(1f, f * 1.6f);
 		float tail = Math.max(0f, f * 1.6f - 0.6f);
 		if (head <= tail) return;
-		int n = 8;
-		Vec3 prev = null;
+		// decision 130: one smooth rope of water running along the arc, thick in its middle, its head a drop
+		int n = 14;
+		Vec3[] pts = new Vec3[n + 1];
+		float[] radii = new float[n + 1];
 		for (int i = 0; i <= n; i++) {
 			float u = tail + (head - tail) * i / n;
-			Vec3 p = arc(t.pos, t.dir, u);
-			if (prev != null) link(pose, c, st, prev.subtract(cam), p.subtract(cam), false);
-			prev = p;
+			pts[i] = arc(t.pos, t.dir, u).subtract(cam);
+			float w = i / (float) n;
+			radii[i] = 0.05f + 0.09f * Mth.sin(w * (float) Math.PI) + (i == n ? 0.03f : 0f);
 		}
+		int light = EarthVisualsRenderer.lightAt(level, t.pos);
+		WaterShapes.tube(c, pose, pts, radii, st.ageInTicks * 3f, 0xE0, light, true);
+		WaterShapes.blob(c, pose, pts[n], 0.11f, 0.3f, st.ageInTicks, (int) t.start, 0xE0, light, false);
 	}
 
 	private static Vec3 arc(Vec3 from, Vec3 vec, float u) {
@@ -451,15 +488,23 @@ public final class WaterVisualsRenderer {
 		side = side.normalize();
 		Vec3 up = side.cross(dir).normalize();
 		boolean left = (t.flags & 2) != 0;
-		int n = 12;
-		Vec3 prev = t.pos;
-		for (int i = 1; i <= n; i++) {
+		boolean moon = (t.flags & 4) != 0;
+		// decision 130: one smooth rope of water uncoiling in a travelling S, tapering to a heavy drop at the tip that
+		// cracks into foam at full reach
+		int n = 20;
+		Vec3[] pts = new Vec3[n + 1];
+		float[] radii = new float[n + 1];
+		for (int i = 0; i <= n; i++) {
 			float u = i / (float) n;
 			double wave = Math.sin(u * Math.PI * 2 - age * 1.1) * 0.35 * (1 - u * 0.6) * (1 - ease * 0.7);
-			Vec3 p = t.pos.add(dir.scale(reach * u)).add(side.scale(wave * (left ? -1 : 1))).add(up.scale(Math.sin(u * Math.PI) * 0.25));
-			link(pose, c, st, prev.subtract(cam), p.subtract(cam), false);
-			prev = p;
+			pts[i] = t.pos.add(dir.scale(reach * u)).add(side.scale(wave * (left ? -1 : 1))).add(up.scale(Math.sin(u * Math.PI) * 0.25)).subtract(cam);
+			radii[i] = (moon ? 0.2f : 0.15f) * (1f - 0.7f * u) + 0.02f;
 		}
+		int light = EarthVisualsRenderer.lightAt(level, t.pos);
+		WaterShapes.tube(c, pose, pts, radii, age * 4f, 0xE8, light, true);
+		WaterShapes.blob(c, pose, pts[n], moon ? 0.14f : 0.1f, 0.35f, age * 2f, (int) t.start, 0xE8, light, false);
+		float crack = 1f - Math.abs(age - delay) / 2f;
+		if (crack > 0f) WaterShapes.foamBall(c, pose, pts[n], 0.18f + 0.3f * (1f - crack), age, (int) t.start, (int) (230 * crack), light);
 	}
 
 	/** One strike of the full-moon tentacles (see {@link #tentacles}). */
@@ -496,14 +541,12 @@ public final class WaterVisualsRenderer {
 
 	/** A tentacle as a chain of water from {@code a} to {@code b}, bowed up by {@code lift}, tapering towards its tip. */
 	private static void arc(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Vec3 a, Vec3 b, double lift, Vec3 cam, float base) {
-		int n = 10;
-		Vec3 prev = a;
-		for (int i = 1; i <= n; i++) {
-			double u = i / (double) n;
-			Vec3 p = a.add(b.subtract(a).scale(u)).add(0, Math.sin(u * Math.PI) * lift, 0);
-			thickLink(pose, c, st, prev.subtract(cam), p.subtract(cam), base * (float) (1.0 - u * 0.65));
-			prev = p;
-		}
+		// decision 130: a smooth tentacle of water, thick at the arm, a heavy drop at its tip
+		int n = 16;
+		Vec3[] pts = WaterShapes.arc(a, b, lift, n, cam);
+		float[] radii = WaterShapes.taper(base * 0.5f, base * 0.2f, n);
+		WaterShapes.tube(c, pose, pts, radii, st.ageInTicks * 4f, 0xE6, WindModels.FULL_BRIGHT, true);
+		WaterShapes.blob(c, pose, pts[n], base * 0.3f, 0.3f, st.ageInTicks * 2f, n, 0xE6, WindModels.FULL_BRIGHT, false);
 	}
 
 	private static void thickLink(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Vec3 a, Vec3 b, float thickness) {
@@ -521,17 +564,17 @@ public final class WaterVisualsRenderer {
 
 	/** Deep Freeze: frost racing from the hand to the target as a line of small ice shards. */
 	private static void frostLine(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Transient t, float f, Vec3 cam, ClientLevel level) {
-		int n = Math.max(3, (int) (t.dir.length() * 2));
+		// decision 130: a line of ice crystals shooting out of the line from the hand to the target, as frost grows
+		int n = Math.max(4, (int) (t.dir.length() * 3));
 		int shown = (int) (n * Math.min(1f, f * 2.5f));
 		for (int i = 0; i < shown; i++) {
 			Vec3 p = t.pos.add(t.dir.scale(i / (double) n)).subtract(cam);
 			pose.pushPose();
 			pose.translate(p.x, p.y, p.z);
 			WindModels.rotate(pose, Axis.YP.rotationDegrees(i * 73f));
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(i * 41f));
-			float s = 0.22f * (1f - f);
-			pose.scale(s, s, s);
-			WaterModels.ice(c, WaterModels.spike(), st, pose, WindModels.FULL_BRIGHT, 0xE0FFFFFF);
+			WindModels.rotate(pose, Axis.XP.rotationDegrees(-60f + (i * 41f) % 120f));
+			float grow = Math.min(1f, (f * 2.5f * n - i) / 2f);
+			WaterShapes.crystal(c, pose, (0.35f + 0.25f * ((i * 7) % 3) / 2f) * grow * (1f - f * 0.5f), 0.07f * grow, 0xE0, WindModels.FULL_BRIGHT);
 			pose.popPose();
 		}
 	}

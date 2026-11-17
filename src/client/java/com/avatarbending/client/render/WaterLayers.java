@@ -47,25 +47,25 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 	 * frame, so it follows every move of the combo.
 	 */
 	private static void tentacles(PoseStack pose, SubmitNodeCollector collector, float age, int light, boolean right, int links) {
-		EntityRenderState st = new EntityRenderState();
-		st.ageInTicks = age;
-		pose.pushPose();
-		// out of the hand, down the arm, leaning a little outwards
-		WindModels.rotate(pose, Axis.XP.rotationDegrees(-90f));
-		WindModels.rotate(pose, Axis.YP.rotationDegrees((right ? -1 : 1) * 14f));
-		for (int i = 0; i < links; i++) {
-			float thick = 0.28f - 0.018f * i;
-			float len = 0.38f;
-			pose.pushPose();
-			pose.scale(thick / 0.2f, thick / 0.2f, len / 0.5f);
-			WaterModels.water(collector, WaterModels.segment(), st, pose, light, 0xE0FFFFFF);
-			pose.popPose();
-			pose.translate(0f, 0f, len * 0.92f);
+		// decision 130: one smooth tentacle (round 21: a chain of box links), its path traced with the same bends the chain
+		// had: out of the hand, down the arm, leaning a little outwards, each piece bending with a wave
+		PoseStack chain = new PoseStack();
+		WindModels.rotate(chain, Axis.XP.rotationDegrees(-90f));
+		WindModels.rotate(chain, Axis.YP.rotationDegrees((right ? -1 : 1) * 14f));
+		net.minecraft.world.phys.Vec3[] pts = new net.minecraft.world.phys.Vec3[links + 1];
+		float[] radii = new float[links + 1];
+		for (int i = 0; i <= links; i++) {
+			org.joml.Vector3f at = chain.last().pose().transformPosition(new org.joml.Vector3f());
+			pts[i] = new net.minecraft.world.phys.Vec3(at.x(), at.y(), at.z());
+			radii[i] = (0.15f - 0.012f * i) * (i == links ? 0.6f : 1f);
+			chain.translate(0f, 0f, 0.38f * 0.92f);
 			float wave = (float) Math.sin(age * 0.18f + i * 0.7f + (right ? 0f : 2.1f));
-			WindModels.rotate(pose, Axis.XP.rotationDegrees(7f + wave * 9f));
-			WindModels.rotate(pose, Axis.YP.rotationDegrees(wave * 7f * (right ? 1 : -1)));
+			WindModels.rotate(chain, Axis.XP.rotationDegrees(7f + wave * 9f));
+			WindModels.rotate(chain, Axis.YP.rotationDegrees(wave * 7f * (right ? 1 : -1)));
 		}
-		pose.popPose();
+		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, pts, radii, age * 3f, 0xE0, light, true,
+				net.minecraft.world.phys.Vec3.ZERO, 0f);
+		com.avatarbending.client.render.organic.WaterShapes.blob(collector, pose, pts[links], 0.11f, 0.3f, age, right ? 1 : 2, 0xE0, light, false);
 	}
 
 	/** First person (full moon): a shorter tentacle on the visible arm. */
@@ -87,9 +87,18 @@ public class WaterLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 	}
 
 	private static void sleeve(PoseStack pose, SubmitNodeCollector collector, float age, int light) {
-		WindModels.rotate(pose, Axis.YP.rotationDegrees((age * 12f) % 360f));
-		EntityRenderState st = new EntityRenderState();
-		st.ageInTicks = age;
-		WaterModels.water(collector, WaterModels.sleeve(), st, pose, light, 0xE0FFFFFF);
+		// decision 130: water wound round the forearm in a smooth spiral, running round it (round 21: box rings)
+		int n = 30;
+		net.minecraft.world.phys.Vec3[] pts = new net.minecraft.world.phys.Vec3[n + 1];
+		float[] radii = new float[n + 1];
+		for (int i = 0; i <= n; i++) {
+			float u = i / (float) n;
+			double a = u * Math.PI * 5 + age * 0.21;
+			double r = 0.2 + 0.03 * Math.sin(age * 0.3 + u * 9);
+			pts[i] = new net.minecraft.world.phys.Vec3(Math.cos(a) * r, -0.28 + u * 0.5, Math.sin(a) * r);
+			radii[i] = 0.055f * (float) Math.sin(u * Math.PI) + 0.015f;
+		}
+		com.avatarbending.client.render.organic.WaterShapes.tube(collector, pose, pts, radii, age * 3f, 0xD8, light, true,
+				net.minecraft.world.phys.Vec3.ZERO, 0f);
 	}
 }
