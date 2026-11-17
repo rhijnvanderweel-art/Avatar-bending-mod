@@ -1122,7 +1122,7 @@ Setup: a creative or survival world, normal difficulty. The remade spirit wilds 
 - [ ] **The Fog of Lost Souls, rare and big**: fly over the wilds (or `/locate biome`): the fog is a single large grey area now and then (hundreds of blocks across), not patches joined by thin lines.
 - [ ] **Never round the library or lair**: at several libraries and lairs (`/locate structure`), no fog within about 200 blocks.
 - [ ] **Rivers**: the valleys hold rivers.
-- [ ] **The Lantern Marsh**: dark mud and pools everywhere, mud islands between them, moon lotuses on the water, glowing lantern reeds at the edges.
+- [ ] **The Lantern Marsh**: dark mud and pools of water everywhere (water, never lava; the rivers too), mud islands between them, moon lotuses on the water, glowing lantern reeds at the edges.
 - [ ] **The Elder Grove**: giant trees 15 to 25 blocks tall: flared trunks with roots like buttresses, great boughs, glowing crowns, vines hanging.
 - [ ] **The Petal Drifts**: pink blossom turf, petals falling, small blossom trees.
 - [ ] **The bog lurker** (marsh): only two eyes and a glowing lure on the water; come close: it rises and grabs you, dragging you under, until you hit it hard enough or four seconds pass.
@@ -1141,7 +1141,7 @@ Setup: a creative or survival world, normal difficulty. The remade spirit wilds 
 - [ ] **Ending the form** (three sneaks): the giant slumps into water, seen from far off; the hotbar waves go.
 - [ ] **Hotbar waves**: they reach the bottom edge of the screen and show only while you are the Koizilla.
 - [ ] **The whirlpool** (swimming in deep sea): a real hole in the sea: no flat water surface inside it, a turning funnel going down to a dark shaft with La's light far below; when it closes the sea is whole again.
-- [ ] **Spirit Regeneration** (in the sea): thick streams of water rise out of the sea all round, one after another, arc up and pour into La's light; beads of light run along them; the light swells.
+- [ ] **Spirit Regeneration** (in the sea, as the giant and as water): thick glowing streams of water rise out of the sea all round, one after another, bulge outwards and pour into La's light at the front of the chest (as water: a fountain into the water mass); beads of light run along them; rings spread on the sea; the light swells.
 - [ ] **Water sprites**: Water Whip, Crashing Wave, Water Cannon, Frost Barrage, Tide Shield: soft mist, stretched drops, splash crowns where water lands, foam, steam, tumbling ice shards; no square particles.
 - [ ] **Earth sprites**: Boulder Throw, Earth Wave, Sky Crash, Dust Veil and the rest (not Rising Pillar or Stone Armor): grainy dust the colour of the ground, chips of rock; from grass they are earth brown, not green.
 - [ ] **Fire Daggers**: as in round 17: the glowing blades, embers at the fists, the old streaks on the stabs.

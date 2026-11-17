@@ -51,10 +51,12 @@ the root warden and the petal swarm; the library set in dunes that bend into the
 headroom check); **the Koizilla** slumping into water and rising out of it (seen from the giant's own camera), a real
 whirlpool hole (`FluidRendererMixin`, `WhirlpoolHoles`), regeneration streams, hotbar waves to the screen's bottom;
 **water and earth with soft sprites** (`client/fx/MatterFx`), round 17's Fire Daggers again, fire and beams that look
-right in first person. Two shots runs: the first found the transformations filmed from inside the water, a dry marsh,
+right in first person. Eight shots runs; the first found the transformations filmed from inside the water, a dry marsh,
 spirits refused on grassy ground, flat pale wedges in first-person fire, lime green rock chips and a test sea poured in
 the air; the second found that no spirit or lost soul was ever made (`isLoaded` at y 0) and that the marsh's pools
-were lava (vanilla's fluid picker); all fixed, and the world test now makes spirits and souls and looks for lava. Nothing of round 21 has been seen or heard by the owner yet. The jar comes
+were lava (vanilla's fluid picker); later ones the regeneration counting no water near a world's bottom, its streams
+running inside the giant's body, and a world test that buried a petal swarm. All are fixed, and the world test now
+makes spirits and souls and looks for lava. Nothing of round 21 has been seen or heard by the owner yet. The jar comes
 as a draft release (a commit with `[release]`; see Building).
 Round 20 (decision 128, NOTES.md §4.30): **the spirit wilds** (fall through the bedrock; three biomes, 26 blocks, wild spirits; the Fog of Lost Souls with its
 insanity meter and the Potion of Peaceful; Wan Shi Tong's library with marked treasure that never leaves, his seal and

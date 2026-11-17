@@ -1497,7 +1497,16 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 **Not done / known issues**
 
-- **Not played or heard by the owner yet.** The test client has no sound. The CI's in-game screenshots (software rendering) were taken of the Koizilla's transitions, the whirlpool, the regeneration, the new lands, the new spirits and the water, earth and first-person fire moves (see TESTING.md).
+- **Not played or heard by the owner yet.** The test client has no sound.
+  - **What the screenshots showed:** eight runs of the CI's in-game screenshots (a real client with software rendering and a short view distance) checked this round, and every fault they found is fixed (see Done). The last runs show:
+    - wild spirits coming in every land (two or three round the player within eight seconds) and lost souls in the fog;
+    - the Lantern Marsh's water and lotuses, the Elder Grove's trees and the Petal Drifts;
+    - the three new spirits standing, and Koh coming into view in his dark lair;
+    - the Koizilla melting into its pool and the water swelling back into it, framed from far off;
+    - the whirlpool's funnel in a poured sea;
+    - the water and earth sprites, round 17's Fire Daggers, and the fire beams and Water Cannon in first person.
+  - **The regeneration's streams** show only faintly in the pictures (arcs round the water form, one coming in to the giant's chest): the giant's camera stands far off and the test's hotbar covers its lower half, where the streams rise. The test logs them running on both sides.
+  - **Not seen at all:** anything moving (the pictures are single frames), Koh crawling on walls and ceilings, his scares and jumpscares, the mask watcher's stare and strike, the bog lurker and root warden in action, and the library's stairs walked (a check in the structure generator measures their head room).
 - **Only new land changes:** the remade spirit wilds (rarer fog, rivers, the new lands, the library's dunes) only appear in chunks generated now. Places already visited keep their old land, and a library or lair already built stays as it was (stairs included). A fresh world, or wilds not yet visited, shows the new ones.
 - **The moon lotus** can be placed on any block, not only on water.
 - **The new water and earth sprites** are only dimmed by the block light where they are, not by night.
