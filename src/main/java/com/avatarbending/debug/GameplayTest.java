@@ -320,6 +320,8 @@ final class GameplayTest {
 		lane.golem.setHealth(lane.golem.getMaxHealth());
 		lane.dealt = 0;
 		NpcAim.face(lane.caster, lane.golem.position().add(0, 1.2, 0));
+		// decision 131: Earth Lift takes the ground it is looked at: the ground just short of the target
+		if (run.def == Abilities.EARTH_LIFT) NpcAim.face(lane.caster, lane.golem.position().add(lane.caster.position()).scale(0.5).add(0, -1.0, 0));
 		String name = run.def.id() + (run.fullMoon ? " (full moon)" : run.noon ? " (noon)" : "");
 		ActiveAbility a = AbilityRunner.forceStart(lane.caster.bender(), run.def, false, run.fullMoon, run.noon);
 		abilitiesRun++;
@@ -347,6 +349,10 @@ final class GameplayTest {
 				});
 				later(hold, name + " release", () -> {
 					if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
+				});
+				// decision 131: what is still held after the release (Earth Lift's mass) is let go with another right click
+				later(hold + 30, name + " let go", () -> {
+					if (!a.ended() && a.wantsRightPress(false)) AbilityRunner.debugInput(a, InputAction.RIGHT_PRESS);
 				});
 			}
 			case TOGGLE -> {

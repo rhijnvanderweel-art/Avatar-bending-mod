@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "sound": "earth.sky_crash",
+      "volume": 0.9,
+      "pitch": 1.05,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_smash_heavy",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_deepslate_place",
+      "volume": 0.7,
+      "pitch": 0.6,
+      "pitch_jitter": 0.1,
+      "delay": 2
+    },
+    {
+      "sound": "impact.earth",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

@@ -1594,17 +1594,20 @@ def _(ic):
         o.paint(m_line([(7.5, 25.5), (24.5, 9.5)], 2.6), "hostile", 0.7, 1, -1)
 
 
-@glyph("earth.sky_crash")
+@glyph("earth.earth_lift")
 def _(ic):
-    # a huge boulder dropping out of the sky onto a marked target
+    # decision 131: the bender, arms up, holding a piece of ground torn out of the earth over their head: turf on top,
+    # earth tapering underneath, crumbs falling, and the hole it came out of
+    with ic.obj() as o:
+        o.paint(m_rect(2, 28, 29, 29), "grass", 0.5, 0, 2)
     with ic.obj(outline=False, bevel=False) as o:
-        o.paint(m_ell(16, 25.5, 9.0, 2.6), "shadow", 1.0, alpha=0.35)
-    with ic.obj(glow=("#ff7060", 1.2, 0.35)) as o:
-        o.paint(m_ell(16, 25.5, 10.0, 3.0) & ~m_ell(16, 25.5, 8.0, 1.8), "hostile", 0.7, 1, -1)
-        o.paint(m_ell(16, 25.5, 3.5, 1.0), "hostile", 0.7, 1, -1)
-    for x in (8, 13, 19, 24):
-        streak(ic, [(x, 2.5), (x, 7.0)], 1.0, 1.0, "dust", 1, 3, a0=0.1)
-    boulder(ic, 16.0, 12.5, 8.4, "rock", seed=5)
+        o.paint(m_ell(23.5, 28.6, 4.6, 1.1), "shadow", 1.0, alpha=0.7)
+    with ic.obj() as o:
+        lump = m_poly([(4, 6), (28.5, 6), (26, 9.5), (21, 12.5), (13, 13.2), (7.5, 10.5)])
+        o.paint(lump, "rock", sh_lin(16, 6, 16, 13), 0, 3)
+        o.paint(m_poly([(3.5, 3.5), (29, 3.5), (28.5, 6.2), (4, 6.2)]), "grass", sh_lin(16, 3.5, 16, 6.2), 1, 3)
+    blob(ic, [(15, 16.5), (20.5, 18.5), (25, 21.5)], "rock", 3, size=1)
+    figure(ic, 11.5, 14.2, pose="up", s=0.88)
 
 
 @glyph("earth.earth_wave")

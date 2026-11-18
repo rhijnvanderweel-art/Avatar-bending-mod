@@ -171,6 +171,11 @@ public final class ModEntities {
 			EntityType.Builder.<WhirlpoolEntity>of(WhirlpoolEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(24)
 					.updateInterval(2).noSave().fireImmune());
 	/** The piece of ground a Koizilla threw. */
+	/** Decision 131: a mass of ground or a whole tree held up by Earth Lift (real blocks, set down again where it lands). */
+	public static final EntityType<com.avatarbending.entity.LiftedEarth> LIFTED_EARTH = register("lifted_earth",
+			EntityType.Builder.<com.avatarbending.entity.LiftedEarth>of(com.avatarbending.entity.LiftedEarth::new, MobCategory.MISC).sized(1.0f, 1.0f)
+					.clientTrackingRange(32).updateInterval(1).noSave().fireImmune());
+
 	public static final EntityType<KoiChunk> KOI_CHUNK = register("koi_chunk",
 			EntityType.Builder.<KoiChunk>of(KoiChunk::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(32)
 					.updateInterval(1).noSave().fireImmune());

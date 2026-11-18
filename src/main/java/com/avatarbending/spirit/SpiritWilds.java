@@ -26,7 +26,8 @@ import com.avatarbending.sound.BendingSounds;
 /**
  * The spirit wilds (decision 128): a second spirit world, open to everyone, that lies under the overworld's bedrock.
  *
- * <p>Someone who breaks through the bedrock and falls does not die in the void: past {@code transferY} (three hundred
+ * <p>Decision 131: only someone under Spirit Passage (the potion, decision 130) is let in; anyone else falls on in the
+ * void and dies there. Someone who breaks through the bedrock and falls does not die in the void: past {@code transferY} (three hundred
  * blocks under the bedrock's top, near enough) they are in the spirit wilds instead ({@code avatarbending:spirit_wilds},
  * the same x and z), still falling, and land unhurt on its wide plains of turf. The overworld's void does not hurt them on
  * the way down. Its chunks only load once someone is there: the overworld's are never loaded twice for it.
@@ -74,6 +75,8 @@ public final class SpiritWilds {
 				WARNED.remove(p.getUUID());
 			}
 			if (p.isSpectator() || p.isPassenger() || p.getY() >= c.d("transferY")) continue;
+			// decision 131: the spirit wilds let in only someone under Spirit Passage; anyone else falls on in the void
+			if (!p.hasEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE)) continue;
 			fallIn(p, wilds, c);
 		}
 		for (ServerPlayer p : new ArrayList<>(wilds.players())) {

@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.sky_call",
+      "volume": 0.7,
+      "pitch": 1.15,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "earth.v_tuff",
+      "volume": 0.5,
+      "pitch": 0.6,
+      "pitch_jitter": 0.1,
+      "delay": 4
+    }
+  ]
+}

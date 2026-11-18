@@ -101,7 +101,28 @@ public class EarthLayers<S extends HumanoidRenderState, M extends HumanoidModel<
 		pose.popPose();
 	}
 
+	/**
+	 * A stone gauntlet (decision 131: round 22's lumpy rock on the fist looked buggy and wrong): a block of real stone
+	 * round the fist, a cobblestone striking face with knuckles on it where the fist leads, and shards of cobblestone
+	 * on the back of the hand and the wrist. In the hand's own frame (y runs down the arm to the fist).
+	 */
 	private static void gauntlet(PoseStack pose, SubmitNodeCollector collector, EntityRenderState state, int light) {
-		EarthModels.rock(collector, EarthModels.gauntlet(), state, pose, light);
+		BlockCubes.Material s = BlockCubes.material(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), net.minecraft.core.BlockPos.ZERO);
+		BlockCubes.Material c = BlockCubes.material(net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState(), net.minecraft.core.BlockPos.ZERO);
+		java.util.List<BlockCubes.Cube> cubes = java.util.List.of(
+				// the block round the fist
+				new BlockCubes.Cube(-0.17f, -0.17f, -0.17f, 0.34f, 0.37f, 0.34f, s, BlockCubes.ALL),
+				// the striking face and its knuckles
+				new BlockCubes.Cube(-0.15f, 0.2f, -0.15f, 0.3f, 0.07f, 0.3f, c, BlockCubes.ALL),
+				new BlockCubes.Cube(-0.14f, 0.27f, -0.13f, 0.08f, 0.06f, 0.08f, c, BlockCubes.ALL),
+				new BlockCubes.Cube(-0.04f, 0.27f, -0.14f, 0.08f, 0.07f, 0.08f, c, BlockCubes.ALL),
+				new BlockCubes.Cube(0.06f, 0.27f, -0.12f, 0.08f, 0.05f, 0.08f, c, BlockCubes.ALL),
+				// shards on the back of the hand and round the wrist
+				new BlockCubes.Cube(-0.08f, -0.08f, 0.15f, 0.14f, 0.16f, 0.07f, c, BlockCubes.ALL),
+				new BlockCubes.Cube(0.15f, -0.12f, -0.05f, 0.07f, 0.13f, 0.12f, c, BlockCubes.ALL),
+				new BlockCubes.Cube(-0.22f, -0.04f, -0.02f, 0.07f, 0.11f, 0.1f, c, BlockCubes.ALL),
+				new BlockCubes.Cube(-0.13f, -0.25f, -0.13f, 0.26f, 0.09f, 0.26f, c, BlockCubes.ALL));
+		BlockCubes.submit(collector, pose, cubes, light);
 	}
+
 }

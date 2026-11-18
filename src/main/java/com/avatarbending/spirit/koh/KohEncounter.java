@@ -201,16 +201,20 @@ public final class KohEncounter {
 				if (s != null && s.pos().distanceTo(koh.position()) < 8) koh.moveTo(s.pos(), 0.5);
 			}
 		}
+		// decision 131: someone in creative only talks with him: no keys to press, no scares, no watching for emotion, so
+		// nothing to fail (they can still ask him their questions)
+		boolean test = !p.isCreative();
 		if (ticks >= nextLine && !paused) {
 			sayLine(p);
 			if (lines >= c.i("talkLines")) {
 				// they showed him nothing all the while
 				KohTalk.sayTo(p, koh, "unmoved");
-				Achievements.fire(p, Achievements.KOH_UNMOVED);
+				if (test) Achievements.fire(p, Achievements.KOH_UNMOVED);
 				release(level);
 				return;
 			}
 		}
+		if (!test) return;
 		scareTick(level, p, c);
 		promptTick(level, p, c);
 		if (phase == Phase.TALK && !paused) watch(level, p, c);

@@ -109,9 +109,11 @@ public final class Insanity {
 		ServerLevel wilds = server.getLevel(SpiritWilds.LEVEL);
 		ConfigTree.Section c = BendingConfig.get().section(CFG);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-			// creative players feel it too (round 21: the owner, testing in creative, saw the meter never move); the
-			// possession's harm still cannot touch them
-			boolean fog = !p.isSpectator() && p.isAlive() && wilds != null && p.level() == wilds && inFog(wilds, p.blockPosition());
+			// decision 131: creative players feel nothing of it (round 21 had them feel it; the owner now wants creative free
+			// of it): no rise, and what they had is gone at once
+			if (p.isCreative() && of(p) > 0f) set(p, 0f);
+			boolean fog = !p.isSpectator() && !p.isCreative() && p.isAlive() && wilds != null && p.level() == wilds
+					&& inFog(wilds, p.blockPosition());
 			float now = update(p, fog, c);
 			State s = STATES.get(p.getUUID());
 			// the fatigue of every food wears off slowly

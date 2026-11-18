@@ -583,9 +583,15 @@ public final class BendingCommands {
 		if (a == null) return;
 		ConfigTree cfg = BendingConfig.get();
 		switch (def.activation()) {
-			case HOLD, CHARGE -> Scheduler.later(cfg.i("debug.animtestHoldTicks"), () -> {
-				if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
-			});
+			case HOLD, CHARGE -> {
+				Scheduler.later(cfg.i("debug.animtestHoldTicks"), () -> {
+					if (!a.ended()) AbilityRunner.debugInput(a, InputAction.RIGHT_RELEASE);
+				});
+				// decision 131: what is still held after the release (Earth Lift's mass) is let go with another right click
+				Scheduler.later(cfg.i("debug.animtestHoldTicks") + 40, () -> {
+					if (!a.ended() && a.wantsRightPress(false)) AbilityRunner.debugInput(a, InputAction.RIGHT_PRESS);
+				});
+			}
 			case TOGGLE -> {
 				int toggleTicks = cfg.i("debug.animtestToggleTicks");
 				if (a.wantsLeftClick()) {

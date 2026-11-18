@@ -55,6 +55,8 @@ final class BoulderThrow extends ActiveAbility {
 		float size = c.f("size");
 		boulder = EarthBoulder.raise(bender, def, harmless(), base.add(0, -size * 0.5, 0), base.add(0, size * 0.5 + 0.8, 0), size,
 				c.i("floatTicks"));
+		// decision 131: made of the ground it came out of
+		if (ground != null) boulder.setMaterial(EarthCombat.stateId(level.getBlockState(ground)));
 		if (ground != null) Fx.send(level, "earth.rise", base, Vec3.ZERO, size, EarthCombat.stateId(level.getBlockState(ground)));
 		setVisual(1);
 	}

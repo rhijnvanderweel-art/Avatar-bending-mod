@@ -83,6 +83,93 @@ final class WorldTest {
 		insanityRises(server, problems);
 		voidPassage(server, problems);
 		entrances(server, problems);
+		earthLift(server, problems);
+	}
+
+	/**
+	 * Earth Lift (decision 131), on ground built for it far out: a grown tree is found whole (logs and its leaves, its foot
+	 * first) and a column of logs with no leaves is no tree; a piece of ground is all earth, deepest in the middle and
+	 * within the radius; and a mass let fall comes down on the grid and its blocks are in the world again.
+	 */
+	private static void earthLift(MinecraftServer server, List<String> problems) {
+		ServerLevel level = server.overworld();
+		int x0 = FAR + 900, z0 = FAR + 900;
+		for (int cx = -2; cx <= 2; cx++) {
+			for (int cz = -2; cz <= 2; cz++) level.getChunk((x0 >> 4) + cx, (z0 >> 4) + cz);
+		}
+		int y0 = 120;
+		var dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+		var grass = net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState();
+		var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+		for (int dx = -14; dx <= 14; dx++) {
+			for (int dz = -8; dz <= 8; dz++) {
+				for (int dy = -4; dy <= 12; dy++) {
+					level.setBlock(new BlockPos(x0 + dx, y0 + dy, z0 + dz), dy < 0 ? dirt : dy == 0 ? grass : air, 2);
+				}
+			}
+		}
+		// a grown tree: a trunk five high, a crown of leaves round its top
+		BlockPos foot = new BlockPos(x0 - 8, y0 + 1, z0);
+		var log = net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState();
+		var leaf = net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState();
+		for (int dy = 0; dy < 5; dy++) level.setBlock(foot.above(dy), log, 2);
+		int leaves = 0;
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dz = -2; dz <= 2; dz++) {
+				for (int dy = 3; dy <= 5; dy++) {
+					BlockPos q = foot.offset(dx, dy, dz);
+					if ((dx == 0 && dz == 0 && dy < 5) || (Math.abs(dx) == 2 && Math.abs(dz) == 2)) continue;
+					level.setBlock(q, leaf, 2);
+					leaves++;
+				}
+			}
+		}
+		// a "house": logs with no leaves, on stone
+		BlockPos post = new BlockPos(x0 + 8, y0 + 1, z0);
+		level.setBlock(post.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+		for (int dy = 0; dy < 4; dy++) level.setBlock(post.above(dy), log, 2);
+		var c = com.avatarbending.config.BendingConfig.get().section(com.avatarbending.ability.Abilities.EARTH_LIFT.configSection());
+		List<BlockPos> tree = com.avatarbending.ability.earth.EarthLift.tree(level, foot.above(2), c);
+		if (tree.size() != 5 + leaves) problems.add("earth lift: the tree came as " + tree.size() + " blocks, not its 5 logs and " + leaves + " leaves");
+		else if (!tree.get(0).equals(foot)) problems.add("earth lift: the tree's first block is " + tree.get(0).toShortString() + ", not its foot");
+		if (!com.avatarbending.ability.earth.EarthLift.tree(level, foot.offset(1, 4, 1), c).equals(tree)) {
+			problems.add("earth lift: looking at the tree's leaves does not find the same tree");
+		}
+		if (!com.avatarbending.ability.earth.EarthLift.tree(level, post.above(1), c).isEmpty()) problems.add("earth lift: a column of logs with no leaves counts as a tree");
+		BlockPos mid = new BlockPos(x0 + 2, y0, z0);
+		List<BlockPos> ground = com.avatarbending.ability.earth.EarthLift.ground(level, mid, 5f, c);
+		int deepest = 0;
+		for (BlockPos q : ground) {
+			if (!level.getBlockState(q).is(net.minecraft.tags.BlockTags.DIRT)) problems.add("earth lift: " + q.toShortString() + " in the ground is not earth");
+			if (Math.hypot(q.getX() - mid.getX(), q.getZ() - mid.getZ()) > 5.01) problems.add("earth lift: " + q.toShortString() + " lies outside the radius");
+			deepest = Math.max(deepest, mid.getY() - q.getY() + 1);
+		}
+		AvatarBending.LOGGER.info("World test: Earth Lift takes {} blocks of ground (deepest {}) and a tree of {}", ground.size(), deepest, tree.size());
+		if (ground.size() < 60 || deepest < 3) problems.add("earth lift: a radius-5 piece of ground is only " + ground.size() + " blocks, " + deepest + " deep");
+		// a small mass let fall from four blocks up comes down on the grid, its blocks in the world again
+		FakePlayer p = player(level, "BendingTestLift");
+		var bender = new com.avatarbending.bender.PlayerBender(p);
+		List<BlockPos> got = List.of(new BlockPos(0, 0, 0), new BlockPos(1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(0, 1, 0));
+		List<net.minecraft.world.level.block.state.BlockState> states = List.of(dirt, dirt, dirt, grass);
+		String lump = com.avatarbending.entity.BlockLump.encode(BlockPos.ZERO, got, states);
+		BlockPos drop = new BlockPos(x0 - 2, y0 + 5, z0 + 5);
+		com.avatarbending.entity.LiftedEarth mass = com.avatarbending.entity.LiftedEarth.spawn(level, bender,
+				com.avatarbending.ability.Abilities.EARTH_LIFT, false, lump, net.minecraft.world.phys.Vec3.atCenterOf(drop),
+				net.minecraft.world.phys.Vec3.atCenterOf(drop));
+		if (mass == null) {
+			problems.add("earth lift: the lifted mass could not be made");
+			return;
+		}
+		mass.drop(net.minecraft.world.phys.Vec3.ZERO);
+		for (int t = 0; t < 200 && !mass.isRemoved(); t++) mass.tick();
+		BlockPos landed = new BlockPos(drop.getX(), y0 + 1, drop.getZ());
+		int back = 0;
+		for (int i = 0; i < got.size(); i++) {
+			if (level.getBlockState(landed.offset(got.get(i))).is(states.get(i).getBlock())) back++;
+		}
+		if (!mass.isRemoved()) problems.add("earth lift: a falling mass never landed");
+		else if (back != got.size()) problems.add("earth lift: " + back + " of " + got.size() + " blocks of a dropped mass are in the world where it landed on "
+				+ landed.below().toShortString());
 	}
 
 	/**

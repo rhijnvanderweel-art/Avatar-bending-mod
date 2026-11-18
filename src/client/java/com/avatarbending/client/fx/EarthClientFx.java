@@ -49,6 +49,62 @@ public final class EarthClientFx {
 			}
 			for (int k = 0; k < Math.max(2, (int) (5 * q)); k++) spawn(level, ModParticles.DUST, fx.x() + rnd(1), fx.y(), fx.z() + rnd(1), rnd(0.03), 0.02, rnd(0.03));
 		});
+		// decision 131: Earth Lift. The ground shaking in the circle that will come up (or round a tree's foot), then
+		// tearing out, then the mass coming down
+		FxPlayer.register("earth.lift_mark", (level, fx, q) -> {
+			BlockState s = state(fx.color(), level, fx);
+			float r = fx.scale();
+			if (r <= 0f) {
+				for (int k = 0; k < Math.max(2, (int) (5 * q)); k++) {
+					spawn(level, debris(s), fx.x() + rnd(1.2), fx.y() + 0.5, fx.z() + rnd(1.2), rnd(0.04), 0.08, rnd(0.04));
+				}
+				return;
+			}
+			EarthVisualsRenderer.dustRing(new Vec3(fx.x(), fx.y() + 0.5, fx.z()), r, 6f);
+			int n = Math.max(6, (int) (r * 5 * q));
+			for (int k = 0; k < n; k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2;
+				spawn(level, debris(s), fx.x() + Math.cos(a) * r, fx.y() + 0.55, fx.z() + Math.sin(a) * r, rnd(0.02), 0.06 + RANDOM.nextDouble() * 0.08, rnd(0.02));
+			}
+			for (int k = 0; k < Math.max(1, (int) (r * q)); k++) {
+				spawn(level, ModParticles.DUST, fx.x() + rnd(r), fx.y() + 0.6, fx.z() + rnd(r), rnd(0.02), 0.015, rnd(0.02));
+			}
+		});
+		FxPlayer.register("earth.lift_rip", (level, fx, q) -> {
+			BlockState s = state(fx.color(), level, fx);
+			float size = fx.scale();
+			Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+			for (int k = 0; k < Math.max(10, (int) (30 * q * size)); k++) {
+				spawn(level, debris(s), fx.x() + rnd(size * 1.6), fx.y() + rnd(0.6), fx.z() + rnd(size * 1.6), rnd(0.18), 0.2 + RANDOM.nextDouble() * 0.3, rnd(0.18));
+			}
+			for (int k = 0; k < Math.max(4, (int) (10 * q * size)); k++) {
+				spawn(level, ModParticles.DUST, fx.x() + rnd(size * 1.8), fx.y(), fx.z() + rnd(size * 1.8), rnd(0.06), 0.03, rnd(0.06));
+			}
+			for (int k = 0; k < Math.max(3, (int) (6 * q * size)); k++) {
+				EarthVisualsRenderer.chunk(c, new Vec3(rnd(0.3), 0.25 + RANDOM.nextDouble() * 0.35, rnd(0.3)), 0.25f + RANDOM.nextFloat() * 0.3f,
+						30f, RANDOM.nextInt(1000));
+			}
+		});
+		FxPlayer.register("earth.lift_land", (level, fx, q) -> {
+			BlockState s = state(fx.color(), level, fx);
+			float size = fx.scale();
+			Vec3 c = new Vec3(fx.x(), fx.y(), fx.z());
+			EarthVisualsRenderer.dustRing(c, size * 2.2f, 18f);
+			for (int k = 0; k < Math.max(12, (int) (34 * q * size)); k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2;
+				spawn(level, debris(s), fx.x() + Math.cos(a) * size, fx.y() + 0.2, fx.z() + Math.sin(a) * size, Math.cos(a) * 0.25, 0.2 + RANDOM.nextDouble() * 0.2,
+						Math.sin(a) * 0.25);
+			}
+			for (int k = 0; k < Math.max(6, (int) (16 * q * size)); k++) {
+				double a = RANDOM.nextDouble() * Math.PI * 2;
+				spawn(level, ModParticles.DUST, fx.x() + Math.cos(a) * size * 1.2, fx.y() + 0.3, fx.z() + Math.sin(a) * size * 1.2, Math.cos(a) * 0.08, 0.03,
+						Math.sin(a) * 0.08);
+			}
+			for (int k = 0; k < Math.max(4, (int) (8 * q * size)); k++) {
+				EarthVisualsRenderer.chunk(c, new Vec3(rnd(0.4), 0.3 + RANDOM.nextDouble() * 0.4, rnd(0.4)), 0.25f + RANDOM.nextFloat() * 0.35f,
+						30f, RANDOM.nextInt(1000));
+			}
+		});
 		FxPlayer.register("earth.grind", (level, fx, q) -> {
 			BlockState s = state(fx.color(), level, fx);
 			for (int k = 0; k < Math.max(3, (int) (8 * q)); k++) {

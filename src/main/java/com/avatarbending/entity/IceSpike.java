@@ -32,7 +32,7 @@ public class IceSpike extends BendingEffectEntity {
 	public static final int SHOT = 0;
 	public static final int FALL = 1;
 	public static final int DROPPED = 2;
-	public static final int MELT_TICKS = 30;
+	public static final int MELT_TICKS = 14;
 	private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(IceSpike.class, EntityDataSerializers.INT);
 
 	private float damage;

@@ -1,0 +1,198 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Earth Lift released (decision 131): from the crouch both arms heave up over the head, the body rising and arching back, the legs pushing up, as the ground tears out of the earth and rises.",
+  "length": 12,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -34,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -110,
+          0,
+          10
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -100,
+          0,
+          8
+        ]
+      }
+    ]
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -52,
+          0,
+          16
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -150,
+          0,
+          22
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -162,
+          0,
+          18
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -52,
+          0,
+          -16
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -150,
+          0,
+          -22
+        ],
+        "ease": "ease_out_expo"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -162,
+          0,
+          -18
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          20,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -12,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -6,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          16,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          -24,
+          0,
+          0
+        ],
+        "ease": "ease_out_quad"
+      },
+      {
+        "t": 12,
+        "rot": [
+          -16,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -24,
+          0,
+          12
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          6,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          9
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          -18,
+          0,
+          -12
+        ]
+      },
+      {
+        "t": 4,
+        "rot": [
+          4,
+          0,
+          -10
+        ]
+      },
+      {
+        "t": 12,
+        "rot": [
+          0,
+          0,
+          -9
+        ]
+      }
+    ]
+  }
+}

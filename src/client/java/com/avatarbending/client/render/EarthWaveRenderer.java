@@ -3,7 +3,6 @@ package com.avatarbending.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -11,27 +10,27 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
 
 import com.avatarbending.entity.EarthWaveMount;
 
 /**
- * The Earth Wave: a big wave of torn-up earth, about four blocks wide, that its rider stands on. Rough blocks of the
- * ground's own colour pile up into a plateau under the rider's feet and a crest in front of them that leans forward
- * over a steep front, where rocks keep tumbling over; behind, the wave trails off into a low tail. The mound bobs and churns as it rolls, faster
- * the faster it goes. Torn-up turf keeps its green top over brown earth.
+ * The Earth Wave: a big wave of the ground itself, about four blocks wide, that its rider stands on (decision 131: the
+ * owner found round 22's pile of lumpy rocks buggy and wrong). It is drawn with the real blocks of the ground it rolls
+ * over, half a block each, standing on the world's own grid: in front of the rider they rise up out of the ground into a
+ * crest that drops off steeply, under the rider they make a plateau, and behind they sink back into the ground along a
+ * low tail, so the earth heaves up and settles as the wave passes rather than a heap sliding along. Turf keeps its grass
+ * on top of earth. A few clods of it keep tumbling over the crest; the dust is the wave's own effect.
  */
 public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveRenderer.State> {
-	private static final float STEP = 0.8f; // across
+	/** The size of one of its blocks. */
+	private static final float CELL = 0.5f;
 
 	public static class State extends EntityRenderState {
 		float height;
 		float yaw;
 		float speed;
-		int body;
-		int top;
+		int material;
+		double wx, wy, wz;
 	}
 
 	public EarthWaveRenderer(EntityRendererProvider.Context context) {
@@ -49,22 +48,10 @@ public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveR
 		state.height = entity.height();
 		state.yaw = Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
 		state.speed = (float) Math.sqrt(entity.driftX() * entity.driftX() + entity.driftZ() * entity.driftZ());
-		BlockState ground = Block.stateById(entity.material());
-		MapColor color = ground.isAir() ? MapColor.DIRT : ground.getMapColor(Minecraft.getInstance().level, BlockPos.ZERO);
-		boolean turf = color == MapColor.GRASS || color == MapColor.PLANT;
-		state.top = tint(color.col);
-		state.body = tint(turf ? MapColor.DIRT.col : color.col);
-	}
-
-	/** The ground's colour, a little lighter so the rock texture under it stays readable. */
-	private static int tint(int rgb) {
-		int r = (rgb >> 16) & 0xFF;
-		int g = (rgb >> 8) & 0xFF;
-		int b = rgb & 0xFF;
-		r += (255 - r) / 4;
-		g += (255 - g) / 4;
-		b += (255 - b) / 4;
-		return 0xFF000000 | r << 16 | g << 8 | b;
+		state.material = entity.material();
+		state.wx = Mth.lerp(partialTick, entity.xo, entity.getX());
+		state.wy = Mth.lerp(partialTick, entity.yo, entity.getY());
+		state.wz = Mth.lerp(partialTick, entity.zo, entity.getZ());
 	}
 
 	@Override
@@ -99,60 +86,71 @@ public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveR
 		int light = s.lightCoords;
 		float grow = Math.min(1f, t / 6f);
 		float h = s.height * grow;
-		float churn = 0.04f + Math.min(0.6f, s.speed) * 0.12f;
-
-		pose.pushPose();
-		WindModels.rotate(pose, Axis.YP.rotationDegrees(-s.yaw));
-		for (int row = 0; row < 7; row++) {
-			float z = 1.9f - row * 0.7f;
-			for (int col = 0; col < 5; col++) {
-				float x = (col - 2) * STEP;
-				int seed = row * 31 + col * 17;
-				float top = h * profile(z, x) + churn * (float) Math.sin(t * 0.7f + seed);
-				if (top < 0.05f) continue;
-				float jx = (rand(seed) - 0.5f) * 0.18f;
-				float jz = (rand(seed + 3) - 0.5f) * 0.18f;
-				// a column of blocks from below the ground up to the surface; the top one in the turf colour
-				int n = (int) Math.ceil((top + 0.5f) / 0.85f);
-				// the crest's blocks lean forward, curling over the front
-				float lean = z > 0.9f ? 28f : 0f;
-				for (int k = 0; k < n; k++) {
-					float y = top - 0.42f - k * 0.85f;
-					float size = 0.82f + rand(seed + k * 5) * 0.18f - k * 0.04f;
-					pose.pushPose();
-					pose.translate(x + jx, y, z + jz);
-					WindModels.rotate(pose, Axis.YP.rotationDegrees(rand(seed + k * 7) * 50f - 25f));
-					WindModels.rotate(pose, Axis.XP.rotationDegrees(rand(seed + k * 11) * 24f - 12f + lean * (1f - k * 0.3f)));
-					WindModels.rotate(pose, Axis.ZP.rotationDegrees(rand(seed + k * 13) * 24f - 12f));
-					pose.scale(size, size, size);
-					EarthModels.block(collector, pose, seed * 7 + k, light, k == 0 ? s.top : s.body);
-					pose.popPose();
+		float churn = 0.03f + Math.min(0.6f, s.speed) * 0.1f;
+		BlockPos at = BlockPos.containing(s.wx, s.wy, s.wz);
+		BlockCubes.Material top = EarthMaterial.top(s.material, at), body = EarthMaterial.body(s.material, at);
+		double yaw = Math.toRadians(s.yaw);
+		double fx = -Math.sin(yaw), fz = Math.cos(yaw), rx = Math.cos(yaw), rz = Math.sin(yaw);
+		// the columns of the world's half-block grid under the wave, and how high each stands (relative to the wave's foot)
+		int reach = 6;
+		int baseI = (int) Math.floor(s.wx / CELL), baseK = (int) Math.floor(s.wz / CELL);
+		int span = reach * 2 + 1;
+		float[] tops = new float[span * span];
+		for (int i = 0; i < span; i++) {
+			for (int k = 0; k < span; k++) {
+				double cx = (baseI + i - reach + 0.5) * CELL - s.wx, cz = (baseK + k - reach + 0.5) * CELL - s.wz;
+				float lz = (float) (cx * fx + cz * fz), lx = (float) (cx * rx + cz * rz);
+				int seed = (baseI + i) * 73856093 ^ (baseK + k) * 19349663;
+				float g = profile(lz, lx);
+				tops[i * span + k] = g <= 0.02f ? -1f : h * g + churn * (float) Math.sin(t * 0.7f + (seed & 63));
+			}
+		}
+		java.util.List<BlockCubes.Cube> cubes = new java.util.ArrayList<>();
+		for (int i = 0; i < span; i++) {
+			for (int k = 0; k < span; k++) {
+				float topY = tops[i * span + k];
+				if (topY < 0.05f) continue;
+				float x0 = (float) ((baseI + i - reach) * CELL - s.wx), z0 = (float) ((baseK + k - reach) * CELL - s.wz);
+				// a stack of blocks from just under the ground up to the column's top, the top one the ground's own surface
+				int n = (int) Math.ceil((topY + CELL) / CELL);
+				for (int j = 0; j < n; j++) {
+					float y1 = topY - j * CELL, y0 = y1 - CELL;
+					int faces = j == 0 ? 0b10 : 0;
+					// a side shows where the neighbouring column stands lower than this block's top
+					if (side(tops, span, i, k - 1) < y1 - 0.01f) faces |= 1 << 2;
+					if (side(tops, span, i, k + 1) < y1 - 0.01f) faces |= 1 << 3;
+					if (side(tops, span, i - 1, k) < y1 - 0.01f) faces |= 1 << 4;
+					if (side(tops, span, i + 1, k) < y1 - 0.01f) faces |= 1 << 5;
+					if (faces == 0) continue;
+					cubes.add(new BlockCubes.Cube(x0, y0, z0, CELL, CELL, CELL, j == 0 ? top : body, faces));
 				}
 			}
 		}
-		// the crest: rocks tumbling forward over the front of the mound
+		BlockCubes.submit(collector, pose, cubes, light);
+		// clods tumbling forward over the crest
 		float roll = t * (8f + Math.min(0.6f, s.speed) * 70f);
+		pose.pushPose();
+		WindModels.rotate(pose, Axis.YP.rotationDegrees(-s.yaw));
 		for (int k = 0; k < 5; k++) {
 			float x = (k - 2) * 0.75f + (rand(k + 90) - 0.5f) * 0.2f;
-			float z = 2.05f + 0.25f * (float) Math.sin(roll * 0.05f + k);
+			float z = 2.0f + 0.25f * (float) Math.sin(roll * 0.05f + k);
+			float size = 0.3f + rand(k + 60) * 0.15f;
 			pose.pushPose();
-			pose.translate(x, h * 0.95f * (1f - 0.12f * Math.abs(k - 2)), z);
+			pose.translate(x, h * 1.1f * (1f - 0.12f * Math.abs(k - 2)), z);
 			WindModels.rotate(pose, Axis.XP.rotationDegrees(roll + k * 72f));
 			WindModels.rotate(pose, Axis.YP.rotationDegrees(k * 41f));
-			float size = 0.55f + rand(k + 60) * 0.2f;
-			pose.scale(size, size, size);
-			EarthModels.rock(collector, EarthModels.chunk(), s, pose, light, s.body);
+			BlockCubes.submit(collector, pose, java.util.List.of(new BlockCubes.Cube(-size / 2, -size / 2, -size / 2, size, size, size,
+					k % 2 == 0 ? top : body, BlockCubes.ALL)), light);
 			pose.popPose();
 		}
-		// a skirt of dust where the mound tears out of the ground
-		pose.pushPose();
-		pose.translate(0f, 0.05f, -0.3f);
-		WindModels.rotate(pose, Axis.YP.rotationDegrees((t * 6f) % 360f));
-		pose.scale(5.2f, 0.9f, 6.0f);
-		EarthModels.dust(collector, WindModels.ring(), s, pose, light, 0x90FFFFFF);
-		pose.popPose();
 		pose.popPose();
 		super.submit(s, pose, collector, camera);
+	}
+
+	/** A neighbouring column's top, or under the ground outside the wave. */
+	private static float side(float[] tops, int span, int i, int k) {
+		if (i < 0 || k < 0 || i >= span || k >= span) return -1f;
+		return tops[i * span + k];
 	}
 
 	/** A stable pseudo-random number in [0, 1) for a seed. */

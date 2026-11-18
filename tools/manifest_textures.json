@@ -1365,6 +1365,11 @@
   "description": "32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_lift.png",
+  "category": "Ability symbols",
+  "description": "32x32 symbol of earth.earth_lift (hotbar, skill tree, info panel, toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast)"
@@ -1383,11 +1388,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png",
   "category": "Ability symbols",
   "description": "32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png",
-  "category": "Ability symbols",
-  "description": "32x32 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png",

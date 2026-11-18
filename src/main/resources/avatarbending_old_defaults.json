@@ -228,6 +228,9 @@
  "abilities.water.frost_barrage.fullMoon.wetSeconds": [
   8.0
  ],
+ "abilities.water.frost_barrage.groundTicks": [
+  100
+ ],
  "abilities.water.icefall.fallSpeed": [
   1.2
  ],

@@ -16,7 +16,7 @@ public final class EarthAbilities {
 		AbilityRegistry.register(AbilityImpl.of(Abilities.STONE_ARMOR, StoneArmor::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.STONE_FISTS, StoneFists::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.DUST_VEIL, DustVeil::new));
-		AbilityRegistry.register(AbilityImpl.of(Abilities.SKY_CRASH, SkyCrash::new));
+		AbilityRegistry.register(new AbilityImpl(Abilities.EARTH_LIFT, EarthLift::check, EarthLift::new));
 		AbilityRegistry.register(new AbilityImpl(Abilities.EARTH_WAVE, EarthWave::check, EarthWave::new));
 		EarthGuards.init();
 	}

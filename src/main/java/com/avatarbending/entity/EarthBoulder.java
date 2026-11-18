@@ -33,6 +33,8 @@ public class EarthBoulder extends BendingEffectEntity {
 	public static final int FALLING = 3;
 	public static final int SINKING = 4;
 	private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(EarthBoulder.class, EntityDataSerializers.INT);
+	/** Decision 131: the block state id of the ground it was raised from (it is drawn as that ground's real blocks). */
+	private static final EntityDataAccessor<Integer> MATERIAL = SynchedEntityData.defineId(EarthBoulder.class, EntityDataSerializers.INT);
 	private static final int RISE_TICKS = 8;
 	private static final int SINK_TICKS = 16;
 
@@ -54,10 +56,21 @@ public class EarthBoulder extends BendingEffectEntity {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(STATE, RISING);
+		builder.define(MATERIAL, 0);
 	}
 
 	public int state() {
 		return this.entityData.get(STATE);
+	}
+
+	/** The block state id of the ground it came from (0: stone). */
+	public int material() {
+		return this.entityData.get(MATERIAL);
+	}
+
+	/** Decision 131: the ground it is made of. */
+	public void setMaterial(int stateId) {
+		this.entityData.set(MATERIAL, stateId);
 	}
 
 	private void setState(int state) {

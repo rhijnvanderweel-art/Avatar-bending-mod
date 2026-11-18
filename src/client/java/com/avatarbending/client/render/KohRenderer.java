@@ -59,25 +59,32 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 		float feetX, feetY, feetZ;
 		final Quaternionf turn = new Quaternionf();
 		/**
-		 * Decision 130: his spine, the way his head came, from the head back (relative to the entity): per point x, y, z,
-		 * its forward and up, and how far back it lies (10 floats a point).
+		 * His spine from the head back (relative to the entity): per point x, y, z, its forward and up, and how far back it
+		 * lies (10 floats a point). Decision 131: the joints of a chain his head drags along (decision 130 laid it on the way
+		 * his head came, which split him in two whenever he moved while facing elsewhere).
 		 */
 		float[] spine = new float[0];
 		int spineCount;
 	}
 
-	/** What one Koh's drawing remembers between frames (decision 130): his eased turn and feet, and the way he came. */
+	/** What one Koh's drawing remembers between frames: his eased turn and feet (decision 130), and his body's chain. */
 	private static final class Smooth {
 		final Quaternionf turn = new Quaternionf();
 		double feetX, feetY, feetZ, lastX = Double.NaN, lastY, lastZ;
 		float clock = Float.NaN;
-		/** The way his head came, newest first: world x, y, z, forward x, y, z, up x, y, z. */
-		final java.util.ArrayDeque<double[]> trail = new java.util.ArrayDeque<>();
+		/** The chain's joints in the world (x, y, z) and their up (x, y, z), the head first; null until first drawn. */
+		double[] joints;
+		float[] ups;
 	}
 
 	private static final Map<Koh, Smooth> SMOOTH = new WeakHashMap<>();
-	/** How far apart the remembered points of his way lie, and how much of it is kept (his body is about 14 long). */
-	private static final double TRAIL_STEP = 0.3, TRAIL_LENGTH = 30.0;
+	/**
+	 * The chain his body hangs on (decision 131): this many joints this far apart (his body is about 14 long; past the
+	 * chain's end it goes straight on), and how quickly the surface he clings to passes from joint to joint.
+	 */
+	private static final int JOINTS = 44;
+	private static final double JOINT_STEP = 0.35;
+	private static final float UP_FOLLOW = 0.3f;
 
 	/** The ground each Koh has covered, for his crawl loop: x, y, z last seen and the distance so far. */
 	private static final Map<Koh, double[]> COVERED = new WeakHashMap<>();
@@ -157,7 +164,7 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 			sm.feetX = feet.x;
 			sm.feetY = feet.y;
 			sm.feetZ = feet.z;
-			sm.trail.clear();
+			sm.joints = null;
 		} else {
 			float k = 1f - (float) Math.exp(-dt / 2.5f);
 			sm.turn.slerp(target, k);
@@ -176,48 +183,79 @@ public class KohRenderer extends EntityRenderer<Koh, KohRenderer.State> {
 	}
 
 	/**
-	 * Remembers where his head is and lays out his spine back along the way it came (decision 130: his long body follows
-	 * his path round corners and up walls; drawn rigid it trailed straight behind his head into the rock, and he looked
-	 * stuck in it). Where the way he came is shorter than his body, it goes on straight behind.
+	 * Lays out his spine (decision 131): a chain of joints his head drags along. The first joint is his head, the second
+	 * always straight behind it along his heading, and every one after keeps its distance from the one ahead, pulled
+	 * along the way it lies, so his body trails behind him round corners and up walls whichever way he moves (decision
+	 * 130 laid it on the way his head came: moving sideways or backwards while he faced someone, that way lay beside or in
+	 * front of his face and his back half was drawn apart from his front). Each joint's up passes back from the head, so
+	 * his body turns onto a wall or the ceiling joint by joint.
 	 */
 	private static void spine(Smooth sm, State state, double x, double y, double z) {
 		org.joml.Vector3f f = sm.turn.transform(new org.joml.Vector3f(0, 0, 1)), u = sm.turn.transform(new org.joml.Vector3f(0, 1, 0));
 		double hx = x + sm.feetX, hy = y + sm.feetY, hz = z + sm.feetZ;
-		double[] newest = sm.trail.peekFirst();
-		if (newest == null || dist(newest, hx, hy, hz) >= TRAIL_STEP) {
-			sm.trail.addFirst(new double[] {hx, hy, hz, f.x, f.y, f.z, u.x, u.y, u.z});
-			// keep as much of the way as his body needs
-			double length = 0;
-			double[] prev = null;
-			java.util.Iterator<double[]> it = sm.trail.iterator();
-			while (it.hasNext()) {
-				double[] q = it.next();
-				if (prev != null) length += dist(prev, q[0], q[1], q[2]);
-				if (length > TRAIL_LENGTH) it.remove();
-				prev = q;
+		int n = JOINTS;
+		double step = JOINT_STEP;
+		if (sm.joints == null) {
+			// drawn for the first time (or after a jump): straight out behind his head
+			sm.joints = new double[n * 3];
+			sm.ups = new float[n * 3];
+			for (int k = 0; k < n; k++) {
+				sm.joints[k * 3] = hx - f.x * step * k;
+				sm.joints[k * 3 + 1] = hy - f.y * step * k;
+				sm.joints[k * 3 + 2] = hz - f.z * step * k;
+				sm.ups[k * 3] = u.x;
+				sm.ups[k * 3 + 1] = u.y;
+				sm.ups[k * 3 + 2] = u.z;
 			}
 		}
-		int n = sm.trail.size() + 1;
+		double[] j = sm.joints;
+		float[] up = sm.ups;
+		// the head, and its neck straight behind it along his heading
+		j[0] = hx;
+		j[1] = hy;
+		j[2] = hz;
+		j[3] = hx - f.x * step;
+		j[4] = hy - f.y * step;
+		j[5] = hz - f.z * step;
+		for (int c = 0; c < 3; c++) {
+			up[c] = c == 0 ? u.x : c == 1 ? u.y : u.z;
+			up[3 + c] = up[c];
+		}
+		for (int k = 2; k < n; k++) {
+			int a = (k - 1) * 3, b = k * 3;
+			double dx = j[b] - j[a], dy = j[b + 1] - j[a + 1], dz = j[b + 2] - j[a + 2];
+			double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+			if (len < 1e-6) {
+				// right on the joint ahead: on in the line the two before it make
+				int c = (k - 2) * 3;
+				dx = j[a] - j[c];
+				dy = j[a + 1] - j[c + 1];
+				dz = j[a + 2] - j[c + 2];
+				len = Math.max(1e-6, Math.sqrt(dx * dx + dy * dy + dz * dz));
+			}
+			j[b] = j[a] + dx / len * step;
+			j[b + 1] = j[a + 1] + dy / len * step;
+			j[b + 2] = j[a + 2] + dz / len * step;
+			float ux = up[b] + (up[a] - up[b]) * UP_FOLLOW, uy = up[b + 1] + (up[a + 1] - up[b + 1]) * UP_FOLLOW,
+					uz = up[b + 2] + (up[a + 2] - up[b + 2]) * UP_FOLLOW;
+			float ul = (float) Math.sqrt(ux * ux + uy * uy + uz * uz);
+			if (ul > 1e-5f) {
+				up[b] = ux / ul;
+				up[b + 1] = uy / ul;
+				up[b + 2] = uz / ul;
+			}
+		}
 		float[] sp = state.spine.length >= n * 10 ? state.spine : new float[n * 10];
-		// the head where it is now, then the way it came
 		put(sp, 0, (float) sm.feetX, (float) sm.feetY, (float) sm.feetZ, f.x, f.y, f.z, u.x, u.y, u.z, 0);
-		int i = 1;
-		double lx = hx, ly = hy, lz = hz;
-		double along = 0;
-		for (double[] q : sm.trail) {
-			along += dist(q, lx, ly, lz);
-			put(sp, i++, (float) (q[0] - x), (float) (q[1] - y), (float) (q[2] - z), (float) q[3], (float) q[4], (float) q[5], (float) q[6], (float) q[7],
-					(float) q[8], (float) along);
-			lx = q[0];
-			ly = q[1];
-			lz = q[2];
+		for (int k = 1; k < n; k++) {
+			int a = (k - 1) * 3, b = k * 3;
+			// each joint faces the one ahead of it, towards his head
+			float fx = (float) (j[a] - j[b]), fy = (float) (j[a + 1] - j[b + 1]), fz = (float) (j[a + 2] - j[b + 2]);
+			put(sp, k, (float) (j[b] - x), (float) (j[b + 1] - y), (float) (j[b + 2] - z), fx, fy, fz, up[b], up[b + 1], up[b + 2],
+					(float) (step * k));
 		}
 		state.spine = sp;
-		state.spineCount = i;
-	}
-
-	private static double dist(double[] q, double x, double y, double z) {
-		return Math.sqrt((q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y) + (q[2] - z) * (q[2] - z));
+		state.spineCount = n;
 	}
 
 	private static void put(float[] sp, int i, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float s) {

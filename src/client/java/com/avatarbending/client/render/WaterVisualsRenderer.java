@@ -507,11 +507,41 @@ public final class WaterVisualsRenderer {
 		if (crack > 0f) WaterShapes.foamBall(c, pose, pts[n], 0.18f + 0.3f * (1f - crack), age, (int) t.start, (int) (230 * crack), light);
 	}
 
+	/**
+	 * The local player's own full-moon tentacle strike for their first-person arm (decision 131): how far out it is
+	 * (0 to 1) and how far it reaches, or null when that arm strikes nothing now or the view is not first person. In first
+	 * person the strike is the tentacle on their own arm stretching out to the crosshair ({@code WaterLayers}); drawn from
+	 * the body as others see it, it seemed to come out of the arm, not the whip.
+	 */
+	public static float[] firstPersonStrike(boolean rightArm) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || mc.level == null || !mc.options.getCameraType().isFirstPerson()) return null;
+		double now = mc.level.getGameTime() + (double) mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		for (Transient t : TRANSIENTS) {
+			if (t.kind != TENTACLE || (t.flags & 8) != 0 || (t.flags & (rightArm ? 1 : 2)) == 0 || !ownStrike(t)) continue;
+			float f = (float) ((now - t.start) / t.life);
+			if (f < 0f || f >= 1f) continue;
+			return new float[] {strikeOut(f), (float) Math.max(1.5, t.pos.distanceTo(mc.player.getEyePosition()))};
+		}
+		return null;
+	}
+
+	/** A strike's tentacle: out in three ticks, a moment on the target, back in four. */
+	private static float strikeOut(float f) {
+		return Mth.clamp(f < 0.3f ? f / 0.3f : f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f, 0f, 1f);
+	}
+
+	/** True if a tentacle strike is the local player's own, seen in first person (its slap starts at its bender's feet). */
+	private static boolean ownStrike(Transient t) {
+		Minecraft mc = Minecraft.getInstance();
+		return mc.player != null && mc.options.getCameraType().isFirstPerson() && t.pos.subtract(t.dir).distanceToSqr(mc.player.position()) < 2.25;
+	}
+
 	/** One strike of the full-moon tentacles (see {@link #tentacles}). */
 	private static void tentacleStrike(PoseStack pose, SubmitNodeCollector c, EntityRenderState st, Transient t, float f, Vec3 cam) {
-		// out in three ticks, a moment on the target, back in four
-		float out = f < 0.3f ? f / 0.3f : f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f;
-		out = Mth.clamp(out, 0f, 1f);
+		// decision 131: the local player's own arm strikes are drawn from the tentacles on their first-person arms
+		if ((t.flags & 8) == 0 && ownStrike(t)) return;
+		float out = strikeOut(f);
 		Vec3 feet = t.pos.subtract(t.dir);
 		Vec3 flat = new Vec3(t.dir.x, 0, t.dir.z);
 		Vec3 fwd = flat.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : flat.normalize();

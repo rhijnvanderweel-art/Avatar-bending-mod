@@ -158,8 +158,10 @@ ABILITIES = [
      "left click to block. The rocks crumble away when you stop."),
     ("earth.dust_veil", "Dust Veil", "Toggle a huge dust cloud. Inside it nobody, player or creature, can see further "
      "than two blocks, except you: you see everyone in it outlined. Long cooldown."),
-    ("earth.sky_crash", "Sky Crash", "Call a huge boulder down from the sky. A direct hit is devastating, the impact "
-     "knocks back anyone nearby and breaks blocks. Long cooldown."),
+    ("earth.earth_lift", "Earth Lift", "Look at earth and hold right click: the ground shakes in a circle that grows "
+     "to a radius of five blocks the longer you hold; let go and that piece of ground tears out and hangs in front of you. "
+     "Look at a tree instead to lift the whole tree. Right click again to drop it on whoever is below; it lands where it "
+     "falls. Holding it costs stamina."),
     ("earth.earth_wave", "Earth Wave", "Toggle to ride a rolling wave of earth. Anyone in its way is thrown back "
      "hard. Does not work on water."),
     # avatar
@@ -265,6 +267,7 @@ for reason, text in [
         ("empty_hand", "%s needs an empty hand."),
         ("on_ground", "Stand on solid ground to use %s."),
         ("no_ground", "There is no ground below to use %s."),
+        ("no_earth", "Look at earth or a tree to use %s."),
         ("not_in_water", "%s cannot be ridden in water."),
         ("not_wet", "The target must be soaked (Wet) to freeze it."),
         ("no_target", "Look at someone (or at water) to use %s."),

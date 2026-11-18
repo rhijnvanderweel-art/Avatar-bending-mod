@@ -64,6 +64,28 @@ public final class BlockJobs {
 		return !(BendingConfig.get().b("world.protectBlockEntities") && state.hasBlockEntity());
 	}
 
+	/**
+	 * Takes a block out of the world at once, without drops (decision 131: Earth Lift lifts the ground it takes, so the
+	 * block lives on in the lifted mass); true if it was taken. Same rules as {@link #breakable}.
+	 */
+	public static boolean take(ServerLevel level, BlockPos pos, float maxHardness) {
+		if (!griefing(level)) return false;
+		BlockState state = level.getBlockState(pos);
+		if (!breakable(level, pos, state, maxHardness)) return false;
+		return level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+	}
+
+	/**
+	 * Puts a block into the world at once where there is room for it (air, a plant, a fluid, snow), not over bending's
+	 * own temporary blocks (decision 131: lifted earth set down again); true if it was placed.
+	 */
+	public static boolean put(ServerLevel level, BlockPos pos, BlockState state) {
+		if (!griefing(level) || pos.getY() < level.getMinY() || pos.getY() > level.getMaxY() || TempBlocks.isTemp(level, pos)) return false;
+		BlockState here = level.getBlockState(pos);
+		if (!(here.isAir() || here.canBeReplaced() || here.liquid())) return false;
+		return level.setBlock(pos, state, Block.UPDATE_ALL);
+	}
+
 	/** Queues breaking a block (with break particles). */
 	public static void cut(ServerLevel level, BlockPos pos, float maxHardness) {
 		add(level, pos, Op.BREAK, maxHardness);

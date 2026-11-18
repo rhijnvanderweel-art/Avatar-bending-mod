@@ -581,6 +581,10 @@ and the subtitle strings). One line per sound event and per cue.
 | `earth.dust_off` | Dust Veil disperses | `earth.dust_off` × 1, 1, +0; `earth.v_sand` × 0.5, 1.1, +0 | implemented, not heard |
 | `earth.sky_call` | Sky Crash: boulder called | `earth.sky_call` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0 | implemented, not heard |
 | `earth.sky_crash` | Sky Crash boulder lands | `earth.sky_crash` × 1, 1, +0; `earth.v_smash_heavy` × 0.9, 0.8, +0; `fire.v_explode` × 0.5, 0.6, +0; `earth.v_basalt` × 0.7, 0.7, +3; `earth.v_deepslate` × 0.6, 0.6, +6; `impact.earth` × 1, 0.75, +0 | implemented, not heard |
+| `earth.lift_gather` | Earth Lift: the ground starts to shake | `earth.sky_call` × 0.7, 1.15, +0; `earth.v_tuff` × 0.5, 0.6, +4 | implemented, not heard |
+| `earth.lift_rip` | Earth Lift: the ground tears out | `earth.stomp` × 1, 0.85, +0; `earth.v_deepslate` × 0.9, 0.6, +0; `earth.v_basalt` × 0.7, 0.7, +2; `earth.wave_start` × 0.8, 0.9, +1; `earth.v_sand` × 0.5, 0.8, +4 | implemented, not heard |
+| `earth.lift_drop` | Earth Lift: let go | `earth.v_smash_air` × 0.8, 0.7, +0; `earth.v_heavy_step` × 0.5, 0.8, +0 | implemented, not heard |
+| `earth.lift_land` | Earth Lift: the mass lands | `earth.sky_crash` × 0.9, 1.05, +0; `earth.v_smash_heavy` × 0.9, 0.8, +0; `earth.v_deepslate_place` × 0.7, 0.6, +2; `impact.earth` × 0.9, 0.8, +0 | implemented, not heard |
 | `earth.wave_start` | Earth Wave starts | `earth.wave_start` × 1, 1, +0; `earth.v_heavy_step` × 0.6, 0.7, +0; `earth.v_deepslate_place` × 0.5, 0.6, +3 | implemented, not heard |
 | `earth.wave_hit` | Earth Wave knocks someone over | `earth.wave_hit` × 1, 1, +0; `earth.v_stone` × 0.5, 0.8, +0; `impact.earth` × 0.7, 1.05, +0 | implemented, not heard |
 | `earth.wave_end` | Earth Wave settles | `earth.wave_end` × 1, 1, +0; `earth.v_stone_step` × 0.5, 0.7, +2 | implemented, not heard |

@@ -1,0 +1,178 @@
+{
+  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Earth Lift carried (decision 131): both arms raised forward and up, palms to the mass over the head, the legs braced wide, a slow strained heave in the arms and shoulders.",
+  "length": 20,
+  "loop": true,
+  "layer": "full",
+  "blend_in": 3,
+  "blend_out": 5,
+  "first_person": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -100,
+          0,
+          8
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -96,
+          0,
+          10
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -100,
+          0,
+          8
+        ]
+      }
+    ]
+  },
+  "bones": {
+    "right_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -150,
+          0,
+          20
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -146,
+          0,
+          23
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -150,
+          0,
+          20
+        ]
+      }
+    ],
+    "left_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -150,
+          0,
+          -20
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -154,
+          0,
+          -18
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -150,
+          0,
+          -20
+        ]
+      }
+    ],
+    "body": [
+      {
+        "t": 0,
+        "rot": [
+          -6,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -6,
+          0,
+          0
+        ]
+      }
+    ],
+    "head": [
+      {
+        "t": 0,
+        "rot": [
+          -16,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10,
+        "rot": [
+          -18,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          -16,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          9
+        ]
+      }
+    ],
+    "left_leg": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          -9
+        ]
+      },
+      {
+        "t": 20,
+        "rot": [
+          0,
+          0,
+          -9
+        ]
+      }
+    ]
+  }
+}

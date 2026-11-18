@@ -6242,7 +6242,7 @@ STRUCTURES = {
                             "minecraft:cold_ocean", "minecraft:beach", "minecraft:stony_shore"], 80, 30, 7731207),
     # the Spirit Wilds
     "wan_shi_tongs_library": (wan_shi_tongs_library, ["avatarbending:spirit_plains", "avatarbending:spirit_dunes",
-                                                      "avatarbending:petal_drifts"], 32, 12, 7731210),
+                                                      "avatarbending:petal_drifts"], 72, 28, 7731210),  # decision 131: far rarer (was 32, 12)
     "kohs_lair": (kohs_lair, ["avatarbending:spirit_plains", "avatarbending:elder_grove"], 44, 14, 7731211),
     "fog_horn_1": (fog_horn("fog_horn_1"), ["avatarbending:fog_of_lost_souls"], 3, 1, 7731212),
     "spirit_ruin_1": (spirit_ruin(1), ["avatarbending:spirit_plains", "avatarbending:elder_grove", "avatarbending:petal_drifts"],

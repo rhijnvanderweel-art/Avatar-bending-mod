@@ -34,8 +34,9 @@ public final class FaceTheft {
 		return Benders.data(p).stat(STAT) > p.level().getGameTime();
 	}
 
-	/** Koh takes {@code p}'s face. */
+	/** Koh takes {@code p}'s face (decision 131: never a creative player's). */
 	public static void take(ServerPlayer p) {
+		if (p.isCreative()) return;
 		long until = p.level().getGameTime() + BendingConfig.get().i("koh.facelessSeconds") * 20L;
 		Benders.data(p).setStat(STAT, until);
 		Benders.syncData(p);
@@ -62,7 +63,8 @@ public final class FaceTheft {
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			double until = Benders.data(p).stat(STAT);
 			if (until <= 0) continue;
-			if (until <= p.level().getGameTime()) {
+			// decision 131: a face is never kept from someone in creative
+			if (until <= p.level().getGameTime() || p.isCreative()) {
 				restore(p);
 				continue;
 			}

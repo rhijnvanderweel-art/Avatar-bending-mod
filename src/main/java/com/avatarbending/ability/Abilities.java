@@ -73,7 +73,8 @@ public final class Abilities {
 	public static final AbilityDef STONE_ARMOR = slot("earth.stone_armor", Element.EARTH, 4, ActivationType.TOGGLE, false, WaterskinUse.NONE);
 	public static final AbilityDef STONE_FISTS = slot("earth.stone_fists", Element.EARTH, 5, ActivationType.TOGGLE, false, WaterskinUse.NONE);
 	public static final AbilityDef DUST_VEIL = slot("earth.dust_veil", Element.EARTH, 6, ActivationType.TOGGLE, false, WaterskinUse.NONE);
-	public static final AbilityDef SKY_CRASH = slot("earth.sky_crash", Element.EARTH, 7, ActivationType.TAP, false, WaterskinUse.NONE);
+	/** Decision 131: Earth Lift took Sky Crash's slot (earth 6): lift a piece of ground or a whole tree, carry it, drop it. */
+	public static final AbilityDef EARTH_LIFT = slot("earth.earth_lift", Element.EARTH, 7, ActivationType.HOLD, false, WaterskinUse.NONE);
 	public static final AbilityDef EARTH_WAVE = slot("earth.earth_wave", Element.EARTH, 8, ActivationType.TOGGLE, false, WaterskinUse.NONE);
 
 	// ---------------------------------------------------------------- avatar
@@ -183,11 +184,12 @@ public final class Abilities {
 	}
 
 	/** Old id, new id: abilities replaced by a new one under a new id (saved layouts and unlocks move over). */
-	private static final String[][] RENAMED = {{"fire.rising_slash", "fire.fire_bow"}, {"fire.crescent_kick", "fire.fire_jet"}};
+	private static final String[][] RENAMED = {{"fire.rising_slash", "fire.fire_bow"}, {"fire.crescent_kick", "fire.fire_jet"},
+			{"earth.sky_crash", "earth.earth_lift"}};
 
 	/**
 	 * The current id for an id from a save: a replaced ability's successor (decision 121: Rising Slash became Fire Bow;
-	 * decision 128: Crescent Kick became Fire Jet).
+	 * decision 128: Crescent Kick became Fire Jet; decision 131: Sky Crash became Earth Lift).
 	 */
 	public static String current(String id) {
 		for (String[] r : RENAMED) {

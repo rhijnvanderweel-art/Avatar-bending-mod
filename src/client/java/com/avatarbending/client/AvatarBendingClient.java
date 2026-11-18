@@ -190,6 +190,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// the Koizilla (decision 126): its body, the lump of ground it throws; the pieces that take its hits are never drawn
 		EntityRendererRegistry.register(ModEntities.KOIZILLA, com.avatarbending.client.render.KoizillaRenderer::new);
 		EntityRendererRegistry.register(ModEntities.KOI_CHUNK, com.avatarbending.client.render.KoiChunkRenderer::new);
+		EntityRendererRegistry.register(ModEntities.LIFTED_EARTH, com.avatarbending.client.render.LiftedEarthRenderer::new);
 		EntityRendererRegistry.register(ModEntities.KOI_BODY, NoopRenderer::new);
 		// decision 128: the water form and the whirlpool
 		EntityRendererRegistry.register(ModEntities.KOI_WATER, com.avatarbending.client.render.KoiWaterRenderer::new);
