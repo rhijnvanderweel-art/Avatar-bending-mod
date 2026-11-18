@@ -62,9 +62,14 @@ public final class EarthLift extends ActiveAbility {
 		return earthAt(b.level(), hit.getBlockPos()) == null ? "no_earth" : null;
 	}
 
-	/** True for the natural ground earthbending can lift. */
-	static boolean earth(BlockState s) {
-		return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
+	/**
+	 * True for the natural ground earthbending can lift. Turf is named block by block: in 26.3 the grass block is not in
+	 * the {@code #minecraft:dirt} tag (the first world test found no ground and no tree on a lawn).
+	 */
+	public static boolean earth(BlockState s) {
+		return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.MYCELIUM) || s.is(Blocks.ROOTED_DIRT)
+				|| s.is(Blocks.MUD) || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.DIRT_PATH) || s.is(Blocks.FARMLAND)
+				|| s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
 				|| s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(Blocks.COBBLESTONE)
 				|| s.is(Blocks.MOSSY_COBBLESTONE) || s.is(Blocks.CALCITE) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.PACKED_MUD)
 				|| s.is(Blocks.COARSE_DIRT) || s.is(Blocks.NETHERRACK) || s.is(Blocks.SOUL_SAND) || s.is(Blocks.SOUL_SOIL)
@@ -340,7 +345,7 @@ public final class EarthLift extends ActiveAbility {
 		for (BlockPos p : logs) {
 			if (foot == null || p.getY() < foot.getY()) foot = p;
 		}
-		if (foot == null || leaves.size() < c.i("treeMinLeaves") || !level.getBlockState(foot.below()).is(BlockTags.DIRT)) return List.of();
+		if (foot == null || leaves.size() < c.i("treeMinLeaves") || !earth(level.getBlockState(foot.below()))) return List.of();
 		List<BlockPos> out = new ArrayList<>(logs.size() + leaves.size());
 		out.add(foot);
 		for (BlockPos p : logs) {

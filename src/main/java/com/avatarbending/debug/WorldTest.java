@@ -130,7 +130,10 @@ final class WorldTest {
 		for (int dy = 0; dy < 4; dy++) level.setBlock(post.above(dy), log, 2);
 		var c = com.avatarbending.config.BendingConfig.get().section(com.avatarbending.ability.Abilities.EARTH_LIFT.configSection());
 		List<BlockPos> tree = com.avatarbending.ability.earth.EarthLift.tree(level, foot.above(2), c);
-		if (tree.size() != 5 + leaves) problems.add("earth lift: the tree came as " + tree.size() + " blocks, not its 5 logs and " + leaves + " leaves");
+		if (tree.size() != 5 + leaves) {
+			problems.add("earth lift: the tree came as " + tree.size() + " blocks, not its 5 logs and " + leaves + " leaves (its foot is "
+					+ blockName(level, foot) + " on " + blockName(level, foot.below()) + ")");
+		}
 		else if (!tree.get(0).equals(foot)) problems.add("earth lift: the tree's first block is " + tree.get(0).toShortString() + ", not its foot");
 		if (!com.avatarbending.ability.earth.EarthLift.tree(level, foot.offset(1, 4, 1), c).equals(tree)) {
 			problems.add("earth lift: looking at the tree's leaves does not find the same tree");
@@ -140,12 +143,15 @@ final class WorldTest {
 		List<BlockPos> ground = com.avatarbending.ability.earth.EarthLift.ground(level, mid, 5f, c);
 		int deepest = 0;
 		for (BlockPos q : ground) {
-			if (!level.getBlockState(q).is(net.minecraft.tags.BlockTags.DIRT)) problems.add("earth lift: " + q.toShortString() + " in the ground is not earth");
+			if (!com.avatarbending.ability.earth.EarthLift.earth(level.getBlockState(q))) problems.add("earth lift: " + q.toShortString() + " in the ground is not earth");
 			if (Math.hypot(q.getX() - mid.getX(), q.getZ() - mid.getZ()) > 5.01) problems.add("earth lift: " + q.toShortString() + " lies outside the radius");
 			deepest = Math.max(deepest, mid.getY() - q.getY() + 1);
 		}
 		AvatarBending.LOGGER.info("World test: Earth Lift takes {} blocks of ground (deepest {}) and a tree of {}", ground.size(), deepest, tree.size());
-		if (ground.size() < 60 || deepest < 3) problems.add("earth lift: a radius-5 piece of ground is only " + ground.size() + " blocks, " + deepest + " deep");
+		if (ground.size() < 60 || deepest < 3) {
+			problems.add("earth lift: a radius-5 piece of ground is only " + ground.size() + " blocks, " + deepest + " deep (the middle is "
+					+ blockName(level, mid) + ", over it " + blockName(level, mid.above()) + ")");
+		}
 		// a small mass let fall from four blocks up comes down on the grid, its blocks in the world again
 		FakePlayer p = player(level, "BendingTestLift");
 		var bender = new com.avatarbending.bender.PlayerBender(p);
