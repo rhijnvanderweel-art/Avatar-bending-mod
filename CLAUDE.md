@@ -29,8 +29,8 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   kills on the way to the spirit wilds; only in the Northern Water Tribe's chests).
 - Eight terrain-fitting structures: the Fire Temple (and its Roku variant), the Northern Water Tribe, Hama's village,
   Iroh's tea camp, the air temple with the sanctuary of the Avatars, Kyoshi Island and the Fire Nation wreck; and four
-  rare element entrances (round 22, `world/entrance/`): small temples whose seal opens for their own element when the
-  bender looks straight up and uses slot 1, over a rough shaft to the void.
+  rare element entrances (round 22, `world/entrance/`; round 23 made them domed shrines nobody can break): a seal that
+  opens for its own element when the bender looks straight up and uses slot 1, over a rough shaft to the void.
 - Meditation and a Spirit World (its own blocks, floating islets) with Tui and La.
 - The Koizilla (round 18): a 100-block giant of water a player becomes with La (`ability/koizilla/`), its own seven
   moves (round 20 added the water form, the whirlpool and Spirit Regeneration) and a spirit bar.
@@ -39,13 +39,28 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   (plains, dunes, the rare Fog of Lost Souls with its insanity, the Lantern Marsh, the Elder Grove, the Petal Drifts,
   the Still Mirror, the Drifting Isles, the Prism Garden, the Glowcap Hollows, the Ink-Wash Vale), rivers, eight kinds
   of wild spirit, Wan Shi Tong's library (`spirit/library/`) and Koh's lair (`spirit/koh/`).
-- Water and earth drawn as smooth living shapes (round 22, `client/render/organic/`), fire and air with soft sprites.
+- Water drawn as smooth living shapes (round 22, `client/render/organic/`), earth with the real blocks of its ground
+  (round 23, `EarthMaterial`, `VoxelRock`), fire and air with soft sprites. Earth slot 6 is Earth Lift (round 23).
 - 52 achievements.
 
-All 12 planned phases and twenty-two request rounds after them are finished.
+All 12 planned phases and twenty-three request rounds after them are finished.
 
-**Current state**: requests round 22 (decision 130) is done (NOTES.md §4.32, PROGRESS.md "Requests round 22"), the
-owner's play of round 21: Koh no longer glitches or sticks in his cave's rock (a smaller crawl box, out of the stone
+**Current state**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
+owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
+Wave a mound of half-block cells on the world's grid, the Stone Fists gauntlets stone blocks: `EarthMaterial`,
+`VoxelRock`); **Earth Lift** in Sky Crash's place (`EarthLift`, `LiftedEarth`: hold on earth, a circle up to radius 5,
+let go and it hangs in front of you, or a whole tree; right click drops it and its blocks land in the world; the world
+test checks it); **the entrances remade** as 27 by 27 domed shrines on a stepped base, **unbreakable** for everyone
+(`Entrances.protects`: break event, bending, `ServerExplosionMixin`, pistons) and with **no bedrock under the shaft**
+(vanilla never writes a structure's bottom layer: the shaft piece writes it, opening an older seal clears it);
+**Spirit Passage required** to be taken into the spirit wilds; a **breaking Crashing Wave**; Frost Barrage's spikes
+gone in a second; the **full-moon whip's lash from the tentacle** in first person; **Koh on a chain** (one body);
+**creative** spared the madness, face theft and Koh's tests; **the spirit wilds**: the library far rarer, every land
+twice as big across, the fog rare (one in 20 km2), fourteen new `WildsFormationFeature` styles over all eleven lands;
+**turf counted as soil** again (`world/Soil`: 26.3's dirt tag lost the grass block). Nothing of round 23 has been seen
+or heard by the owner yet.
+
+Round 22 (decision 130, NOTES.md §4.32), the owner's play of round 21: Koh no longer glitches or sticks in his cave's rock (a smaller crawl box, out of the stone
 first, eased turns, his body bending along his path: `KohCrawler`, `KohRenderer`, `MeshAsset.submitBent`); the fog's
 madness really rises (it was rounded away every tick since round 20) and jumps the moment you step in; no spirits in
 the fog and far fewer elsewhere; Fire Daggers without particles and Fire Jet without cracks; the library's sand thins
@@ -125,7 +140,7 @@ Round 17 (decision 125, NOTES.md §4.27): Fire Daggers as Blender blades of livi
 real phoenix and its blast wave; beam clashes redrawn; Ocean's Wrath 2400 wide; **the config follows changed
 defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). A hotfix after it
 (`58eccd3`) let the tsunami packet carry 129 columns (it allowed 64 and disconnected every client).
-**Rounds 17 to 20 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
+**Rounds 17 to 23 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
 round 16 of `claude/avatar-bending-mod`. They have not been brought into `claude/avatar-bending-mod`: ask the owner,
 or fast-forward it if they say so, before building on the older branch.
 **Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
@@ -164,7 +179,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **131**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **132**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -374,6 +389,19 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   - A client game test's world (`context.worldBuilder()`) is superflat with seed 1, no structures, time, weather and
     mob spawning off; for real terrain keep those and set `WorldPresets.NORMAL` in `adjustSettings`
     (`EntranceShots`).
+- Decision 131:
+  - `#minecraft:dirt` holds only dirt, coarse dirt and rooted dirt in 26.3: the grass block, podzol, mycelium, moss and
+    mud are not in it. Ask `world/Soil.is` for soil (round 22's structure shaping laid plain dirt round structures in
+    grassland because of it).
+  - World generation hands a structure each chunk from `minY + 1` (`ChunkGenerator.getWritableArea`): a piece never
+    writes the world's bottom layer unless it does so itself (the entrance shafts kept a floor of bedrock).
+    `StructurePlacer` places that way too and records the start (`ChunkAccess.setStartForStructure`,
+    `addReferenceForStructure`), so `StructureManager.getStructureWithPieceAt` finds test-placed structures; it returns
+    `StructureStart.INVALID_START` (check `isValid()`), not null, when there is none.
+  - Chains are `minecraft:iron_chain` (there is no `chain` block). `ServerExplosion` has a private
+    `List<BlockPos> calculateExplodedPositions()` and a private final `ServerLevel level`; Fabric's
+    `PlayerBlockBreakEvents.BEFORE` is `(Level, Player, BlockPos, BlockState, BlockEntity) -> boolean`.
+  - A feature's `BlockState` fields in JSON take a plain id string (the default state); set properties in code.
 
 ## Conventions in the code
 

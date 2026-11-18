@@ -1587,3 +1587,75 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **The shaft's walls cannot be broken** (otherwise anyone could dig round the seal and the rule that only its element opens it would mean nothing). In creative they break as anything does.
 - **The Avatar** can open all four seals.
 - **The potion is called Spirit Passage**, lasts four minutes (`spiritWilds.passagePotionTicks`) and is the only thing that stops the void; nothing else was changed about the way down.
+
+## Requests round 23 (the owner's play of round 22: earth remade, Earth Lift, holy unbreakable entrances, bigger and fuller spirit wilds, the wave, the whip, Koh in one piece, creative spared)
+
+**Done** (decision 131)
+
+- **The earth moves remade** (the owner found Earth Wave, Stone Wall and Boulder Throw ("earth 1") and the Stone Fists gauntlets buggy, weird and wrong): earth is drawn with the game's own blocks now, the ground it came from, not grey lumps:
+  - **Earth Wave:** a mound of the ground's own blocks (grass, dirt, sand, stone, ...) standing on the world's grid, rising in front of the rider and settling back behind.
+  - **Boulder Throw:** a rough lump of small real blocks of the ground it was torn from (grass and dirt from a lawn, sand from a beach, stone from a mountain).
+  - **Stone Wall** stays the world's own blocks; the clods and chips it, the boulder and the other earth moves throw are now little blocks of the ground they came from.
+  - **Stone Fists:** each gauntlet a block of stone round the fist with a cobblestone striking face.
+- **Earth Lift** (earth slot 6, in Sky Crash's place; a saved hotbar moves over by itself):
+  - look at earth and **hold right click**: the ground there shakes in a circle that grows from 1.5 to **5 blocks** across in a second and a half (it follows your look over the ground);
+  - **let go**: that piece of ground tears out of the earth (turf, earth and stone, deepest in the middle) and rises to hang in front of you, following where you look; the plants on it come along;
+  - look at a **tree** instead (a log or its leaves) and the **whole tree** comes, however big (trees are the only thing bigger than five blocks across that can be lifted; up to 2400 blocks);
+  - **right click again**: it drops, falls, hurts whoever it lands on (more the bigger it is) and its blocks go back into the world where it lands;
+  - holding it costs stamina (more the bigger it is); out of stamina, or after 30 seconds, it falls by itself; whatever ends the move, it never stays hanging.
+- **The entrances to the spirit wilds remade** ("wayyy better, more holy"):
+  - each is now a **domed shrine** on a stepped base: a plinth of its element's stone, a terrace up a flight of steps all round with processional ways and lamp posts, and the dais up a second flight; on the dais twelve pillars carry a band, a drum of coloured windows and a tall ribbed dome; the glyph shines in a ring of runes at the dome's crown right over the seal, and over the dome a crown, a spire and a lit finial;
+  - in the floor the seal inside a curb, a halo of light round it, spokes of inlay out to the pillars, braziers between them, lanterns hanging on long chains from the dome; outside, guardian posts lit on top flank the four ways up, banners of the element's colour hang on the pillars, and the element's own garden sits in the plinth's corners (fire, ice and sea lanterns, moss and azalea, calcite and light rods);
+  - **nothing of an entrance can be broken:** not the shrine, not the tunnel, by anyone (creative players too), by bending, by explosions or by pistons ("The way below is sacred: no hand can break it."); only commands change it;
+  - **the bedrock under the tunnel is gone:** the world's last layer of bedrock was left under every shaft (Minecraft never lets a structure write the world's bottom layer); the shafts now go through it, and opening the seal of an older entrance clears it.
+- **No way into the spirit wilds without Spirit Passage:** falling through the void without its effect no longer takes you into the spirit wilds at all; the void kills you.
+- **Crashing Wave looks like a wave:** a breaking wave: a long back rising out of the sea, the crest curling over into a lip above a hollow face, white water over the crest, foam along the lip and churning where the face meets the sea; its height falls smoothly to nothing at both ends (the sides no longer end in a wall), and nothing lies flat on the water any more (the "weird texture" on water).
+- **Frost Barrage's spikes** lying on the ground melt in about a second (they lay there far too long).
+- **The full-moon Water Whip in first person:** the lash comes out of the tentacle on your arm and reaches to where you aim, not out of your arm.
+- **Koh is one body again:** walking, he looked like two Kohs (his back half and his front half); his body now hangs on a chain his head drags, so it bends along his path in one piece.
+- **Creative:** no insanity in the fog, no face taken by Koh, and no Koh minigame (no keys, scares or tests; he only talks).
+- **The spirit wilds:**
+  - **Wan Shi Tong's library** appears far less (a chance in a region of 72 by 72 chunks, at least 28 apart; was 32 and 12);
+  - **every land twice as big across;**
+  - **the Fog of Lost Souls far rarer** (about one fog land in 20 square kilometres; it was one in 3) and the Glowcap Hollows a little less common;
+  - **more in every land** (the Prism Garden most of all):
+    - **Prism Garden:** crystal trees with crowns of other colours, broken geodes (craters lined with crystal, crystals growing from their floors), fields of small crystal shards, great spires, crystal arches with soul lanterns, many more crystal flowers;
+    - **plains:** standing stones with a green light on top, rare stone circles round a glowing stone, little springs with a glowing bed and lotuses, fallen elder trunks, more lone elders;
+    - **dunes:** hoodoos (banded sandstone pillars under a red cap rock), the giant ribs and skull of something enormous half sunk in the sand, bleached dead trees, cairns with lanterns, more grass;
+    - **Fog of Lost Souls:** twisted dead trees, cairns with soul lanterns;
+    - **Lantern Marsh:** stone lanterns by the water, small glowing marsh trees, fallen trunks;
+    - **Elder Grove:** fallen elders, springs, mossy stone circles, stone lanterns;
+    - **Petal Drifts:** vermilion shrine gates, springs with lotuses, stone lanterns;
+    - **Still Mirror:** lone pearl pillars standing in the water (some broken), more arches and lotuses;
+    - **Drifting Isles:** standing stones and fallen trunks on the islands;
+    - **Glowcap Hollows:** fallen glowcap stems, glowing springs;
+    - **Ink-Wash Vale:** vermilion shrine gates, black stone lanterns, cairns, more ink towers and pines.
+- **Also fixed** (found on the way): in Minecraft 26.3 the grass block (and podzol, mycelium, moss, mud) left the `#minecraft:dirt` tag. Earth Lift found no ground on a lawn; every structure's ground shaping laid plain dirt round itself in grassland and left turf standing where it cut the ground down; the tsunami tore up no turf. They all know turf again.
+
+**Animations** (implemented, not visually verified)
+
+- **Earth Lift:** gathering (a wide crouch bent over the ground, both arms reaching down with the palms up as if gripping the earth, a small tremble while the circle grows), the rip (both arms heave up over the head, the body rising and arching back), carrying (arms raised forward and up to the mass, legs braced wide, a slow strained heave) and the drop (both arms thrown down and forward, the mass let go on that frame).
+- **The earth moves:** the Earth Wave's mound rising and settling block by block; the boulder's lump.
+- **Crashing Wave:** the crest curling and pitching over, the rear-up and collapse against a wall.
+- **The full-moon whip's strike:** the tentacle reaching from the arm to the crosshair.
+- **Koh:** the chain body following his head round turns.
+
+**Sounds** (implemented, not heard)
+
+- **Earth Lift:** the ground starting to shake as the circle grows, the rip (a stomp and deep stone tearing), the let-go, and the landing (a heavy crash, louder the bigger the mass), each heard by everyone near.
+
+**Not done / known issues**
+
+- **Not played or heard by the owner yet.** The test client has no sound.
+- **Only new land changes:** the new shrines, the bigger lands and the new growths appear only in chunks generated now. An entrance generated before keeps its old temple (it is still unbreakable, and its shaft's bedrock is cleared when its seal opens).
+- **Earth Lift:** blocks of a lifted mass that find no room where it lands are lost (as in a fall into the void); in a world with mob griefing off (or `world.bendingGriefing` off) it lifts nothing. Only natural ground (soil, sand, gravel, clay, stone, terracotta, the spirit wilds' ground) and trees (logs with leaves of their own, standing on earth) can be lifted; a house of logs is no tree.
+- **Explosions next to a shrine** spare the whole shrine's box, the ground in it included.
+- **The jar:** see below once CI has passed.
+
+**Deviations**
+
+- **Earth Lift's size:** the circle grows while the button is held (1.5 to 5 blocks across over 30 ticks), so a short hold lifts a small piece; the owner's "maximum of a radius of 5 blocks" is its full size.
+- **"Pick up trees if they look at that specifically":** looking at any log or leaf of a tree lifts the whole tree (its logs, joined even corner to corner, and the leaves within six blocks of them); leaves stay on the lifted tree when it is set down again.
+- **"Unable to enter the spirit world"** is done by the fall itself: without Spirit Passage nobody is taken into the spirit wilds, however they survive the void (before, surviving it was enough).
+- **Indestructible entrances** hold against creative players too; commands (`/fill`, `/setblock`) still change them.
+- **"Make the biomes bigger":** every land is twice as big across (four times the area); the Fog of Lost Souls rarer as asked, and the Glowcap Hollows a little less common (it was the most common of the special lands).

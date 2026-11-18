@@ -1218,3 +1218,50 @@ Setup: a creative or survival world, normal difficulty. The new lands, the entra
 - [ ] The Water Whip's travelling wave and the crack at its tip; the cannon's heaving ball and shuddering jet; the shield's ripples and its torn rim; the wave's curl; the spout's twist; the frost spreading on the Icefall drop; pebbles circling a boulder.
 - [ ] The seal opening (ring, motes, the breath of the element rising), the slow sink down the shaft, motes off the runes and crystals.
 - [ ] Koh bending along his path and turning smoothly.
+
+## Requests round 23 (earth remade, Earth Lift, holy unbreakable entrances, bigger and fuller spirit wilds, the wave, the whip, Koh, creative)
+
+Setup: a creative or survival world, normal difficulty, mob griefing on. The new shrines, the bigger lands and their new growths only show in chunks generated now: use a new world, or go somewhere you have not been. `/locate structure avatarbending:earth_entrance` (and `fire_`, `water_`, `air_entrance`) finds the entrances; `/locate biome avatarbending:prism_garden` (and the other lands) the lands. Earth Lift is earth slot 6 (`/element @s earth`, `/bending debug unlockall`).
+
+- [ ] **Earth Wave**: ride it over grass, then over sand and stone: a mound of the ground's own blocks (grass, dirt, sand, stone) on the block grid, rising in front of you and settling behind; no grey lumps, nothing flickering or floating.
+- [ ] **Boulder Throw**: pull one from a lawn, a beach and bare stone: each a rough lump of small blocks of that ground; it flies and breaks into clods of the same.
+- [ ] **Stone Wall**: the wall is the world's own blocks as before; the chips and dust are little blocks of the ground.
+- [ ] **Stone Fists**: each fist in a block of stone with a cobblestone face; strikes as before.
+- [ ] **Earth Lift, ground**: look at the ground and hold right click: a circle shakes and grows to 5 blocks across in about a second and a half (it follows your look); let go: the piece tears out, deepest in the middle, and rises to hang in front of you, following your look; the hole stays.
+- [ ] **Earth Lift, short hold**: tap and let go quickly: only a small piece comes up.
+- [ ] **Earth Lift, a tree**: look at a log or the leaves of a tree and do the same: the whole tree comes (logs and leaves), however big; a big spruce or a jungle giant too; a house of logs does not come.
+- [ ] **Earth Lift, dropping**: right click while holding: it drops, falls, lands with a crash and dust, and its blocks are set into the world where it lands (a tree stands again where it fell, leaves and all); a mob under it is hurt (more for a bigger mass) and knocked aside.
+- [ ] **Earth Lift, limits**: hold it until your stamina runs out (or 30 seconds): it falls by itself. Die or leave the game while holding: it falls, never stays hanging. Look at water or air: refused ("no earth").
+- [ ] **Earth Lift, griefing off**: `/gamerule mobGriefing false`: nothing is torn out.
+- [ ] **The shrines**: each of the four: a domed shrine on a stepped base (plinth, terrace with processional ways and lamp posts, the dais), twelve pillars, a drum of coloured windows, a tall ribbed dome with a spire and a lit finial; the seal in the dais in a halo of light, spokes, braziers, lanterns on long chains; guardian posts at the four ways up; banners; the element's garden in the corners. It sits level in the land.
+- [ ] **The glyph**: on the seal, look straight up: the glyph shines at the dome's crown in a ring of runes; opening the seal still works as before (look up, first ability) and its light rises to the glyph.
+- [ ] **Unbreakable**: try to break the shrine's blocks, the seal, the glyph and the tunnel's walls, crystals and vines: in survival and in creative nothing breaks ("The way below is sacred"). Earth bending (Earth Lift, Earth Wave) leaves it; TNT next to it leaves it whole; a piston cannot push it.
+- [ ] **No bedrock under the tunnel**: open a seal and look down, or fly down the shaft: it opens into the void at the bottom, no floor of bedrock.
+- [ ] **An older entrance** (a world from round 22): opening its seal clears the bedrock at the bottom of its shaft.
+- [ ] **Spirit Passage needed**: without the effect, drop through an open seal or below the bedrock (`/tp @s ~ -70 ~`): you die in the void and never reach the spirit wilds (in creative too); with it you arrive.
+- [ ] **Crashing Wave**: on land and on water: a breaking wave (a long back, the crest curling over into a lip, foam along it, white water where it meets the sea), lower towards both ends with no flat sides; nothing lies flat on the water.
+- [ ] **Frost Barrage**: the spikes lying on the ground after a toggle-off melt in about a second.
+- [ ] **Full-moon Water Whip in first person** (`/time set 18000` on a full moon, or `/bending debug moon force`): each lash comes out of the tentacle on your arm and reaches to the crosshair, not out of the arm.
+- [ ] **Koh walking**: watch him crawl about his lair, round corners and up walls: one body bending along his path, never two halves.
+- [ ] **Creative**: in creative, the fog's meter stays empty; Koh never takes your face; no keys, scares or tests (he only talks).
+- [ ] **Wan Shi Tong's library**: far rarer (`/locate structure avatarbending:wan_shi_tongs_library` finds one much further away).
+- [ ] **Bigger lands**: walk the spirit wilds: each land goes on about twice as far as before; the Fog of Lost Souls is rare (often thousands of blocks away; `/locate biome avatarbending:fog_of_lost_souls`).
+- [ ] **Prism Garden**: crystal trees with crowns of other colours, crystal geodes (craters lined with crystal), shard fields, great spires, crystal arches with soul lanterns, many crystal flowers.
+- [ ] **The other lands**: plains (standing stones, rare stone circles, springs, fallen trunks), dunes (hoodoos, giant ribs, bleached trees, cairns), fog (dead trees, cairns), marsh (stone lanterns by the water, small glowing trees, fallen trunks), grove (fallen elders, springs, mossy circles, lanterns), petals (vermilion gates, springs, lanterns), mirror (lone pillars in the water), isles (standing stones, fallen trunks), hollows (fallen stems, glowing springs), vale (vermilion gates, black lanterns, cairns). None of them on a building's roof or cut into the library or Koh's lair.
+- [ ] **Turf**: a structure in grassland (a village of Hama's, the tea camp) has grass round its edge, not a ring of plain dirt.
+
+**2 players**
+
+- [ ] B watches A lift a piece of ground and a tree: B sees the circle shake, the mass rise, hang and follow A's look, fall and land, and hears it.
+- [ ] A drops a mass on B: B is hurt and knocked aside.
+- [ ] B tries to break a shrine block while A watches, and A tries too: neither can break it.
+- [ ] Both drop through an open seal, only A under Spirit Passage: A reaches the spirit wilds, B dies in the void.
+- [ ] B sees A's Earth Wave, boulders, Stone Fists and Crashing Wave exactly as A does; B sees A's full-moon whip lash from A's tentacle.
+
+**Animation review**
+
+- [ ] Earth Lift: the crouch gripping the ground (trembling) while the circle grows, the heave up over the head as it tears out, the braced carry with the slow strain, the throw down as it drops.
+- [ ] The Earth Wave's mound rising and settling block by block; the boulder lump; the gauntlets on the fists through a punch combo.
+- [ ] Crashing Wave: the crest curling and pitching over; the rear-up and collapse against a wall.
+- [ ] The full-moon whip's tentacle reaching to the crosshair on each strike.
+- [ ] Koh's body following his head through turns and onto walls.
