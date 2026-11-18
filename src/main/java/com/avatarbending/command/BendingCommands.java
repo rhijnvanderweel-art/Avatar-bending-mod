@@ -105,7 +105,7 @@ public final class BendingCommands {
 						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS))
 						.then(testModeCommand("avatarstate", TestModes.ENDLESS_AVATAR_STATE))
 						// decision 126: the power to become the Koizilla (the Koizilla key transforms); "false" takes it away
-						.then(Commands.literal("koizilla")
+						.then(Commands.literal("koizilla").requires(src -> !com.avatarbending.Edition.lite()) // decision 132
 								.executes(c -> koizilla(c, List.of(c.getSource().getPlayerOrException()), true))
 								.then(Commands.argument("targets", EntityArgument.players())
 										.executes(c -> koizilla(c, EntityArgument.getPlayers(c, "targets"), true))

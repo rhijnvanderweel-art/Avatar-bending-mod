@@ -1265,3 +1265,26 @@ Setup: a creative or survival world, normal difficulty, mob griefing on. The new
 - [ ] Crashing Wave: the crest curling and pitching over; the rear-up and collapse against a wall.
 - [ ] The full-moon whip's tentacle reaching to the crosshair on each strike.
 - [ ] Koh's body following his head through turns and onto walls.
+
+## Requests round 24 (the lite edition: no Koizilla, no spirit wilds)
+
+Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not together with the full jar), a new world.
+
+- [ ] **The name**: the mod list shows "Avatar Bending Lite".
+- [ ] **No spirit wilds**: `/tp @s ~ -80 ~` under the bedrock (survival): the void kills you, you never land anywhere; no "Spirit Passage" warning.
+- [ ] **No entrances**: `/locate structure avatarbending:water_entrance` (and the other three): unknown structure.
+- [ ] **No potions of the wilds**: the creative inventory's potions, splash and lingering potions and tipped arrows have no Spirit Passage or Peaceful; the Water Tribe's, Hama's, Kyoshi Island's and the wreck's chests have none.
+- [ ] **No spirit wilds blocks** in the creative tabs (spirit turf, prism crystal, library bricks and the like).
+- [ ] **No Koizilla**: `/bending creative` offers no `koizilla`; the Controls have no Koizilla key.
+- [ ] **Achievements**: the Bending tab has no The Way Below, Into the Wilds, Koh's, the library's, the fog's or the Koizilla's achievements; A Fair Trade (Tui and La) is there; "every achievement" is reached without the missing ones.
+- [ ] **Tui and La**: meditate as before; the way to Tui and La opens without having talked to Koh.
+- [ ] **Everything else as in the full jar**: bending, Earth Lift, the structures, NPCs, Hama and Iroh, the Spirit World.
+
+**2 players**
+
+- [ ] Both with the lite jar on a lite server: everything works as in the full jar apart from the left-out parts.
+- [ ] A player with the full jar cannot join a lite server (the game says the mods differ): use the same jar on both sides.
+
+**Animation review**
+
+- [ ] Nothing new to review; spot-check a few moves of each element in the lite jar (they are the same as in the full jar).

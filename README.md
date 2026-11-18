@@ -8,6 +8,9 @@ Everything is server-authoritative and built for multiplayer: other players see 
 
 ---
 
+
+**Two versions** (decision 132): every release has two jars. `avatarbending-*.jar` is the whole mod; `avatarbending-lite-*.jar` ("Avatar Bending Lite") has everything except the Koizilla and the spirit wilds under the bedrock (no Fog of Lost Souls, Wan Shi Tong's library, Koh, wild spirits, element entrances or Potions of Spirit Passage and Peaceful); the Spirit World of Tui and La stays, and reaching Tui and La needs no secret from Koh. Put one of the two in the mods folder, not both, and the same one on a server and its players.
+
 ## Installing
 
 You need:

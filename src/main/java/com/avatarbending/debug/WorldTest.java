@@ -75,15 +75,48 @@ final class WorldTest {
 		ServerLevel level = server.overworld();
 		structures(server, level, problems);
 		characters(level, problems);
-		koizilla(server, level, problems);
-		spiritWilds(server, problems);
-		library(server, problems);
-		koh(server, problems);
-		wildSpirits(server, problems);
-		insanityRises(server, problems);
-		voidPassage(server, problems);
-		entrances(server, problems);
+		if (com.avatarbending.Edition.lite()) {
+			// decision 132: the lite jar has no Koizilla and no spirit wilds; check that nothing of them is left
+			liteLeavesOut(server, level, problems);
+		} else {
+			koizilla(server, level, problems);
+			spiritWilds(server, problems);
+			library(server, problems);
+			koh(server, problems);
+			wildSpirits(server, problems);
+			insanityRises(server, problems);
+			voidPassage(server, problems);
+			entrances(server, problems);
+		}
 		earthLift(server, problems);
+	}
+
+	/**
+	 * The lite jar (decision 132): no spirit wilds dimension, none of their structures or the entrances, no Potions of
+	 * Spirit Passage or Peaceful, no achievements of the wilds or the Koizilla (Tui and La's stays), and nobody can be
+	 * given the Koizilla.
+	 */
+	private static void liteLeavesOut(MinecraftServer server, ServerLevel level, List<String> problems) {
+		if (server.getLevel(com.avatarbending.spirit.SpiritWilds.LEVEL) != null) problems.add("lite: the spirit wilds dimension is there");
+		var structures = server.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+		for (String name : List.of("wan_shi_tongs_library", "kohs_lair", "fog_horn_1", "spirit_ruin_1", "fire_entrance", "water_entrance",
+				"earth_entrance", "air_entrance")) {
+			if (structures.get(ResourceKey.create(Registries.STRUCTURE, AvatarBending.id(name))).isPresent()) problems.add("lite: the structure " + name + " is there");
+		}
+		for (String name : List.of("peaceful", "long_peaceful", "spirit_passage")) {
+			if (BuiltInRegistries.POTION.get(ResourceKey.create(Registries.POTION, AvatarBending.id(name))).isPresent()) problems.add("lite: the potion " + name + " is there");
+		}
+		for (String name : List.of("koizilla", "the_way_below", "into_the_wilds", "face_to_face", "he_who_knows", "lost_in_the_fog")) {
+			if (server.getAdvancements().get(AvatarBending.id("bending/" + name)) != null) problems.add("lite: the achievement " + name + " is there");
+		}
+		if (server.getAdvancements().get(AvatarBending.id("bending/a_fair_trade")) == null) problems.add("lite: Tui and La's achievement is missing");
+		FakePlayer p = player(level, "BendingTestLite");
+		com.avatarbending.bender.Benders.data(p).setStat(com.avatarbending.ability.koizilla.Koizilla.GRANTED, 1);
+		if (com.avatarbending.ability.koizilla.Koizilla.granted(p)) problems.add("lite: a player can still be given the Koizilla");
+		com.avatarbending.bender.Benders.data(p).setStat(com.avatarbending.ability.koizilla.Koizilla.GRANTED, 0);
+		var house = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, AvatarBending.id("chests/water_tribe_house")));
+		if (house == net.minecraft.world.level.storage.loot.LootTable.EMPTY) problems.add("lite: the Water Tribe houses' loot table is missing");
+		AvatarBending.LOGGER.info("World test: the lite jar leaves out the Koizilla and the spirit wilds");
 	}
 
 	/**

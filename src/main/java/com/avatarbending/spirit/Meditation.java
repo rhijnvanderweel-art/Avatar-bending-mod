@@ -139,7 +139,7 @@ public final class Meditation {
 						case TEMPLE -> templeReward(p);
 						case OASIS -> {
 							// decision 128: only one who learned the secret from Koh finds the way to Tui and La
-							if (com.avatarbending.spirit.koh.KohTalk.knowsSecret(p)) Minigame.offer(p);
+							if (com.avatarbending.Edition.lite() || com.avatarbending.spirit.koh.KohTalk.knowsSecret(p)) Minigame.offer(p); // decision 132: no Koh in the lite jar
 							else {
 								p.sendSystemMessage(Component.translatable("message.avatarbending.spirit.no_secret")
 										.withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));

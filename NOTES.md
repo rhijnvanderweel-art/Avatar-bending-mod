@@ -1472,6 +1472,25 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   (one seed had no Still Mirror within the old 3840); the structure test counts only the spirit fish its placing brings
   (`fishBefore`: one seed had a Water Tribe of the world's own close by, "4 spirit fish").
 
+### 4.34 Round 24: the lite edition, no Koizilla and no spirit wilds (decision 132)
+
+- **Building it**: `./gradlew build -Plite` makes `avatarbending-lite-*.jar` from the same code. `build.gradle` excludes
+  the patterns of `lite/excludes.txt` from `sourceSets.main.resources` and adds `src/lite/resources` to
+  `processResources` (a child copy spec, so the exclusions do not hit its replacements); `fabric.mod.json`'s name gets
+  " Lite". Both files are written by `tools/gen_lite.py` (run it after `gen_structures.py`, `gen_spirit_wilds.py` and
+  `gen_advancements.py`; it fails if a pattern matches nothing or the wilds' feature folders hold anything else).
+- **What it leaves out**: everything `gen_spirit_wilds.py` writes (dimension, dimension type, noises, noise settings,
+  material rule, biomes, features, placed features), the structures, sets, biome tags and templates of the library,
+  Koh's lair, the fog horns, the spirit ruins and the entrances, 14 achievements, the Peaceful's brewing; the chest loot
+  tables with a wilds potion are replaced by copies without it.
+- **`Edition.lite()`** (the marker `avatarbending_lite.marker`) switches off in code: `ModPotions` (the three potions
+  are not registered, null), `PeacefulLoot`, the wilds' blocks in `ModItems`' tabs, `/bending creative koizilla`
+  (`requires`), `Keys.KOIZILLA` (not registered, null), `Koizilla.granted` (always false), `Meditation`'s Koh secret.
+  Code that asks for the spirit wilds level already copes with its absence.
+- **Tests**: `WorldTest.run` skips the Koizilla, spirit wilds, library, Koh, spirit, insanity, void and entrance tests
+  in the lite jar and runs `liteLeavesOut` instead. CI's build job builds and smoke-tests the lite jar after the full one
+  (`rm -rf build/resources/main` first, a fresh `run/world`), and a `[release]` attaches both jars.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -3264,6 +3283,7 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/gen_combat_anims.py`: Generates the Stone Fists and Fire Daggers animations (guard, strikes, block) with attached shoulders, and the beam clash's struggle.
 - `tools/gen_config_history.py`: Writes src/main/resources/avatarbending_old_defaults.json: every value each config default has had in earlier versions. Decision 125.
 - `tools/gen_lang.py`: Writes assets/avatarbending/lang/en_us.json from tools/lang_base.py plus the sound subtitles (tools/sound_defs.py).
+- `tools/gen_lite.py`: The lite edition's data (decision 132): the jar without the Koizilla and the spirit wilds. The lite jar is built from the same code with `./gradlew build -Plite`.
 - `tools/gen_notes_index.py`: Regenerates the reference appendix of NOTES.md from the source tree. Everything between the generated:begin and generated:end comment markers in NOTES.md is replaced: abilities (from Abilities.java + en_us.json), animations (every bending_animation JSON wit...
 - `tools/gen_scooter_anims.py`: Generates the Air Scooter animations: standing balanced on the ball (reference img. 2), arms out, a gentle sway.
 - `tools/gen_sounds.py`: Generates every synthesized placeholder sound (.ogg Vorbis) and records it in tools/manifest_sounds.json. Run from the repository root: python3 tools/gen_sounds.py Sounds that can be built from vanilla sound files are NOT made here; they are defined in soun...
@@ -3305,6 +3325,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending` (main)
 
 - **AvatarBending**: Common entrypoint (both sides): loads the config, then registers abilities, attachments, effects, game rules, sounds, blocks, items, entities, structures, NPCs, particles, achievements, networking, server events, the CI smoke test and the commands, in that order. `#id(String)` makes `avatarbending:` identifiers.
+- **Edition**: Which jar this is (decision 132): the full mod, or the lite edition the owner asked for, which has everything except the Koizilla and the spirit wilds under the bedrock (with all that belongs to them: the Fog of Lost Souls, Wan Shi Tong's library, Koh, the wild spirits, the element entrances, the Potions of Spirit Passage and Peaceful, their achievements). The Spirit World of Tui and La stays.
 - **ServerEvents**: Server-side event wiring: ticking, joins and leaves, death, reloads, passives that Fabric events can express.
 
 ### `com.avatarbending.ability` (main)

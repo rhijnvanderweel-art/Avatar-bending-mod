@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 455 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (130 so far).
+`PLAN.md` §18 has the numbered design decisions (132 so far).
 
 ## The project
 
@@ -43,7 +43,16 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   (round 23, `EarthMaterial`, `VoxelRock`), fire and air with soft sprites. Earth slot 6 is Earth Lift (round 23).
 - 52 achievements.
 
-All 12 planned phases and twenty-three request rounds after them are finished.
+All 12 planned phases and twenty-four request rounds after them are finished.
+
+**Two editions** (round 24, decision 132, NOTES.md §4.34): every build also makes a **lite jar** (`-Plite`,
+`avatarbending-lite-*.jar`, "Avatar Bending Lite") with everything except the Koizilla and the spirit wilds (and what
+belongs to them: the entrances, the library, Koh, the fog, wild spirits, the Potions of Spirit Passage and Peaceful,
+their achievements; the Spirit World of Tui and La stays). Same code: `Edition.lite()` switches off the entry points,
+and `lite/excludes.txt` + `src/lite/resources` (both from `tools/gen_lite.py`: **rerun it after
+`gen_structures.py`, `gen_spirit_wilds.py` or `gen_advancements.py`**) decide its data. New features of the wilds or
+the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and gate their entry points. CI builds and
+smoke-tests both jars; a `[release]` holds both.
 
 **Current state**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
@@ -184,7 +193,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **132**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **133**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -429,7 +438,8 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   `sound_cue/` (from `tools/sound_defs.py`), the structure `.nbt` and worldgen JSON (from
   `tools/gen_structures.py`), advancements (`gen_advancements.py`), textures (the `tools/*_textures.py` scripts and
   `gen_textures.py`; the entrance blocks' models and blockstates come from `tools/entrance_textures.py` too), the
-  spirit wilds' dimension, noise, biomes and features (`tools/gen_spirit_wilds.py`), `SOUNDS.md`, `ASSETS_TODO.md`,
+  spirit wilds' dimension, noise, biomes and features (`tools/gen_spirit_wilds.py`), `lite/excludes.txt` and
+  `src/lite/resources` (`tools/gen_lite.py`), `SOUNDS.md`, `ASSETS_TODO.md`,
   or the NOTES.md appendix (`gen_notes_index.py`), or the
   Blender outputs (`models/mesh/*.abm`, `models/voxel/*.abv`, `cutscene/*.json`, `tools/blender/blend/`,
   `tools/blender/previews/`; from `tools/blender/*.py`). Change the generator and rerun it.

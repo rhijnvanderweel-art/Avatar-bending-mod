@@ -62,7 +62,7 @@ public final class KoizillaClient {
 			before = null;
 			return;
 		}
-		while (Keys.KOIZILLA.consumeClick()) {
+		while (Keys.KOIZILLA != null && Keys.KOIZILLA.consumeClick()) {
 			if (mc.gui.screen() != null || form() != 0) continue;
 			if (!granted()) {
 				Feedback.overlay(Component.translatable("message.avatarbending.koizilla.not_granted"));

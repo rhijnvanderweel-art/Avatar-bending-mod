@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "avatarbending",
 	"version": "${version}",
-	"name": "Avatar Bending",
+	"name": "Avatar Bending${edition}",
 	"description": "Air, water, fire and earth bending, the Avatar, sub-bending, hostile benders, scrolls, temples and a small Spirit World.",
 	"authors": [
 		"rhijnvanderweel-art"

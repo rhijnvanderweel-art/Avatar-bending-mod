@@ -91,6 +91,8 @@ public final class ModItems {
 		addToTab("tools_and_utilities", List.of(WATERSKIN, WIND_STAFF));
 		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION));
 		// decision 128: the spirit wilds' blocks are ordinary survival blocks, so unlike the sacred ones they are in the tabs
+		// (decision 132: not in the lite jar, which has no spirit wilds)
+		if (com.avatarbending.Edition.lite()) return;
 		addToTab("natural_blocks", blockItems(ModBlocks.SPIRIT_TURF, ModBlocks.SPIRIT_LOAM, ModBlocks.WILD_STONE, ModBlocks.ASHEN_STONE,
 				ModBlocks.SOUL_ASH, ModBlocks.HORN_STONE, ModBlocks.SPIRIT_SAND, ModBlocks.KOH_STONE, ModBlocks.KOH_BARK, ModBlocks.KOH_ROOTS,
 				ModBlocks.PALE_MOSS, ModBlocks.SPIRIT_LILY, ModBlocks.GHOST_GRASS, ModBlocks.WISP_CAP, ModBlocks.SOUL_REED,

@@ -30,6 +30,7 @@ public final class PeacefulLoot {
 	}
 
 	public static void register() {
+		if (com.avatarbending.Edition.lite()) return; // decision 132: no Potion of Peaceful in the lite jar
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (!source.isBuiltin() || !SHIPWRECKS.contains(key)) return;
 			float chance = BendingConfig.get().f("fogOfLostSouls.shipwreckPotionChance");

@@ -1661,3 +1661,33 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **"Unable to enter the spirit world"** is done by the fall itself: without Spirit Passage nobody is taken into the spirit wilds, however they survive the void (before, surviving it was enough).
 - **Indestructible entrances** hold against creative players too; commands (`/fill`, `/setblock`) still change them.
 - **"Make the biomes bigger":** every land is twice as big across (four times the area); the Fog of Lost Souls rarer as asked, and the Glowcap Hollows a little less common (it was the most common of the special lands).
+
+## Requests round 24 (a version without the Koizilla and the spirit wilds)
+
+**Done** (decision 132)
+
+- **A second jar, the lite edition** ("Avatar Bending Lite", `avatarbending-lite-*.jar`), with everything of the mod except the Koizilla and the spirit wilds under the bedrock and everything that belongs to them:
+  - left out: the spirit wilds (its eleven lands, growths and wild spirits, the Fog of Lost Souls and its insanity, Wan Shi Tong's library, Koh's lair and Koh), the four element entrances, the Potions of Spirit Passage and Peaceful (and the Peaceful's brewing, its shipwreck loot and both potions in the mod's chests), the Koizilla (its command, its key, its form) and the 14 achievements of these;
+  - kept: everything else, the Spirit World with Tui and La included; meditating reaches Tui and La without Koh's secret, as before the spirit wilds existed;
+  - the void under the overworld is the game's own again: it kills.
+- **Both jars from one codebase**: every later round updates both. CI builds and tests both (the lite one in a fresh world, with checks that nothing of the left-out parts is there), and a release holds both jars.
+
+**Animations**
+
+- None new.
+
+**Sounds**
+
+- None new.
+
+**Not done / known issues**
+
+- **Not played by the owner yet.**
+- **The left-out parts' code and art are still inside the lite jar**, switched off and out of reach (no data, no command, no key, nothing in the creative tabs). An operator's `/give` can still make their blocks and items, and some `/bending debug` commands that reach into the spirit wilds do nothing there.
+- **Use one jar, not both**, and the same one on a server and its players. A world played with the full jar keeps what it has from the spirit wilds when opened with the lite jar (an entrance already generated stays, but it leads nowhere).
+- **The jar:** see the next section once CI has passed.
+
+**Deviations**
+
+- **"Everything related"** was read as: the entrances (they only lead into the spirit wilds), both potions, Koh and his secret, the library, the fog with its insanity, the wild spirits and their achievements. The Spirit World of Tui and La and everything else stay.
+- **One codebase with a switch** instead of a separate copy with the code deleted, so the two versions never drift apart.

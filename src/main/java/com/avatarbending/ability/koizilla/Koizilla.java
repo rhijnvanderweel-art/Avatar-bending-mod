@@ -119,7 +119,7 @@ public final class Koizilla {
 	// ------------------------------------------------------------------ queries
 
 	public static boolean granted(ServerPlayer p) {
-		return Benders.data(p).stat(GRANTED) > 0;
+		return !com.avatarbending.Edition.lite() && Benders.data(p).stat(GRANTED) > 0; // decision 132: no Koizilla in the lite jar
 	}
 
 	/** Gives or takes the power to transform; taking it ends a running form. */

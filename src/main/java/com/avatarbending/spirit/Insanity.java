@@ -194,7 +194,7 @@ public final class Insanity {
 		float base;
 		boolean full = false;
 		PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
-		if (potion != null && (potion.is(ModPotions.PEACEFUL) || potion.is(ModPotions.LONG_PEACEFUL))) {
+		if (potion != null && ModPotions.PEACEFUL != null && (potion.is(ModPotions.PEACEFUL) || potion.is(ModPotions.LONG_PEACEFUL))) {
 			base = c.f("peacefulPotion");
 		} else if (stack.is(Items.ENCHANTED_GOLDEN_APPLE)) {
 			full = true;

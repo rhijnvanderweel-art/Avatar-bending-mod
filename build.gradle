@@ -27,12 +27,27 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+// Decision 132: the lite edition, the same mod without the Koizilla and the spirit wilds, is built from the same code
+// with -Plite: its resources leave out what lite/excludes.txt lists and add src/lite/resources (the edition marker,
+// loot tables without the wilds' potions); both are written by tools/gen_lite.py. The jar is avatarbending-lite-*.jar.
+def lite = project.hasProperty('lite')
+if (lite) {
+	base {
+		archivesName = 'avatarbending-lite'
+	}
+	sourceSets.main.resources.exclude(file('lite/excludes.txt').readLines().findAll { it.trim() && !it.startsWith('#') })
+}
+
 processResources {
 	def version = project.version
 	inputs.property "version", version
+	inputs.property "lite", lite
+	if (lite) {
+		from('src/lite/resources')
+	}
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "edition": (lite ? " Lite" : "")
 	}
 }
 
