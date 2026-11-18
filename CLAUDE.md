@@ -52,7 +52,7 @@ their achievements; the Spirit World of Tui and La stays). Same code: `Edition.l
 and `lite/excludes.txt` + `src/lite/resources` (both from `tools/gen_lite.py`: **rerun it after
 `gen_structures.py`, `gen_spirit_wilds.py` or `gen_advancements.py`**) decide its data. New features of the wilds or
 the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and gate their entry points. CI builds and
-smoke-tests both jars; a `[release]` holds both.
+smoke-tests both jars; a `[release]` holds both. The first two-jar release (commit `4cd43e3`, CI run #429): https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
 
 **Current state**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth

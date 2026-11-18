@@ -1685,7 +1685,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Not played by the owner yet.**
 - **The left-out parts' code and art are still inside the lite jar**, switched off and out of reach (no data, no command, no key, nothing in the creative tabs). An operator's `/give` can still make their blocks and items, and some `/bending debug` commands that reach into the spirit wilds do nothing there.
 - **Use one jar, not both**, and the same one on a server and its players. A world played with the full jar keeps what it has from the spirit wilds when opened with the lite jar (an entrance already generated stays, but it leads nowhere).
-- **The jar:** see the next section once CI has passed.
+- **The jars:** the draft release "Avatar Bending test build 4cd43e3" (CI run #429: both jars built and smoke-tested), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f: `avatarbending-0.1.0.jar` (full) and `avatarbending-lite-0.1.0.jar` (lite).
 
 **Deviations**
 
