@@ -1,4 +1,11 @@
-javapg net.minecraft.world.level.chunk.ChunkAccess (setStartForStructure|addReferenceForStructure|markUnsaved|getAllReferences)
-javapg net.minecraft.world.level.levelgen.structure.StructureStart (getChunkPos|getStructure)
-javapg net.minecraft.world.level.levelgen.structure.StructurePiece (getBoundingBox|isInside)
-javapg net.minecraft.world.level.levelgen.structure.BoundingBox (isInside|inflatedBy|intersects)
+res data/minecraft/worldgen/configured_feature/amethyst_geode.json
+res data/minecraft/worldgen/placed_feature/amethyst_geode.json
+res data/minecraft/worldgen/configured_feature/moss_patch.json
+res data/minecraft/worldgen/configured_feature/glow_lichen.json
+res data/minecraft/worldgen/configured_feature/spore_blossom.json
+res data/minecraft/worldgen/configured_feature/ice_spike.json
+res data/minecraft/worldgen/configured_feature/disk_sand.json
+res data/minecraft/worldgen/configured_feature/patch_sugar_cane.json
+res data/minecraft/worldgen/configured_feature/forest_rock.json
+res data/minecraft/worldgen/configured_feature/iceberg_packed.json
+javapg net.minecraft.world.level.Level (explode)
