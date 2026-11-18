@@ -595,9 +595,10 @@ final class WorldTest {
 		}
 		java.util.Map<String, Integer> biomes = new java.util.TreeMap<>();
 		net.minecraft.core.BlockPos plains = null, fog = null, marsh = null;
-		String[][] grid = new String[24][24];
-		for (int gx = 0; gx < 24; gx++) {
-			for (int gz = 0; gz < 24; gz++) {
+		// decision 131: the lands are twice as big across, so the sample is too (48 x 48 points 160 blocks apart, 7680 blocks)
+		String[][] grid = new String[48][48];
+		for (int gx = 0; gx < 48; gx++) {
+			for (int gz = 0; gz < 48; gz++) {
 				// the level's own biome lookup: from the generator where no chunk is loaded (nothing is loaded for it)
 				net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(gx * 160, -330, gz * 160);
 				String name = wilds.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("?");
@@ -639,7 +640,7 @@ final class WorldTest {
 		// decision 130: over the Drifting Isles the first thing from above may be a floating island
 		boolean isles = wilds.getBiome(new net.minecraft.core.BlockPos(8, -330, 8)).unwrapKey()
 				.map(k -> k.identifier().getPath().equals("drifting_isles")).orElse(false);
-		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 3840 blocks: {}", ground, top, biomes);
+		AvatarBending.LOGGER.info("World test: spirit wilds ground at 0, 0 at y {} ({}); biomes over 7680 blocks: {}", ground, top, biomes);
 		// 26.3 builds block state caches only for vanilla's blocks; ModBlocks.init builds them for the mod's own
 		if (!ModBlocks.WILD_STONE.defaultBlockState().isSolid() || !ModBlocks.SPIRIT_OASIS_STONE.defaultBlockState().isSolid()) {
 			problems.add("the mod's blocks are not solid: their block state caches were never built");
@@ -660,7 +661,7 @@ final class WorldTest {
 	}
 
 	/**
-	 * Decision 130: the five new lands are all there (in the biome sample over 3840 blocks), and each, generated round
+	 * Decision 130: the five new lands are all there (in the biome sample over 7680 blocks), and each, generated round
 	 * the samples deepest inside it (up to four, decision 131: with the lands twice as big a window could fall between the
 	 * isles' floating islands on some seeds), has its own ground (pearl sand, skystone islands, opal ground, spore moss,
 	 * paper turf) and its own growths (lotuses, the islands' vines, crystal spires, giant glowcaps, ink pines); the counts
@@ -693,7 +694,7 @@ final class WorldTest {
 				}
 			}
 			if (inside.isEmpty()) {
-				problems.add("spirit wilds: no " + land.biome() + " in 3840 blocks (decision 130's new land is missing from the layout)");
+				problems.add("spirit wilds: no " + land.biome() + " in 7680 blocks (decision 130's new land is missing from the layout)");
 				continue;
 			}
 			inside.sort((a, b) -> Integer.compare(b[2], a[2]));
@@ -945,6 +946,9 @@ final class WorldTest {
 				for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
 					for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) level.getChunk(cx, cz);
 				}
+				// decision 131: on some seeds the world grew a Water Tribe of its own close by, whose Tui and La were counted
+				// with the placed one's: only the fish the placing brings count
+				int fishBefore = level.getEntitiesOfClass(SpiritFish.class, AABB.of(box).inflate(4)).size();
 				for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
 					for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
 						ChunkPos cp = new ChunkPos(cx, cz);
@@ -952,14 +956,14 @@ final class WorldTest {
 								new BoundingBox(cp.getMinBlockX(), level.getMinY(), cp.getMinBlockZ(), cp.getMaxBlockX(), level.getMaxY(), cp.getMaxBlockZ()), cp);
 					}
 				}
-				check(name, level, box, start.getPieces().size(), problems);
+				check(name, level, box, start.getPieces().size(), fishBefore, problems);
 			}
 		} finally {
 			PartsStructure.ignoreSiteChecks = false;
 		}
 	}
 
-	private static void check(String name, ServerLevel level, BoundingBox box, int pieces, List<String> problems) {
+	private static void check(String name, ServerLevel level, BoundingBox box, int pieces, int fishBefore, List<String> problems) {
 		int mats = 0, lenses = 0, spiritWater = 0, hamaChests = 0, chests = 0, solid = 0, pedestals = 0, doors = 0, barriers = 0;
 		int dials = 0, seals = 0;
 		BlockPos sealKey = null, doorHinge = null;
@@ -995,7 +999,7 @@ final class WorldTest {
 		long hama = npcs.stream().filter(n -> n.variant() == NpcVariant.HAMA).count();
 		long iroh = npcs.stream().filter(n -> n.variant() == NpcVariant.IROH).count();
 		long tribe = npcs.stream().filter(n -> n.variant() == NpcVariant.TRIBE).count();
-		int fish = level.getEntitiesOfClass(SpiritFish.class, area).size();
+		int fish = level.getEntitiesOfClass(SpiritFish.class, area).size() - fishBefore;
 		long nomads = npcs.stream().filter(n -> n.variant() == NpcVariant.AIR_NOMAD).count();
 		long warriors = npcs.stream().filter(n -> n.variant() == NpcVariant.KYOSHI_WARRIOR).count();
 		if (!statues.isEmpty() || nomads > 0 || warriors > 0 || doors > 0) {
