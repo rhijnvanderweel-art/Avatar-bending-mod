@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "ring",
+  "main": "avatarbending:wild_stone",
+  "accent": "minecraft:verdant_froglight",
+  "extra": "avatarbending:spirit_lily",
+  "detail": "avatarbending:chiseled_wild_stone",
+  "min_size": 0,
+  "max_size": 0
+}

@@ -345,6 +345,11 @@ public class Koh extends PathfinderMob {
 		goal = null;
 	}
 
+	/** For the screenshots (decision 131): crawls him to {@code at} as he crawls about his lair. */
+	public void debugCrawlTo(Vec3 at) {
+		moveTo(at, 1.0);
+	}
+
 	boolean moving() {
 		return goal != null || crawler.leaping();
 	}

@@ -103,7 +103,7 @@ public class SpiritWildsShots implements FabricClientGameTest {
 
 			// decision 129: the new lands (and the Fog of Lost Souls), each found by its biome and seen on arrival
 			int t = 0;
-			for (String land : List.of("lantern_marsh", "elder_grove", "petal_drifts", "fog_of_lost_souls",
+			for (String land : List.of("spirit_plains", "spirit_dunes", "lantern_marsh", "elder_grove", "petal_drifts", "fog_of_lost_souls",
 					// decision 130: the five new lands
 					"still_mirror", "drifting_isles", "prism_garden", "glowcap_hollows", "ink_wash_vale")) {
 				boolean found = server.computeOnServer(s -> {
@@ -128,6 +128,20 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				look(context, CameraType.FIRST_PERSON, 6f, 120f);
 				context.waitTicks(10);
 				shot(context, String.format("b%02d-%s-look", t++, land));
+				// decision 131: the land from thirty blocks up, so its new growths show
+				server.runOnServer(s -> {
+					ServerPlayer p = player(s);
+					p.getAbilities().flying = true;
+					p.onUpdateAbilities();
+					p.teleport(new TeleportTransition(p.level(), p.position().add(0, 30, 0), Vec3.ZERO, 0f, 40f, TeleportTransition.DO_NOTHING));
+				});
+				context.waitTicks(40);
+				look(context, CameraType.FIRST_PERSON, 40f, 60f);
+				context.waitTicks(10);
+				shot(context, String.format("b%02d-%s-above", t++, land));
+				look(context, CameraType.FIRST_PERSON, 40f, 240f);
+				context.waitTicks(10);
+				shot(context, String.format("b%02d-%s-above2", t++, land));
 				if (land.equals("drifting_isles")) {
 					// decision 130: the floating islands seen from the lake under them
 					server.runOnServer(s -> {
@@ -162,6 +176,35 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				shot(context, String.format("w%02d-%s", n++, s.id()));
 			}
 			server.runCommand("kill @e[type=!player]");
+
+			// decision 131: Koh crawling, his body bending along his path in one piece (the owner saw two halves walk in
+			// round 22), sent back and forth across the view along a weaving line
+			look(context, CameraType.FIRST_PERSON, 6f, 0f);
+			int kohId = server.computeOnServer(s -> {
+				ServerPlayer p = player(s);
+				var koh = com.avatarbending.registry.ModEntities.KOH.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				if (koh == null) return -1;
+				koh.snapTo(p.getX() - 14, p.getY(), p.getZ() + 22, -90f, 0f);
+				p.level().addFreshEntity(koh);
+				return koh.getId();
+			});
+			if (kohId >= 0) {
+				for (int leg = 0; leg < 4; leg++) {
+					final double gx = -14 + (leg + 1) * 7, gz = 22 + (leg % 2 == 0 ? 6 : -6);
+					server.runOnServer(s -> {
+						ServerPlayer p = player(s);
+						if (p.level().getEntity(kohId) instanceof com.avatarbending.spirit.koh.Koh koh) {
+							koh.debugCrawlTo(new Vec3(p.getX() + gx, p.getY(), p.getZ() + gz));
+						}
+					});
+					context.waitTicks(14);
+					if (leg == 1 || leg == 3) shot(context, String.format("w%02d-koh-crawl-%d", n++, leg));
+				}
+				look(context, CameraType.FIRST_PERSON, 20f, 0f);
+				context.waitTicks(2);
+				shot(context, String.format("w%02d-koh-crawl-above", n++));
+				server.runCommand("kill @e[type=!player]");
+			}
 
 			// a stolen face, seen from the front (the blindness that comes with it would hide it: cleared for the picture)
 			server.runOnServer(s -> com.avatarbending.spirit.koh.FaceTheft.take(player(s)));

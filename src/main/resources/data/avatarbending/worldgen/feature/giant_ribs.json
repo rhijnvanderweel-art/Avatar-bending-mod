@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "ribs",
+  "main": "minecraft:bone_block",
+  "accent": "minecraft:air",
+  "extra": "minecraft:air",
+  "detail": "minecraft:air",
+  "min_size": 14,
+  "max_size": 26
+}

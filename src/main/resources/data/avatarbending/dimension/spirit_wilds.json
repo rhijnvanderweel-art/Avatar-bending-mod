@@ -47,7 +47,7 @@
               1.0
             ],
             "continentalness": [
-              0.5,
+              0.6,
               1.0
             ],
             "erosion": [
@@ -108,7 +108,7 @@
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               -1.0,
@@ -138,7 +138,7 @@
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               -1.0,
@@ -168,7 +168,7 @@
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               -1.0,
@@ -194,11 +194,11 @@
             ],
             "humidity": [
               -1.0,
-              0.2
+              0.28
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               -0.3,
@@ -223,12 +223,12 @@
               0.35
             ],
             "humidity": [
-              0.2,
+              0.28,
               1.0
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               -0.3,
@@ -258,7 +258,7 @@
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               0.25,
@@ -288,7 +288,7 @@
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               0.25,
@@ -318,7 +318,7 @@
             ],
             "continentalness": [
               -0.5,
-              0.5
+              0.6
             ],
             "erosion": [
               0.25,

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "pillars",
+  "main": "avatarbending:pearl_stone",
+  "accent": "minecraft:quartz_block",
+  "extra": "minecraft:air",
+  "detail": "minecraft:air",
+  "min_size": 5,
+  "max_size": 12
+}

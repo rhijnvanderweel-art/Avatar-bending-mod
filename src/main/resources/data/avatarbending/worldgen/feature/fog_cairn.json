@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "cairn",
+  "main": "avatarbending:ashen_stone",
+  "accent": "minecraft:soul_lantern",
+  "extra": "minecraft:air",
+  "detail": "minecraft:air",
+  "min_size": 0,
+  "max_size": 0
+}

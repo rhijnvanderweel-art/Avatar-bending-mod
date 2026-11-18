@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "geode",
+  "main": "minecraft:calcite",
+  "accent": "avatarbending:prism_crystal",
+  "extra": "avatarbending:prism_bloom",
+  "detail": "minecraft:air",
+  "min_size": 4,
+  "max_size": 7
+}

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "lantern",
+  "main": "avatarbending:ink_stone",
+  "accent": "minecraft:ochre_froglight",
+  "extra": "minecraft:polished_blackstone_slab",
+  "detail": "minecraft:polished_blackstone_wall",
+  "min_size": 0,
+  "max_size": 0
+}

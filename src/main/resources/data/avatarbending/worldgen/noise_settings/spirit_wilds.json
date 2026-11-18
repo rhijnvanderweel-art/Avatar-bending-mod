@@ -174,9 +174,9 @@
                                                             "y_scale": 0.0
                                                           }
                                                         },
-                                                        "right": -0.42
+                                                        "right": -0.52
                                                       },
-                                                      "right": 7.9999999999999964
+                                                      "right": 8.0
                                                     },
                                                     "min": 0.0,
                                                     "max": 1.0
@@ -341,7 +341,7 @@
                                         "input": {
                                           "type": "minecraft:noise",
                                           "noise": "avatarbending:spirit_wilds_hills",
-                                          "xz_scale": 0.5,
+                                          "xz_scale": 0.25,
                                           "y_scale": 0.0
                                         }
                                       },
@@ -433,9 +433,9 @@
                                                     "y_scale": 0.0
                                                   }
                                                 },
-                                                "right": -0.42
+                                                "right": -0.52
                                               },
-                                              "right": 7.9999999999999964
+                                              "right": 8.0
                                             },
                                             "min": 0.0,
                                             "max": 1.0
@@ -642,9 +642,9 @@
                                                           "y_scale": 0.0
                                                         }
                                                       },
-                                                      "right": -0.42
+                                                      "right": -0.52
                                                     },
-                                                    "right": 7.9999999999999964
+                                                    "right": 8.0
                                                   },
                                                   "min": 0.0,
                                                   "max": 1.0
@@ -768,11 +768,11 @@
                                                 "input": {
                                                   "type": "minecraft:noise",
                                                   "noise": "avatarbending:spirit_wilds_hills",
-                                                  "xz_scale": 0.5,
+                                                  "xz_scale": 0.25,
                                                   "y_scale": 0.0
                                                 }
                                               },
-                                              "right": -0.15000000000000002
+                                              "right": -0.23000000000000004
                                             },
                                             "right": 7.692307692307692
                                           },
@@ -891,9 +891,9 @@
                                                           "y_scale": 0.0
                                                         }
                                                       },
-                                                      "right": -0.42
+                                                      "right": -0.52
                                                     },
-                                                    "right": 7.9999999999999964
+                                                    "right": 8.0
                                                   },
                                                   "min": 0.0,
                                                   "max": 1.0
@@ -1191,9 +1191,9 @@
                                             "y_scale": 0.0
                                           }
                                         },
-                                        "right": -0.42
+                                        "right": -0.52
                                       },
-                                      "right": 7.9999999999999964
+                                      "right": 8.0
                                     },
                                     "min": 0.0,
                                     "max": 1.0
@@ -1316,9 +1316,9 @@
                             "y_scale": 0.0
                           }
                         },
-                        "right": -0.42
+                        "right": -0.52
                       },
-                      "right": 7.9999999999999964
+                      "right": 8.0
                     },
                     "min": 0.0,
                     "max": 1.0
@@ -1399,11 +1399,11 @@
                           "input": {
                             "type": "minecraft:noise",
                             "noise": "avatarbending:spirit_wilds_hills",
-                            "xz_scale": 0.5,
+                            "xz_scale": 0.25,
                             "y_scale": 0.0
                           }
                         },
-                        "right": -0.15000000000000002
+                        "right": -0.23000000000000004
                       },
                       "right": 7.692307692307692
                     },
@@ -1522,9 +1522,9 @@
                                     "y_scale": 0.0
                                   }
                                 },
-                                "right": -0.42
+                                "right": -0.52
                               },
-                              "right": 7.9999999999999964
+                              "right": 8.0
                             },
                             "min": 0.0,
                             "max": 1.0
@@ -1748,7 +1748,7 @@
       "input": {
         "type": "minecraft:noise",
         "noise": "avatarbending:spirit_wilds_hills",
-        "xz_scale": 0.5,
+        "xz_scale": 0.25,
         "y_scale": 0.0
       }
     }

@@ -112,7 +112,9 @@ def clamp(v, lo, hi):
 
 def climate(n, x, z) -> dict:
     """The router's climate values (noise_settings/spirit_wilds.json)."""
-    return {"temperature": n["climate"](x, z), "humidity": n["hills"](x * 0.5, z * 0.5), "continentalness": n["fog"](x, z),
+    import gen_spirit_wilds as g
+    k = g.HUMID_SCALE
+    return {"temperature": n["climate"](x, z), "humidity": n["hills"](x * k, z * k), "continentalness": n["fog"](x, z),
             "erosion": n["realm"](x, z), "weirdness": n["valley"](x, z), "depth": n["isles"](x, z)}
 
 
@@ -125,8 +127,8 @@ def ground(n, c, x, z):
         return clamp((v - lo) / (hi - lo), 0, 1)
     hot = ramp(c["temperature"], 0.3, 0.5)
     cold = ramp(c["temperature"], g.COLD_BELOW + 0.05, g.COLD_BELOW - 0.1)
-    fog = ramp(c["continentalness"], 0.42, 0.545)
-    mirror = ramp(c["continentalness"], -0.42, -0.545)
+    fog = ramp(c["continentalness"], *g.FOG_RAMP)
+    mirror = ramp(c["continentalness"], *g.MIRROR_RAMP)
     isles = ramp(c["depth"], g.ISLES_FROM - 0.1, g.ISLES_FROM + 0.05)
     plain = (1 - hot) * (1 - fog) * (1 - cold) * (1 - mirror) * (1 - isles)
     lo, hi = g.MARSH_RAMP
@@ -190,10 +192,16 @@ def main():
     Image.fromarray(clamp(img, 0, 255).astype(np.uint8)).resize((min(1024, x.shape[1] * 2),) * 2, Image.NEAREST).save(OUT)
     total = b.size
     print(f"{size} x {size} blocks, sea level {sea}")
+    from scipy import ndimage
     for name in COLOURS:
         share = (b == name).sum() / total
-        print(f"  {name.split(':')[1]:20s} {share * 100:5.1f} %   under water {((b == name) & wet).sum() / max(1, (b == name).sum()) * 100:5.1f} %")
-    from scipy import ndimage
+        # decision 131: how big its patches are (the median patch of those over 64 x 64 blocks, as the side of a square)
+        lab, k = ndimage.label(b == name)
+        sizes = np.sort(ndimage.sum(b == name, lab, range(1, k + 1)))[::-1] * step * step if k else np.array([0.0])
+        big = sizes[sizes >= 64 * 64]
+        typical = math.sqrt(np.median(big)) if big.size else 0.0
+        print(f"  {name.split(':')[1]:20s} {share * 100:5.1f} %   under water {((b == name) & wet).sum() / max(1, (b == name).sum()) * 100:5.1f} %"
+              f"   patches {big.size:3d}, typical {typical:5.0f}^2, biggest {math.sqrt(sizes[0]):5.0f}^2")
     fog = b == "avatarbending:fog_of_lost_souls"
     lab, k = ndimage.label(fog)
     if k:

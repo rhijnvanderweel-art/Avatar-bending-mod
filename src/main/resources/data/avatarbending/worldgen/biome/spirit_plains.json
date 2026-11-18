@@ -62,10 +62,14 @@
     [],
     [],
     [
+      "avatarbending:spirit_wilds_stone_circles",
+      "avatarbending:spirit_wilds_standing_stones",
+      "avatarbending:spirit_wilds_plains_springs",
+      "avatarbending:spirit_wilds_plains_fallen_elders",
+      "avatarbending:spirit_wilds_lone_elder",
       "avatarbending:spirit_wilds_ghost_grass",
       "avatarbending:spirit_wilds_lilies",
-      "avatarbending:spirit_wilds_wisp_caps",
-      "avatarbending:spirit_wilds_lone_elder"
+      "avatarbending:spirit_wilds_wisp_caps"
     ],
     []
   ],

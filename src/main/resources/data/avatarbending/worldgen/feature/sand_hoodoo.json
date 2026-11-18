@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "hoodoo",
+  "main": "minecraft:smooth_sandstone",
+  "accent": "minecraft:cut_sandstone",
+  "extra": "minecraft:orange_terracotta",
+  "detail": "minecraft:cut_red_sandstone",
+  "min_size": 6,
+  "max_size": 14
+}

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "gate",
+  "main": "minecraft:red_terracotta",
+  "accent": "minecraft:polished_blackstone",
+  "extra": "minecraft:air",
+  "detail": "minecraft:yellow_terracotta",
+  "min_size": 5,
+  "max_size": 7
+}

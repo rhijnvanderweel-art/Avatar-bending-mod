@@ -53,7 +53,8 @@
     [],
     [],
     [
-      "avatarbending:spirit_wilds_prism_spires"
+      "avatarbending:spirit_wilds_prism_spires",
+      "avatarbending:spirit_wilds_great_prism_spires"
     ],
     [],
     [],
@@ -62,6 +63,10 @@
     [],
     [],
     [
+      "avatarbending:spirit_wilds_prism_geodes",
+      "avatarbending:spirit_wilds_prism_arches",
+      "avatarbending:spirit_wilds_crystal_trees",
+      "avatarbending:spirit_wilds_prism_shards",
       "avatarbending:spirit_wilds_prism_blooms"
     ],
     []

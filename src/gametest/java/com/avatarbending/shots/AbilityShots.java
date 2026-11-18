@@ -64,7 +64,10 @@ public class AbilityShots implements FabricClientGameTest {
 			new Shot("water.frost_barrage", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 10, 22),
 			new Shot("earth.boulder_throw", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24),
 			new Shot("earth.earth_wave", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 12, 30),
-			new Shot("earth.sky_crash", Element.EARTH, CameraType.THIRD_PERSON_BACK, 15f, 20, 40),
+			// decision 131: Earth Lift took Sky Crash's slot; Stone Wall and the rest redrawn with real blocks
+			new Shot("earth.stone_wall", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 12, 34),
+			new Shot("earth.earth_lift", Element.EARTH, CameraType.THIRD_PERSON_BACK, 18f, 30, 62),
+			new Shot("earth.earth_lift", Element.EARTH, CameraType.FIRST_PERSON, 18f, 70, 88),
 			new Shot("earth.dust_veil", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24),
 			// decision 130: water and earth revamped (smooth water, faceted ice, rough rock)
 			new Shot("water.tide_shield", Element.WATER, CameraType.THIRD_PERSON_FRONT, 5f, 10, 24),
@@ -116,6 +119,69 @@ public class AbilityShots implements FabricClientGameTest {
 				server.runCommand("execute as @a run bending debug animtest stop");
 				context.waitTicks(30);
 			}
+
+			// decision 131: Earth Lift takes a whole tree (an oak grown seven blocks ahead for it), seen from behind
+			server.runOnServer(srv -> {
+				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
+				ElementService.assign(p, Element.EARTH);
+				ElementService.max(p);
+			});
+			server.runCommand("time set 6000");
+			server.runCommand("execute as @a at @s run place feature minecraft:oak ~ ~ ~7");
+			context.waitTicks(5);
+			context.setScreen(() -> null);
+			context.runOnClient(mc -> {
+				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+				if (mc.player != null) {
+					mc.player.setXRot(4f);
+					mc.player.xRotO = 4f;
+					mc.player.setYRot(0f);
+					mc.player.yRotO = 0f;
+				}
+			});
+			context.waitTicks(3);
+			server.runCommand("execute as @a run bending debug animtest earth.earth_lift");
+			context.waitTicks(30);
+			shot(context, "a92-earth_lift-tree-30");
+			context.waitTicks(30);
+			shot(context, "a92-earth_lift-tree-60");
+			context.waitTicks(28);
+			shot(context, "a92-earth_lift-tree-88");
+			server.runCommand("execute as @a run bending debug animtest stop");
+			context.waitTicks(30);
+
+			// decision 131: the full moon's Water Whip in first person: its lash comes out of the tentacle, not the arm
+			server.runOnServer(srv -> {
+				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
+				ElementService.assign(p, Element.WATER);
+				ElementService.max(p);
+			});
+			server.runCommand("time set 18000");
+			server.runCommand("bending debug moon force");
+			context.waitTicks(5);
+			context.setScreen(() -> null);
+			context.runOnClient(mc -> {
+				mc.options.setCameraType(CameraType.FIRST_PERSON);
+				if (mc.player != null) {
+					mc.player.setXRot(4f);
+					mc.player.xRotO = 4f;
+					mc.player.setYRot(180f);
+					mc.player.yRotO = 180f;
+				}
+			});
+			context.waitTicks(3);
+			server.runCommand("execute as @a run bending debug animtest water.water_whip");
+			context.waitTicks(18);
+			shot(context, "a93-water_whip-moon-18");
+			context.waitTicks(3);
+			shot(context, "a93-water_whip-moon-21");
+			context.waitTicks(5);
+			shot(context, "a93-water_whip-moon-26");
+			context.waitTicks(4);
+			shot(context, "a93-water_whip-moon-30");
+			server.runCommand("execute as @a run bending debug animtest stop");
+			server.runCommand("bending debug moon auto");
+			context.waitTicks(30);
 
 			// a beam clash (decision 128's rebuilt look) between two dummy firebenders sixteen blocks apart, seen from the side
 			// (the third-person camera of a player in the clash would hide it behind the player)

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "shards",
+  "main": "avatarbending:prism_crystal",
+  "accent": "avatarbending:prism_bloom",
+  "extra": "minecraft:air",
+  "detail": "minecraft:air",
+  "min_size": 8,
+  "max_size": 16
+}

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "pool",
+  "main": "avatarbending:spirit_loam",
+  "accent": "avatarbending:spirit_lily",
+  "extra": "minecraft:sea_lantern",
+  "detail": "avatarbending:pale_moss",
+  "min_size": 2,
+  "max_size": 3
+}

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "obelisk",
+  "main": "avatarbending:wild_stone_bricks",
+  "accent": "minecraft:verdant_froglight",
+  "extra": "avatarbending:ghost_grass",
+  "detail": "avatarbending:chiseled_wild_stone",
+  "min_size": 5,
+  "max_size": 9
+}

@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "cairn",
+  "main": "minecraft:smooth_sandstone",
+  "accent": "minecraft:lantern",
+  "extra": "minecraft:air",
+  "detail": "minecraft:air",
+  "min_size": 0,
+  "max_size": 0
+}

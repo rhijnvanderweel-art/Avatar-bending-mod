@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "dead_tree",
+  "main": "avatarbending:koh_bark",
+  "accent": "minecraft:air",
+  "extra": "avatarbending:soul_reed",
+  "detail": "minecraft:air",
+  "min_size": 5,
+  "max_size": 10
+}

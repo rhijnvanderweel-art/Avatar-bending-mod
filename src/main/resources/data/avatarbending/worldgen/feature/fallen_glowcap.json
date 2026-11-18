@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "fallen_log",
+  "main": "avatarbending:glowcap_stem",
+  "accent": "avatarbending:wisp_cap",
+  "extra": "avatarbending:wisp_cap",
+  "detail": "minecraft:air",
+  "min_size": 4,
+  "max_size": 8
+}

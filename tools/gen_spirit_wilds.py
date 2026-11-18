@@ -67,20 +67,23 @@ ISLE_GATE = 2.0         # and outside the Drifting Isles
 # ------------------------------------------------------------------------------------------------ noises
 
 NOISES = {  # name: (base octave, octaves)
-    "climate": (-9, 2),   # temperature: the dunes are the hot lands
-    "hills": (-8, 3),     # rolling ground; also the humidity (sampled at half the scale)
+    # decision 131: the lands twice as big across (every noise that picks a land one octave lower, the humidity sampled
+    # at a quarter of the hills' scale instead of a half); the terrain's own noises (hills, valleys, detail) are unchanged
+    "climate": (-10, 2),  # temperature: the dunes are the hot lands, the Prism Garden the cold
+    "hills": (-8, 3),     # rolling ground; also the humidity (sampled at HUMID_SCALE)
     "valley": (-9, 2),    # the valleys (and rivers) along its zero line (decision 129: half as many as round 20's)
     "detail": (-4, 2),    # small bumps; moss patches
     "dunes": (-5, 1),     # dune ridges
-    "fog": (-10, 2),      # decision 129: the Fog of Lost Souls where it is high
-    "realm": (-9, 2),     # decision 129: marsh (low), plains, grove or petals (high)
-    "isles": (-9, 2),     # decision 130: the Drifting Isles where it is high (the climate's depth)
+    "fog": (-11, 2),      # decision 129: the Fog of Lost Souls where it is high (decision 131: rarer and further apart)
+    "realm": (-10, 2),    # decision 129: marsh (low), plains, grove or petals (high)
+    "isles": (-10, 2),    # decision 130: the Drifting Isles where it is high (the climate's depth)
     "isle_shape": (-6, 2),  # decision 130: the floating islands themselves (3D)
 }
+HUMID_SCALE = 0.25      # decision 131: the humidity is the hills noise sampled this much further out
 
 # ------------------------------------------------------------------------------------------------ biome layout
 
-FOG_FROM = 0.5          # continentalness (the fog noise) from here up: the Fog of Lost Souls
+FOG_FROM = 0.6          # continentalness (the fog noise) from here up: the Fog of Lost Souls (decision 131: was 0.5)
 HOT_FROM = 0.35         # temperature from here up: the dunes
 MARSH_BELOW = -0.3      # erosion (the realm noise) below this: the Lantern Marsh
 HIGH_FROM = 0.25        # erosion from here up: the Elder Grove or the Petal Drifts
@@ -89,10 +92,13 @@ PETALS_FROM = 0.1       # humidity from here up (in the high realm): the Petal D
 MIRROR_BELOW = -0.5     # continentalness (the fog noise) below this: the Still Mirror
 ISLES_FROM = 0.4        # depth (the isles noise) from here up: the Drifting Isles, over everything else
 COLD_BELOW = -0.38      # temperature below this: the Prism Garden
-GLOW_FROM = 0.2         # humidity from here up, in the middle realm: the Glowcap Hollows, else the spirit plains
+GLOW_FROM = 0.28        # humidity from here up, in the middle realm: the Glowcap Hollows, else the spirit plains (was 0.2)
 INK_BELOW = -0.16       # humidity below this, in the high realm: the Ink-Wash Vale
 
 FULL = [-1.0, 1.0]
+# where the fog's basin and the mirror's flat sink in (they begin a little before their land does)
+FOG_RAMP = (FOG_FROM - 0.08, FOG_FROM + 0.045)
+MIRROR_RAMP = (MIRROR_BELOW + 0.08, MIRROR_BELOW - 0.045)
 
 
 def entry(biome: str, temperature=FULL, humidity=FULL, continentalness=FULL, erosion=FULL, weirdness=FULL, depth=FULL) -> dict:
@@ -187,12 +193,12 @@ def final_density() -> dict:
     and the floating islands (a max with the rest)."""
     hot = ramp(noise("climate"), 0.3, 0.5)              # 0 at 0.3, 1 at 0.5 (the dunes begin at 0.35)
     cold = ramp(noise("climate"), COLD_BELOW + 0.05, COLD_BELOW - 0.1)  # the Prism Garden (keeps none of the marsh's sink)
-    fog = ramp(noise("fog"), 0.42, 0.545)               # the fog's basin (the biome begins at 0.5)
-    mirror = ramp(noise("fog"), -0.42, -0.545)          # the mirror (the biome begins at -0.5)
+    fog = ramp(noise("fog"), *FOG_RAMP)                 # the fog's basin (the biome begins at FOG_FROM)
+    mirror = ramp(noise("fog"), *MIRROR_RAMP)           # the mirror (the biome begins at MIRROR_BELOW)
     isles = ramp(noise("isles"), ISLES_FROM - 0.1, ISLES_FROM + 0.05)
     plain = mul(mul(mul(mul(one_minus(hot), one_minus(fog)), one_minus(cold)), one_minus(mirror)), one_minus(isles))
     realm = noise("realm")
-    humid = noise("hills", 0.5)
+    humid = noise("hills", HUMID_SCALE)
     marsh = mul(ramp(realm, *MARSH_RAMP), plain)
     high = ramp(realm, HIGH_FROM - 0.05, HIGH_FROM + 0.05)
     ink = mul(mul(ramp(humid, INK_BELOW + 0.05, INK_BELOW - 0.08), high), plain)
@@ -233,7 +239,7 @@ def noise_settings() -> dict:
             "final_density": final_density(),
             "ridges": noise("valley"),
             "temperature": noise("climate"),
-            "vegetation": noise("hills", 0.5),
+            "vegetation": noise("hills", HUMID_SCALE),
         },
         "sea_level": SEA_LEVEL,
         "spawn_target": [],
@@ -353,15 +359,17 @@ BIOMES = {
         "minecraft:visual/fog_color": "#9aa6cc", "minecraft:visual/sky_color": "#6f5f9c"},
         {"water_color": "#6fc6ff", "grass_color": "#7fd8c4", "foliage_color": "#c8a0e8"},
         features(local_modifications=["spirit_wilds_rock"],
-                 vegetal_decoration=["spirit_wilds_ghost_grass", "spirit_wilds_lilies", "spirit_wilds_wisp_caps",
-                                     "spirit_wilds_lone_elder"]), 0.5, 0.6),
+                 vegetal_decoration=["spirit_wilds_stone_circles", "spirit_wilds_standing_stones", "spirit_wilds_plains_springs",
+                                     "spirit_wilds_plains_fallen_elders", "spirit_wilds_lone_elder", "spirit_wilds_ghost_grass",
+                                     "spirit_wilds_lilies", "spirit_wilds_wisp_caps"]), 0.5, 0.6),
     "spirit_dunes": biome({
         "minecraft:audio/ambient_sounds": chimes(0.0008),
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
         "minecraft:visual/ambient_particles": particles(("minecraft:white_ash", 0.006)),
         "minecraft:visual/fog_color": "#c8b8a8", "minecraft:visual/sky_color": "#8a74a8"},
         {"water_color": "#6fc6ff", "grass_color": "#c8d0a0", "foliage_color": "#d8c8a0"},
-        features(vegetal_decoration=["spirit_wilds_dune_grass"]), 0.0, 1.2),
+        features(vegetal_decoration=["spirit_wilds_sand_hoodoos", "spirit_wilds_giant_ribs", "spirit_wilds_bleached_trees",
+                                     "spirit_wilds_sand_cairns", "spirit_wilds_dune_grass"]), 0.0, 1.2),
     "fog_of_lost_souls": biome({
         "minecraft:audio/ambient_sounds": {
             "additions": {"sound": "minecraft:ambient.soul_sand_valley.additions", "tick_chance": 0.012},
@@ -371,7 +379,8 @@ BIOMES = {
         "minecraft:visual/fog_color": "#8c9096", "minecraft:visual/sky_color": "#7a7c84",
         "minecraft:visual/fog_start_distance": 0.0, "minecraft:visual/fog_end_distance": 30.0},
         {"water_color": "#5a6470", "grass_color": "#8a9088", "foliage_color": "#80847c"},
-        features(local_modifications=["fog_spire"], vegetal_decoration=["spirit_wilds_soul_reeds"]), 0.8, 0.3),
+        features(local_modifications=["fog_spire"],
+                 vegetal_decoration=["spirit_wilds_fog_dead_trees", "spirit_wilds_fog_cairns", "spirit_wilds_soul_reeds"]), 0.8, 0.3),
     # decision 129: the new lands
     "lantern_marsh": biome({
         "minecraft:audio/ambient_sounds": {"additions": {"sound": AB + "spirit.marsh", "tick_chance": 0.004}},
@@ -380,22 +389,25 @@ BIOMES = {
         "minecraft:visual/fog_color": "#7fa8a0", "minecraft:visual/sky_color": "#4f6f8c",
         "minecraft:visual/fog_start_distance": 8.0, "minecraft:visual/fog_end_distance": 96.0},
         {"water_color": "#3fa0a0", "grass_color": "#5fb89c", "foliage_color": "#7fc8a0"},
-        features(vegetal_decoration=["spirit_wilds_moon_lotus", "spirit_wilds_lantern_reeds", "spirit_wilds_marsh_grass"]), 0.9, 0.5),
+        features(vegetal_decoration=["spirit_wilds_marsh_lanterns", "spirit_wilds_marsh_trees", "spirit_wilds_marsh_fallen_elders",
+                                     "spirit_wilds_moon_lotus", "spirit_wilds_lantern_reeds", "spirit_wilds_marsh_grass"]), 0.9, 0.5),
     "elder_grove": biome({
         "minecraft:audio/ambient_sounds": {"additions": {"sound": AB + "spirit.grove", "tick_chance": 0.003}},
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
         "minecraft:visual/ambient_particles": particles(("minecraft:glow", 0.004), ("minecraft:spore_blossom_air", 0.003)),
         "minecraft:visual/fog_color": "#6f9c9a", "minecraft:visual/sky_color": "#4a5f86"},
         {"water_color": "#5fb6d6", "grass_color": "#5fc4a8", "foliage_color": "#6fd0c0"},
-        features(vegetal_decoration=["spirit_wilds_elder_trees", "spirit_wilds_ghost_grass", "spirit_wilds_wisp_caps_dense",
-                                     "spirit_wilds_lilies"]), 0.7, 0.5),
+        features(vegetal_decoration=["spirit_wilds_moss_circles", "spirit_wilds_grove_springs", "spirit_wilds_grove_lanterns",
+                                     "spirit_wilds_elder_trees", "spirit_wilds_fallen_elders", "spirit_wilds_ghost_grass",
+                                     "spirit_wilds_wisp_caps_dense", "spirit_wilds_lilies"]), 0.7, 0.5),
     "petal_drifts": biome({
         "minecraft:audio/ambient_sounds": chimes(0.002),
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
         "minecraft:visual/ambient_particles": particles(("minecraft:cherry_leaves", 0.012), ("minecraft:glow", 0.002)),
         "minecraft:visual/fog_color": "#d8b4d8", "minecraft:visual/sky_color": "#9a78b8"},
         {"water_color": "#8fd0f0", "grass_color": "#e8a8d0", "foliage_color": "#f0b8e0"},
-        features(vegetal_decoration=["spirit_wilds_blossom_trees", "spirit_wilds_petals", "spirit_wilds_petal_lilies"]), 0.6, 0.7),
+        features(vegetal_decoration=["spirit_wilds_vermilion_gates", "spirit_wilds_petal_springs", "spirit_wilds_petal_lanterns",
+                                     "spirit_wilds_blossom_trees", "spirit_wilds_petals", "spirit_wilds_petal_lilies"]), 0.6, 0.7),
     # decision 130: the five new lands
     "still_mirror": biome({
         "minecraft:audio/ambient_sounds": chimes(0.003),
@@ -405,22 +417,24 @@ BIOMES = {
         "minecraft:visual/fog_start_distance": 24.0, "minecraft:visual/fog_end_distance": 220.0},
         {"water_color": "#d8f0ff", "grass_color": "#e8d8f0", "foliage_color": "#f0d8e8"},
         features(local_modifications=["spirit_wilds_mirror_arches"],
-                 vegetal_decoration=["spirit_wilds_mirror_lotus", "spirit_wilds_mirror_reeds"]), 0.4, 0.6),
+                 vegetal_decoration=["spirit_wilds_mirror_pillars", "spirit_wilds_mirror_lotus", "spirit_wilds_mirror_reeds"]), 0.4, 0.6),
     "drifting_isles": biome({
         "minecraft:audio/ambient_sounds": chimes(0.002),
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
         "minecraft:visual/ambient_particles": particles(("minecraft:white_ash", 0.004), ("minecraft:glow", 0.002)),
         "minecraft:visual/fog_color": "#cfe6f8", "minecraft:visual/sky_color": "#7fb4e8"},
         {"water_color": "#5fb6e6", "grass_color": "#8fe0c0", "foliage_color": "#a8e8d0"},
-        features(vegetal_decoration=["spirit_wilds_isle_dressing", "spirit_wilds_isle_trees", "spirit_wilds_isle_grass",
-                                     "spirit_wilds_isle_lilies"]), 0.6, 0.6),
+        features(vegetal_decoration=["spirit_wilds_isle_dressing", "spirit_wilds_isle_stones", "spirit_wilds_isle_fallen_elders",
+                                     "spirit_wilds_isle_trees", "spirit_wilds_isle_grass", "spirit_wilds_isle_lilies"]), 0.6, 0.6),
     "prism_garden": biome({
         "minecraft:audio/ambient_sounds": chimes(0.005),
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
         "minecraft:visual/ambient_particles": particles(("minecraft:end_rod", 0.004), ("minecraft:glow", 0.003)),
         "minecraft:visual/fog_color": "#e0d0f8", "minecraft:visual/sky_color": "#b8a0e8"},
         {"water_color": "#a0e8ff", "grass_color": "#d0c8f0", "foliage_color": "#e0c8f0"},
-        features(local_modifications=["spirit_wilds_prism_spires"], vegetal_decoration=["spirit_wilds_prism_blooms"]), 0.3, 0.2),
+        features(local_modifications=["spirit_wilds_prism_spires", "spirit_wilds_great_prism_spires"],
+                 vegetal_decoration=["spirit_wilds_prism_geodes", "spirit_wilds_prism_arches", "spirit_wilds_crystal_trees",
+                                     "spirit_wilds_prism_shards", "spirit_wilds_prism_blooms"]), 0.3, 0.2),
     "glowcap_hollows": biome({
         "minecraft:audio/ambient_sounds": {"additions": {"sound": AB + "spirit.grove", "tick_chance": 0.003}},
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
@@ -428,7 +442,8 @@ BIOMES = {
         "minecraft:visual/fog_color": "#2a3a5a", "minecraft:visual/sky_color": "#1e2a4a",
         "minecraft:visual/fog_start_distance": 4.0, "minecraft:visual/fog_end_distance": 72.0},
         {"water_color": "#2a6a8a", "grass_color": "#3a6a8a", "foliage_color": "#4a7aa0"},
-        features(vegetal_decoration=["spirit_wilds_glowcaps", "spirit_wilds_glowcap_small"]), 0.9, 0.5),
+        features(vegetal_decoration=["spirit_wilds_glow_springs", "spirit_wilds_glowcaps", "spirit_wilds_fallen_glowcaps",
+                                     "spirit_wilds_glowcap_small"]), 0.9, 0.5),
     "ink_wash_vale": biome({
         "minecraft:audio/ambient_sounds": chimes(0.0015),
         "minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
@@ -437,7 +452,8 @@ BIOMES = {
         "minecraft:visual/fog_start_distance": 16.0, "minecraft:visual/fog_end_distance": 140.0},
         {"water_color": "#2a2a30", "grass_color": "#9a9a98", "foliage_color": "#585858"},
         features(local_modifications=["spirit_wilds_ink_karst"],
-                 vegetal_decoration=["spirit_wilds_ink_pines", "spirit_wilds_vermilion", "spirit_wilds_ink_grass"]), 0.3, 0.5),
+                 vegetal_decoration=["spirit_wilds_ink_gates", "spirit_wilds_ink_lanterns", "spirit_wilds_ink_cairns",
+                                     "spirit_wilds_ink_pines", "spirit_wilds_vermilion", "spirit_wilds_ink_grass"]), 0.3, 0.5),
 }
 
 # ------------------------------------------------------------------------------------------------ features
@@ -486,6 +502,43 @@ FEATURES = {
     "isle_dressing": formation("isle", "elder_vine", "minecraft:air", size=(0, 0)),
     "prism_bloom": simple("prism_bloom"),
     "vermilion_lily": simple("vermilion_lily"),
+    # decision 131: more in every land (the owner found them too plain, the Prism Garden most of all)
+    "great_prism_spires": formation("prism", "prism_crystal", "prism_bloom", size=(22, 34)),
+    "crystal_tree": formation("crystal_tree", "prism_crystal", "prism_crystal", extra="prism_bloom", size=(6, 11)),
+    "prism_geode": formation("geode", "minecraft:calcite", "prism_crystal", extra="prism_bloom", size=(4, 7)),
+    "prism_shards": formation("shards", "prism_crystal", "prism_bloom", size=(8, 16)),
+    "prism_arch": formation("arch", "prism_crystal", "minecraft:soul_lantern", size=(8, 14)),
+    "standing_stone": formation("obelisk", "wild_stone_bricks", "minecraft:verdant_froglight", extra="ghost_grass",
+                                detail="chiseled_wild_stone", size=(5, 9)),
+    "stone_circle": formation("ring", "wild_stone", "minecraft:verdant_froglight", extra="spirit_lily",
+                              detail="chiseled_wild_stone", size=(0, 0)),
+    "moss_circle": formation("ring", "minecraft:mossy_cobblestone", "minecraft:verdant_froglight", extra="wisp_cap",
+                             detail="minecraft:mossy_stone_bricks", size=(0, 0)),
+    "plains_spring": formation("pool", "pearl_sand", "moon_lotus", extra="minecraft:sea_lantern", detail="pale_moss", size=(2, 4)),
+    "grove_spring": formation("pool", "spirit_loam", "spirit_lily", extra="minecraft:sea_lantern", detail="pale_moss", size=(2, 3)),
+    "petal_spring": formation("pool", "pearl_sand", "moon_lotus", extra="minecraft:sea_lantern", detail="blossom_turf", size=(2, 4)),
+    "glow_spring": formation("pool", "spore_moss", "spirit_lily", extra="minecraft:sea_lantern", detail="spore_moss", size=(2, 4)),
+    "fallen_elder": formation("fallen_log", "elder_log", "wisp_cap", extra="ghost_grass", size=(5, 9)),
+    "fallen_glowcap": formation("fallen_log", "glowcap_stem", "wisp_cap", extra="wisp_cap", size=(4, 8)),
+    "marsh_lantern": formation("lantern", "wild_stone_bricks", "minecraft:ochre_froglight", extra="minecraft:mossy_stone_brick_slab",
+                               detail="minecraft:mossy_stone_brick_wall"),
+    "petal_lantern": formation("lantern", "wild_stone_bricks", "minecraft:pearlescent_froglight", extra="minecraft:stone_brick_slab",
+                               detail="minecraft:stone_brick_wall"),
+    "ink_lantern": formation("lantern", "ink_stone", "minecraft:ochre_froglight", extra="minecraft:polished_blackstone_slab",
+                             detail="minecraft:polished_blackstone_wall"),
+    "sand_hoodoo": formation("hoodoo", "minecraft:smooth_sandstone", "minecraft:cut_sandstone", extra="minecraft:orange_terracotta",
+                             detail="minecraft:cut_red_sandstone", size=(6, 14)),
+    "giant_ribs": formation("ribs", "minecraft:bone_block", "minecraft:air", size=(14, 26)),
+    "sand_cairn": formation("cairn", "minecraft:smooth_sandstone", "minecraft:lantern"),
+    "bleached_tree": formation("dead_tree", "minecraft:stripped_birch_log", "minecraft:air", extra="ghost_grass", size=(4, 7)),
+    "fog_dead_tree": formation("dead_tree", "koh_bark", "minecraft:air", extra="soul_reed", size=(5, 10)),
+    "fog_cairn": formation("cairn", "ashen_stone", "minecraft:soul_lantern"),
+    "ink_cairn": formation("cairn", "ink_stone", "minecraft:lantern"),
+    "vermilion_gate": formation("gate", "minecraft:red_terracotta", "minecraft:polished_blackstone", detail="minecraft:yellow_terracotta",
+                                size=(5, 7)),
+    "mirror_pillars": formation("pillars", "pearl_stone", "minecraft:quartz_block", size=(5, 12)),
+    "marsh_tree": {"type": AB + "spirit_tree", "style": "blossom", "log": AB + "elder_log", "leaves": AB + "elder_leaves",
+                   "vine": AB + "elder_vine", "min_height": 4, "max_height": 7},
 }
 
 
@@ -520,7 +573,7 @@ NEAR_WATER = {"type": "minecraft:any_of", "predicates": [
 
 PLACED = {
     "fog_spire": ("fog_spire", spot(rarity=2)),
-    "spirit_wilds_dune_grass": ("ghost_grass", spot(rarity=4) + scatter(10, 6, ["spirit_sand"])),
+    "spirit_wilds_dune_grass": ("ghost_grass", spot(rarity=2) + scatter(10, 6, ["spirit_sand"])),
     "spirit_wilds_ghost_grass": ("ghost_grass", spot(count=3) + scatter(28, 7, TURF)),
     "spirit_wilds_lilies": ("spirit_lily", spot(rarity=3) + scatter(16, 5, TURF)),
     "spirit_wilds_rock": ("spirit_wilds_rock", spot(rarity=5)),
@@ -528,7 +581,7 @@ PLACED = {
     "spirit_wilds_wisp_caps": ("wisp_cap", spot(rarity=6) + scatter(10, 3, TURF + ["spirit_loam"])),
     # decision 129
     "spirit_wilds_wisp_caps_dense": ("wisp_cap", spot(count=2) + scatter(12, 4, TURF + ["spirit_loam"])),
-    "spirit_wilds_lone_elder": ("elder_tree", spot(rarity=24)),
+    "spirit_wilds_lone_elder": ("elder_tree", spot(rarity=14)),
     "spirit_wilds_elder_trees": ("elder_tree", spot(rarity=2)),
     "spirit_wilds_blossom_trees": ("blossom_tree", spot(count=2)),
     "spirit_wilds_petals": ("minecraft:flower_cherry", spot(count=4) + scatter(40, 6, ["blossom_turf", "pale_moss"])),
@@ -540,8 +593,8 @@ PLACED = {
     "spirit_wilds_lantern_reeds": ("lantern_reed", spot(count=4) + scatter(14, 4, ["spirit_mud", "pale_moss"], NEAR_WATER)),
     "spirit_wilds_marsh_grass": ("ghost_grass", spot(count=2) + scatter(20, 6, ["spirit_mud", "pale_moss"])),
     # decision 130
-    "spirit_wilds_mirror_arches": ("pearl_arch", spot(rarity=9, heightmap="OCEAN_FLOOR")),
-    "spirit_wilds_mirror_lotus": ("moon_lotus", spot(count=2, heightmap="WORLD_SURFACE") + [
+    "spirit_wilds_mirror_arches": ("pearl_arch", spot(rarity=6, heightmap="OCEAN_FLOOR")),
+    "spirit_wilds_mirror_lotus": ("moon_lotus", spot(count=3, heightmap="WORLD_SURFACE") + [
         {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
             {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"},
             {"type": "minecraft:matching_fluids", "fluids": ["minecraft:water"], "offset": [0, -1, 0]}]}}]),
@@ -550,14 +603,48 @@ PLACED = {
     "spirit_wilds_isle_trees": ("blossom_tree", spot(count=1)),
     "spirit_wilds_isle_grass": ("ghost_grass", spot(count=2) + scatter(16, 6, TURF + ["blossom_turf"])),
     "spirit_wilds_isle_lilies": ("spirit_lily", spot(rarity=2) + scatter(10, 5, TURF + ["blossom_turf"])),
-    "spirit_wilds_prism_spires": ("prism_spires", spot(rarity=2)),
-    "spirit_wilds_prism_blooms": ("prism_bloom", spot(count=2) + scatter(16, 6, ["opal_ground"])),
+    "spirit_wilds_prism_spires": ("prism_spires", spot(count=1)),
+    "spirit_wilds_prism_blooms": ("prism_bloom", spot(count=4) + scatter(16, 6, ["opal_ground"])),
     "spirit_wilds_glowcaps": ("glowcap", spot(count=1)),
     "spirit_wilds_glowcap_small": ("wisp_cap", spot(count=3) + scatter(14, 5, ["spore_moss", "pale_moss"])),
-    "spirit_wilds_ink_karst": ("ink_karst", spot(rarity=3)),
-    "spirit_wilds_ink_pines": ("ink_pine", spot(rarity=2)),
+    "spirit_wilds_ink_karst": ("ink_karst", spot(rarity=2)),
+    "spirit_wilds_ink_pines": ("ink_pine", spot(count=1)),
     "spirit_wilds_vermilion": ("vermilion_lily", spot(rarity=3) + scatter(8, 4, ["paper_turf"])),
     "spirit_wilds_ink_grass": ("ghost_grass", spot(rarity=2) + scatter(10, 5, ["paper_turf"])),
+    # decision 131: more in every land
+    "spirit_wilds_great_prism_spires": ("great_prism_spires", spot(rarity=7)),
+    "spirit_wilds_crystal_trees": ("crystal_tree", spot(rarity=2)),
+    "spirit_wilds_prism_geodes": ("prism_geode", spot(rarity=6)),
+    "spirit_wilds_prism_shards": ("prism_shards", spot(count=1)),
+    "spirit_wilds_prism_arches": ("prism_arch", spot(rarity=10)),
+    "spirit_wilds_standing_stones": ("standing_stone", spot(rarity=14)),
+    "spirit_wilds_stone_circles": ("stone_circle", spot(rarity=40)),
+    "spirit_wilds_moss_circles": ("moss_circle", spot(rarity=36)),
+    "spirit_wilds_plains_springs": ("plains_spring", spot(rarity=10)),
+    "spirit_wilds_grove_springs": ("grove_spring", spot(rarity=10)),
+    "spirit_wilds_petal_springs": ("petal_spring", spot(rarity=9)),
+    "spirit_wilds_glow_springs": ("glow_spring", spot(rarity=7)),
+    "spirit_wilds_fallen_elders": ("fallen_elder", spot(rarity=6)),
+    "spirit_wilds_plains_fallen_elders": ("fallen_elder", spot(rarity=14)),
+    "spirit_wilds_fallen_glowcaps": ("fallen_glowcap", spot(rarity=4)),
+    "spirit_wilds_marsh_lanterns": ("marsh_lantern", spot(rarity=3) + [{"type": "minecraft:block_predicate_filter", "predicate": NEAR_WATER}]),
+    "spirit_wilds_marsh_fallen_elders": ("fallen_elder", spot(rarity=8)),
+    "spirit_wilds_marsh_trees": ("marsh_tree", spot(rarity=3)),
+    "spirit_wilds_petal_lanterns": ("petal_lantern", spot(rarity=8)),
+    "spirit_wilds_grove_lanterns": ("marsh_lantern", spot(rarity=18)),
+    "spirit_wilds_vermilion_gates": ("vermilion_gate", spot(rarity=20)),
+    "spirit_wilds_ink_gates": ("vermilion_gate", spot(rarity=14)),
+    "spirit_wilds_ink_lanterns": ("ink_lantern", spot(rarity=10)),
+    "spirit_wilds_ink_cairns": ("ink_cairn", spot(rarity=10)),
+    "spirit_wilds_sand_hoodoos": ("sand_hoodoo", spot(rarity=6)),
+    "spirit_wilds_giant_ribs": ("giant_ribs", spot(rarity=18)),
+    "spirit_wilds_sand_cairns": ("sand_cairn", spot(rarity=12)),
+    "spirit_wilds_bleached_trees": ("bleached_tree", spot(rarity=10)),
+    "spirit_wilds_fog_dead_trees": ("fog_dead_tree", spot(rarity=2)),
+    "spirit_wilds_fog_cairns": ("fog_cairn", spot(rarity=5)),
+    "spirit_wilds_mirror_pillars": ("mirror_pillars", spot(rarity=5, heightmap="OCEAN_FLOOR")),
+    "spirit_wilds_isle_stones": ("standing_stone", spot(rarity=16)),
+    "spirit_wilds_isle_fallen_elders": ("fallen_elder", spot(rarity=12)),
 }
 
 

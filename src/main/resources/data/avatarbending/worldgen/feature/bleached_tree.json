@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "dead_tree",
+  "main": "minecraft:stripped_birch_log",
+  "accent": "minecraft:air",
+  "extra": "avatarbending:ghost_grass",
+  "detail": "minecraft:air",
+  "min_size": 4,
+  "max_size": 7
+}

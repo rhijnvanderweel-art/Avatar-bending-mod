@@ -1,0 +1,10 @@
+{
+  "type": "avatarbending:wilds_formation",
+  "style": "lantern",
+  "main": "avatarbending:wild_stone_bricks",
+  "accent": "minecraft:ochre_froglight",
+  "extra": "minecraft:mossy_stone_brick_slab",
+  "detail": "minecraft:mossy_stone_brick_wall",
+  "min_size": 0,
+  "max_size": 0
+}
