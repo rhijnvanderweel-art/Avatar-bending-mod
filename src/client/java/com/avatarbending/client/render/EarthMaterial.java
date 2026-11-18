@@ -45,4 +45,15 @@ public final class EarthMaterial {
 	public static BlockCubes.Material body(int id, BlockPos at) {
 		return BlockCubes.material(under(of(id)), at);
 	}
+
+	/**
+	 * Ground torn up by bending: coarse earth under turf, cobbles from stone, the block itself otherwise (the Earth
+	 * Wave's churned surface, so a mound of turf on a lawn does not vanish into the lawn).
+	 */
+	public static BlockCubes.Material torn(int id, BlockPos at) {
+		BlockState body = under(of(id));
+		BlockState torn = body.is(Blocks.DIRT) ? Blocks.COARSE_DIRT.defaultBlockState()
+				: body.is(Blocks.STONE) || body.is(Blocks.DEEPSLATE) ? Blocks.COBBLESTONE.defaultBlockState() : body;
+		return BlockCubes.material(torn, at);
+	}
 }

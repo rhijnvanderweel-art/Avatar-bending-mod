@@ -6091,7 +6091,8 @@ ENTRANCE_STYLE = {
         "base": "minecraft:gilded_blackstone", "pillar": "minecraft:polished_basalt[axis=y]", "capital": "minecraft:chiseled_polished_blackstone",
         "band": "minecraft:gilded_blackstone", "dome": "minecraft:red_nether_bricks", "rib": "minecraft:polished_blackstone_bricks",
         "window": "minecraft:orange_stained_glass", "crown": "minecraft:gilded_blackstone", "spire": "minecraft:polished_blackstone_wall",
-        "finial": CAMPFIRE, "brazier_base": "minecraft:polished_blackstone_wall", "brazier": CAMPFIRE,
+        # decision 131: braziers of shroomlight (eight campfires filled the dome with smoke in the first screenshots)
+        "finial": CAMPFIRE, "brazier_base": "minecraft:polished_blackstone_wall", "brazier": "minecraft:shroomlight",
         "hanging": HANGING_LANTERN, "chain": "minecraft:iron_chain[axis=y,waterlogged=false]", "banner": "red",
         "guard": "minecraft:polished_basalt[axis=y]", "guard_top": "minecraft:gilded_blackstone", "guard_light": "minecraft:magma_block",
         "garden": "fire",

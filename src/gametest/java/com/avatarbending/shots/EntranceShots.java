@@ -98,16 +98,17 @@ public class EntranceShots implements FabricClientGameTest {
 		view(server, seal, new Vec3(0.5, 2, 18.5), middle.add(0, 6, 0));
 		context.waitTicks(20);
 		shot(context, String.format("e%02d-%s-front", n++, name));
-		// under the dome from the dais' edge: the seal in its halo, the braziers, the lanterns, the glyph above
-		view(server, seal, new Vec3(6.5, 1, 2.5), middle.add(0, 4, 0));
+		// under the dome from the dais' edge on an axis (clear of the braziers): the seal in its halo, the braziers, the
+		// lanterns, the glyph above
+		view(server, seal, new Vec3(0.5, 1, 6.5), middle.add(0, 4, 0));
 		context.waitTicks(20);
 		shot(context, String.format("e%02d-%s-dome", n++, name));
 		// on the seal, looking straight up at the glyph
 		view(server, seal, new Vec3(0.5, 1, 0.5), middle.add(0, 15, 0.01));
 		context.waitTicks(20);
 		shot(context, String.format("e%02d-%s-glyph", n++, name));
-		// beside it, the seal opened, looking down into the shaft
-		view(server, seal, new Vec3(3.2, 1, 0.5), middle.add(0, -8, 0));
+		// hanging over it, the seal opened, looking straight down into the shaft (from beside it the curb hid the hole)
+		view(server, seal, new Vec3(0.5, 5, 0.5), middle.add(0.01, -20, 0));
 		server.runOnServer(srv -> {
 			ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
 			Entrances.open(p.level(), new Entrances.Seal(seal, element), p);

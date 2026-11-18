@@ -18,8 +18,9 @@ import com.avatarbending.entity.EarthWaveMount;
  * owner found round 22's pile of lumpy rocks buggy and wrong). It is drawn with the real blocks of the ground it rolls
  * over, half a block each, standing on the world's own grid: in front of the rider they rise up out of the ground into a
  * crest that drops off steeply, under the rider they make a plateau, and behind they sink back into the ground along a
- * low tail, so the earth heaves up and settles as the wave passes rather than a heap sliding along. Turf keeps its grass
- * on top of earth. A few clods of it keep tumbling over the crest; the dust is the wave's own effect.
+ * low tail, so the earth heaves up and settles as the wave passes rather than a heap sliding along. Its surface is torn
+ * up: turf here and there over bare and broken earth (a mound of nothing but turf vanished into the lawn round it in
+ * the first screenshots). A few clods of it keep tumbling over the crest; the dust is the wave's own effect.
  */
 public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveRenderer.State> {
 	/** The size of one of its blocks. */
@@ -89,6 +90,7 @@ public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveR
 		float churn = 0.03f + Math.min(0.6f, s.speed) * 0.1f;
 		BlockPos at = BlockPos.containing(s.wx, s.wy, s.wz);
 		BlockCubes.Material top = EarthMaterial.top(s.material, at), body = EarthMaterial.body(s.material, at);
+		BlockCubes.Material torn = EarthMaterial.torn(s.material, at);
 		double yaw = Math.toRadians(s.yaw);
 		double fx = -Math.sin(yaw), fz = Math.cos(yaw), rx = Math.cos(yaw), rz = Math.sin(yaw);
 		// the columns of the world's half-block grid under the wave, and how high each stands (relative to the wave's foot)
@@ -122,7 +124,13 @@ public class EarthWaveRenderer extends EntityRenderer<EarthWaveMount, EarthWaveR
 					if (side(tops, span, i - 1, k) < y1 - 0.01f) faces |= 1 << 4;
 					if (side(tops, span, i + 1, k) < y1 - 0.01f) faces |= 1 << 5;
 					if (faces == 0) continue;
-					cubes.add(new BlockCubes.Cube(x0, y0, z0, CELL, CELL, CELL, j == 0 ? top : body, faces));
+					BlockCubes.Material m = body;
+					if (j == 0) {
+						// the churned surface: turf on four columns in ten, bare earth on four, broken earth on two
+						int pick = Math.floorMod(((baseI + i) * 73856093) ^ ((baseK + k) * 19349663) ^ 0x5bd1e995, 10);
+						m = pick < 4 ? top : pick < 8 ? body : torn;
+					}
+					cubes.add(new BlockCubes.Cube(x0, y0, z0, CELL, CELL, CELL, m, faces));
 				}
 			}
 		}

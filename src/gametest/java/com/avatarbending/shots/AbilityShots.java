@@ -58,12 +58,15 @@ public class AbilityShots implements FabricClientGameTest {
 			new Shot("fire.flame_stream", Element.FIRE, CameraType.FIRST_PERSON, 5f, 10, 24),
 			new Shot("fire.inferno_blast", Element.FIRE, CameraType.FIRST_PERSON, 5f, 12, 30),
 			new Shot("water.water_whip", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 8, 16),
-			new Shot("water.crashing_wave", Element.WATER, CameraType.THIRD_PERSON_BACK, 10f, 14, 30),
+			// decision 131: the wave goes out when the charge is let go (after 40 ticks): from behind and from the front
+			new Shot("water.crashing_wave", Element.WATER, CameraType.THIRD_PERSON_BACK, 10f, 46, 58),
+			new Shot("water.crashing_wave", Element.WATER, CameraType.THIRD_PERSON_FRONT, 10f, 46, 60),
 			new Shot("water.water_cannon", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 14, 34),
 			new Shot("water.water_cannon", Element.WATER, CameraType.FIRST_PERSON, 5f, 14, 34),
 			new Shot("water.frost_barrage", Element.WATER, CameraType.THIRD_PERSON_BACK, 5f, 10, 22),
 			new Shot("earth.boulder_throw", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 10, 24),
 			new Shot("earth.earth_wave", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 12, 30),
+			new Shot("earth.earth_wave", Element.EARTH, CameraType.THIRD_PERSON_FRONT, 15f, 14, 34),
 			// decision 131: Earth Lift took Sky Crash's slot; Stone Wall and the rest redrawn with real blocks
 			new Shot("earth.stone_wall", Element.EARTH, CameraType.THIRD_PERSON_BACK, 10f, 12, 34),
 			new Shot("earth.earth_lift", Element.EARTH, CameraType.THIRD_PERSON_BACK, 18f, 30, 62),

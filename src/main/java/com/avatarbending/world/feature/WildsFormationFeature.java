@@ -548,19 +548,16 @@ public record WildsFormationFeature(String style, BlockState main, BlockState ac
 		for (int k = 0; k < 8; k++) w.plant(base.getX() + r.nextInt(5) - 2, sy, base.getZ() + r.nextInt(5) - 2, extra);
 	}
 
-	/** A little spring on flat ground; false (nothing done) where the ground is not flat enough. */
+	/**
+	 * A little spring on flat ground, as big as the ground round the spot allows (from its size down to 2); false
+	 * (nothing done) where even that is not flat (the first screenshots found rolling plains with hardly a spring).
+	 */
 	private boolean pool(Writer w, BlockPos base) {
 		RandomSource r = w.random;
-		int R = Math.max(2, size(r));
 		int x = base.getX(), z = base.getZ(), top = base.getY() - 1;
-		for (int a = -R - 1; a <= R + 1; a++) {
-			for (int b = -R - 1; b <= R + 1; b++) {
-				if (a * a + b * b > (R + 1) * (R + 1)) continue;
-				if (!w.writable(x + a, top - 3, z + b) || !w.writable(x + a, top + 1, z + b)) return false;
-				BlockState g = w.get(x + a, top, z + b), above = w.get(x + a, top + 1, z + b);
-				if (!g.is(GROUND) || g.canBeReplaced() || !above.getFluidState().isEmpty() || !(above.isAir() || above.canBeReplaced())) return false;
-			}
-		}
+		int R = Math.max(2, size(r));
+		while (R >= 2 && !flat(w, x, top, z, R)) R--;
+		if (R < 2) return false;
 		BlockState water = Blocks.WATER.defaultBlockState(), airState = Blocks.AIR.defaultBlockState();
 		for (int a = -R - 1; a <= R + 1; a++) {
 			for (int b = -R - 1; b <= R + 1; b++) {
@@ -588,6 +585,19 @@ public record WildsFormationFeature(String style, BlockState main, BlockState ac
 				if (accent.is(com.avatarbending.registry.ModBlocks.MOON_LOTUS)) w.put(x + a, top + 1, z + b, accent, false);
 			} else if (!accent.is(com.avatarbending.registry.ModBlocks.MOON_LOTUS)) {
 				w.put(x + a, top + 1, z + b, accent, false);
+			}
+		}
+		return true;
+	}
+
+	/** True if the ground within R + 1 of (x, z) lies at {@code top} with room over it (a spring's site). */
+	private static boolean flat(Writer w, int x, int top, int z, int R) {
+		for (int a = -R - 1; a <= R + 1; a++) {
+			for (int b = -R - 1; b <= R + 1; b++) {
+				if (a * a + b * b > (R + 1) * (R + 1)) continue;
+				if (!w.writable(x + a, top - 3, z + b) || !w.writable(x + a, top + 1, z + b)) return false;
+				BlockState g = w.get(x + a, top, z + b), above = w.get(x + a, top + 1, z + b);
+				if (!g.is(GROUND) || g.canBeReplaced() || !above.getFluidState().isEmpty() || !(above.isAir() || above.canBeReplaced())) return false;
 			}
 		}
 		return true;
@@ -740,13 +750,30 @@ public record WildsFormationFeature(String style, BlockState main, BlockState ac
 			int h = Math.max(3, (int) (size(r) * (k == 0 ? 1.0 : 0.6)));
 			boolean broken = r.nextInt(3) == 0;
 			if (broken) h = Math.max(2, h / 2);
+			// a column three blocks across (a cross), on a wider footing; the whole ones under a square capital (a single
+			// block with a flat cap read as a lamp post in the first screenshots)
 			for (int i = -1; i < h; i++) {
 				w.put(px, fy + i, pz, main, true);
-				if (i < 1) {
-					for (Direction d : Direction.Plane.HORIZONTAL) w.put(px + d.getStepX(), fy + i, pz + d.getStepZ(), main, true);
-				}
+				for (Direction d : Direction.Plane.HORIZONTAL) w.put(px + d.getStepX(), fy + i, pz + d.getStepZ(), main, true);
+				if (i < 1) w.disc(px + 0.5, fy + i, pz + 0.5, 2.1, main, true);
 			}
-			if (!broken) w.disc(px + 0.5, fy + h, pz + 0.5, 1.5, accent, false);
+			if (!broken) {
+				for (int a = -1; a <= 1; a++) {
+					for (int b = -1; b <= 1; b++) w.put(px + a, fy + h, pz + b, accent, false);
+				}
+				w.disc(px + 0.5, fy + h + 1, pz + 0.5, 2.1, accent, false);
+			} else {
+				// a broken drum lying in the water beside it
+				int pick = r.nextInt(4);
+				Direction d = Direction.NORTH;
+				for (Direction each : Direction.Plane.HORIZONTAL) {
+					if (pick-- == 0) {
+						d = each;
+						break;
+					}
+				}
+				for (int i = 2; i < 5; i++) w.put(px + d.getStepX() * i, fy, pz + d.getStepZ() * i, main, true);
+			}
 		}
 	}
 }
