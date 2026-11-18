@@ -661,9 +661,10 @@ final class WorldTest {
 
 	/**
 	 * Decision 130: the five new lands are all there (in the biome sample over 3840 blocks), and each, generated round
-	 * the sample deepest inside it, has its own ground (pearl sand, skystone islands, opal ground, spore moss, paper
-	 * turf) and its own growths (lotuses, the islands' vines, crystal spires, giant glowcaps, ink pines); the counts are
-	 * logged, a missing ground block is a problem.
+	 * the samples deepest inside it (up to four, decision 131: with the lands twice as big a window could fall between the
+	 * isles' floating islands on some seeds), has its own ground (pearl sand, skystone islands, opal ground, spore moss,
+	 * paper turf) and its own growths (lotuses, the islands' vines, crystal spires, giant glowcaps, ink pines); the counts
+	 * are logged, a land with none of its ground in any of them is a problem.
 	 */
 	private static void newLands(ServerLevel wilds, String[][] grid, List<String> problems) {
 		record Land(String biome, net.minecraft.world.level.block.Block ground, net.minecraft.world.level.block.Block growth) {
@@ -675,7 +676,9 @@ final class WorldTest {
 				new Land("ink_wash_vale", ModBlocks.PAPER_TURF, ModBlocks.INK_WOOD));
 		int n = grid.length;
 		for (Land land : lands) {
-			int best = -1, bx = 0, bz = 0;
+			// the samples of this land, deepest inside it first (decision 131: its sparse ground, the isles' floating islands
+			// above all, can miss one 48-block window between islands, so up to four of the deepest are looked at)
+			List<int[]> inside = new java.util.ArrayList<>();
 			for (int gx = 0; gx < n; gx++) {
 				for (int gz = 0; gz < n; gz++) {
 					if (!land.biome().equals(grid[gx][gz])) continue;
@@ -686,37 +689,41 @@ final class WorldTest {
 							if (x >= 0 && z >= 0 && x < n && z < n && land.biome().equals(grid[x][z])) same++;
 						}
 					}
-					if (same > best) {
-						best = same;
-						bx = gx;
-						bz = gz;
-					}
+					inside.add(new int[] {gx, gz, same});
 				}
 			}
-			if (best < 0) {
+			if (inside.isEmpty()) {
 				problems.add("spirit wilds: no " + land.biome() + " in 3840 blocks (decision 130's new land is missing from the layout)");
 				continue;
 			}
-			int cx = (bx * 160) >> 4, cz = (bz * 160) >> 4;
-			int ground = 0, growth = 0;
-			net.minecraft.core.BlockPos.MutableBlockPos m = new net.minecraft.core.BlockPos.MutableBlockPos();
-			for (int i = -1; i <= 1; i++) {
-				for (int j = -1; j <= 1; j++) {
-					wilds.getChunk(cx + i, cz + j);
-					for (int x = 0; x < 16; x++) {
-						for (int z = 0; z < 16; z++) {
-							for (int y = -366; y <= -240; y++) {
-								BlockState st = wilds.getBlockState(m.set(((cx + i) << 4) + x, y, ((cz + j) << 4) + z));
-								if (st.is(land.ground())) ground++;
-								else if (st.is(land.growth())) growth++;
+			inside.sort((a, b) -> Integer.compare(b[2], a[2]));
+			int ground = 0, growth = 0, looked = 0;
+			StringBuilder where = new StringBuilder();
+			for (int[] spot : inside) {
+				if (looked == 4 || ground > 0) break;
+				looked++;
+				int bx = spot[0], bz = spot[1];
+				int cx = (bx * 160) >> 4, cz = (bz * 160) >> 4;
+				net.minecraft.core.BlockPos.MutableBlockPos m = new net.minecraft.core.BlockPos.MutableBlockPos();
+				for (int i = -1; i <= 1; i++) {
+					for (int j = -1; j <= 1; j++) {
+						wilds.getChunk(cx + i, cz + j);
+						for (int x = 0; x < 16; x++) {
+							for (int z = 0; z < 16; z++) {
+								for (int y = -366; y <= -240; y++) {
+									BlockState st = wilds.getBlockState(m.set(((cx + i) << 4) + x, y, ((cz + j) << 4) + z));
+									if (st.is(land.ground())) ground++;
+									else if (st.is(land.growth())) growth++;
+								}
 							}
 						}
 					}
 				}
+				where.append(where.length() == 0 ? "" : "; ").append(bx * 160).append(", ").append(bz * 160);
+				AvatarBending.LOGGER.info("World test: {} round {}, {}: {} blocks of {}, {} of {}", land.biome(), bx * 160, bz * 160, ground,
+						land.ground(), growth, land.growth());
 			}
-			AvatarBending.LOGGER.info("World test: {} round {}, {}: {} blocks of {}, {} of {}", land.biome(), bx * 160, bz * 160, ground,
-					land.ground(), growth, land.growth());
-			if (ground == 0) problems.add("spirit wilds: the " + land.biome() + " round " + bx * 160 + ", " + bz * 160 + " has no " + land.ground());
+			if (ground == 0) problems.add("spirit wilds: the " + land.biome() + " round " + where + " has no " + land.ground());
 		}
 	}
 

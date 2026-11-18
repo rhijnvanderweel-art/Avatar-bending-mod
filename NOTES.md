@@ -1466,6 +1466,9 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   under a square capital; a broken one has a drum lying beside it). The Crashing Wave is photographed after its release
   (it is a charge: the animtest lets go at 40 ticks), the Earth Wave from the front too, the dome from a spot on an axis
   clear of the braziers and the opened seal from straight above (from beside it the curb hid the hole).
+- **The world test's lands** (`WorldTest.newLands`): each new land is looked for in up to four of its deepest samples
+  (a 48-block window round one sample could fall between the Drifting Isles' islands once the lands were twice as big:
+  the release build's smoke test failed on one seed with "the drifting_isles ... has no skystone").
 
 ## 5. Recipes: how to change things
 
