@@ -1,6 +1,4 @@
-javapg net.minecraft.world.level.ServerExplosion (level|calculateExplodedPositions|private final)
-javapg net.minecraft.world.level.Explosion (level|center|radius)
-res data/minecraft/tags/block/dirt.json
-res data/minecraft/tags/block/logs.json
-javapg net.minecraft.world.level.chunk.ChunkGenerator getWritableArea
-javapg net.minecraft.world.level.block.Blocks (GLOW_LICHEN|AZALEA|SPORE_BLOSSOM|PINK_PETALS|LEAF_LITTER|WILDFLOWERS|FIREFLY_BUSH|SHORT_DRY_GRASS|BUSH|CACTUS_FLOWER|PALE_HANGING_MOSS|RESIN_CLUMP|OPEN_EYEBLOSSOM)
+javapg net.minecraft.world.level.chunk.ChunkAccess (setStartForStructure|addReferenceForStructure|markUnsaved|getAllReferences)
+javapg net.minecraft.world.level.levelgen.structure.StructureStart (getChunkPos|getStructure)
+javapg net.minecraft.world.level.levelgen.structure.StructurePiece (getBoundingBox|isInside)
+javapg net.minecraft.world.level.levelgen.structure.BoundingBox (isInside|inflatedBy|intersects)
