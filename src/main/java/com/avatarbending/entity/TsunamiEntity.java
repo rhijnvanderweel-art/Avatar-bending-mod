@@ -465,8 +465,9 @@ public class TsunamiEntity extends BendingEffectEntity {
 
 	/** True for the loose ground the wave scours away: soil, sand, gravel, clay, snow. */
 	private static boolean looseGround(BlockState st) {
-		return st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK)
-				|| st.is(Blocks.SNOW) || st.is(Blocks.FARMLAND) || st.is(Blocks.DIRT_PATH);
+		// turf too (decision 131: 26.3's #minecraft:dirt tag lost the grass block)
+		return com.avatarbending.world.Soil.is(st) || st.is(BlockTags.SAND) || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK)
+				|| st.is(Blocks.SNOW);
 	}
 
 	private boolean taken(BlockPos pos) {

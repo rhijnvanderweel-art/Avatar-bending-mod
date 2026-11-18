@@ -2,11 +2,15 @@ package com.avatarbending.world.entrance;
 
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -15,12 +19,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.AvatarBending;
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
@@ -34,9 +43,11 @@ import com.avatarbending.registry.ModEffects;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Motion;
 
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+
 /**
- * The element entrances (decision 130): small temples, one per element, whose floor is a 3 x 3 seal over a rough
- * shaft down through the bedrock into the void, the way into the spirit wilds.
+ * The element entrances (decision 130; since decision 131 domed shrines on a stepped base), one per element, whose dais
+ * holds a 3 x 3 seal over a rough shaft down through the bedrock into the void, the way into the spirit wilds.
  * <ul>
  * <li>Opening: a bender of the seal's element (or the Avatar) stands on it, looks straight up at the glyph in the
  * ceiling ({@code lookUpPitch}) and uses their first slot's ability ({@link #tryOpen}, called before the ability would
@@ -48,6 +59,11 @@ import com.avatarbending.util.Motion;
  * <li>Closing: each seal block closes on its own scheduled tick, never on someone still in it.</li>
  * </ul>
  * Stepping on a closed seal says how it opens (once in {@code hintCooldownTicks}).
+ * <p>
+ * Nothing of an entrance can be broken (decision 131): not its temple, not its shaft, by nobody (creative players
+ * included), not by bending, explosions or pistons ({@link #protects}). Only commands change it. Round 22's shafts kept
+ * a floor of bedrock at the bottom of the world (world generation never hands structures that last layer); the shafts
+ * generated now go through it, and opening an older seal clears it ({@link #clearBottom}).
  */
 public final class Entrances {
 	private static final String CFG = "entrances";
@@ -61,6 +77,19 @@ public final class Entrances {
 
 	/** The seal found under someone: its middle block and its element. */
 	public record Seal(BlockPos middle, Element element) {
+	}
+
+	/** The four entrance structures (their temples and shafts are what {@link #protects} keeps whole). */
+	private static final List<ResourceKey<Structure>> STRUCTURES = List.of(key("fire"), key("water"), key("earth"), key("air"));
+	private static final Predicate<Holder<Structure>> IS_ENTRANCE = h -> {
+		for (ResourceKey<Structure> k : STRUCTURES) {
+			if (h.is(k)) return true;
+		}
+		return false;
+	};
+
+	private static ResourceKey<Structure> key(String element) {
+		return ResourceKey.create(Registries.STRUCTURE, AvatarBending.id(element + "_entrance"));
 	}
 
 	/** Open seals: when each closes (the descent of whoever drops in starts from here). */
@@ -152,6 +181,7 @@ public final class Entrances {
 			}
 		}
 		if (opened == 0) return false;
+		clearBottom(level, seal.middle());
 		OPEN.put(new Key(level.dimension(), seal.middle().immutable()), level.getGameTime() + ticks);
 		Vec3 at = Vec3.atBottomCenterOf(seal.middle()).add(0, 1.0, 0);
 		Fx.send(level, "entrance.open", at, new Vec3(0, glyphHeight(level, seal.middle()), 0), 1f, seal.element().color());
@@ -167,12 +197,82 @@ public final class Entrances {
 		return true;
 	}
 
-	/** How far above the seal's top the ceiling's glyph is (where the opening's light reaches up to). */
+	/** How far above the seal's top the glyph in the dome is (where the opening's light reaches up to). */
 	private static double glyphHeight(ServerLevel level, BlockPos middle) {
-		for (int dy = 2; dy <= 10; dy++) {
+		for (int dy = 2; dy <= GLYPH_SEARCH; dy++) {
 			if (level.getBlockState(middle.above(dy)).getBlock() instanceof EntranceLightBlock) return dy - 1;
 		}
 		return 5;
+	}
+
+	/** How far above a seal its glyph may be (decision 131: the domed temples have it some fifteen blocks up). */
+	public static final int GLYPH_SEARCH = 30;
+
+	// ------------------------------------------------------------------ nothing of it breaks (decision 131)
+
+	/** The entrance whose temple or shaft has a piece at {@code pos}, or null. */
+	public static StructureStart start(ServerLevel level, BlockPos pos) {
+		if (!level.isLoaded(pos)) return null;
+		StructureStart start = level.structureManager().getStructureWithPieceAt(pos, IS_ENTRANCE);
+		return start != null && start.isValid() ? start : null;
+	}
+
+	/**
+	 * True if {@code pos} belongs to an element entrance: anywhere in its temple's box, or in the rock and air of its
+	 * shaft (not the natural rock round the shaft). Nobody breaks such a block: players (in creative too), bending,
+	 * explosions and pistons all leave it.
+	 */
+	public static boolean protects(Level level, BlockPos pos) {
+		if (!(level instanceof ServerLevel server)) return false;
+		StructureStart start = start(server, pos);
+		if (start == null) return false;
+		for (StructurePiece piece : start.getPieces()) {
+			if (!piece.getBoundingBox().isInside(pos)) continue;
+			if (!(piece instanceof EntranceShaftPiece shaft)) return true;
+			if (shaft.shape().kind(pos.getX(), pos.getY(), pos.getZ()) != ShaftShape.OUTSIDE) return true;
+		}
+		return false;
+	}
+
+	/** The shaft under the seal whose middle block is {@code middle}, or null. */
+	private static EntranceShaftPiece shaft(ServerLevel level, BlockPos middle) {
+		StructureStart start = start(level, middle);
+		if (start == null) return null;
+		for (StructurePiece piece : start.getPieces()) {
+			if (piece instanceof EntranceShaftPiece shaft) return shaft;
+		}
+		return null;
+	}
+
+	/**
+	 * The shaft's open blocks in the world's last layer, made air: round 22's shafts were left closed there by bedrock
+	 * (world generation hands structures each chunk only from one above the bottom), so opening an older seal clears it.
+	 */
+	static int clearBottom(ServerLevel level, BlockPos middle) {
+		EntranceShaftPiece shaft = shaft(level, middle);
+		if (shaft == null) return 0;
+		ShaftShape shape = shaft.shape();
+		int y = level.getMinY(), r = ShaftShape.halfWidth(), cleared = 0;
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+		for (int x = middle.getX() - r; x <= middle.getX() + r; x++) {
+			for (int z = middle.getZ() - r; z <= middle.getZ() + r; z++) {
+				if (shape.kind(x, y, z) != ShaftShape.OPEN) continue;
+				at.set(x, y, z);
+				if (!level.isLoaded(at) || level.getBlockState(at).isAir()) continue;
+				level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+				cleared++;
+			}
+		}
+		return cleared;
+	}
+
+	/** Server start: nobody's hands break an entrance, creative players' neither (only commands change it). */
+	public static void register() {
+		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
+			if (player.isSpectator() || !protects(level, pos)) return true;
+			if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable("message.avatarbending.entrance.no_break"));
+			return false;
+		});
 	}
 
 	/** A seal block's scheduled close: shut now, or a moment later if someone is still in it. */

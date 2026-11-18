@@ -116,6 +116,7 @@ public final class ServerEvents {
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
 		com.avatarbending.spirit.library.Library.register();
+		com.avatarbending.world.entrance.Entrances.register();
 		// decision 128: no eating or drinking without a face
 		UseItemCallback.EVENT.register((player, level, hand) -> com.avatarbending.spirit.koh.FaceTheft.mayUse(player, player.getItemInHand(hand)));
 		// temporary earth (walls, pillars) cannot be mined (PLAN decision 40): it goes away by itself

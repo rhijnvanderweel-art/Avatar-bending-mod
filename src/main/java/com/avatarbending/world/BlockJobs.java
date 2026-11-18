@@ -59,6 +59,7 @@ public final class BlockJobs {
 		if (state.isAir() || state.liquid() || state.is(Blocks.LIGHT) || state.is(BlockTags.FIRE) || state.is(BENDING_PROOF)) return false;
 		if (TempBlocks.isTemp(level, pos)) return false; // earth walls are not terrain: they only crumble when their bender lets go
 		if (com.avatarbending.spirit.library.Library.protects(level, pos)) return false; // decision 128: the library stands
+		if (com.avatarbending.world.entrance.Entrances.protects(level, pos)) return false; // decision 131: so do the entrances
 		float hardness = state.getDestroySpeed(level, pos);
 		if (hardness < 0 || hardness > maxHardness) return false;
 		return !(BendingConfig.get().b("world.protectBlockEntities") && state.hasBlockEntity());

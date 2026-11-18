@@ -6084,50 +6084,55 @@ def spirit_ruin(kind: int):
 # ability opens it; under it a rough shaft (EntranceShaftPiece, made in code) falls through the bedrock into the void,
 # the way into the spirit wilds. Rare: one chance in a region of 64 x 64 chunks, and only in their element's lands.
 ENTRANCE_STYLE = {
+    # decision 131: a holy shrine for each element (round 22's small covered wells looked plain to the owner)
     "fire": {
-        "apron": "minecraft:polished_blackstone", "floor": "minecraft:polished_blackstone_bricks", "ring": "minecraft:gilded_blackstone",
-        "curb": "minecraft:polished_blackstone_brick_slab[type=bottom,waterlogged=false]", "wall": "minecraft:red_nether_bricks",
-        "base": "minecraft:polished_blackstone_bricks", "band": "minecraft:gilded_blackstone", "pillar": "minecraft:polished_basalt[axis=y]",
-        "ceiling": "minecraft:polished_blackstone", "roof": "nether_brick", "roof_fill": "minecraft:nether_bricks",
-        "cap": "minecraft:red_nether_bricks", "finial": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]",
-        "window": "minecraft:iron_bars", "lintel": "minecraft:chiseled_polished_blackstone", "hanging": HANGING_LANTERN,
-        "post": "minecraft:polished_blackstone_wall", "post_top": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]",
-        "rug": "minecraft:red_carpet",
+        "plinth": "minecraft:polished_blackstone", "floor": "minecraft:polished_blackstone_bricks", "step": "polished_blackstone_brick",
+        "inlay": "minecraft:gilded_blackstone", "halo": "minecraft:shroomlight", "curb": "polished_blackstone_brick",
+        "base": "minecraft:gilded_blackstone", "pillar": "minecraft:polished_basalt[axis=y]", "capital": "minecraft:chiseled_polished_blackstone",
+        "band": "minecraft:gilded_blackstone", "dome": "minecraft:red_nether_bricks", "rib": "minecraft:polished_blackstone_bricks",
+        "window": "minecraft:orange_stained_glass", "crown": "minecraft:gilded_blackstone", "spire": "minecraft:polished_blackstone_wall",
+        "finial": CAMPFIRE, "brazier_base": "minecraft:polished_blackstone_wall", "brazier": CAMPFIRE,
+        "hanging": HANGING_LANTERN, "chain": "minecraft:iron_chain[axis=y,waterlogged=false]", "banner": "red",
+        "guard": "minecraft:polished_basalt[axis=y]", "guard_top": "minecraft:gilded_blackstone", "guard_light": "minecraft:magma_block",
+        "garden": "fire",
     },
     "water": {
-        "apron": "minecraft:snow_block", "floor": "minecraft:smooth_quartz", "ring": "minecraft:blue_ice",
-        "curb": "minecraft:prismarine_brick_slab[type=bottom,waterlogged=false]", "wall": "minecraft:packed_ice",
-        "base": "minecraft:blue_ice", "band": "minecraft:quartz_bricks", "pillar": "minecraft:quartz_pillar[axis=y]",
-        "ceiling": "minecraft:quartz_bricks", "roof": "quartz", "roof_fill": "minecraft:quartz_block",
-        "cap": "minecraft:blue_ice", "finial": "minecraft:sea_lantern",
-        "window": "minecraft:light_blue_stained_glass_pane", "lintel": "minecraft:chiseled_quartz_block", "hanging": SOUL_HANGING,
-        "post": "minecraft:quartz_pillar[axis=y]", "post_top": "minecraft:sea_lantern",
-        "rug": "minecraft:light_blue_carpet",
+        "plinth": "minecraft:smooth_quartz", "floor": "minecraft:quartz_bricks", "step": "quartz",
+        "inlay": "minecraft:prismarine_bricks", "halo": "minecraft:sea_lantern", "curb": "prismarine_brick",
+        "base": "minecraft:prismarine_bricks", "pillar": "minecraft:quartz_pillar[axis=y]", "capital": "minecraft:chiseled_quartz_block",
+        "band": "minecraft:prismarine_bricks", "dome": "minecraft:packed_ice", "rib": "minecraft:quartz_bricks",
+        "window": "minecraft:light_blue_stained_glass", "crown": "minecraft:prismarine_bricks", "spire": "minecraft:prismarine_wall",
+        "finial": "minecraft:sea_lantern", "brazier_base": "minecraft:prismarine_wall", "brazier": "minecraft:water_cauldron[level=3]",
+        "hanging": SOUL_HANGING, "chain": "minecraft:iron_chain[axis=y,waterlogged=false]", "banner": "light_blue",
+        "guard": "minecraft:quartz_pillar[axis=y]", "guard_top": "minecraft:prismarine_bricks", "guard_light": "minecraft:sea_lantern",
+        "garden": "water",
     },
     "earth": {
-        "apron": "minecraft:mossy_cobblestone", "floor": "minecraft:polished_andesite", "ring": "minecraft:mossy_stone_bricks",
-        "curb": "minecraft:stone_brick_slab[type=bottom,waterlogged=false]", "wall": "minecraft:stone_bricks",
-        "base": "minecraft:mossy_stone_bricks", "band": "minecraft:green_terracotta", "pillar": "minecraft:stripped_dark_oak_log[axis=y]",
-        "ceiling": "minecraft:dark_oak_planks", "roof": "waxed_oxidized_cut_copper", "roof_fill": "minecraft:waxed_oxidized_cut_copper",
-        "cap": "minecraft:waxed_oxidized_copper", "finial": "minecraft:emerald_block",
-        "window": "minecraft:green_stained_glass_pane", "lintel": "minecraft:chiseled_stone_bricks", "hanging": HANGING_LANTERN,
-        "post": "minecraft:mossy_stone_brick_wall", "post_top": LANTERN,
-        "rug": "minecraft:moss_carpet",
+        "plinth": "minecraft:mossy_stone_bricks", "floor": "minecraft:polished_andesite", "step": "stone_brick",
+        "inlay": "minecraft:green_terracotta", "halo": "minecraft:verdant_froglight", "curb": "stone_brick",
+        "base": "minecraft:chiseled_stone_bricks", "pillar": "minecraft:stone_bricks", "capital": "minecraft:chiseled_stone_bricks",
+        "band": "minecraft:green_terracotta", "dome": "minecraft:waxed_oxidized_cut_copper", "rib": "minecraft:gold_block",
+        "window": "minecraft:lime_stained_glass", "crown": "minecraft:gold_block", "spire": "minecraft:mossy_stone_brick_wall",
+        "finial": "minecraft:emerald_block", "brazier_base": "minecraft:mossy_stone_brick_wall", "brazier": LANTERN,
+        "hanging": HANGING_LANTERN, "chain": "minecraft:iron_chain[axis=y,waterlogged=false]", "banner": "green",
+        "guard": "minecraft:stone_bricks", "guard_top": "minecraft:chiseled_stone_bricks", "guard_light": "minecraft:verdant_froglight",
+        "garden": "earth",
     },
     "air": {
-        "apron": "minecraft:smooth_sandstone", "floor": "minecraft:smooth_sandstone", "ring": "minecraft:cut_sandstone",
-        "curb": "minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]", "wall": "minecraft:calcite",
-        "base": "minecraft:orange_terracotta", "band": "minecraft:yellow_terracotta", "pillar": "minecraft:white_terracotta",
-        "ceiling": "minecraft:smooth_sandstone", "roof": "prismarine_brick", "roof_fill": "minecraft:prismarine_bricks",
-        "cap": "minecraft:dark_prismarine", "finial": "minecraft:end_rod[facing=up]",
-        "window": AIR, "lintel": "minecraft:chiseled_sandstone", "hanging": HANGING_LANTERN,
-        "post": "minecraft:sandstone_wall", "post_top": LANTERN,
-        "rug": "minecraft:orange_carpet",
+        "plinth": "minecraft:smooth_sandstone", "floor": "minecraft:calcite", "step": "smooth_sandstone",
+        "inlay": "minecraft:orange_terracotta", "halo": "minecraft:pearlescent_froglight", "curb": "smooth_sandstone",
+        "base": "minecraft:orange_terracotta", "pillar": "minecraft:calcite", "capital": "minecraft:yellow_terracotta",
+        "band": "minecraft:yellow_terracotta", "dome": "minecraft:prismarine_bricks", "rib": "minecraft:dark_prismarine",
+        "window": "minecraft:white_stained_glass", "crown": "minecraft:dark_prismarine", "spire": "minecraft:sandstone_wall",
+        "finial": "minecraft:end_rod[facing=up]", "brazier_base": "minecraft:sandstone_wall", "brazier": "minecraft:end_rod[facing=up]",
+        "hanging": HANGING_LANTERN, "chain": "minecraft:iron_chain[axis=y,waterlogged=false]", "banner": "orange",
+        "guard": "minecraft:calcite", "guard_top": "minecraft:orange_terracotta", "guard_light": "minecraft:pearlescent_froglight",
+        "garden": "air",
     },
 }
 # where the seal's middle block lies in the template (x, y, z): the shaft starts right under it
-ENTRANCE_SEAL = (5, 0, 5)
-# the lands of each entrance (decision 130)
+ENTRANCE_SEAL = (13, 2, 13)
+
 ENTRANCE_BIOMES = {
     "fire": ["minecraft:badlands", "minecraft:eroded_badlands", "minecraft:wooded_badlands", "minecraft:desert", "minecraft:savanna",
              "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
@@ -6141,79 +6146,169 @@ ENTRANCE_BIOMES = {
 
 
 def entrance_temple(el: str) -> Template:
-    """One element's entrance (decision 130): an 11 x 11 temple of that element's stone, its walls round a covered
-    well. The floor's middle is the 3 x 3 seal (the official symbol over nine blocks) inside a curb of slabs; the
-    ceiling right above it holds the element's glyph between four rune stones; a doorway on the south side between two
-    lamps, small windows, lanterns hanging in the corners, and a stepped roof with the element's finial on top."""
+    """One element's entrance (decision 131: remade far grander and holier than round 22's covered well): a domed shrine
+    on a stepped base, open on all sides. A plinth of the element's stone, a terrace up a flight of steps all round
+    (processional ways of inlay on its four axes, lamp posts on its corners) and the dais a second flight up. On the dais
+    a ring of twelve pillars carries a band, a drum of windows and a tall ribbed dome; at the dome's crown, right over the
+    seal, the element's glyph in a ring of runes, and over that a crown, a spire and a lit finial. In the dais' floor the
+    3 x 3 seal (the official symbol over nine blocks) inside a curb of slabs, a halo of light round it and spokes of inlay
+    out to the pillars; braziers stand between the spokes and lanterns hang on long chains from the dome. Outside:
+    guardian posts with lights flanking the four ways up, banners of the element's colour on the pillars facing out,
+    and the element's own garden in the plinth's corners."""
+    import math
     st = ENTRANCE_STYLE[el]
-    S, H = 11, 13
+    S, H = 27, 30
     c = S // 2
+    D = ENTRANCE_SEAL[1]  # the dais' floor (the seal's level)
     t = Template(S, H, S)
-    g = 0
     for x in range(S):
         for z in range(S):
-            for y in range(g + 1, H):
+            for y in range(H):
                 t.set(x, y, z, AIR)
-            inner = 1 <= x <= S - 2 and 1 <= z <= S - 2
-            t.set(x, g, z, st["floor"] if inner else st["apron"])
+
+    def toward_middle(dx, dz, r):
+        # a stair on ring r whose high side faces the middle: you walk up it towards the seal
+        return "south" if dz == -r else "north" if dz == r else "east" if dx == -r else "west"
+
+    # the base: the plinth at ground level, the terrace a flight up, the dais a second flight up
+    for x in range(S):
+        for z in range(S):
+            dx, dz = x - c, z - c
+            ring = max(abs(dx), abs(dz))
+            t.set(x, 0, z, st["plinth"])
+            if ring <= 11:
+                t.set(x, 1, z, st["plinth"])
+            elif ring == 12:
+                t.set(x, 1, z, slab(st["step"]) if abs(dx) == 12 and abs(dz) == 12 else stairs(st["step"], toward_middle(dx, dz, 12)))
+            if ring <= 8:
+                t.set(x, 2, z, st["floor"])
+            elif ring == 9:
+                t.set(x, 2, z, slab(st["step"]) if abs(dx) == 9 and abs(dz) == 9 else stairs(st["step"], toward_middle(dx, dz, 9)))
+            # the processional ways: three blocks of inlay along each axis across the terrace, and the rim of the terrace
+            if 10 <= ring <= 11 and (abs(dx) <= 1 or abs(dz) <= 1):
+                t.set(x, 1, z, st["inlay"])
+            elif ring == 11:
+                t.set(x, 1, z, st["band"])
+    # the floor of the dais: the seal, its curb, a halo of light round it, spokes of inlay out to the pillars
+    for dx in range(-1, 2):
+        for dz in range(-1, 2):
+            part = (dz + 1) * 3 + (dx + 1)
+            t.set(c + dx, D, c + dz, f"avatarbending:{el}_seal[facing=north,open=false,part={part}]")
     for dx in range(-2, 3):
         for dz in range(-2, 3):
-            x, z = c + dx, c + dz
             if max(abs(dx), abs(dz)) == 2:
-                t.set(x, g, z, st["ring"])
-                t.set(x, g + 1, z, st["curb"])
-            else:
-                part = (dz + 1) * 3 + (dx + 1)
-                t.set(x, g, z, f"avatarbending:{el}_seal[facing=north,open=false,part={part}]")
-    # the walls: a base course, the wall, a band under the ceiling, pillars on the corners
-    lo, hi = 1, S - 2
-    for x in range(lo, hi + 1):
-        for z in range(lo, hi + 1):
-            if x not in (lo, hi) and z not in (lo, hi):
+                t.set(c + dx, D, c + dz, st["inlay"])
+                t.set(c + dx, D + 1, c + dz, slab(st["curb"]))
+    for x in range(S):
+        for z in range(S):
+            dx, dz = x - c, z - c
+            d = math.hypot(dx, dz)
+            if max(abs(dx), abs(dz)) > 8:
                 continue
-            for y in range(g + 1, g + 6):
-                corner = x in (lo, hi) and z in (lo, hi)
-                s = st["pillar"] if corner else (st["base"] if y == g + 1 else st["band"] if y == g + 5 else st["wall"])
-                t.set(x, y, z, s)
-    # the doorway on the south side, its lintel, and small windows in the three other walls
-    for x in range(c - 1, c + 2):
-        for y in range(g + 1, g + 4):
-            t.set(x, y, hi, AIR)
-        t.set(x, g + 4, hi, st["lintel"])
-    for (x, z) in ((lo, c), (hi, c), (c, lo)):
-        t.set(x, g + 3, z, st["window"])
-    # a rug from the doorway to the curb
-    for z in range(c + 3, hi):
-        t.set(c, g + 1, z, st["rug"])
-    # the ceiling: the glyph over the seal, four rune stones round it, lanterns hanging in the corners
-    for x in range(lo, hi + 1):
-        for z in range(lo, hi + 1):
-            t.set(x, g + 6, z, st["ceiling"])
-    t.set(c, g + 6, c, f"avatarbending:{el}_glyph")
-    for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
-        t.set(c + dx, g + 6, c + dz, f"avatarbending:{el}_rune")
-    for x, z in ((lo + 1, lo + 1), (hi - 1, lo + 1), (lo + 1, hi - 1), (hi - 1, hi - 1)):
-        t.set(x, g + 5, z, st["hanging"])
-    # the roof: stepped rings of stairs rising to a cap and the finial; the lowest ring overhangs the walls
-    for k, y in enumerate(range(g + 7, g + 11)):
-        r = c - k  # the ring's distance from the middle: 5, 4, 3, 2
-        for x in range(c - r, c + r + 1):
-            for z in range(c - r, c + r + 1):
+            if 3.5 <= d < 4.5 and max(abs(dx), abs(dz)) > 2:
+                t.set(x, D, z, st["halo"])
+            elif 4.5 <= d < 7.0 and (dx == 0 or dz == 0 or abs(dx) == abs(dz)):
+                t.set(x, D, z, st["inlay"])
+    # the colonnade: twelve pillars on a circle, each a base, a shaft and a capital
+    pillars = []
+    for k in range(12):
+        a = k * math.pi / 6 + math.pi / 12
+        px, pz = c + round(7.4 * math.cos(a)), c + round(7.4 * math.sin(a))
+        pillars.append((px, pz))
+        t.set(px, D + 1, pz, st["base"])
+        for y in range(D + 2, D + 7):
+            t.set(px, y, pz, st["pillar"])
+        t.set(px, D + 7, pz, st["capital"])
+    # the band the pillars carry, then the drum: a ring of windows between ribs
+    band, drum = D + 8, (D + 9, D + 10)
+    for x in range(S):
+        for z in range(S):
+            dx, dz = x - c, z - c
+            d = math.hypot(dx, dz)
+            if 6.6 <= d < 8.4:
+                t.set(x, band, z, st["band"])
+            if 6.7 <= d < 7.9:
+                ang = math.atan2(dz, dx)
+                rib = abs(((ang / (math.pi / 6)) % 1.0) - 0.5) > 0.36
+                for y in drum:
+                    t.set(x, y, z, st["rib"] if rib else st["window"])
+    # the dome: a tall shell (higher than it is wide) from the drum up, ribs every eighth of the way round
+    R, RV, yc = 7.4, 8.6, D + 10
+    for x in range(S):
+        for z in range(S):
+            for y in range(D + 11, H):
                 dx, dz = x - c, z - c
-                if max(abs(dx), abs(dz)) < r:
-                    t.set(x, y, z, st["roof_fill"])
+                d = math.sqrt(dx * dx + dz * dz + ((y - yc) * R / RV) ** 2)
+                if not (R - 1.0 <= d < R + 0.25):
                     continue
-                if abs(dx) == r and abs(dz) == r:
-                    t.set(x, y, z, st["cap"])
-                    continue
-                facing = "south" if dz == -r else "north" if dz == r else "east" if dx == -r else "west"
-                t.set(x, y, z, stairs(st["roof"], facing))
-    t.fill(c - 1, g + 11, c - 1, c + 1, g + 11, c + 1, st["cap"])
-    t.set(c, g + 12, c, st["finial"])
-    # two lamps by the doorway
-    for x in (c - 3, c + 3):
-        t.set(x, g + 1, S - 1, st["post"])
-        t.set(x, g + 2, S - 1, st["post_top"])
+                ang = math.atan2(dz, dx)
+                rib = abs(((ang / (math.pi / 4)) % 1.0) - 0.5) > 0.42
+                t.set(x, y, z, st["rib"] if rib else st["dome"])
+    top = max(y for y in range(D + 11, H) if t.get(c, y, c) not in (None, AIR))
+    for dx in range(-1, 2):
+        for dz in range(-1, 2):
+            if dx or dz:
+                t.set(c + dx, top, c + dz, f"avatarbending:{el}_rune")
+    t.set(c, top, c, f"avatarbending:{el}_glyph")
+    for y in range(D + 1, top):
+        t.set(c, y, c, AIR)
+    # the crown over the dome, a spire and the finial
+    for dx in range(-1, 2):
+        for dz in range(-1, 2):
+            if t.get(c + dx, top + 1, c + dz) in (None, AIR):
+                t.set(c + dx, top + 1, c + dz, st["crown"])
+    for y in range(top + 2, top + 5):
+        t.set(c, y, c, st["spire"])
+    t.set(c, top + 5, c, st["finial"])
+    # lanterns on long chains under the dome, between the seal and the pillars
+    for dx, dz in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
+        hang_top = max(y for y in range(D + 8, H) if t.get(c + dx, y, c + dz) not in (None, AIR))
+        for y in range(hang_top - 1, D + 6, -1):
+            t.set(c + dx, y, c + dz, st["chain"])
+        t.set(c + dx, D + 6, c + dz, st["hanging"])
+    # braziers on the dais between the spokes
+    for dx, dz in ((-5, -2), (5, -2), (-5, 2), (5, 2), (-2, -5), (2, -5), (-2, 5), (2, 5)):
+        if (c + dx, c + dz) in pillars:
+            continue
+        t.set(c + dx, D + 1, c + dz, st["brazier_base"])
+        t.set(c + dx, D + 2, c + dz, st["brazier"])
+    # banners of the element's colour on the pillars, facing out
+    for (px, pz) in pillars:
+        dx, dz = px - c, pz - c
+        if abs(dx) >= abs(dz):
+            facing, bx, bz = ("east" if dx > 0 else "west"), px + (1 if dx > 0 else -1), pz
+        else:
+            facing, bx, bz = ("south" if dz > 0 else "north"), px, pz + (1 if dz > 0 else -1)
+        if max(abs(bx - c), abs(bz - c)) <= 8 and t.get(bx, D + 5, bz) == AIR:
+            t.set(bx, D + 5, bz, f"minecraft:{st['banner']}_wall_banner[facing={facing}]")
+    # lamp posts on the terrace's corners
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            x, z = c + sx * 10, c + sz * 10
+            for y in range(2, 5):
+                t.set(x, y, z, st["spire"])
+            t.set(x, 5, z, st["guard_light"])
+    # guardian posts flanking the four ways up, at the foot of the steps, lit on top
+    for (gx, gz) in ((c - 2, 0), (c + 2, 0), (c - 2, S - 1), (c + 2, S - 1), (0, c - 2), (0, c + 2), (S - 1, c - 2), (S - 1, c + 2)):
+        for y in range(1, 5):
+            t.set(gx, y, gz, st["guard"])
+        t.set(gx, 5, gz, st["guard_top"])
+        t.set(gx, 6, gz, st["guard_light"])
+    # the element's own touch in the plinth's four corners
+    for (gx, gz) in ((0, 0), (S - 1, 0), (0, S - 1), (S - 1, S - 1)):
+        garden = st["garden"]
+        if garden == "water":
+            t.set(gx, 1, gz, "minecraft:blue_ice")
+            t.set(gx, 2, gz, "minecraft:sea_lantern")
+        elif garden == "fire":
+            t.set(gx, 0, gz, "minecraft:magma_block")
+            t.set(gx, 1, gz, CAMPFIRE)
+        elif garden == "earth":
+            t.set(gx, 0, gz, "minecraft:moss_block")
+            t.set(gx, 1, gz, "minecraft:flowering_azalea")
+        else:
+            t.set(gx, 1, gz, "minecraft:calcite")
+            t.set(gx, 2, gz, "minecraft:end_rod[facing=up]")
     return t
 
 

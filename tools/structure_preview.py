@@ -105,7 +105,7 @@ COLORS: dict[str, tuple] = {
     "minecraft:soul_campfire": (80, 200, 210), "minecraft:torch": (255, 210, 110), "minecraft:wall_torch": (255, 210, 110),
     "minecraft:soul_torch": (100, 220, 230), "minecraft:candle": (220, 210, 180), "minecraft:red_candle": (160, 40, 35),
     "minecraft:white_candle": (225, 225, 220), "minecraft:black_candle": (40, 35, 45), "minecraft:light_blue_candle": (60, 160, 210),
-    "minecraft:chain": (60, 65, 75), "minecraft:iron_bars": (110, 112, 112), "minecraft:lightning_rod": (200, 110, 80),
+    "minecraft:chain": (60, 65, 75), "minecraft:iron_chain": (60, 65, 75), "minecraft:flowering_azalea": ((98, 126, 58), (90, 110, 50)), "minecraft:iron_bars": (110, 112, 112), "minecraft:lightning_rod": (200, 110, 80),
     "minecraft:decorated_pot": (140, 80, 60), "minecraft:flower_pot": (124, 68, 53),
     "minecraft:bell": (240, 200, 60), "minecraft:anvil": (70, 70, 70), "minecraft:grindstone": (140, 140, 140),
     "minecraft:lily_of_the_valley": (225, 235, 225), "minecraft:poppy": (190, 40, 30), "minecraft:dandelion": (240, 220, 40),
@@ -326,7 +326,7 @@ class Look:
             self.alpha = 0.85
         elif path.startswith("potted_") or path == "flower_pot":
             self.boxes = [(0.31, 0.69, 0, 0.375, 0.31, 0.69), (0.38, 0.62, 0.375, 0.8, 0.38, 0.62)]
-        elif path in ("torch", "soul_torch", "end_rod", "lightning_rod", "chain"):
+        elif path in ("torch", "soul_torch", "end_rod", "lightning_rod", "chain", "iron_chain"):
             self.boxes = [(0.44, 0.56, 0, 0.75 if "torch" in path else 1, 0.44, 0.56)]
         elif path in ("wall_torch", "soul_wall_torch"):
             self.boxes = [(0.44, 0.56, 0.2, 0.9, 0.44, 0.56)]

@@ -63,13 +63,11 @@ public final class EarthLift extends ActiveAbility {
 	}
 
 	/**
-	 * True for the natural ground earthbending can lift. Turf is named block by block: in 26.3 the grass block is not in
-	 * the {@code #minecraft:dirt} tag (the first world test found no ground and no tree on a lawn).
+	 * True for the natural ground earthbending can lift: soil (turf included: in 26.3 the grass block is not in the
+	 * {@code #minecraft:dirt} tag, {@link com.avatarbending.world.Soil}), sand, stone, terracotta and the like.
 	 */
 	public static boolean earth(BlockState s) {
-		return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.MYCELIUM) || s.is(Blocks.ROOTED_DIRT)
-				|| s.is(Blocks.MUD) || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.DIRT_PATH) || s.is(Blocks.FARMLAND)
-				|| s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
+		return com.avatarbending.world.Soil.is(s) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
 				|| s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(Blocks.COBBLESTONE)
 				|| s.is(Blocks.MOSSY_COBBLESTONE) || s.is(Blocks.CALCITE) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.PACKED_MUD)
 				|| s.is(Blocks.COARSE_DIRT) || s.is(Blocks.NETHERRACK) || s.is(Blocks.SOUL_SAND) || s.is(Blocks.SOUL_SOIL)

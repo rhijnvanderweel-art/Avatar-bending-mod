@@ -37,7 +37,8 @@ import com.avatarbending.world.structure.ModStructures;
  * <li>the element's crystals growing out of the walls, glow lichen, glow berry vines hanging off the overhangs;</li>
  * <li>near the bottom of the world many more crystals and runes, a glow from below like the light at the end.</li>
  * </ul>
- * Nothing is ever put in the 3 x 3 column under the seal: a fall is never stopped.
+ * Nothing is ever put in the 3 x 3 column under the seal: a fall is never stopped. The shaft goes through the world's
+ * last layer of bedrock too (decision 131), and nobody can break any of it ({@link Entrances#protects}).
  */
 public class EntranceShaftPiece extends StructurePiece {
 	private final int cx, cz, top, bottom;
@@ -92,7 +93,10 @@ public class EntranceShaftPiece extends StructurePiece {
 		ShaftShape shape = new ShaftShape(cx, cz, top, bottom, seed, c);
 		int x0 = Math.max(chunkBox.minX(), boundingBox.minX()), x1 = Math.min(chunkBox.maxX(), boundingBox.maxX());
 		int z0 = Math.max(chunkBox.minZ(), boundingBox.minZ()), z1 = Math.min(chunkBox.maxZ(), boundingBox.maxZ());
-		int y0 = Math.max(chunkBox.minY(), bottom), y1 = Math.min(chunkBox.maxY(), top);
+		// vanilla hands structures each chunk only from one above the world's bottom (ChunkGenerator.getWritableArea): the
+		// shaft carves that last layer too, or a floor of bedrock closes it (round 22's shafts did, decision 131)
+		int floor = chunkBox.minY() == level.getMinY() + 1 ? level.getMinY() : chunkBox.minY();
+		int y0 = Math.max(floor, bottom), y1 = Math.min(chunkBox.maxY(), top);
 		if (x0 > x1 || z0 > z1 || y0 > y1) return;
 		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
 		BlockState stone = ModBlocks.PASSAGE_STONE.defaultBlockState();

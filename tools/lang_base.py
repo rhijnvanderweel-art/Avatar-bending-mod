@@ -919,6 +919,8 @@ for el, (Big, small, bender, bending) in ELEMENT_WORD.items():
 L["block.avatarbending.passage_stone"] = "Passage Stone"
 L["message.avatarbending.entrance.no_passage"] = ("A cold wind rises from the void far below. Without Spirit Passage it will tear you apart "
                                                   "before you reach the spirit world.")
+# decision 131: nothing of an entrance breaks
+L["message.avatarbending.entrance.no_break"] = "The way below is sacred: no hand can break it."
 L["death.attack.avatarbending.lost_mind"] = "%1$s lost their mind in the fog"
 L["death.attack.avatarbending.lost_mind.player"] = "%1$s lost their mind in the fog, fleeing %2$s"
 L["hud.avatarbending.insanity"] = "Insanity"

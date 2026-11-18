@@ -36,7 +36,7 @@ public final class EarthCombat {
 	 * itself from natural stone, otherwise the configured block ({@link #configuredBlock()}).
 	 */
 	public static BlockState material(BlockState ground) {
-		if (ground.is(Blocks.GRASS_BLOCK) || ground.is(BlockTags.DIRT)) return Blocks.DIRT.defaultBlockState();
+		if (com.avatarbending.world.Soil.is(ground)) return Blocks.DIRT.defaultBlockState();
 		if (ground.is(Blocks.SAND)) return Blocks.SANDSTONE.defaultBlockState();
 		if (ground.is(Blocks.RED_SAND)) return Blocks.RED_SANDSTONE.defaultBlockState();
 		if (ground.is(Blocks.GRAVEL)) return Blocks.COBBLESTONE.defaultBlockState();

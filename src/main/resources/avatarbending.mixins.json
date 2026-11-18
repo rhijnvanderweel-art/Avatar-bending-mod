@@ -15,6 +15,7 @@
 		"PistonBaseBlockMixin",
 		"PlayerMixin",
 		"ServerGamePacketListenerImplMixin",
+		"ServerExplosionMixin",
 		"ServerLevelMixin",
 		"StructureTemplateAccess",
 		"WindStaffGlideMixin"

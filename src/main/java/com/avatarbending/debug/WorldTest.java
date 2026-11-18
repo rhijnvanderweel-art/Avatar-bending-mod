@@ -219,12 +219,13 @@ final class WorldTest {
 			}
 			if (tiles != 9) problems.add(name + ": " + tiles + " of the seal's 9 tiles are in place and know their middle");
 			BlockPos glyph = null;
-			for (int dy = 1; dy <= 10 && glyph == null; dy++) {
+			for (int dy = 1; dy <= com.avatarbending.world.entrance.Entrances.GLYPH_SEARCH && glyph == null; dy++) {
 				BlockState s = level.getBlockState(middle.above(dy));
 				if (!s.isAir()) glyph = s.is(ModBlocks.glyph(el)) ? middle.above(dy) : BlockPos.ZERO;
 			}
 			if (glyph == null || glyph == BlockPos.ZERO) problems.add(name + ": the glyph is not the first thing above the seal");
 			shaftOpen(level, name, middle, problems);
+			unbreakable(level, name, middle, glyph == BlockPos.ZERO ? null : glyph, problems);
 			sealUse(server, level, el, name, middle, problems);
 		}
 	}
@@ -277,6 +278,29 @@ final class WorldTest {
 		if (fluids > 0) problems.add(name + ": " + fluids + " blocks of water or lava in the shaft");
 	}
 
+	/**
+	 * Nothing of an entrance breaks (decision 131): its seal, glyph, dais and the passage stone of its shaft are the
+	 * entrance's, bending may not break them, and the land well away from it is not the entrance's.
+	 */
+	private static void unbreakable(ServerLevel level, String name, BlockPos middle, BlockPos glyph, List<String> problems) {
+		if (!com.avatarbending.world.entrance.Entrances.protects(level, middle)) problems.add(name + ": its seal is not protected");
+		if (glyph != null && !com.avatarbending.world.entrance.Entrances.protects(level, glyph)) problems.add(name + ": its glyph is not protected");
+		BlockPos dais = middle.offset(5, 0, 1);
+		BlockState daisState = level.getBlockState(dais);
+		if (daisState.isAir() || com.avatarbending.world.BlockJobs.breakable(level, dais, daisState, 1000f)) {
+			problems.add(name + ": bending may break the dais at " + dais.toShortString() + " (" + blockName(level, dais) + ")");
+		}
+		BlockPos wall = null;
+		int y = (middle.getY() + level.getMinY()) / 2;
+		for (int dx = 2; dx < com.avatarbending.world.entrance.ShaftShape.halfWidth() && wall == null; dx++) {
+			BlockPos q = new BlockPos(middle.getX() + dx, y, middle.getZ());
+			if (level.getBlockState(q).is(ModBlocks.PASSAGE_STONE)) wall = q;
+		}
+		if (wall == null) problems.add(name + ": no passage stone in the shaft's wall east of the middle at y " + y);
+		else if (!com.avatarbending.world.entrance.Entrances.protects(level, wall)) problems.add(name + ": the shaft's wall at " + wall.toShortString() + " is not protected");
+		if (com.avatarbending.world.entrance.Entrances.protects(level, middle.offset(60, 0, 0))) problems.add(name + ": land 60 blocks away counts as the entrance");
+	}
+
 	/** The seal answers only its element, opens, takes whoever stands in its mouth down the shaft, and closes again. */
 	private static void sealUse(MinecraftServer server, ServerLevel level, Element el, String name, BlockPos middle, List<String> problems) {
 		Element other = el == Element.FIRE ? Element.WATER : Element.FIRE;
@@ -293,6 +317,9 @@ final class WorldTest {
 		bender.snapTo(middle.getX() + 0.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, 0f);
 		if (com.avatarbending.world.entrance.Entrances.tryOpen(bender, b)) problems.add(name + ": the seal took the press of someone looking straight ahead");
 		bender.snapTo(middle.getX() + 0.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, -90f);
+		// as round 22's shafts were left: bedrock in the world's last layer under the seal (opening clears it)
+		BlockPos floor = new BlockPos(middle.getX(), level.getMinY(), middle.getZ());
+		level.setBlock(floor, net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState(), 2);
 		if (!com.avatarbending.world.entrance.Entrances.tryOpen(bender, b)) {
 			problems.add(name + ": a " + el.id() + "bender standing on the seal looking up could not open it");
 			return;
@@ -304,6 +331,7 @@ final class WorldTest {
 			}
 		}
 		if (open != 9) problems.add(name + ": " + open + " of the seal's 9 tiles opened");
+		if (!level.getBlockState(floor).isAir()) problems.add(name + ": opening the seal left " + blockName(level, floor) + " at the bottom of the shaft");
 		// in the mouth of the shaft: the descent takes them; the seal does not close on them
 		bender.snapTo(middle.getX() + 0.5, middle.getY() - 0.4, middle.getZ() + 0.5, 0f, 0f);
 		com.avatarbending.world.entrance.Entrances.tick(server);

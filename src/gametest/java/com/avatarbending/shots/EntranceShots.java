@@ -29,9 +29,9 @@ import com.avatarbending.world.entrance.Entrances;
 /**
  * Screenshots of the element entrances in a real client (decision 130). The other shots use the game test's superflat
  * world, where a shaft would be four blocks deep, so this one makes its world with the normal preset (the test's seed
- * and frozen time otherwise) and places a water and a fire entrance on dry land near the spawn: each temple from
- * outside, the glyph seen from the seal, the seal opened, then the shaft from inside looking down and up, halfway down
- * and at its bottom. The player flies in creative, so nothing falls. Pictures {@code e<nn>-<element>-...}.
+ * and frozen time otherwise) and places a water and a fire entrance on dry land near the spawn: each domed shrine
+ * (decision 131) from a corner, from the foot of its steps and under its dome, the glyph seen from the seal, the seal
+ * opened, then the shaft from inside looking down and up, halfway down and at its bottom. The player flies in creative, so nothing falls. Pictures {@code e<nn>-<element>-...}.
  */
 public class EntranceShots implements FabricClientGameTest {
 	private static final int WIDTH = 854, HEIGHT = 480;
@@ -88,14 +88,22 @@ public class EntranceShots implements FabricClientGameTest {
 		int bottom = server.computeOnServer(srv -> srv.overworld().getMinY());
 		AvatarBending.LOGGER.info("Shots: the {} entrance's seal at {}, its shaft down to {}", name, seal.toShortString(), bottom);
 		Vec3 middle = Vec3.atCenterOf(seal);
-		// outside, looking at the temple
-		view(server, seal, new Vec3(10.5, 6, 10.5), middle.add(0, 2, 0));
+		// outside (decision 131: the domed shrine), the whole of it from a corner
+		view(server, seal, new Vec3(24.5, 14, 24.5), middle.add(0, 6, 0));
 		// a few hundred blocks from where the world began: give the chunks time to arrive and be drawn (waiting for every
 		// chunk to render timed out under software rendering in the first run)
 		context.waitTicks(200);
 		shot(context, String.format("e%02d-%s-outside", n++, name));
+		// from the foot of the steps on one side
+		view(server, seal, new Vec3(0.5, 2, 18.5), middle.add(0, 6, 0));
+		context.waitTicks(20);
+		shot(context, String.format("e%02d-%s-front", n++, name));
+		// under the dome from the dais' edge: the seal in its halo, the braziers, the lanterns, the glyph above
+		view(server, seal, new Vec3(6.5, 1, 2.5), middle.add(0, 4, 0));
+		context.waitTicks(20);
+		shot(context, String.format("e%02d-%s-dome", n++, name));
 		// on the seal, looking straight up at the glyph
-		view(server, seal, new Vec3(0.5, 1, 0.5), middle.add(0, 8, 0.01));
+		view(server, seal, new Vec3(0.5, 1, 0.5), middle.add(0, 15, 0.01));
 		context.waitTicks(20);
 		shot(context, String.format("e%02d-%s-glyph", n++, name));
 		// beside it, the seal opened, looking down into the shaft
@@ -120,7 +128,7 @@ public class EntranceShots implements FabricClientGameTest {
 		view(server, seal, new Vec3(0.5, half, 0.5), middle.add(4, half - 6, 0));
 		context.waitTicks(30);
 		shot(context, String.format("e%02d-%s-shaft-wall", n++, name));
-		// near the bottom: the glow, the bedrock and the void below
+		// near the bottom: the glow, the hole through the bedrock (decision 131: no last layer left) and the void below
 		int low = bottom + 8 - seal.getY();
 		view(server, seal, new Vec3(0.5, low, 0.5), middle.add(0, low - 30, 0.01));
 		context.waitTicks(30);
