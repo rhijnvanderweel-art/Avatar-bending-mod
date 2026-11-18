@@ -57,8 +57,13 @@ test checks it); **the entrances remade** as 27 by 27 domed shrines on a stepped
 gone in a second; the **full-moon whip's lash from the tentacle** in first person; **Koh on a chain** (one body);
 **creative** spared the madness, face theft and Koh's tests; **the spirit wilds**: the library far rarer, every land
 twice as big across, the fog rare (one in 20 km2), fourteen new `WildsFormationFeature` styles over all eleven lands;
-**turf counted as soil** again (`world/Soil`: 26.3's dirt tag lost the grass block). Nothing of round 23 has been seen
-or heard by the owner yet.
+**turf counted as soil** again (`world/Soil`: 26.3's dirt tag lost the grass block). Two shots runs (#421, #423) showed
+the shrines, Earth Lift, the waves, the whip and the lands; they found the Earth Wave's turf mound invisible on a lawn
+(torn surface now), smoke in the fire dome, bare plains and lamp-post pillars (all fixed). Nothing of round 23 has been
+seen or heard by the owner yet. The smoke test's world has a new seed every run: two release builds failed on seed
+luck before the world test was made seed-proof. Round 23's jar (commit `120489a`, CI run #427 passed): the draft
+release "Avatar Bending test build 120489a",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-54a4113efb8af0ea753f
 
 Round 22 (decision 130, NOTES.md §4.32), the owner's play of round 21: Koh no longer glitches or sticks in his cave's rock (a smaller crawl box, out of the stone
 first, eased turns, his body bending along his path: `KohCrawler`, `KohRenderer`, `MeshAsset.submitBent`); the fog's

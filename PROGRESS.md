@@ -1652,7 +1652,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Only new land changes:** the new shrines, the bigger lands and the new growths appear only in chunks generated now. An entrance generated before keeps its old temple (it is still unbreakable, and its shaft's bedrock is cleared when its seal opens).
 - **Earth Lift:** blocks of a lifted mass that find no room where it lands are lost (as in a fall into the void); in a world with mob griefing off (or `world.bendingGriefing` off) it lifts nothing. Only natural ground (soil, sand, gravel, clay, stone, terracotta, the spirit wilds' ground) and trees (logs with leaves of their own, standing on earth) can be lifted; a house of logs is no tree.
 - **Explosions next to a shrine** spare the whole shrine's box, the ground in it included.
-- **The jar:** see below once CI has passed.
+- **The jar:** the draft release "Avatar Bending test build 120489a" (CI run #427), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-54a4113efb8af0ea753f (visible to the owner). Two release builds before it failed in the world test on their worlds' seeds (a Drifting Isles window between islands, no Still Mirror in the old 3840-block sample, a Water Tribe of the world's own beside the placed one); the test copes with any seed now.
 
 **Deviations**
 
