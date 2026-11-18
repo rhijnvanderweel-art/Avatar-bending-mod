@@ -1,3 +1,6 @@
-fjavap net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
-fgrep gametest.*[Ww]orld
-src net.fabricmc.fabric.impl.client.gametest.world.TestWorldBuilderImpl
+res assets/minecraft/blockstates/iron_chain.json
+res assets/minecraft/blockstates/chain.json
+javapg net.minecraft.world.level.ServerExplosion (calculateExplodedPositions|interactWithBlocks|explode|List)
+fjavap net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Before
+javapg net.minecraft.world.level.StructureManager (getStructureWithPieceAt|getStructureAt|structureHasPieceAt)
+javapg net.minecraft.world.level.levelgen.structure.StructureStart (getPieces|getBoundingBox|isValid)
