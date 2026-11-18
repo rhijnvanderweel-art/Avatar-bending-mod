@@ -1445,7 +1445,7 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   - `FOG_FROM` 0.6 (one fog land in some 20 km2; `FOG_RAMP`, `MIRROR_RAMP` follow the thresholds), `GLOW_FROM` 0.28;
     `tools/wilds_map_preview.py` prints each land's patches (count, typical and biggest size);
   - fourteen new `WildsFormationFeature` styles (`crystal_tree`, `geode`, `shards`, `obelisk`, `ring`, `pool`,
-    `lantern`, `fallen_log`, `hoodoo`, `ribs`, `gate`, `dead_tree`, `cairn`, `pillars`) and 33 new placed features
+    `lantern`, `fallen_log`, `hoodoo`, `ribs`, `gate`, `dead_tree`, `cairn`, `pillars`) and 34 new placed features
     across all eleven lands, placed in `vegetal_decoration` after the structures (the growths refuse ground that is not
     natural; `Writer.force` digs only air, plants, water and the wilds' own ground, so a pool or a geode next to a
     structure leaves it whole); small elder trees in the marsh (`SpiritTreeFeature` style `blossom` with elder leaves).
