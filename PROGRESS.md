@@ -1698,6 +1698,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - **Earth looks as it did at first** (before round 21's redraw): the thrown boulders, the Stone Fists gauntlets, the rock chips, the Titan Wall and the earth layers are drawn as in round 20 again, with the game's own dust and block crumbs as particles. **Kept**: round 23's Earth Wave and Earth Lift.
 - **Fire over ice**: fire (and air) shot over ice was hidden wherever ice lay behind it, so only the bits against the grass beside showed. The sprites and glows of fire and air now blend together with ice, water and stained glass and show in front of them.
+- **The world test** moves a structure it places on along when the world already grew one of the mod's own there (a release build failed on a seed with a natural air temple where the test put its own).
 
 **Animations**
 

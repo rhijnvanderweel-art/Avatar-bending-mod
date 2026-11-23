@@ -965,19 +965,30 @@ final class WorldTest {
 					"kyoshi_island", "fn_wreck")) {
 				Optional<Holder.Reference<Structure>> holder = registry.get(ResourceKey.create(Registries.STRUCTURE, AvatarBending.id(name)));
 				if (holder.isEmpty()) continue; // reported by SmokeTest.check
-				ChunkPos chunk = new ChunkPos((FAR + i * 512) >> 4, FAR >> 4);
-				i++;
-				StructureStart start = holder.get().value().generate(holder.get(), level.dimension(), server.registryAccess(), generator,
-						generator.getBiomeSource(), randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState,
-						level.getStructureTemplateManager(), level.getSeed(), chunk, 0,
-						level, b -> true);
-				if (!start.isValid()) {
-					problems.add(name + ": the structure could not be generated");
-					continue;
+				// decision 133: on some seeds the world grew one of the mod's structures of its own where the test places one
+				// (an air temple's statues, doors and plaques were all counted twice): move along until the ground is free
+				StructureStart start = StructureStart.INVALID_START;
+				BoundingBox box = null;
+				for (int attempt = 0; attempt < 6; attempt++) {
+					ChunkPos chunk = new ChunkPos((FAR + i * 512) >> 4, (FAR + attempt * 1024) >> 4);
+					start = holder.get().value().generate(holder.get(), level.dimension(), server.registryAccess(), generator,
+							generator.getBiomeSource(), randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState,
+							level.getStructureTemplateManager(), level.getSeed(), chunk, 0,
+							level, b -> true);
+					if (!start.isValid()) continue;
+					box = start.getBoundingBox();
+					for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
+						for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) level.getChunk(cx, cz);
+					}
+					BlockPos taken = modBlockIn(level, box);
+					if (taken == null) break;
+					AvatarBending.LOGGER.info("World test: {} would overlap a structure the world grew itself (at {}), moving on", name, taken);
+					start = StructureStart.INVALID_START;
 				}
-				BoundingBox box = start.getBoundingBox();
-				for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
-					for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) level.getChunk(cx, cz);
+				i++;
+				if (!start.isValid()) {
+					problems.add(name + ": the structure could not be generated on free ground (six spots tried)");
+					continue;
 				}
 				// decision 131: on some seeds the world grew a Water Tribe of its own close by, whose Tui and La were counted
 				// with the placed one's: only the fish the placing brings count
@@ -994,6 +1005,15 @@ final class WorldTest {
 		} finally {
 			PartsStructure.ignoreSiteChecks = false;
 		}
+	}
+
+	/** A block of the mod already standing in the box (part of a structure the world grew itself), or null. */
+	private static BlockPos modBlockIn(ServerLevel level, BoundingBox box) {
+		for (BlockPos q : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+			BlockState s = level.getBlockState(q);
+			if (!s.isAir() && BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals(AvatarBending.MOD_ID)) return q.immutable();
+		}
+		return null;
 	}
 
 	private static void check(String name, ServerLevel level, BoundingBox box, int pieces, int fishBefore, List<String> problems) {
