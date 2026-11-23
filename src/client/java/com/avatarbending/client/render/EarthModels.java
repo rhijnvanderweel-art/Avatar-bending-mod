@@ -20,10 +20,9 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.client.render.WindModels.WindModel;
 
 /**
- * Earth shapes with original textures: the boulder, the Stone Fists' gauntlet and rock chunks (decision 130: rough
- * faceted rocks from {@link com.avatarbending.client.render.organic.Organic#rock}; their old box models stay as the
- * reference sizes), the rough blocks of the Earth Wave and the Titan Wall ({@link #block}), the stone armour (a
- * humanoid armour mesh) and the dust volume. Rock is drawn solid and lit by the world; dust is translucent.
+ * Earth shapes, built from boxes in the Minecraft style with original textures: an irregular boulder, a stone gauntlet
+ * (Stone Fists), small rock chunks (debris, the earth wave), the stone armour (a humanoid armour mesh) and the dust
+ * volume. Rock is drawn solid and lit by the world; dust is translucent.
  */
 public final class EarthModels {
 	public static final Identifier ROCK = AvatarBending.id("textures/entity/earth/rock.png");
@@ -33,6 +32,7 @@ public final class EarthModels {
 	private static WindModel boulder;
 	private static WindModel gauntlet;
 	private static WindModel chunk;
+	private static WindModel slab;
 	private static HumanoidModel<HumanoidRenderState> armor;
 
 	private EarthModels() {
@@ -77,6 +77,23 @@ public final class EarthModels {
 		return LayerDefinition.create(mesh, 64, 64);
 	}
 
+	/** A heaved-up block of earth for the Earth Wave: a rough block with a broken, jutting top. Centred, one block. */
+	static LayerDefinition createSlab() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("main", CubeListBuilder.create().texOffs(0, 0).addBox(-8f, -8f, -8f, 16f, 16f, 16f), PartPose.ZERO);
+		root.addOrReplaceChild("jut1", CubeListBuilder.create().texOffs(0, 32).addBox(-3.5f, -3f, -3.5f, 7f, 6f, 7f),
+				PartPose.offsetAndRotation(3f, -8f, -2f, 0.3f, 0.5f, 0.2f));
+		root.addOrReplaceChild("jut2", CubeListBuilder.create().texOffs(28, 32).addBox(-3f, -2.5f, -3f, 6f, 5f, 6f),
+				PartPose.offsetAndRotation(-4f, -7.5f, 3f, -0.2f, 0.9f, -0.3f));
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	public static WindModel slab() {
+		if (slab == null) slab = new WindModel(createSlab().bakeRoot());
+		return slab;
+	}
+
 	public static WindModel boulder() {
 		if (boulder == null) boulder = new WindModel(createBoulder().bakeRoot());
 		return boulder;
@@ -102,44 +119,13 @@ public final class EarthModels {
 
 	/** Solid rock, lit by the world at {@code light}. */
 	public static void rock(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light) {
-		rock(collector, model, state, pose, light, 0xFFFFFFFF);
+		collector.submitModel(model, state, pose, RenderTypes.entitySolid(ROCK), light, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
 	}
 
-	/**
-	 * Solid rock tinted by {@code argb} (the colour of the ground it was torn from). Decision 130: the boulder, the rock
-	 * chips and the Stone Fists' gauntlet are real rough rocks now ({@link com.avatarbending.client.render.organic.Organic#rock},
-	 * lumpy and faceted), no longer boxes; the slabs are rough blocks ({@link #block}).
-	 */
+	/** Solid rock tinted by {@code argb} (the colour of the ground it was torn from). */
 	public static void rock(SubmitNodeCollector collector, WindModel model, EntityRenderState state, PoseStack pose, int light, int argb) {
-		float radius = model == boulder ? 0.5f : model == chunk ? 0.26f : model == gauntlet ? 0.19f : -1f;
-		if (radius > 0f) {
-			rough(collector, pose, radius, model == boulder ? 3 : model == chunk ? 11 : 7, model == gauntlet, light, argb);
-			return;
-		}
 		collector.submitModel(model, state, pose, RenderTypes.entitySolid(ROCK), light, OverlayTexture.NO_OVERLAY, argb, null,
 				EntityRenderState.NO_OUTLINE);
-	}
-
-	/** A rough rock of {@code radius} under the pose (decision 130); a gauntlet is stretched down the arm round the fist. */
-	public static void rough(SubmitNodeCollector collector, PoseStack pose, float radius, int seed, boolean gauntlet, int light, int argb) {
-		pose.pushPose();
-		if (gauntlet) {
-			pose.translate(0f, 0.06f, 0f);
-			pose.scale(1f, 1.55f, 1f);
-		}
-		float rough = gauntlet ? 0.16f : 0.24f;
-		collector.submitCustomGeometry(pose, RenderTypes.entitySolid(com.avatarbending.client.render.organic.Organic.BOULDER), (p, b) ->
-				com.avatarbending.client.render.organic.Organic.rock(p, b, radius, seed, rough, radius * 0.16f, Math.max(0.5f, radius * 2f), argb, light));
-		pose.popPose();
-	}
-
-	/**
-	 * A rough block of earth one block across under the pose (decision 130), each {@code seed} its own shape: the Earth
-	 * Wave's heaved blocks and the Titan Wall's quarried ones, which were plain boxes.
-	 */
-	public static void block(SubmitNodeCollector collector, PoseStack pose, int seed, int light, int argb) {
-		collector.submitCustomGeometry(pose, RenderTypes.entitySolid(com.avatarbending.client.render.organic.Organic.BOULDER), (p, b) ->
-				com.avatarbending.client.render.organic.Organic.block(p, b, seed, 0.1f, 1f, argb, light));
 	}
 
 	/** Translucent drifting dust. */

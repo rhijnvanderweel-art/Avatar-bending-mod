@@ -29,7 +29,7 @@ public final class EarthVisualsRenderer {
 	private static final int DUST_RING = 2;
 	private static final double GRAVITY = 0.04;
 
-	private record Transient(int kind, Vec3 pos, Vec3 vel, float size, float life, long start, int seed, int material) {
+	private record Transient(int kind, Vec3 pos, Vec3 vel, float size, float life, long start, int seed) {
 	}
 
 	private static final List<Transient> TRANSIENTS = new ArrayList<>();
@@ -39,34 +39,22 @@ public final class EarthVisualsRenderer {
 
 	/** A rock chunk thrown from {@code pos} with velocity {@code vel} (blocks per tick), falling under gravity. */
 	public static void chunk(Vec3 pos, Vec3 vel, float size, float life, int seed) {
-		add(new Transient(CHUNK, pos, vel, size, life, now(), seed, groundUnder(pos)));
+		add(new Transient(CHUNK, pos, vel, size, life, now(), seed));
 	}
 
 	/** A ring of swirling dust on the ground where a Sky Crash boulder will land. */
 	public static void target(Vec3 pos, float radius, float life) {
-		add(new Transient(TARGET, pos, Vec3.ZERO, radius, life, now(), 0, 0));
+		add(new Transient(TARGET, pos, Vec3.ZERO, radius, life, now(), 0));
 	}
 
 	/** A ring of dust that spreads over the ground (impacts). */
 	public static void dustRing(Vec3 pos, float radius, float life) {
-		add(new Transient(DUST_RING, pos, Vec3.ZERO, radius, life, now(), 0, 0));
+		add(new Transient(DUST_RING, pos, Vec3.ZERO, radius, life, now(), 0));
 	}
 
 	private static void add(Transient t) {
 		if (TRANSIENTS.size() > 96) TRANSIENTS.remove(0);
 		TRANSIENTS.add(t);
-	}
-
-	/** The block state id of the first solid ground under {@code pos} (within four blocks), or 0. */
-	private static int groundUnder(Vec3 pos) {
-		ClientLevel level = Minecraft.getInstance().level;
-		if (level == null) return 0;
-		BlockPos.MutableBlockPos m = BlockPos.containing(pos).mutable();
-		for (int i = 0; i < 5; i++, m.move(0, -1, 0)) {
-			var st = level.getBlockState(m);
-			if (st.isSolid() && !st.isAir()) return net.minecraft.world.level.block.Block.getId(st);
-		}
-		return 0;
 	}
 
 	private static long now() {
@@ -106,12 +94,8 @@ public final class EarthVisualsRenderer {
 					pose.translate(rel.x, rel.y, rel.z);
 					WindModels.rotate(pose, Axis.YP.rotationDegrees((float) (t.seed * 47 + age * 13)));
 					WindModels.rotate(pose, Axis.XP.rotationDegrees((float) (t.seed * 19 + age * 17)));
-					// decision 131: a clod of the very ground it flew out of (a real block's textures), not a smooth rock
-					float side = size * 0.42f;
-					BlockCubes.Material m = (t.seed & 3) == 0 ? EarthMaterial.top(t.material, BlockPos.containing(p))
-							: EarthMaterial.body(t.material, BlockPos.containing(p));
-					BlockCubes.submit(c, pose, List.of(new BlockCubes.Cube(-side / 2, -side / 2, -side / 2, side, side, side, m, BlockCubes.ALL)),
-							lightAt(level, p));
+					pose.scale(size, size, size);
+					EarthModels.rock(c, EarthModels.chunk(), state((float) age), pose, lightAt(level, p));
 					pose.popPose();
 				}
 				case TARGET -> {

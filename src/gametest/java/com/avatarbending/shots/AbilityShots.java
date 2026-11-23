@@ -186,6 +186,36 @@ public class AbilityShots implements FabricClientGameTest {
 			server.runCommand("bending debug moon auto");
 			context.waitTicks(30);
 
+			// decision 133: fire shot over ice (the owner found it looked very wrong there)
+			server.runOnServer(srv -> {
+				ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
+				ElementService.assign(p, Element.FIRE);
+				ElementService.max(p);
+			});
+			server.runCommand("time set 6000");
+			server.runCommand("execute as @a at @s run fill ~-8 ~-1 ~-30 ~8 ~-1 ~-2 minecraft:ice");
+			server.runCommand("execute as @a at @s run fill ~-8 ~-1 ~2 ~8 ~-1 ~30 minecraft:ice");
+			for (String id : List.of("fire.flame_stream", "fire.fireball")) {
+				for (float yaw : new float[] {0f, 180f}) {
+					context.setScreen(() -> null);
+					context.runOnClient(mc -> {
+						mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+						if (mc.player != null) {
+							mc.player.setXRot(12f);
+							mc.player.xRotO = 12f;
+							mc.player.setYRot(yaw);
+							mc.player.yRotO = yaw;
+						}
+					});
+					context.waitTicks(3);
+					server.runCommand("execute as @a run bending debug animtest " + id);
+					context.waitTicks(14);
+					shot(context, String.format("a94-ice-%s-%d", id.replace('.', '_'), (int) yaw));
+					server.runCommand("execute as @a run bending debug animtest stop");
+					context.waitTicks(25);
+				}
+			}
+
 			// a beam clash (decision 128's rebuilt look) between two dummy firebenders sixteen blocks apart, seen from the side
 			// (the third-person camera of a player in the clash would hide it behind the player)
 			server.runCommand("gamemode creative @a");

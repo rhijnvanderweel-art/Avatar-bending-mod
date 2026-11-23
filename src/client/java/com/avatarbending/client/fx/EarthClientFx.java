@@ -323,20 +323,8 @@ public final class EarthClientFx {
 		return (RANDOM.nextDouble() * 2 - 1) * r;
 	}
 
-	/**
-	 * Decision 129: dust is soft grainy puffs in the ground's own colour, and flying debris throws chips of rock with it
-	 * ({@link MatterFx}), as fire and air were redrawn in round 20.
-	 */
+	/** Decision 133: the earth's particles as they were at first (the game's own dust and block particles). */
 	private static void spawn(ClientLevel level, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz) {
-		if (type == ModParticles.DUST) {
-			BlockState under = level.getBlockState(BlockPos.containing(x, y - 0.6, z));
-			int colour = under.isAir() ? 0x9A8A70 : MatterFx.colour(level, under, x, y - 0.6, z);
-			MatterFx.dust(level, x, y, z, vx, vy, vz, colour, 0.3f + RANDOM.nextFloat() * 0.15f);
-			return;
-		}
 		AirClientFx.spawn(level, type, x, y, z, vx, vy, vz);
-		if (type instanceof BlockParticleOption b && RANDOM.nextInt(3) == 0) {
-			MatterFx.rock(level, x, y, z, vx * 1.2, vy + 0.08, vz * 1.2, MatterFx.colour(level, b.getState(), x, y, z));
-		}
 	}
 }
