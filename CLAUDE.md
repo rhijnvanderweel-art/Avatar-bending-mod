@@ -54,7 +54,7 @@ and `lite/excludes.txt` + `src/lite/resources` (both from `tools/gen_lite.py`: *
 the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and gate their entry points. CI builds and
 smoke-tests both jars; a `[release]` holds both. The first two-jar release (commit `4cd43e3`, CI run #429): https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
 
-**Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner.
+**Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner. Its jars (commit `4b44aac`, CI run #434 passed): the draft release "Avatar Bending test build 4b44aac", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth

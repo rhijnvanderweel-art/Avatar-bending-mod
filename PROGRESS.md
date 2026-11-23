@@ -1713,6 +1713,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Not played by the owner yet**: the earth's restored looks and the fire over ice are implemented, not visually verified by the owner.
 - The sprites' new render type blends overlapping sprites a little differently from before (an average rather than layered), so dense fire may look slightly softer.
 - The Fire Bow's glow strips are still sent both ways round under the new type, so they are a touch stronger than before.
+- **The jars:** the draft release "Avatar Bending test build 4b44aac" (CI run #434: both jars built and smoke-tested), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880: `avatarbending-0.1.0.jar` (full) and `avatarbending-lite-0.1.0.jar` (lite).
 
 **Deviations**
 
