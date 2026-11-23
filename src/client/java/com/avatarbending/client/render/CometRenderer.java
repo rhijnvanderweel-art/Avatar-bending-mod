@@ -120,7 +120,7 @@ public class CometRenderer extends EntityRenderer<CometEntity, CometRenderer.Sta
 			WindModels.rotate(pose, Axis.ZP.rotationDegrees((t * (6f + k) + k * 50f) % 360f));
 			float w = s * (1.05f + k * 0.06f);
 			pose.scale(w, w, s * 1.1f);
-			collector.submitCustomGeometry(pose, RenderTypes.eyes(GLOW_TEX), (p, buffer) -> glow.submit(p, buffer, 0f, 0f, -t * 0.03f, 0xFFFFFF, a,
+			collector.submitCustomGeometry(pose, SoftGlow.over(GLOW_TEX), (p, buffer) -> glow.submit(p, buffer, 0f, 0f, -t * 0.03f, 0xFFFFFF, a,
 					WindModels.FULL_BRIGHT));
 			pose.popPose();
 		}
@@ -132,7 +132,7 @@ public class CometRenderer extends EntityRenderer<CometEntity, CometRenderer.Sta
 		collector.submitCustomGeometry(pose, RenderTypes.entityCutoutCull(ROCK_TEX), (p, buffer) -> rock.submit(p, buffer, 0f, 0f, 0f, 0xFFFFFF, 1f,
 				WindModels.FULL_BRIGHT));
 		float flicker = 0.85f + 0.15f * (float) Math.sin(t * 0.9f);
-		collector.submitCustomGeometry(pose, RenderTypes.eyes(GLOW_TEX), (p, buffer) -> glow.submit(p, buffer, 0f, 0f, -t * 0.02f, 0xFFFFFF, flicker,
+		collector.submitCustomGeometry(pose, SoftGlow.over(GLOW_TEX), (p, buffer) -> glow.submit(p, buffer, 0f, 0f, -t * 0.02f, 0xFFFFFF, flicker,
 				WindModels.FULL_BRIGHT));
 		pose.popPose();
 		pose.popPose();

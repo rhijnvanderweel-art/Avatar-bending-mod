@@ -206,16 +206,16 @@ public final class DaggerVisuals {
 		pose.scale(wide, wide, Math.max(0.01f, len));
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex),
 				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, 0xFFFFFF, 0.92f, WindModels.FULL_BRIGHT, false));
-		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex),
+		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex),
 				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, glow, glowAlpha, WindModels.FULL_BRIGHT, true));
 		pose.popPose();
 		// soft light along the blade, like the glow round it in the picture; brightest at the fist
 		int halo = FireModels.scale(s.blue ? 0x3F7CFF : 0xFF7A20, (0.2f + 0.16f * b.flare) * s.grow);
 		float r = 0.17f + 0.07f * b.flare;
-		collector.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
-			SoftGlow.blob(p, buffer, 0f, 0.04f * len, len * 0.16f, r, halo);
-			SoftGlow.blob(p, buffer, 0f, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
-			SoftGlow.blob(p, buffer, 0f, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
+		collector.order(3).submitCustomGeometry(pose, SoftGlow.overType(), (p, buffer) -> {
+			SoftGlow.blobOver(p, buffer, 0f, 0.04f * len, len * 0.16f, r, halo);
+			SoftGlow.blobOver(p, buffer, 0f, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
+			SoftGlow.blobOver(p, buffer, 0f, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
 
 		});
 		pose.popPose();

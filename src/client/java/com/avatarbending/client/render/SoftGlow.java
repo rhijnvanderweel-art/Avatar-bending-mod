@@ -29,6 +29,22 @@ public final class SoftGlow {
 		return RenderTypes.eyes(SOFT);
 	}
 
+	/** {@link #type()} for fire and air: blended together with see-through blocks ({@link #over(Identifier)}). */
+	public static RenderType overType() {
+		return over(SOFT);
+	}
+
+	/**
+	 * The render type of fire and air sprites and glows (decision 133). {@code eyes} is drawn before see-through blocks
+	 * (ice, water, stained glass) and writes no depth, so those blocks were then painted over it: fire shot over ice
+	 * vanished wherever ice lay behind it and showed only against the grass beside. The translucent entity type is
+	 * blended in the same pass as those blocks, so the fire shows in front of the ice. It blends by alpha just like
+	 * {@code eyes}, and draws at full light.
+	 */
+	public static RenderType over(Identifier texture) {
+		return RenderTypes.entityTranslucentEmissive(texture);
+	}
+
 	/**
 	 * The colour a blob is drawn with: the render type blends by alpha (it does not add, decision 127), so a dim colour
 	 * would lay a dark haze over the picture. The brightness becomes the alpha instead, over the colour at full strength:
@@ -47,12 +63,28 @@ public final class SoftGlow {
 		ellipsoid(p, buffer, x, y, z, r, r, r, rgb);
 	}
 
+	/** {@link #blob} for {@link #overType()}, which culls nothing: each square goes once (twice would double it). */
+	public static void blobOver(PoseStack.Pose p, VertexConsumer buffer, float x, float y, float z, float r, int rgb) {
+		ellipsoid(p, buffer, x, y, z, r, r, r, rgb, 1);
+	}
+
+	/** {@link #ellipsoid} for {@link #overType()}: each square goes once. */
+	public static void ellipsoidOver(PoseStack.Pose p, VertexConsumer buffer, float x, float y, float z, float rx, float ry, float rz, int rgb) {
+		ellipsoid(p, buffer, x, y, z, rx, ry, rz, rgb, 1);
+	}
+
 	/** A blob stretched to the half sizes {@code rx}, {@code ry}, {@code rz} along the pose's axes. */
 	public static void ellipsoid(PoseStack.Pose p, VertexConsumer buffer, float x, float y, float z, float rx, float ry, float rz, int rgb) {
+		ellipsoid(p, buffer, x, y, z, rx, ry, rz, rgb, 2);
+	}
+
+	/** The squares of a blob, each sent {@code windings} times (both ways round for {@link #type()}, which culls). */
+	private static void ellipsoid(PoseStack.Pose p, VertexConsumer buffer, float x, float y, float z, float rx, float ry, float rz, int rgb,
+			int windings) {
 		int color = haze(rgb);
 		if (color == 0) return;
 		for (int plane = 0; plane < 3; plane++) {
-			for (int pass = 0; pass < 2; pass++) {
+			for (int pass = 0; pass < windings; pass++) {
 				for (int k = 0; k < 4; k++) {
 					int i = pass == 0 ? k : 3 - k;
 					float a = CORNER[i][0], b = CORNER[i][1];

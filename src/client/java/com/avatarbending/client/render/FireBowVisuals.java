@@ -179,7 +179,7 @@ public final class FireBowVisuals {
 		pose.scale(w, Math.max(0.02f, g), w);
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex),
 				(p, buffer) -> bow.submitLoop(p, buffer, frame, 0f, -scroll, 0xFFFFFF, 0.9f, WindModels.FULL_BRIGHT, false));
-		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex),
+		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex),
 				(p, buffer) -> bow.submitLoop(p, buffer, frame, 0f, -scroll, glow, 1f, WindModels.FULL_BRIGHT, true));
 		pose.popPose();
 		if (g < 0.92f) return;
@@ -203,7 +203,7 @@ public final class FireBowVisuals {
 		}
 		Vector3f top = new Vector3f(0f, TIP_Y, TIP_Z), bottom = new Vector3f(0f, -TIP_Y, TIP_Z);
 		int core = s.blue ? 0xC8E4FF : 0xFFE6B0;
-		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex), (p, buffer) -> {
+		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex), (p, buffer) -> {
 			strand(p, buffer, top, nock, 0.014f, core);
 			strand(p, buffer, nock, bottom, 0.014f, core);
 		});
@@ -236,14 +236,14 @@ public final class FireBowVisuals {
 		pose.scale(0.7f + 0.3f * length, 0.7f + 0.3f * length, length);
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex),
 				(p, buffer) -> arrow.submitLoop(p, buffer, frame, 0f, scroll, 0xFFFFFF, 0.9f * alpha, WindModels.FULL_BRIGHT, false));
-		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex),
+		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex),
 				(p, buffer) -> arrow.submitLoop(p, buffer, frame, 0f, scroll, glow, 1f, WindModels.FULL_BRIGHT, true));
 		pose.popPose();
 		if (charge > 0f) {
 			// the charge gathers as a hot glow at the head, brightest at full draw
 			int rgb = FireModels.scale(s.blue ? 0x4C8CFF : 0xFF8A2A, (0.25f + 0.55f * charge) * (charge >= 1f ? 0.85f + 0.15f * Mth.sin(s.age * 1.7f) : 1f));
 			float size = 0.12f + 0.22f * charge;
-			collector.order(3).submitCustomGeometry(pose, RenderTypes.eyes(SOFT), (p, buffer) -> {
+			collector.order(3).submitCustomGeometry(pose, SoftGlow.over(SOFT), (p, buffer) -> {
 				cross(p, buffer, new Vector3f(0f, 0f, ARROW_LENGTH * 0.88f), size, rgb);
 				cross(p, buffer, new Vector3f(0f, 0f, ARROW_LENGTH * 0.4f), size * 0.7f, FireModels.scale(rgb, 0.5f));
 			});
@@ -339,7 +339,7 @@ public final class FireBowVisuals {
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex), (p, buffer) -> {
 			ribbon(p, buffer, from.add(lift.scale(0.5)), end.add(lift), flameW, 0.5f, 1f, (float) length * 0.6f, scroll, flameRgb, (int) (200 * fade));
 		});
-		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex), (p, buffer) -> {
+		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex), (p, buffer) -> {
 			if (coreW > 0.005f) ribbon(p, buffer, from, end, coreW, 0.05f, 0.45f, (float) length * 0.4f, scroll * 1.6f, FireModels.scale(coreRgb, fade), 255);
 			ribbon(p, buffer, from.add(lift.scale(0.5)), end.add(lift), flameW * 1.15f, 0.5f, 1f, (float) length * 0.5f, scroll,
 					FireModels.scale(flameRgb, 0.75f * fade), 255);
@@ -347,7 +347,7 @@ public final class FireBowVisuals {
 			for (int w = 0; w < 2; w++) helix(p, buffer, from, end, lift, 0.12f + 0.06f * k, t * 0.35f + w * (float) Math.PI, flameW * 0.45f,
 					FireModels.scale(flameRgb, 0.6f * fade));
 		});
-		collector.order(3).submitCustomGeometry(pose, RenderTypes.eyes(SOFT), (p, buffer) -> {
+		collector.order(3).submitCustomGeometry(pose, SoftGlow.over(SOFT), (p, buffer) -> {
 			ribbon(p, buffer, from, end, glowW, 0.0f, 1.0f, 1f, 0f, FireModels.scale(glowRgb, 0.35f * fade), 255, true);
 			// a flash at the bow, and one where it stopped
 			float flash = Mth.clamp(1f - t / 6f, 0f, 1f);

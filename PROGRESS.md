@@ -1691,3 +1691,29 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - **"Everything related"** was read as: the entrances (they only lead into the spirit wilds), both potions, Koh and his secret, the library, the fog with its insanity, the wild spirits and their achievements. The Spirit World of Tui and La and everything else stay.
 - **One codebase with a switch** instead of a separate copy with the code deleted, so the two versions never drift apart.
+
+## Requests round 25 (the earth's first looks back, fire over ice)
+
+**Done** (decision 133)
+
+- **Earth looks as it did at first** (before round 21's redraw): the thrown boulders, the Stone Fists gauntlets, the rock chips, the Titan Wall and the earth layers are drawn as in round 20 again, with the game's own dust and block crumbs as particles. **Kept**: round 23's Earth Wave and Earth Lift.
+- **Fire over ice**: fire (and air) shot over ice was hidden wherever ice lay behind it, so only the bits against the grass beside showed. The sprites and glows of fire and air now blend together with ice, water and stained glass and show in front of them.
+
+**Animations**
+
+- None new.
+
+**Sounds**
+
+- None new.
+
+**Not done / known issues**
+
+- **Not played by the owner yet**: the earth's restored looks and the fire over ice are implemented, not visually verified by the owner.
+- The sprites' new render type blends overlapping sprites a little differently from before (an average rather than layered), so dense fire may look slightly softer.
+- The Fire Bow's glow strips are still sent both ways round under the new type, so they are a touch stronger than before.
+
+**Deviations**
+
+- **"At first"** was read as round 20's earth, the last version before the earth was redrawn with soft sprites in round 21.
+- The Koizilla's and the Avatar's glows keep their old render type: they are not fire.

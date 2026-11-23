@@ -133,16 +133,16 @@ public class PhoenixRenderer extends EntityRenderer<PhoenixEntity, PhoenixRender
 		int glow = FireModels.scale(state.blue ? 0x8CB4FF : 0xFFB070, heat * state.grow);
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex), (p, buffer) -> mesh.submitLoops(p, buffer,
 				0, BEAT_FRAMES, beat, BEAT_FRAMES, STOOP_FRAMES, tremble, stoop, 0f, -scroll, 0xFFFFFF, 0.95f, WindModels.FULL_BRIGHT, false));
-		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(tex), (p, buffer) -> mesh.submitLoops(p, buffer,
+		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex), (p, buffer) -> mesh.submitLoops(p, buffer,
 				0, BEAT_FRAMES, beat, BEAT_FRAMES, STOOP_FRAMES, tremble, stoop, 0f, -scroll, glow, 1f, WindModels.FULL_BRIGHT, true));
 		// soft light: the body's heart, the spread of the wings, the train behind
 		int halo = FireModels.scale(state.blue ? 0x3F7CFF : 0xFF7A20, 0.3f * state.grow * heat);
 		float span = 1.25f - 0.55f * stoop;
-		collector.order(3).submitCustomGeometry(pose, SoftGlow.type(), (p, buffer) -> {
-			SoftGlow.blob(p, buffer, 0f, 0.02f, 0.1f, 0.5f, halo);
-			SoftGlow.ellipsoid(p, buffer, 0f, 0.06f, 0f, span, 0.42f, 0.55f, FireModels.scale(halo, 0.7f));
-			SoftGlow.ellipsoid(p, buffer, 0f, -0.05f, -1.05f, 0.5f, 0.3f, 0.95f, FireModels.scale(halo, 0.55f));
-			SoftGlow.blob(p, buffer, 0f, 0.25f - 0.2f * stoop, 0.62f, 0.2f, FireModels.scale(halo, 0.9f));
+		collector.order(3).submitCustomGeometry(pose, SoftGlow.overType(), (p, buffer) -> {
+			SoftGlow.blobOver(p, buffer, 0f, 0.02f, 0.1f, 0.5f, halo);
+			SoftGlow.ellipsoidOver(p, buffer, 0f, 0.06f, 0f, span, 0.42f, 0.55f, FireModels.scale(halo, 0.7f));
+			SoftGlow.ellipsoidOver(p, buffer, 0f, -0.05f, -1.05f, 0.5f, 0.3f, 0.95f, FireModels.scale(halo, 0.55f));
+			SoftGlow.blobOver(p, buffer, 0f, 0.25f - 0.2f * stoop, 0.62f, 0.2f, FireModels.scale(halo, 0.9f));
 		});
 		pose.popPose();
 		super.submit(state, pose, collector, camera);

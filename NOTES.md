@@ -1491,6 +1491,18 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   in the lite jar and runs `liteLeavesOut` instead. CI's build job builds and smoke-tests the lite jar after the full one
   (`rm -rf build/resources/main` first, a fresh `run/world`), and a `[release]` attaches both jars.
 
+### 4.35 Round 25: the earth's first looks back, fire over ice (decision 133)
+
+- **Earth**: `EarthModels`, `EarthVisualsRenderer`, `BoulderRenderer`, `EarthLayers` and `TitanWallRenderer` are round
+  20's again (commit `3a11a69`); `EarthClientFx.spawn` sends the game's own particles (`AirClientFx.spawn`). Round
+  23's `EarthWaveRenderer` and `LiftedEarthRenderer` stay; `EarthMaterial` serves them. `VoxelRock` and `MatterFx`'s
+  earth sprites are no longer used for earth (MatterFx still draws water).
+- **Fire over see-through blocks**: `eyes` is drawn before translucent terrain and writes no depth, so ice and water
+  behind a flame painted over it. Fire and air go through `SoftGlow.over(texture)` (the translucent entity type,
+  blended in the same pass as those blocks) in `Vfx`, `DaggerVisuals`, `PhoenixRenderer`, `FireBowVisuals` and
+  `CometRenderer`; `SoftGlow.overType()` for the soft blobs with `blobOver` / `ellipsoidOver`, which send each square
+  once (the type culls nothing). `SoftGlow.type()` (eyes) stays for the Koizilla's and the Avatar's glows.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -3853,7 +3865,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **BenderVisualsRenderer**: 3D effects drawn around benders from their public visual flags, in world space so they also show in first person: the Air Scooter ball the bender rides, the Wind Sphere shell, and the rings of the Vortex Beam (fire and lightning: `FireVisualsRenderer`). Also short-lived shockwave rings (Air Stomp, Wind Sphere pop) started by server bursts.
 - **BlessingLayer**: The benders' blessing necklace on an NPC (decision 115), drawn only when it has been made visible with `/bending blessing`: a golden chain hanging down the chest with a pendant of the four elements, a flat picture just in front of the body that moves with it.
 - **BlockCubes**: Real Minecraft blocks drawn as loose cubes (decision 120): each face wears the sprite and tint of that face of a block state's own model, so a piece made of these looks like the very block it was torn from: the debris the tsunami carries (decision 121). Faces are drawn with the block atlas in an entity render type (cut out, back faces culled), lit by the light at the effect.
-- **BoulderRenderer**: A boulder of the ground it was raised from (decision 131: round 22's smooth faceted rock looked wrong to the owner): a rough lump of small real blocks of that ground, turf on top of earth where it came out of a lawn, stone where it came out of stone, every boulder its own shape; it turns slowly while it floats, clods of it circling, and tumbles while it flies or falls. Lit by the world.
+- **BoulderRenderer**: A lumpy boulder: turns slowly while it floats, tumbles while it flies or falls. Lit by the world.
 - **ClashRenderer**: Beam clashes on the client (decisions 115, 125). Everyone near a clash sees both beams running from their benders' hands to the clash point, drawn live from the meter the server sends, and the two benders themselves get a side view of the whole clash (CameraMixin), the meter across the top of the screen, and every press of the jump key is sent to the server.
 - **CombatArms**: First-person arms for the close-combat toggles (Stone Fists, Fire Daggers) and the Fire Bow (decision 122: the left fist on the grip of a full-size bow pointing where it shoots, the right fist on the string, coming back to the jaw as it is drawn). Vanilla only draws the main hand and swings it sideways; here both empty hands are up in a guard in front of the camera, and every strike of the combo has its own first-...
 - **CometRenderer**: Comet Fall's meteor (decisions 109, 115): the rock modelled in Blender (`models/mesh/comet.abm`, dark basalt with molten cracks), tumbling, its cracks and a ragged mantle of flame glowing on top (`comet_glow.abm`, drawn emissive), and a tail of the same flame stretched out behind it, fading. No rings any more: the fire shell made of the shared wind ball read as rings around the rock.
@@ -3862,7 +3874,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **DustCloudRenderer**: The dust cloud seen from outside (and as haze from inside): big, slowly churning blobs of dust filling the cylinder. When the bender pulls it apart, the blobs fly outwards and thin out.
 - **EarthLayers**: Earth on the body, for every viewer, from the bender's public visual flags: Stone Armor (a full suit of hewn rock over the body, modelled in Blender per body part and climbing up from the feet as it forms, darker and cracked as it wears down; decision 118) and Stone Fists (stone gauntlets on both hands). Works for any humanoid model (players and NPC benders).
 - **EarthMaterial**: The real blocks earthbending is drawn with (decision 131: the owner found the rough organic rocks of round 22 weird and wrong; earth now looks like the ground it came from): the block on top (grass stays grass, sand stays sand) and the block under it (turf has earth under it, everything else is itself all the way through), as `BlockCubes` materials.
-- **EarthModels**: Earth shapes with original textures: the boulder, the Stone Fists' gauntlet and rock chunks (decision 130: rough faceted rocks from `com.avatarbending.client.render.organic.Organic#rock`; their old box models stay as the reference sizes), the rough blocks of the Earth Wave and the Titan Wall (`#block`), the stone armour (a humanoid armour mesh) and the dust volume. Rock is drawn solid and lit by the world; dust is...
+- **EarthModels**: Earth shapes, built from boxes in the Minecraft style with original textures: an irregular boulder, a stone gauntlet (Stone Fists), small rock chunks (debris, the earth wave), the stone armour (a humanoid armour mesh) and the dust volume. Rock is drawn solid and lit by the world; dust is translucent.
 - **EarthVisualsRenderer**: Earth drawn in world space: the rolling wave of rock under an Earth Wave rider, and short-lived shapes started by server bursts: rock chunks that fly and fall (shattered boulders, armour and gauntlets falling off), the dust ring marking where a Sky Crash boulder will land, and expanding rings of dust on impact.
 - **EarthWaveRenderer**: The Earth Wave: a big wave of the ground itself, about four blocks wide, that its rider stands on (decision 131: the owner found round 22's pile of lumpy rocks buggy and wrong). It is drawn with the real blocks of the ground it rolls over, half a block each, standing on the world's own grid: in front of the rider they rise up out of the ground into a crest that drops off steeply, under the rider they make a platea...
 - **EarthenMoonRenderer**: Earthen Moon (decisions 109, 113): a moon of real blocks. Its shape was modelled in Blender and turned into blocks (`tools/blender/build_earthen_moon.py`, `models/voxel/earthen_moon.abv`): a lumpy sphere with boulders and torn slabs jutting out and craters punched in, one block per cell at full size.

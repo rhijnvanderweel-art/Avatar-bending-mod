@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 455 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (132 so far).
+`PLAN.md` §18 has the numbered design decisions (133 so far).
 
 ## The project
 
@@ -54,7 +54,9 @@ and `lite/excludes.txt` + `src/lite/resources` (both from `tools/gen_lite.py`: *
 the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and gate their entry points. CI builds and
 smoke-tests both jars; a `[release]` holds both. The first two-jar release (commit `4cd43e3`, CI run #429): https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
 
-**Current state**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
+**Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner.
+
+**Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
 Wave a mound of half-block cells on the world's grid, the Stone Fists gauntlets stone blocks: `EarthMaterial`,
 `VoxelRock`); **Earth Lift** in Sky Crash's place (`EarthLift`, `LiftedEarth`: hold on earth, a circle up to radius 5,
@@ -193,7 +195,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **133**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **134**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -313,6 +315,9 @@ Write code against the real API, not from memory: 26.x changed many signatures.
     full light and shade the colour yourself) and add glow on top with `energySwirl(tex, u, v)` (additive, emissive,
     writes depth, alpha cut at 0.1: only on a surface that is already drawn). `eyes` alpha-blends, it does not add:
     pass colours through `SoftGlow.haze`. Depth is reversed (greater-or-equal passes).
+  - `eyes` is drawn before translucent terrain (ice, water, stained glass) and writes no depth: those blocks paint over
+    it wherever they lie behind it (decision 133: fire over ice vanished). Fire and air use `entityTranslucentEmissive`
+    (`SoftGlow.over`), blended in the same pass; it culls nothing, so send each quad once.
   - Entity renderers: `createRenderState`, `extractRenderState`, `submit(state, PoseStack, SubmitNodeCollector,
     CameraRenderState)`.
   - Block entity renderers: `extractRenderState(T, S, float, Vec3, CrumblingOverlay)`, and draw with

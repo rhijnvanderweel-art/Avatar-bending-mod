@@ -1288,3 +1288,21 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 **Animation review**
 
 - [ ] Nothing new to review; spot-check a few moves of each element in the lite jar (they are the same as in the full jar).
+
+## Requests round 25 (the earth's first looks back, fire over ice)
+
+- [ ] **Boulder Throw, Stone Fists, rock chips**: they look as in the mod's first versions (round 20), with the game's own dust and crumbs.
+- [ ] **Titan Wall** (Avatar, earth 1-3): the wall looks as in round 20.
+- [ ] **Earth Wave**: still round 23's wave of blocks of its ground with a torn surface.
+- [ ] **Earth Lift**: still tears out the real blocks and carries them.
+- [ ] **Fire over ice**: on a frozen lake, shoot Fireball, Flame Stream and Fire Daggers across the ice in daylight and at night: the fire shows whole in front of the ice, not only where grass is behind it. Same over water and through stained glass.
+- [ ] **Air over water**: Air Blast over water shows whole.
+
+**2 players**
+
+- [ ] The second player watches the first shoot fire over ice and throw boulders: both see the same.
+
+**Animation review**
+
+- [ ] Boulder Throw, Stone Fists and Titan Wall look right with their animations (the old looks on the current moves).
+- [ ] Fire moves over ice and over grass look the same apart from the ground.

@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -27,11 +26,12 @@ import com.avatarbending.config.BendingConfig;
  * flame can be a looping flipbook that leans the way it flies, a spark a streak along its path, a ring a flat disc that
  * faces any way, and every kind of sprite is drawn in one batch.
  *
- * <p>Everything here is drawn with the {@code eyes} render type, the one the mod already draws its soft light with: it
- * blends by alpha, writes no depth (so soft sprites never cut holes in each other) and sorts its quads far to near.
+ * <p>Everything here is drawn with the translucent entity render type ({@link SoftGlow#over}, decision 133; it was
+ * {@code eyes} until then, which see-through blocks such as ice and water painted over): it blends by alpha together
+ * with those blocks and writes no depth (so soft sprites never cut holes in each other).
  * Light (glows, sparks, flares) goes in with its brightness as alpha ({@link SoftGlow#haze}), so it can only brighten;
- * smoke and scorch marks go in with dark colours and darken. That type culls back faces, so every quad is sent with
- * both windings. Layers are ordered: scorch and smoke first, then wind and flames, then light on top.
+ * smoke and scorch marks go in with dark colours and darken. That type culls nothing, so every quad is sent once.
+ * Layers are ordered: scorch and smoke first, then wind and flames, then light on top.
  *
  * <p>Sprites are spawned by the client effects (the server only sends what happened, see {@code FxPlayer}), live a
  * few ticks, move on their own (drag, lift), and are interpolated between ticks. Their number is capped by
@@ -390,7 +390,7 @@ public final class Vfx {
 			if (b == null || b.quads == 0) continue;
 			float[] pos = Arrays.copyOf(b.pos, b.quads * 20);
 			int[] col = Arrays.copyOf(b.col, b.quads);
-			collector.order(kind.order).submitCustomGeometry(pose, RenderTypes.eyes(kind.texture), (p, buffer) -> emit(p, buffer, pos, col));
+			collector.order(kind.order).submitCustomGeometry(pose, SoftGlow.over(kind.texture), (p, buffer) -> emit(p, buffer, pos, col));
 		}
 	}
 
@@ -425,17 +425,18 @@ public final class Vfx {
 		return r << 16 | g << 8 | bl;
 	}
 
-	/** Sends gathered quads: corners are x, y, z, u, v four times; each quad both ways round (the type culls). */
+	/**
+	 * Sends gathered quads: corners are x, y, z, u, v four times. Each quad goes once: the render type culls nothing
+	 * (decision 133; under {@code eyes}, which culled, every quad went both ways round), and twice would double it.
+	 */
 	static void emit(PoseStack.Pose p, VertexConsumer buffer, float[] pos, int[] col) {
 		for (int qd = 0; qd < col.length; qd++) {
 			int base = qd * 20;
 			int c = col[qd];
-			for (int pass = 0; pass < 2; pass++) {
-				for (int k = 0; k < 4; k++) {
-					int i = base + (pass == 0 ? k : 3 - k) * 5;
-					buffer.addVertex(p, pos[i], pos[i + 1], pos[i + 2]).setColor(c).setUv(pos[i + 3], pos[i + 4]).setOverlay(OverlayTexture.NO_OVERLAY)
-							.setLight(WindModels.FULL_BRIGHT).setNormal(p, 0f, 1f, 0f);
-				}
+			for (int k = 0; k < 4; k++) {
+				int i = base + k * 5;
+				buffer.addVertex(p, pos[i], pos[i + 1], pos[i + 2]).setColor(c).setUv(pos[i + 3], pos[i + 4]).setOverlay(OverlayTexture.NO_OVERLAY)
+						.setLight(WindModels.FULL_BRIGHT).setNormal(p, 0f, 1f, 0f);
 			}
 		}
 	}
@@ -686,13 +687,13 @@ public final class Vfx {
 			return batch.quads == 0;
 		}
 
-		/** Submits what was gathered with {@code eyes(texture)} in layer {@code order}. */
+		/** Submits what was gathered with {@code SoftGlow.over(texture)} in layer {@code order} (decision 133). */
 		public void submit(SubmitNodeCollector collector, PoseStack pose, Identifier texture, int order) {
 			if (batch.quads == 0) return;
 			float[] pos = Arrays.copyOf(batch.pos, batch.quads * 20);
 			int[] col = Arrays.copyOf(batch.col, batch.quads);
 			batch.quads = 0;
-			collector.order(order).submitCustomGeometry(pose, RenderTypes.eyes(texture), (p, buffer) -> emit(p, buffer, pos, col));
+			collector.order(order).submitCustomGeometry(pose, SoftGlow.over(texture), (p, buffer) -> emit(p, buffer, pos, col));
 		}
 	}
 
