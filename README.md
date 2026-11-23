@@ -128,7 +128,7 @@ Fire bending sets targets alight only briefly (far shorter than lava or a fire b
 | Earth Lift | Hold on earth: the ground shakes in a circle that grows to 5 blocks across; let go and that piece tears out and hangs in front of you, following your look. Look at a tree instead and the whole tree comes. Right click again to drop it: it falls on whoever is under it and its blocks land where it falls |
 | Earth Wave | Toggle: ride a wave of earth (it rolls up and down single steps) |
 
-Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined. Thrown boulders, rock chips and the stone fists are rough faceted rocks, each boulder its own shape, and the Earth Wave and the Titan Wall heave up rough blocks of earth.
+Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined. Boulders, rock chips, the stone fists and the Titan Wall look as they did in the mod's first versions, with the game's own dust and block crumbs; the Earth Wave heaves up blocks of its ground and Earth Lift carries the real blocks it tore out.
 
 ### Sub-bending
 
