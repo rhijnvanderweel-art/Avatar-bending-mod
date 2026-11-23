@@ -1,11 +1,4 @@
-res data/minecraft/worldgen/configured_feature/amethyst_geode.json
-res data/minecraft/worldgen/placed_feature/amethyst_geode.json
-res data/minecraft/worldgen/configured_feature/moss_patch.json
-res data/minecraft/worldgen/configured_feature/glow_lichen.json
-res data/minecraft/worldgen/configured_feature/spore_blossom.json
-res data/minecraft/worldgen/configured_feature/ice_spike.json
-res data/minecraft/worldgen/configured_feature/disk_sand.json
-res data/minecraft/worldgen/configured_feature/patch_sugar_cane.json
-res data/minecraft/worldgen/configured_feature/forest_rock.json
-res data/minecraft/worldgen/configured_feature/iceberg_packed.json
-javapg net.minecraft.world.level.Level (explode)
+fgrep (AFTER_TRANSLUCENT|BEFORE_TRANSLUCENT|AFTER_ENTITIES|class .*RenderEvents|interface .*RenderEvents)
+javapg net.minecraft.client.renderer.SubmitNodeCollector (order|submitCustomGeometry)
+javapg net.minecraft.client.renderer.rendertype.RenderTypes (eyes|translucent|Translucent|particle|lightning|weather)
+javapg net.minecraft.client.renderer.LevelRenderer (ranslucent|article|ntities|Feature|feature)
