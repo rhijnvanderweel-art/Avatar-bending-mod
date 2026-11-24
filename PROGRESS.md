@@ -1739,6 +1739,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - **Not played by the owner yet.**
 - The hitbox and the first-person camera stay upright: only the drawn body lies down.
+- Seen only in the screenshot run (CI run #437): from the front the flyer lies along the flight, face ahead, fist out, the fire behind; a hovering NPC stays upright.
+- **The jars:** the draft release "Avatar Bending test build 36a8410" (CI run #436: both jars built and smoke-tested), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5c48fd014b3f4dfa9fc7.
 
 **Deviations**
 

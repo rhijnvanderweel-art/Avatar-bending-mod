@@ -56,7 +56,7 @@ smoke-tests both jars; a `[release]` holds both. The first two-jar release (comm
 
 **Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner. Its jars (commit `4b44aac`, CI run #434 passed): the draft release "Avatar Bending test build 4b44aac", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880
 
-**Round 26** (decision 134, NOTES.md §4.36): Fire Jet flown lying along the look like a flying hero (`FireJetPose`, the root bone turned in code), steer 0.5. Not yet seen by the owner.
+**Round 26** (decision 134, NOTES.md §4.36): Fire Jet flown lying along the look like a flying hero (`FireJetPose`, the root bone turned in code), steer 0.5. Not yet seen by the owner. Its jars (commit `36a8410`, CI run #436): the draft release "Avatar Bending test build 36a8410", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5c48fd014b3f4dfa9fc7
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
