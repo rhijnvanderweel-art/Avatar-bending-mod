@@ -58,20 +58,22 @@ public final class FireJetClient {
 		}
 	}
 
-	/** Fire out of both feet, pointing back along the flight and down (straight down while hovering). */
+	/**
+	 * Fire out of both feet: pointing back along the flight and down (straight down while hovering) while upright, and
+	 * straight back out of the soles behind once the flyer lies along the flight (decision 134, {@link FireJetPose}).
+	 */
 	private static void jets(LivingEntity p, boolean blue) {
 		Vec3 motion = new Vec3(p.getX() - p.xo, p.getY() - p.yo, p.getZ() - p.zo);
 		double speed = motion.length();
-		Vec3 back = speed > 0.05 ? motion.scale(-1 / speed) : new Vec3(0, -1, 0);
-		// the jets lean down as well as back: they hold the bender up
-		back = back.add(0, -0.6, 0).normalize();
+		double[] feet = FireJetPose.feet(p, motion);
+		Vec3 back = new Vec3(feet[3], feet[4], feet[5]);
 		double yaw = Math.toRadians(p.yBodyRot);
 		double sx = Math.cos(yaw) * 0.16, sz = Math.sin(yaw) * 0.16;
 		// round 20's in-game pictures: the first jets were wisps a hand long; these roar a block or two out of each foot
 		float strength = (float) Mth.clamp(0.75 + speed * 0.7, 0.75, 2.0);
 		int hot = blue ? 0xE8F4FF : 0xFFF2C0, mid = blue ? 0x3F8CF0 : 0xFF7A1A, cool = blue ? 0x1A3FA0 : 0xA0200A;
 		for (int side = -1; side <= 1; side += 2) {
-			double fx = p.getX() + sx * side, fy = p.getY() + 0.05, fz = p.getZ() + sz * side;
+			double fx = feet[0] + sx * side, fy = feet[1], fz = feet[2] + sz * side;
 			for (int k = 0; k < 5; k++) {
 				double jitter = 0.08;
 				Vec3 vel = back.scale(0.42 * strength + RANDOM.nextDouble() * 0.15).add(motion.scale(0.6))

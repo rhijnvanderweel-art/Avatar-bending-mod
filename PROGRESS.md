@@ -1719,3 +1719,27 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - **"At first"** was read as round 20's earth, the last version before the earth was redrawn with soft sprites in round 21.
 - The Koizilla's and the Avatar's glows keep their old render type: they are not fire.
+
+## Requests round 26 (Fire Jet like a flying hero)
+
+**Done** (decision 134)
+
+- **Fire Jet flown like a flying hero**: in flight you lie along where you look, one fist out in front, the other arm along your side, legs together behind with the fire roaring out of your soles; head first when you dive, upright when you climb straight up or hover. Every player sees it on every flyer, NPC firebenders too.
+- **Straighter flight**: the flight follows your eyes more closely (steer 0.5, was 0.3), so it goes where you look and is easier to aim.
+
+**Animations**
+
+- The flying pose (code, `FireJetPose`, over `fire/fire_jet_loop`): implemented, not visually verified by the owner.
+
+**Sounds**
+
+- None new.
+
+**Not done / known issues**
+
+- **Not played by the owner yet.**
+- The hitbox and the first-person camera stay upright: only the drawn body lies down.
+
+**Deviations**
+
+- None.

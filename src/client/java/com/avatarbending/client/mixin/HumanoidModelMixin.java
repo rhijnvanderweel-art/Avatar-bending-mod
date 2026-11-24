@@ -29,6 +29,8 @@ public abstract class HumanoidModelMixin {
 	private void avatarbending$applyPose(HumanoidRenderState state, CallbackInfo ci) {
 		PoseLayer.Pose pose = state.getData(PoseLayer.POSE);
 		if (pose != null) PoseLayer.apply((HumanoidModel<?>) (Object) this, pose);
+		// Fire Jet: the whole body lies along the flight (decision 134)
+		com.avatarbending.client.fire.FireJetPose.apply((HumanoidModel<?>) (Object) this, state);
 		// Air Scooter: the rider stands on top of the ball (and bounces with it); the model is reset every frame
 		PublicBenderState pub = state.getData(DaggerLayer.PUBLIC);
 		if (pub != null && pub.visual(ScooterRide.VISUAL) != 0) {

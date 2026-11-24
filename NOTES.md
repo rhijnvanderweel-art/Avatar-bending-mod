@@ -1503,6 +1503,14 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   `CometRenderer`; `SoftGlow.overType()` for the soft blobs with `blobOver` / `ellipsoidOver`, which send each square
   once (the type culls nothing). `SoftGlow.type()` (eyes) stays for the Koizilla's and the Avatar's glows.
 
+### 4.36 Round 26: Fire Jet like a flying hero (decision 134)
+
+- `client/fire/FireJetPose`: `weight(entity)` (0 unless the `fire.fire_jet` visual is on; from `poseStartSpeed` to
+  `poseFullSpeed` blocks a tick) is stored on the render state by `LivingEntityRendererMixin`; `apply` runs in
+  `HumanoidModelMixin` after `PoseLayer.apply` and turns the model's root by 90 degrees plus the look's pitch and by the
+  head's yaw, moving the root's pivot (the neck) so the waist stays put; head, body, arms and legs are set over the
+  animation. `feet` gives the soles and the jets' direction for `FireJetClient.jets`. `steer` went from 0.3 to 0.5.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -3156,7 +3164,7 @@ One line per ability: its numbers (`fullMoon`/`noon`/`staff` sub-sections are va
 
 - `fireball`: cooldown=30; staminaCost=7.0; speed=1.7; radius=0.45; damage=5.0; igniteSeconds=4.0; knockback=0.35; knockbackUp=0.1; range=36.0
 - `flame_stream`: cooldown=200; staminaCost=6.0; staminaPerTick=0.3; maxTicks=100; range=7.5; coneRadius=1.5; damage=1.6; hitInterval=5; igniteSeconds=3.0; push=0.06
-- `fire_jet`: cooldown=60; staminaCost=10.0; staminaPerTick=0.4; startSpeed=0.45; acceleration=0.022; maxSpeed=1.8; steer=0.3; maxTicks=240; liftoff=0.55; crashMinSpeed=0.85; craterRadiusMin=1.5; craterRadiusMax=3.5; craterDepth=0.6; hardnessLimit=3.0; damageMin=5.0; damageMax=13.0; blastRadiusScale=1.8; igniteSeconds=3.0; knockback=1.2; fallGuardTicks=100
+- `fire_jet`: cooldown=60; staminaCost=10.0; staminaPerTick=0.4; startSpeed=0.45; acceleration=0.022; maxSpeed=1.8; steer=0.5; maxTicks=240; liftoff=0.55; crashMinSpeed=0.85; craterRadiusMin=1.5; craterRadiusMax=3.5; craterDepth=0.6; hardnessLimit=3.0; damageMin=5.0; damageMax=13.0; blastRadiusScale=1.8; igniteSeconds=3.0; knockback=1.2; fallGuardTicks=100; poseStartSpeed=0.12; poseFullSpeed=0.5
 - `flame_guard`: cooldown=60; staminaCost=10.0; guardTicks=14; blockStaminaRefund=4.0
 - `fire_bow`: cooldown=30; staminaCost=10.0; staminaPerSecond=0.0; shotStaminaCost=9.0; formTicks=16; minChargeTicks=8; maxChargeTicks=40; reloadTicks=80; nockTicks=8; minRange=26.0; maxRange=60.0; minDamage=5.0; maxDamage=13.0; beamRadius=0.45; igniteSeconds=6.0; knockback=0.25; lingerTicks=18; maxTicks=2400
 - `fire_slam`: cooldown=160; staminaCost=26.0; reach=3.0; radius=3.6; damage=9.0; igniteSeconds=5.0; knockback=1.3; knockbackUp=0.6; destroyBlocks=true; fireChance=0.35
@@ -3771,6 +3779,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending.client.fire` (client)
 
 - **FireJetClient**: The client side of Fire Jet (decision 128). The flyer's own client pushes them where they look every tick while the jet is on (its public visual), faster the longer they fly up to the cap, so the flight is as smooth as walking; the server only keeps track and finds the crashes.
+- **FireJetPose**: Fire Jet's flying pose (decision 134): the flyer lies along where they look, like a hero flying through the sky, one fist forward, the other arm along the side, the legs together behind, the head raised to look ahead; diving, they go head first, climbing they stand up into it. The whole model turns round its waist, so the body stays in its box.
 
 ### `com.avatarbending.client.fog` (client)
 

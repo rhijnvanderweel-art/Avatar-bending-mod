@@ -136,6 +136,9 @@
  "abilities.fire.fire_daggers.knockback": [
   0.45
  ],
+ "abilities.fire.fire_jet.steer": [
+  0.3
+ ],
  "abilities.fire.inferno_blast.noon.coneRadius": [
   10.0
  ],

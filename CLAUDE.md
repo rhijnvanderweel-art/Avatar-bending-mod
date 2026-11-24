@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 455 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (133 so far).
+`PLAN.md` §18 has the numbered design decisions (134 so far).
 
 ## The project
 
@@ -55,6 +55,8 @@ the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and 
 smoke-tests both jars; a `[release]` holds both. The first two-jar release (commit `4cd43e3`, CI run #429): https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
 
 **Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner. Its jars (commit `4b44aac`, CI run #434 passed): the draft release "Avatar Bending test build 4b44aac", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880
+
+**Round 26** (decision 134, NOTES.md §4.36): Fire Jet flown lying along the look like a flying hero (`FireJetPose`, the root bone turned in code), steer 0.5. Not yet seen by the owner.
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
@@ -195,7 +197,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **134**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **135**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

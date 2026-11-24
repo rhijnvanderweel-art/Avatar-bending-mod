@@ -104,7 +104,7 @@ Waterbenders pull water out of the air almost anywhere, through walls. Only in d
 | Ember Skin (passive) | Fire and lava cannot burn you (other firebenders' attacks still hurt, without setting you alight) |
 | Fireball | Slot 1, tap |
 | Flame Stream | Slot 1, hold: a stream of fire |
-| Fire Jet | Hold: fire roars out of your feet and you fly where you look, faster the longer you fly (up to a cap). Crash into something at speed for a crater and a blast of fire, bigger the faster you were. No fall damage from the flight. |
+| Fire Jet | Hold: fire roars out of your feet and you fly where you look, faster the longer you fly (up to a cap). In flight you lie along where you look like a flying hero, one fist forward, the fire out of your soles behind you. Crash into something at speed for a crater and a blast of fire, bigger the faster you were. No fall damage from the flight. |
 | Flame Guard | Tap at the right moment: a brief shield of fire that blocks any attack (not Lightning Strike) and turns its damage back on the attacker |
 | Fire Bow | Toggle: pull a bow of living fire out of a flame. Hold right click to draw (the longer, the stronger and farther), let go to loose a thin straight beam of fire that goes through every creature in its way and sets them alight, but stops at blocks and never lights them; it hangs in the air a moment. A new arrow forms in your hand in about four seconds. Sneak + right click puts the bow away. Blue-fire benders draw a blue bow. In first person you hold the bow in both hands, as big as others see it, pointing where you shoot |
 | Fire Slam | Tap: gather a fireball and slam it down; it explodes where it hits the ground or someone |

@@ -1376,14 +1376,14 @@
         "push": 0.06
       },
       "fire_jet": {
-        "_comment": "Fire 3 (hold, decision 128; it replaced Crescent Kick): fire roars out of your feet and you fly where you look while the button is held, at startSpeed blocks a tick at first, acceleration faster every tick, never over maxSpeed (steer: how quickly the flight turns after your eyes), for at most maxTicks; liftoff throws you up off the ground at the start. Flying into a block or someone at crashMinSpeed or more is a crash: a crater craterRadiusMin to craterRadiusMax wide (and craterDepth of that deep; blocks up to hardnessLimit) and damageMin to damageMax to everyone within blastRadiusScale of it, set alight for igniteSeconds and thrown with knockback, all by how fast you were going. You never take fall damage from a flight (fallGuardTicks after it ends).",
+        "_comment": "Fire 3 (hold, decision 128; it replaced Crescent Kick): fire roars out of your feet and you fly where you look while the button is held, at startSpeed blocks a tick at first, acceleration faster every tick, never over maxSpeed (steer: how quickly the flight turns after your eyes), for at most maxTicks; liftoff throws you up off the ground at the start. Flying into a block or someone at crashMinSpeed or more is a crash: a crater craterRadiusMin to craterRadiusMax wide (and craterDepth of that deep; blocks up to hardnessLimit) and damageMin to damageMax to everyone within blastRadiusScale of it, set alight for igniteSeconds and thrown with knockback, all by how fast you were going. You never take fall damage from a flight (fallGuardTicks after it ends). Decision 134: in flight you lie along where you look like a flying hero, one fist forward (from poseStartSpeed blocks a tick, fully from poseFullSpeed; upright while hovering), and the flight follows your eyes more closely (steer 0.5, was 0.3).",
         "cooldown": 60,
         "staminaCost": 10.0,
         "staminaPerTick": 0.4,
         "startSpeed": 0.45,
         "acceleration": 0.022,
         "maxSpeed": 1.8,
-        "steer": 0.3,
+        "steer": 0.5,
         "maxTicks": 240,
         "liftoff": 0.55,
         "crashMinSpeed": 0.85,
@@ -1396,7 +1396,9 @@
         "blastRadiusScale": 1.8,
         "igniteSeconds": 3.0,
         "knockback": 1.2,
-        "fallGuardTicks": 100
+        "fallGuardTicks": 100,
+        "poseStartSpeed": 0.12,
+        "poseFullSpeed": 0.5
       },
       "flame_guard": {
         "_comment": "Fire 4: tap at the right moment. For a short window every attack (bending or not, except Lightning Strike) is blocked completely and its damage goes back to the attacker.",

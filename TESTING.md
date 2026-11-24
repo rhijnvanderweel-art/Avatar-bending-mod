@@ -1306,3 +1306,18 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 
 - [ ] Boulder Throw, Stone Fists and Titan Wall look right with their animations (the old looks on the current moves).
 - [ ] Fire moves over ice and over grass look the same apart from the ground.
+
+## Requests round 26 (Fire Jet like a flying hero)
+
+- [ ] **Flying pose**: hold Fire Jet in third person and fly level: you lie along the flight, right fist forward, left arm at your side, legs behind, the fire out of your soles behind you.
+- [ ] **Diving and climbing**: look down while flying: you dive head first; look up: you turn upright into the climb.
+- [ ] **Hover and take-off**: right after take-off and when slow you stand upright and stretch out as you speed up; no snapping.
+- [ ] **Steering**: the flight goes where you look and turns quickly; crashes still make their crater.
+
+**2 players**
+
+- [ ] The second player watches the first fly: same pose and jets from the soles; an NPC firebender on Fire Jet flies the same way.
+
+**Animation review**
+
+- [ ] The head looks ahead (not at the ground) while lying, the arms and legs don't jitter, the blend from upright to lying is smooth.
