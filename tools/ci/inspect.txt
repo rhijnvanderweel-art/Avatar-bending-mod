@@ -1,4 +1,3 @@
-fgrep (AFTER_TRANSLUCENT|BEFORE_TRANSLUCENT|AFTER_ENTITIES|class .*RenderEvents|interface .*RenderEvents)
-javapg net.minecraft.client.renderer.SubmitNodeCollector (order|submitCustomGeometry)
-javapg net.minecraft.client.renderer.rendertype.RenderTypes (eyes|translucent|Translucent|particle|lightning|weather)
-javapg net.minecraft.client.renderer.LevelRenderer (ranslucent|article|ntities|Feature|feature)
+javapg net.minecraft.client.renderer.entity.state.LivingEntityRenderState (xRot|yRot|ageInTicks)
+javapg net.minecraft.client.model.HumanoidModel (root|head|body)
+javapg net.minecraft.client.model.geom.ModelPart (xRot|x;|translateAndRotate)
