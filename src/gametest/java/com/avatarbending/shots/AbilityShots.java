@@ -262,8 +262,9 @@ public class AbilityShots implements FabricClientGameTest {
 			context.runOnClient(mc -> {
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 				if (mc.player != null) {
-					mc.player.setXRot(-12f);
-					mc.player.xRotO = -12f;
+					// decision 134: up over the ice test's tree, which hid the flyer
+					mc.player.setXRot(-40f);
+					mc.player.xRotO = -40f;
 					mc.player.setYRot(0f);
 					mc.player.yRotO = 0f;
 				}
@@ -273,7 +274,7 @@ public class AbilityShots implements FabricClientGameTest {
 				ServerLevel level = p.level();
 				BenderNpc npc = Npcs.TYPES.get(NpcVariant.FIRE).create(level, EntitySpawnReason.COMMAND);
 				if (npc == null) return;
-				npc.snapTo(p.getX(), p.getY() + 4, p.getZ() + 8, 90f, 0f);
+				npc.snapTo(p.getX() + 6, p.getY() + 11, p.getZ() + 9, 90f, 0f);
 				npc.setYHeadRot(90f);
 				npc.setYBodyRot(90f);
 				npc.setNoAi(true);
@@ -312,6 +313,10 @@ public class AbilityShots implements FabricClientGameTest {
 			context.setScreen(() -> null);
 			context.waitTicks(26);
 			shot(context, "a92-fire_jet_flight-30");
+			// decision 134: the flying pose seen from the front (it lies along the flight)
+			context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+			context.waitTicks(4);
+			shot(context, "a92-fire_jet_flight-front-34");
 			server.runOnServer(srv -> AvatarBending.LOGGER.info("Shots: Fire Jet flight after 30 ticks at {} (server)",
 					srv.getPlayerList().getPlayers().get(0).position()));
 			context.runOnClient(mc -> AvatarBending.LOGGER.info("Shots: Fire Jet flight after 30 ticks at {} (client)",
