@@ -50,10 +50,8 @@ public class TrialsShots implements FabricClientGameTest {
 			server.runCommand("gamemode creative @a");
 			server.runCommand("element @a water");
 			context.waitTicks(10);
-			context.runOnClient(mc -> {
-				mc.setScreen(null);
-				mc.options.setCameraType(CameraType.FIRST_PERSON);
-			});
+			context.setScreen(() -> null);
+			context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
 			int[] n = {0};
 			step("hall", () -> hall(context, server, n));
 			step("water", () -> water(context, server, n));
@@ -86,7 +84,7 @@ public class TrialsShots implements FabricClientGameTest {
 		server.runOnServer(s -> Trials.choose(player(s), "yes"));
 		context.waitTicks(60);
 		shot(context, n, "orb-accepted");
-		context.runOnClient(mc -> mc.setScreen(null));
+		context.setScreen(() -> null);
 		// the orb up close, then the open gates of air (north) and earth (west), and the whole hall from a high corner
 		view(server, "hall", new Vec3(14.5, 1.6, 17.2), new Vec3(14.5, 2.9, 14.5));
 		context.waitTicks(20);
@@ -124,7 +122,7 @@ public class TrialsShots implements FabricClientGameTest {
 		context.waitTicks(70);
 		shot(context, n, "water-orb-menu");
 		server.runOnServer(s -> Trials.choose(player(s), "stay"));
-		context.runOnClient(mc -> mc.setScreen(null));
+		context.setScreen(() -> null);
 		// the far end, seen from above the water (standing in it after a jump that far would stir it up): the veil over
 		// the way out, then through it (the trial passed: back to the hall)
 		view(server, "water", new Vec3(6.5, 4.5, 36.5), new Vec3(6.5, 3, 46));
@@ -213,7 +211,7 @@ public class TrialsShots implements FabricClientGameTest {
 			if (orb != null) Trials.talkToOrb(p, orb);
 			Trials.choose(p, "exit");
 		});
-		context.runOnClient(mc -> mc.setScreen(null));
+		context.setScreen(() -> null);
 		context.waitTicks(20);
 	}
 
@@ -240,7 +238,7 @@ public class TrialsShots implements FabricClientGameTest {
 	// ================================================================== air
 
 	private static void air(ClientGameTestContext context, TestServerContext server, int[] n) {
-		context.runOnClient(mc -> mc.setScreen(null));
+		context.setScreen(() -> null);
 		gate(server, "air");
 		// the course is looked for out in the overworld; the player waits in the hall meanwhile
 		boolean ready = false;
@@ -274,7 +272,7 @@ public class TrialsShots implements FabricClientGameTest {
 
 	/** Into a gate of the hall (the trial starts on the server's next tick), then time for its room to be drawn. */
 	private static boolean throughGate(ClientGameTestContext context, TestServerContext server, String trial) {
-		context.runOnClient(mc -> mc.setScreen(null));
+		context.setScreen(() -> null);
 		gate(server, trial);
 		context.waitTicks(60);
 		String room = server.computeOnServer(s -> Trials.state(player(s)).room);
