@@ -855,6 +855,13 @@ ACHIEVEMENTS = [
     ("walls_of_titans", "Walls of Titans", "Raise a Titan Wall in the Avatar State."),
     ("the_state_mastered", "The Avatar State, Mastered", "Use all ten of the Avatar State's own moves."),
     ("every_achievement", "Avatar of Everything", "Earn every other achievement in the Bending tab."),
+    # decision 135: the Avatar trials
+    ("the_trials_begin", "The Trials Begin", "Drink the Potion of Trials and meet the orb."),
+    ("on_the_wind", "On the Wind", "Pass the trial of air."),
+    ("still_waters", "Still Waters", "Pass the trial of water."),
+    ("the_long_climb", "The Long Climb", "Pass the trial of earth."),
+    ("through_the_fire", "Through the Fire", "Pass the trial of fire."),
+    ("the_avatar_reborn", "The Avatar Reborn", "Pass all four trials and become the Avatar."),
 ]
 for aid, title, desc in ACHIEVEMENTS:
     L[f"advancements.avatarbending.{aid}.title"] = title
@@ -1056,3 +1063,88 @@ for key, text in [
         ("option.goodbye", "Goodbye."),
 ]:
     L["talk.avatarbending.koh." + key] = text
+
+# decision 135: the Avatar trials
+L["item.avatarbending.potion_of_trials"] = "Potion of Trials"
+L["block.avatarbending.trial_veil"] = "Trial Veil"
+L["block.avatarbending.trial_water"] = "Still Water of the Trials"
+L["block.avatarbending.trial_tile"] = "Trial Tile"
+L["entity.avatarbending.trial_orb"] = "Shining Orb"
+L["entity.avatarbending.trial_ring"] = "Trial Ring"
+for trial, name in (("air", "The trial of air"), ("water", "The trial of water"), ("earth", "The trial of earth"), ("fire", "The trial of fire")):
+    L["trial.avatarbending." + trial] = name
+L["message.avatarbending.fail.trials"] = "Your bending sleeps here: the trials are passed without it."
+L["toast.avatarbending.avatar_trials.title"] = "You are the Avatar!"
+L["toast.avatarbending.avatar_trials.body"] = "All four trials passed"
+for key, text in [
+        ("intro_1", "Oh! Oh, hello! Don't panic, don't panic. Your things are perfectly safe, I promise. I'm only looking after them."),
+        ("intro_2", "You'll get every last one of them back when you return to your own world. Yes, even the pointy ones. I counted them twice."),
+        ("intro_3", "Now then! This is the trial of the Avatar. Air, water, earth and fire: one gate each, one trial each."),
+        ("intro_4", "Pass all four and you will be the Avatar, and every element will answer you... starting again from the very first "
+                    "step, of course. Every Avatar does."),
+        ("intro_5", "So! Will you take the trial? No pressure. Well. A little pressure. Ancient, cosmic, destiny-shaped pressure."),
+        ("snubbed", "Hey! You walked off in the middle of my speech. Rude! ...I forgive you. Where was I? Ah, yes."),
+        ("accepted_1", "Wonderful! I knew you would. Well, I hoped. Well, I knew!"),
+        ("accepted_2", "The gates are open. Walk through any one of the four, in any order you like. I'll be waiting on the other "
+                       "side. I'm quick like that."),
+        ("hall_none", "Back to see me? No trial passed yet, but the gates are still open for you."),
+        ("hall_some", "%s of the four trials passed! The gates you have finished are sealed with light. Shall we carry on?"),
+        ("menu_air", "Need a breather? I like watching you fly, you know. Do you want to leave this trial and pick another, or give "
+                     "up the trials altogether?"),
+        ("menu_water", "The water is patient. Are you? You can leave this trial and pick another, or give up the trials "
+                       "altogether."),
+        ("menu_earth", "Resting on the way up? You can leave this trial and pick another, or give up the trials altogether."),
+        ("menu_fire", "Too hot? You can leave this trial and pick another, or give up the trials altogether."),
+        ("option.yes", "I will take the trial."),
+        ("option.no", "No, take me back."),
+        ("option.go", "Let's begin!"),
+        ("option.stay", "I'll keep going."),
+        ("option.quit", "I want to quit the trials."),
+        ("option.exit", "Take me back to the hall: I'll try another trial."),
+        ("option.goodbye", "Goodbye."),
+]:
+    L["talk.avatarbending.trial_orb." + key] = text
+for key, text in [
+        ("missing", "The potion fizzles and goes still: the way to the trials cannot be found."),
+        ("already_in", "You are already in the trials."),
+        ("no_element", "Choose your element before you take the Avatar's trial."),
+        ("already_avatar", "You are already the Avatar."),
+        ("not_now", "You cannot drink this right now."),
+        ("not_your_orb", "This orb is waiting for someone else."),
+        ("exited", "The orb whisks you back to the hall. Choose another gate."),
+        ("declined", "You are back in your world, with all your things. The potion is gone, and the dragon egg has returned to the "
+                     "End."),
+        ("quit", "You have left the trials. Your things are yours again; the potion is gone, and the dragon egg has returned to the "
+                 "End."),
+        ("passed", "%s: passed! (%s of %s)"),
+        ("avatar", "You have passed the trials. You are the Avatar now, and every element answers you; the gifts of %s stay "
+                   "yours. Your bending begins again from the very first step."),
+        ("orb_cheer.air", "The orb twirls: \"You flew like a true airbender!\""),
+        ("orb_cheer.water", "The orb ripples: \"So calm! The water hardly noticed you.\""),
+        ("orb_cheer.earth", "The orb bounces: \"All the way up! Solid as a rock!\""),
+        ("orb_cheer.fire", "The orb flickers: \"Not even singed! Well. Hardly.\""),
+        ("explain.air.1", "Orb: \"Air! Fly through every ring in order. The bright gold one is next.\""),
+        ("explain.air.2", "Orb: \"Miss a ring, touch anything or fly off, and it's back to the platform.\""),
+        ("explain.air.3", "Orb: \"The wings and rockets are only borrowed. Off you go!\""),
+        ("explain.water.1", "Orb: \"Water! Cross the pool to the far gate.\""),
+        ("explain.water.2", "Orb: \"Move too fast and the water will ripple up and carry you back.\""),
+        ("explain.water.3", "Orb: \"Slowly... carefully... like a turtle-duck. Sneaking helps!\""),
+        ("explain.earth.1", "Orb: \"Earth! Climb the stones round and round, all the way to the top.\""),
+        ("explain.earth.2", "Orb: \"Falling won't hurt you here. Your pride, maybe.\""),
+        ("explain.earth.3", "Orb: \"Steady feet, steady heart. Up you go!\""),
+        ("explain.fire.1", "Orb: \"Fire! Step onto the squares. All of them but one will flicker red.\""),
+        ("explain.fire.2", "Orb: \"Reach the safe square before fire roars up from the rest.\""),
+        ("explain.fire.3", "Orb: \"Eight rounds in a row, and don't get burned!\""),
+        ("air.searching", "The orb looks for a patch of open sky..."),
+        ("air.no_sky", "The orb could not find open sky for the trial of air. Try the gate again in a moment."),
+        ("air.ring", "Ring %s of %s!"),
+        ("air.touched", "You touched something! Back to the platform."),
+        ("air.away", "You flew off the course! Back to the platform."),
+        ("air.missed", "You missed a ring! Back to the platform."),
+        ("water.stir", "Ripples: %s"),
+        ("water.rippled", "The water ripples up and carries you back. Slower!"),
+        ("earth.fell", "A fall of %s blocks. The orb: \"Up you get! Again!\""),
+        ("fire.round", "Round %s of %s survived!"),
+        ("fire.caught", "Caught by the fire after %s rounds! Back to the start."),
+]:
+    L["message.avatarbending.trials." + key] = text

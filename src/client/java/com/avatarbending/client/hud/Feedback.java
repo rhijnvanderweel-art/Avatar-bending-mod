@@ -58,11 +58,13 @@ public final class Feedback {
 	private static void notice(String id) {
 		Element icon = switch (id) {
 			case "full_moon" -> Element.WATER;
+			case "avatar_trials" -> Element.AVATAR;
 			default -> Element.FIRE;
 		};
 		int accent = switch (id) {
 			case "full_moon" -> 0xBFD8FF;
 			case "high_noon" -> 0xFFC23A;
+			case "avatar_trials" -> 0xFFF4DC;
 			default -> 0x3F8CF0;
 		};
 		ClientSounds.ui("status." + id);

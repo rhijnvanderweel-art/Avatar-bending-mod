@@ -1,0 +1,18 @@
+{
+  "type": "avatarbending:trials",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "avatarbending:trials",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

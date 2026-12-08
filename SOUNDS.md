@@ -42,6 +42,7 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:status.burnout_start` | Burn-out effect starts (heard by nearby players) | 0.9 | 1 ± 0.05 | synth `status/burnout_start` | implemented, not heard |
 | `avatarbending:status.burnout_fizz` | Fizz layer of the burn-out start | 0.6 | 1 ± 0.05 | vanilla `random/fizz` | implemented, not heard |
 | `avatarbending:status.burnout_end` | Burn-out effect ends (heard by nearby players) | 0.7 | 1 ± 0.05 | synth `status/burnout_end` | implemented, not heard |
+| `avatarbending:status.avatar_trials` | The Avatar trials are passed and you are the Avatar (toast, only you hear it) | 0.8 | 1 ± 0.05 | vanilla `ui/toast/challenge_complete` | implemented, not heard |
 
 ## Combat
 
@@ -495,6 +496,26 @@ and the subtitle strings). One line per sound event and per cue.
 | `avatarbending:spirit.marsh` | The Lantern Marsh now and then (biome ambience addition) | 0.5 | 1 ± 0.05 | synth `spirit/marsh` | implemented, not heard |
 | `avatarbending:spirit.grove` | The Elder Grove now and then (biome ambience addition) | 0.5 | 1 ± 0.05 | synth `spirit/grove` | implemented, not heard |
 
+## Trials
+
+| Id | Trigger | Volume | Pitch | Source | Status |
+|---|---|---|---|---|---|
+| `avatarbending:trials.orb_giggle` | The trials' orb giggles (it is a little playful) | 0.8 | 1 ± 0.05 | synth `trials/orb_giggle` | implemented, not heard |
+| `avatarbending:trials.orb_chime` | The trials' orb pops in or out (layer) | 0.8 | 1 ± 0.05 | synth `trials/orb_chime` | implemented, not heard |
+| `avatarbending:trials.v_gates` | The four gates of the trials' hall open (layer) | 1 | 1 ± 0.05 | synth `trials/gates_open` | implemented, not heard |
+| `avatarbending:trials.bell` | A clear temple bell of the trials (layer, pitched in the cues) | 0.8 | 1 ± 0.05 | synth `trials/bell` | implemented, not heard |
+| `avatarbending:trials.fanfare` | A trial is passed (layer) | 0.9 | 1 ± 0.05 | synth `trials/fanfare` | implemented, not heard |
+| `avatarbending:trials.rewind` | Taken back to a trial's start (layer) | 0.8 | 1 ± 0.05 | synth `trials/rewind` | implemented, not heard |
+| `avatarbending:trials.warn` | The fire trial's squares flicker red (layer) | 0.9 | 1 ± 0.05 | synth `trials/warn` | implemented, not heard |
+| `avatarbending:trials.tick` | The fire trial's countdown ticks (layer) | 0.5 | 1 ± 0.05 | synth `trials/tick` | implemented, not heard |
+| `avatarbending:trials.ascend` | Becoming the Avatar after the trials (layer) | 1 | 1 ± 0.05 | synth `trials/ascend` | implemented, not heard |
+| `avatarbending:trials.ripple_drop` | A ripple on the water trial's water (layer) | 0.6 | 1 ± 0.05 | synth `trials/ripple` | implemented, not heard |
+| `avatarbending:trials.v_portal` | Vanilla layer: a portal's swirl | 0.5 | 1 ± 0.05 | vanilla `portal/trigger` | implemented, not heard |
+| `avatarbending:trials.v_shimmer` | Vanilla layer: amethyst shimmer | 0.8 | 1 ± 0.05 | vanilla `block/amethyst/shimmer` | implemented, not heard |
+| `avatarbending:trials.v_levelup` | Vanilla layer: level up | 0.6 | 1 ± 0.05 | vanilla `random/levelup` | implemented, not heard |
+| `avatarbending:trials.v_orb` | Vanilla layer: experience orb | 0.5 | 1 ± 0.05 | vanilla `random/orb` | implemented, not heard |
+| `avatarbending:trials.v_challenge` | Vanilla layer: challenge complete | 0.8 | 1 ± 0.05 | vanilla `ui/toast/challenge_complete` | implemented, not heard |
+
 ## Cues
 
 | Cue | Trigger | Layers (sound × volume, pitch, delay ticks) | Status |
@@ -758,3 +779,23 @@ and the subtitle strings). One line per sound event and per cue.
 | `koh.lunge` | Koh coils and lunges | `koh.v_strike` × 1, 1.25, +0; `koh.v_skitter` × 0.6, 1.3, +0 | implemented, not heard |
 | `koh.air_gather` | The bender face draws the wind in | `koh.v_gather` × 1, 1.3, +0; `air.gust` × 0.5, 0.7, +8 | implemented, not heard |
 | `koh.earth_gather` | The bender face stirs the ground | `koh.v_gather` × 1, 0.7, +0; `koh.v_creak` × 0.5, 0.6, +0 | implemented, not heard |
+| `trials.drink` | Drinking the Potion of Trials: a portal's swirl takes you, and the orb's chime | `trials.v_portal` × 0.5, 1.6, +0; `trials.orb_chime` × 0.8, 0.7, +6; `spirit.chime` × 0.6, 1, +10 | implemented, not heard |
+| `trials.refuse` | The Potion of Trials refuses to be drunk: a dull knock and a low chime | `earth.v_stone` × 0.6, 0.6, +0; `trials.orb_chime` × 0.4, 0.55, +2 | implemented, not heard |
+| `trials.arrive` | Arriving in the trials' hall, or back in the world: a breath of air and a shimmer | `air.v_whirl` × 0.5, 1.2, +0; `trials.v_shimmer` × 0.9, 1, +2; `spirit.chime` × 0.6, 1, +6 | implemented, not heard |
+| `trials.orb_appear` | The trials' orb appears | `trials.orb_chime` × 1, 1, +0; `trials.v_shimmer` × 0.6, 1.4, +1 | implemented, not heard |
+| `trials.gates_open` | The four gates of the hall open for the trials | `earth.v_deepslate` × 0.9, 0.6, +0; `trials.v_gates` × 1, 1, +0; `trials.bell` × 0.6, 0.75, +10 | implemented, not heard |
+| `trials.gate_through` | Walking through a gate into a trial | `air.v_whirl` × 0.7, 1, +0; `trials.orb_chime` × 0.7, 0.9, +2 | implemented, not heard |
+| `trials.seal` | A passed trial's gate seals with light | `trials.bell` × 1, 1, +0; `earth.v_deepslate_place` × 0.7, 0.8, +2; `trials.v_shimmer` × 0.6, 1, +6 | implemented, not heard |
+| `trials.reset` | Back to the start of a trial | `trials.rewind` × 1, 1, +0; `air.v_breeze_burst` × 0.4, 1.3, +1 | implemented, not heard |
+| `trials.trial_done` | A trial is passed | `trials.fanfare` × 1, 1, +0; `trials.v_levelup` × 0.5, 1.2, +4 | implemented, not heard |
+| `trials.avatar` | All four trials passed: the player becomes the Avatar | `trials.ascend` × 1, 1, +0; `avatar.v_beacon` × 0.9, 0.8, +4; `avatar.v_thunder` × 0.5, 1.2, +10; `trials.v_challenge` × 0.8, 1, +20 | implemented, not heard |
+| `trials.decline` | Leaving the trials (said no, or quit): the orb's chime falls | `trials.orb_chime` × 0.7, 0.7, +0; `trials.orb_chime` × 0.6, 0.55, +5 | implemented, not heard |
+| `trials.ring_pass` | Air trial: a ring flown through | `trials.bell` × 0.8, 1.5, +0; `trials.v_orb` × 0.5, 1.2, +0 | implemented, not heard |
+| `trials.ripple` | Water trial: the water ripples under someone moving too fast | `trials.ripple_drop` × 1, 1, +0; `water.v_swim` × 0.25, 1.4, +0 | implemented, not heard |
+| `trials.water_fail` | Water trial: the water ripples up and takes the player back | `water.v_heavy_splash` × 1, 0.9, +0; `water.v_splash` × 0.8, 1.1, +2; `trials.rewind` × 0.6, 1, +6 | implemented, not heard |
+| `trials.fire_warn` | Fire trial: all squares but one flicker red | `trials.warn` × 1, 1, +0; `fire.v_ignite` × 0.5, 0.7, +0 | implemented, not heard |
+| `trials.fire_tick` | Fire trial: the countdown before the fire | `trials.tick` × 0.8, 1, +0 | implemented, not heard |
+| `trials.fire_burst` | Fire trial: fire roars up from the red squares | `fire.v_blaze` × 1, 0.7, +0; `fire.v_fireball` × 0.9, 0.6, +1; `fire.v_fire` × 0.8, 0.8, +2 | implemented, not heard |
+| `trials.fire_round` | Fire trial: a round survived | `trials.bell` × 0.9, 1.2, +0; `trials.v_orb` × 0.4, 1, +2 | implemented, not heard |
+| `trials.burned` | Fire trial: caught by the fire, back to the start | `fire.v_fizz` × 1, 0.8, +0; `fire.v_blaze_hit` × 0.8, 1, +0; `trials.rewind` × 0.5, 1, +6 | implemented, not heard |
+| `trials.egg_return` | The dragon egg comes back to the top of the End's exit portal | `trials.v_portal` × 0.6, 1.5, +0; `trials.v_shimmer` × 0.8, 0.8, +4 | implemented, not heard |

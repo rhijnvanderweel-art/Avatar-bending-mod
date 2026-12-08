@@ -3979,5 +3979,147 @@
       }
     ],
     "subtitle": "subtitles.avatarbending.koh.v_gather"
+  },
+  "trials.orb_giggle": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/orb_giggle",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.orb_giggle"
+  },
+  "trials.orb_chime": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/orb_chime",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.orb_chime"
+  },
+  "trials.v_gates": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/gates_open"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.v_gates"
+  },
+  "trials.bell": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/bell",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.bell"
+  },
+  "trials.fanfare": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/fanfare",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.fanfare"
+  },
+  "trials.rewind": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/rewind",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.rewind"
+  },
+  "trials.warn": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/warn",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.warn"
+  },
+  "trials.tick": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/tick",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.tick"
+  },
+  "trials.ascend": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/ascend"
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.ascend"
+  },
+  "trials.ripple_drop": {
+    "sounds": [
+      {
+        "name": "avatarbending:trials/ripple",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.ripple_drop"
+  },
+  "trials.v_portal": {
+    "sounds": [
+      {
+        "name": "minecraft:portal/trigger",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.v_portal"
+  },
+  "trials.v_shimmer": {
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/shimmer",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.v_shimmer"
+  },
+  "trials.v_levelup": {
+    "sounds": [
+      {
+        "name": "minecraft:random/levelup",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.v_levelup"
+  },
+  "trials.v_orb": {
+    "sounds": [
+      {
+        "name": "minecraft:random/orb",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.v_orb"
+  },
+  "trials.v_challenge": {
+    "sounds": [
+      {
+        "name": "minecraft:ui/toast/challenge_complete",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.trials.v_challenge"
+  },
+  "status.avatar_trials": {
+    "sounds": [
+      {
+        "name": "minecraft:ui/toast/challenge_complete",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.avatarbending.status.avatar_trials"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "trials.v_portal",
+      "volume": 0.6,
+      "pitch": 1.5,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "trials.v_shimmer",
+      "volume": 0.8,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 4
+    }
+  ]
+}

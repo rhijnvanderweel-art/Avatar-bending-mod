@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "air.v_whirl",
+      "volume": 0.7,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "trials.orb_chime",
+      "volume": 0.7,
+      "pitch": 0.9,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    }
+  ]
+}

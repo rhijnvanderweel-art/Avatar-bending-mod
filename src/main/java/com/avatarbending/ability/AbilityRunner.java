@@ -295,6 +295,11 @@ public final class AbilityRunner {
 			else sendFail(b, s, "possessing", def);
 			return null;
 		}
+		// bending sleeps in the Avatar trials (decision 135)
+		if (com.avatarbending.trials.Trials.bendingBlocked(e)) {
+			sendFail(b, s, "trials", def);
+			return null;
+		}
 		// a Koizilla has its four moves and nothing else; nobody else has those (decision 126)
 		boolean koi = Abilities.isKoizillaMove(def);
 		if (koi != Koizilla.inForm(e) || (!koi && Koizilla.involved(e))) return null;

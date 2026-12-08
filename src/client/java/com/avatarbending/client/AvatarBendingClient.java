@@ -198,6 +198,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.LOST_SOUL, com.avatarbending.client.render.LostSoulRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WAN_SHI_TONG, com.avatarbending.client.render.WanShiTongRenderer::new);
 		EntityRendererRegistry.register(ModEntities.KOH, com.avatarbending.client.render.KohRenderer::new);
+		// the Avatar trials (decision 135): the white orb and the air trial's rings
+		EntityRendererRegistry.register(ModEntities.TRIAL_ORB, com.avatarbending.client.render.TrialOrbRenderer::new);
+		EntityRendererRegistry.register(ModEntities.TRIAL_RING, com.avatarbending.client.render.TrialRingRenderer::new);
 		for (com.avatarbending.npc.Spirit.Kind kind : com.avatarbending.npc.Spirit.Kind.values()) {
 			EntityRendererRegistry.register(ModEntities.spiritType(kind), ctx -> new com.avatarbending.client.render.SpiritRenderer(ctx, kind));
 		}
@@ -259,5 +262,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		com.avatarbending.client.fx.SanctuaryDoorFx.register();
 		com.avatarbending.client.fx.OasisClientFx.register();
 		com.avatarbending.client.fx.EntranceClientFx.register();
+		com.avatarbending.client.fx.TrialsClientFx.register();
 	}
 }

@@ -34,6 +34,7 @@ import matter_textures  # noqa: E402
 import koizilla_water_textures  # noqa: E402
 import koh_textures  # noqa: E402
 import vfx_textures  # noqa: E402
+import trials_textures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/avatarbending"
@@ -579,6 +580,69 @@ def _a51(c):
     for el, a0 in [("air", -90), ("fire", 0), ("earth", 90), ("water", 180)]:
         c.line(c.arc_points(8, 8, 6.8, a0, a0 + 90, 12), P(el, "main"), 2.0)
     c.poly([(8, 3.5), (10.5, 8), (9, 8), (9, 12.5), (7, 12.5), (7, 8), (5.5, 8)], fill=hexc("#ffd84a"))
+
+
+# decision 135: the Avatar trials
+@ach("the_trials_begin")
+def _a52(c):
+    # the Potion of Trials: a round bottle of white-gold light with the four elements' motes
+    c.rect(6.5, 1, 9.5, 3.5, hexc("#c8a070"))
+    c.rect(6.5, 3.5, 9.5, 5.5, hexc("#9fb4d8"))
+    c.ellipse(2.5, 5, 13.5, 15.5, fill=hexc("#3a4a66"))
+    c.ellipse(3.5, 6, 12.5, 14.5, fill=hexc("#ffe7a8"))
+    c.ellipse(5.5, 8, 10.5, 12.5, fill=hexc("#ffffff"))
+    for (x, y), el in zip(((5, 9), (10.5, 9.5), (8, 13), (4.5, 11.5)), ("air", "water", "earth", "fire")):
+        c.rect(x - 0.6, y - 0.6, x + 0.6, y + 0.6, P(el, "main"))
+
+
+@ach("on_the_wind")
+def _a53(c):
+    # a golden ring in the sky and a figure gliding through it on wings
+    c.line(c.arc_points(9, 7, 5.5, 0, 360, 24), hexc("#ffd978"), 1.4)
+    c.poly([(2, 12), (8, 9), (14, 12), (8, 10.5)], fill=hexc("#6a5a8a"))
+    c.ellipse(7, 8.5, 9, 10.5, fill=hexc("#e0b088"))
+    c.line([(1, 15), (5, 12.5)], hexc("#e8f4ff"), 0.8)
+
+
+@ach("still_waters")
+def _a54(c):
+    # a single drop over perfectly still water, its one faint ring
+    c.rect(0, 10, 16, 16, hexc("#2d6fae"))
+    c.rect(0, 10, 16, 11, hexc("#bfeaff"))
+    c.line(c.arc_points(8, 10.5, 4.5, 180, 360, 16), hexc("#e2f7ff"), 0.7)
+    c.poly([(8, 2), (10.2, 6.5), (8, 8.5), (5.8, 6.5)], fill=hexc("#5fc8ff"))
+    c.rect(7.2, 4.5, 8, 5.5, hexc("#ffffff"))
+
+
+@ach("the_long_climb")
+def _a55(c):
+    # stones spiralling up round a pillar, a flag of green light at the top
+    c.rect(7, 1.5, 9, 16, hexc("#4a3a2a"))
+    for k, (x, y) in enumerate(((3, 14), (11, 12), (4, 9.5), (11.5, 7), (4.5, 4.5))):
+        c.rect(x - 1.8, y - 0.9, x + 1.8, y + 0.9, hexc("#7f9174" if k % 2 else "#67795f"))
+    c.poly([(9, 1), (13, 2.2), (9, 3.4)], fill=hexc("#6fe07f"))
+
+
+@ach("through_the_fire")
+def _a56(c):
+    # a grid of squares aflame, one safe square glowing white
+    for gx in range(3):
+        for gy in range(3):
+            x0, y0 = 1 + gx * 5, 1 + gy * 5
+            safe = (gx, gy) == (1, 1)
+            c.rect(x0, y0, x0 + 4, y0 + 4, hexc("#fff4d8" if safe else "#d8281a"))
+            if not safe:
+                c.rect(x0 + 1, y0 + 1, x0 + 3, y0 + 3, hexc("#ffa42e"))
+
+
+@ach("the_avatar_reborn")
+def _a57(c):
+    # the shining orb at the centre of the four elements' gates
+    for el, (x, y) in {"air": (8, 1.8), "fire": (14.2, 8), "earth": (8, 14.2), "water": (1.8, 8)}.items():
+        c.rect(x - 1.6, y - 1.6, x + 1.6, y + 1.6, P(el, "main"))
+    c.ellipse(3.5, 3.5, 12.5, 12.5, fill=hexc("#cfd8f0"))
+    c.ellipse(4.8, 4.8, 11.2, 11.2, fill=hexc("#ffffff"))
+    c.poly([(8, 5.6), (9.2, 7.6), (6.8, 7.6)], fill=hexc("#5fc8ff"))
 
 
 def gen_achievement_icons() -> None:
@@ -1264,6 +1328,7 @@ def main() -> None:
     koizilla_water_textures.generate(TEX, register)
     koh_textures.generate(TEX, register)
     vfx_textures.generate(TEX, register)
+    trials_textures.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"

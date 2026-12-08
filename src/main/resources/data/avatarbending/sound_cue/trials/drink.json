@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "trials.v_portal",
+      "volume": 0.5,
+      "pitch": 1.6,
+      "pitch_jitter": 0.03,
+      "delay": 0
+    },
+    {
+      "sound": "trials.orb_chime",
+      "volume": 0.8,
+      "pitch": 0.7,
+      "pitch_jitter": 0.03,
+      "delay": 6
+    },
+    {
+      "sound": "spirit.chime",
+      "volume": 0.6,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 10
+    }
+  ]
+}

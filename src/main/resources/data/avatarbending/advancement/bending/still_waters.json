@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/the_trials_begin",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "still_waters"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.still_waters.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.still_waters.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "water": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "trial_passed.water"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

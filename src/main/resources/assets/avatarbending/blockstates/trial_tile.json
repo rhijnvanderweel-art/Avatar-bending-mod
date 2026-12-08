@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "phase=idle": {
+      "model": "avatarbending:block/trial_tile_idle"
+    },
+    "phase=warn": {
+      "model": "avatarbending:block/trial_tile_warn"
+    },
+    "phase=burn": {
+      "model": "avatarbending:block/trial_tile_burn"
+    }
+  }
+}

@@ -362,6 +362,48 @@
         }
       },
       {
+        "when": "the_trials_begin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_trials_begin"
+        }
+      },
+      {
+        "when": "on_the_wind",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/on_the_wind"
+        }
+      },
+      {
+        "when": "still_waters",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/still_waters"
+        }
+      },
+      {
+        "when": "the_long_climb",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_long_climb"
+        }
+      },
+      {
+        "when": "through_the_fire",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/through_the_fire"
+        }
+      },
+      {
+        "when": "the_avatar_reborn",
+        "model": {
+          "type": "minecraft:model",
+          "model": "avatarbending:item/achievement/the_avatar_reborn"
+        }
+      },
+      {
         "when": "every_achievement",
         "model": {
           "type": "minecraft:model",

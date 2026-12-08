@@ -53,6 +53,14 @@ public final class ModAttachments {
 	public static final AttachmentType<PossessionData.Disguise> DISGUISE = AttachmentRegistry.create(AvatarBending.id("disguise"),
 			builder -> builder.syncWith(Codecs.viaNbt(PossessionData.Disguise.CODEC), AttachmentSyncPredicate.all()));
 
+	/**
+	 * Decision 135: the Avatar trials: in them or not, the player's instance, room, progress, return point and the things
+	 * they carried. Saved and kept on death (dying in the trials brings you back to their hall, your things still kept).
+	 */
+	public static final AttachmentType<com.avatarbending.trials.TrialState> TRIAL_STATE = AttachmentRegistry.create(AvatarBending.id("trial_state"),
+			builder -> builder.persistent(com.avatarbending.trials.TrialState.CODEC).copyOnDeath()
+					.initializer(com.avatarbending.trials.TrialState::new));
+
 	private ModAttachments() {
 	}
 

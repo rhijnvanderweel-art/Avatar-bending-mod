@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "fire.v_fizz",
+      "volume": 1.0,
+      "pitch": 0.8,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_blaze_hit",
+      "volume": 0.8,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "trials.rewind",
+      "volume": 0.5,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 6
+    }
+  ]
+}

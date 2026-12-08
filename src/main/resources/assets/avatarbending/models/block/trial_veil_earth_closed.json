@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": {
+      "force_translucent": true,
+      "sprite": "avatarbending:block/trial_veil_earth_closed"
+    },
+    "particle": "avatarbending:block/trial_veil_earth_closed"
+  }
+}

@@ -9,7 +9,8 @@ import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 
 /**
- * Conversations with the spirits of the spirit wilds (decision 128): Wan Shi Tong and Koh. The server picks the lines
+ * Conversations with the spirits of the spirit wilds (decision 128): Wan Shi Tong and Koh, and the white orb of the
+ * Avatar trials (decision 135). The server picks the lines
  * and the answers the player may give; the client's TalkScreen shows them letter by letter in a dialogue box with the
  * speaker's portrait ({@code OpenScreen("talk", [speaker, face, lines..., "|", options...])}, the lines and options
  * being lang keys {@code talk.avatarbending.<speaker>.<key>} and {@code ...option.<key>}). The answer comes back as
@@ -39,6 +40,7 @@ public final class Talk {
 		switch (speaker) {
 			case "wan_shi_tong" -> com.avatarbending.spirit.library.Library.choose(p, choice);
 			case "koh" -> com.avatarbending.spirit.koh.KohTalk.choose(p, choice);
+			case "trial_orb" -> com.avatarbending.trials.Trials.choose(p, choice);
 			default -> {
 			}
 		}

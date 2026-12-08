@@ -1320,6 +1320,66 @@
   "seconds": 0.38
  },
  {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/ascend.ogg",
+  "category": "Trials",
+  "description": "Becoming the Avatar after the trials: a deep drone swelling into a full sung chord with bells",
+  "seconds": 7.0
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/bell.ogg",
+  "category": "Trials",
+  "description": "A clear temple bell of the trials (a gate sealed, a ring flown through, a round survived; pitched in the cues)",
+  "seconds": 3.82
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/fanfare.ogg",
+  "category": "Trials",
+  "description": "A trial passed: a rising run of bells and a short sung chord",
+  "seconds": 3.75
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/gates_open.ogg",
+  "category": "Trials",
+  "description": "The four gates of the trials' hall open: stone grinding under a swelling choir",
+  "seconds": 5.2
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/orb_chime.ogg",
+  "category": "Trials",
+  "description": "The trials' orb pops in or out: a quick sparkling run of bells and a breath of air",
+  "seconds": 1.425
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/orb_giggle.ogg",
+  "category": "Trials",
+  "description": "The trials' orb giggles: four quick bubbly notes, gliding up, with a sparkle (decision 135)",
+  "seconds": 1.46
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/rewind.ogg",
+  "category": "Trials",
+  "description": "Taken back to a trial's start: a reversed shimmer sucked in, then a soft thump",
+  "seconds": 1.38
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/ripple.ogg",
+  "category": "Trials",
+  "description": "A ripple on the water trial's still water: a drip and a rising bloop over a soft lap",
+  "seconds": 0.9
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/tick.ogg",
+  "category": "Trials",
+  "description": "The fire trial's countdown: a dry wooden tick",
+  "seconds": 0.1
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/sounds/trials/warn.ogg",
+  "category": "Trials",
+  "description": "The squares of the fire trial flicker red: a low double throb and a hiss rising under it",
+  "seconds": 1.5
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/sounds/ui/achievement.ogg",
   "category": "UI",
   "description": "Bending achievement toast: short three-note fanfare",

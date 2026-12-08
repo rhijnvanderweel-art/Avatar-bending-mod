@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "trials.bell",
+      "volume": 0.9,
+      "pitch": 1.2,
+      "pitch_jitter": 0.02,
+      "delay": 0
+    },
+    {
+      "sound": "trials.v_orb",
+      "volume": 0.4,
+      "pitch": 1.0,
+      "pitch_jitter": 0.1,
+      "delay": 2
+    }
+  ]
+}

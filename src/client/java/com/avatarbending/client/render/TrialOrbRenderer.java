@@ -1,0 +1,67 @@
+package com.avatarbending.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+
+import com.avatarbending.entity.TrialOrb;
+
+/**
+ * The white orb of the Avatar trials (decision 135): a bright white core in layers of soft light, breathing slowly and
+ * bobbing in the air. While it speaks it bounces and pulses with its words, a little giddy; two small motes circle it
+ * all the time, like a playful thing that cannot keep still.
+ */
+public class TrialOrbRenderer extends EntityRenderer<TrialOrb, TrialOrbRenderer.State> {
+	public static class State extends EntityRenderState {
+		boolean talking;
+		int seed;
+	}
+
+	public TrialOrbRenderer(EntityRendererProvider.Context context) {
+		super(context);
+	}
+
+	@Override
+	public State createRenderState() {
+		return new State();
+	}
+
+	@Override
+	public void extractRenderState(TrialOrb entity, State state, float partialTick) {
+		super.extractRenderState(entity, state, partialTick);
+		state.talking = entity.talking();
+		state.seed = entity.getId();
+	}
+
+	@Override
+	protected boolean affectedByCulling(TrialOrb entity) {
+		return false;
+	}
+
+	@Override
+	public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+		float t = s.ageInTicks + (s.seed % 97);
+		float bob = (float) Math.sin(t * 0.08) * 0.08f;
+		float bounce = s.talking ? (float) Math.abs(Math.sin(t * 0.45)) * 0.18f : 0f;
+		float breathe = 1f + (float) Math.sin(t * 0.11) * 0.06f + (s.talking ? (float) Math.sin(t * 0.9) * 0.08f : 0f);
+		float y = 0.4f + bob + bounce;
+		// two motes on tilted circles round it
+		float a1 = t * 0.21f, a2 = -t * 0.17f + 2.1f;
+		float m1x = (float) Math.cos(a1) * 0.62f, m1y = (float) Math.sin(a1 * 1.3f) * 0.18f, m1z = (float) Math.sin(a1) * 0.62f;
+		float m2x = (float) Math.cos(a2) * 0.55f, m2y = (float) Math.cos(a2 * 0.9f) * 0.22f, m2z = (float) Math.sin(a2) * 0.55f;
+		collector.order(3).submitCustomGeometry(pose, SoftGlow.overType(), (p, b) -> {
+			// wide halo, then brighter and brighter towards the core
+			SoftGlow.blobOver(p, b, 0f, y, 0f, 1.35f * breathe, 0x3A3A38);
+			SoftGlow.blobOver(p, b, 0f, y, 0f, 0.8f * breathe, 0x9A9890);
+			SoftGlow.blobOver(p, b, 0f, y, 0f, 0.45f * breathe, 0xF4F0E6);
+			SoftGlow.blobOver(p, b, 0f, y, 0f, 0.26f * breathe, 0xFFFFFF);
+			SoftGlow.blobOver(p, b, m1x, y + m1y, m1z, 0.1f, 0xFFF4D8);
+			SoftGlow.blobOver(p, b, m2x, y + m2y, m2z, 0.08f, 0xE8F4FF);
+		});
+		super.submit(s, pose, collector, camera);
+	}
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "gate=closed,kind=air": {
+      "model": "avatarbending:block/trial_veil_air_closed"
+    },
+    "gate=open,kind=air": {
+      "model": "avatarbending:block/trial_veil_air_open"
+    },
+    "gate=sealed,kind=air": {
+      "model": "avatarbending:block/trial_veil_air_sealed"
+    },
+    "gate=closed,kind=water": {
+      "model": "avatarbending:block/trial_veil_water_closed"
+    },
+    "gate=open,kind=water": {
+      "model": "avatarbending:block/trial_veil_water_open"
+    },
+    "gate=sealed,kind=water": {
+      "model": "avatarbending:block/trial_veil_water_sealed"
+    },
+    "gate=closed,kind=earth": {
+      "model": "avatarbending:block/trial_veil_earth_closed"
+    },
+    "gate=open,kind=earth": {
+      "model": "avatarbending:block/trial_veil_earth_open"
+    },
+    "gate=sealed,kind=earth": {
+      "model": "avatarbending:block/trial_veil_earth_sealed"
+    },
+    "gate=closed,kind=fire": {
+      "model": "avatarbending:block/trial_veil_fire_closed"
+    },
+    "gate=open,kind=fire": {
+      "model": "avatarbending:block/trial_veil_fire_open"
+    },
+    "gate=sealed,kind=fire": {
+      "model": "avatarbending:block/trial_veil_fire_sealed"
+    }
+  }
+}

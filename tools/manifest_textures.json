@@ -700,6 +700,86 @@
   "description": "16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_tile_burn.png",
+  "category": "Blocks",
+  "description": "16x64 fire trial tile, burning: a molten sheet of flame (4 frames, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_tile_idle.png",
+  "category": "Blocks",
+  "description": "16x16 fire trial tile, idle: dark stone with embers in its cracks (decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_tile_warn.png",
+  "category": "Blocks",
+  "description": "16x32 fire trial tile, warning: red, flickering (2 frames, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_air_closed.png",
+  "category": "Blocks",
+  "description": "16x128 closed air veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_air_open.png",
+  "category": "Blocks",
+  "description": "16x128 open air veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_air_sealed.png",
+  "category": "Blocks",
+  "description": "16x16 sealed air veil of the trials: white stone traced with air's colour (decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_earth_closed.png",
+  "category": "Blocks",
+  "description": "16x128 closed earth veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_earth_open.png",
+  "category": "Blocks",
+  "description": "16x128 open earth veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_earth_sealed.png",
+  "category": "Blocks",
+  "description": "16x16 sealed earth veil of the trials: white stone traced with earth's colour (decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_fire_closed.png",
+  "category": "Blocks",
+  "description": "16x128 closed fire veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_fire_open.png",
+  "category": "Blocks",
+  "description": "16x128 open fire veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_fire_sealed.png",
+  "category": "Blocks",
+  "description": "16x16 sealed fire veil of the trials: white stone traced with fire's colour (decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_water_closed.png",
+  "category": "Blocks",
+  "description": "16x128 closed water veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_water_open.png",
+  "category": "Blocks",
+  "description": "16x128 open water veil of the trials, 8 frames of light drifting up (translucent, decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_veil_water_sealed.png",
+  "category": "Blocks",
+  "description": "16x16 sealed water veil of the trials: white stone traced with water's colour (decision 135)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/block/trial_water.png",
+  "category": "Blocks",
+  "description": "16x256 still water of the water trial, 16 frames of caustics (translucent, decision 135)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/block/vermilion_lily.png",
   "category": "Blocks",
   "description": "16x16 vermilion lily, the Ink-Wash Vale's one red flower (cross plant) (spirit wilds, decision 130)"
@@ -1885,6 +1965,11 @@
   "description": "32x32 Tui portrait (white koi in a round pond)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/talk/portrait_trial_orb.png",
+  "category": "Screens",
+  "description": "48x48 dialogue portrait of the trials' shining orb: a happy little face in its light (decision 135)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png",
   "category": "Toasts",
   "description": "160x32 background of the ability unlocked / avatar slot toast"
@@ -2050,6 +2135,11 @@
   "description": "16x16 icon of the 'moonlit' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/on_the_wind.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'on_the_wind' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'outnumbered' achievement (tab and toast)"
@@ -2085,9 +2175,19 @@
   "description": "16x16 icon of the 'spirit_hunter' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/still_waters.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'still_waters' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'strings_attached' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_reborn.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_avatar_reborn' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png",
@@ -2098,6 +2198,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_face_stealer_falls.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'the_face_stealer_falls' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_long_climb.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_long_climb' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_oceans_wrath.png",
@@ -2120,9 +2225,19 @@
   "description": "16x16 icon of the 'the_stronger_will' achievement (tab and toast)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_trials_begin.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'the_trials_begin' achievement (tab and toast)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/the_way_below.png",
   "category": "Achievement icons",
   "description": "16x16 icon of the 'the_way_below' achievement (tab and toast)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/achievement/through_the_fire.png",
+  "category": "Achievement icons",
+  "description": "16x16 icon of the 'through_the_fire' achievement (tab and toast)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png",
@@ -2218,6 +2333,11 @@
   "path": "src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png",
   "category": "Items",
   "description": "Lightning scroll icon"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/item/potion_of_trials.png",
+  "category": "Items",
+  "description": "16x16 Potion of Trials: a bottle of white-gold light with the four elements' motes (decision 135)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png",

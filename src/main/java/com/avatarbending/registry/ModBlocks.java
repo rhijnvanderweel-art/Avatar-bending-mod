@@ -285,6 +285,32 @@ public final class ModBlocks {
 	/** The dark rock lining the shafts, unbreakable, so the only way down is through the seal. */
 	public static final Block PASSAGE_STONE = register("passage_stone", Block::new, sacred().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE));
 
+	// decision 135: the Avatar trials
+	/** The veil in each gate of the trials hall and over the water room's way out: closed, open or sealed. */
+	public static final Block TRIAL_VEIL = register("trial_veil", com.avatarbending.block.TrialVeilBlock::new,
+			sacred().mapColor(MapColor.QUARTZ).sound(SoundType.AMETHYST).noOcclusion()
+					.lightLevel(s -> switch (s.getValue(com.avatarbending.block.TrialVeilBlock.GATE)) {
+						case OPEN -> 11;
+						case CLOSED -> 6;
+						case SEALED -> 2;
+					})
+					.isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false)
+					.isViewBlocking((s, l, p, a) -> false));
+	/** The ankle-deep still water of the water trial. */
+	public static final Block TRIAL_WATER = register("trial_water", com.avatarbending.block.TrialWaterBlock::new,
+			sacred().mapColor(MapColor.WATER).sound(SoundType.WET_GRASS).noCollision().noOcclusion().lightLevel(s -> 3)
+					.isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false)
+					.isViewBlocking((s, l, p, a) -> false));
+	/** A floor tile of the fire trial's grid: idle, warning red, burning. */
+	public static final Block TRIAL_TILE = register("trial_tile", com.avatarbending.block.TrialTileBlock::new,
+			sacred().mapColor(MapColor.COLOR_BLACK).sound(SoundType.DEEPSLATE)
+					.lightLevel(s -> switch (s.getValue(com.avatarbending.block.TrialTileBlock.PHASE)) {
+						case IDLE -> 1;
+						case WARN -> 7;
+						case BURN -> 15;
+					})
+					.isValidSpawn((s, l, p, t) -> false));
+
 	public static Block seal(Element e) {
 		return switch (e) {
 			case FIRE -> FIRE_SEAL;

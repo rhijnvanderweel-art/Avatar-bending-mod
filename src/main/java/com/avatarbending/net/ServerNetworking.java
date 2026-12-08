@@ -157,6 +157,10 @@ public final class ServerNetworking {
 			return;
 		}
 		if (!on && com.avatarbending.ability.koizilla.Koizilla.involved(player)) return; // a Koizilla is always fighting (decision 126)
+		if (on && com.avatarbending.trials.Trials.active(player)) {
+			ServerNet.send(player, new Payloads.Fail("trials", "")); // bending sleeps in the Avatar trials (decision 135)
+			return;
+		}
 		RuntimeState r = Benders.runtime(player);
 		r.setFighting(on);
 		Benders.setPublic(player, Benders.publicState(player).withFighting(on));

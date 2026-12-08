@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "trials.ripple_drop",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.15,
+      "delay": 0
+    },
+    {
+      "sound": "water.v_swim",
+      "volume": 0.25,
+      "pitch": 1.4,
+      "pitch_jitter": 0.1,
+      "delay": 0
+    }
+  ]
+}

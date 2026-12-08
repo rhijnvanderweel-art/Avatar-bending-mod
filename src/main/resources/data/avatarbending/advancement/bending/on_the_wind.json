@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/the_trials_begin",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "on_the_wind"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.on_the_wind.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.on_the_wind.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "air": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "trial_passed.air"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

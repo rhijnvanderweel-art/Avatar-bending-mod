@@ -6822,7 +6822,9 @@ MOTION_BLOCKING = [
     "library_chest", "library_seal",
 ] + [n for n in WILDS if n not in WILDS_PLANTS and n not in WILDS_FLAT] + [
     # decision 130: the entrances' seals, glyphs, rune stones and the shafts' passage stone
-    f"{el}_{kind}" for el in ("fire", "water", "earth", "air") for kind in ("seal", "glyph", "rune")] + ["passage_stone"]
+    f"{el}_{kind}" for el in ("fire", "water", "earth", "air") for kind in ("seal", "glyph", "rune")] + ["passage_stone"] + [
+    # decision 135: the fire trial's floor tiles
+    "trial_tile"]
 
 
 LEAVES = {"spirit_leaves", "elder_leaves", "blossom_leaves", "ink_needles"}

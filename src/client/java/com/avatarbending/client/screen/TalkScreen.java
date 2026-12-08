@@ -20,11 +20,11 @@ import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.net.Payloads;
 
 /**
- * A conversation with a spirit of the spirit wilds (decision 128): Wan Shi Tong or Koh. The server sends who speaks
- * (and, for Koh, which face he wears), the lines and the answers ({@code OpenScreen("talk", [speaker, face, lines...,
- * "|", options...])}); the box at the bottom shows the speaker's portrait and name, the text letter by letter with a
- * blip per letter (the owl low and slow, Koh low and uneven), and after the last line the answers. Space, Enter or a
- * click finishes a line or goes on. The answer goes back as {@link Payloads.TalkChoice}; closing the screen answers
+ * A conversation with a spirit of the spirit wilds (decision 128): Wan Shi Tong or Koh, and since decision 135 the white
+ * orb of the Avatar trials. The server sends who speaks (and, for Koh, which face he wears), the lines and the answers
+ * ({@code OpenScreen("talk", [speaker, face, lines..., "|", options...])}); the box at the bottom shows the speaker's
+ * portrait and name, the text letter by letter with a blip per letter (the owl low and slow, Koh low and uneven, the
+ * orb high and bubbly), and after the last line the answers. Space, Enter or a click finishes a line or goes on. The answer goes back as {@link Payloads.TalkChoice}; closing the screen answers
  * "close". A line key may carry arguments after a {@code ;} (Koh's coordinates of the nearest library).
  */
 public class TalkScreen extends BendingScreen {
@@ -122,7 +122,12 @@ public class TalkScreen extends BendingScreen {
 	}
 
 	private void blip() {
-		float base = "koh".equals(speaker) ? 0.55f + random.nextFloat() * 0.25f : 0.62f;
+		// the owl low and slow, Koh low and uneven, the trials' orb high and bubbly (decision 135)
+		float base = switch (speaker) {
+			case "koh" -> 0.55f + random.nextFloat() * 0.25f;
+			case "trial_orb" -> 1.05f + random.nextFloat() * 0.3f;
+			default -> 0.62f;
+		};
 		ClientSounds.ui("dialogue.blip", base + (random.nextFloat() * 2f - 1f) * 0.05f);
 	}
 

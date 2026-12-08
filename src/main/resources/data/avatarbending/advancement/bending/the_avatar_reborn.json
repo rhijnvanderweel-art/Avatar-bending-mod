@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/the_trials_begin",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_avatar_reborn"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_avatar_reborn.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_avatar_reborn.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "avatar": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "trials_avatar"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

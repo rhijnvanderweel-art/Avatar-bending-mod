@@ -1,0 +1,25 @@
+{
+  "layers": [
+    {
+      "sound": "air.v_whirl",
+      "volume": 0.5,
+      "pitch": 1.2,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "trials.v_shimmer",
+      "volume": 0.9,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 2
+    },
+    {
+      "sound": "spirit.chime",
+      "volume": 0.6,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 6
+    }
+  ]
+}

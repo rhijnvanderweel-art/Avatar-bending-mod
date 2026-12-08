@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/the_trials_begin",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "through_the_fire"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.through_the_fire.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.through_the_fire.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "trial_passed.fire"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

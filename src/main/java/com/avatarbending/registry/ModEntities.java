@@ -176,6 +176,23 @@ public final class ModEntities {
 			EntityType.Builder.<com.avatarbending.entity.LiftedEarth>of(com.avatarbending.entity.LiftedEarth::new, MobCategory.MISC).sized(1.0f, 1.0f)
 					.clientTrackingRange(32).updateInterval(1).noSave().fireImmune());
 
+	/** Decision 135: the white orb of the Avatar trials (made again whenever its player comes into a room; never saved). */
+	public static final EntityType<com.avatarbending.entity.TrialOrb> TRIAL_ORB = register("trial_orb",
+			EntityType.Builder.<com.avatarbending.entity.TrialOrb>of(com.avatarbending.entity.TrialOrb::new, MobCategory.MISC).sized(0.8f, 0.8f)
+					.clientTrackingRange(10).updateInterval(5).noSave().fireImmune());
+	/** Decision 135: a ring of the air trial's course, seen from across the whole course. */
+	public static final EntityType<com.avatarbending.entity.TrialRing> TRIAL_RING = register("trial_ring",
+			EntityType.Builder.<com.avatarbending.entity.TrialRing>of(com.avatarbending.entity.TrialRing::new, MobCategory.MISC).sized(1.0f, 1.0f)
+					.clientTrackingRange(16).updateInterval(20).noSave().fireImmune());
+	/**
+	 * Decision 135: keeps the air trial's course loaded and ticking while its player flies it (renewed every couple of
+	 * seconds; it runs out 100 ticks after the trial stops renewing it).
+	 */
+	public static final net.minecraft.server.level.TicketType TRIAL_TICKET = Registry.register(BuiltInRegistries.TICKET_TYPE,
+			AvatarBending.id("trial"),
+			new net.minecraft.server.level.TicketType(100L, net.minecraft.server.level.TicketType.FLAG_LOADING
+					| net.minecraft.server.level.TicketType.FLAG_SIMULATION));
+
 	public static final EntityType<KoiChunk> KOI_CHUNK = register("koi_chunk",
 			EntityType.Builder.<KoiChunk>of(KoiChunk::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(32)
 					.updateInterval(1).noSave().fireImmune());

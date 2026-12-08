@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {
+      "sound": "trials.tick",
+      "volume": 0.8,
+      "pitch": 1.0,
+      "pitch_jitter": 0.03,
+      "delay": 0
+    }
+  ]
+}

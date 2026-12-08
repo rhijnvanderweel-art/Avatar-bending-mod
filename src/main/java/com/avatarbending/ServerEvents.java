@@ -92,6 +92,7 @@ public final class ServerEvents {
 			com.avatarbending.world.raid.FireNationRaid.clear();
 			com.avatarbending.ability.earth.SeismicSense.clear();
 			com.avatarbending.world.entrance.Entrances.clear();
+			com.avatarbending.trials.Trials.clear(server); // before the temporary blocks go: the air course's platform is one
 			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
@@ -117,6 +118,7 @@ public final class ServerEvents {
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
 		com.avatarbending.spirit.library.Library.register();
 		com.avatarbending.world.entrance.Entrances.register();
+		com.avatarbending.trials.Trials.register(); // decision 135
 		// decision 128: no eating or drinking without a face
 		UseItemCallback.EVENT.register((player, level, hand) -> com.avatarbending.spirit.koh.FaceTheft.mayUse(player, player.getItemInHand(hand)));
 		// temporary earth (walls, pillars) cannot be mined (PLAN decision 40): it goes away by itself
@@ -276,6 +278,7 @@ public final class ServerEvents {
 	private static void loadData(MinecraftServer server) {
 		AnimationRegistry.load(server.getResourceManager());
 		SoundCueLoader.load(server.getResourceManager());
+		com.avatarbending.trials.TrialLayout.load(server.getResourceManager());
 	}
 
 	private static void tick(MinecraftServer server) {
@@ -286,6 +289,7 @@ public final class ServerEvents {
 		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
 		com.avatarbending.spirit.SpiritWilds.tick(server);
 		com.avatarbending.world.entrance.Entrances.tick(server);
+		com.avatarbending.trials.Trials.tick(server);
 		com.avatarbending.spirit.library.Library.tick(server);
 		com.avatarbending.spirit.koh.FaceTheft.tick(server);
 		com.avatarbending.advancement.Achievements.checkAll(server);

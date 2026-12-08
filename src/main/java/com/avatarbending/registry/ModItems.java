@@ -74,6 +74,20 @@ public final class ModItems {
 					.component(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumables.DEFAULT_DRINK));
 	public static final Item BENDERS_BLESSING = register("benders_blessing", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
+	/**
+	 * Decision 135: the Potion of Trials, made from the dragon egg; drunk, it takes its bender to the Avatar trials. One
+	 * at a time (only one egg), never stacked, so a lost bottle can be told from one picked up.
+	 */
+	public static final Item POTION_OF_TRIALS = register("potion_of_trials", com.avatarbending.item.PotionOfTrialsItem::new,
+			new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+					.component(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumables.DEFAULT_DRINK));
+	/**
+	 * Decision 135: marks what the air trial lends (the elytra, the rockets). It cannot be dropped, and it is taken away
+	 * as the trial ends ({@link com.avatarbending.trials.TrialGear}).
+	 */
+	public static final DataComponentType<Unit> TRIAL_GEAR = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, AvatarBending.id("trial_gear"),
+			DataComponentType.<Unit>builder().persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC).build());
+
 	private ModItems() {
 	}
 
@@ -89,7 +103,8 @@ public final class ModItems {
 	public static void init() {
 		WaterskinItem.install();
 		addToTab("tools_and_utilities", List.of(WATERSKIN, WIND_STAFF));
-		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION));
+		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION,
+				POTION_OF_TRIALS));
 		// decision 128: the spirit wilds' blocks are ordinary survival blocks, so unlike the sacred ones they are in the tabs
 		// (decision 132: not in the lite jar, which has no spirit wilds)
 		if (com.avatarbending.Edition.lite()) return;

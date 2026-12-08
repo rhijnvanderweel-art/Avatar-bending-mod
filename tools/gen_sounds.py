@@ -2333,6 +2333,95 @@ def spirit_grove():
     return s.fade(s.reverb(s.mix((creak, 1.2, 0), (leaves, 1.0, 0)), room=0.7, wet=0.45, tail=1.3))
 
 
+# =================================================================== decision 135: the Avatar trials
+
+@sound("trials/orb_giggle", "Trials", "The trials' orb giggles: four quick bubbly notes, gliding up, with a sparkle (decision 135)")
+def trials_orb_giggle():
+    parts = []
+    for f, t in ((880.0, 0.0), (1046.5, 0.12), (1318.5, 0.23), (1174.7, 0.37)):
+        d = 0.15
+        tt = s.t_axis(d)
+        tone = s.osc(d, f, f * 1.12, "sine") * s.env_adsr(d, 0.008, 0.04, 0.5, 0.07) * (1 + 0.25 * np.sin(2 * np.pi * 28 * tt))
+        parts.append((tone, 0.5, t))
+    sparkle = s.mix(*[(bell(0.5, f, 0.12), 0.25, t) for f, t in ((2637.0, 0.05), (3136.0, 0.3), (3520.0, 0.46))])
+    return s.fade(s.reverb(s.mix(*parts, (sparkle, 0.6, 0)), wet=0.3, tail=0.5), fout=0.15)
+
+
+@sound("trials/orb_chime", "Trials", "The trials' orb pops in or out: a quick sparkling run of bells and a breath of air")
+def trials_orb_chime():
+    notes = [1046.5, 1174.7, 1318.5, 1568.0, 1760.0, 2093.0]
+    run = s.mix(*[(bell(0.6, f, 0.18), 0.35, i * 0.045) for i, f in enumerate(notes)])
+    air = whoosh(0.5, 2000, 7000, q=2.0, peak=0.3) * 0.35
+    return s.fade(s.reverb(s.mix((run, 1.0, 0), (air, 0.6, 0)), wet=0.35, tail=0.6), fout=0.2)
+
+
+@sound("trials/gates_open", "Trials", "The four gates of the trials' hall open: stone grinding under a swelling choir")
+def trials_gates_open():
+    dur = 3.6
+    choir = pad(dur, [130.81, 196.0, 261.63, 329.63, 392.0]) * s.env_swell(dur, 0.55, 1.4)
+    grind = s.bandpass(s.brown(dur), 60, 500) * s.env_swell(dur, 0.3, 1.2) * 0.8
+    shimmer = s.sweep_bandpass(s.white(dur), 2500, 8000, q=3.0) * s.env_swell(dur, 0.7, 1.8) * 0.15
+    return s.fade(s.reverb(s.mix((choir, 0.7, 0), (grind, 0.6, 0), (shimmer, 0.5, 0)), wet=0.5, tail=1.6), fout=0.6)
+
+
+@sound("trials/bell", "Trials", "A clear temple bell of the trials (a gate sealed, a ring flown through, a round survived; pitched in the cues)")
+def trials_bell():
+    dur = 2.6
+    out = s.mix((soft_bell(dur, 659.25, 1.1), 0.5, 0), (soft_bell(dur, 987.77, 0.9), 0.3, 0.01), (soft_bell(dur, 1318.5, 0.7), 0.2, 0.02))
+    return s.fade(s.reverb(out, wet=0.4, tail=1.2), fout=0.5)
+
+
+@sound("trials/fanfare", "Trials", "A trial passed: a rising run of bells and a short sung chord")
+def trials_fanfare():
+    dur = 2.6
+    run = s.mix(*[(bell(1.6, f, 0.6), 0.4, i * 0.12) for i, f in enumerate((523.25, 659.25, 783.99, 1046.5))])
+    chord = pad(dur - 0.5, [261.63, 329.63, 392.0, 523.25]) * s.env_swell(dur - 0.5, 0.35, 1.3)
+    return s.fade(s.reverb(s.mix((run, 0.9, 0), (chord, 0.5, 0.45)), wet=0.45, tail=1.2), fout=0.5)
+
+
+@sound("trials/rewind", "Trials", "Taken back to a trial's start: a reversed shimmer sucked in, then a soft thump")
+def trials_rewind():
+    shimmer = soft_bell(0.7, 1318.5, 0.3)[::-1] * 0.6
+    suck = whoosh(0.7, 4000, 500, q=1.3, peak=0.85) * 0.6
+    thump = s.osc(0.3, 140, 60, "sine") * s.env_exp(0.3, 0.002, 0.08)
+    return s.fade(s.reverb(s.mix((shimmer, 0.7, 0), (suck, 0.8, 0), (thump, 0.6, 0.68)), wet=0.25, tail=0.4))
+
+
+@sound("trials/warn", "Trials", "The squares of the fire trial flicker red: a low double throb and a hiss rising under it")
+def trials_warn():
+    dur = 1.2
+    t = s.t_axis(dur)
+    throb = s.osc(dur, 110, 95, "saw") * (0.5 + 0.5 * np.sin(2 * np.pi * 3.0 * t - np.pi / 2)) ** 2
+    throb = s.lowpass(throb, 600) * s.env_adsr(dur, 0.02, 0.2, 0.8, 0.3)
+    hiss = s.sweep_bandpass(s.white(dur), 800, 5000, q=2.0) * s.env_swell(dur, 0.85, 1.5) * 0.3
+    return s.fade(s.reverb(s.mix((throb, 0.8, 0), (hiss, 0.6, 0)), wet=0.2, tail=0.3))
+
+
+@sound("trials/tick", "Trials", "The fire trial's countdown: a dry wooden tick")
+def trials_tick():
+    knock = s.bandpass(s.white(0.08), 1200, 4200) * s.env_exp(0.08, 0.0005, 0.012)
+    tone = s.osc(0.1, 1800, 1500, "sine") * s.env_exp(0.1, 0.001, 0.02)
+    return s.fade(s.mix((knock, 0.8, 0), (tone, 0.4, 0)), fout=0.02)
+
+
+@sound("trials/ascend", "Trials", "Becoming the Avatar after the trials: a deep drone swelling into a full sung chord with bells")
+def trials_ascend():
+    dur = 5.0
+    drone = s.lowpass(s.osc(dur, 65.41, kind="saw"), 300) * s.env_swell(dur, 0.6, 1.2) * 0.8
+    choir = pad(dur, [130.81, 196.0, 261.63, 329.63, 392.0, 523.25]) * s.env_swell(dur, 0.65, 1.6)
+    bells = s.mix(*[(soft_bell(2.5, f, 1.2), 0.3, 1.6 + i * 0.22) for i, f in enumerate((523.25, 659.25, 783.99, 1046.5, 1318.5))])
+    air = whoosh(dur, 300, 3000, q=1.2, peak=0.6) * 0.3
+    return s.fade(s.reverb(s.mix((drone, 0.6, 0), (choir, 0.8, 0), (bells, 0.7, 0), (air, 0.5, 0)), wet=0.5, tail=2.0), fout=1.0)
+
+
+@sound("trials/ripple", "Trials", "A ripple on the water trial's still water: a drip and a rising bloop over a soft lap")
+def trials_ripple():
+    bloop = s.osc(0.25, 900, 1600, "sine") * s.env_exp(0.25, 0.002, 0.06)
+    drip = s.bandpass(s.white(0.05), 2000, 6000) * s.env_exp(0.05, 0.0005, 0.01)
+    lap = s.lowpass(s.pink(0.5), 900) * s.env_swell(0.5, 0.3, 1.5) * 0.4
+    return s.fade(s.reverb(s.mix((bloop, 0.6, 0.02), (drip, 0.5, 0), (lap, 0.6, 0)), wet=0.3, tail=0.4))
+
+
 def main() -> None:
     manifest = []
     for name, category, description, fn in REGISTRY:

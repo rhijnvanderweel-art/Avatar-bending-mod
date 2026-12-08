@@ -2086,5 +2086,53 @@
       "dropDamage": 18.0,
       "dropRadius": 3.6
     }
+  },
+  "trials": {
+    "_comment": "The Avatar trials (decision 135), reached by drinking the Potion of Trials (crafted from the dragon egg and four diamonds). The drinker's items and effects are kept safe and their bending is off in a holy hall of four gates; the white orb greets them greetDelayTicks after they arrive (a no and a second thought: it asks again regreetDelayTicks later); once they accept, each gate leads to a trial, whose rules the orb gives above the hotbar, one line every explainLineTicks. Passing all four makes them the Avatar with their bending exp back at 0. Quitting, saying no or losing the potion in the world puts the dragon egg back on the End's exit portal; eggReturnsAfterAvatar also puts it back when someone becomes the Avatar this way.",
+    "greetDelayTicks": 50,
+    "regreetDelayTicks": 60,
+    "explainLineTicks": 90,
+    "eggReturnsAfterAvatar": false,
+    "air": {
+      "_comment": "The air trial: a course of rings flown with a lent elytra (unbreakable, cannot be dropped) and rockets (rockets of them, each flight rocketFlight), high in the sky over land that has never been generated: searchTries random spots between minDistance and maxDistance blocks from the world's centre (inside the border) are tried. The rings (rings of them, ringRadius across) stand on a loop of courseRadius blocks round a centre that far from the start platform, covering loopFraction of the loop, dipping up to dip blocks below the platform; the platform stands clearance blocks above the ground. Touching anything, flying more than leash blocks out of the course, missing the next ring or flying through a later one puts the flyer back on the platform.",
+      "rockets": 16,
+      "rocketFlight": 1,
+      "searchTries": 20,
+      "minDistance": 2000.0,
+      "maxDistance": 20000.0,
+      "courseRadius": 40.0,
+      "leash": 30.0,
+      "clearance": 40,
+      "dip": 14,
+      "rings": 12,
+      "ringRadius": 3.5,
+      "loopFraction": 0.92
+    },
+    "water": {
+      "_comment": "The water trial: a long pool of still water to the feet. Every tick, moving faster than calmSpeed blocks stirs the water by stirPerBlock for each block a tick over it, landing after landAirTicks in the air stirs it by landStir; standing or creeping quietly for settleDelayTicks lets it settle by settlePerTick a tick. Stirred to the full, it ripples up and takes the player back to the start (sneaking is always calm, walking fails in about half a second).",
+      "calmSpeed": 0.09,
+      "stirPerBlock": 0.8,
+      "landAirTicks": 5,
+      "landStir": 0.5,
+      "settleDelayTicks": 10,
+      "settlePerTick": 0.01
+    },
+    "earth": {
+      "_comment": "The earth trial: a parkour climbing round and round a cavern to the top (no fall damage). Dropping back to the floor after climbing more than fallNoticeHeight blocks gets a word of comfort from the orb.",
+      "fallNoticeHeight": 4.0
+    },
+    "fire": {
+      "_comment": "The fire trial: a grid of squares. firstDelayTicks after the player steps onto it, all squares but one flicker red; the safe one is never the last one and at most maxRun blocks from the player, and the warning lasts at least the time to run there at runSpeed blocks a second plus reactTicks, and between warnMinTicks and warnMaxTicks. Then fire roars up from the red squares for burnTicks; anyone not on the safe square (edgeSlack blocks of slack at its edges) is caught, starts again at round 0 and goes back to the start. pauseTicks later the next round begins; rounds survived rounds pass the trial.",
+      "edgeSlack": 0.3,
+      "firstDelayTicks": 20,
+      "pauseTicks": 15,
+      "rounds": 8,
+      "burnTicks": 20,
+      "maxRun": 16.0,
+      "runSpeed": 5.2,
+      "reactTicks": 10,
+      "warnMinTicks": 40,
+      "warnMaxTicks": 80
+    }
   }
 }

@@ -61,6 +61,10 @@ public final class Achievements {
 	/** "avatar_move" with how many of the ten state moves were used, and "avatar_move.<move>" for each. */
 	public static final String AVATAR_MOVE = "avatar_move";
 	public static final String ALL_ACHIEVEMENTS = "all_achievements";
+	/** Decision 135: the Potion of Trials drunk; "trial_passed.<trial>" for each trial passed; all four passed. */
+	public static final String TRIALS_BEGIN = "trials_entered";
+	public static final String TRIAL_PASSED = "trial_passed";
+	public static final String AVATAR_REBORN = "trials_avatar";
 	/** The Avatar State's ten moves (decision 109), in a fixed order for the bit mask of those used. */
 	private static final java.util.List<String> STATE_MOVES = java.util.List.of("air.sky_maelstrom", "air.gale_cannon", "water.oceans_wrath",
 			"fire.phoenix_dive", "fire.comet_fall", "earth.titan_wall", "earth.earthen_moon", "blood.blood_frenzy", "blood.moon_call",

@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "trials.warn",
+      "volume": 1.0,
+      "pitch": 1.0,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "fire.v_ignite",
+      "volume": 0.5,
+      "pitch": 0.7,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    }
+  ]
+}

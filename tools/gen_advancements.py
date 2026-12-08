@@ -92,6 +92,13 @@ ACHIEVEMENTS: "OrderedDict[str, tuple]" = OrderedDict([
     ("the_oceans_wrath", ("glowing_eyes", GOAL, False, 11, {"wave": bending("avatar_move.oceans_wrath")})),
     ("walls_of_titans", ("glowing_eyes", GOAL, False, 11, {"wall": bending("avatar_move.titan_wall")})),
     ("the_state_mastered", ("glowing_eyes", CHALLENGE, False, 11, {"ten": bending("avatar_move", 10)})),
+    # decision 135: the Avatar trials (the Potion of Trials, each trial, all four)
+    ("the_trials_begin", ("choose_your_path", TASK, False, 11, {"drink": bending("trials_entered")})),
+    ("on_the_wind", ("the_trials_begin", GOAL, False, 11, {"air": bending("trial_passed.air")})),
+    ("still_waters", ("the_trials_begin", GOAL, False, 11, {"water": bending("trial_passed.water")})),
+    ("the_long_climb", ("the_trials_begin", GOAL, False, 11, {"earth": bending("trial_passed.earth")})),
+    ("through_the_fire", ("the_trials_begin", GOAL, False, 11, {"fire": bending("trial_passed.fire")})),
+    ("the_avatar_reborn", ("the_trials_begin", CHALLENGE, False, 11, {"avatar": bending("trials_avatar")})),
     ("every_achievement", ("the_avatar_whole", CHALLENGE, False, 11, {"all": bending("all_achievements")})),
 ])
 

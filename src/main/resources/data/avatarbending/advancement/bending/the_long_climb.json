@@ -1,0 +1,36 @@
+{
+  "parent": "avatarbending:bending/the_trials_begin",
+  "display": {
+    "icon": {
+      "id": "avatarbending:achievement_icon",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "the_long_climb"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.avatarbending.the_long_climb.title"
+    },
+    "description": {
+      "translate": "advancements.avatarbending.the_long_climb.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "earth": {
+      "trigger": "avatarbending:bending",
+      "conditions": {
+        "event": "trial_passed.earth"
+      }
+    }
+  },
+  "rewards": {
+    "function": "avatarbending:achievement_sound"
+  }
+}

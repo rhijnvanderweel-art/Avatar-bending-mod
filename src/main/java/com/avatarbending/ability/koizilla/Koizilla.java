@@ -225,6 +225,7 @@ public final class Koizilla {
 				|| com.avatarbending.ability.blood.Possession.involved(p) || CutsceneGuard.isProtected(p)) return "not_now";
 		ServerLevel level = (ServerLevel) p.level();
 		if (level.dimension() == com.avatarbending.spirit.SpiritWorld.LEVEL) return "not_here";
+		if (com.avatarbending.trials.Trials.active(p) || com.avatarbending.trials.Trials.inTrialsLevel(p)) return "not_here"; // decision 135
 		// the giant needs the sky over it
 		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, p.getBlockX(), p.getBlockZ());
 		if (top > p.getBlockY() + 3) return "no_room";

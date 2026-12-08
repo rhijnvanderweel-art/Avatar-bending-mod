@@ -1,0 +1,18 @@
+{
+  "layers": [
+    {
+      "sound": "earth.v_stone",
+      "volume": 0.6,
+      "pitch": 0.6,
+      "pitch_jitter": 0.05,
+      "delay": 0
+    },
+    {
+      "sound": "trials.orb_chime",
+      "volume": 0.4,
+      "pitch": 0.55,
+      "pitch_jitter": 0.03,
+      "delay": 2
+    }
+  ]
+}
