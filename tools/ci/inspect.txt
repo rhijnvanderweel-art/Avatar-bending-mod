@@ -1,6 +1,2 @@
-grep client/.*Extract
-grep client/renderer/state/level/
-src net.minecraft.client.renderer.chunk.SectionRenderDispatcher
-src net.minecraft.server.level.ServerChunkCache
-src net.minecraft.world.level.TicketStorage
-src net.minecraft.server.level.Ticket
+src net.minecraft.client.renderer.extract.LevelExtractor
+src net.minecraft.client.renderer.entity.EntityRenderDispatcher
