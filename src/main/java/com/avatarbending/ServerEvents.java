@@ -137,6 +137,7 @@ public final class ServerEvents {
 
 		ServerPlayerEvents.JOIN.register(player -> {
 			Hover.repair(player);
+			Progression.migrate(player); // decision 135: saves from before the water swap
 			ServerNetworking.sendInitialState(player);
 			if (!Benders.data(player).hasElement()) {
 				player.sendSystemMessage(Component.translatable("message.avatarbending.choose_hint"));

@@ -82,7 +82,7 @@ public final class Passives {
 	private static boolean knowsInfernoBlast(BenderData d) {
 		String id = Abilities.INFERNO_BLAST.id();
 		if (d.element() == Element.FIRE) return d.isUnlocked(id);
-		return d.element() == Element.AVATAR && id.equals(d.avatarChoice(Abilities.INFERNO_BLAST.number() - 1));
+		return d.element() == Element.AVATAR && id.equals(d.avatarChoice(Abilities.avatarSlotOf(Abilities.INFERNO_BLAST)));
 	}
 
 	/** True while the bender's Inferno Blast is in its noon version (synced, readable on the client). */

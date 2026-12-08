@@ -32,7 +32,7 @@ The jar of every commit is on the repository's **Actions** page: open the latest
 2. Pick a card (Air, Water, Fire, Earth or the Avatar), read it, then press **Become …**. The choice is permanent (an operator can change it with `/element`). Then choose how your hotbar works: **keys** (number keys 1–7 cast abilities, the mouse wheel moves through your items) or **scroll** (keys and wheel select a slot, right click casts); you can change it later in the skill tree's settings.
 3. Press **R** to enter fighting mode. Your hotbar turns into the bending bar: seven ability slots, your stamina bar and your element's badge. Your normal hotbar moves to the side (Alt + mouse wheel still changes the held item).
 4. Select a slot with **1–7** (or the mouse wheel) and **right click** to bend. Some abilities are a tap, some you hold, some you charge and release, some you switch on and off.
-5. Bending earns bending exp. New abilities unlock as you go; press **K** for the skill tree to see them, read what they do and place them in your fighting hotbar.
+5. Bending earns bending exp, and so does ordinary experience: every point of vanilla experience you pick up (orbs from mobs and ores, smelting, trading, breeding, fishing) is a point of bending exp too. New abilities unlock as you go; press **K** for the skill tree to see them, read what they do and place them in your fighting hotbar.
 
 ### Controls
 
@@ -61,7 +61,7 @@ Every ability costs stamina (held abilities drain it while held); it refills whe
 
 ## The elements
 
-Slot 1 is your element's permanent base slot: a tap and a hold of right click are two different abilities there. The other abilities unlock with bending exp and go into slots 2–7.
+Slot 1 is your element's permanent base slot: a tap and a hold of right click are two different abilities there. **Slot 1 is free**: it comes with your element, as do the passives (and Water Spout), which are never in the hotbar. The other abilities unlock with bending exp and go into slots 2–7.
 
 ### Air
 
@@ -82,9 +82,9 @@ Slot 1 is your element's permanent base slot: a tap and a hold of right click ar
 | Ability | How |
 |---|---|
 | Water Bond (passive) | Rain and cold biomes always give you enough water |
-| Water Spout | Double jump in a big body of water: a column of water rises out of it and carries you |
-| Tide Shield | Slot 1, hold: a wall of water that blocks hits and projectiles |
-| Water Whip | Toggle: a whip of water from your hand (left click lashes); under the full moon two tentacles with a four-hit combo |
+| Water Spout | Comes with waterbending, like Water Bond: double jump in a big body of water: a column of water rises out of it and carries you |
+| Water Whip | Slot 1, tap to turn it on and off: a whip of water from your hand (left click lashes); under the full moon two tentacles with a four-hit combo |
+| Tide Shield | Hold: a wall of water that blocks hits and projectiles |
 | Deep Freeze | Tap: freeze a wet target solid (a block of hacked ice with crystals grows up round them) |
 | Crashing Wave | Charge: a wave that you can ride |
 | Icefall | Tap: water rises, freezes into spikes and smashes down in front of you |

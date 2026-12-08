@@ -11,7 +11,8 @@ import com.avatarbending.bender.SubElement;
  * @param id         stable id, e.g. {@code air.gust}; also the config section and the translation key suffix
  * @param element    owning element (for sub-element abilities: the parent element)
  * @param sub        sub-element, or null
- * @param number     ability number from the spec (0 = passive)
+ * @param number     ability number: the order it is unlocked in (0 = passive, item, free or Avatar State move; 1 is
+ *                   always in the base slot and always free, decision 135)
  * @param activation how the ability is driven by input
  * @param baseInput  for the base-slot abilities (slot 1): which click triggers it
  * @param permanent  (P)/(P*): always available in fighting mode, cannot be removed from the layout
@@ -51,7 +52,15 @@ public record AbilityDef(String id, Element element, SubElement sub, int number,
 
 	/** An ability that comes from an item (the wind staff's slash), not from the skill tree. */
 	public boolean isItem() {
-		return number == 0 && activation != ActivationType.PASSIVE;
+		return number == 0 && activation != ActivationType.PASSIVE && activation != ActivationType.TRIGGER;
+	}
+
+	/**
+	 * An ability that comes with its element, like a passive (decision 135: Water Spout, started by a double jump): it
+	 * needs no exp, has no number and no hotbar slot.
+	 */
+	public boolean isFree() {
+		return activation == ActivationType.TRIGGER;
 	}
 
 	public boolean isPassive() {

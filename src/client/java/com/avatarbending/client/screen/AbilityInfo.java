@@ -83,6 +83,7 @@ final class AbilityInfo {
 	static Status status(BenderData d, AbilityDef def) {
 		if (def == Abilities.AVATAR_STATE) return avatarState(d);
 		if (def.isPassive()) return new Status(Component.translatable("screen.avatarbending.status.always"), Ui.TEXT_GOOD);
+		if (def.isFree()) return new Status(Component.translatable("screen.avatarbending.status.free"), Ui.TEXT_GOOD);
 		if (Abilities.isAvatarMove(def)) return fullPotential(d, def);
 		if (def.isSub()) {
 			if (d.hasSub(def.sub())) return new Status(Component.translatable("screen.avatarbending.status.scroll"), Ui.TEXT_GOOD);
@@ -93,7 +94,7 @@ final class AbilityInfo {
 			return new Status(Component.translatable(inBar ? "screen.avatarbending.status.in_hotbar"
 					: "screen.avatarbending.status.unlocked"), Ui.TEXT_GOOD);
 		}
-		double t = Progression.threshold(def.element(), def.number());
+		double t = Progression.threshold(def);
 		return new Status(Component.translatable("screen.avatarbending.status.needs", fmt(t - d.exp()), fmt(t)), Ui.TEXT_BAD);
 	}
 
@@ -132,7 +133,7 @@ final class AbilityInfo {
 			}
 		} else {
 			for (AbilityDef def : Abilities.ofElement(e)) {
-				double t = Progression.threshold(e, def.number());
+				double t = Progression.threshold(def);
 				if (t <= d.exp() && t > best && t < Double.MAX_VALUE) best = t;
 			}
 		}

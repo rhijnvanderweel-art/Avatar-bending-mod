@@ -45,15 +45,17 @@
     "chargeMinFraction": 0.4
   },
   "exp": {
+    "_comment": "Bending exp (PLAN.md section 6), a running total that is never spent. An ability that fired gives max(minExpPerUse, its stamina cost x expPerStamina), x hitBonus when it hit something, x spamFactor for every use of the same ability in the last spamWindowTicks (at least x spamMin). thresholds.<element>[n-1] is the total that unlocks ability n of that element; ability 1 (the first of the hotbar) is always free whatever its value (decision 135), and Water Spout comes with waterbending (no number). Decision 135 made Water Whip water's ability 1 and Tide Shield its 2, so water has seven numbers. avatarSlotThresholds: the totals that open avatar slots 1-7. vanillaExpFactor (decision 135): bending exp a bender gets for every point of vanilla experience they pick up (orbs, smelting, trading, breeding, fishing; 0 = none).",
     "expPerStamina": 0.25,
     "minExpPerUse": 0.5,
     "hitBonus": 1.5,
     "spamWindowTicks": 200,
     "spamFactor": 0.7,
     "spamMin": 0.1,
+    "vanillaExpFactor": 1.0,
     "thresholds": {
       "air": [0, 40, 120, 250, 420, 650, 950, 1300, 1750],
-      "water": [0, 40, 140, 300, 550, 900, 1350, 1850],
+      "water": [0, 40, 300, 550, 900, 1350, 1850],
       "fire": [0, 40, 130, 280, 480, 750, 1100, 1550],
       "earth": [0, 40, 130, 280, 480, 750, 1100, 1550]
     },

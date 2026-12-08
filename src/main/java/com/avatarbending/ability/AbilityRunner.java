@@ -158,7 +158,7 @@ public final class AbilityRunner {
 					AbilityDef[] base = baseAbilities(b);
 					AbilityDef move = AvatarMoves.active(b) ? AvatarMoves.resolve(b, base[0] != null ? base[0] : base[1]) : null;
 					if (move != null && Abilities.isAvatarMove(move)) pressSlot(b, s, move, sneaking);
-					else pressBase(b, s);
+					else pressBase(b, s, sneaking);
 				} else pressSlot(b, s, AvatarMoves.resolve(b, slotAbility(b, sub, slot)), sneaking);
 			}
 			case RIGHT_RELEASE -> releaseRight(b, s);
@@ -184,10 +184,15 @@ public final class AbilityRunner {
 		pressSlot(b, s, def, sneaking);
 	}
 
-	private static void pressBase(Bender b, Session s) {
+	private static void pressBase(Bender b, Session s, boolean sneaking) {
 		AbilityDef[] base = baseAbilities(b);
 		AbilityDef tap = usable(b, base[0]) ? base[0] : null;
 		AbilityDef hold = usable(b, base[1]) ? base[1] : null;
+		// decision 135: a toggle in the base slot (water's Water Whip) is switched on and off as in any other slot
+		if (tap != null && tap.activation() == AbilityDef.ActivationType.TOGGLE && (hold == null || s.active.containsKey(tap.id()))) {
+			pressSlot(b, s, tap, sneaking);
+			return;
+		}
 		if (tap != null && hold != null) {
 			s.pendingSince = b.now();
 			s.pendingTap = tap;

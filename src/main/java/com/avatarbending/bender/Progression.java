@@ -67,6 +67,18 @@ public final class Progression {
 		Benders.syncData(player);
 	}
 
+	/**
+	 * Decision 135: vanilla experience counts as bending exp too ({@code exp.vanillaExpFactor} for every point), for anyone
+	 * who bends. Taking experience away (a negative /xp) takes no bending exp.
+	 */
+	public static void vanillaExp(ServerPlayer player, int points) {
+		if (points <= 0) return;
+		if (!Benders.data(player).hasElement()) return;
+		double factor = BendingConfig.get().d("exp.vanillaExpFactor");
+		if (factor <= 0) return;
+		addExp(player, points * factor, true);
+	}
+
 	public static void forget(UUID player) {
 		RECENT.remove(player);
 	}
@@ -75,8 +87,18 @@ public final class Progression {
 
 	/** Exp needed for ability number {@code n} (1-based) of a single element, or MAX_VALUE if there is no such ability. */
 	public static double threshold(Element element, int n) {
+		if (n == 1) return 0; // decision 135: every element's first hotbar ability is free
 		int[] t = BendingConfig.get().ints("exp.thresholds." + element.id());
 		return n >= 1 && n <= t.length ? t[n - 1] : Double.MAX_VALUE;
+	}
+
+	/**
+	 * Exp a single-element bender needs for an ability (decision 135): none for what comes with the element (Water Spout)
+	 * and for ability 1, the first ability of the hotbar; otherwise the element's threshold for its number.
+	 */
+	public static double threshold(AbilityDef def) {
+		if (def.isFree()) return 0;
+		return threshold(def.element(), def.number());
 	}
 
 	/** Exp needed to choose avatar slot {@code slot} (1-7). */
@@ -97,7 +119,7 @@ public final class Progression {
 			}
 		} else {
 			for (AbilityDef def : Abilities.ofElement(e)) {
-				double t = threshold(e, def.number());
+				double t = threshold(def);
 				if (t > d.exp() && t < best) best = t;
 			}
 		}
@@ -121,10 +143,11 @@ public final class Progression {
 			}
 		} else {
 			for (AbilityDef def : Abilities.ofElement(e)) {
-				if (!d.isUnlocked(def.id()) && d.exp() >= threshold(e, def.number())) {
+				if (!d.isUnlocked(def.id()) && d.exp() >= threshold(def)) {
 					d.unlocked().add(def.id());
 					autoPlace(d, def);
-					if (notify && d.exp() > 0) ServerNet.send(player, new Payloads.Unlock("ability", def.id()));
+					// what comes with the element (and ability 1) is no news worth a toast
+					if (notify && threshold(def) > 0) ServerNet.send(player, new Payloads.Unlock("ability", def.id()));
 				}
 			}
 		}
@@ -133,7 +156,7 @@ public final class Progression {
 
 	/** Puts a newly unlocked slot ability into the first empty fighting slot. */
 	public static void autoPlace(BenderData d, AbilityDef def) {
-		if (def.isBase() || def.activation() == AbilityDef.ActivationType.TRIGGER || def.isPassive()) return;
+		if (def.isBase() || def.isFree() || def.isPassive()) return;
 		List<String> layout = d.layout();
 		if (layout.contains(def.id())) return;
 		for (int k = 1; k < layout.size(); k++) {
@@ -166,8 +189,8 @@ public final class Progression {
 			for (AbilityDef base : Abilities.baseOf(main)) {
 				if (base != null) d.unlocked().add(base.id());
 			}
-			AbilityDef trigger = Abilities.number(main, 1);
-			if (trigger != null) d.unlocked().add(trigger.id());
+			// what comes with the element (Water Spout) comes with it as the main element too
+			for (AbilityDef free : Abilities.freeOf(main)) d.unlocked().add(free.id());
 		} else {
 			AbilityDef def = Abilities.byId(choice);
 			if (def == null || !Abilities.avatarOptions(slot).contains(def)) return "bad_choice";
@@ -180,6 +203,64 @@ public final class Progression {
 		Benders.syncData(player);
 		Benders.refreshPublic(player);
 		return null;
+	}
+
+	/** Bender stat: the last decision whose changes to the abilities a player's save has been brought up to. */
+	private static final String MIGRATED = "abilities_migrated";
+	/** Abilities that left the base slot for the fighting slots (decision 135: Tide Shield). */
+	private static final List<String> LEFT_BASE = List.of("water.tide_shield");
+
+	/**
+	 * Brings a save from before decision 135 up to date when its player joins (once): Water Whip became water's first
+	 * ability (the base slot) and Tide Shield a slot ability, and Water Spout comes with the element. An avatar's pick for a
+	 * slot that no longer offers it becomes that element's ability for the slot now (Water Whip's slot 2: Tide Shield);
+	 * an ability left in the fighting slots that is no longer slottable gives its place to one that has become slottable.
+	 */
+	public static void migrate(ServerPlayer player) {
+		BenderData d = Benders.data(player);
+		if (d.stat(MIGRATED) >= 135) return;
+		d.setStat(MIGRATED, 135);
+		if (d.element() == null) return;
+		if (d.element() == Element.AVATAR) {
+			for (int slot = 2; slot <= BenderData.SLOTS; slot++) {
+				String id = d.avatarChoice(slot);
+				AbilityDef old = id == null ? null : Abilities.byId(id);
+				if (old == null || Abilities.avatarOptions(slot).contains(old)) continue;
+				AbilityDef now = null;
+				for (AbilityDef option : Abilities.avatarOptions(slot)) {
+					if (option.element() == old.element()) now = option;
+				}
+				if (now == null) continue;
+				d.setAvatarChoice(slot, now.id());
+				d.unlocked().add(now.id());
+				int at = d.layout().indexOf(old.id());
+				if (at > 0) d.setSlot(at, now.id());
+			}
+			Element main = d.mainElement();
+			if (main != null && main != Element.AVATAR) {
+				for (AbilityDef base : Abilities.baseOf(main)) {
+					if (base != null) d.unlocked().add(base.id());
+				}
+				for (AbilityDef free : Abilities.freeOf(main)) d.unlocked().add(free.id());
+			}
+		}
+		List<AbilityDef> slottable = Abilities.slottableFor(d);
+		java.util.ArrayDeque<Integer> freed = new java.util.ArrayDeque<>();
+		for (int k = 1; k < d.layout().size(); k++) {
+			String id = d.layout().get(k);
+			if (id.isEmpty()) continue;
+			AbilityDef def = Abilities.byId(id);
+			if (def == null || !slottable.contains(def)) {
+				d.setSlot(k, "");
+				freed.add(k);
+			}
+		}
+		for (AbilityDef def : slottable) {
+			if (!LEFT_BASE.contains(def.id()) || d.layout().contains(def.id())) continue;
+			if (!freed.isEmpty()) d.setSlot(freed.poll(), def.id());
+			else autoPlace(d, def);
+		}
+		checkUnlocks(player, false);
 	}
 
 	private static void fireUnlockAchievements(ServerPlayer player, BenderData d) {

@@ -99,7 +99,7 @@ public final class ElementService {
 			}
 		} else {
 			double top = 0;
-			for (AbilityDef def : Abilities.ofElement(e)) top = Math.max(top, Progression.threshold(e, def.number()));
+			for (AbilityDef def : Abilities.ofElement(e)) top = Math.max(top, Progression.threshold(def));
 			d.setExp(Math.max(d.exp(), top));
 			Progression.checkUnlocks(player, false);
 			if (e == Element.WATER) d.subElements().add(SubElement.BLOOD);

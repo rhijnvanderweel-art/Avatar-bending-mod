@@ -17,6 +17,7 @@
 		"ServerGamePacketListenerImplMixin",
 		"ServerExplosionMixin",
 		"ServerLevelMixin",
+		"ServerPlayerMixin",
 		"StructureTemplateAccess",
 		"WindStaffGlideMixin"
 	],

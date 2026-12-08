@@ -196,11 +196,15 @@ final class TreeTab implements SkillTreeScreen.Tab {
 			if (def.isPassive()) {
 				label = Component.translatable("screen.avatarbending.passive").getString();
 				color = Ui.TEXT_DIM;
+			} else if (def.isFree()) {
+				// decision 135: comes with the element, like the passive (Water Spout)
+				label = Component.translatable("screen.avatarbending.free").getString();
+				color = Ui.TEXT_DIM;
 			} else if (st == State.UNLOCKED) {
 				label = Integer.toString(def.number());
 				color = Ui.TEXT_GOOD;
 			} else {
-				label = AbilityInfo.fmt(Progression.threshold(e, def.number()));
+				label = AbilityInfo.fmt(Progression.threshold(def));
 				color = st == State.NEXT ? Ui.TEXT_GOLD : Ui.TEXT_DIM;
 			}
 			drawSmall(g, font, label, nx[k] + NODE / 2, ny[k] + NODE + 3, color);
@@ -281,7 +285,7 @@ final class TreeTab implements SkillTreeScreen.Tab {
 	}
 
 	private static boolean unlocked(BenderData d, AbilityDef def) {
-		return def.isPassive() || def.isSub() || d.isUnlocked(def.id());
+		return def.isPassive() || def.isFree() || def.isSub() || d.isUnlocked(def.id());
 	}
 
 	// ================================================================== avatar tree

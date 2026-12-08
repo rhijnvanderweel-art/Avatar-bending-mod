@@ -38,16 +38,20 @@ public final class Abilities {
 
 	// ---------------------------------------------------------------- water
 	public static final AbilityDef WATER_BOND = passive("water.water_bond", Element.WATER);
-	public static final AbilityDef WATER_SPOUT = register(new AbilityDef("water.water_spout", Element.WATER, null, 1,
-			ActivationType.TRIGGER, BaseInput.NONE, true, true, WaterskinUse.NONE));
-	public static final AbilityDef TIDE_SHIELD = base("water.tide_shield", Element.WATER, 2, ActivationType.HOLD, BaseInput.HOLD, true, WaterskinUse.REUSABLE);
-	public static final AbilityDef WATER_WHIP = slot("water.water_whip", Element.WATER, 3, ActivationType.TOGGLE, true, WaterskinUse.REUSABLE);
-	public static final AbilityDef DEEP_FREEZE = slot("water.deep_freeze", Element.WATER, 4, ActivationType.TAP, false, WaterskinUse.NONE);
-	public static final AbilityDef CRASHING_WAVE = slot("water.crashing_wave", Element.WATER, 5, ActivationType.CHARGE, true, WaterskinUse.NONE);
-	public static final AbilityDef ICEFALL = slot("water.icefall", Element.WATER, 6, ActivationType.TAP, true, WaterskinUse.EMPTIES);
-	public static final AbilityDef FROST_BARRAGE = slot("water.frost_barrage", Element.WATER, 7, ActivationType.TOGGLE, true, WaterskinUse.EMPTIES);
-	/** Water 8 (decision 115): a charged ball of water bursting out as a high-pressure jet. */
-	public static final AbilityDef WATER_CANNON = slot("water.water_cannon", Element.WATER, 8, ActivationType.CHARGE, true, WaterskinUse.REUSABLE);
+	/**
+	 * Decision 135: Water Spout comes with the element, like its passive (double jump in deep water): it has no number,
+	 * needs no exp and has no hotbar slot, so it no longer counts as water's first ability.
+	 */
+	public static final AbilityDef WATER_SPOUT = free("water.water_spout", Element.WATER, true, WaterskinUse.NONE);
+	/** Decision 135: water's first ability, the base slot's toggle (Water Whip and Tide Shield swapped places). */
+	public static final AbilityDef WATER_WHIP = base("water.water_whip", Element.WATER, 1, ActivationType.TOGGLE, BaseInput.TAP, true, WaterskinUse.REUSABLE);
+	public static final AbilityDef TIDE_SHIELD = slot("water.tide_shield", Element.WATER, 2, ActivationType.HOLD, true, WaterskinUse.REUSABLE);
+	public static final AbilityDef DEEP_FREEZE = slot("water.deep_freeze", Element.WATER, 3, ActivationType.TAP, false, WaterskinUse.NONE);
+	public static final AbilityDef CRASHING_WAVE = slot("water.crashing_wave", Element.WATER, 4, ActivationType.CHARGE, true, WaterskinUse.NONE);
+	public static final AbilityDef ICEFALL = slot("water.icefall", Element.WATER, 5, ActivationType.TAP, true, WaterskinUse.EMPTIES);
+	public static final AbilityDef FROST_BARRAGE = slot("water.frost_barrage", Element.WATER, 6, ActivationType.TOGGLE, true, WaterskinUse.EMPTIES);
+	/** Water's last ability (decision 115; number 8 until decision 135): a charged ball of water bursting out as a jet. */
+	public static final AbilityDef WATER_CANNON = slot("water.water_cannon", Element.WATER, 7, ActivationType.CHARGE, true, WaterskinUse.REUSABLE);
 	public static final AbilityDef PUPPET_MASTER = sub("blood.puppet_master", SubElement.BLOOD, 1, ActivationType.TAP);
 	public static final AbilityDef DISARM = sub("blood.disarm", SubElement.BLOOD, 2, ActivationType.TAP);
 
@@ -122,6 +126,14 @@ public final class Abilities {
 	private static AbilityDef slot(String id, Element element, int number, ActivationType activation, boolean needsWater,
 			WaterskinUse waterskin) {
 		return register(new AbilityDef(id, element, null, number, activation, BaseInput.NONE, false, needsWater, waterskin));
+	}
+
+	/**
+	 * An ability that comes with its element (decision 135): started by its own trigger (a double jump), never by a slot;
+	 * number 0, no exp needed.
+	 */
+	private static AbilityDef free(String id, Element element, boolean needsWater, WaterskinUse waterskin) {
+		return register(new AbilityDef(id, element, null, 0, ActivationType.TRIGGER, BaseInput.NONE, true, needsWater, waterskin));
 	}
 
 	private static AbilityDef sub(String id, SubElement sub, int number, ActivationType activation) {
@@ -202,7 +214,7 @@ public final class Abilities {
 		return Collections.unmodifiableCollection(BY_ID.values());
 	}
 
-	/** Numbered abilities of an element in spec order (no passive, no sub-elements). */
+	/** Abilities of an element in tree order (no passive, no sub-elements): its free abilities, then numbers 1 up. */
 	public static List<AbilityDef> ofElement(Element element) {
 		return Collections.unmodifiableList(BY_ELEMENT.getOrDefault(element, List.of()));
 	}
@@ -222,7 +234,16 @@ public final class Abilities {
 		return null;
 	}
 
-	/** The two base-slot abilities of an element: [tap, hold] (either may be null, e.g. water has no tap). */
+	/** The abilities that come with an element (decision 135: Water Spout), unlocked with it. */
+	public static List<AbilityDef> freeOf(Element element) {
+		List<AbilityDef> out = new ArrayList<>();
+		for (AbilityDef def : ofElement(element)) {
+			if (def.isFree()) out.add(def);
+		}
+		return out;
+	}
+
+	/** The two base-slot abilities of an element: [tap, hold] (either may be null: water has only its whip, a tap). */
 	public static AbilityDef[] baseOf(Element element) {
 		AbilityDef tap = null, hold = null;
 		for (AbilityDef def : ofElement(element)) {
@@ -242,19 +263,25 @@ public final class Abilities {
 	}
 
 	/**
-	 * Avatar slot choices. Slot 1 is the main element (its base abilities); slots 2-7 map to ability numbers 3-8 of
-	 * each element. Since decision 115 water has an ability 8 (Water Cannon) too. (Air 9, Tailwind, was removed in
-	 * decision 121.)
+	 * Avatar slot choices. Slot 1 is the main element (its base abilities); slots 2-7 take each element's six slot
+	 * abilities in order (numbers 3-8 of air, fire and earth; since decision 135 water's 2-7, Tide Shield first). (Air 9,
+	 * Tailwind, was removed in decision 121.)
 	 */
 	public static List<AbilityDef> avatarOptions(int slot) {
 		List<AbilityDef> out = new ArrayList<>();
 		if (slot < 2 || slot > 7) return out;
-		int number = slot + 1;
 		for (Element e : Element.CLASSIC) {
-			AbilityDef def = number(e, number);
-			if (def != null) out.add(def);
+			List<AbilityDef> own = slotAbilities(e);
+			if (slot - 2 < own.size()) out.add(own.get(slot - 2));
 		}
 		return out;
+	}
+
+	/** The avatar slot (2-7) a slot ability can be chosen for, or -1 (base, free and sub-element abilities). */
+	public static int avatarSlotOf(AbilityDef def) {
+		if (def == null || def.isSub()) return -1;
+		int k = slotAbilities(def.element()).indexOf(def);
+		return k < 0 ? -1 : k + 2;
 	}
 
 	/** Base slot abilities [tap, hold] of a player (avatar: of the main element; [null, null] before it is chosen). */
