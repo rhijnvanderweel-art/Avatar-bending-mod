@@ -1321,3 +1321,40 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 **Animation review**
 
 - [ ] The head looks ahead (not at the ground) while lying, the arms and legs don't jitter, the blend from upright to lying is smooth.
+
+## Requests round 27 (bending exp from vanilla exp, the first ability free, Water Whip first, the trials of the Avatar)
+
+- [ ] **Vanilla exp**: kill a mob, mine coal, smelt something, `/xp add @s 50`: the bending exp in the skill tree rises by the same amount each time.
+- [ ] **The first ability free**: a new bender of each element has its slot 1 ability at 0 bending exp (no unlock toast for it); the next ability needs exp as before.
+- [ ] **Passives**: in the skill tree, Water Spout shows as coming with waterbending (like Water Bond), not as ability 1; a new waterbender can double jump in deep water at once.
+- [ ] **Water Whip first**: a new waterbender has Water Whip in slot 1, Tide Shield where Water Whip was; an old save (from round 26) has the two swapped too after joining.
+- [ ] **The recipe**: the dragon egg in the middle of a crafting table, a diamond above, below, left and right gives the Potion of Trials (one bottle; it does not stack).
+- [ ] **Refusals**: drinking it as the Avatar, or without an element: a message, the potion stays.
+- [ ] **Arriving**: drink it: you are in a square holy hall with four gates of coloured light (air, water, earth, fire); your inventory and effects are gone; about 2.5 seconds later the orb talks to you (its voice blips high and bubbly; it giggles).
+- [ ] **No**: say no: you are back where you drank, with every item and effect, the potion gone; the dragon egg is back on top of the End's exit fountain.
+- [ ] **Walking off**: press Esc in the middle of the orb's speech: it sulks and asks again a few seconds later.
+- [ ] **Yes**: the gates open (a choir and grinding stone); walk into any gate: you are in its trial, the orb is at the start and explains above the hotbar while you can move.
+- [ ] **Nothing works in the trials**: no bending (a message), no fighting mode, no placing or breaking blocks, no eating, no attacking; you take no damage and do not get hungry. A creative player in the trials cannot build either.
+- [ ] **Talking to the orb in a trial**: "Take me back to the hall" returns you to the hall (the gate of that trial still open); "Quit the trials" takes you home with your items, the potion gone, the egg back; "I'll keep going" closes the box.
+- [ ] **Air**: you stand on a small platform high in the sky with an elytra on and rockets in hand. Fly through the gold ring, the next one turns gold; the course is twelve rings. Miss a ring, touch a block or water, or fly far off: back on the platform with fresh rockets. Try to drop the elytra or the rockets (Q, dragging out of the inventory): they stay. The last ring: back in the hall, the air gate sealed with light, the elytra and rockets gone.
+- [ ] **Water**: walk into the pool: the water ripples and after about half a second it carries you back to the start. Sneak across, weaving round the half walls: you reach the far gate and pass. Jumping in the pool stirs it a lot.
+- [ ] **Earth**: climb the spiral of stones to the top platform: about 45 seconds without falling; falls do no damage; the orb says something when you fall back to the floor; the top platform passes the trial.
+- [ ] **Fire**: step onto the grid: all squares but one flicker red; stand on the safe one when the fire roars up: round 1 of 8. Stay on a red square: caught, back to the start at round 0. Eight rounds pass the trial.
+- [ ] **All four**: after the fourth trial you are back where you drank, the Avatar (toast, the four elements spiralling round you), bending exp 0, the slot 1 element is the one you had (its passive works), a blue flame stays blue. Six new achievements.
+- [ ] **Losing the potion**: throw it into lava, blow it up, or let it despawn (5 minutes on the ground): the dragon egg comes back on the fountain. With an egg already there, no second one.
+- [ ] **Logging out in a trial**: join again: you are in the hall, your items still kept safe; leave the trials: everything back.
+- [ ] **Lite jar**: the trials work the same in the lite jar.
+
+**2 players**
+
+- [ ] Two players drink a potion each (two eggs: use creative to get the second): each has a hall of their own and an orb that only talks to them; neither sees the other's rooms.
+- [ ] The second player watches the first drink: the first vanishes in a flash with a sound; coming back, they appear with the same flash.
+- [ ] One player in the air trial: the second player cannot reach the course (it is in the trials' own world).
+
+**Animation review**
+
+- [ ] The orb bobs and breathes, bounces while it talks, two motes circle it; its portrait in the dialogue box has a happy face.
+- [ ] The air trial's next ring pulses gold with a soft veil inside; passed rings fade; the course can be seen from the platform.
+- [ ] The veils' light drifts upwards; open veils are brighter than closed ones; sealed veils are white stone with gold and the element's colour.
+- [ ] The still water's light moves slowly; ripples spread from your feet when you move too fast; the splash when it carries you back.
+- [ ] The fire tiles flicker red, then burn with flames, sparks and smoke; the safe square glimmers.

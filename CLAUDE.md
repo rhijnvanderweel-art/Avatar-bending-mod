@@ -4,8 +4,8 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 455 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (134 so far).
+one-line description of all 484 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the numbered design decisions (135 so far).
 
 ## The project
 
@@ -41,9 +41,12 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   of wild spirit, Wan Shi Tong's library (`spirit/library/`) and Koh's lair (`spirit/koh/`).
 - Water drawn as smooth living shapes (round 22, `client/render/organic/`), earth with the real blocks of its ground
   (round 23, `EarthMaterial`, `VoxelRock`), fire and air with soft sprites. Earth slot 6 is Earth Lift (round 23).
-- 52 achievements.
+- The trials of the Avatar (round 27, `trials/`): the Potion of Trials (dragon egg and four diamonds) takes a
+  bender to their own instance of the dimension `avatarbending:trials`, items kept safe, bending off; a playful white orb;
+  the air, water, earth and fire trials; all four passed make them the Avatar with bending exp 0. In both editions.
+- 58 achievements.
 
-All 12 planned phases and twenty-four request rounds after them are finished.
+All 12 planned phases and twenty-seven request rounds after them are finished.
 
 **Two editions** (round 24, decision 132, NOTES.md §4.34): every build also makes a **lite jar** (`-Plite`,
 `avatarbending-lite-*.jar`, "Avatar Bending Lite") with everything except the Koizilla and the spirit wilds (and what
@@ -57,6 +60,8 @@ smoke-tests both jars; a `[release]` holds both. The first two-jar release (comm
 **Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner. Its jars (commit `4b44aac`, CI run #434 passed): the draft release "Avatar Bending test build 4b44aac", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880
 
 **Round 26** (decision 134, NOTES.md §4.36): Fire Jet flown lying along the look like a flying hero (`FireJetPose`, the root bone turned in code), steer 0.5. Not yet seen by the owner. Its jars (commit `36a8410`, CI run #436): the draft release "Avatar Bending test build 36a8410", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5c48fd014b3f4dfa9fc7
+
+**Round 27** (decision 135, NOTES.md §4.37): vanilla exp gives bending exp (`Progression.vanillaExp`); every element's ability 1 needs no exp and Water Spout comes with water (no number, `AbilityDef.isFree`), Water Whip is water's first ability and Tide Shield its second (`Progression.migrate` moves old saves); **the trials of the Avatar** (`trials/`, rooms and layout from `tools/gen_trials.py`, textures from `tools/trials_textures.py`, smoke-tested by `TrialsTest`): the Potion of Trials, the hall with four gates, the orb (`TrialOrb`, speaker `trial_orb`), the air trial's rings over never-generated land (`AirTrial.search` reads the region files), the water trial's stillness, the earth spiral parkour, the fire grid, the dragon egg's return (`DragonEgg`). Not yet seen by the owner. Its jars: see PROGRESS.md "Requests round 27".
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
@@ -197,7 +202,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **135**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **136**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

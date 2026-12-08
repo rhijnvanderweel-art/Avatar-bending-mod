@@ -162,6 +162,21 @@ A giant move needs its element's **full potential**, learned once per element: *
 
 Each Avatar State has power for three moves (pips above the medallion); once it is used up you are burned out for 40 seconds, and leaving the Avatar State ends that burn-out. The sub-bending moves (Blood Frenzy, Moon Call, Sky Splitter) use no power but have long cooldowns. Big impacts shake the screen of everyone nearby and flash impact frames. The cutscenes (Sky Maelstrom, Gale Cannon, Comet Fall, Titan Wall, Earthen Moon) are shot in Blender and only you see your own. **Nobody can hurt you while you are in a cutscene** (also not knock you back, freeze, bloodbend or possess you).
 
+### The trials of the Avatar
+
+Any bender can become the Avatar by passing its trials. Put the **dragon egg** in the middle of a crafting table with a **diamond** above, below, left and right of it: that makes the **Potion of Trials**. Drink it (you need an element and must not already be the Avatar) and you are taken to a holy square hall of old stone with four gates, one for each element. **Your items and effects are kept safe** and given back when you leave; inside, your bending is off, you cannot place or break blocks, attack or eat, and nothing hurts you.
+
+After a moment a **white shining orb** comes to talk to you (a little playful): your things are safe; this is the trial of the Avatar; do you want to take it? **No** takes you back to where you drank, with everything (the potion is gone, and the dragon egg goes back on top of the End's exit fountain). **Yes** opens the gates: walk through any of them. In each trial the orb waits at the start and explains the trial above your hotbar while you can already move; talk to it there to go back to the hall and pick another trial, or to quit the trials (back home, the potion gone, the egg back on the fountain).
+
+| Trial | What you do |
+|---|---|
+| **Air** | High in the sky over land nobody has been to, on a small platform, with an elytra and rockets (lent: you cannot drop them, and they are taken away after). Fly through the twelve rings in order (the next one glows gold). Miss a ring, touch anything or fly away from the course: back on the platform. |
+| **Water** | A long hall of still water to your feet, with half walls to weave round. Move too fast or jump and the water ripples up and carries you back to the start; creep slowly (sneak) to the far gate. |
+| **Earth** | A parkour of stone jumps spiralling up round a great cavern to a platform at the top: about 45 seconds if you never fall. No fall damage. |
+| **Fire** | A grid of squares. All but one flicker red: get onto the safe one before fire roars up from the others (2 to 4 seconds). Eight rounds in a row; caught, and you start again. |
+
+Each passed trial seals its gate. After the fourth you are back where you drank, **the Avatar**: your bending exp starts again at 0, so you unlock the abilities from the beginning, and your **main element** (its passive and its advantage) is the element you had. If the potion is lost in the world (burned, blown up, despawned, fallen into the void), the dragon egg also goes back on the fountain, so there is always one to find.
+
 ### The Koizilla
 
 The merge of a bender and La, the ocean spirit: a giant of glowing water a hundred blocks tall, with a koi's face (a dark mask round slanted white eyes, a diamond on its forehead, white whiskers hanging like a moustache), a crest of spikes, spotted skin, long dripping arms and clawed hands. For now it is given by command (`/bending creative koizilla @s`). While you are the giant, painted waves lap round your ability bar down to the bottom of the screen.
@@ -192,6 +207,7 @@ On land it strides fast (about 24 blocks a second); in a large body of water it 
 - **Wind staff** (sticks, orange wool, a feather): for air benders and the Avatar. Right click to wear it in your chest-plate slot (nobody sees it there). Jump, then jump again in the air, and it opens on your back into a glider; you hang under it. While gliding, a quick right click boosts you (every 2 seconds); hold right click to fill a meter and let go for a huge boost (every 7 seconds); the two recover separately. Opening the glider switches to third person (and back when you land); the glider is held over your back in both hands, the view banks into turns and widens with speed. In the main hand, on the ground in fighting mode, right click on slot 1 swings a long blade of air. Worn or held it makes air bending stronger.
 - **Scrolls** (bloodbending, firebending, lightning): right click to read; if you are fit for the technique you learn it and the scroll is used up.
 - **Fire Nation revenge potion** (sometimes dropped by Fire Nation soldiers defeated with bending): drink it among the Air Nomads or on Kyoshi Island to call a **Fire Nation raid** (three waves; the villagers fight back). Beat it for a lot of bending exp and maps to Hama's village, Iroh's tea camp and the other sanctuary.
+- **Potion of Trials** (the dragon egg in the middle of a crafting table, a diamond above, below, left and right): takes you to the trials of the Avatar (see *The Avatar*).
 - **Potion of Spirit Passage** (in the chests of the Northern Water Tribe's houses): for four minutes the overworld's void does not hurt you, so you can fall through it into the spirit wilds. Without it the void kills you long before you get there.
 - **Benders' blessing** (only by command): a necklace that turns aside 80 % of other players' non-bending damage while you carry it.
 
@@ -246,7 +262,7 @@ A second spirit world under the overworld's bedrock. **Drink the Potion of Spiri
 ---
 ## Achievements
 
-52 achievements in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade*, *True Blue* and *Ungrateful with a Blessing*, and *Avatar of Everything* for earning all the others.
+58 achievements in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade*, *True Blue* and *Ungrateful with a Blessing*, and *Avatar of Everything* for earning all the others.
 
 ---
 

@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
  * A ring of the air trial's course (decision 135), hanging in the sky: its middle is the entity's position, it faces
  * along {@code yaw}/{@code pitch} (the way to fly through it) with an opening of {@code radius}. {@code state} tells
  * everyone's client how to draw it: waiting (pale), the next one to fly through (golden, sparkling) or passed (a faint
- * green). The air trial ({@link com.avatarbending.trials.AirTrial}) places the rings, decides when one is passed and
+ * trace). The air trial ({@link com.avatarbending.trials.AirTrial}) places the rings, decides when one is passed and
  * takes them away again; they are never saved.
  */
 public class TrialRing extends Entity {

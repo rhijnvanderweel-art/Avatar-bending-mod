@@ -1745,3 +1745,49 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 **Deviations**
 
 - None.
+
+## Requests round 27 (bending exp from vanilla exp, the first ability free, Water Whip first, the Potion of Trials and the four trials of the Avatar)
+
+**Done** (decision 135)
+
+- **Vanilla exp gives bending exp**: every point of experience you pick up (mobs, ores, smelting, trading, breeding, fishing, `/xp`) also counts as bending exp (`exp.vanillaExpFactor`, 1 point for 1 point).
+- **The first ability in the hotbar is always free** for every element: it needs no bending exp, it comes with your element. **Passives no longer count as the first ability**: Water Spout (a double jump in water, never in the hotbar) comes with waterbending like Water Bond and has no number, so the first ability is the first move in the hotbar.
+- **Water Whip and Tide Shield swapped**: Water Whip is the water bender's first ability (slot and unlock order); old saves are moved over when you join.
+- **The Potion of Trials**: the dragon egg in the middle of a crafting table with a diamond above, below, left and right. Drink it (with an element, and not already the Avatar) and you are taken to the trials: a holy square hall with four gates (air, water, earth, fire). Your items and effects are kept safe, your bending is off, you cannot build, break, attack or use items there, and you take no damage.
+- **The orb**: a shining white orb greets you after 2.5 seconds (so you can notice your things are gone), a little playful: your things are safe and come back when you go home; this is the trial of the Avatar; will you take it? **No** takes you back with everything (the potion is gone and the dragon egg returns to the End). **Yes** opens the gates; walk through any of them. In every trial the orb waits at the start: talk to it to go back to the hall and pick another trial, or to quit the trials (back to where you drank, the potion gone, the egg back). It explains each trial above the hotbar, so you can move while it talks.
+- **The air trial**: high in the sky over land that has never been generated, on a small 3 by 2 platform, with an elytra on and rockets in hand (lent: you cannot drop them and they are taken away after). Fly through the twelve rings in order (the next one glows gold). Missing a ring, touching anything or flying off the course puts you back on the platform.
+- **The water trial**: a long pool of still water to the ankles, with half walls to weave round. Move too fast (or jump) and the water ripples up and carries you back to the start; creep (sneak) slowly to the far gate.
+- **The earth trial**: a parkour of 40 stone jumps spiralling up round a cavern's pillar to a platform 26 blocks up, about 45 seconds without a fall. No fall damage.
+- **The fire trial**: a grid of 5 by 5 squares. All squares but one flicker red; get to the safe one before fire roars up from the others (2 to 4 seconds). Survive eight rounds in a row (caught: back to round 0 at the start).
+- **The Avatar**: after all four you are back where you drank, the Avatar, your bending exp at 0 so you unlock the abilities from the start again, and your main element (the passive and the other first-slot gifts) is the element you had. A blue flame stays blue.
+- **The dragon egg returns** to the top of the End's exit fountain when you say no, quit, or the potion is lost in the world (burned, blown up, despawned, fallen into the void). Never two eggs.
+- **Six achievements**: The Trials Begin, On the Wind, Still Waters, The Long Climb, Through the Fire, The Avatar Reborn.
+- **Both jars**: the trials are in the full and in the lite jar.
+- **The world test** places every room of the trials for real and checks the starts, the gates (closed, opened, sealed), the pool, the earth course's finish, the fire grid and the dragon egg's return.
+
+**Animations**
+
+- The orb (code, `TrialOrbRenderer`): bobbing and breathing, bouncing and pulsing while it talks, two motes circling it: implemented, not visually verified.
+- The air trial's rings (code, `TrialRingRenderer`): the next ring pulsing gold with a veil of light, the others pale blue, passed ones faint: implemented, not visually verified.
+- The veils' light drifting up (animated textures), the still water's caustics, the fire tiles flickering and burning: implemented, not visually verified.
+- No new player animations: in the trials the player has no bending.
+
+**Sounds**
+
+- New (all implemented, not heard): the orb's giggle, chime, appearing and voice (a high, bubbly dialogue blip); the gates opening (a choir over grinding stone); a gate sealed (a temple bell); walking through a gate; arriving; being taken back to a start (a reversed shimmer); a trial passed (a fanfare of bells); becoming the Avatar (a drone swelling into a sung chord, bells, thunder); the water's ripples and its splash back; the fire trial's warning throb, countdown ticks, the fire bursting up, a round survived and being caught; a ring flown through; drinking the potion and refusing it; saying no or quitting; the dragon egg's return; the toast.
+
+**Not done / known issues**
+
+- **Not played by the owner yet**: everything of this round is implemented, not visually verified and not heard.
+- The air trial needs land that has never been saved: on a world whose every chunk 2,000 to 20,000 blocks out has been explored it gives up after 20 tries and says so (try again).
+- A potion that is lost without an item entity (cleared with `/clear`, or inside a shulker box that is destroyed) is not noticed, so the egg does not come back for it.
+- The orb, the rings and the trials' state are server-side; a server restart while someone is in the trials puts them back in the hall when they join (their items stay safe).
+- The earth course's time (about 45 seconds) is estimated from the jump distances; the real time depends on the player.
+- **The jars**: see the release link at the end of the round.
+
+**Deviations**
+
+- An Avatar or a player without an element cannot drink the potion (it says why and stays in the inventory).
+- Becoming the Avatar this way loses sub-bending (lightning, bloodbending), as for any Avatar in this mod.
+- The dragon egg does not return when someone becomes the Avatar (config `trials.eggReturnsAfterAvatar`).
+- The water trial's "move too quickly" is measured as the player's speed over the water: sneaking is always calm.
