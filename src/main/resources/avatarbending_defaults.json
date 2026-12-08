@@ -2094,10 +2094,11 @@
     "explainLineTicks": 90,
     "eggReturnsAfterAvatar": false,
     "air": {
-      "_comment": "The air trial: a course of rings flown with a lent elytra (unbreakable, cannot be dropped) and rockets (rockets of them, each flight rocketFlight), high in the sky over land that has never been generated: searchTries random spots between minDistance and maxDistance blocks from the world's centre (inside the border) are tried. The rings (rings of them, ringRadius across) stand on a loop of courseRadius blocks round a centre that far from the start platform, covering loopFraction of the loop, dipping up to dip blocks below the platform; the platform stands clearance blocks above the ground. Touching anything, flying more than leash blocks out of the course, missing the next ring or flying through a later one puts the flyer back on the platform.",
+      "_comment": "The air trial: a course of rings flown with a lent elytra (unbreakable, cannot be dropped) and rockets (rockets of them, each flight rocketFlight), high in the sky over land that has never been generated: searchTries random spots between minDistance and maxDistance blocks from the world's centre (inside the border) are tried, and a search that has no course ready after searchTimeoutTicks (its chunks are made first) gives up so the player may try the gate again. The rings (rings of them, ringRadius across) stand on a loop of courseRadius blocks round a centre that far from the start platform, covering loopFraction of the loop, dipping up to dip blocks below the platform; the platform stands clearance blocks above the ground. Touching anything, flying more than leash blocks out of the course, missing the next ring or flying through a later one puts the flyer back on the platform.",
       "rockets": 16,
       "rocketFlight": 1,
       "searchTries": 20,
+      "searchTimeoutTicks": 2400,
       "minDistance": 2000.0,
       "maxDistance": 20000.0,
       "courseRadius": 40.0,

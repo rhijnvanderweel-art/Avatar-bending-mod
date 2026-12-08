@@ -1,7 +1,9 @@
 package com.avatarbending.trials;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -15,6 +17,7 @@ import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.border.WorldBorder;
@@ -28,6 +31,7 @@ import com.avatarbending.net.Fx;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
+import com.avatarbending.world.Scheduler;
 import com.avatarbending.world.TempBlocks;
 
 /**
@@ -37,6 +41,10 @@ import com.avatarbending.world.TempBlocks;
  * the rings run round a loop, dipping and climbing, the next one sparkling. Missing a ring, taking one out of turn,
  * touching any block after leaving the platform, or flying away from the course (or too low) puts them back on the
  * platform with fresh rockets. Through the last ring, the trial is passed and what it lent is gone.
+ *
+ * <p>A search never hangs: while the far chunks are generated their ticket is renewed (it would otherwise run out
+ * once the middle chunk is done) and the player is told it is still looking; after {@code searchTimeoutTicks} it gives
+ * up and the player may walk through the gate again. Each step is logged ("Air trial: ...").
  */
 final class AirTrial implements TrialSession {
 	private static final int SKY = 0xFFE6A8;
@@ -59,6 +67,17 @@ final class AirTrial implements TrialSession {
 	private Vec3 last;
 	private boolean launched;
 
+	/** A course being looked for: when it began and, once a spot is found, the ticket loading its chunks. */
+	private static final class Search {
+		final long began = Util.getMillis();
+		ServerLevel world;
+		ChunkPos ticketAt;
+		int ticketRadius;
+		boolean over;
+	}
+
+	private static final Map<UUID, Search> SEARCHES = new HashMap<>();
+
 	private static ConfigTree.Section cfg() {
 		return Trials.cfg().sub("air");
 	}
@@ -70,11 +89,27 @@ final class AirTrial implements TrialSession {
 		UUID id = p.getUUID();
 		if (!Trials.SEARCHING.add(id)) return;
 		p.sendOverlayMessage(Component.translatable("message.avatarbending.trials.air.searching"));
-		attempt(p.level().getServer(), id, 0);
+		MinecraftServer server = p.level().getServer();
+		Search search = new Search();
+		Search old = SEARCHES.put(id, search);
+		if (old != null) end(old);
+		AvatarBending.LOGGER.info("Air trial: looking for a course for {}", p.getName().getString());
+		Scheduler.later(Math.max(200, cfg().i("searchTimeoutTicks")), () -> {
+			if (!current(id, search)) return;
+			AvatarBending.LOGGER.warn("Air trial: no course ready after {} ms ({})", Util.getMillis() - search.began,
+					search.ticketAt == null ? "no free sky found yet" : "its chunks were still being made");
+			giveUp(server, id, search);
+		});
+		attempt(server, id, search, 0);
 	}
 
-	private static void attempt(MinecraftServer server, UUID id, int tries) {
-		if (!Trials.SEARCHING.contains(id)) return;
+	/** Whether this search is still the player's and still running. */
+	private static boolean current(UUID id, Search search) {
+		return !search.over && SEARCHES.get(id) == search && Trials.SEARCHING.contains(id);
+	}
+
+	private static void attempt(MinecraftServer server, UUID id, Search search, int tries) {
+		if (!current(id, search)) return;
 		ServerLevel world = server.overworld();
 		ConfigTree.Section c = cfg();
 		WorldBorder border = world.getWorldBorder();
@@ -82,7 +117,9 @@ final class AirTrial implements TrialSession {
 		double max = Math.min(c.d("maxDistance"), half);
 		double min = Math.min(c.d("minDistance"), max * 0.5);
 		if (tries >= c.i("searchTries") || max < c.d("courseRadius") * 2) {
-			giveUp(server, id);
+			AvatarBending.LOGGER.warn("Air trial: no ungenerated sky found in {} tries (border {}, spots {} to {} blocks out)", tries, border.getSize(),
+					min, max);
+			giveUp(server, id, search);
 			return;
 		}
 		RandomSource r = world.getRandom();
@@ -96,7 +133,7 @@ final class AirTrial implements TrialSession {
 		for (int i = -reach; i <= reach; i += 2) {
 			for (int j = -reach; j <= reach; j += 2) {
 				if (chunks.hasChunk(cx + i, cz + j)) {
-					attempt(server, id, tries + 1);
+					attempt(server, id, search, tries + 1);
 					return;
 				}
 				reads.add(chunks.chunkMap.read(new ChunkPos(cx + i, cz + j)));
@@ -104,23 +141,46 @@ final class AirTrial implements TrialSession {
 		}
 		CompletableFuture.allOf(reads.toArray(CompletableFuture[]::new)).whenComplete((done, error) -> server.execute(() -> {
 			boolean taken = error != null || reads.stream().anyMatch(f -> f.isCompletedExceptionally() || f.join().isPresent());
-			if (taken) attempt(server, id, tries + 1);
-			else prepare(server, id, x, z);
+			if (taken) attempt(server, id, search, tries + 1);
+			else prepare(server, id, search, x, z, tries + 1);
 		}));
 	}
 
-	private static void giveUp(MinecraftServer server, UUID id) {
-		Trials.SEARCHING.remove(id);
+	/**
+	 * No course: the player stays in the hall and is told; walking through the gate again tries again. Only the player's
+	 * running search does this (one replaced by a newer search is already over).
+	 */
+	private static void giveUp(MinecraftServer server, UUID id, Search search) {
+		if (search.over) return;
+		end(search);
+		SEARCHES.remove(id, search);
+		boolean was = Trials.SEARCHING.remove(id);
 		ServerPlayer p = server.getPlayerList().getPlayer(id);
-		AvatarBending.LOGGER.warn("Found no ungenerated sky for an air trial");
-		if (p != null && Trials.active(p)) Trials.airFailed(p);
+		if (was && p != null && Trials.active(p)) Trials.airFailed(p);
+	}
+
+	/** A search stops: its ticket goes (a pending load of its chunks then finds it over). */
+	private static void end(Search search) {
+		search.over = true;
+		if (search.ticketAt != null) search.world.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, search.ticketAt, search.ticketRadius);
+	}
+
+	/** Keeps the course's ticket from running out while its far chunks are made, and the player told it still looks. */
+	private static void renew(MinecraftServer server, UUID id, Search search) {
+		Scheduler.later(40, () -> {
+			if (!current(id, search)) return;
+			search.world.getChunkSource().addTicketWithRadius(ModEntities.TRIAL_TICKET, search.ticketAt, search.ticketRadius);
+			ServerPlayer p = server.getPlayerList().getPlayer(id);
+			if (p != null) p.sendOverlayMessage(Component.translatable("message.avatarbending.trials.air.searching"));
+			renew(server, id, search);
+		});
 	}
 
 	/** A free spot: the course's height from the terrain the generator will make there, then its chunks are loaded. */
-	private static void prepare(MinecraftServer server, UUID id, int x, int z) {
+	private static void prepare(MinecraftServer server, UUID id, Search search, int x, int z, int tries) {
 		ServerPlayer p = server.getPlayerList().getPlayer(id);
-		if (p == null || !Trials.SEARCHING.contains(id) || !Trials.active(p)) {
-			Trials.SEARCHING.remove(id);
+		if (p == null || !current(id, search) || !Trials.active(p)) {
+			giveUp(server, id, search);
 			return;
 		}
 		ServerLevel world = server.overworld();
@@ -144,22 +204,39 @@ final class AirTrial implements TrialSession {
 		BlockPos platform = new BlockPos(x, y - 1, z);
 		ChunkPos ticketAt = new ChunkPos(Mth.floor(center.x) >> 4, Mth.floor(center.z) >> 4);
 		int ticketRadius = (int) Math.ceil((radius + 16) / 16.0);
+		search.world = world;
+		search.ticketAt = ticketAt;
+		search.ticketRadius = ticketRadius;
+		AvatarBending.LOGGER.info("Air trial: free sky at {} {} after {} tries ({} ms), ground up to y {}; loading its chunks", x, z, tries,
+				Util.getMillis() - search.began, top);
+		renew(server, id, search);
 		world.getChunkSource().addTicketAndLoadWithRadius(ModEntities.TRIAL_TICKET, ticketAt, ticketRadius)
 				.whenComplete((done, error) -> server.execute(() -> {
 					ServerPlayer now = server.getPlayerList().getPlayer(id);
-					if (now == null || !Trials.SEARCHING.remove(id) || !Trials.active(now) || error != null) {
-						world.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, ticketAt, ticketRadius);
-						if (now != null && error != null) Trials.airFailed(now);
+					if (error != null) AvatarBending.LOGGER.warn("Air trial: loading the course's chunks failed", error);
+					if (now == null || !current(id, search) || !Trials.active(now) || error != null) {
+						giveUp(server, id, search);
 						return;
 					}
+					search.over = true;
+					SEARCHES.remove(id, search);
+					Trials.SEARCHING.remove(id);
 					AirTrial trial = new AirTrial(now, world, platform, facing, side, center, ticketAt, ticketRadius);
 					if (trial.blocks.isEmpty()) {
+						AvatarBending.LOGGER.warn("Air trial: the platform at {} could not be placed", platform);
 						trial.end();
 						Trials.airFailed(now);
 						return;
 					}
+					AvatarBending.LOGGER.info("Air trial: course ready after {} ms", Util.getMillis() - search.began);
 					trial.begin();
 				}));
+	}
+
+	/** Every search stops (the server is stopping). */
+	static void clear() {
+		for (Search search : SEARCHES.values()) end(search);
+		SEARCHES.clear();
 	}
 
 	// ================================================================== the course
@@ -227,7 +304,7 @@ final class AirTrial implements TrialSession {
 		launched = false;
 		Trials.airStarted(p, this);
 		Fx.send(level, "trials.gate", start.add(0, 1, 0), Vec3.ZERO, 1.4f, SKY);
-		AvatarBending.LOGGER.info("Air trial course for {} at {}", p.getName().getString(), platform);
+		AvatarBending.LOGGER.info("Air trial: course for {} at {}", p.getName().getString(), platform);
 	}
 
 	@Override

@@ -66,23 +66,32 @@ public class TrialRingRenderer extends EntityRenderer<TrialRing, TrialRingRender
 		int count = Math.max(24, (int) (r * 9));
 		float size = s.stage == TrialRing.NEXT ? 0.34f : 0.26f;
 		float spin = t * (s.stage == TrialRing.NEXT ? 0.03f : 0.01f);
-		collector.order(2).submitCustomGeometry(pose, SoftGlow.overType(), (p, b) -> {
-			for (int k = 0; k < count; k++) {
-				double a = k * Math.PI * 2 / count + spin;
-				Vec3 at = u.scale(Math.cos(a) * r).add(v.scale(Math.sin(a) * r));
-				SoftGlow.blobOver(p, b, (float) at.x, (float) at.y, (float) at.z, size, bead);
-				if (k % 2 == 0) SoftGlow.blobOver(p, b, (float) at.x, (float) at.y, (float) at.z, size * 2.6f, halo);
+		// faced to the eye: the camera in the ring's own space
+		SoftGlow.Facing glow = new SoftGlow.Facing(camera.pos.subtract(s.x, s.y, s.z));
+		for (int k = 0; k < count; k++) {
+			double a = k * Math.PI * 2 / count + spin;
+			Vec3 at = u.scale(Math.cos(a) * r).add(v.scale(Math.sin(a) * r));
+			glow.ball((float) at.x, (float) at.y, (float) at.z, size, bead);
+			if (k % 2 == 0) glow.ball((float) at.x, (float) at.y, (float) at.z, size * 2.6f, halo);
+		}
+		// the next ring holds a faint veil of light, so it reads as a way through
+		if (s.stage == TrialRing.NEXT) {
+			for (int k = 0; k < 6; k++) {
+				double a = k * Math.PI / 3 + spin * 2;
+				Vec3 at = u.scale(Math.cos(a) * r * 0.45).add(v.scale(Math.sin(a) * r * 0.45));
+				glow.ball((float) at.x, (float) at.y, (float) at.z, r * 0.55f, scale(0x30281A, pulse));
 			}
-			// the next ring holds a faint veil of light, so it reads as a way through
-			if (s.stage == TrialRing.NEXT) {
-				for (int k = 0; k < 6; k++) {
-					double a = k * Math.PI / 3 + spin * 2;
-					Vec3 at = u.scale(Math.cos(a) * r * 0.45).add(v.scale(Math.sin(a) * r * 0.45));
-					SoftGlow.blobOver(p, b, (float) at.x, (float) at.y, (float) at.z, r * 0.55f, scale(0x30281A, pulse));
-				}
-			}
-		});
+		}
+		glow.submit(pose, collector, 2);
+		submits++;
 		super.submit(s, pose, collector, camera);
+	}
+
+	/** How many times a ring was drawn (the in-game picture test logs it). */
+	private static int submits;
+
+	public static int submits() {
+		return submits;
 	}
 
 	private static int scale(int rgb, float k) {

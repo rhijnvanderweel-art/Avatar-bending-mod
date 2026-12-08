@@ -42,8 +42,16 @@ public class TrialOrbRenderer extends EntityRenderer<TrialOrb, TrialOrbRenderer.
 		return false;
 	}
 
+	/** How many times an orb was drawn (the in-game picture test logs it: decision 135). */
+	private static int submits;
+
+	public static int submits() {
+		return submits;
+	}
+
 	@Override
 	public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+		submits++;
 		float t = s.ageInTicks + (s.seed % 97);
 		float bob = (float) Math.sin(t * 0.08) * 0.08f;
 		float bounce = s.talking ? (float) Math.abs(Math.sin(t * 0.45)) * 0.18f : 0f;
@@ -53,15 +61,17 @@ public class TrialOrbRenderer extends EntityRenderer<TrialOrb, TrialOrbRenderer.
 		float a1 = t * 0.21f, a2 = -t * 0.17f + 2.1f;
 		float m1x = (float) Math.cos(a1) * 0.62f, m1y = (float) Math.sin(a1 * 1.3f) * 0.18f, m1z = (float) Math.sin(a1) * 0.62f;
 		float m2x = (float) Math.cos(a2) * 0.55f, m2y = (float) Math.cos(a2 * 0.9f) * 0.22f, m2z = (float) Math.sin(a2) * 0.55f;
-		collector.order(3).submitCustomGeometry(pose, SoftGlow.overType(), (p, b) -> {
-			// wide halo, then brighter and brighter towards the core
-			SoftGlow.blobOver(p, b, 0f, y, 0f, 1.35f * breathe, 0x3A3A38);
-			SoftGlow.blobOver(p, b, 0f, y, 0f, 0.8f * breathe, 0x9A9890);
-			SoftGlow.blobOver(p, b, 0f, y, 0f, 0.45f * breathe, 0xF4F0E6);
-			SoftGlow.blobOver(p, b, 0f, y, 0f, 0.26f * breathe, 0xFFFFFF);
-			SoftGlow.blobOver(p, b, m1x, y + m1y, m1z, 0.1f, 0xFFF4D8);
-			SoftGlow.blobOver(p, b, m2x, y + m2y, m2z, 0.08f, 0xE8F4FF);
-		});
+		// faced to the eye: the camera in the orb's own space
+		SoftGlow.Facing glow = new SoftGlow.Facing(camera.pos.subtract(s.x, s.y, s.z));
+		// wide halo, then brighter and brighter towards the core
+		glow.ball(0f, y, 0f, 1.35f * breathe, 0x3A3A38);
+		glow.ball(0f, y, 0f, 0.8f * breathe, 0x9A9890);
+		glow.ball(0f, y, 0f, 0.45f * breathe, 0xF4F0E6);
+		glow.ball(0f, y, 0f, 0.26f * breathe, 0xFFFFFF);
+		glow.ball(0f, y, 0f, 0.16f * breathe, 0xFFFFFF);
+		glow.ball(m1x, y + m1y, m1z, 0.1f, 0xFFF4D8);
+		glow.ball(m2x, y + m2y, m2z, 0.08f, 0xE8F4FF);
+		glow.submit(pose, collector, 3);
 		super.submit(s, pose, collector, camera);
 	}
 }

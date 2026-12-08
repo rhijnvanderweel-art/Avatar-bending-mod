@@ -95,6 +95,12 @@ public class TrialOrb extends Entity {
 		return true;
 	}
 
+	/** Seen from across any room of the trials (its glow is far bigger than its box). */
+	@Override
+	public boolean shouldRenderAtSqrDistance(double distance) {
+		return distance < 96 * 96;
+	}
+
 	@Override
 	public boolean isAttackable() {
 		return false;

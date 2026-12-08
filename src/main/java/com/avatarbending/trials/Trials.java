@@ -135,6 +135,16 @@ public final class Trials {
 		return e.level().dimension() == LEVEL;
 	}
 
+	/** The player's orb, wherever it waits (null when they have none). */
+	public static TrialOrb orbOf(Player p) {
+		return ORBS.get(p.getUUID());
+	}
+
+	/** Whether a course for the player's trial of air is being looked for. */
+	public static boolean searching(Player p) {
+		return SEARCHING.contains(p.getUUID());
+	}
+
 	public static boolean inAirTrial(Player p) {
 		TrialSession s = SESSIONS.get(p.getUUID());
 		return s != null && "air".equals(s.trial());
@@ -782,6 +792,7 @@ public final class Trials {
 		GREET_AT.clear();
 		TALKING.clear();
 		SNUBBED.clear();
+		AirTrial.clear();
 		EXPLAIN.clear();
 		SEARCHING.clear();
 	}

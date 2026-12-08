@@ -13,14 +13,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.block.TrialTileBlock;
+import com.avatarbending.client.render.TrialOrbRenderer;
+import com.avatarbending.client.render.TrialRingRenderer;
 import com.avatarbending.entity.TrialOrb;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModItems;
@@ -81,6 +83,7 @@ public class TrialsShots implements FabricClientGameTest {
 		AvatarBending.LOGGER.info("Shots: in the trials: {}, room {}", server.computeOnServer(s -> Trials.inTrialsLevel(player(s))),
 				server.computeOnServer(s -> Trials.state(player(s)).room));
 		shot(context, n, "hall-arrive");
+		probeOrb(context, "arrived");
 		// the greeting opens greetDelayTicks after arriving; give its first line time to be written out
 		context.waitTicks(80);
 		shot(context, n, "orb-greeting");
@@ -92,6 +95,7 @@ public class TrialsShots implements FabricClientGameTest {
 		view(server, "hall", new Vec3(14.5, 1.6, 17.2), new Vec3(14.5, 2.9, 14.5));
 		context.waitTicks(20);
 		shot(context, n, "hall-orb");
+		probeOrb(context, "the orb up close");
 		view(server, "hall", new Vec3(14.5, 1.5, 9.5), new Vec3(14.5, 4, 1));
 		context.waitTicks(20);
 		shot(context, n, "hall-gate-air");
@@ -122,7 +126,10 @@ public class TrialsShots implements FabricClientGameTest {
 			TrialOrb orb = orb(p);
 			if (orb != null) Trials.talkToOrb(p, orb);
 		});
-		context.waitTicks(70);
+		context.waitTicks(5);
+		context.runOnClient(mc -> AvatarBending.LOGGER.info("Shots: the screen after talking to the water's orb: {}",
+				mc.gui.screen() == null ? "none" : mc.gui.screen().getClass().getSimpleName()));
+		context.waitTicks(65);
 		shot(context, n, "water-orb-menu");
 		server.runOnServer(s -> Trials.choose(player(s), "stay"));
 		context.setScreen(() -> null);
@@ -216,6 +223,7 @@ public class TrialsShots implements FabricClientGameTest {
 		});
 		context.setScreen(() -> null);
 		context.waitTicks(20);
+		AvatarBending.LOGGER.info("Shots: after the fire's exit through the orb: room {}", server.computeOnServer(s -> Trials.state(player(s)).room));
 	}
 
 	/** 0: every tile idle, 1: squares flickering red, 2: fire up; and the safe square (the one left idle), or -1. */
@@ -243,11 +251,15 @@ public class TrialsShots implements FabricClientGameTest {
 	private static void air(ClientGameTestContext context, TestServerContext server, int[] n) {
 		context.setScreen(() -> null);
 		gate(server, "air");
-		// the course is looked for out in the overworld; the player waits in the hall meanwhile
+		// the course is looked for out in the overworld (its chunks are made first); the player waits in the hall meanwhile
 		boolean ready = false;
-		for (int k = 0; k < 60 && !ready; k++) {
+		for (int k = 0; k < 150 && !ready; k++) {
 			context.waitTicks(10);
 			ready = server.computeOnServer(s -> Trials.inAirTrial(player(s)));
+			if (k % 15 == 0 && !ready) {
+				AvatarBending.LOGGER.info("Shots: waiting for the air course: searching {}, room {}", server.computeOnServer(s -> Trials.searching(player(s))),
+						server.computeOnServer(s -> Trials.state(player(s)).room));
+			}
 		}
 		AvatarBending.LOGGER.info("Shots: the air trial's course found: {}", ready);
 		if (!ready) return;
@@ -269,6 +281,23 @@ public class TrialsShots implements FabricClientGameTest {
 		});
 		context.waitTicks(20);
 		shot(context, n, "air-course");
+		context.runOnClient(mc -> AvatarBending.LOGGER.info("Shots: rings drawn {} times, orbs {}", TrialRingRenderer.submits(), TrialOrbRenderer.submits()));
+	}
+
+	/** What the client knows of the orb: whether it has it, where, whether it is near enough to draw, and the draws so far. */
+	private static void probeOrb(ClientGameTestContext context, String when) {
+		context.runOnClient(mc -> {
+			int known = 0;
+			StringBuilder seen = new StringBuilder();
+			Vec3 cam = mc.gameRenderer.mainCamera().position();
+			for (Entity e : mc.level.entitiesForRendering()) {
+				if (!(e instanceof TrialOrb orb)) continue;
+				known++;
+				seen.append(String.format(" [at %.1f %.1f %.1f, %.1f from the camera, near enough %s]", orb.getX(), orb.getY(), orb.getZ(),
+						orb.position().distanceTo(cam), orb.shouldRender(cam.x, cam.y, cam.z)));
+			}
+			AvatarBending.LOGGER.info("Shots: {}: the client knows {} orb(s){}; orbs drawn {} times so far", when, known, seen, TrialOrbRenderer.submits());
+		});
 	}
 
 	// ================================================================== helpers
@@ -315,12 +344,16 @@ public class TrialsShots implements FabricClientGameTest {
 		p.teleport(new TeleportTransition(p.level(), at, Vec3.ZERO, yaw, pitch, TeleportTransition.DO_NOTHING));
 	}
 
+	/** The player's orb as the trials know it, and whether a search round the player finds it too (both are logged). */
 	private static TrialOrb orb(ServerPlayer p) {
-		AABB near = p.getBoundingBox().inflate(48);
-		for (TrialOrb orb : p.level().getEntitiesOfClass(TrialOrb.class, near)) {
-			if (p.getUUID().equals(orb.owner())) return orb;
+		TrialOrb known = Trials.orbOf(p);
+		TrialOrb near = null;
+		for (TrialOrb orb : p.level().getEntitiesOfClass(TrialOrb.class, p.getBoundingBox().inflate(48))) {
+			if (p.getUUID().equals(orb.owner())) near = orb;
 		}
-		return null;
+		AvatarBending.LOGGER.info("Shots: the player's orb: {}, found round the player: {}", known == null ? "none"
+				: (known.isRemoved() ? "removed" : "in " + known.room() + " at " + known.blockPosition().toShortString()), near != null);
+		return known != null && !known.isRemoved() ? known : near;
 	}
 
 	private static ServerPlayer player(MinecraftServer s) {

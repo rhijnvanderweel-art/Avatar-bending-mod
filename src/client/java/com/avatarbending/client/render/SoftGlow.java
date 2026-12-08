@@ -1,12 +1,16 @@
 package com.avatarbending.client.render;
 
+import java.util.Arrays;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 
@@ -95,6 +99,47 @@ public final class SoftGlow {
 							.setLight(WindModels.FULL_BRIGHT).setNormal(p, 0f, 1f, 0f);
 				}
 			}
+		}
+	}
+
+	/**
+	 * Balls of light turned to the eye (decision 135): one square each, faced to the camera the way the fire and air
+	 * sprites are ({@link Vfx#billboard}, {@link Vfx#emit}), so a ball shows the same from every side and never as a
+	 * crossed square seen edge on. The trials' orb and rings are drawn this way: their crossed squares
+	 * ({@link #blobOver}) did not show in the in-game pictures. Gathered first, then sent in one go.
+	 */
+	public static final class Facing {
+		private final float ex, ey, ez;
+		private final float[] quad = new float[20];
+		private float[] pos = new float[20 * 16];
+		private int[] col = new int[16];
+		private int n;
+
+		/** {@code eye}: the camera in the pose's own space (for an entity, the camera's position minus the entity's). */
+		public Facing(Vec3 eye) {
+			this.ex = (float) eye.x;
+			this.ey = (float) eye.y;
+			this.ez = (float) eye.z;
+		}
+
+		/** A ball of radius {@code r} at ({@code x}, {@code y}, {@code z}); the colour is its brightness ({@link #haze}). */
+		public void ball(float x, float y, float z, float r, int rgb) {
+			int c = haze(rgb);
+			if (c == 0 || !Vfx.billboard(quad, x, y, z, ex, ey, ez, r, r, 0f, 0f, 0f, 1f, 1f)) return;
+			if (n == col.length) {
+				pos = Arrays.copyOf(pos, pos.length * 2);
+				col = Arrays.copyOf(col, col.length * 2);
+			}
+			System.arraycopy(quad, 0, pos, n * 20, 20);
+			col[n++] = c;
+		}
+
+		/** Sends the balls gathered so far, with {@link #overType()}, in layer {@code order}. */
+		public void submit(PoseStack pose, SubmitNodeCollector collector, int order) {
+			if (n == 0) return;
+			float[] p2 = Arrays.copyOf(pos, n * 20);
+			int[] c2 = Arrays.copyOf(col, n);
+			collector.order(order).submitCustomGeometry(pose, overType(), (p, b) -> Vfx.emit(p, b, p2, c2));
 		}
 	}
 }
