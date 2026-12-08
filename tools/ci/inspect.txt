@@ -1,4 +1,6 @@
-src net.minecraft.client.renderer.entity.EntityRenderer
-src net.minecraft.client.renderer.LevelRenderer
-javapg net.minecraft.world.entity.Entity (shouldRender|viewScale|getBoundingBoxForCulling|isInvisible\(\))
-javapg net.minecraft.client.renderer.entity.EntityRenderDispatcher (shouldRender|submit|extract)
+grep client/.*Extract
+grep client/renderer/state/level/
+src net.minecraft.client.renderer.chunk.SectionRenderDispatcher
+src net.minecraft.server.level.ServerChunkCache
+src net.minecraft.world.level.TicketStorage
+src net.minecraft.server.level.Ticket
