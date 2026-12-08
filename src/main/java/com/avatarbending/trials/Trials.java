@@ -267,16 +267,16 @@ public final class Trials {
 		return TrialLayout.Box.of(box).world(TrialLayout.origin(instance, room));
 	}
 
-	private static JsonObject gate(String trial) {
+	static JsonObject gate(String trial) {
 		return TrialLayout.room("hall").json().getAsJsonObject("gates").getAsJsonObject(trial);
 	}
 
-	private static BlockPos at(int instance, String room, JsonArray xyz) {
+	static BlockPos at(int instance, String room, JsonArray xyz) {
 		return TrialLayout.origin(instance, room).offset(xyz.get(0).getAsInt(), xyz.get(1).getAsInt(), xyz.get(2).getAsInt());
 	}
 
 	/** The hall's gates as the player's progress has them: closed before they agree, then open, sealed when passed. */
-	private static void setGates(ServerLevel level, TrialState s) {
+	static void setGates(ServerLevel level, TrialState s) {
 		for (String trial : TRIALS) {
 			TrialVeilBlock.Gate want = s.passed(trial) ? TrialVeilBlock.Gate.SEALED : s.accepted ? TrialVeilBlock.Gate.OPEN : TrialVeilBlock.Gate.CLOSED;
 			JsonArray plane = gate(trial).getAsJsonArray("plane");
@@ -688,7 +688,7 @@ public final class Trials {
 	}
 
 	/** A Potion of Trials that is gone for good (burned, blown up, despawned, in the void) sends the egg back. */
-	private static void onUnload(Entity entity, ServerLevel level) {
+	static void onUnload(Entity entity, ServerLevel level) {
 		if (!(entity instanceof ItemEntity item)) return;
 		Entity.RemovalReason why = entity.getRemovalReason();
 		if (why == null || !why.shouldDestroy()) return;

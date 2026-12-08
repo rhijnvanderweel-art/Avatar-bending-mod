@@ -1,0 +1,196 @@
+package com.avatarbending.trials;
+
+import java.util.List;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+import com.avatarbending.block.TrialVeilBlock;
+import com.avatarbending.registry.ModBlocks;
+import com.avatarbending.registry.ModItems;
+
+/**
+ * Part of the CI smoke test (decision 135; the world test calls it in both editions): the Avatar trials' layout and
+ * dimension are there; every room is placed for real at an instance no player is ever given (a negative one); each
+ * room's start leaves room to stand on a floor and its orb floats free; the hall's four gates are filled with closed
+ * veils of their own element, which the game opens and seals as a player goes; the water room's pool is still water and
+ * its way out a veil; the earth course ends on a platform high above its start; the fire grid has every square; and a
+ * Potion of Trials lost in the world puts the dragon egg back on the End's fountain, once. Fake players never tick and
+ * are in no player list, so walking the trials with the orb is tried by hand (TESTING.md).
+ */
+public final class TrialsTest {
+	private static final int INSTANCE = -3;
+
+	private TrialsTest() {
+	}
+
+	public static void run(MinecraftServer server, List<String> problems) {
+		if (!TrialLayout.loaded()) {
+			problems.add("trials: the layout (data/avatarbending/trials/layout.json) was not loaded");
+			return;
+		}
+		ServerLevel level = Trials.level(server);
+		if (level == null) {
+			problems.add("trials: the trials dimension " + Trials.LEVEL.identifier() + " is missing");
+			return;
+		}
+		for (String room : List.of("hall", "water", "earth", "fire")) {
+			if (!Trials.place(level, INSTANCE, room)) {
+				problems.add("trials: the " + room + " room could not be placed");
+				return;
+			}
+			startFree(level, room, problems);
+		}
+		hall(level, problems);
+		water(level, problems);
+		earth(level, problems);
+		fire(level, problems);
+		egg(server, problems);
+	}
+
+	/** Where a player arrives in a room: two blocks to stand in, a floor under them; the orb floats in the open. */
+	private static void startFree(ServerLevel level, String room, List<String> problems) {
+		TrialLayout.Room r = TrialLayout.room(room);
+		BlockPos feet = BlockPos.containing(TrialLayout.world(INSTANCE, room, r.start()));
+		for (BlockPos q : List.of(feet, feet.above())) {
+			if (solid(level, q)) problems.add("trials: the " + room + " room's start " + q.toShortString() + " is inside " + name(level, q));
+		}
+		if (!solid(level, feet.below())) problems.add("trials: nothing to stand on under the " + room + " room's start (" + name(level, feet.below()) + ")");
+		BlockPos orb = BlockPos.containing(TrialLayout.world(INSTANCE, room, r.orb()));
+		if (solid(level, orb)) problems.add("trials: the " + room + " room's orb is inside " + name(level, orb));
+	}
+
+	/** The gates: closed veils of their own element, opened when the player agrees, sealed when a trial is passed. */
+	private static void hall(ServerLevel level, List<String> problems) {
+		for (String trial : Trials.TRIALS) veils(level, trial, TrialVeilBlock.Gate.CLOSED, problems);
+		TrialState s = new TrialState();
+		s.instance = INSTANCE;
+		s.accepted = true;
+		Trials.setGates(level, s);
+		for (String trial : Trials.TRIALS) veils(level, trial, TrialVeilBlock.Gate.OPEN, problems);
+		s.done.add("air");
+		Trials.setGates(level, s);
+		veils(level, "air", TrialVeilBlock.Gate.SEALED, problems);
+		veils(level, "water", TrialVeilBlock.Gate.OPEN, problems);
+	}
+
+	private static void veils(ServerLevel level, String trial, TrialVeilBlock.Gate want, List<String> problems) {
+		JsonArray plane = Trials.gate(trial).getAsJsonArray("plane");
+		BlockPos a = Trials.at(INSTANCE, "hall", plane.get(0).getAsJsonArray()), b = Trials.at(INSTANCE, "hall", plane.get(1).getAsJsonArray());
+		int ok = 0, total = 0;
+		String other = null;
+		for (BlockPos q : BlockPos.betweenClosed(a, b)) {
+			total++;
+			BlockState st = level.getBlockState(q);
+			if (st.is(ModBlocks.TRIAL_VEIL) && st.getValue(TrialVeilBlock.KIND).getSerializedName().equals(trial) && st.getValue(TrialVeilBlock.GATE) == want) ok++;
+			else if (other == null) other = q.toShortString() + " is " + st;
+		}
+		if (total == 0 || ok != total) {
+			problems.add("trials: " + ok + " of the " + total + " blocks of the hall's " + trial + " gate are " + want.getSerializedName() + " " + trial
+					+ " veils (" + other + ")");
+		}
+	}
+
+	/** The pool: still water over most of it (half walls stand in it), a veil over the way out. */
+	private static void water(ServerLevel level, List<String> problems) {
+		TrialLayout.Room r = TrialLayout.room("water");
+		BlockPos origin = TrialLayout.origin(INSTANCE, "water");
+		AABB pool = r.box("pool").world(origin);
+		int cells = (int) Math.round((pool.maxX - pool.minX) * (pool.maxZ - pool.minZ));
+		int water = count(level, pool, ModBlocks.TRIAL_WATER);
+		if (water < cells * 0.7) problems.add("trials: the water room's pool holds " + water + " blocks of still water for its " + cells + " cells");
+		if (count(level, r.box("exit").world(origin), ModBlocks.TRIAL_VEIL) == 0) problems.add("trials: no veil over the water room's way out");
+	}
+
+	/** The earth course climbs: its finish is high above the start and has a platform under it. */
+	private static void earth(ServerLevel level, List<String> problems) {
+		TrialLayout.Room r = TrialLayout.room("earth");
+		BlockPos origin = TrialLayout.origin(INSTANCE, "earth");
+		AABB finish = r.box("finish").world(origin);
+		if (finish.minY - (origin.getY() + r.start().y) < 20) {
+			problems.add("trials: the earth course's finish is only " + (finish.minY - origin.getY() - r.start().y) + " blocks above its start");
+		}
+		AABB under = new AABB(finish.minX, finish.minY - 1, finish.minZ, finish.maxX, finish.minY, finish.maxZ);
+		int floor = 0;
+		for (BlockPos q : blocks(under)) {
+			if (solid(level, q)) floor++;
+		}
+		if (floor == 0) problems.add("trials: nothing to stand on at the earth course's finish (y " + (int) (finish.minY - 1) + ")");
+	}
+
+	/** The fire grid: squares by squares tiles of tile by tile blocks each. */
+	private static void fire(ServerLevel level, List<String> problems) {
+		JsonObject grid = TrialLayout.room("fire").json().getAsJsonObject("grid");
+		int squares = grid.get("squares").getAsInt(), tile = grid.get("tile").getAsInt();
+		BlockPos corner = TrialLayout.origin(INSTANCE, "fire").offset(grid.get("x").getAsInt(), grid.get("y").getAsInt(), grid.get("z").getAsInt());
+		int span = squares * (tile + 1) - 1;
+		int tiles = count(level, new AABB(corner.getX(), corner.getY(), corner.getZ(), corner.getX() + span, corner.getY() + 1, corner.getZ() + span),
+				ModBlocks.TRIAL_TILE);
+		if (tiles != squares * squares * tile * tile) problems.add("trials: the fire grid has " + tiles + " tiles, not " + squares * squares * tile * tile);
+	}
+
+	/**
+	 * A Potion of Trials gone for good (a burned or despawned item) brings the egg back on the End's fountain; a second
+	 * loss does not stack another on it; an emptied item (picked up) brings nothing. The egg is taken away again after.
+	 */
+	private static void egg(MinecraftServer server, List<String> problems) {
+		ServerLevel end = server.getLevel(Level.END);
+		if (end == null) return;
+		BlockPos before = DragonEgg.respawn(server);
+		if (before != null) end.setBlock(before, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		ServerLevel overworld = server.overworld();
+		ItemEntity empty = new ItemEntity(overworld, 0, 100, 0, ItemStack.EMPTY);
+		empty.discard();
+		Trials.onUnload(empty, overworld);
+		if (before != null && end.getBlockState(before).is(Blocks.DRAGON_EGG)) problems.add("trials: a picked-up Potion of Trials brought the egg back");
+		ItemEntity lost = new ItemEntity(overworld, 0, 100, 0, new ItemStack(ModItems.POTION_OF_TRIALS));
+		lost.discard();
+		Trials.onUnload(lost, overworld);
+		BlockPos at = DragonEgg.respawn(server);
+		if (at == null) {
+			problems.add("trials: a lost Potion of Trials did not bring the dragon egg back (nothing at the End's origin?)");
+			return;
+		}
+		if (!end.getBlockState(at).is(Blocks.DRAGON_EGG)) problems.add("trials: the dragon egg is not where the fountain's top is (" + at.toShortString() + ")");
+		int eggs = 0;
+		for (int dy = -3; dy <= 3; dy++) {
+			if (end.getBlockState(at.above(dy)).is(Blocks.DRAGON_EGG)) eggs++;
+		}
+		if (eggs != 1) problems.add("trials: " + eggs + " dragon eggs on the End's fountain after two returns");
+		end.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+	}
+
+	private static boolean solid(ServerLevel level, BlockPos q) {
+		return !level.getBlockState(q).getCollisionShape(level, q).isEmpty();
+	}
+
+	private static String name(ServerLevel level, BlockPos q) {
+		return BuiltInRegistries.BLOCK.getKey(level.getBlockState(q).getBlock()).getPath();
+	}
+
+	/** The blocks of a box whose upper corner is exclusive. */
+	private static Iterable<BlockPos> blocks(AABB box) {
+		return BlockPos.betweenClosed((int) Math.floor(box.minX), (int) Math.floor(box.minY), (int) Math.floor(box.minZ), (int) Math.ceil(box.maxX) - 1,
+				(int) Math.ceil(box.maxY) - 1, (int) Math.ceil(box.maxZ) - 1);
+	}
+
+	private static int count(ServerLevel level, AABB box, Block block) {
+		int n = 0;
+		for (BlockPos q : blocks(box)) {
+			if (level.getBlockState(q).is(block)) n++;
+		}
+		return n;
+	}
+}

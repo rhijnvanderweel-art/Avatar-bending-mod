@@ -21,18 +21,21 @@ final class DragonEgg {
 	private DragonEgg() {
 	}
 
-	static void respawn(MinecraftServer server) {
+	/** Puts the egg back; returns where an egg now sits on the fountain (null: no End, or nothing to put it on). */
+	static BlockPos respawn(MinecraftServer server) {
 		ServerLevel end = server.getLevel(Level.END);
-		if (end == null) return;
+		if (end == null) return null;
 		// the fountain's middle pillar stands on the End's origin; the dragon puts its egg on top of it the same way
 		BlockPos top = end.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO);
-		if (end.getBlockState(top.below()).is(Blocks.DRAGON_EGG) || end.getBlockState(top).is(Blocks.DRAGON_EGG)) return;
+		if (end.getBlockState(top.below()).is(Blocks.DRAGON_EGG)) return top.below();
+		if (end.getBlockState(top).is(Blocks.DRAGON_EGG)) return top;
 		if (top.getY() <= end.getMinY() + 1) {
 			AvatarBending.LOGGER.warn("No End fountain to put the dragon egg back on (nothing at the End's origin)");
-			return;
+			return null;
 		}
 		end.setBlock(top, Blocks.DRAGON_EGG.defaultBlockState(), Block.UPDATE_ALL);
 		BendingSounds.play(end, Vec3.atCenterOf(top), "trials.egg_return", 1f);
 		AvatarBending.LOGGER.info("The dragon egg is back on the End's fountain at {}", top);
+		return top;
 	}
 }

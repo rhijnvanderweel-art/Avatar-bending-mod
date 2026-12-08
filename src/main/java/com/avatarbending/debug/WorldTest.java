@@ -89,6 +89,8 @@ final class WorldTest {
 			entrances(server, problems);
 		}
 		earthLift(server, problems);
+		// decision 135: the Avatar trials, in both editions
+		com.avatarbending.trials.TrialsTest.run(server, problems);
 	}
 
 	/**

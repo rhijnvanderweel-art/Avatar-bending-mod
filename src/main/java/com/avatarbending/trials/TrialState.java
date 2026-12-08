@@ -39,7 +39,8 @@ public final class TrialState {
 			Codec.STRING.listOf().optionalFieldOf("done", List.of()).forGetter(s -> s.done),
 			Return.CODEC.optionalFieldOf("back").forGetter(s -> Optional.ofNullable(s.back)),
 			ItemStack.OPTIONAL_CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(s -> s.items),
-			Codec.STRING.optionalFieldOf("element", "").forGetter(s -> s.element)
+			Codec.STRING.optionalFieldOf("element", "").forGetter(s -> s.element),
+			MobEffectInstance.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(s -> s.effects)
 	).apply(i, TrialState::new));
 
 	/** In the trials now (from drinking until leaving). */
