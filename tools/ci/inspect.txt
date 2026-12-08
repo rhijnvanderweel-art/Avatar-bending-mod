@@ -1,3 +1,32 @@
-javapg net.minecraft.client.renderer.entity.state.LivingEntityRenderState (xRot|yRot|ageInTicks)
-javapg net.minecraft.client.model.HumanoidModel (root|head|body)
-javapg net.minecraft.client.model.geom.ModelPart (xRot|x;|translateAndRotate)
+javapg net.minecraft.world.entity.player.Player (?i)(experience|drop|interactOn|mayBuild|getAbilities)
+javapg net.minecraft.server.level.ServerPlayer (?i)(experience|drop|teleport|changeDimension|setGameMode|isChangingDimension)
+javapg net.minecraft.world.entity.player.Inventory (?i)(getContainerSize|clearContent|INVENTORY_SIZE|getSelected|setSelected|add\(|EQUIPMENT|placeItemBackInInventory)
+javapg net.minecraft.server.level.ChunkMap (?i)(exist|read|stored|isChunk|chunkStatus|getChunkGenerator|randomState|generatorState|ioworker|chunkScanner)
+javapg net.minecraft.world.level.chunk.storage.ChunkStorage (?i)(read|exist|old|chunkScanner|isOld)
+javapg net.minecraft.world.level.chunk.storage.IOWorker (?i)(read|exist|isOld|hasData|scan|load)
+javapg net.minecraft.server.level.ServerChunkCache (?i)(hasChunk|getChunkNow|addTicket|removeTicket|randomState|getGenerator|chunkMap|getChunkFuture)
+javapg net.minecraft.server.level.TicketType (?i)(public|static)
+javapg net.minecraft.world.level.chunk.ChunkGenerator (?i)getBaseHeight
+javapg net.minecraft.world.level.dimension.end.EndDragonFight (?i)(egg|portal|location|podium|origin|killed)
+grep EndPodium
+javapg net.minecraft.world.level.levelgen.feature.EndPodiumFeature (?i)(location|static)
+javapg net.minecraft.world.entity.item.ItemEntity (?i)(remove|discard|getItem|hurt|age|lifespan|despawn|setUnlimitedLifetime|tick\()
+javapg net.minecraft.world.entity.Entity (?i)(getRemovalReason|setRemoved|onRemoval|remove\(|shouldBeSaved|isPickable|isAttackable|interact|defineSynchedData|readAdditionalSaveData|addAdditionalSaveData|setNoGravity|horizontalCollision|verticalCollision|onGround\(|isInWater|hurtServer|skipAttackInteraction|canBeHitByProjectile)
+javap net.minecraft.world.entity.Entity$RemovalReason
+javapg net.minecraft.world.entity.EntityType$Builder (?i)(noSave|noSummon|fireImmune|clientTrackingRange|updateInterval|sized|of\()
+javapg net.minecraft.world.item.component.Fireworks (?i)(<init>|flight|CODEC|explosions)
+javapg net.minecraft.core.component.DataComponents (?i)(FIREWORKS|UNBREAKABLE|GLIDER|ENCHANTMENT_GLINT_OVERRIDE|CONSUMABLE|ITEM_NAME|LORE|RARITY)
+javapg net.minecraft.world.item.component.Unbreakable (?i)(<init>|INSTANCE)
+javapg net.minecraft.world.entity.LivingEntity (?i)(fallFlying|glid)
+javapg net.minecraft.world.level.border.WorldBorder (?i)(isWithinBounds|getSize|getCenter|getMin|getMax)
+javapg net.minecraft.world.item.Items (ELYTRA|FIREWORK_ROCKET|DRAGON_EGG|DIAMOND;|GLASS_BOTTLE)
+res data/minecraft/recipe/beacon.json
+javapg net.minecraft.world.entity.ExperienceOrb (?i)(playerTouch|award|repairPlayerItems)
+fgrep (?i)(experience|itementity|droppeditem|dropitem)
+javapg net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate (?i)(placeInWorld|getSize)
+javapg net.minecraft.world.level.block.state.BlockBehaviour$Properties (?i)(noCollision|lightLevel|noOcclusion|strength|noLootTable|pushReaction|replaceable|instabreak|noTerrainParticles|emissiveRendering|mapColor|air\(|isViewBlocking)
+javapg net.minecraft.world.level.block.Block (?i)(createBlockStateDefinition|registerDefaultState|stateDefinition)
+javapg net.minecraft.world.level.block.state.BlockBehaviour (?i)(getShape|getCollisionShape|getVisualShape|propagatesSkylightDown|getLightBlock|skipRendering|getOcclusionShape|entityInside|stepOn|getRenderShape)
+javapg net.minecraft.world.level.block.state.properties.EnumProperty (?i)create
+javapg net.minecraft.world.level.block.state.properties.IntegerProperty (?i)create
+src net.minecraft.world.level.dimension.end.EndDragonFight
