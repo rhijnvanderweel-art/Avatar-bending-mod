@@ -223,7 +223,8 @@ public class TrialsShots implements FabricClientGameTest {
 		});
 		context.setScreen(() -> null);
 		context.waitTicks(20);
-		AvatarBending.LOGGER.info("Shots: after the fire's exit through the orb: room {}", server.computeOnServer(s -> Trials.state(player(s)).room));
+		String after = server.computeOnServer(s -> Trials.state(player(s)).room);
+		AvatarBending.LOGGER.info("Shots: after the fire's exit through the orb: room {}", after);
 	}
 
 	/** 0: every tile idle, 1: squares flickering red, 2: fire up; and the safe square (the one left idle), or -1. */
