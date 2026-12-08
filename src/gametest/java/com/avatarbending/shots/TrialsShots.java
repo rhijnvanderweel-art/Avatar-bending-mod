@@ -43,9 +43,12 @@ public class TrialsShots implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		context.runOnClient(mc -> mc.options.renderDistance().set(8));
+		// a short view distance while the world first loads (waiting for eight chunks round timed out under software
+		// rendering), then more for the pictures, as the other shots do
+		context.runOnClient(mc -> mc.options.renderDistance().set(5));
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender();
+			context.runOnClient(mc -> mc.options.renderDistance().set(8));
 			TestServerContext server = world.getServer();
 			server.runCommand("gamemode creative @a");
 			server.runCommand("element @a water");
