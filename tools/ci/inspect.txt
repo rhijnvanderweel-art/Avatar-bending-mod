@@ -1,10 +1,4 @@
-javapg net.minecraft.world.effect.MobEffectInstance (CODEC|MobEffectInstance\(|copy)
-javapg net.minecraft.world.entity.LivingEntity (removeAllEffects|stopFallFlying|isFallFlying|getActiveEffects)
-javap net.minecraft.util.Prediction
-javapg net.minecraft.world.level.Level (ResourceKey<net.minecraft.world.level.Level> (END|OVERWORLD|NETHER))
-javapg net.minecraft.world.entity.Entity\$RemovalReason (shouldDestroy|shouldSave)
-javapg net.minecraft.util.Mth (RAD_TO_DEG|DEG_TO_RAD)
-javapg net.minecraft.server.level.ServerPlayer (drop\(|sendOverlayMessage|sendSystemMessage|teleport\()
-javapg net.minecraft.world.item.component.Consumables (DEFAULT_DRINK)
-javapg net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate (placeInWorld)
-javapg net.minecraft.world.entity.player.Inventory (getContainerSize|clearContent|getItem\(|setItem\(|add\(|getSelectedSlot|getNonEquipmentItems)
+src net.minecraft.client.renderer.entity.EntityRenderer
+src net.minecraft.client.renderer.LevelRenderer
+javapg net.minecraft.world.entity.Entity (shouldRender|viewScale|getBoundingBoxForCulling|isInvisible\(\))
+javapg net.minecraft.client.renderer.entity.EntityRenderDispatcher (shouldRender|submit|extract)
