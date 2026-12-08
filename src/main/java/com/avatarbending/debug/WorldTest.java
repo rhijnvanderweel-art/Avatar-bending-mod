@@ -281,13 +281,16 @@ final class WorldTest {
 		}
 		if (blocked > 0) problems.add(name + ": " + blocked + " blocks stop a fall down the shaft, the first at y " + firstBlocked);
 		int r = com.avatarbending.world.entrance.ShaftShape.halfWidth();
+		com.avatarbending.world.entrance.ShaftShape shape = com.avatarbending.world.entrance.Entrances.shape(level, middle);
 		int leaks = 0, fluids = 0, firstLeak = Integer.MIN_VALUE;
+		String how = "";
 		for (int y = middle.getY() - 1; y >= level.getMinY(); y -= 2) {
 			// the open blocks round the column at this height: none may reach the edge of the shaft's box
 			java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
 			java.util.Set<BlockPos> seen = new java.util.HashSet<>();
 			todo.add(new BlockPos(middle.getX(), y, middle.getZ()));
 			boolean leaked = false;
+			BlockPos breach = null;
 			while (!todo.isEmpty() && !leaked) {
 				BlockPos q = todo.poll();
 				if (!seen.add(q)) continue;
@@ -295,8 +298,14 @@ final class WorldTest {
 				if (!level.getFluidState(q).isEmpty()) fluids++;
 				boolean open = s.isAir() || !level.getFluidState(q).isEmpty() || s.getCollisionShape(level, q).isEmpty();
 				if (!open) continue;
+				// the first open block the shape does not leave open: where the wall should have been
+				if (breach == null && shape != null && shape.kind(q.getX(), q.getY(), q.getZ()) != com.avatarbending.world.entrance.ShaftShape.OPEN) breach = q;
 				if (Math.abs(q.getX() - middle.getX()) >= r || Math.abs(q.getZ() - middle.getZ()) >= r) {
 					leaked = true;
+					if (firstLeak == Integer.MIN_VALUE) {
+						how = " (out at " + q.toShortString() + ", " + blockName(level, q) + (breach == null ? "" : "; first through "
+								+ breach.toShortString() + ", " + blockName(level, breach) + ", the shape's kind " + shape.kind(breach.getX(), breach.getY(), breach.getZ())) + ")";
+					}
 					break;
 				}
 				todo.add(q.east());
@@ -309,7 +318,8 @@ final class WorldTest {
 				if (firstLeak == Integer.MIN_VALUE) firstLeak = y;
 			}
 		}
-		if (leaks > 0) problems.add(name + ": the shaft is open to the rock round it at " + leaks + " heights, the first y " + firstLeak);
+		if (shape == null) problems.add(name + ": the shaft's shape could not be found from its seal");
+		if (leaks > 0) problems.add(name + ": the shaft is open to the rock round it at " + leaks + " heights, the first y " + firstLeak + how);
 		if (fluids > 0) problems.add(name + ": " + fluids + " blocks of water or lava in the shaft");
 	}
 

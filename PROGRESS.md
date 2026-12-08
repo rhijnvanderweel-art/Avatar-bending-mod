@@ -1764,6 +1764,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Six achievements**: The Trials Begin, On the Wind, Still Waters, The Long Climb, Through the Fire, The Avatar Reborn.
 - **Both jars**: the trials are in the full and in the lite jar.
 - **The world test** places every room of the trials for real and checks the starts, the gates (closed, opened, sealed), the pool, the earth course's finish, the fire grid and the dragon egg's return.
+- **Found on the way: the element entrances' shafts are always closed now.** A test build failed because a water entrance's shaft was open to a cave at y -18. The shaft's wall followed the distance from its axis alone, and where a ledge reached in sharply the wall missed the open space beside it: about one shaft in a hundred had a gap like that (a copy of the shape in Python found them). The wall is now grown out of the open space, at least two blocks thick everywhere, above and below too; the rough look stays the same. When it fails, the world test now says where the flood got out and through what.
 
 **Animations**
 
@@ -1783,6 +1784,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - A potion that is lost without an item entity (cleared with `/clear`, or inside a shulker box that is destroyed) is not noticed, so the egg does not come back for it.
 - The orb, the rings and the trials' state are server-side; a server restart while someone is in the trials puts them back in the hall when they join (their items stay safe).
 - The earth course's time (about 45 seconds) is estimated from the jump distances; the real time depends on the player.
+- Entrance shafts generated before this round keep their blocks: a rare old one may still have its gap (new ones cannot).
 - **The jars**: see the release link at the end of the round.
 
 **Deviations**

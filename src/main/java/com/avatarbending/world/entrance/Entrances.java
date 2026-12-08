@@ -234,6 +234,12 @@ public final class Entrances {
 		return false;
 	}
 
+	/** The shape of the shaft under the seal whose middle block is {@code middle}, or null (the world test reads it). */
+	public static ShaftShape shape(ServerLevel level, BlockPos middle) {
+		EntranceShaftPiece shaft = shaft(level, middle);
+		return shaft == null ? null : shaft.shape();
+	}
+
 	/** The shaft under the seal whose middle block is {@code middle}, or null. */
 	private static EntranceShaftPiece shaft(ServerLevel level, BlockPos middle) {
 		StructureStart start = start(level, middle);

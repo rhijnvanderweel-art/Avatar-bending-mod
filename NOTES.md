@@ -1327,7 +1327,11 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
     air) or SHELL (rock behind it). The open radius `radius` with noise (`roughness`), chambers (`chamber`), ledges
     (`ledge`), a wandering axis (`wobble`), a collar of 3 x 3 right under the seal widening over `flare` blocks, and a
     `throat` near the bottom; everything is passage stone, so neither caves nor water reach in (the world test floods
-    a plane round it). The piece writes per chunk in two passes, rock and air, then decoration: rune bands every
+    a plane round it). Since decision 135 the wall is grown out of the open space: every block touching an open one
+    (faces, edges, corners, the layers above and below too) is SKIN and every block within two of one is at least SHELL,
+    with the radial rule only adding to it; a layer's kinds are worked out once for the whole box and the piece keeps
+    its shape (`EntranceShaftPiece.shape`). The radial rule alone left gaps where a ledge reached in sharply (about one
+    shaft in a hundred; the world test's flood caught one through a cave at y -18). The piece writes per chunk in two passes, rock and air, then decoration: rune bands every
     `runeBandSpacing`, `runeChance`, element accents (`accentChance`: magma, blackstone, gilded blackstone; packed ice,
     prismarine, sea lantern; moss, mossy cobblestone, deepslate emerald ore; calcite, diorite, pearlescent froglight),
     element crystals facing out of the wall (`crystalChance`), glow lichen (`lichenChance`), cave vines with berries
@@ -1543,20 +1547,25 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   `AttackEntityCallback`, `ALLOW_DAMAGE` (only damage that bypasses invulnerability), food topped up. Join, respawn and
   a lost session put the player back in the hall; `clear` on server stop.
 - **The trials**: `AirTrial.search` picks random spots `minDistance` to `maxDistance` out and reads the region files of
-  every other chunk round it through `chunkMap.read` (in the background) until none was ever saved, then `prepare`
-  reads the terrain's height there (`getBaseHeight`), holds the area with a chunk ticket and builds the 3 by 2
-  platform from `TempBlocks`; rings (`TrialRing`, state waiting/next/passed) on a loop of `courseRadius`; a ring is
-  passed when the segment flown in a tick crosses its plane inside its radius. `TrialGear` marks the elytra and rockets
-  (`ModItems.TRIAL_GEAR` component): `ServerPlayerMixin` undoes their drops, `strip` takes them away when the air trial
-  ends, on death, on logout and from anyone outside it. `WaterTrial` measures the horizontal speed in the pool (`stir`);
-  `EarthTrial` passes on the finish box and comforts after a fall; `FireTrial` picks a reachable safe square, sets the
-  tiles (`TrialTileBlock.PHASE` idle/warn/burn) and checks the feet against the safe square (`edgeSlack`).
+  every other chunk round it through `chunkMap.read` (in the background) until none was ever saved, then `prepare` reads
+  the terrain's height there (`getBaseHeight`), holds the area with a chunk ticket (renewed every 2 seconds while its
+  far chunks are made: a ticket with a timeout counts down once the middle chunk is done) and builds the 3 by 2 platform
+  from `TempBlocks`. A search (`Search`, one per player in `SEARCHES`) gives up after `searchTimeoutTicks` or
+  `searchTries` and sends the player's `airFailed`; every step is logged (`Air trial: ...`); rings (`TrialRing`, state
+  waiting/next/passed) on a loop of `courseRadius`; a ring is passed when the segment flown in a tick crosses its plane
+  inside its radius. `TrialGear` marks the elytra and rockets (`ModItems.TRIAL_GEAR` component): `ServerPlayerMixin`
+  undoes their drops, `strip` takes them away when the air trial ends, on death, on logout and from anyone outside it.
+  `WaterTrial` measures the horizontal speed in the pool (`stir`); `EarthTrial` passes on the finish box and comforts
+  after a fall; `FireTrial` picks a reachable safe square, sets the tiles (`TrialTileBlock.PHASE` idle/warn/burn) and
+  checks the feet against the safe square (`edgeSlack`).
 - **The egg** (`DragonEgg.respawn`): on the End's exit fountain (the motion-blocking height at 0, 0), unless an egg is
   already there. Called on no, on quit, from `onUnload` for a destroyed (not unloaded, not emptied by a pickup)
   `ItemEntity` holding the potion, and after `becomeAvatar` only with `eggReturnsAfterAvatar`.
-- **Client**: `TrialOrbRenderer`, `TrialRingRenderer` (soft glows, `SoftGlow.overType`), `TrialsClientFx` (`trials.*`
-  bursts), the orb's voice in `TalkScreen` (a higher blip), the `avatar_trials` notice in `Feedback`. Textures, block
-  models and the portrait come from `tools/trials_textures.py` (called by `gen_textures.py`).
+- **Client**: `TrialOrbRenderer`, `TrialRingRenderer` (soft glows as quads facing the eye, `SoftGlow.Facing`, the same
+  path as the fire and air sprites; `SoftGlow.blobOver`'s crossed squares never showed in the in-game pictures),
+  `TrialsClientFx` (`trials.*` bursts), the orb's voice in `TalkScreen` (a higher blip), the `avatar_trials` notice in
+  `Feedback`. Textures, block models and the portrait come from `tools/trials_textures.py` (called by
+  `gen_textures.py`).
 - **Tests**: `TrialsTest` (run by `WorldTest` in both editions) places every room at instance -3 and checks starts,
   orbs, gates (closed, opened, sealed), the pool, the earth finish, the fire grid and the egg's single return. The
   orb's conversations and the trials themselves need a ticking player: TESTING.md.
@@ -3207,6 +3216,7 @@ eggReturnsAfterAvatar = false
 air.rockets = 16
 air.rocketFlight = 1
 air.searchTries = 20
+air.searchTimeoutTicks = 2400
 air.minDistance = 2000.0
 air.maxDistance = 20000.0
 air.courseRadius = 40.0
@@ -3709,7 +3719,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **StandingRide**: A bending ride its rider stands on (water spout, waves): the rider is drawn standing, not sitting.
 - **TitanWallEntity**: Titan Wall's wall (decision 109): a slab of rock `width` wide and `fullHeight` tall that the ability raises out of the ground (size = how far it is up) and then tips forward until it lies flat (tilt, 0-90 degrees), hinged on its front foot. Only a picture: the ability decides who is trapped and who is crushed.
 - **TrialOrb**: The white shining orb of the Avatar trials (decision 135): it greets the player in the trials hall, waits at the start of every trial and answers a right click (`Trials#talkToOrb`). It belongs to one player's trials (`owner`) and the room it waits in (`room`); it is made again whenever its player comes into a room and never saved.
-- **TrialRing**: A ring of the air trial's course (decision 135), hanging in the sky: its middle is the entity's position, it faces along `yaw`/`pitch` (the way to fly through it) with an opening of `radius`. `state` tells everyone's client how to draw it: waiting (pale), the next one to fly through (golden, sparkling) or passed (a faint green).
+- **TrialRing**: A ring of the air trial's course (decision 135), hanging in the sky: its middle is the entity's position, it faces along `yaw`/`pitch` (the way to fly through it) with an opening of `radius`. `state` tells everyone's client how to draw it: waiting (pale), the next one to fly through (golden, sparkling) or passed (a faint trace).
 - **TsunamiDebris**: A block torn away by Ocean's Wrath's tsunami (decision 121): a log, a clump of leaves, a fence post, a clod of earth ... tumbling along inside the wave, which moves it every tick (`#carry`).
 - **TsunamiEntity**: Ocean's Wrath's tsunami (decisions 109, 115, 121): a mountain of water `height` high and `width` wide that rises in front of the avatar and rolls away. Decision 121 made it behave like water: It keeps its level.
 - **TwisterEntity**: Air 6: a tornado that drifts slowly forward along the ground. It pulls entities in and spins them up; inside it hurts every second.

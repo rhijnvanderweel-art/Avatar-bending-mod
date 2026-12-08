@@ -170,7 +170,7 @@ After a moment a **white shining orb** comes to talk to you (a little playful): 
 
 | Trial | What you do |
 |---|---|
-| **Air** | High in the sky over land nobody has been to, on a small platform, with an elytra and rockets (lent: you cannot drop them, and they are taken away after). Fly through the twelve rings in order (the next one glows gold). Miss a ring, touch anything or fly away from the course: back on the platform. |
+| **Air** | High in the sky over land nobody has been to, on a small platform, with an elytra and rockets (lent: you cannot drop them, and they are taken away after). The orb first looks for a patch of open sky, which takes a few seconds while that far land is made; if none can be found you stay in the hall and can walk through the gate again. Fly through the twelve rings in order (the next one glows gold). Miss a ring, touch anything or fly away from the course: back on the platform. |
 | **Water** | A long hall of still water to your feet, with half walls to weave round. Move too fast or jump and the water ripples up and carries you back to the start; creep slowly (sneak) to the far gate. |
 | **Earth** | A parkour of stone jumps spiralling up round a great cavern to a platform at the top: about 45 seconds if you never fall. No fall damage. |
 | **Fire** | A grid of squares. All but one flicker red: get onto the safe one before fire roars up from the others (2 to 4 seconds). Eight rounds in a row; caught, and you start again. |

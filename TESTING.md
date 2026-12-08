@@ -1336,6 +1336,7 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 - [ ] **Yes**: the gates open (a choir and grinding stone); walk into any gate: you are in its trial, the orb is at the start and explains above the hotbar while you can move.
 - [ ] **Nothing works in the trials**: no bending (a message), no fighting mode, no placing or breaking blocks, no eating, no attacking; you take no damage and do not get hungry. A creative player in the trials cannot build either.
 - [ ] **Talking to the orb in a trial**: "Take me back to the hall" returns you to the hall (the gate of that trial still open); "Quit the trials" takes you home with your items, the potion gone, the egg back; "I'll keep going" closes the box.
+- [ ] **Air, the wait**: walk into the air gate: "The orb looks for a patch of open sky..." shows above the hotbar (again every two seconds) while the course's chunks are made, usually a few seconds; then you are on the platform. On a world where no course can be made in two minutes (`trials.air.searchTimeoutTicks`), you stay in the hall, are told so, and can walk into the gate again.
 - [ ] **Air**: you stand on a small platform high in the sky with an elytra on and rockets in hand. Fly through the gold ring, the next one turns gold; the course is twelve rings. Miss a ring, touch a block or water, or fly far off: back on the platform with fresh rockets. Try to drop the elytra or the rockets (Q, dragging out of the inventory): they stay. The last ring: back in the hall, the air gate sealed with light, the elytra and rockets gone.
 - [ ] **Water**: walk into the pool: the water ripples and after about half a second it carries you back to the start. Sneak across, weaving round the half walls: you reach the far gate and pass. Jumping in the pool stirs it a lot.
 - [ ] **Earth**: climb the spiral of stones to the top platform: about 45 seconds without falling; falls do no damage; the orb says something when you fall back to the floor; the top platform passes the trial.
@@ -1349,7 +1350,7 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 
 - [ ] Two players drink a potion each (two eggs: use creative to get the second): each has a hall of their own and an orb that only talks to them; neither sees the other's rooms.
 - [ ] The second player watches the first drink: the first vanishes in a flash with a sound; coming back, they appear with the same flash.
-- [ ] One player in the air trial: the second player cannot reach the course (it is in the trials' own world).
+- [ ] One player in the air trial: the course is far out in the overworld's sky (2,000 to 20,000 blocks from the world's middle). A second player who flies there sees the platform, the rings and the orb, but the rings only count for the player in the trial, and the second player is never put back on the platform.
 
 **Animation review**
 

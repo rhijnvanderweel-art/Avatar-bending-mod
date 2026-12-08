@@ -44,6 +44,8 @@ public class EntranceShaftPiece extends StructurePiece {
 	private final int cx, cz, top, bottom;
 	private final Element element;
 	private final long seed;
+	/** The shape, made once: its layers are worked out when first asked for, then kept for every chunk and query. */
+	private volatile ShaftShape shape;
 
 	public EntranceShaftPiece(int cx, int top, int cz, int bottom, Element element, long seed) {
 		super(ModStructures.ENTRANCE_SHAFT, 0, box(cx, top, cz, bottom));
@@ -83,14 +85,16 @@ public class EntranceShaftPiece extends StructurePiece {
 	}
 
 	public ShaftShape shape() {
-		return new ShaftShape(cx, cz, top, bottom, seed, BendingConfig.get().section("entrances"));
+		ShaftShape s = shape;
+		if (s == null) shape = s = new ShaftShape(cx, cz, top, bottom, seed, BendingConfig.get().section("entrances"));
+		return s;
 	}
 
 	@Override
 	public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
 			BoundingBox chunkBox, ChunkPos chunk, BlockPos pivot) {
 		ConfigTree.Section c = BendingConfig.get().section("entrances");
-		ShaftShape shape = new ShaftShape(cx, cz, top, bottom, seed, c);
+		ShaftShape shape = shape();
 		int x0 = Math.max(chunkBox.minX(), boundingBox.minX()), x1 = Math.min(chunkBox.maxX(), boundingBox.maxX());
 		int z0 = Math.max(chunkBox.minZ(), boundingBox.minZ()), z1 = Math.min(chunkBox.maxZ(), boundingBox.maxZ());
 		// vanilla hands structures each chunk only from one above the world's bottom (ChunkGenerator.getWritableArea): the

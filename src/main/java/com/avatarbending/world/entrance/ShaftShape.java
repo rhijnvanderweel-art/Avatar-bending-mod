@@ -17,6 +17,14 @@ import com.avatarbending.config.ConfigTree;
  * <li>the throat: near the bottom of the world the walls close in again over the hole in the bedrock.</li>
  * </ul>
  * The 3 x 3 column under the seal is always open, ledges or not: whoever drops through falls freely all the way.
+ *
+ * <p>The wall is grown out of the open space (decision 135): every block touching an open one (by a face, an edge or a
+ * corner, above and below too) is the wall's first layer, and every block within two of one is wall, so the tube is
+ * closed and at least two blocks thick everywhere; the distance from the axis only adds to it, for the rough look.
+ * Round 22's wall followed that distance alone, and where a ledge reached in sharply the wall at one angle missed the
+ * open space at the next: about one shaft in a hundred was open to the rock round it somewhere (the world test caught
+ * one at y -18, where a cave lay behind the gap). A layer's kinds are worked out once, for the whole box, when first
+ * asked for ({@link #kind}).
  */
 public final class ShaftShape {
 	public static final int OUTSIDE = 0;
@@ -27,10 +35,17 @@ public final class ShaftShape {
 	/** The rest of the wall: passage stone only, so the shaft is a closed tube. */
 	public static final int SHELL = 3;
 
+	/** How far from the axis the piece's box reaches, and the box's width. */
+	private static final int HALF = 13, SIDE = 2 * HALF + 1;
+	private static final boolean[] NONE = new boolean[SIDE * SIDE];
+
 	final int cx, cz, top, bottom;
 	final long seed;
 	private final double radius, rough, chamber, ledge, wobble, shell, throatRadius, maxRadius;
 	private final int collar, flare, throat;
+	/** Per layer ({@code y - bottom}): which columns of the box are open, and every column's kind; made when first needed. */
+	private final boolean[][] open;
+	private final byte[][] kinds;
 
 	/**
 	 * @param top    the highest block of the shaft (right under the seal's middle block)
@@ -53,11 +68,13 @@ public final class ShaftShape {
 		this.flare = c.i("shaftFlare");
 		this.throat = c.i("shaftThroat");
 		this.maxRadius = halfWidth() - shell - wobble - 1;
+		this.open = new boolean[Math.max(0, top - bottom + 1)][];
+		this.kinds = new byte[Math.max(0, top - bottom + 1)][];
 	}
 
 	/** How far from the axis the piece's box reaches. */
 	public static int halfWidth() {
-		return 13;
+		return HALF;
 	}
 
 	/** The axis' sideways wander at y (none in the collar, eased in over the flare). */
@@ -101,20 +118,95 @@ public final class ShaftShape {
 
 	/** {@link #OUTSIDE}, {@link #OPEN}, {@link #SKIN} or {@link #SHELL} for the block at (x, y, z). */
 	public int kind(int x, int y, int z) {
-		if (y > top || y < bottom) return OUTSIDE;
 		int dx = x - cx, dz = z - cz;
-		if (top - y < collar) {
-			int cheb = Math.max(Math.abs(dx), Math.abs(dz));
-			return cheb <= 1 ? OPEN : cheb == 2 ? SKIN : cheb == 3 ? SHELL : OUTSIDE;
+		if (y > top || y < bottom || Math.abs(dx) > HALF || Math.abs(dz) > HALF) return OUTSIDE;
+		return kinds(y)[index(dx, dz)];
+	}
+
+	private static int index(int dx, int dz) {
+		return (dx + HALF) * SIDE + dz + HALF;
+	}
+
+	/**
+	 * The kinds of a layer: open where the shaft is; the first layer of wall wherever an open block touches (a face, an
+	 * edge or a corner away, in this layer or the next ones up and down); then the wall the distance from the axis gives;
+	 * then wall wherever an open block is within two, so no gap is ever left.
+	 */
+	private synchronized byte[] kinds(int y) {
+		byte[] k = kinds[y - bottom];
+		if (k != null) return k;
+		k = new byte[SIDE * SIDE];
+		boolean inCollar = top - y < collar;
+		double ax = inCollar ? 0 : axisX(y), az = inCollar ? 0 : axisZ(y);
+		boolean[] here = open(y);
+		for (int dx = -HALF; dx <= HALF; dx++) {
+			for (int dz = -HALF; dz <= HALF; dz++) {
+				int i = index(dx, dz);
+				int kind;
+				if (here[i]) kind = OPEN;
+				else if (near(dx, y, dz, 1)) kind = SKIN;
+				else {
+					kind = radial(dx, y, dz, ax, az, inCollar);
+					if (kind == OUTSIDE && near(dx, y, dz, 2)) kind = SHELL;
+				}
+				k[i] = (byte) kind;
+			}
 		}
-		if (freeColumn(x, z)) return OPEN;
-		double ax = dx - axisX(y), az = dz - axisZ(y);
-		double dist = Math.sqrt(ax * ax + az * az);
-		double r = wall(y, Math.atan2(az, ax));
-		if (dist < r) return OPEN;
-		if (dist < r + 1) return SKIN;
-		if (dist < r + shell) return SHELL;
-		return OUTSIDE;
+		kinds[y - bottom] = k;
+		return k;
+	}
+
+	/** Whether an open block lies within {@code reach} of the column (dx, dz) at y, in every direction. */
+	private boolean near(int dx, int y, int dz, int reach) {
+		int x0 = Math.max(-HALF, dx - reach), x1 = Math.min(HALF, dx + reach);
+		int z0 = Math.max(-HALF, dz - reach), z1 = Math.min(HALF, dz + reach);
+		for (int yy = y - reach; yy <= y + reach; yy++) {
+			boolean[] g = open(yy);
+			if (g == NONE) continue;
+			for (int ex = x0; ex <= x1; ex++) {
+				for (int ez = z0; ez <= z1; ez++) {
+					if (g[index(ex, ez)]) return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Which columns of the box are open at y: the collar's 3 x 3, else the falling column and all inside the wall. */
+	private boolean[] open(int y) {
+		if (y > top || y < bottom) return NONE;
+		boolean[] g = open[y - bottom];
+		if (g != null) return g;
+		g = new boolean[SIDE * SIDE];
+		boolean inCollar = top - y < collar;
+		double ax = inCollar ? 0 : axisX(y), az = inCollar ? 0 : axisZ(y);
+		for (int dx = -HALF; dx <= HALF; dx++) {
+			for (int dz = -HALF; dz <= HALF; dz++) {
+				if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) {
+					g[index(dx, dz)] = true;
+					continue;
+				}
+				if (inCollar) continue;
+				double px = dx - ax, pz = dz - az;
+				double dist = Math.sqrt(px * px + pz * pz);
+				if (dist < maxRadius && dist < wall(y, Math.atan2(pz, px))) g[index(dx, dz)] = true;
+			}
+		}
+		open[y - bottom] = g;
+		return g;
+	}
+
+	/** The wall by the distance from the axis alone (the collar's by its square): the rough look. */
+	private int radial(int dx, int y, int dz, double ax, double az, boolean inCollar) {
+		if (inCollar) {
+			int cheb = Math.max(Math.abs(dx), Math.abs(dz));
+			return cheb == 2 ? SKIN : cheb == 3 ? SHELL : OUTSIDE;
+		}
+		double px = dx - ax, pz = dz - az;
+		double dist = Math.sqrt(px * px + pz * pz);
+		if (dist >= maxRadius + Math.max(1, shell)) return OUTSIDE;
+		double r = wall(y, Math.atan2(pz, px));
+		return dist < r + 1 ? SKIN : dist < r + shell ? SHELL : OUTSIDE;
 	}
 
 	/** A number in [0, 1) for the block at (x, y, z) and a purpose {@code salt}: the same every time. */
