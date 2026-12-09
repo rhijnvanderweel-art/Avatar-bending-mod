@@ -105,8 +105,7 @@ public final class SoftGlow {
 	/**
 	 * Balls of light turned to the eye (decision 135): one square each, faced to the camera the way the fire and air
 	 * sprites are ({@link Vfx#billboard}, {@link Vfx#emit}), so a ball shows the same from every side and never as a
-	 * crossed square seen edge on. The trials' orb and rings are drawn this way: their crossed squares
-	 * ({@link #blobOver}) did not show in the in-game pictures. Gathered first, then sent in one go.
+	 * crossed square seen edge on. The trials' orb and rings are drawn this way. Gathered first, then sent in one go.
 	 */
 	public static final class Facing {
 		private final float ex, ey, ez;
@@ -136,10 +135,15 @@ public final class SoftGlow {
 
 		/** Sends the balls gathered so far, with {@link #overType()}, in layer {@code order}. */
 		public void submit(PoseStack pose, SubmitNodeCollector collector, int order) {
+			submit(pose, collector, order, overType());
+		}
+
+		/** Sends the balls gathered so far with a texture of their own ({@link SoftGlow#over(Identifier)}). */
+		public void submit(PoseStack pose, SubmitNodeCollector collector, int order, RenderType type) {
 			if (n == 0) return;
 			float[] p2 = Arrays.copyOf(pos, n * 20);
 			int[] c2 = Arrays.copyOf(col, n);
-			collector.order(order).submitCustomGeometry(pose, overType(), (p, b) -> Vfx.emit(p, b, p2, c2));
+			collector.order(order).submitCustomGeometry(pose, type, (p, b) -> Vfx.emit(p, b, p2, c2));
 		}
 	}
 }

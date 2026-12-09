@@ -428,6 +428,13 @@ Write code against the real API, not from memory: 26.x changed many signatures.
     `List<BlockPos> calculateExplodedPositions()` and a private final `ServerLevel level`; Fabric's
     `PlayerBlockBreakEvents.BEFORE` is `(Level, Player, BlockPos, BlockState, BlockEntity) -> boolean`.
   - A feature's `BlockState` fields in JSON take a plain id string (the default state); set properties in code.
+- Decision 135:
+  - A teleport within a level moves the player's own chunk ticket only once their client answers it. `getChunk` and
+    `setBlock` hold a chunk by an `UNKNOWN` ticket that runs out on the next tick, so an entity that is never saved
+    (`noSave`) put where the player is being sent unloads with its chunk and is gone for good (the trials' orb was, in
+    every room). Hold the place with a ticket of your own first (`ModEntities.TRIAL_TICKET`, `addTicketWithRadius`).
+  - Passing a generic method's result (`server.computeOnServer(...)`) as the only argument of `LOGGER.info(String, ...)`
+    is ambiguous with `info(String, Throwable)` and does not compile: put it in a typed local first.
 
 ## Conventions in the code
 

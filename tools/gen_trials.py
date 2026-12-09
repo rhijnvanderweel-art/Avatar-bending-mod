@@ -319,7 +319,8 @@ def water_room() -> tuple[Template, dict]:
     layout = {
         "size": [W_X, W_H, W_Z],
         "start": [6.5, 1.0, 4.0, 0.0],
-        "orb": [3.5, 2.3, 4.5],
+        # ahead of the start on the ledge's edge, a little to the right: in sight when you arrive
+        "orb": [4.5, 2.3, 6.5],
         "pool": [[2, 1, POOL[0]], [11, 3, POOL[1] + 1]],
         "exit": [[4, 1, W_Z - 3], [9, 6, W_Z - 1]],
         "floor_y": 1,
@@ -500,11 +501,13 @@ def earth_room() -> tuple[Template, dict]:
     first = steps[0]
     fin = steps[-1]
     # start on the floor a little before the first step (back along the spiral), facing it; the orb inwards of the start
+    # and a little along the way, so it is in sight when you arrive
     a0 = math.atan2(first["z"] - E_C, first["x"] - E_C) - 0.4
     sx, sz = E_C + 0.5 + 8.0 * math.cos(a0), E_C + 0.5 + 8.0 * math.sin(a0)
     dx, dz = first["x"] + 0.5 - sx, first["z"] + 0.5 - sz
     start_yaw = round(-math.degrees(math.atan2(dx, dz)), 1)
-    ox_, oz_ = E_C + 0.5 + 5.6 * math.cos(a0), E_C + 0.5 + 5.6 * math.sin(a0)
+    a_orb = a0 + 0.22
+    ox_, oz_ = E_C + 0.5 + 6.3 * math.cos(a_orb), E_C + 0.5 + 6.3 * math.sin(a_orb)
     layout = {
         "size": [E_N, E_H, E_N],
         "start": [round(sx, 2), 1.0, round(sz, 2), start_yaw],
@@ -585,7 +588,8 @@ def fire_room() -> tuple[Template, dict]:
     layout = {
         "size": [F_X, F_H, F_Z],
         "start": [F_X / 2, 1.0, 3.5, 0.0],
-        "orb": [4.5, 2.3, 3.5],
+        # ahead of the start at the ledge's edge, a little to the right: in sight when you arrive, never over the squares
+        "orb": [F_X / 2 - 1.5, 2.3, 5.5],
         "grid": {"x": GRID_X0, "z": GRID_Z0, "y": 0, "squares": F_SQ, "tile": F_TILE},
         "floor_y": 1,
     }

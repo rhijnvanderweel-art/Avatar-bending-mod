@@ -7,7 +7,10 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.AvatarBending;
 import com.avatarbending.entity.TrialOrb;
 
 /**
@@ -16,6 +19,9 @@ import com.avatarbending.entity.TrialOrb;
  * all the time, like a playful thing that cannot keep still.
  */
 public class TrialOrbRenderer extends EntityRenderer<TrialOrb, TrialOrbRenderer.State> {
+	/** The orb's body ({@code tools/trials_textures.py}). */
+	private static final Identifier CORE = AvatarBending.id("textures/entity/trials/orb_core.png");
+
 	public static class State extends EntityRenderState {
 		boolean talking;
 		int seed;
@@ -62,16 +68,21 @@ public class TrialOrbRenderer extends EntityRenderer<TrialOrb, TrialOrbRenderer.
 		float m1x = (float) Math.cos(a1) * 0.62f, m1y = (float) Math.sin(a1 * 1.3f) * 0.18f, m1z = (float) Math.sin(a1) * 0.62f;
 		float m2x = (float) Math.cos(a2) * 0.55f, m2y = (float) Math.cos(a2 * 0.9f) * 0.22f, m2z = (float) Math.sin(a2) * 0.55f;
 		// faced to the eye: the camera in the orb's own space
-		SoftGlow.Facing glow = new SoftGlow.Facing(camera.pos.subtract(s.x, s.y, s.z));
-		// wide halo, then brighter and brighter towards the core
-		glow.ball(0f, y, 0f, 1.35f * breathe, 0x3A3A38);
-		glow.ball(0f, y, 0f, 0.8f * breathe, 0x9A9890);
-		glow.ball(0f, y, 0f, 0.45f * breathe, 0xF4F0E6);
-		glow.ball(0f, y, 0f, 0.26f * breathe, 0xFFFFFF);
-		glow.ball(0f, y, 0f, 0.16f * breathe, 0xFFFFFF);
-		glow.ball(m1x, y + m1y, m1z, 0.1f, 0xFFF4D8);
-		glow.ball(m2x, y + m2y, m2z, 0.08f, 0xE8F4FF);
+		Vec3 eye = camera.pos.subtract(s.x, s.y, s.z);
+		SoftGlow.Facing glow = new SoftGlow.Facing(eye);
+		// the light round it: a wide pale halo, then brighter towards the body (the round glow texture is solid only in its
+		// middle quarter, so these are large)
+		glow.ball(0f, y, 0f, 1.9f * breathe, 0x4A4C50);
+		glow.ball(0f, y, 0f, 1.15f * breathe, 0x8C8E92);
+		glow.ball(0f, y, 0f, 0.72f * breathe, 0xE6EAF0);
+		glow.ball(m1x, y + m1y, m1z, 0.22f, 0xFFF4D8);
+		glow.ball(m2x, y + m2y, m2z, 0.18f, 0xE8F4FF);
 		glow.submit(pose, collector, 3);
+		// the body: a solid white ball with a pearly rim, over its light (the in-game pictures showed only a pale haze
+		// without it, lost against the hall's sandstone)
+		SoftGlow.Facing body = new SoftGlow.Facing(eye);
+		body.ball(0f, y, 0f, 0.42f * breathe, 0xFFFFFF);
+		body.submit(pose, collector, 4, SoftGlow.over(CORE));
 		super.submit(s, pose, collector, camera);
 	}
 }

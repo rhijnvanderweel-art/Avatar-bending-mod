@@ -1165,6 +1165,11 @@
   "description": "32x32 Tui koi texture (box model in SpiritFishRenderer)"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/entity/trials/orb_core.png",
+  "category": "Entities",
+  "description": "32x32 the trials' shining orb's body: a solid white ball with a pearly rim and a soft edge (decision 135)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/crescent.png",
   "category": "Effects",
   "description": "256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128"

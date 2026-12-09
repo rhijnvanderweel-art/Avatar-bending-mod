@@ -9,7 +9,8 @@ Round 27 art (decision 135; original pixel art): the Avatar trials.
 - the tiles of the fire trial: idle (dark stone with faint embers in its cracks), warn (red, flickering) and burn
   (a sheet of flame, animated);
 - the Potion of Trials (a bottle of white-gold light with the four elements' motes) and the 48 x 48 dialogue portrait
-  of the shining orb (a happy little face in its light: it is a playful thing).
+  of the shining orb (a happy little face in its light: it is a playful thing);
+- the orb's body (a solid white ball with a pearly rim and a soft edge, drawn facing the eye by TrialOrbRenderer).
 
 Also writes the blocks' models, blockstates and item models. Called from tools/gen_textures.py (generate(TEX,
 register)); run on its own it writes a preview sheet to tools/previews/trials_textures.png.
@@ -253,6 +254,25 @@ def portrait() -> Image.Image:
 
 # ---------------------------------------------------------------------------------------------------------- models
 
+def orb_core() -> Image.Image:
+    """
+    The shining orb's body, drawn facing the eye (32 x 32): a solid white ball with a pearly rim and a soft edge of light.
+    The round glow texture alone is solid only in its middle quarter, so the orb read as a pale haze in the in-game
+    pictures, lost against the hall's sandstone; this core gives it a clear, bright body.
+    """
+    n = 32
+    yy, xx = np.mgrid[0:n, 0:n].astype(float)
+    r = np.hypot(xx + 0.5 - n / 2, yy + 0.5 - n / 2) / (n / 2)
+    edge = 0.62
+    # solid inside, then the light falls away to the square's edge
+    alpha = np.where(r < edge, 1.0, np.exp(-((r - edge) / 0.16) ** 2))
+    alpha = np.where(r >= 1.0, 0.0, alpha)
+    # white in the middle, a cool pearly tint towards the rim, so it reads as a ball and not a disc
+    t = np.clip(r / edge, 0, 1) ** 2
+    rgb = _ramp(t, ["#ffffff", "#ffffff", "#f2f6ff", "#d8e6ff"])
+    return _image(rgb, alpha * 255)
+
+
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2) + "\n")
@@ -333,6 +353,9 @@ def generate(tex: Path, register) -> None:
     path = tex / "gui/sprites/talk/portrait_trial_orb.png"
     save(portrait(), path)
     register(path, "Screens", "48x48 dialogue portrait of the trials' shining orb: a happy little face in its light (decision 135)")
+    path = tex / "entity/trials/orb_core.png"
+    save(orb_core(), path)
+    register(path, "Entities", "32x32 the trials' shining orb's body: a solid white ball with a pearly rim and a soft edge (decision 135)")
     block_assets(tex.parent)
 
 

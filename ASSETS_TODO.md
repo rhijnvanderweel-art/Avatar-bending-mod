@@ -35,11 +35,11 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png` | 32x32 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png` | 32x32 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_lift.png` | 32x32 symbol of earth.earth_lift (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png` | 32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/sky_crash.png` | 32x32 symbol of earth.sky_crash (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png` | 32x32 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png` | 32x32 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 32x32 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast) |
@@ -122,6 +122,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/item/achievement/lightning_obeys.png` | 16x16 icon of the 'lightning_obeys' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/lost_in_the_fog.png` | 16x16 icon of the 'lost_in_the_fog' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/moonlit.png` | 16x16 icon of the 'moonlit' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/on_the_wind.png` | 16x16 icon of the 'on_the_wind' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/outnumbered.png` | 16x16 icon of the 'outnumbered' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/peace_of_mind.png` | 16x16 icon of the 'peace_of_mind' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/push_and_pull.png` | 16x16 icon of the 'push_and_pull' achievement (tab and toast) |
@@ -129,13 +130,19 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/item/achievement/skyscraper.png` | 16x16 icon of the 'skyscraper' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/sparks_fly.png` | 16x16 icon of the 'sparks_fly' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/spirit_hunter.png` | 16x16 icon of the 'spirit_hunter' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/still_waters.png` | 16x16 icon of the 'still_waters' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/strings_attached.png` | 16x16 icon of the 'strings_attached' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_reborn.png` | 16x16 icon of the 'the_avatar_reborn' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_avatar_whole.png` | 16x16 icon of the 'the_avatar_whole' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_face_stealer_falls.png` | 16x16 icon of the 'the_face_stealer_falls' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_long_climb.png` | 16x16 icon of the 'the_long_climb' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_oceans_wrath.png` | 16x16 icon of the 'the_oceans_wrath' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_sky_falls.png` | 16x16 icon of the 'the_sky_falls' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_state_mastered.png` | 16x16 icon of the 'the_state_mastered' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/the_stronger_will.png` | 16x16 icon of the 'the_stronger_will' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_trials_begin.png` | 16x16 icon of the 'the_trials_begin' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/the_way_below.png` | 16x16 icon of the 'the_way_below' achievement (tab and toast) |
+| `src/main/resources/assets/avatarbending/textures/item/achievement/through_the_fire.png` | 16x16 icon of the 'through_the_fire' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/true_blue.png` | 16x16 icon of the 'true_blue' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/ungrateful_with_a_blessing.png` | 16x16 icon of the 'ungrateful_with_a_blessing' achievement (tab and toast) |
 | `src/main/resources/assets/avatarbending/textures/item/achievement/walls_of_titans.png` | 16x16 icon of the 'walls_of_titans' achievement (tab and toast) |
@@ -187,19 +194,74 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/block/chest_locked.ogg` | A locked chest tried: wood knocks and an iron padlock rattles |
 | `src/main/resources/assets/avatarbending/sounds/block/chest_unlock.ogg` | A key turns with two clicks, the padlock clunks open and drops, the lid creaks |
 | `src/main/resources/assets/avatarbending/sounds/block/sun_shimmer.ogg` | Noon light in the Fire Temple: a soft, warm shimmer of high bells |
+| `src/main/resources/assets/avatarbending/textures/block/air_crystal.png` | 16x16 air crystal cluster (cross sprite) lighting the shaft (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_glyph.png` | 16x16 air glyph: the air symbol glowing in the entrance's ceiling (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_rune.png` | 16x16 air rune stone: passage stone with a glowing carved sign (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_0.png` | 16x16 air seal, tile 0 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_1.png` | 16x16 air seal, tile 1 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_2.png` | 16x16 air seal, tile 2 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_3.png` | 16x16 air seal, tile 3 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_4.png` | 16x16 air seal, tile 4 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_5.png` | 16x16 air seal, tile 5 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_6.png` | 16x16 air seal, tile 6 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_7.png` | 16x16 air seal, tile 7 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_8.png` | 16x16 air seal, tile 8 of 9 (the official air symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/air_seal_side.png` | 16x16 air seal, side of its slabs (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/ashen_stone.png` | 16x16 ashen stone, the cracked dusty floor of the Fog of Lost Souls (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/blossom_leaves.png` | 16x16 blossom leaves: pink and lavender flowers (cut out) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/blossom_turf_side.png` | 16x16 blossom turf, side: loam under a lip of blossom moss (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/blossom_turf_top.png` | 16x16 blossom turf, top: pink moss with fallen petals (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/chiseled_wild_stone.png` | 16x16 chiselled wild stone panel (ring and diamond) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_crystal.png` | 16x16 earth crystal cluster (cross sprite) lighting the shaft (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_glyph.png` | 16x16 earth glyph: the earth symbol glowing in the entrance's ceiling (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_rune.png` | 16x16 earth rune stone: passage stone with a glowing carved sign (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_0.png` | 16x16 earth seal, tile 0 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_1.png` | 16x16 earth seal, tile 1 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_2.png` | 16x16 earth seal, tile 2 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_3.png` | 16x16 earth seal, tile 3 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_4.png` | 16x16 earth seal, tile 4 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_5.png` | 16x16 earth seal, tile 5 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_6.png` | 16x16 earth seal, tile 6 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_7.png` | 16x16 earth seal, tile 7 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_8.png` | 16x16 earth seal, tile 8 of 9 (the official earth symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/earth_seal_side.png` | 16x16 earth seal, side of its slabs (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/elder_leaves.png` | 16x16 elder leaves: teal clumps with glowing buds (cut out) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/elder_log_side.png` | 16x16 elder wood, side: furrowed teal bark with glowing cracks (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/elder_log_top.png` | 16x16 elder wood, cut end: pale rings round a glowing core (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/elder_vine.png` | 16x16 elder vine: hanging strands with glowing beads (cross plant) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_crystal.png` | 16x16 fire crystal cluster (cross sprite) lighting the shaft (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_glyph.png` | 16x16 fire glyph: the fire symbol glowing in the entrance's ceiling (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_rune.png` | 16x16 fire rune stone: passage stone with a glowing carved sign (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_0.png` | 16x16 fire seal, tile 0 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_1.png` | 16x16 fire seal, tile 1 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_2.png` | 16x16 fire seal, tile 2 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_3.png` | 16x16 fire seal, tile 3 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_4.png` | 16x16 fire seal, tile 4 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_5.png` | 16x16 fire seal, tile 5 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_6.png` | 16x16 fire seal, tile 6 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_7.png` | 16x16 fire seal, tile 7 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_8.png` | 16x16 fire seal, tile 8 of 9 (the official fire symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/fire_seal_side.png` | 16x16 fire seal, side of its slabs (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/ghost_grass.png` | 16x16 ghost grass, tall pale grass (cross plant) (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/glowcap_cap.png` | 16x16 giant glowcap cap: teal-blue with spots of light (glows) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/glowcap_gills.png` | 16x16 giant glowcap gills: dark violet, glowing spores (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/glowcap_stem_side.png` | 16x16 giant glowcap stem, side: pale fibres with glowing threads (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/glowcap_stem_top.png` | 16x16 giant glowcap stem, cut: rings round a glowing pith (spirit wilds, decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_front.png` | 16x16 Hama's locked chest, front (rows 2-15 used; the padlock is a model element) |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_iron.png` | 16x16 Hama's locked chest, iron atlas: padlock, hasp, shackle and corner bands |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_side.png` | 16x16 Hama's locked chest, sides and back, with a ring handle |
 | `src/main/resources/assets/avatarbending/textures/block/hamas_chest_top.png` | 16x16 Hama's locked chest, lid seen from above |
 | `src/main/resources/assets/avatarbending/textures/block/horn_stone_side.png` | 16x16 horn stone, side: rust-brown ridges round the axis (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/horn_stone_top.png` | 16x16 horn stone, end: growth layers round a dark core (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/ink_needles.png` | 16x16 ink needles: grey-black pine sprays (cut out) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/ink_stone.png` | 16x16 ink stone: black rock in brush strokes (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/ink_wood_side.png` | 16x16 ink wood, side: black bark in dry brush strokes (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/ink_wood_top.png` | 16x16 ink wood, cut: brushed rings (spirit wilds, decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/koh_bark_side.png` | 16x16 furrowed dead bark of Koh's tree, side (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/koh_bark_top.png` | 16x16 Koh's tree, cut end with rings (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/koh_roots.png` | 16x16 gnarled roots of Koh's tree (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/koh_stone.png` | 16x16 Koh's cave stone, very dark grey-blue with faint moss (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/lantern_reed.png` | 16x16 lantern reed: reeds with a glowing lantern bulb (cross plant) (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/library_bookshelf.png` | 16x16 library shelf of scroll cases, books and scrolls (side) (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/library_bricks.png` | 16x16 library sandstone bricks (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/library_carved.png` | 16x16 carved library sandstone: eight-pointed star with a gold boss (spirit wilds, decision 128) |
@@ -223,13 +285,27 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/moon_dial_7.png` | 16x16 moon dial face: the waning crescent |
 | `src/main/resources/assets/avatarbending/textures/block/moon_dial_side.png` | 16x16 moon dial, carved white stone side |
 | `src/main/resources/assets/avatarbending/textures/block/moon_ice.png` | 16x16 moon ice: the clear window over the spirit oasis (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/moon_lotus.png` | 16x16 moon lotus: a pad with a pale glowing flower, seen from above (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/oasis_seal.png` | 16x16 moon seal: carved ice with a crescent moon (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/opal_ground.png` | 16x16 opal ground, the Prism Garden's crazed lilac-white crust (spirit wilds, decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/pale_moss.png` | 16x16 sickly pale moss of Koh's lair (spirit wilds, decision 128) |
+| `src/main/resources/assets/avatarbending/textures/block/paper_turf_side.png` | 16x16 paper turf, side: ink stone under the paper's edge (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/paper_turf_top.png` | 16x16 paper turf, top: cream rice-paper ground with dry ink marks (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/passage_stone.png` | 16x16 passage stone: the dark unbreakable rock lining the entrances' shafts (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/pearl_sand.png` | 16x16 pearl sand, the Still Mirror's pale opalescent floor (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/pearl_stone.png` | 16x16 pearl stone, white with nacre veins (the Still Mirror's arches) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/prism_bloom.png` | 16x16 prism bloom, a crystal flower of five hues (cross plant) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/prism_crystal_0.png` | 16x16 prism crystal, rose (see-through, glowing) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/prism_crystal_1.png` | 16x16 prism crystal, amber (see-through, glowing) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/prism_crystal_2.png` | 16x16 prism crystal, mint (see-through, glowing) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/prism_crystal_3.png` | 16x16 prism crystal, azure (see-through, glowing) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/prism_crystal_4.png` | 16x16 prism crystal, violet (see-through, glowing) (spirit wilds, decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_bricks.png` | 16x16 sanctuary bricks |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_side.png` | 16x16 fluted sanctuary pillar, side |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_pillar_top.png` | 16x16 sanctuary pillar, top |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_stone.png` | 16x16 sanctuary stone (indestructible pale stone) |
 | `src/main/resources/assets/avatarbending/textures/block/sanctuary_tiles.png` | 16x16 sanctuary floor tiles with carved wind swirls |
+| `src/main/resources/assets/avatarbending/textures/block/skystone.png` | 16x16 skystone, the Drifting Isles' pale blue undersides with veins of light (spirit wilds, decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/soul_ash.png` | 16x16 soul ash, pale grey ash ground (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/soul_reed.png` | 16x16 soul reed, dead grey reeds of the fog valley (cross plant) (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_bloom.png` | 16x16 Spirit World glowing bell flower, cross plant (decision 121) |
@@ -242,6 +318,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/spirit_loam.png` | 16x16 spirit loam, soft dark violet-brown soil (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_log_side.png` | 16x16 Spirit World tree bark (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_log_top.png` | 16x16 Spirit World tree rings (decision 121) |
+| `src/main/resources/assets/avatarbending/textures/block/spirit_mud.png` | 16x16 spirit mud, wet dark teal mud of the Lantern Marsh (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_side.png` | 16x16 Spirit oasis grass, side |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_grass_top.png` | 16x16 Spirit oasis grass, top |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_oasis_stone.png` | 16x16 Spirit oasis stone (indestructible moon-white stone) |
@@ -251,9 +328,41 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/block/spirit_turf_top.png` | 16x16 spirit turf, top: teal and lavender moss with glowing specks (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_vine.png` | 16x16 Spirit World hanging glowing vine, cross plant (decision 121) |
 | `src/main/resources/assets/avatarbending/textures/block/spirit_water.png` | 16x256 spirit oasis water, 16 animated frames (translucent) |
+| `src/main/resources/assets/avatarbending/textures/block/spore_moss_side.png` | 16x16 spore moss, side: soil under a lip of moss (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/spore_moss_top.png` | 16x16 spore moss, top: indigo moss with glowing spores (spirit wilds, decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_front.png` | 16x16 statue pedestal front with its bronze plaque |
 | `src/main/resources/assets/avatarbending/textures/block/statue_pedestal_side.png` | 16x16 statue pedestal, carved side |
 | `src/main/resources/assets/avatarbending/textures/block/sun_lens.png` | 16x16 sun lens in the Fire Temple ceiling: translucent golden glass in a gold frame |
+| `src/main/resources/assets/avatarbending/textures/block/trial_tile_burn.png` | 16x64 fire trial tile, burning: a molten sheet of flame (4 frames, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_tile_idle.png` | 16x16 fire trial tile, idle: dark stone with embers in its cracks (decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_tile_warn.png` | 16x32 fire trial tile, warning: red, flickering (2 frames, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_air_closed.png` | 16x128 closed air veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_air_open.png` | 16x128 open air veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_air_sealed.png` | 16x16 sealed air veil of the trials: white stone traced with air's colour (decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_earth_closed.png` | 16x128 closed earth veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_earth_open.png` | 16x128 open earth veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_earth_sealed.png` | 16x16 sealed earth veil of the trials: white stone traced with earth's colour (decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_fire_closed.png` | 16x128 closed fire veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_fire_open.png` | 16x128 open fire veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_fire_sealed.png` | 16x16 sealed fire veil of the trials: white stone traced with fire's colour (decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_water_closed.png` | 16x128 closed water veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_water_open.png` | 16x128 open water veil of the trials, 8 frames of light drifting up (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_veil_water_sealed.png` | 16x16 sealed water veil of the trials: white stone traced with water's colour (decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/trial_water.png` | 16x256 still water of the water trial, 16 frames of caustics (translucent, decision 135) |
+| `src/main/resources/assets/avatarbending/textures/block/vermilion_lily.png` | 16x16 vermilion lily, the Ink-Wash Vale's one red flower (cross plant) (spirit wilds, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_crystal.png` | 16x16 water crystal cluster (cross sprite) lighting the shaft (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_glyph.png` | 16x16 water glyph: the water symbol glowing in the entrance's ceiling (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_rune.png` | 16x16 water rune stone: passage stone with a glowing carved sign (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_0.png` | 16x16 water seal, tile 0 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_1.png` | 16x16 water seal, tile 1 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_2.png` | 16x16 water seal, tile 2 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_3.png` | 16x16 water seal, tile 3 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_4.png` | 16x16 water seal, tile 4 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_5.png` | 16x16 water seal, tile 5 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_6.png` | 16x16 water seal, tile 6 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_7.png` | 16x16 water seal, tile 7 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_8.png` | 16x16 water seal, tile 8 of 9 (the official water symbol in a carved ring, decision 130) |
+| `src/main/resources/assets/avatarbending/textures/block/water_seal_side.png` | 16x16 water seal, side of its slabs (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/block/wild_stone.png` | 16x16 wild stone, the pale lavender-grey main stone of the spirit wilds (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/wild_stone_bricks.png` | 16x16 weathered wild stone bricks of the ruins (spirit wilds, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/block/wisp_cap.png` | 16x16 wisp cap, glowing mushrooms (cross plant) (spirit wilds, decision 128) |
@@ -329,17 +438,23 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png` | 128x128 red glowing cracks over the summoned moon (emissive, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png` | 128x128 full moon disc with seas, craters and rays (Moon Call) |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/crescent.png` | 256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/drop.png` | 64x32 flying drop of water stretched along its flight, head to the right (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/dust.png` | 512x256: 8 grainy dust puffs (white, tinted in code); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band.png` | 128x128 curtain of flame tiling left to right, orange fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band_blue.png` | 128x128 curtain of flame tiling left to right, blue fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/flame.png` | 512x256 flipbook: 8 frames of a licking flame, orange fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/flame_blue.png` | 512x256 flipbook: 8 frames of a licking flame, blue fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/flare.png` | 128x128 star flare of a flash (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/foam.png` | 512x256: 8 clumps of foam (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/glow.png` | 128x128 soft round light (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/rim.png` | 256x256 edge of a ball of air, the silhouette of a sphere (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/ring.png` | 256x256 shock ring (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/rock.png` | 256x128: 8 chips of rock (grey, tinted in code); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/scorch.png` | 128x128 scorch mark (drawn darkening the ground); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/shard.png` | 256x128: 8 shards of ice (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/smoke.png` | 512x256: 8 smoke puffs (white, tinted in code); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/spark.png` | 64x32 spark with a tail, stretched along its flight (white); smooth effect texture, decision 128 |
+| `src/main/resources/assets/avatarbending/textures/entity/vfx/splash.png` | 512x256: 8 splashes thrown up (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/streak.png` | 256x32 wind streak, head to the right (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/swirl.png` | 256x256 whirl of air (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/wind_band.png` | 256x64 band of wind streaks tiling left to right (white); smooth effect texture, decision 128 |
@@ -368,12 +483,17 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/textures/entity/earth/boulder.png` | 64x64 rough rock plates with cracks, flecks and moss (boulders, gauntlets, chips) (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/entity/koh/faceless.png` | 16x16 a stolen face: smooth skin with nothing on it (Koh, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/koizilla/water_form.png` | 256x256 surface of the Koizilla's water form (decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool.png` | 512x512 turning sea of the Koizilla's whirlpool, painted in polar form (decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool_foam.png` | 512x512 foam streaks and rim of the whirlpool (decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/spirit/la.png` | 32x32 La koi texture (box model in SpiritFishRenderer) |
 | `src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png` | 32x32 Tui koi texture (box model in SpiritFishRenderer) |
+| `src/main/resources/assets/avatarbending/textures/entity/trials/orb_core.png` | 32x32 the trials' shining orb's body: a solid white ball with a pearly rim and a soft edge (decision 135) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/crystal.png` | 64x64 ice crystal with facet lines and bright edges (Frost Barrage, Deep Freeze) (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/flow.png` | 64x64 flowing see-through water, streaks along v (the water revamp's tubes and sheets) (decision 130) |
+| `src/main/resources/assets/avatarbending/textures/entity/water/foam.png` | 64x64 white foam lace with holes (crests, rims, jet heads) (decision 130) |
 
 ### Failure
 
@@ -487,6 +607,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/item/iroh_spawn_egg.png` | Spawn egg of Iroh |
 | `src/main/resources/assets/avatarbending/textures/item/kyoshi_warrior_spawn_egg.png` | Spawn egg of the kyoshi warrior |
 | `src/main/resources/assets/avatarbending/textures/item/lightning_scroll.png` | Lightning scroll icon |
+| `src/main/resources/assets/avatarbending/textures/item/potion_of_trials.png` | 16x16 Potion of Trials: a bottle of white-gold light with the four elements' motes (decision 135) |
 | `src/main/resources/assets/avatarbending/textures/item/water_bender_spawn_egg.png` | Spawn egg of the water bender |
 | `src/main/resources/assets/avatarbending/textures/item/water_tribe_bender_spawn_egg.png` | Spawn egg of Water Tribe bender |
 | `src/main/resources/assets/avatarbending/textures/item/waterskin.png` | Waterskin (empty) icon |
@@ -500,13 +621,19 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 |---|---|
 | `src/main/resources/assets/avatarbending/sounds/koh/bite.ogg` | Koh's jaws snap shut |
 | `src/main/resources/assets/avatarbending/sounds/koh/blink.ogg` | Koh slips out of sight and back: a backwards rush of air and a soft thud |
+| `src/main/resources/assets/avatarbending/sounds/koh/breath.ogg` | A slow heavy breath out of the dark (decision 129) |
+| `src/main/resources/assets/avatarbending/sounds/koh/creak.ogg` | The stone of Koh's lair creaking somewhere near (decision 129): slow stick-slip groans |
 | `src/main/resources/assets/avatarbending/sounds/koh/crush.ogg` | The monster face's blow lands: a deep crunching impact |
 | `src/main/resources/assets/avatarbending/sounds/koh/defeat.ogg` | Koh is beaten: a long falling wail sinking into the dark |
+| `src/main/resources/assets/avatarbending/sounds/koh/drip.ogg` | Water dripping in the dark of Koh's lair (decision 129): a single drop in a cave |
+| `src/main/resources/assets/avatarbending/sounds/koh/drop.ogg` | Koh drops from the ceiling (decision 129): a rush of air and a heavy landing |
 | `src/main/resources/assets/avatarbending/sounds/koh/face_back.ogg` | Your face is your own again: a soft breath in and a warm tone |
 | `src/main/resources/assets/avatarbending/sounds/koh/face_change.ogg` | Koh changes his face: a wet crack and a turning whoosh |
+| `src/main/resources/assets/avatarbending/sounds/koh/flicker.ogg` | The dark flickers (decision 129): an electric crackle and a dying buzz |
 | `src/main/resources/assets/avatarbending/sounds/koh/gather.ogg` | The bender face gathers an element: a rising, wavering hum |
 | `src/main/resources/assets/avatarbending/sounds/koh/heartbeat.ogg` | A loud slow heartbeat while Koh talks to you (loop) |
 | `src/main/resources/assets/avatarbending/sounds/koh/lair_drone.ogg` | Koh's lair: a slow dark drone, a cold draught and far-off creaks (loop) |
+| `src/main/resources/assets/avatarbending/sounds/koh/legs.ogg` | Koh's many legs on the stone as he crawls (decision 129): a dry chitinous rattle with knocks under it |
 | `src/main/resources/assets/avatarbending/sounds/koh/notice.ogg` | Koh notices you: a single deep click and a far-off whisper |
 | `src/main/resources/assets/avatarbending/sounds/koh/prompt.ogg` | One of Koh's keys flashes on the screen: a sharp glassy tick |
 | `src/main/resources/assets/avatarbending/sounds/koh/prompt_hit.ogg` | A key of Koh's pressed in time: a muted tick |
@@ -516,9 +643,12 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/koh/scream.ogg` | Koh's jumpscare: a tearing shriek of many voices rising, over a roar |
 | `src/main/resources/assets/avatarbending/sounds/koh/secret.ogg` | Koh tells an avatar the secret of reaching Tui and La: a low chord of moon and sea |
 | `src/main/resources/assets/avatarbending/sounds/koh/skitter.ogg` | Koh's hundred feet clicking over stone |
+| `src/main/resources/assets/avatarbending/sounds/koh/skitter_far.ogg` | Something skittering inside the walls, far off (decision 129) |
 | `src/main/resources/assets/avatarbending/sounds/koh/sting.ogg` | A horror sting when Koh is suddenly face to face: a clashing cluster of high strings swelling to a hit |
 | `src/main/resources/assets/avatarbending/sounds/koh/strike.ogg` | Koh rears and strikes: a hiss and a heavy rush |
 | `src/main/resources/assets/avatarbending/sounds/koh/voice.ogg` | Koh speaks: a slow, breathy whisper close to the ear, with a low growl under it |
+| `src/main/resources/assets/avatarbending/sounds/koh/whisper_close.ogg` | A whisper right behind you (decision 129) |
+| `src/main/resources/assets/avatarbending/sounds/koh/whisper_far.ogg` | Whispers somewhere in Koh's lair, words that cannot be made out (decision 129) |
 
 ### Library
 
@@ -705,6 +835,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_la.png` | 32x32 La portrait (black koi in a round pond) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_roku.png` | 32x32 spirit dialogue portrait of Avatar Roku |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/spirit/portrait_tui.png` | 32x32 Tui portrait (white koi in a round pond) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/talk/portrait_trial_orb.png` | 48x48 dialogue portrait of the trials' shining orb: a happy little face in its light (decision 135) |
 
 ### Spirit
 
@@ -713,6 +844,13 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/spirit/avatar_appear.ogg` | A past Avatar's spirit appears: a shimmering bell swell |
 | `src/main/resources/assets/avatarbending/sounds/spirit/avatar_fade.ogg` | The spirit fades: a falling chime and a breath of wind |
 | `src/main/resources/assets/avatarbending/sounds/spirit/gem_shine.ogg` | The setting sun strikes Roku's gem: a warm ringing glint |
+
+### Spirit Wilds
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/grove.ogg` | The Elder Grove now and then (decision 129, biome addition): an old trunk creaks, leaves stir |
+| `src/main/resources/assets/avatarbending/sounds/spirit/marsh.ogg` | The Lantern Marsh now and then (decision 129, biome addition): a far croak, a drip, water moving |
 
 ### Spirit World
 
@@ -738,6 +876,15 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/sounds/dialogue/next.ogg` | Next line of dialogue: a soft page-like puff |
 | `src/main/resources/assets/avatarbending/sounds/dialogue/open.ogg` | Spirit dialogue opens: a soft rising two-note chime |
 
+### Spirits
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/spirit/lurker.ogg` | The bog lurker (decision 129): a wet, bubbling gurgle under a low growl |
+| `src/main/resources/assets/avatarbending/sounds/spirit/swarm.ogg` | The petal swarm (decision 129): hundreds of soft wings fluttering, a faint glassy shimmer over them |
+| `src/main/resources/assets/avatarbending/sounds/spirit/warden.ogg` | The root warden (decision 129): a deep wooden groan, creaking as it bends |
+| `src/main/resources/assets/avatarbending/sounds/spirit/watcher_stare.ogg` | The mask watcher, looked at (decision 129): a thin glassy tone rising under a hush |
+
 ### Status
 
 | File | What it is |
@@ -754,6 +901,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/mob_effect/burn_out.png` | 18x18 icon of the Burn-out effect |
 | `src/main/resources/assets/avatarbending/textures/mob_effect/peace_of_mind.png` | 18x18 icon of the Peace of Mind effect (decision 128) |
+| `src/main/resources/assets/avatarbending/textures/mob_effect/spirit_passage.png` | 18x18 icon of the Spirit Passage effect (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/mob_effect/wet.png` | 18x18 icon of the Wet effect |
 
 ### Toasts
@@ -761,6 +909,21 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | File | What it is |
 |---|---|
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/toast/unlock.png` | 160x32 background of the ability unlocked / avatar slot toast |
+
+### Trials
+
+| File | What it is |
+|---|---|
+| `src/main/resources/assets/avatarbending/sounds/trials/ascend.ogg` | Becoming the Avatar after the trials: a deep drone swelling into a full sung chord with bells |
+| `src/main/resources/assets/avatarbending/sounds/trials/bell.ogg` | A clear temple bell of the trials (a gate sealed, a ring flown through, a round survived; pitched in the cues) |
+| `src/main/resources/assets/avatarbending/sounds/trials/fanfare.ogg` | A trial passed: a rising run of bells and a short sung chord |
+| `src/main/resources/assets/avatarbending/sounds/trials/gates_open.ogg` | The four gates of the trials' hall open: stone grinding under a swelling choir |
+| `src/main/resources/assets/avatarbending/sounds/trials/orb_chime.ogg` | The trials' orb pops in or out: a quick sparkling run of bells and a breath of air |
+| `src/main/resources/assets/avatarbending/sounds/trials/orb_giggle.ogg` | The trials' orb giggles: four quick bubbly notes, gliding up, with a sparkle (decision 135) |
+| `src/main/resources/assets/avatarbending/sounds/trials/rewind.ogg` | Taken back to a trial's start: a reversed shimmer sucked in, then a soft thump |
+| `src/main/resources/assets/avatarbending/sounds/trials/ripple.ogg` | A ripple on the water trial's still water: a drip and a rising bloop over a soft lap |
+| `src/main/resources/assets/avatarbending/sounds/trials/tick.ogg` | The fire trial's countdown: a dry wooden tick |
+| `src/main/resources/assets/avatarbending/sounds/trials/warn.ogg` | The squares of the fire trial flicker red: a low double throb and a hiss rising under it |
 
 ### UI
 
