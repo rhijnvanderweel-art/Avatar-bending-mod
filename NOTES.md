@@ -1567,8 +1567,13 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   after a fall; `FireTrial` picks a reachable safe square, sets the tiles (`TrialTileBlock.PHASE` idle/warn/burn) and
   checks the feet against the safe square (`edgeSlack`).
 - **The egg** (`DragonEgg.respawn`): on the End's exit fountain (the motion-blocking height at 0, 0), unless an egg is
-  already there. Called on no, on quit, from `onUnload` for a destroyed (not unloaded, not emptied by a pickup)
-  `ItemEntity` holding the potion, and after `becomeAvatar` only with `eggReturnsAfterAvatar`.
+  already there. The End's centre chunk is loaded first (`getChunk(0, 0)`): the height of a chunk that is not loaded
+  reads as the bottom of the world, and the release build's log showed the egg could not come back while nobody was
+  near the fountain (the world test passed only because its first call's `getBlockState` loaded the chunk; it now
+  checks the first call). Called on no, on quit, after `becomeAvatar` only with `eggReturnsAfterAvatar`, and for a
+  destroyed (not unloaded, not emptied by a pickup) `ItemEntity` holding the potion: `onUnload` only marks it
+  (`DragonEgg.lost`) and `Trials.tick` puts the egg back at the end of the tick (`returnLost`; also on server stop),
+  so the End's chunk is never loaded inside the game's handling of a removed entity.
 - **Client**: `TrialOrbRenderer`, `TrialRingRenderer` (soft glows as quads facing the eye, `SoftGlow.Facing`, the same
   path as the fire and air sprites; the round glow texture is solid only in its middle quarter, so the orb read as a
   pale haze in the in-game pictures: its body is now `textures/entity/trials/orb_core.png`, a solid white ball with a

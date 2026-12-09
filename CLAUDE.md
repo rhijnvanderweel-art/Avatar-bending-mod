@@ -439,6 +439,9 @@ Write code against the real API, not from memory: 26.x changed many signatures.
     every room). Hold the place with a ticket of your own first (`ModEntities.TRIAL_TICKET`, `addTicketWithRadius`).
   - Passing a generic method's result (`server.computeOnServer(...)`) as the only argument of `LOGGER.info(String, ...)`
     is ambiguous with `info(String, Throwable)` and does not compile: put it in a typed local first.
+  - `Level.getHeight` / `getHeightmapPos` read a chunk that is not loaded as the world's bottom (`getMinY()`); they do not
+    load it. Load it first (`level.getChunk(cx, cz)`) when nobody may be near (the dragon egg's return read the End's
+    centre that way and never came back; a smoke test passed only because an earlier `getBlockState` there loaded it).
 
 ## Conventions in the code
 

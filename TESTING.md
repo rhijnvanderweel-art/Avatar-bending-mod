@@ -1343,7 +1343,7 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 - [ ] **Earth**: climb the spiral of stones to the top platform: about 45 seconds without falling; falls do no damage; the orb says something when you fall back to the floor; the top platform passes the trial.
 - [ ] **Fire**: step onto the grid: all squares but one flicker red; stand on the safe one when the fire roars up: round 1 of 8. Stay on a red square: caught, back to the start at round 0. Eight rounds pass the trial.
 - [ ] **All four**: after the fourth trial you are back where you drank, the Avatar (toast, the four elements spiralling round you), bending exp 0, the slot 1 element is the one you had (its passive works), a blue flame stays blue. Six new achievements.
-- [ ] **Losing the potion**: throw it into lava, blow it up, or let it despawn (5 minutes on the ground): the dragon egg comes back on the fountain. With an egg already there, no second one.
+- [ ] **Losing the potion**: throw it into lava, blow it up, or let it despawn (5 minutes on the ground), in the overworld, with nobody in the End: the dragon egg comes back on the fountain (go and look; the server log says "The dragon egg is back on the End's fountain"). With an egg already there, no second one.
 - [ ] **Logging out in a trial**: join again: you are in the hall, your items still kept safe; leave the trials: everything back.
 - [ ] **Lite jar**: the trials work the same in the lite jar.
 

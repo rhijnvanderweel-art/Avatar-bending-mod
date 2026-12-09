@@ -702,6 +702,7 @@ public final class Trials {
 	// ================================================================== every tick
 
 	public static void tick(MinecraftServer server) {
+		DragonEgg.returnLost(server);
 		for (ServerPlayer p : List.copyOf(server.getPlayerList().getPlayers())) {
 			if (active(p)) tickPlayer(p);
 			// what the air trial lends never leaves it
@@ -791,7 +792,7 @@ public final class Trials {
 		// a pickup or a hopper empties the stack before the entity goes: only a full one was lost
 		if (stack.isEmpty() || !stack.is(ModItems.POTION_OF_TRIALS)) return;
 		AvatarBending.LOGGER.info("A Potion of Trials was lost ({}) at {}", why, item.blockPosition());
-		DragonEgg.respawn(level.getServer());
+		DragonEgg.lost(); // put back at the end of this tick (tick), outside the game's handling of the removed item
 	}
 
 	/** Who called the caller, as one line of class and method names (for rare trouble worth a trace). */
@@ -872,6 +873,7 @@ public final class Trials {
 
 	/** Server stopping: every trial ends (the players are saved in their halls' state and come back to them). */
 	public static void clear(MinecraftServer server) {
+		DragonEgg.returnLost(server); // a potion lost in the last tick: the egg goes back before the world is saved
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			TrialSession session = SESSIONS.remove(p.getUUID());
 			if (session != null) session.end();

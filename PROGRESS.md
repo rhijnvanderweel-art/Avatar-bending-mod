@@ -1760,7 +1760,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **The earth trial**: a parkour of 40 stone jumps spiralling up round a cavern's pillar to a platform 26 blocks up, about 45 seconds without a fall. No fall damage.
 - **The fire trial**: a grid of 5 by 5 squares. All squares but one flicker red; get to the safe one before fire roars up from the others (2 to 4 seconds). Survive eight rounds in a row (caught: back to round 0 at the start).
 - **The Avatar**: after all four you are back where you drank, the Avatar, your bending exp at 0 so you unlock the abilities from the start again, and your main element (the passive and the other first-slot gifts) is the element you had. A blue flame stays blue.
-- **The dragon egg returns** to the top of the End's exit fountain when you say no, quit, or the potion is lost in the world (burned, blown up, despawned, fallen into the void). Never two eggs.
+- **The dragon egg returns** to the top of the End's exit fountain when you say no, quit, or the potion is lost in the world (burned, blown up, despawned, fallen into the void), also while nobody is in the End (the release build's own log showed it could not: the End's centre was never loaded, so its height read as the bottom of the world; it is loaded first now, and the world test tries it that way). Never two eggs.
 - **Six achievements**: The Trials Begin, On the Wind, Still Waters, The Long Climb, Through the Fire, The Avatar Reborn.
 - **Both jars**: the trials are in the full and in the lite jar.
 - **The world test** places every room of the trials for real and checks the starts, the gates (closed, opened, sealed), the pool, the earth course's finish, the fire grid and the dragon egg's return.

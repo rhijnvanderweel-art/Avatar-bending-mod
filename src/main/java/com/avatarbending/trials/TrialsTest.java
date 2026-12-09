@@ -142,25 +142,39 @@ public final class TrialsTest {
 	}
 
 	/**
-	 * A Potion of Trials gone for good (a burned or despawned item) brings the egg back on the End's fountain; a second
-	 * loss does not stack another on it; an emptied item (picked up) brings nothing. The egg is taken away again after.
+	 * A Potion of Trials gone for good (a burned or despawned item) brings the egg back on the End's fountain at the end
+	 * of the tick, also while nobody has the End's centre loaded (the test's world never went there: round 27's release
+	 * build showed the egg could not come back then); a second loss does not stack another on it; an emptied item
+	 * (picked up) brings nothing. The egg is taken away again after.
 	 */
 	private static void egg(MinecraftServer server, List<String> problems) {
 		ServerLevel end = server.getLevel(Level.END);
 		if (end == null) return;
+		boolean cold = !end.hasChunk(0, 0);
 		BlockPos before = DragonEgg.respawn(server);
-		if (before != null) end.setBlock(before, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		if (before == null) {
+			problems.add("trials: the dragon egg could not be put back on the End's fountain" + (cold ? " while the End's centre was not loaded" : ""));
+			return;
+		}
+		end.setBlock(before, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		ServerLevel overworld = server.overworld();
 		ItemEntity empty = new ItemEntity(overworld, 0, 100, 0, ItemStack.EMPTY);
 		empty.discard();
 		Trials.onUnload(empty, overworld);
-		if (before != null && end.getBlockState(before).is(Blocks.DRAGON_EGG)) problems.add("trials: a picked-up Potion of Trials brought the egg back");
+		if (DragonEgg.returnLost(server) != null || end.getBlockState(before).is(Blocks.DRAGON_EGG)) problems.add("trials: a picked-up Potion of Trials brought the egg back");
+		end.setBlock(before, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		ItemEntity lost = new ItemEntity(overworld, 0, 100, 0, new ItemStack(ModItems.POTION_OF_TRIALS));
 		lost.discard();
 		Trials.onUnload(lost, overworld);
+		// what the end of the tick does (Trials.tick)
+		BlockPos back = DragonEgg.returnLost(server);
+		if (back == null || !end.getBlockState(back).is(Blocks.DRAGON_EGG)) {
+			problems.add("trials: a lost Potion of Trials did not bring the dragon egg back" + (back == null ? "" : " (nothing at " + back.toShortString() + ")"));
+			return;
+		}
 		BlockPos at = DragonEgg.respawn(server);
 		if (at == null) {
-			problems.add("trials: a lost Potion of Trials did not bring the dragon egg back (nothing at the End's origin?)");
+			problems.add("trials: a second return found no dragon egg on the End's fountain");
 			return;
 		}
 		if (!end.getBlockState(at).is(Blocks.DRAGON_EGG)) problems.add("trials: the dragon egg is not where the fountain's top is (" + at.toShortString() + ")");
