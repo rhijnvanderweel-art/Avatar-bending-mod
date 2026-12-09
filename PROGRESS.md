@@ -1787,7 +1787,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - The orb, the rings and the trials' state are server-side; a server restart while someone is in the trials puts them back in the hall when they join (their items stay safe).
 - The earth course's time (about 45 seconds) is estimated from the jump distances; the real time depends on the player.
 - Entrance shafts generated before this round keep their blocks: a rare old one may still have its gap (new ones cannot).
-- **The jars**: see the release link at the end of the round.
+- **The jars:** the draft release "Avatar Bending test build 1b56a76" (CI run #452: both jars built and smoke-tested), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1425b7eea89409fcf1ba: `avatarbending-0.1.0.jar` (full) and `avatarbending-lite-0.1.0.jar` (lite). The release before it (a4633ae, CI run #451) still had the dragon egg that could not come back while nobody was in the End.
 
 **Deviations**
 

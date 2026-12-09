@@ -64,8 +64,10 @@ smoke-tests both jars; a `[release]` holds both. The first two-jar release (comm
 **Round 27** (decision 135, NOTES.md §4.37): vanilla exp gives bending exp (`Progression.vanillaExp`); every element's ability 1 needs no exp and Water Spout comes with water (no number, `AbilityDef.isFree`), Water Whip is water's first ability and Tide Shield its second (`Progression.migrate` moves old saves); **the trials of the Avatar** (`trials/`, rooms and layout from `tools/gen_trials.py`, textures from `tools/trials_textures.py`, smoke-tested by `TrialsTest`): the Potion of Trials, the hall with four gates, the orb (`TrialOrb`, speaker `trial_orb`), the air trial's rings over never-generated land (`AirTrial.search` reads the region files), the water trial's stillness, the earth spiral parkour, the fire grid, the dragon egg's return (`DragonEgg`). Shots runs (`TrialsShots`, #447 to #450) found the orb unloaded
 with its room before any client saw it (`Trials.holdRoom` keeps the room loaded with `TRIAL_TICKET`, `keepOrb` makes a lost
 orb again, see the API facts), then drawn as a pale haze (`orb_core.png`) and beside the starts (moved ahead); a world test
-found a gap in an entrance shaft (`ShaftShape` grows its wall from the open space now). Not yet seen by the owner. Its jars:
-see PROGRESS.md "Requests round 27".
+found a gap in an entrance shaft (`ShaftShape` grows its wall from the open space now). The release build's log then showed the dragon egg could
+not come back while nobody was in the End (`DragonEgg` loads the End's centre first now). Not yet seen by the owner. Its
+jars (commit `1b56a76`, CI run #452 passed): the draft release "Avatar Bending test build 1b56a76",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1425b7eea89409fcf1ba
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
