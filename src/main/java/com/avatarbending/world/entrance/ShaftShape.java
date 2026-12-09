@@ -22,7 +22,7 @@ import com.avatarbending.config.ConfigTree;
  * corner, above and below too) is the wall's first layer, and every block within two of one is wall, so the tube is
  * closed and at least two blocks thick everywhere; the distance from the axis only adds to it, for the rough look.
  * Round 22's wall followed that distance alone, and where a ledge reached in sharply the wall at one angle missed the
- * open space at the next: about one shaft in a hundred was open to the rock round it somewhere (the world test caught
+ * open space at the next: about three shafts in a hundred were open to the rock round them somewhere (the world test caught
  * one at y -18, where a cave lay behind the gap). A layer's kinds are worked out once, for the whole box, when first
  * asked for ({@link #kind}).
  */

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -40,6 +41,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -113,8 +115,18 @@ public final class Trials {
 	private static final Map<UUID, Explanation> EXPLAIN = new HashMap<>();
 	/** Players the air trial's course is being looked for (the search runs in the background). */
 	static final Set<UUID> SEARCHING = new HashSet<>();
+	/** Where each player's orb belongs: it is made again there if it goes without being sent away ({@link #keepOrb}). */
+	private static final Map<UUID, OrbSpot> ORB_SPOTS = new HashMap<>();
+	/** The room of the trials' dimension each player's chunk ticket keeps loaded ({@link #holdRoom}). */
+	private static final Map<UUID, RoomHold> HOLDS = new HashMap<>();
 
 	private record Explanation(String trial, long start) {
+	}
+
+	private record OrbSpot(ResourceKey<Level> level, String room, Vec3 at) {
+	}
+
+	private record RoomHold(ChunkPos center, int radius) {
 	}
 
 	private Trials() {
@@ -327,6 +339,7 @@ public final class Trials {
 		ServerLevel level = level(p.level().getServer());
 		endSession(p);
 		boolean wasHere = inTrialsLevel(p);
+		holdRoom(p, level, s.instance, "hall");
 		if (arriving) place(level, s.instance, "hall");
 		s.room = "hall";
 		setGates(level, s);
@@ -338,21 +351,76 @@ public final class Trials {
 		if (!s.accepted) GREET_AT.put(p.getUUID(), p.level().getGameTime() + cfg().i("greetDelayTicks"));
 	}
 
-	/** Puts the player's orb at a spot (their old orb, wherever it was, goes). */
+	/**
+	 * Keeps a room of the player's instance loaded while they are in it. A teleport within a level moves the player's
+	 * own chunk ticket only once their client has answered it; until then the room they were put in (256 blocks from
+	 * the last) was held only by the one-tick tickets of placing it, its chunks unloaded, and the orb went with them, as
+	 * it is never saved (the in-game pictures showed no orb at all). Renewed every two seconds while they are in the
+	 * room ({@link #tickPlayer}); it runs out by itself 100 ticks after that stops, and goes at once when they leave.
+	 */
+	static void holdRoom(ServerPlayer p, ServerLevel level, int instance, String room) {
+		TrialLayout.Room r = TrialLayout.room(room);
+		if (r == null) return;
+		BlockPos o = TrialLayout.origin(instance, room);
+		int x0 = o.getX() >> 4, z0 = o.getZ() >> 4;
+		int x1 = (o.getX() + r.size().getX() - 1) >> 4, z1 = (o.getZ() + r.size().getZ() - 1) >> 4;
+		int cx = Math.floorDiv(x0 + x1, 2), cz = Math.floorDiv(z0 + z1, 2);
+		// every chunk of the room within the ticket's reach, one more round it
+		int radius = Math.max(Math.max(cx - x0, x1 - cx), Math.max(cz - z0, z1 - cz)) + 1;
+		RoomHold hold = new RoomHold(new ChunkPos(cx, cz), radius);
+		RoomHold old = HOLDS.put(p.getUUID(), hold);
+		if (old != null && !old.equals(hold)) level.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, old.center(), old.radius());
+		level.getChunkSource().addTicketWithRadius(ModEntities.TRIAL_TICKET, hold.center(), hold.radius());
+	}
+
+	/** The player's room is no longer held (they left the trials, or went out to the air trial's course). */
+	private static void releaseRoom(MinecraftServer server, UUID id) {
+		RoomHold old = HOLDS.remove(id);
+		ServerLevel level = level(server);
+		if (old != null && level != null) level.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, old.center(), old.radius());
+	}
+
+	/** Puts the player's orb at a spot (their old orb, wherever it was, goes), with a flash and its chime. */
 	static TrialOrb spawnOrb(ServerPlayer p, ServerLevel level, String room, Vec3 at) {
-		dropOrb(p.getUUID());
-		TrialOrb orb = new TrialOrb(ModEntities.TRIAL_ORB, level);
-		orb.setup(p.getUUID(), room);
-		orb.setPos(at.x, at.y, at.z);
-		level.addFreshEntity(orb);
-		ORBS.put(p.getUUID(), orb);
+		TrialOrb orb = placeOrb(p, level, room, at);
 		Vec3 middle = at.add(0, orb.getBbHeight() * 0.5, 0);
 		Fx.send(level, "trials.orb", middle, Vec3.ZERO, 1f, 0xFFFFFF);
 		BendingSounds.play(level, middle, "trials.orb_appear", 1f);
 		return orb;
 	}
 
+	/** The orb itself, made and put at its spot, its chunk loaded first (an orb put in a chunk that is not waits unseen). */
+	private static TrialOrb placeOrb(ServerPlayer p, ServerLevel level, String room, Vec3 at) {
+		dropOrb(p.getUUID());
+		BlockPos spot = BlockPos.containing(at);
+		level.getChunk(spot.getX() >> 4, spot.getZ() >> 4);
+		TrialOrb orb = new TrialOrb(ModEntities.TRIAL_ORB, level);
+		orb.setup(p.getUUID(), room);
+		orb.setPos(at.x, at.y, at.z);
+		if (!level.addFreshEntity(orb)) AvatarBending.LOGGER.warn("Trial orb of {} could not be added in {}", p.getName().getString(), room);
+		ORBS.put(p.getUUID(), orb);
+		ORB_SPOTS.put(p.getUUID(), new OrbSpot(level.dimension(), room, at));
+		return orb;
+	}
+
+	/**
+	 * Makes the player's orb again where it belongs if it went without being sent away: an orb is never saved, so a chunk
+	 * unloading under it takes it for good. Quietly: no flash, no chime. Checked every second.
+	 */
+	private static void keepOrb(ServerPlayer p) {
+		UUID id = p.getUUID();
+		OrbSpot spot = ORB_SPOTS.get(id);
+		TrialOrb orb = ORBS.get(id);
+		if (spot == null || (orb != null && !orb.isRemoved())) return;
+		ServerLevel level = (ServerLevel) p.level();
+		if (level.dimension() != spot.level() || !level.isLoaded(BlockPos.containing(spot.at()))) return;
+		AvatarBending.LOGGER.info("Trial orb of {} was gone ({}): made again in {}", p.getName().getString(),
+				orb == null ? "none" : orb.getRemovalReason(), spot.room());
+		placeOrb(p, level, spot.room(), spot.at());
+	}
+
 	private static void dropOrb(UUID id) {
+		ORB_SPOTS.remove(id);
 		TrialOrb orb = ORBS.remove(id);
 		if (orb != null && !orb.isRemoved()) orb.discard();
 	}
@@ -512,6 +580,7 @@ public final class Trials {
 			return;
 		}
 		ServerLevel level = level(p.level().getServer());
+		holdRoom(p, level, s.instance, trial);
 		if (!place(level, s.instance, trial)) return;
 		s.room = trial;
 		TrialLayout.Room r = TrialLayout.room(trial);
@@ -530,6 +599,7 @@ public final class Trials {
 	/** The air trial's course is ready: the session takes over (the player is out in the overworld now). */
 	static void airStarted(ServerPlayer p, AirTrial session) {
 		TrialState s = state(p);
+		releaseRoom(p.level().getServer(), p.getUUID()); // the course keeps its own chunks loaded
 		s.room = "air";
 		SESSIONS.put(p.getUUID(), session);
 		explain(p, "air");
@@ -606,6 +676,7 @@ public final class Trials {
 		endSession(p);
 		SEARCHING.remove(id);
 		dropOrb(id);
+		releaseRoom(p.level().getServer(), id);
 		GREET_AT.remove(id);
 		TALKING.remove(id);
 		SNUBBED.remove(id);
@@ -648,6 +719,9 @@ public final class Trials {
 			p.getFoodData().setSaturation(5f);
 		}
 		explainTick(p, s, now);
+		if (now % 20 == 0) keepOrb(p);
+		// the room they are in stays loaded (the air trial's course out in the overworld holds its own)
+		if (now % 40 == 0 && inTrialsLevel(p) && TrialLayout.room(s.room) != null) holdRoom(p, (ServerLevel) p.level(), s.instance, s.room);
 		TrialSession session = SESSIONS.get(id);
 		if (session != null) {
 			session.tick();
@@ -697,8 +771,19 @@ public final class Trials {
 		return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
 	}
 
-	/** A Potion of Trials that is gone for good (burned, blown up, despawned, in the void) sends the egg back. */
+	/**
+	 * A Potion of Trials that is gone for good (burned, blown up, despawned, in the void) sends the egg back. An orb its
+	 * player still wants should never go: how it went is logged on one line, with who removed it (the CI's log shows no
+	 * stack frames), and {@link #keepOrb} makes it again.
+	 */
 	static void onUnload(Entity entity, ServerLevel level) {
+		if (entity instanceof TrialOrb orb) {
+			if (orbWanted(orb)) {
+				AvatarBending.LOGGER.info("Trial orb went while wanted ({}) at {} in {}: {}", orb.getRemovalReason(), orb.blockPosition().toShortString(),
+						level.dimension().identifier(), callers());
+			}
+			return;
+		}
 		if (!(entity instanceof ItemEntity item)) return;
 		Entity.RemovalReason why = entity.getRemovalReason();
 		if (why == null || !why.shouldDestroy()) return;
@@ -707,6 +792,14 @@ public final class Trials {
 		if (stack.isEmpty() || !stack.is(ModItems.POTION_OF_TRIALS)) return;
 		AvatarBending.LOGGER.info("A Potion of Trials was lost ({}) at {}", why, item.blockPosition());
 		DragonEgg.respawn(level.getServer());
+	}
+
+	/** Who called the caller, as one line of class and method names (for rare trouble worth a trace). */
+	private static String callers() {
+		return StackWalker.getInstance().walk(frames -> frames.skip(2).limit(16).map(f -> {
+			String c = f.getClassName();
+			return c.substring(c.lastIndexOf('.') + 1) + "." + f.getMethodName();
+		}).collect(Collectors.joining(" < ")));
 	}
 
 	private static void onJoin(ServerPlayer p) {
@@ -736,6 +829,7 @@ public final class Trials {
 		TrialGear.strip(p); // before the player is saved
 		SEARCHING.remove(id);
 		dropOrb(id);
+		releaseRoom(p.level().getServer(), id);
 		GREET_AT.remove(id);
 		TALKING.remove(id);
 		SNUBBED.remove(id);
@@ -785,10 +879,14 @@ public final class Trials {
 		}
 		for (TrialSession session : SESSIONS.values()) session.end();
 		SESSIONS.clear();
-		for (TrialOrb orb : ORBS.values()) {
+		// out of the map first: an orb that goes while still wanted is reported (onUnload)
+		List<TrialOrb> orbs = List.copyOf(ORBS.values());
+		ORBS.clear();
+		ORB_SPOTS.clear();
+		HOLDS.clear();
+		for (TrialOrb orb : orbs) {
 			if (!orb.isRemoved()) orb.discard();
 		}
-		ORBS.clear();
 		GREET_AT.clear();
 		TALKING.clear();
 		SNUBBED.clear();

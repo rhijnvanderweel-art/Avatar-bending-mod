@@ -141,7 +141,7 @@ jobs:
           for i in $(seq 1 180); do
             sleep 10
             n=$(wc -l < client.log)
-            sed -n "$((shown + 1)),${n}p" client.log | grep -E "Koizilla shots|Shots:|Air trial|check|backend|Backend|OpenGL|Vulkan|GameTest|ERROR|Exception|FAILED" | grep -v "^\s*at " || true
+            sed -n "$((shown + 1)),${n}p" client.log | grep -E "Koizilla shots|Shots:|Air trial|Trial orb|check|backend|Backend|OpenGL|Vulkan|GameTest|ERROR|Exception|FAILED" | grep -v "^\s*at " || true
             shown=$n
             kill -0 $pid 2>/dev/null || break
             if grep -q "Failed to create backend Vulkan" client.log; then echo "no graphics backend could start"; break; fi

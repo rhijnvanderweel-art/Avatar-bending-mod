@@ -84,6 +84,7 @@ public class TrialsShots implements FabricClientGameTest {
 				server.computeOnServer(s -> Trials.state(player(s)).room));
 		shot(context, n, "hall-arrive");
 		probeOrb(context, "arrived");
+		server.runOnServer(s -> orb(player(s)));
 		// the greeting opens greetDelayTicks after arriving; give its first line time to be written out
 		context.waitTicks(80);
 		shot(context, n, "orb-greeting");
@@ -112,6 +113,7 @@ public class TrialsShots implements FabricClientGameTest {
 	private static void water(ClientGameTestContext context, TestServerContext server, int[] n) {
 		if (!throughGate(context, server, "water")) return;
 		shot(context, n, "water-start");
+		probeOrb(context, "the water's start");
 		// the pool from above (out of the water, so it stays calm)
 		view(server, "water", new Vec3(6.5, 6.5, 5.5), new Vec3(6.5, 1, 30));
 		context.waitTicks(25);

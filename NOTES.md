@@ -1330,8 +1330,8 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
     a plane round it). Since decision 135 the wall is grown out of the open space: every block touching an open one
     (faces, edges, corners, the layers above and below too) is SKIN and every block within two of one is at least SHELL,
     with the radial rule only adding to it; a layer's kinds are worked out once for the whole box and the piece keeps
-    its shape (`EntranceShaftPiece.shape`). The radial rule alone left gaps where a ledge reached in sharply (about one
-    shaft in a hundred; the world test's flood caught one through a cave at y -18). The piece writes per chunk in two passes, rock and air, then decoration: rune bands every
+    its shape (`EntranceShaftPiece.shape`). The radial rule alone left gaps where a ledge reached in sharply (about three
+    shafts in a hundred; the world test's flood caught one through a cave at y -18). The piece writes per chunk in two passes, rock and air, then decoration: rune bands every
     `runeBandSpacing`, `runeChance`, element accents (`accentChance`: magma, blackstone, gilded blackstone; packed ice,
     prismarine, sea lantern; moss, mossy cobblestone, deepslate emerald ore; calcite, diorite, pearlescent froglight),
     element crystals facing out of the wall (`crystalChance`), glow lichen (`lichenChance`), cave vines with berries
@@ -1541,6 +1541,14 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   hotbar (`explainLineTicks`). `passTrial` seals the gate; four passed → `becomeAvatar` (`leave`, exp 0,
   `ElementService.assign(AVATAR)`, `chooseAvatarSlot(p, 1, old)`, blue fire kept). `leave` unstows and teleports home
   (or to the respawn point if the return dimension is gone).
+- **Rooms held, the orb kept**: a teleport within a level moves the player's own chunk ticket only once their client has
+  answered it, and the rooms are 256 blocks apart: until then the room they were put in was held only by the one-tick
+  tickets of placing it, it unloaded, and the orb (never saved) went with it. The first in-game pictures showed no orb
+  anywhere. `holdRoom` puts a `ModEntities.TRIAL_TICKET` over the room (before it is placed; renewed every 40 ticks by
+  `tickPlayer`; released by `leave`, a logout and the air trial's start, whose course holds its own); `placeOrb` loads
+  the orb's chunk first and remembers its spot (`ORB_SPOTS`); `keepOrb` makes a lost orb again there, quietly, once a
+  second; `onUnload` logs any orb that goes while still wanted, with its removal reason and its callers on one line
+  ("Trial orb ..." lines, which the shots job's log keeps).
 - **Rules**: `bendingBlocked` (checked by `AbilityRunner.tryStart`; `ServerNetworking` refuses fighting mode and
   `Koizilla` the transformation through `Trials.active`), `mayEdit` (break,
   attack and use block callbacks; on the client too so nothing is predicted), `UseItemCallback` (only the lent rockets),
@@ -1562,7 +1570,7 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   already there. Called on no, on quit, from `onUnload` for a destroyed (not unloaded, not emptied by a pickup)
   `ItemEntity` holding the potion, and after `becomeAvatar` only with `eggReturnsAfterAvatar`.
 - **Client**: `TrialOrbRenderer`, `TrialRingRenderer` (soft glows as quads facing the eye, `SoftGlow.Facing`, the same
-  path as the fire and air sprites; `SoftGlow.blobOver`'s crossed squares never showed in the in-game pictures),
+  path as the fire and air sprites),
   `TrialsClientFx` (`trials.*` bursts), the orb's voice in `TalkScreen` (a higher blip), the `avatar_trials` notice in
   `Feedback`. Textures, block models and the portrait come from `tools/trials_textures.py` (called by
   `gen_textures.py`).
