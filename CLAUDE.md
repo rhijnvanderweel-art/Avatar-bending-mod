@@ -73,8 +73,9 @@ https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-
 vanilla exp to level bending "just a little". The switch was already in round 27 (Water Whip slot 1, Tide Shield slot 2):
 kept, not switched back, and smoke-tested now (`bender/ProgressionTest`: slot order, old saves, vanilla exp). Vanilla exp
 counts for a fifth (`exp.vanillaExpFactor` 0.2) and at most `exp.vanillaExpCap` 50 bending exp a Minecraft day (the
-dragon's 12,000 points would otherwise unlock everything). Not yet seen by the owner. Its jars: see PROGRESS.md
-"Requests round 28".
+dragon's 12,000 points would otherwise unlock everything). Not yet seen by the owner. Its jars (commit `546b51f`, CI run
+#454 passed): the draft release "Avatar Bending test build 546b51f",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-044aaf5e2bec9e32ea4a
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
