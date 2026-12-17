@@ -32,7 +32,7 @@ The jar of every commit is on the repository's **Actions** page: open the latest
 2. Pick a card (Air, Water, Fire, Earth or the Avatar), read it, then press **Become …**. The choice is permanent (an operator can change it with `/element`). Then choose how your hotbar works: **keys** (number keys 1–7 cast abilities, the mouse wheel moves through your items) or **scroll** (keys and wheel select a slot, right click casts); you can change it later in the skill tree's settings.
 3. Press **R** to enter fighting mode. Your hotbar turns into the bending bar: seven ability slots, your stamina bar and your element's badge. Your normal hotbar moves to the side (Alt + mouse wheel still changes the held item).
 4. Select a slot with **1–7** (or the mouse wheel) and **right click** to bend. Some abilities are a tap, some you hold, some you charge and release, some you switch on and off.
-5. Bending earns bending exp, and so does ordinary experience: every point of vanilla experience you pick up (orbs from mobs and ores, smelting, trading, breeding, fishing) is a point of bending exp too. New abilities unlock as you go; press **K** for the skill tree to see them, read what they do and place them in your fighting hotbar.
+5. Bending earns bending exp, and ordinary experience helps a little: every 5 points of vanilla experience you pick up (orbs from mobs and ores, smelting, trading, breeding, fishing) give 1 bending exp, at most 50 in each Minecraft day of play. New abilities unlock as you go; press **K** for the skill tree to see them, read what they do and place them in your fighting hotbar.
 
 ### Controls
 

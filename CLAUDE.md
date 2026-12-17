@@ -4,8 +4,8 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 484 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (135 so far).
+one-line description of all 485 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the numbered design decisions (136 so far).
 
 ## The project
 
@@ -46,7 +46,7 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   the air, water, earth and fire trials; all four passed make them the Avatar with bending exp 0. In both editions.
 - 58 achievements.
 
-All 12 planned phases and twenty-seven request rounds after them are finished.
+All 12 planned phases and twenty-eight request rounds after them are finished.
 
 **Two editions** (round 24, decision 132, NOTES.md §4.34): every build also makes a **lite jar** (`-Plite`,
 `avatarbending-lite-*.jar`, "Avatar Bending Lite") with everything except the Koizilla and the spirit wilds (and what
@@ -68,6 +68,13 @@ found a gap in an entrance shaft (`ShaftShape` grows its wall from the open spac
 not come back while nobody was in the End (`DragonEgg` loads the End's centre first now). Not yet seen by the owner. Its
 jars (commit `1b56a76`, CI run #452 passed): the draft release "Avatar Bending test build 1b56a76",
 https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1425b7eea89409fcf1ba
+
+**Round 28** (decision 136, NOTES.md §4.38): the owner asked again for Water Whip and Tide Shield to switch and for
+vanilla exp to level bending "just a little". The switch was already in round 27 (Water Whip slot 1, Tide Shield slot 2):
+kept, not switched back, and smoke-tested now (`bender/ProgressionTest`: slot order, old saves, vanilla exp). Vanilla exp
+counts for a fifth (`exp.vanillaExpFactor` 0.2) and at most `exp.vanillaExpCap` 50 bending exp a Minecraft day (the
+dragon's 12,000 points would otherwise unlock everything). Not yet seen by the owner. Its jars: see PROGRESS.md
+"Requests round 28".
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
@@ -208,7 +215,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **136**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **137**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.

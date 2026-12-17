@@ -91,6 +91,8 @@ final class WorldTest {
 		earthLift(server, problems);
 		// decision 135: the Avatar trials, in both editions
 		com.avatarbending.trials.TrialsTest.run(server, problems);
+		// decision 136: water's slot order (Water Whip 1, Tide Shield 2), old saves moved, vanilla experience
+		com.avatarbending.bender.ProgressionTest.run(server, problems);
 	}
 
 	/**

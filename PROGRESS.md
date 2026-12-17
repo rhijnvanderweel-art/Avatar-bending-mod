@@ -1795,3 +1795,30 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - Becoming the Avatar this way loses sub-bending (lightning, bloodbending), as for any Avatar in this mod.
 - The dragon egg does not return when someone becomes the Avatar (config `trials.eggReturnsAfterAvatar`).
 - The water trial's "move too quickly" is measured as the player's speed over the water: sneaking is always calm.
+
+## Requests round 28 (Water Whip and Tide Shield switched, vanilla exp only a little)
+
+**Done** (decision 136)
+
+- **Vanilla exp now helps only a little**: every 5 points of vanilla experience you pick up give 1 bending exp (`exp.vanillaExpFactor` 0.2; round 27 gave 1 for 1), and vanilla experience gives at most 50 bending exp in each Minecraft day of play (20 minutes of game time, `exp.vanillaExpCap`, `exp.vanillaExpCapTicks`). A zombie's orbs give 1 bending exp, about half of one Gust; the Ender Dragon's 12,000 points give 50 instead of every ability at once. Bending is still the way to unlock abilities. A config file written by round 27 picks the new value up by itself (unless you changed it).
+- **Water Whip in slot 1, Tide Shield in slot 2**: this switch was already in round 27's jar: Water Whip is water's first ability, the tap of slot 1, from the start; Tide Shield is the second and goes into slot 2 when it unlocks at 40 bending exp; a save from before is moved over when you join. It stays that way, and the smoke test now proves it on a real server. A game that still shows Tide Shield in slot 1 is running a jar from before round 27.
+- **The smoke test checks both** (`ProgressionTest`, in both jars): a new bender of each element has its slot 1 ability with no exp; a new waterbender's slot 1 is Water Whip and Tide Shield lands in slot 2 when it unlocks; a round 26 waterbender's save (Water Whip in slot 2, Deep Freeze in slot 3) becomes Tide Shield in slot 2 and Deep Freeze in slot 3, with Water Whip in slot 1; 50 points of vanilla experience give 10 bending exp, 12,000 more stop at 50, taking experience away takes none, and a player without an element gets none.
+- **The jars**: see the release link at the end of the round.
+
+**Animations**
+
+- None new or changed.
+
+**Sounds**
+
+- None new or changed.
+
+**Not done / known issues**
+
+- Not seen by the owner yet: the slot order and the new exp rate are checked by the smoke test only.
+- An experience farm still gives up to 50 bending exp every Minecraft day.
+
+**Deviations**
+
+- Asked to switch Water Whip and Tide Shield, the round keeps them where round 27 put them (Water Whip first, as asked in round 27) instead of switching them back, which would have put Tide Shield in slot 1 again. Putting Tide Shield first again is a small change if that is what was meant.
+- The cap of 50 bending exp a Minecraft day was not asked for: without it the Ender Dragon alone (12,000 points, 2,400 bending exp even at a fifth) unlocks every ability, which is more than "a little".

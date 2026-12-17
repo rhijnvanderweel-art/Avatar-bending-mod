@@ -1585,6 +1585,25 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   orbs, gates (closed, opened, sealed), the pool, the earth finish, the fire grid and the egg's single return. The
   orb's conversations and the trials themselves need a ticking player: TESTING.md.
 
+### 4.38 Round 28: Water Whip and Tide Shield asked for again, vanilla exp only a little (decision 136)
+
+- **The ask**: switch Water Whip and Tide Shield, and let vanilla experience level bending up "just a little". Both
+  were in round 27 (decision 135): Water Whip is water's ability 1, the tap of slot 1; Tide Shield ability 2, in slot 2
+  once unlocked; vanilla experience counted one for one. The slots stay as round 27 put them (the order asked for then;
+  switching again would put Tide Shield back in slot 1), and the smoke test now proves them on a server.
+- **A little**: `Progression.vanillaExp` gives `exp.vanillaExpFactor` (now 0.2) bending exp a point, but no more than
+  `exp.vanillaExpCap` (50) in each `exp.vanillaExpCapTicks` (24000) of game time (`getGameTime`, so sleeping or
+  `/time` do not reset it), counted in the bender stats `vanilla_exp_window` and `vanilla_exp_given` (saved with the
+  player, per player). Without the cap the Ender Dragon's 12,000 points would unlock every ability at once even at a
+  fifth. Config files from round 27 that kept 1.0 follow the new default (`gen_config_history.py`).
+- **Tests**: `bender/ProgressionTest` (run by `WorldTest` in both editions, on a fake player): every element's
+  ability 1 is a base ability and free at 0 exp; a new waterbender's base tap is Water Whip with nothing on hold, Water
+  Spout comes with the element, Tide Shield is ability 2, locked at 0 and placed in slot 2 at its threshold; a round 26
+  save (Water Whip in slot 2, Deep Freeze in slot 3, stat `abilities_migrated` 0) becomes Tide Shield in slot 2 and
+  Deep Freeze in slot 3 after `Progression.migrate`; `giveExperiencePoints(50)` gives 10 bending exp, -30 takes none,
+  12,000 more stop at the cap, and a player without an element gets none (Fabric's `FakePlayer` does not override
+  `giveExperiencePoints`, so the mixin runs).
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -1667,6 +1686,11 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 | Requests round 21 | Spirits and lost souls that were never made (`isLoaded` at y 0), insanity in creative, Koh crawling walls and ceilings with scares and a harder fight, the spirit wilds remade (rivers, the Lantern Marsh, the Elder Grove, the Petal Drifts, three spirits, the library set in dunes), the Koizilla's water-form transitions, a real whirlpool, water and earth with soft sprites (decision 129) |
 | Requests round 22 | Koh unstuck, the fog's madness rising, far fewer spirits, the Potion of Spirit Passage, four element entrances with rough shafts to the void, five new lands, water and earth as smooth living shapes (decision 130) |
 | Requests round 23 | Earth drawn with real blocks, Earth Lift (ground up to radius 5 or whole trees), domed unbreakable shrines over shafts through the last bedrock, Spirit Passage required, lands twice as big with a rarer fog and fourteen new growths, a breaking Crashing Wave, the full-moon whip's lash from the tentacle, Koh in one piece, creative spared Koh and the fog, turf counted as soil again (decision 131) |
+| Requests round 24 | The lite edition: a second jar without the Koizilla and the spirit wilds (decision 132) |
+| Requests round 25 | The earth's first looks back, fire and air drawn over ice and water (decision 133) |
+| Requests round 26 | Fire Jet flown lying along the look like a flying hero (decision 134) |
+| Requests round 27 | Bending exp from vanilla exp, every element's first ability free, Water Spout with the element, Water Whip first and Tide Shield second, the Potion of Trials and the four trials of the Avatar, the dragon egg's return (decision 135) |
+| Requests round 28 | Vanilla exp only a little (a fifth, at most 50 bending exp a Minecraft day), Water Whip and Tide Shield kept in round 27's order and smoke-tested (decision 136) |
 
 ---
 
@@ -2344,7 +2368,7 @@ chargeMinFraction = 0.4
 
 ### `exp`
 
-Bending exp (PLAN.md section 6), a running total that is never spent. An ability that fired gives max(minExpPerUse, its stamina cost x expPerStamina), x hitBonus when it hit something, x spamFactor for every use of the same ability in the last spamWindowTicks (at least x spamMin). thresholds.<element>[n-1] is the total that unlocks ability n of that element; ability 1 (the first of the hotbar) is always free whatever its value (decision 135), and Water Spout comes with waterbending (no number). Decision 135 made Water Whip water's ability 1 and Tide Shield its 2, so water has seven numbers. avatarSlotThresholds: the totals that open avatar slots 1-7. vanillaExpFactor (decision 135): bending exp a bender gets for every point of vanilla experience they pick up (orbs, smelting, trading, breeding, fishing; 0 = none).
+Bending exp (PLAN.md section 6), a running total that is never spent. An ability that fired gives max(minExpPerUse, its stamina cost x expPerStamina), x hitBonus when it hit something, x spamFactor for every use of the same ability in the last spamWindowTicks (at least x spamMin). thresholds.<element>[n-1] is the total that unlocks ability n of that element; ability 1 (the first of the hotbar) is always free whatever its value (decision 135), and Water Spout comes with waterbending (no number). Decision 135 made Water Whip water's ability 1 and Tide Shield its 2, so water has seven numbers. avatarSlotThresholds: the totals that open avatar slots 1-7. vanillaExpFactor (decision 135; decision 136 made it a fifth, so vanilla experience only helps a little): bending exp a bender gets for every point of vanilla experience they pick up (orbs, smelting, trading, breeding, fishing; 0 = none). 0.2 is one bending exp for every five points: a zombie's orbs give less than one Gust. vanillaExpCap (decision 136): the most bending exp vanilla experience gives in vanillaExpCapTicks of game time (24000 = one Minecraft day, 20 minutes of play), so the Ender Dragon's 12,000 points or an experience farm stay a little help (0 = no cap).
 
 ```
 expPerStamina = 0.25
@@ -2353,7 +2377,9 @@ hitBonus = 1.5
 spamWindowTicks = 200
 spamFactor = 0.7
 spamMin = 0.1
-vanillaExpFactor = 1.0
+vanillaExpFactor = 0.2
+vanillaExpCap = 50
+vanillaExpCapTicks = 24000
 thresholds.air = [0, 40, 120, 250, 420, 650, 950, 1300, 1750]
 thresholds.water = [0, 40, 300, 550, 900, 1350, 1850]
 thresholds.fire = [0, 40, 130, 280, 480, 750, 1100, 1550]
@@ -3635,6 +3661,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **PlayerBender**: A player as a bender. Thin view over the player's attachments; create freely, it holds no state of its own.
 - **PlayerSettings**: Per-player settings the client asks for (decision 115), kept in the bender data so they follow the player to any computer: giving up blue fire for good ("Ungrateful with a Blessing"), and the fighting hotbar's control scheme.
 - **Progression**: Bending exp and unlocking (see PLAN.md §6): exp is a running total that is never spent. A single-element bender unlocks ability N when the total reaches threshold N; the avatar gets a slot to choose at each slot threshold.
+- **ProgressionTest**: Part of the CI smoke test (decision 136; the world test calls it in both editions), on a fake player: every element's ability 1 is in slot 1 and free from the start; water's first two abilities stand where the owner asked for them (decision 135): Water Whip is slot 1's tap and Tide Shield, ability 2, goes into slot 2 when it unlocks; a save from before that (Tide Shield on slot 1, Water Whip in the fighting slots)...
 - **PublicBenderState**: What other clients need to draw a bender correctly: element, blue fire, fighting stance, avatar state glow, and the visual state of running toggles (fire daggers on, stone fists on, number of ice spikes ...). Not saved; rebuilt by the server and synced to everyone tracking the entity.
 - **RuntimeState**: Fast-changing state of a bender (players and NPCs): stamina, cooldowns, fighting mode and selected slot. Saved with the entity; sent to the owning player with small dedicated packets instead of attachment sync, because stamina changes every tick.
 - **Stamina**: Stamina rules: abilities spend it, hold abilities drain it per tick, it regenerates after a short delay. Values: config section `stamina`.

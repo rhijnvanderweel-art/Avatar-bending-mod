@@ -341,6 +341,9 @@
    1850
   ]
  ],
+ "exp.vanillaExpFactor": [
+  1.0
+ ],
  "fogOfLostSouls.riseSeconds": [
   150.0
  ],

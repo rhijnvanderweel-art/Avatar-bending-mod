@@ -45,14 +45,16 @@
     "chargeMinFraction": 0.4
   },
   "exp": {
-    "_comment": "Bending exp (PLAN.md section 6), a running total that is never spent. An ability that fired gives max(minExpPerUse, its stamina cost x expPerStamina), x hitBonus when it hit something, x spamFactor for every use of the same ability in the last spamWindowTicks (at least x spamMin). thresholds.<element>[n-1] is the total that unlocks ability n of that element; ability 1 (the first of the hotbar) is always free whatever its value (decision 135), and Water Spout comes with waterbending (no number). Decision 135 made Water Whip water's ability 1 and Tide Shield its 2, so water has seven numbers. avatarSlotThresholds: the totals that open avatar slots 1-7. vanillaExpFactor (decision 135): bending exp a bender gets for every point of vanilla experience they pick up (orbs, smelting, trading, breeding, fishing; 0 = none).",
+    "_comment": "Bending exp (PLAN.md section 6), a running total that is never spent. An ability that fired gives max(minExpPerUse, its stamina cost x expPerStamina), x hitBonus when it hit something, x spamFactor for every use of the same ability in the last spamWindowTicks (at least x spamMin). thresholds.<element>[n-1] is the total that unlocks ability n of that element; ability 1 (the first of the hotbar) is always free whatever its value (decision 135), and Water Spout comes with waterbending (no number). Decision 135 made Water Whip water's ability 1 and Tide Shield its 2, so water has seven numbers. avatarSlotThresholds: the totals that open avatar slots 1-7. vanillaExpFactor (decision 135; decision 136 made it a fifth, so vanilla experience only helps a little): bending exp a bender gets for every point of vanilla experience they pick up (orbs, smelting, trading, breeding, fishing; 0 = none). 0.2 is one bending exp for every five points: a zombie's orbs give less than one Gust. vanillaExpCap (decision 136): the most bending exp vanilla experience gives in vanillaExpCapTicks of game time (24000 = one Minecraft day, 20 minutes of play), so the Ender Dragon's 12,000 points or an experience farm stay a little help (0 = no cap).",
     "expPerStamina": 0.25,
     "minExpPerUse": 0.5,
     "hitBonus": 1.5,
     "spamWindowTicks": 200,
     "spamFactor": 0.7,
     "spamMin": 0.1,
-    "vanillaExpFactor": 1.0,
+    "vanillaExpFactor": 0.2,
+    "vanillaExpCap": 50,
+    "vanillaExpCapTicks": 24000,
     "thresholds": {
       "air": [0, 40, 120, 250, 420, 650, 950, 1300, 1750],
       "water": [0, 40, 300, 550, 900, 1350, 1850],

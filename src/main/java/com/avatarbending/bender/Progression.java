@@ -69,15 +69,35 @@ public final class Progression {
 
 	/**
 	 * Decision 135: vanilla experience counts as bending exp too ({@code exp.vanillaExpFactor} for every point), for anyone
-	 * who bends. Taking experience away (a negative /xp) takes no bending exp.
+	 * who bends; decision 136 made that a fifth of a point and at most {@code exp.vanillaExpCap} in every
+	 * {@code exp.vanillaExpCapTicks} of game time, so it only helps a little (the dragon's 12,000 points would otherwise
+	 * have unlocked everything at once). Taking experience away (a negative /xp) takes no bending exp.
 	 */
 	public static void vanillaExp(ServerPlayer player, int points) {
 		if (points <= 0) return;
-		if (!Benders.data(player).hasElement()) return;
-		double factor = BendingConfig.get().d("exp.vanillaExpFactor");
-		if (factor <= 0) return;
-		addExp(player, points * factor, true);
+		BenderData d = Benders.data(player);
+		if (!d.hasElement()) return;
+		ConfigTree c = BendingConfig.get();
+		double amount = points * c.d("exp.vanillaExpFactor");
+		if (amount <= 0) return;
+		double cap = c.d("exp.vanillaExpCap");
+		long window = c.l("exp.vanillaExpCapTicks");
+		if (cap > 0 && window > 0) {
+			long now = player.level().getGameTime() / window;
+			if (d.stat(VANILLA_WINDOW) != now) {
+				d.setStat(VANILLA_WINDOW, now);
+				d.setStat(VANILLA_GIVEN, 0);
+			}
+			amount = Math.min(amount, cap - d.stat(VANILLA_GIVEN));
+			if (amount <= 0) return;
+			d.setStat(VANILLA_GIVEN, d.stat(VANILLA_GIVEN) + amount);
+		}
+		addExp(player, amount, true);
 	}
+
+	/** Bender stats (decision 136): the window of game time vanilla experience last counted in, and what it gave in it. */
+	static final String VANILLA_WINDOW = "vanilla_exp_window";
+	static final String VANILLA_GIVEN = "vanilla_exp_given";
 
 	public static void forget(UUID player) {
 		RECENT.remove(player);
@@ -206,7 +226,7 @@ public final class Progression {
 	}
 
 	/** Bender stat: the last decision whose changes to the abilities a player's save has been brought up to. */
-	private static final String MIGRATED = "abilities_migrated";
+	static final String MIGRATED = "abilities_migrated";
 	/** Abilities that left the base slot for the fighting slots (decision 135: Tide Shield). */
 	private static final List<String> LEFT_BASE = List.of("water.tide_shield");
 

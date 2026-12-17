@@ -1360,3 +1360,20 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 - [ ] The veils' light drifts upwards; open veils are brighter than closed ones; sealed veils are white stone with gold and the element's colour.
 - [ ] The still water's light moves slowly; ripples spread from your feet when you move too fast; the splash when it carries you back.
 - [ ] The fire tiles flicker red, then burn with flames, sparks and smoke; the safe square glimmers.
+
+## Requests round 28 (Water Whip and Tide Shield switched, vanilla exp only a little)
+
+- [ ] **Water Whip first**: `/element @s water`, then `/bending debug xp set 0`: Water Whip is in slot 1 (tap right click draws it, left click lashes) and a hold of slot 1 does nothing; `/bending debug xp set 40`: Tide Shield unlocks (a toast) and appears in slot 2 (hold right click raises the wall).
+- [ ] **An old world**: a waterbender from round 26 or older joins with this jar: Water Whip in slot 1, Tide Shield where Water Whip was.
+- [ ] **A little exp**: open the skill tree (K) and note the bending exp; `/xp add @s 50`: it rises by 10; kill a zombie: by about 1.
+- [ ] **At most 50 a day**: `/xp add @s 1000` twice: the bending exp rises by 50 in all (from the start of that 20 minutes of play), not 400; after 20 minutes of play it counts again.
+- [ ] **Not a bender**: a player who has not chosen an element picks up orbs: no bending exp (the skill tree shows none once they choose).
+- [ ] **The config**: with a config file from round 27 that still says `"vanillaExpFactor": 1.0`, the game uses 0.2 (a value you changed yourself stays).
+
+**2 players**
+
+- [ ] Two benders pick up the orbs of the same fights: each gets a fifth of what they picked up, and the 50 a day is counted for each player on their own.
+
+**Animation review**
+
+- [ ] Nothing new to look at: Water Whip's draw and lash and Tide Shield's wall look as before, in slots 1 and 2.
