@@ -1,2 +1,3 @@
-src net.minecraft.client.renderer.extract.LevelExtractor
-src net.minecraft.client.renderer.entity.EntityRenderDispatcher
+fjavap net.fabricmc.fabric.api.entity.FakePlayer
+javapg net.minecraft.server.level.ServerPlayer giveExperience
+javapg net.minecraft.world.entity.player.Player giveExperience
