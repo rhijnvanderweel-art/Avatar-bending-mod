@@ -1851,6 +1851,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **The trials' code and art are still inside the classic jars**, switched off and out of reach (no recipe, no dimension, nothing in the creative tabs). An operator's `/give` can still make a Potion of Trials there; drinking it is refused.
 - **Use one jar, not more**, and the same one on a server and its players. A dragon egg used for a Potion of Trials in a world played with another jar stays used in a classic jar (unless that potion is destroyed: then the egg comes back to the End as before).
 - In the classic jars a bender who already has an element cannot become the Avatar by playing: only by an operator's `/element`, as before round 27.
+- **The jars:** the draft release "Avatar Bending test build 89058cc" (CI run #457: all four jars built and smoke-tested), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5de13fd586c252b8ae61: `avatarbending-0.1.0.jar` (full), `avatarbending-lite-0.1.0.jar` (lite), `avatarbending-classic-0.1.0.jar` (classic) and `avatarbending-classic-lite-0.1.0.jar` (classic lite). The draft "Avatar Bending test build c88770d" holds the same four jars, built from the same code one commit earlier (CI run #456; its commit message happened to name the release tag).
 
 **Deviations**
 

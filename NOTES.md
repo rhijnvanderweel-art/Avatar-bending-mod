@@ -1758,6 +1758,10 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   off: an operator's `/give` can still make their items (a Potion of Trials in a classic jar is refused when drunk).
   A dragon egg used for a Potion of Trials in a world played with another jar stays used in a classic jar. Use one
   jar, the same on a server and its players.
+- The world test places the mod's structures on ground that was generated before (site checks off). On some seeds
+  vanilla then logs "Tried to load a DUMMY block entity" (run #456, classic lite: two blocks of the air temple cave's
+  stair wall where another generator had put block entities). Harmless (a warning, the server goes on); seen only in
+  the test's placing, not in its other runs.
 - Round 10 (decision 118): palaces generated before it keep the old oasis in the hall; the door cutscene's framing
   assumes room in front of the doors; the beams start from where the animation's arms point, not from the drawn hands.
 - Round 13 (decision 121): the tsunami's columns are measured from the ground each side can see (unloaded far chunks

@@ -86,6 +86,14 @@ dragon's 12,000 points would otherwise unlock everything). Not yet seen by the o
 #454 passed): the draft release "Avatar Bending test build 546b51f",
 https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-044aaf5e2bec9e32ea4a
 
+**Round 29** (decision 137, NOTES.md §4.39): **the classic editions**. The owner asked for "a version that has these new
+things but with the old avatar system" (no trials; the Avatar picked on the selection screen beside the elements): two
+more jars (see "Four editions" above). The Avatar card was never taken out of any jar; the trials were only a second
+way. `Trials.available` now sends a player saved inside the trials home when the trials are gone (the tick reached for
+the missing hall first). Not yet seen by the owner. Its jars (commit `89058cc`, CI run #457 passed): the draft release
+"Avatar Bending test build 89058cc",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5de13fd586c252b8ae61
+
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
 Wave a mound of half-block cells on the world's grid, the Stone Fists gauntlets stone blocks: `EarthMaterial`,
@@ -303,8 +311,9 @@ builds run on **GitHub Actions**:
   `tools/ci/unfold_log.py`, then `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
   Change what is shown in `KoizillaShots` (a view distance under 8 puts the giant in fog).
 - **Download link** for the owner: the account's artifact storage is full (uploads no longer fail the build, but
-  they may not exist). Put `[release]` in the round's last commit message: the build job then makes a **draft
-  release** with the jar (`gh release create --draft`); its page is
+  they may not exist). Put `[release]` in the round's last commit message, and nowhere else: the workflow finds the
+  text anywhere in a message, its body too (round 29's checkpoint made an extra draft by naming it). The build job then
+  makes a **draft release** with the jars (`gh release create --draft`); its page is
   `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases` (drafts are visible to the owner only). When an
   artifact does exist: `actions_list` with method `list_workflow_run_artifacts` (run id) gives its id, and the link is
   `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts/<artifact id>`.
