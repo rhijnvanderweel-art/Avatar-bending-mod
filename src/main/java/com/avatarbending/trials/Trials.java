@@ -95,6 +95,9 @@ import com.avatarbending.world.Scheduler;
  * their progress and their things kept (the progress of the trial they were in is not). What the air trial lends never
  * leaves it ({@link TrialGear}). Positions come from {@link TrialLayout}; the rooms are placed from their templates
  * whenever a player goes in, so they are always fresh.
+ * <p>
+ * The classic jars (decision 137) have no trials: a potion is refused there and kept, and a player saved inside the
+ * trials by another jar is sent home with their things ({@link #available}).
  */
 public final class Trials {
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, AvatarBending.id("trials"));
@@ -166,6 +169,14 @@ public final class Trials {
 		return server.getLevel(LEVEL);
 	}
 
+	/**
+	 * Whether the trials are here at all: their layout loaded and their dimension made. Not in the classic jars (decision
+	 * 137), nor when a data pack took them away; a player saved inside them by another jar is then sent home.
+	 */
+	static boolean available(MinecraftServer server) {
+		return TrialLayout.loaded() && level(server) != null;
+	}
+
 	static ConfigTree.Section cfg() {
 		return BendingConfig.get().section("trials");
 	}
@@ -185,7 +196,9 @@ public final class Trials {
 
 	/** Why a player cannot go in now (a lang key under {@code message.avatarbending.trials.}), or null. */
 	private static String refusal(ServerPlayer p) {
-		if (!TrialLayout.loaded() || level(p.level().getServer()) == null) return "missing";
+		// decision 137: a potion brought from a world played with another jar; the classic jars have no trials
+		if (com.avatarbending.Edition.classic()) return "classic";
+		if (!available(p.level().getServer())) return "missing";
 		if (active(p) || inTrialsLevel(p)) return "already_in";
 		BenderData d = Benders.data(p);
 		if (!d.hasElement()) return "no_element";
@@ -711,6 +724,12 @@ public final class Trials {
 	}
 
 	private static void tickPlayer(ServerPlayer p) {
+		if (!available(p.level().getServer())) {
+			// the trials are gone (a classic jar playing a world where someone was in them, decision 137, or a data pack
+			// removed): home with their things, before anything here reaches for the missing rooms
+			leave(p);
+			return;
+		}
 		TrialState s = state(p);
 		UUID id = p.getUUID();
 		long now = p.level().getGameTime();
@@ -811,16 +830,20 @@ public final class Trials {
 			});
 			return;
 		}
-		Scheduler.later(1, () -> {
-			if (p.isRemoved() || !active(p)) return;
-			TrialGear.strip(p);
-			if (!TrialLayout.loaded() || level(p.level().getServer()) == null) {
-				// the trials are gone (a data pack removed): the player gets their things back
-				leave(p);
-				return;
-			}
-			enterHall(p, true);
-		});
+		Scheduler.later(1, () -> rejoined(p));
+	}
+
+	/** A player who left in the middle of the trials is back: to the hall, or home with their things if the trials are gone. */
+	static void rejoined(ServerPlayer p) {
+		if (p.isRemoved() || !active(p)) return;
+		TrialGear.strip(p);
+		if (!available(p.level().getServer())) {
+			// the trials are gone (a data pack removed, or a classic jar now plays a world where the trials were taken:
+			// decision 137): the player gets their things back
+			leave(p);
+			return;
+		}
+		enterHall(p, true);
 	}
 
 	private static void onLeave(ServerPlayer p) {
@@ -841,11 +864,7 @@ public final class Trials {
 		TrialSession session = SESSIONS.remove(p.getUUID());
 		if (session != null) session.end();
 		if (!active(p)) return;
-		Scheduler.later(1, () -> {
-			if (p.isRemoved() || !active(p)) return;
-			TrialGear.strip(p);
-			enterHall(p, true);
-		});
+		Scheduler.later(1, () -> rejoined(p)); // back to the hall (or home, if the trials are gone)
 	}
 
 	/** The Fabric events the trials need (ticking is called from {@code ServerEvents}). */

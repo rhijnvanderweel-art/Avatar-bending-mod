@@ -73,7 +73,7 @@ public class AvatarBending implements ModInitializer {
 		ServerEvents.register();
 		SmokeTest.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> BendingCommands.register(dispatcher));
-		LOGGER.info("Avatar Bending initialized");
+		LOGGER.info("{} initialized", Edition.title()); // decisions 132 and 137: which jar this is
 	}
 
 	public static Identifier id(String path) {

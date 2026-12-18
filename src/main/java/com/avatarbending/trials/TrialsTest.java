@@ -1,34 +1,49 @@
 package com.avatarbending.trials;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.UUID;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mojang.authlib.GameProfile;
+
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.AvatarBending;
+import com.avatarbending.bender.BenderData;
+import com.avatarbending.bender.Benders;
+import com.avatarbending.bender.Element;
 import com.avatarbending.block.TrialVeilBlock;
+import com.avatarbending.registry.ModAttachments;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModItems;
 
 /**
- * Part of the CI smoke test (decision 135; the world test calls it in both editions): the Avatar trials' layout and
- * dimension are there; every room is placed for real at an instance no player is ever given (a negative one); each
- * room's start leaves room to stand on a floor and its orb floats free; the hall's four gates are filled with closed
- * veils of their own element, which the game opens and seals as a player goes; the water room's pool is still water and
- * its way out a veil; the earth course ends on a platform high above its start; the fire grid has every square; and a
- * Potion of Trials lost in the world puts the dragon egg back on the End's fountain, once. Fake players never tick and
- * are in no player list, so walking the trials with the orb is tried by hand (TESTING.md).
+ * Part of the CI smoke test (decision 135; the world test calls it in the full and lite jars, and {@link #classic} in
+ * the classic ones, decision 137): the Avatar trials' layout and dimension are there; every room is placed for real at
+ * an instance no player is ever given (a negative one); each room's start leaves room to stand on a floor and its orb
+ * floats free; the hall's four gates are filled with closed veils of their own element, which the game opens and seals
+ * as a player goes; the water room's pool is still water and its way out a veil; the earth course ends on a platform
+ * high above its start; the fire grid has every square; and a Potion of Trials lost in the world puts the dragon egg
+ * back on the End's fountain, once. Fake players never tick and are in no player list, so walking the trials with the
+ * orb is tried by hand (TESTING.md).
  */
 public final class TrialsTest {
 	private static final int INSTANCE = -3;
@@ -58,6 +73,59 @@ public final class TrialsTest {
 		earth(level, problems);
 		fire(level, problems);
 		egg(server, problems);
+	}
+
+	/**
+	 * The classic jars (decision 137; the world test calls this instead of {@link #run}): no trials at all. The layout is
+	 * not loaded, there is no trials dimension, and the potion's recipe, the rooms and the six trial achievements are not
+	 * in the data (Avatar of Everything is); a Potion of Trials brought from a world played with another jar is refused
+	 * and kept; a player saved in the middle of the trials by another jar comes home with their things on joining.
+	 */
+	public static void classic(MinecraftServer server, List<String> problems) {
+		if (TrialLayout.loaded()) problems.add("classic: the trials' layout was loaded");
+		if (Trials.level(server) != null) problems.add("classic: the trials dimension " + Trials.LEVEL.identifier() + " is there");
+		for (String path : List.of("recipe/potion_of_trials.json", "trials/layout.json", "structure/trials/hall.nbt", "dimension/trials.json")) {
+			if (server.getResourceManager().getResource(AvatarBending.id(path)).isPresent()) problems.add("classic: data/avatarbending/" + path + " is in the jar");
+		}
+		for (String name : List.of("the_trials_begin", "on_the_wind", "still_waters", "the_long_climb", "through_the_fire", "the_avatar_reborn")) {
+			if (server.getAdvancements().get(AvatarBending.id("bending/" + name)) != null) problems.add("classic: the trial achievement " + name + " is there");
+		}
+		if (server.getAdvancements().get(AvatarBending.id("bending/every_achievement")) == null) problems.add("classic: Avatar of Everything is missing");
+		ServerLevel overworld = server.overworld();
+		FakePlayer p = FakePlayer.get(overworld, new GameProfile(UUID.nameUUIDFromBytes("avatarbending:classic_test".getBytes(StandardCharsets.UTF_8)),
+				"classic_test"));
+		BenderData d = Benders.data(p);
+		try {
+			d.setElement(Element.WATER);
+			ItemStack potion = new ItemStack(ModItems.POTION_OF_TRIALS);
+			Trials.drink(p, potion);
+			if (potion.getCount() != 1) problems.add("classic: drinking a Potion of Trials used it up");
+			if (Trials.active(p)) problems.add("classic: drinking a Potion of Trials took the player into the trials");
+			// saved by another jar in the trials' hall, with three diamonds and Speed kept safe
+			p.getInventory().clearContent();
+			TrialState s = new TrialState();
+			s.active = true;
+			s.instance = 0;
+			s.room = "hall";
+			s.element = Element.WATER.id();
+			Vec3 home = new Vec3(16.5, 200, 16.5); // where they drank (the fake player is in no chunk: any spot will do)
+			s.back = new TrialState.Return(Level.OVERWORLD, home, 0f, 0f);
+			s.items = new java.util.ArrayList<>(List.of(new ItemStack(Items.DIAMOND, 3)));
+			s.effects = new java.util.ArrayList<>(List.of(new MobEffectInstance(MobEffects.SPEED, 1200)));
+			p.setAttached(ModAttachments.TRIAL_STATE, s);
+			Trials.rejoined(p);
+			ItemStack first = p.getInventory().getItem(0);
+			if (Trials.active(p)) problems.add("classic: a player saved in the trials by another jar is still in them after joining");
+			if (!first.is(Items.DIAMOND) || first.getCount() != 3) problems.add("classic: a player saved in the trials got back " + first + ", not their 3 diamonds");
+			if (!p.hasEffect(MobEffects.SPEED)) problems.add("classic: a player saved in the trials did not get their effects back");
+			if (p.position().distanceTo(home) > 1) problems.add("classic: a player saved in the trials was put at " + p.blockPosition().toShortString() + ", not where they drank");
+		} finally {
+			p.getInventory().clearContent();
+			p.removeAllEffects();
+			p.setAttached(ModAttachments.TRIAL_STATE, new TrialState());
+			d.setElement(null);
+		}
+		AvatarBending.LOGGER.info("World test: the classic jar leaves out the trials of the Avatar");
 	}
 
 	/** Where a player arrives in a room: two blocks to stand in, a floor under them; the orb floats in the open. */

@@ -69,16 +69,37 @@ jobs:
           grep -q "SMOKE TEST PASSED" server-lite.log
           if grep -E "/ERROR\]|ERROR " server-lite.log | grep -qi "avatarbending"; then echo "mod errors in the lite server log"; exit 1; fi
           ls -la build/libs
-      - name: draft release with the jar (commits with [release] in the message)
+      # decision 137: the classic editions (no trials of the Avatar: the Avatar is picked on the element selection screen),
+      # of the full and of the lite jar, from the same code, each with its own smoke test in a fresh world
+      - name: classic editions (build and server smoke tests)
+        run: |
+          for edition in "-Pclassic" "-Pclassic -Plite"; do
+            echo "== $edition"
+            rm -rf build/resources/main
+            ./gradlew build $edition --no-daemon > build-classic.log 2>&1 || (grep -E -A3 "error:|What went wrong|Caused by" build-classic.log | grep -v "^--$" | head -100; tail -40 build-classic.log; exit 1)
+            rm -rf run/world run/crash-reports
+            AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer $edition --no-daemon > server-classic.log 2>&1 || true
+            grep -E "SMOKE TEST|Smoke test|World test: the (lite|classic)|ERROR|WARN|Exception|Caused by" server-classic.log | grep -v "Gameplay test" | head -200 || true
+            for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
+            grep -q "SMOKE TEST PASSED" server-classic.log
+            grep -q "World test: the classic jar leaves out the trials" server-classic.log
+            if grep -E "/ERROR\]|ERROR " server-classic.log | grep -qi "avatarbending"; then echo "mod errors in the $edition server log"; exit 1; fi
+          done
+          ls -la build/libs
+      - name: draft release with the jars (commits with [release] in the message)
         if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          JAR=$(ls build/libs/avatarbending-*.jar | grep -v -- "-sources" | grep -v -- "-lite-" | head -1)
-          LITE=$(ls build/libs/avatarbending-lite-*.jar | grep -v -- "-sources" | head -1)
+          V=$(sed -n 's/^version=//p' gradle.properties)
+          JAR=build/libs/avatarbending-$V.jar
+          LITE=build/libs/avatarbending-lite-$V.jar
+          CLASSIC=build/libs/avatarbending-classic-$V.jar
+          CLASSIC_LITE=build/libs/avatarbending-classic-lite-$V.jar
+          ls -la "$JAR" "$LITE" "$CLASSIC" "$CLASSIC_LITE"
           SHORT=${GITHUB_SHA::7}
-          gh release create "build-$SHORT" "$JAR" "$LITE" --draft --target "$GITHUB_SHA" --title "Avatar Bending test build $SHORT" \
-            --notes "Built and tested by CI from $GITHUB_SHA (branch ${GITHUB_REF_NAME}). $(basename "$JAR"): the full mod. $(basename "$LITE"): the lite edition, everything except the Koizilla and the spirit wilds (use one of the two, not both)."
+          gh release create "build-$SHORT" "$JAR" "$LITE" "$CLASSIC" "$CLASSIC_LITE" --draft --target "$GITHUB_SHA" --title "Avatar Bending test build $SHORT" \
+            --notes "Built and tested by CI from $GITHUB_SHA (branch ${GITHUB_REF_NAME}). Use one of the four, not more. $(basename "$JAR"): the full mod. $(basename "$LITE"): the lite edition, everything except the Koizilla and the spirit wilds. $(basename "$CLASSIC"): the classic edition, the full mod without the trials of the Avatar (the Avatar is picked on the element selection screen, beside the four elements). $(basename "$CLASSIC_LITE"): the classic lite edition, the lite edition without the trials."
           echo "DRAFT RELEASES:"
           gh release list --limit 5 --json name,tagName,isDraft,createdAt --jq '.[] | [.name, .tagName, .isDraft, .createdAt] | @tsv'
           gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=5" --jq '.[] | [.name, .html_url, (.assets[]?.browser_download_url)] | @tsv'

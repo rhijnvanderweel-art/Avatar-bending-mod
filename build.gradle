@@ -30,24 +30,40 @@ dependencies {
 // Decision 132: the lite edition, the same mod without the Koizilla and the spirit wilds, is built from the same code
 // with -Plite: its resources leave out what lite/excludes.txt lists and add src/lite/resources (the edition marker,
 // loot tables without the wilds' potions); both are written by tools/gen_lite.py. The jar is avatarbending-lite-*.jar.
+// Decision 137: the classic edition, the same mod without the trials of the Avatar (the Avatar is chosen on the element
+// selection screen beside the four elements, as before round 27), is built with -Pclassic, alone or with -Plite: its
+// resources leave out what classic/excludes.txt lists and add src/classic/resources (the edition marker); both are
+// written by tools/gen_classic.py. The jars are avatarbending-classic-*.jar and avatarbending-classic-lite-*.jar.
 def lite = project.hasProperty('lite')
-if (lite) {
+def classic = project.hasProperty('classic')
+def editionId = [classic ? 'classic' : null, lite ? 'lite' : null].findAll { it != null }.join('-')
+if (editionId) {
 	base {
-		archivesName = 'avatarbending-lite'
+		archivesName = 'avatarbending-' + editionId
 	}
-	sourceSets.main.resources.exclude(file('lite/excludes.txt').readLines().findAll { it.trim() && !it.startsWith('#') })
+}
+def editionExcludes = { String path -> file(path).readLines().findAll { it.trim() && !it.startsWith('#') } }
+if (lite) {
+	sourceSets.main.resources.exclude(editionExcludes('lite/excludes.txt'))
+}
+if (classic) {
+	sourceSets.main.resources.exclude(editionExcludes('classic/excludes.txt'))
 }
 
 processResources {
 	def version = project.version
 	inputs.property "version", version
 	inputs.property "lite", lite
+	inputs.property "classic", classic
 	if (lite) {
 		from('src/lite/resources')
 	}
+	if (classic) {
+		from('src/classic/resources')
+	}
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version, "edition": (lite ? " Lite" : "")
+		expand "version": version, "edition": (classic ? " Classic" : "") + (lite ? " Lite" : "")
 	}
 }
 

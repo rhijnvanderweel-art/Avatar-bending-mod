@@ -37,7 +37,8 @@ public final class SmokeTest {
 
 	public static void register() {
 		if (System.getenv("AVATARBENDING_SMOKE_TEST") == null) return;
-		AvatarBending.LOGGER.info("Smoke test enabled: the server stops once it has started and been checked");
+		AvatarBending.LOGGER.info("Smoke test enabled ({}): the server stops once it has started and been checked",
+				com.avatarbending.Edition.title());
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> server.execute(() -> run(server)));
 	}
 

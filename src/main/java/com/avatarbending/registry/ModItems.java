@@ -103,8 +103,9 @@ public final class ModItems {
 	public static void init() {
 		WaterskinItem.install();
 		addToTab("tools_and_utilities", List.of(WATERSKIN, WIND_STAFF));
-		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION,
-				POTION_OF_TRIALS));
+		addToTab("ingredients", List.of(BLOODBENDING_SCROLL, FIREBENDING_SCROLL, LIGHTNING_SCROLL, HAMAS_KEY, FIRE_NATION_REVENGE_POTION));
+		// decision 137: the classic jars have no trials (the potion stays registered, so one from another jar's world is kept)
+		if (!com.avatarbending.Edition.classic()) addToTab("ingredients", List.of(POTION_OF_TRIALS));
 		// decision 128: the spirit wilds' blocks are ordinary survival blocks, so unlike the sacred ones they are in the tabs
 		// (decision 132: not in the lite jar, which has no spirit wilds)
 		if (com.avatarbending.Edition.lite()) return;

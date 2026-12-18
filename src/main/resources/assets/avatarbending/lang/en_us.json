@@ -1082,6 +1082,7 @@
   "talk.avatarbending.trial_orb.option.exit": "Take me back to the hall: I'll try another trial.",
   "talk.avatarbending.trial_orb.option.goodbye": "Goodbye.",
   "message.avatarbending.trials.missing": "The potion fizzles and goes still: the way to the trials cannot be found.",
+  "message.avatarbending.trials.classic": "The potion stays still: the classic edition of the mod has no trials. Its Avatar is chosen on the element selection screen.",
   "message.avatarbending.trials.already_in": "You are already in the trials.",
   "message.avatarbending.trials.no_element": "Choose your element before you take the Avatar's trial.",
   "message.avatarbending.trials.already_avatar": "You are already the Avatar.",

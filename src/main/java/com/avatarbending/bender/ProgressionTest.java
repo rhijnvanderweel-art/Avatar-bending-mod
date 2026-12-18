@@ -22,7 +22,9 @@ import com.avatarbending.config.ConfigTree;
  * before that (Tide Shield on slot 1, Water Whip in the fighting slots) is moved to this order when its player joins; and
  * vanilla experience gives a bender {@code exp.vanillaExpFactor} bending exp a point through the game's own
  * {@code giveExperiencePoints} (a fifth since decision 136: just a little), never more than {@code exp.vanillaExpCap} in
- * one stretch of game time, gives a non-bender nothing, and taking experience away takes no bending exp.
+ * one stretch of game time, gives a non-bender nothing, and taking experience away takes no bending exp. And the Avatar
+ * is a card on the element selection screen beside the four elements (decision 137: the only way to it in the classic
+ * jars): a player without an element may pick it there, and a second pick changes nothing.
  */
 public final class ProgressionTest {
 	private ProgressionTest() {
@@ -36,9 +38,21 @@ public final class ProgressionTest {
 			waterOrder(p, d, problems);
 			oldSave(p, d, problems);
 			vanillaExp(p, d, problems);
+			avatarCard(p, d, problems);
 		} finally {
 			d.setElement(null);
 			d.setExp(0);
+		}
+	}
+
+	/** The selection screen's fifth card: a player with no element becomes the Avatar by it, once (decision 137). */
+	private static void avatarCard(FakePlayer p, BenderData d, List<String> problems) {
+		d.setElement(null);
+		d.setExp(0);
+		if (!ElementService.chooseFromScreen(p, Element.AVATAR) || d.element() != Element.AVATAR) {
+			problems.add("progression: a player without an element could not pick the Avatar on the selection screen (" + d.element() + ")");
+		} else if (ElementService.chooseFromScreen(p, Element.FIRE) || d.element() != Element.AVATAR) {
+			problems.add("progression: a second pick on the selection screen changed the Avatar into " + d.element());
 		}
 	}
 

@@ -1,0 +1,14 @@
+# Written by tools/gen_classic.py (decision 137): resources the classic jars (-Pclassic) leave out.
+data/avatarbending/dimension/trials.json
+data/avatarbending/dimension_type/trials.json
+data/avatarbending/tags/timeline/in_trials.json
+data/avatarbending/worldgen/biome/trials.json
+data/avatarbending/structure/trials/**
+data/avatarbending/trials/**
+data/avatarbending/recipe/potion_of_trials.json
+data/avatarbending/advancement/bending/on_the_wind.json
+data/avatarbending/advancement/bending/still_waters.json
+data/avatarbending/advancement/bending/the_avatar_reborn.json
+data/avatarbending/advancement/bending/the_long_climb.json
+data/avatarbending/advancement/bending/the_trials_begin.json
+data/avatarbending/advancement/bending/through_the_fire.json
