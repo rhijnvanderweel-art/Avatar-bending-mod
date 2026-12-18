@@ -1377,3 +1377,24 @@ Setup: the lite jar (`avatarbending-lite-*.jar`) alone in the mods folder (not t
 **Animation review**
 
 - [ ] Nothing new to look at: Water Whip's draw and lash and Tide Shield's wall look as before, in slots 1 and 2.
+
+## Requests round 29 (the classic jars: no trials, the Avatar picked on the selection screen)
+
+Setup: the classic jar (`avatarbending-classic-*.jar`) or the classic lite jar (`avatarbending-classic-lite-*.jar`) alone in the mods folder (not together with another of the jars), a new world.
+
+- [ ] **The name**: the mod list shows "Avatar Bending Classic" (or "Avatar Bending Classic Lite").
+- [ ] **The Avatar card**: a new player gets the element selection screen (or presses G): five cards, Air, Water, Fire, Earth and the Avatar. Pick the Avatar, read it, press the button: you are the Avatar (the skill tree shows the Avatar's path; slot 1 chooses the main element). Pressing G again says you have already chosen.
+- [ ] **No trials**: a crafting table makes nothing from the dragon egg with four diamonds round it; the creative "Ingredients" tab has no Potion of Trials; `/execute in avatarbending:trials run tp @s 0 100 0` is refused (no such dimension).
+- [ ] **A potion from elsewhere**: as a bender, `/give @s avatarbending:potion_of_trials` and drink it: the message says the classic edition has no trials, the trials' refusal sound plays and the bottle stays in your hand; nothing else happens.
+- [ ] **Achievements**: the Bending tab has no The Trials Begin, On the Wind, Still Waters, The Long Climb, Through the Fire or The Avatar Reborn; Avatar of Everything comes once all the others in the tab are earned.
+- [ ] **The rest of rounds 27 and 28 is there**: vanilla orbs give a little bending exp (`/xp add @s 50`: 10 more); every element's slot 1 ability works with no exp; water's slot 1 is Water Whip and slot 2 gets Tide Shield at 40 exp; Water Spout with a double jump.
+- [ ] **A world from the full jar**: with the full jar, drink a Potion of Trials and quit while in the hall; open the world with the classic jar: you are back where you drank, with all your things and effects.
+
+**2 players**
+
+- [ ] Both with the same classic jar on a classic server: one picks the Avatar on the selection screen and the other an element; both bend as usual and see each other's moves and the Avatar's.
+- [ ] A player with another of the jars (full, lite) cannot join a classic server (the game says the mods differ): use the same jar on both sides.
+
+**Animation review**
+
+- [ ] Nothing new to look at: drinking a refused Potion of Trials shows the normal drinking and nothing after it; spot-check the Avatar's moves of a few elements in the classic jar (the same as in the full jar).

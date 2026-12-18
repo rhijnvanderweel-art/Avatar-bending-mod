@@ -1604,6 +1604,38 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   12,000 more stop at the cap, and a player without an element gets none (Fabric's `FakePlayer` does not override
   `giveExperiencePoints`, so the mixin runs).
 
+### 4.39 Round 29: the classic editions, no trials of the Avatar (decision 137)
+
+- **The ask**: "a version that has these new things but with the old avatar system", where you did not have the trials
+  but picked the Avatar "alongside of the other elements". The Avatar card on `ElementSelectScreen` (the fifth of
+  `Element.values()`) and `ElementService.chooseFromScreen` were never changed: every jar still lets a player with no
+  element pick the Avatar. Round 27's trials are a second way for players who already have an element. The classic
+  editions are the mod with that second way taken out.
+- **Building them**: `./gradlew build -Pclassic` makes `avatarbending-classic-*.jar`, and `-Pclassic -Plite`
+  `avatarbending-classic-lite-*.jar`, from the same code. `build.gradle` names the jar from both flags, excludes the
+  patterns of `classic/excludes.txt` (and `lite/excludes.txt` with `-Plite`) and adds `src/classic/resources` (the
+  marker `avatarbending_classic.marker`); `fabric.mod.json`'s name gets " Classic" (" Classic Lite"). Both files come
+  from `tools/gen_classic.py` (run it after `gen_trials.py` and `gen_advancements.py`; it fails if a pattern matches
+  nothing or a data file left in the jar still names `avatarbending:trials` or the potion).
+- **What it leaves out**: everything `gen_trials.py` writes (the dimension, its type, biome and timeline tag, the four
+  room templates, `trials/layout.json`, the potion's recipe) and the six trial achievements (every advancement whose
+  parents lead to `the_trials_begin`). Avatar of Everything counts only the achievements a jar loads
+  (`Achievements.checkAll`), so it needs no change.
+- **`Edition.classic()`** switches off in code: the Potion of Trials in `ModItems`' tabs (it stays registered),
+  `TrialLayout.load` (returns before looking for the file, so no error), `Trials.refusal` (`classic`: refused with
+  `message.avatarbending.trials.classic`, kept). `Trials.available` (layout loaded, dimension made) guards the tick
+  and the join and respawn paths: a player saved inside the trials by another jar is sent home with their things by
+  `leave` (before round 29 the tick could reach for the missing hall first). The trials' event handlers stay registered
+  (they only act on players in the trials, and a lost potion still sends the dragon egg back). `Edition.title()` names
+  the jar in the start-up log and the smoke test's first line.
+- **Tests**: `WorldTest.run` calls `TrialsTest.classic` instead of `TrialsTest.run` in the classic jars (the layout not
+  loaded, no dimension, the files not in the data, no trial achievements, Avatar of Everything there; a brought potion
+  refused and kept; `Trials.rejoined` on a fake player saved in the hall gives back three diamonds and Speed and puts
+  them where they drank). `ProgressionTest.avatarCard` (every jar) picks the Avatar through `chooseFromScreen` and
+  checks a second pick is refused. CI's build job builds and smoke-tests the two classic jars after the lite one
+  (`rm -rf build/resources/main` and a fresh `run/world` before each), and a `[release]` attaches all four jars by
+  their exact names.
+
 ## 5. Recipes: how to change things
 
 **Add or change an ability**:
@@ -1691,6 +1723,7 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
 | Requests round 26 | Fire Jet flown lying along the look like a flying hero (decision 134) |
 | Requests round 27 | Bending exp from vanilla exp, every element's first ability free, Water Spout with the element, Water Whip first and Tide Shield second, the Potion of Trials and the four trials of the Avatar, the dragon egg's return (decision 135) |
 | Requests round 28 | Vanilla exp only a little (a fifth, at most 50 bending exp a Minecraft day), Water Whip and Tide Shield kept in round 27's order and smoke-tested (decision 136) |
+| Requests round 29 | The classic editions: two more jars without the trials of the Avatar (the Avatar picked on the selection screen only), a player saved inside the trials sent home safely when the trials are gone (decision 137) |
 
 ---
 
@@ -1721,6 +1754,10 @@ The form of a bender merged with La: a rideable giant with its own four moves. E
   direction, the clash's look); the blast wave is heavy (about 40,000 columns over 36 ticks) and cannot tell a
   building from a cliff facing the blast; the tsunami is only drawn within the view distance plus 96 blocks.
 - Hama, Iroh and the tribe also stay on Peaceful, because they belong to their homes; Hama still fights there.
+- The editions (decisions 132 and 137) keep the left-out parts' code and art inside the lite and classic jars, switched
+  off: an operator's `/give` can still make their items (a Potion of Trials in a classic jar is refused when drunk).
+  A dragon egg used for a Potion of Trials in a world played with another jar stays used in a classic jar. Use one
+  jar, the same on a server and its players.
 - Round 10 (decision 118): palaces generated before it keep the old oasis in the hall; the door cutscene's framing
   assumes room in front of the doors; the beams start from where the animation's arms point, not from the drawn hands.
 - Round 13 (decision 121): the tsunami's columns are measured from the ground each side can see (unloaded far chunks
@@ -3463,6 +3500,7 @@ Python 3 (Pillow, numpy, scipy; ffmpeg for sounds; Blender's bpy for tools/blend
 - `tools/gen_advancements.py`: Generates the "Bending" advancement tab (data/avatarbending/advancement/bending/*.json) and the item model that gives every achievement its own icon. Each achievement lists the phase that builds what it needs; only achievements up to ACTIVE_PHASE are writte...
 - `tools/gen_assets_todo.py`: Builds ASSETS_TODO.md from the texture/sound manifests plus the list of placeholders still to come. Run from the repository root after the generators: python3 tools/gen_assets_todo.py
 - `tools/gen_brewing.py`: Writes the brewing recipes for the Potion of Peaceful (decision 128). 26.3 brews from data: data/<ns>/recipe/brewing/<container>_<input>_<reagent>.json, in the same shape as vanilla's potion_awkward_blaze_powder.json.
+- `tools/gen_classic.py`: The classic edition's data (decision 137): the jar without the trials of the Avatar. The owner asked for a version with everything new but "the old avatar system": the Avatar is chosen on the element selection screen beside the four elements, with no Potion...
 - `tools/gen_combat_anims.py`: Generates the Stone Fists and Fire Daggers animations (guard, strikes, block) with attached shoulders, and the beam clash's struggle.
 - `tools/gen_config_history.py`: Writes src/main/resources/avatarbending_old_defaults.json: every value each config default has had in earlier versions. Decision 125.
 - `tools/gen_lang.py`: Writes assets/avatarbending/lang/en_us.json from tools/lang_base.py plus the sound subtitles (tools/sound_defs.py).
@@ -3510,7 +3548,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 ### `com.avatarbending` (main)
 
 - **AvatarBending**: Common entrypoint (both sides): loads the config, then registers abilities, attachments, effects, game rules, sounds, blocks, items, entities, structures, NPCs, particles, achievements, networking, server events, the CI smoke test and the commands, in that order. `#id(String)` makes `avatarbending:` identifiers.
-- **Edition**: Which jar this is (decision 132): the full mod, or the lite edition the owner asked for, which has everything except the Koizilla and the spirit wilds under the bedrock (with all that belongs to them: the Fog of Lost Souls, Wan Shi Tong's library, Koh, the wild spirits, the element entrances, the Potions of Spirit Passage and Peaceful, their achievements). The Spirit World of Tui and La stays.
+- **Edition**: Which jar this is. The editions are built from the same code; each carries a marker this class looks for, and leaves out some of the mod's data.
 - **ServerEvents**: Server-side event wiring: ticking, joins and leaves, death, reloads, passives that Fabric events can express.
 
 ### `com.avatarbending.ability` (main)
@@ -3661,7 +3699,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **PlayerBender**: A player as a bender. Thin view over the player's attachments; create freely, it holds no state of its own.
 - **PlayerSettings**: Per-player settings the client asks for (decision 115), kept in the bender data so they follow the player to any computer: giving up blue fire for good ("Ungrateful with a Blessing"), and the fighting hotbar's control scheme.
 - **Progression**: Bending exp and unlocking (see PLAN.md §6): exp is a running total that is never spent. A single-element bender unlocks ability N when the total reaches threshold N; the avatar gets a slot to choose at each slot threshold.
-- **ProgressionTest**: Part of the CI smoke test (decision 136; the world test calls it in both editions), on a fake player: every element's ability 1 is in slot 1 and free from the start; water's first two abilities stand where the owner asked for them (decision 135): Water Whip is slot 1's tap and Tide Shield, ability 2, goes into slot 2 when it unlocks; a save from before that (Tide Shield on slot 1, Water Whip in the fighting slots)...
+- **ProgressionTest**: Part of the CI smoke test (decision 136; the world test calls it in every jar), on a fake player: every element's ability 1 is in slot 1 and free from the start; water's first two abilities stand where the owner asked for them (decision 135): Water Whip is slot 1's tap and Tide Shield, ability 2, goes into slot 2 when it unlocks; a save from before that (Tide Shield on slot 1, Water Whip in the fighting slots) is ...
 - **PublicBenderState**: What other clients need to draw a bender correctly: element, blue fire, fighting stance, avatar state glow, and the visual state of running toggles (fire daggers on, stone fists on, number of ice spikes ...). Not saved; rebuilt by the server and synced to everyone tracking the entity.
 - **RuntimeState**: Fast-changing state of a bender (players and NPCs): stamina, cooldowns, fighting mode and selected slot. Saved with the entity; sent to the owning player with small dedicated packets instead of attachment sync, because stamina changes every tick.
 - **Stamina**: Stamina rules: abilities spend it, hold abilities drain it per tick, it regenerates after a short delay. Values: config section `stamina`.
@@ -3883,7 +3921,7 @@ Every class, by package, with the first sentences of its javadoc. `main` = `src/
 - **TrialSession**: One trial being played by one player (decision 135): `AirTrial`, `WaterTrial`, `EarthTrial` or `FireTrial`. Not saved: logging out, dying or leaving ends it, and the player starts again from the trials hall.
 - **TrialState**: Where a player stands with the Avatar trials (decision 135), saved on the player and kept through death: whether they are in the trials now, which instance of the trials dimension is theirs, the room they are in, whether they agreed to the trials, which trials they have passed, where to bring them back to and everything they carried when they drank the potion, and the effects that were on them (given back when the...
 - **Trials**: The Avatar trials (decision 135): what the Potion of Trials starts. Drinking it takes everything the player carries (and every effect on them) into keeping and brings them into their own instance of the trials dimension (`avatarbending:trials`): the hall, an old, holy square room with four gates, where the white orb greets them after a moment (`greetDelayTicks`) with a conversation they cannot walk away from.
-- **TrialsTest**: Part of the CI smoke test (decision 135; the world test calls it in both editions): the Avatar trials' layout and dimension are there; every room is placed for real at an instance no player is ever given (a negative one); each room's start leaves room to stand on a floor and its orb floats free; the hall's four gates are filled with closed veils of their own element, which the game opens and seals as a player goes...
+- **TrialsTest**: Part of the CI smoke test (decision 135; the world test calls it in the full and lite jars, and `#classic` in the classic ones, decision 137): the Avatar trials' layout and dimension are there; every room is placed for real at an instance no player is ever given (a negative one); each room's start leaves room to stand on a floor and its orb floats free; the hall's four gates are filled with closed veils of their o...
 - **WaterTrial**: The trial of water (decision 135): a long hall flooded to the ankles. Every step faster than a careful creep stirs the water (`stir`, shown above the hotbar), a landing from a jump stirs it a lot, and standing still lets it settle again; once it is fully stirred the water ripples up, splashes and takes the player back to the start.
 
 ### `com.avatarbending.util` (main)

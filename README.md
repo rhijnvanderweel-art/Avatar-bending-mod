@@ -9,7 +9,16 @@ Everything is server-authoritative and built for multiplayer: other players see 
 ---
 
 
-**Two versions** (decision 132): every release has two jars. `avatarbending-*.jar` is the whole mod; `avatarbending-lite-*.jar` ("Avatar Bending Lite") has everything except the Koizilla and the spirit wilds under the bedrock (no Fog of Lost Souls, Wan Shi Tong's library, Koh, wild spirits, element entrances or Potions of Spirit Passage and Peaceful); the Spirit World of Tui and La stays, and reaching Tui and La needs no secret from Koh. Put one of the two in the mods folder, not both, and the same one on a server and its players.
+**Four versions** (decisions 132 and 137): every release has four jars.
+
+| Jar | Name in the mod list | What it has |
+|---|---|---|
+| `avatarbending-*.jar` | Avatar Bending | The whole mod. |
+| `avatarbending-lite-*.jar` | Avatar Bending Lite | Everything except the Koizilla and the spirit wilds under the bedrock (no Fog of Lost Souls, Wan Shi Tong's library, Koh, wild spirits, element entrances or Potions of Spirit Passage and Peaceful); the Spirit World of Tui and La stays, and reaching Tui and La needs no secret from Koh. |
+| `avatarbending-classic-*.jar` | Avatar Bending Classic | The whole mod without the trials of the Avatar (no Potion of Trials, no trials, none of their six achievements): the Avatar is picked on the element selection screen, beside the four elements. |
+| `avatarbending-classic-lite-*.jar` | Avatar Bending Classic Lite | The lite version without the trials of the Avatar. |
+
+Put one of them in the mods folder, not more, and the same one on a server and its players.
 
 ## Installing
 
@@ -164,7 +173,7 @@ Each Avatar State has power for three moves (pips above the medallion); once it 
 
 ### The trials of the Avatar
 
-Any bender can become the Avatar by passing its trials. Put the **dragon egg** in the middle of a crafting table with a **diamond** above, below, left and right of it: that makes the **Potion of Trials**. Drink it (you need an element and must not already be the Avatar) and you are taken to a holy square hall of old stone with four gates, one for each element. **Your items and effects are kept safe** and given back when you leave; inside, your bending is off, you cannot place or break blocks, attack or eat, and nothing hurts you.
+*Not in the classic jars, where the Avatar is picked on the element selection screen only.* Any bender can become the Avatar by passing its trials. Put the **dragon egg** in the middle of a crafting table with a **diamond** above, below, left and right of it: that makes the **Potion of Trials**. Drink it (you need an element and must not already be the Avatar) and you are taken to a holy square hall of old stone with four gates, one for each element. **Your items and effects are kept safe** and given back when you leave; inside, your bending is off, you cannot place or break blocks, attack or eat, and nothing hurts you.
 
 After a moment a **white shining orb** comes to talk to you (a little playful): your things are safe; this is the trial of the Avatar; do you want to take it? **No** takes you back to where you drank, with everything (the potion is gone, and the dragon egg goes back on top of the End's exit fountain). **Yes** opens the gates: walk through any of them. In each trial the orb waits at the start and explains the trial above your hotbar while you can already move; talk to it there to go back to the hall and pick another trial, or to quit the trials (back home, the potion gone, the egg back on the fountain).
 
@@ -207,7 +216,7 @@ On land it strides fast (about 24 blocks a second); in a large body of water it 
 - **Wind staff** (sticks, orange wool, a feather): for air benders and the Avatar. Right click to wear it in your chest-plate slot (nobody sees it there). Jump, then jump again in the air, and it opens on your back into a glider; you hang under it. While gliding, a quick right click boosts you (every 2 seconds); hold right click to fill a meter and let go for a huge boost (every 7 seconds); the two recover separately. Opening the glider switches to third person (and back when you land); the glider is held over your back in both hands, the view banks into turns and widens with speed. In the main hand, on the ground in fighting mode, right click on slot 1 swings a long blade of air. Worn or held it makes air bending stronger.
 - **Scrolls** (bloodbending, firebending, lightning): right click to read; if you are fit for the technique you learn it and the scroll is used up.
 - **Fire Nation revenge potion** (sometimes dropped by Fire Nation soldiers defeated with bending): drink it among the Air Nomads or on Kyoshi Island to call a **Fire Nation raid** (three waves; the villagers fight back). Beat it for a lot of bending exp and maps to Hama's village, Iroh's tea camp and the other sanctuary.
-- **Potion of Trials** (the dragon egg in the middle of a crafting table, a diamond above, below, left and right): takes you to the trials of the Avatar (see *The Avatar*).
+- **Potion of Trials** (the dragon egg in the middle of a crafting table, a diamond above, below, left and right): takes you to the trials of the Avatar (see *The Avatar*). Not in the classic jars: one brought from a world played with another jar is refused there and kept.
 - **Potion of Spirit Passage** (in the chests of the Northern Water Tribe's houses): for four minutes the overworld's void does not hurt you, so you can fall through it into the spirit wilds. Without it the void kills you long before you get there.
 - **Benders' blessing** (only by command): a necklace that turns aside 80 % of other players' non-bending damage while you carry it.
 
@@ -262,7 +271,7 @@ A second spirit world under the overworld's bedrock. **Drink the Potion of Spiri
 ---
 ## Achievements
 
-58 achievements in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade*, *True Blue* and *Ungrateful with a Blessing*, and *Avatar of Everything* for earning all the others.
+58 achievements (52 in the classic jar, 44 in the lite one, 38 in the classic lite one) in their own "Bending" tab, from *Choose Your Path* to hidden challenges such as *A Fair Trade*, *True Blue* and *Ungrateful with a Blessing*, and *Avatar of Everything* for earning all the others.
 
 ---
 

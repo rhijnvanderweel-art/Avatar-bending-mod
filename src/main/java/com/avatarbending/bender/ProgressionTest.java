@@ -16,7 +16,7 @@ import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 
 /**
- * Part of the CI smoke test (decision 136; the world test calls it in both editions), on a fake player: every element's
+ * Part of the CI smoke test (decision 136; the world test calls it in every jar), on a fake player: every element's
  * ability 1 is in slot 1 and free from the start; water's first two abilities stand where the owner asked for them
  * (decision 135): Water Whip is slot 1's tap and Tide Shield, ability 2, goes into slot 2 when it unlocks; a save from
  * before that (Tide Shield on slot 1, Water Whip in the fighting slots) is moved to this order when its player joins; and

@@ -1822,3 +1822,37 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 
 - Asked to switch Water Whip and Tide Shield, the round keeps them where round 27 put them (Water Whip first, as asked in round 27) instead of switching them back, which would have put Tide Shield in slot 1 again. Putting Tide Shield first again is a small change if that is what was meant.
 - The cap of 50 bending exp a Minecraft day was not asked for: without it the Ender Dragon alone (12,000 points, 2,400 bending exp even at a fifth) unlocks every ability, which is more than "a little".
+
+## Requests round 29 (a version without the trials: the Avatar picked on the selection screen)
+
+**Done** (decision 137)
+
+- **Two classic jars**, with everything of the mod except the trials of the Avatar:
+  - `avatarbending-classic-*.jar` ("Avatar Bending Classic"): the full mod without the trials;
+  - `avatarbending-classic-lite-*.jar` ("Avatar Bending Classic Lite"): the lite edition (no Koizilla, no spirit wilds) without the trials;
+  - left out: the Potion of Trials' recipe (and the potion in the creative tabs), the trials' dimension, the hall and the four trial rooms, and the six trial achievements (The Trials Begin, On the Wind, Still Waters, The Long Climb, Through the Fire, The Avatar Reborn);
+  - kept: everything else new, from vanilla exp giving a little bending exp (a fifth, at most 50 a Minecraft day) to the free first ability, Water Spout coming with water and Water Whip in slot 1 with Tide Shield in slot 2.
+- **The Avatar is picked on the selection screen**, the fifth card beside Air, Water, Fire and Earth, as before round 27. That card was never taken away: in the normal jars too a new player can pick the Avatar there; the trials were only a second way, for players who already have an element. In the classic jars there is no second way (an operator's `/element` still changes anyone's element).
+- **A world played with another jar**: a Potion of Trials someone still has is refused in a classic jar ("the classic edition of the mod has no trials") and kept; a player who was inside the trials when the world was last played comes home with all their things and effects as they join.
+- **Found and fixed on the way**: such a player (inside the trials when the trials are gone) would have been sent back towards a hall that did not exist in the first tick after joining, which could crash the server; now they go home first.
+- **Smoke-tested**: CI builds all four jars and smoke-tests each in its own world. The classic jars check that nothing of the trials is left, that a brought potion is refused and kept, and that a player saved inside the trials comes home with their things; every jar checks that a player with no element can pick the Avatar on the selection screen.
+
+**Animations**
+
+- None new or changed.
+
+**Sounds**
+
+- None new: a refused Potion of Trials plays the trials' existing refusal sound.
+
+**Not done / known issues**
+
+- **Not played by the owner yet**: the classic jars are checked by the smoke tests only.
+- **The trials' code and art are still inside the classic jars**, switched off and out of reach (no recipe, no dimension, nothing in the creative tabs). An operator's `/give` can still make a Potion of Trials there; drinking it is refused.
+- **Use one jar, not more**, and the same one on a server and its players. A dragon egg used for a Potion of Trials in a world played with another jar stays used in a classic jar (unless that potion is destroyed: then the egg comes back to the End as before).
+- In the classic jars a bender who already has an element cannot become the Avatar by playing: only by an operator's `/element`, as before round 27.
+
+**Deviations**
+
+- **Two classic jars instead of one**: the owner asked for "a version"; a classic jar of each edition means that whichever of the two they play (full or lite), there is one without the trials.
+- **The selection screen was not changed**: it already had the Avatar card in every jar; the request was read as "the trials gone, the card the only way", which is what the classic jars are.

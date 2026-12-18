@@ -5,7 +5,7 @@ map of the code is `NOTES.md`**. It covers every system, how a bend works end to
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
 one-line description of all 485 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (136 so far).
+`PLAN.md` §18 has the numbered design decisions (137 so far).
 
 ## The project
 
@@ -43,10 +43,10 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   (round 23, `EarthMaterial`, `VoxelRock`), fire and air with soft sprites. Earth slot 6 is Earth Lift (round 23).
 - The trials of the Avatar (round 27, `trials/`): the Potion of Trials (dragon egg and four diamonds) takes a
   bender to their own instance of the dimension `avatarbending:trials`, items kept safe, bending off; a playful white orb;
-  the air, water, earth and fire trials; all four passed make them the Avatar with bending exp 0. In both editions.
+  the air, water, earth and fire trials; all four passed make them the Avatar with bending exp 0. In the full and lite jars, not the classic ones (round 29).
 - 58 achievements.
 
-All 12 planned phases and twenty-eight request rounds after them are finished.
+All 12 planned phases and twenty-nine request rounds after them are finished.
 
 **Two editions** (round 24, decision 132, NOTES.md §4.34): every build also makes a **lite jar** (`-Plite`,
 `avatarbending-lite-*.jar`, "Avatar Bending Lite") with everything except the Koizilla and the spirit wilds (and what
@@ -56,6 +56,15 @@ and `lite/excludes.txt` + `src/lite/resources` (both from `tools/gen_lite.py`: *
 `gen_structures.py`, `gen_spirit_wilds.py` or `gen_advancements.py`**) decide its data. New features of the wilds or
 the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and gate their entry points. CI builds and
 smoke-tests both jars; a `[release]` holds both. The first two-jar release (commit `4cd43e3`, CI run #429): https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
+
+**Four editions** since round 29 (decision 137, NOTES.md §4.39): `-Pclassic` (alone or with `-Plite`) makes the
+**classic jars** (`avatarbending-classic-*.jar` "Avatar Bending Classic", `avatarbending-classic-lite-*.jar` "Avatar
+Bending Classic Lite"): the full or lite jar without the trials of the Avatar, so the Avatar is picked only on the
+element selection screen (its fifth card, in every jar). `Edition.classic()` switches off the trials' entry points, and
+`classic/excludes.txt` + `src/classic/resources` (both from `tools/gen_classic.py`: **rerun it after `gen_trials.py` or
+`gen_advancements.py`**) decide its data. New features of the trials must stay out of the classic jars: add their data
+to `gen_classic.py` and gate their entry points. CI builds and smoke-tests all four jars (`TrialsTest.classic` in the
+classic ones); a `[release]` holds all four.
 
 **Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner. Its jars (commit `4b44aac`, CI run #434 passed): the draft release "Avatar Bending test build 4b44aac", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880
 
@@ -216,7 +225,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **137**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **138**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -472,7 +481,8 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   bursts go through `Fx.send(...)` → `FxPlayer`. Moving things are `BendingEffectEntity` subclasses.
 - Generated files: **never hand-edit** `en_us.json` (from `tools/lang_base.py` + `gen_lang.py`), `sounds.json` and
   `sound_cue/` (from `tools/sound_defs.py`), the structure `.nbt` and worldgen JSON (from
-  `tools/gen_structures.py`), advancements (`gen_advancements.py`), textures (the `tools/*_textures.py` scripts and
+  `tools/gen_structures.py`), advancements (`gen_advancements.py`), `classic/excludes.txt` and `src/classic/resources`
+  (`tools/gen_classic.py`), textures (the `tools/*_textures.py` scripts and
   `gen_textures.py`; the entrance blocks' models and blockstates come from `tools/entrance_textures.py` too), the
   spirit wilds' dimension, noise, biomes and features (`tools/gen_spirit_wilds.py`), `lite/excludes.txt` and
   `src/lite/resources` (`tools/gen_lite.py`), `SOUNDS.md`, `ASSETS_TODO.md`,
