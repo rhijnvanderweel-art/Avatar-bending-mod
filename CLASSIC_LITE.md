@@ -1646,7 +1646,8 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
 - **Round 30** (decision 138): no trace of what a jar leaves out. The Koizilla, the spirit wilds and the trials became
   removable extensions and the editions generated data (`gen_editions.py`). A jar check runs in CI; retired settings
   are taken out of the config file; a player saved in a missing level wakes at their respawn point; the oasis seal no
-  longer makes world generation warn.
+  longer makes world generation warn. Release: "Avatar Bending test build c59daa0", CI run #466,
+  https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1695cd9193c9262d0272
 
 ---
 

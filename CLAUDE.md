@@ -122,7 +122,10 @@ there, not in the commands, no left over texture files, no nothing". The Koizill
 removable extensions, and the editions became generated data (see "Four editions" above). Round 29's classic lite jar
 held 4,781 leftovers by the new jar check. Settings an earlier jar had and this one does not are taken out of the config
 file (`ConfigTree.dropRetired`). A player saved in a level the jar does not have wakes at their respawn point
-(`world/LostLevel`). The oasis seal's parts no longer make world generation warn. Not yet seen by the owner.
+(`world/LostLevel`). The oasis seal's parts no longer make world generation warn. The shots job keeps both clients'
+pictures (`kept-screenshots/`: Loom clears the game's run folder when the next client starts). Not yet seen by the
+owner. Its jars (commit `c59daa0`, CI run #466 passed): the draft release "Avatar Bending test build c59daa0",
+https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1695cd9193c9262d0272
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth

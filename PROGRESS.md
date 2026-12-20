@@ -1904,7 +1904,7 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - A config file older than round 17 (decision 125) has no record of earlier defaults and keeps settings it does not know.
 - `gen_editions.py` follows names written out in code and data. A sound, lang key or texture name put together while the game runs would not be seen, though the jar check would still catch any of the left-out parts' own names.
 - The insanity vignette and Koh's screens are now drawn after the mod's other HUD parts, and the Koizilla's key is registered after the other keys. Neither should be noticeable.
-- **The jars**: given once the release build has passed (see the round's message).
+- **The jars:** the draft release "Avatar Bending test build c59daa0" (CI run #466: all four jars built and smoke-tested, the lite, classic and classic lite jars passed the edition check, and real clients of the full and classic lite jars took their screenshots), https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1695cd9193c9262d0272: `avatarbending-0.1.0.jar` (full), `avatarbending-lite-0.1.0.jar` (lite), `avatarbending-classic-0.1.0.jar` (classic) and `avatarbending-classic-lite-0.1.0.jar` (classic lite).
 
 **Deviations**
 
