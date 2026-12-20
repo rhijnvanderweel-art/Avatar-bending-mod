@@ -118,10 +118,11 @@ jobs:
     # In-game screenshots (decision 127), only for a commit whose message has [shots] in it: a real client runs
     # src/gametest (KoizillaShots) under a virtual display with Mesa's software OpenGL. The pictures are kept as an
     # artifact and printed into the log as small JPEGs in base64 between SHOT-BEGIN and SHOT-END lines (the session that
-    # reads them cannot download artifacts).
+    # reads them cannot download artifacts). The full edition runs every test; the classic lite edition, which holds no
+    # extension at all (decision 138), runs the shared ones, so its client starts and draws for real too.
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[shots]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 64
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -142,7 +143,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers mesa-utils imagemagick > /dev/null
       - name: run the client and take the screenshots
-        timeout-minutes: 36
+        timeout-minutes: 50
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
@@ -155,24 +156,39 @@ jobs:
           export DISPLAY=:99
           sleep 2
           glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
-          ./gradlew -PclientShots runClientGameTest --no-daemon > client.log 2>&1 &
-          pid=$!
-          shown=0
-          # every ten seconds: the new lines that tell how far it came; stop when it ends, after 30 minutes, or when no
-          # graphics backend could start (the game then waits on an error box for ever; Vulkan is tried last)
-          for i in $(seq 1 180); do
-            sleep 10
-            n=$(wc -l < client.log)
-            sed -n "$((shown + 1)),${n}p" client.log | grep -E "Koizilla shots|Shots:|Air trial|Trial orb|check|backend|Backend|OpenGL|Vulkan|GameTest|ERROR|Exception|FAILED" | grep -v "^\s*at " || true
-            shown=$n
-            kill -0 $pid 2>/dev/null || break
-            if grep -q "Failed to create backend Vulkan" client.log; then echo "no graphics backend could start"; break; fi
+          for edition in full classic-lite; do
+            case $edition in
+              full) flags=""; limit=150 ;;
+              classic-lite) flags="-Pclassic -Plite"; limit=90 ;;
+            esac
+            echo "== the client of the $edition edition"
+            # the last build's classes and resources must not linger (a copy task does not clear what it left)
+            rm -rf build/classes build/resources
+            ./gradlew -PclientShots $flags runClientGameTest --no-daemon > client-$edition.log 2>&1 &
+            pid=$!
+            shown=0
+            # every ten seconds: the new lines that tell how far it came; stop when it ends, after the limit, or when no
+            # graphics backend could start (the game then waits on an error box for ever; Vulkan is tried last)
+            for i in $(seq 1 $limit); do
+              sleep 10
+              n=$(wc -l < client-$edition.log)
+              sed -n "$((shown + 1)),${n}p" client-$edition.log | grep -E "Koizilla shots|Shots:|Air trial|Trial orb|check|backend|Backend|OpenGL|Vulkan|GameTest|extension|ERROR|Exception|FAILED" | grep -v "^\s*at " || true
+              shown=$n
+              kill -0 $pid 2>/dev/null || break
+              if grep -q "Failed to create backend Vulkan" client-$edition.log; then echo "no graphics backend could start"; break; fi
+            done
+            kill $pid 2>/dev/null || true
+            pkill -f KnotClient || true
+            pkill -f runClientGameTest || true
+            sleep 3
+            tail -40 client-$edition.log
+            for f in $(find . -path ./.gradle -prune -o -type d -name crash-reports -print); do for c in "$f"/*.txt; do [ -f "$c" ] && sed -n '1,80p' "$c" && mv "$c" "$c.$edition.seen"; done; done
+            # this edition's pictures are named after it
+            find . -path ./.gradle -prune -o -name "*.png" -path "*screenshots*" -print | while read -r f; do
+              b=$(basename "$f")
+              case "$b" in full-*|classic-lite-*) ;; *) mv "$f" "$(dirname "$f")/$edition-$b" ;; esac
+            done
           done
-          kill $pid 2>/dev/null || true
-          pkill -f KnotClient || true
-          pkill -f runClientGameTest || true
-          tail -40 client.log
-          for f in $(find . -path ./.gradle -prune -o -type d -name crash-reports -print); do for c in "$f"/*.txt; do [ -f "$c" ] && sed -n '1,80p' "$c"; done; done
       - name: print the screenshots
         if: always()
         run: |
@@ -193,6 +209,6 @@ jobs:
           name: koizilla-shots
           path: |
             shots/
-            client.log
+            client-*.log
           if-no-files-found: ignore
           retention-days: 3

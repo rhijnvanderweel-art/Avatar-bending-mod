@@ -33,8 +33,9 @@ import com.avatarbending.world.oasis.OasisSeals;
  * The moon seal (decision 118): a wall of carved ice closing the doorway of the shrine in the Northern Water Tribe's
  * palace hall, behind which the tunnel winds down to the spirit oasis. {@code facing} points out of the shrine, into
  * the hall. Closed it is solid and shows the moon carved in it; open it is gone (no shape, nothing drawn). The block
- * with {@code key} (the middle of the bottom row) keeps the seal's state ({@link OasisSealBlockEntity}). From outside a
- * right click reads the riddle; from inside it opens the seal, so nobody is ever shut in. Indestructible.
+ * with {@code key} (the middle of the bottom row) keeps the seal's state ({@link OasisSealBlockEntity}); the other parts
+ * hold an idle one (decision 138: world generation gives every block of an entity block a block entity, and warned for
+ * each part that made none). From outside a right click reads the riddle; from inside it opens the seal, so nobody is ever shut in. Indestructible.
  */
 public class OasisSealBlock extends HorizontalDirectionalBlock implements EntityBlock {
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
@@ -82,13 +83,13 @@ public class OasisSealBlock extends HorizontalDirectionalBlock implements Entity
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-		return state.getValue(KEY) ? new OasisSealBlockEntity(pos, state) : null;
+		return new OasisSealBlockEntity(pos, state);
 	}
 
 	@Override
 	@SuppressWarnings("unchecked")
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (level.isClientSide() || type != ModBlocks.OASIS_SEAL_ENTITY) return null;
+		if (level.isClientSide() || type != ModBlocks.OASIS_SEAL_ENTITY || !state.getValue(KEY)) return null; // only the key counts
 		return (l, p, s, be) -> OasisSealBlockEntity.serverTick(l, p, s, (OasisSealBlockEntity) be);
 	}
 

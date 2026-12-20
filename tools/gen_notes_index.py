@@ -203,8 +203,8 @@ def registries():
             f'- **Mob effects** (`ModEffects`): {", ".join(effects)}.',
             f'- **Game rules** (`ModGameRules`): {", ".join(rules)}.',
             f'- **Attachments** (`ModAttachments`): {", ".join(attach)}.',
-            '- **Structure type** `avatarbending:parts`, piece type `avatarbending:part` (`world/structure/ModStructures`).',
-            '']
+            '- **Structure type** `avatarbending:parts`, piece type `avatarbending:part` (`world/structure/ModStructures`).']
+    out += extension_registries() + ['']
     pay = (MAIN / 'net/Payloads.java').read_text()
     out += ['### Network payloads (`net/Payloads.java`)', '']
     doc_re = r'/\*\*((?:(?!\*/).)*)\*/\s*public record (\w+)\(([^)]*)\)'
@@ -232,6 +232,32 @@ def registries():
     out.append(f'- `assets/avatarbending/sounds/` ({len(ogg)} ogg, own synthesized placeholders; others point at vanilla files)')
     out.append('')
     return out
+
+
+def extension_registries():
+    """What each removable extension registers itself (decision 138): the ids in its main-side Java."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import editions_modules as em
+    lines = []
+    for name, module in em.MODULES.items():
+        if 'entry' not in module:
+            continue
+        ids = []
+        for pattern in module['java']:
+            if not pattern.startswith(em.MAIN):
+                continue
+            path = ROOT / pattern[:-3] if pattern.endswith('/**') else ROOT / pattern
+            files = sorted(path.rglob('*.java')) if pattern.endswith('/**') else [path]
+            for f in files:
+                if f.is_file():
+                    for i in re.findall(r'(?:register\w*|\bid|spirit|newType)\("([a-z_]+)"', f.read_text()):
+                        if i not in ids:
+                            ids.append(i)
+        entry = module['entry'].removeprefix('com.avatarbending.').replace('.', '/')
+        lines.append(f'- **The {name} extension** (`{entry}`, decision 138; left out of the jars that do not hold it): '
+                     f'{", ".join(sorted(ids))}.')
+    return lines
 
 
 # ------------------------------------------------------------------ tools

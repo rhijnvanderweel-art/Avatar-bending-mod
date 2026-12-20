@@ -74,8 +74,8 @@ java {
 
 // In-game screenshots (decision 127): only with -PclientShots, which the "shots" CI job passes for a commit whose message
 // has [shots] in it. A client runs src/gametest (KoizillaShots) under a virtual display; the normal build never sees it.
+// A smaller edition (decision 138) runs only the shared tests (the CI runs the full and the classic lite edition).
 if (project.hasProperty('clientShots')) {
-	if (editionId) throw new GradleException('-PclientShots takes pictures of the full edition only')
 	fabricApi {
 		configureTests {
 			createSourceSet = true
@@ -89,6 +89,16 @@ if (project.hasProperty('clientShots')) {
 		gametest {
 			compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
 			runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+		}
+	}
+	// the tests of what the edition leaves out are not compiled, and the test mod's entrypoints lose their lines (the
+	// list's last entry, BlueFireChecks, is shared, so what is left stays valid JSON)
+	sourceSets.gametest.java.exclude(edition.exclude.gametest_java)
+	def goneTests = edition.exclude.gametest_java.collect { '"' + it.replace('.java', '').replace('/', '.') + '"' }
+	tasks.named('processGametestResources') {
+		inputs.property 'edition', editionName
+		filesMatching('fabric.mod.json') {
+			filter { String line -> goneTests.any { line.contains(it) } ? null : line }
 		}
 	}
 }

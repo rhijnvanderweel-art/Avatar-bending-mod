@@ -4,11 +4,11 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 485 classes. Read the relevant NOTES.md section before you change a system.
+one-line description of all 530 classes. Read the relevant NOTES.md section before you change a system.
 `PLAN.md` §18 has the numbered design decisions (137 so far).
 
 **`CLASSIC_LITE.md`** describes the whole mod as the classic lite jar has it (no Koizilla, no spirit wilds, no trials):
-the rules, the CI steps for that jar, every system it contains, the traps, and what is compiled in but switched off.
+the rules, the CI steps for that jar, every system it contains and the traps (since round 30 nothing of the rest is in it).
 Read it first when the work is for classic lite, and update it when you change something a classic lite player notices.
 
 ## The project
@@ -50,25 +50,43 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   the air, water, earth and fire trials; all four passed make them the Avatar with bending exp 0. In the full and lite jars, not the classic ones (round 29).
 - 58 achievements.
 
-All 12 planned phases and twenty-nine request rounds after them are finished.
+All 12 planned phases and thirty request rounds after them are finished.
 
-**Two editions** (round 24, decision 132, NOTES.md §4.34): every build also makes a **lite jar** (`-Plite`,
-`avatarbending-lite-*.jar`, "Avatar Bending Lite") with everything except the Koizilla and the spirit wilds (and what
-belongs to them: the entrances, the library, Koh, the fog, wild spirits, the Potions of Spirit Passage and Peaceful,
-their achievements; the Spirit World of Tui and La stays). Same code: `Edition.lite()` switches off the entry points,
-and `lite/excludes.txt` + `src/lite/resources` (both from `tools/gen_lite.py`: **rerun it after
-`gen_structures.py`, `gen_spirit_wilds.py` or `gen_advancements.py`**) decide its data. New features of the wilds or
-the Koizilla must stay out of the lite jar: add their data to `gen_lite.py` and gate their entry points. CI builds and
-smoke-tests both jars; a `[release]` holds both. The first two-jar release (commit `4cd43e3`, CI run #429): https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
+**Four editions** (decisions 132, 137 and 138; NOTES.md §4.40): every build makes four jars from the same code.
+- The **full jar**, `avatarbending-*.jar` ("Avatar Bending").
+- The **lite jar** (`-Plite`, `avatarbending-lite-*.jar`, "Avatar Bending Lite"): no Koizilla and no spirit wilds, nor
+  what belongs to them (the entrances, the library, Koh, the fog, wild spirits, the Potions of Spirit Passage and
+  Peaceful, their achievements). The Spirit World of Tui and La stays.
+- The **classic jar** (`-Pclassic`, `avatarbending-classic-*.jar`, "Avatar Bending Classic"): no trials of the Avatar.
+  The Avatar is picked only on the element selection screen (its fifth card, in every jar).
+- The **classic lite jar** (`-Pclassic -Plite`, `avatarbending-classic-lite-*.jar`, "Avatar Bending Classic Lite"):
+  neither.
 
-**Four editions** since round 29 (decision 137, NOTES.md §4.39): `-Pclassic` (alone or with `-Plite`) makes the
-**classic jars** (`avatarbending-classic-*.jar` "Avatar Bending Classic", `avatarbending-classic-lite-*.jar` "Avatar
-Bending Classic Lite"): the full or lite jar without the trials of the Avatar, so the Avatar is picked only on the
-element selection screen (its fifth card, in every jar). `Edition.classic()` switches off the trials' entry points, and
-`classic/excludes.txt` + `src/classic/resources` (both from `tools/gen_classic.py`: **rerun it after `gen_trials.py` or
-`gen_advancements.py`**) decide its data. New features of the trials must stay out of the classic jars: add their data
-to `gen_classic.py` and gate their entry points. CI builds and smoke-tests all four jars (`TrialsTest.classic` in the
-classic ones); a `[release]` holds all four.
+Since round 30 a jar holds **nothing** of what it leaves out: no class, registry entry, command, texture, model, sound,
+lang line, data file, config setting or mixin. How it works:
+- **Extensions**: the Koizilla (`ability/koizilla/KoizillaExtension`), the spirit wilds (`spirit/wilds/WildsExtension`)
+  and the trials (`trials/TrialsExtension`), each with a client side (`client/<name>/...ClientExtension`).
+  - Each registers everything it adds in its own `init`. Each has its own mixin configs.
+  - The shared code reaches them only through the hooks of `extension/Extension` and `client/extension/ClientExtension`.
+  - The jar's `fabric.mod.json` lists the extensions it holds (entrypoints `avatarbending:extension` and
+    `avatarbending:client_extension`).
+  - The libraries `talk/` and `stones/` go only when both the wilds and the trials do.
+  - **Shared code must never import an extension's class**: the smaller jars are compiled without those sources.
+- **`tools/editions_modules.py`** says which files, data, lang, config, sounds and traces belong to each extension.
+- **`tools/gen_editions.py`** writes `editions/<edition>.json` (what `build.gradle` leaves out) and
+  `editions/<edition>/resources` (the shared files rewritten without it). It also leaves out by rule whatever only
+  left-out code registers, draws, plays or names. It refuses to write an edition while anything kept still names
+  something left out. **Rerun it after any generator** (structures, spirit wilds, trials, advancements, lang, sounds,
+  config history, textures, Blender) **and after Java that registers or names something**: CI's first step
+  (`gen_editions.py --check`) fails while `editions/` is stale.
+- **New features of the wilds, the Koizilla or the trials** go in their extension's packages (or their module's file
+  list), are registered from its `init`, and are reached through a hook. Add a hook that defaults to the shared way if
+  none fits.
+- **CI** builds and smoke-tests all four jars, and checks each smaller jar with `tools/ci/check_edition.py`. The check
+  covers paths, text, every class's constant pool, `fabric.mod.json`, the registry entries, advancements and command
+  paths the running jar wrote (`debug/EditionAudit`), and its config file. A `[release]` holds all four jars.
+- The first two-jar release (commit `4cd43e3`, CI run #429):
+  https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-02fabdce2eeb7319299f
 
 **Round 25** (decision 133, NOTES.md §4.35): the earth's **first looks back** (round 20's boulders, gauntlets, rock chips, Titan Wall and the game's own dust; round 23's Earth Wave and Earth Lift kept) and **fire over ice** fixed (fire and air sprites through `SoftGlow.over`, see the API facts). Not yet seen by the owner. Its jars (commit `4b44aac`, CI run #434 passed): the draft release "Avatar Bending test build 4b44aac", https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-b6476b96c5b7ed237880
 
@@ -97,6 +115,14 @@ way. `Trials.available` now sends a player saved inside the trials home when the
 the missing hall first). Not yet seen by the owner. Its jars (commit `89058cc`, CI run #457 passed): the draft release
 "Avatar Bending test build 89058cc",
 https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5de13fd586c252b8ae61
+
+**Round 30** (decision 138, NOTES.md §4.40): **no trace of what a jar leaves out**. The owner found `/summon` still
+offering Koh, the Koizilla and the wild spirits in the jars without them, and asked for "no trace of them ever being
+there, not in the commands, no left over texture files, no nothing". The Koizilla, the spirit wilds and the trials became
+removable extensions, and the editions became generated data (see "Four editions" above). Round 29's classic lite jar
+held 4,781 leftovers by the new jar check. Settings an earlier jar had and this one does not are taken out of the config
+file (`ConfigTree.dropRetired`). A player saved in a level the jar does not have wakes at their respawn point
+(`world/LostLevel`). The oasis seal's parts no longer make world generation warn. Not yet seen by the owner.
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
@@ -198,7 +224,7 @@ Round 17 (decision 125, NOTES.md §4.27): Fire Daggers as Blender blades of livi
 real phoenix and its blast wave; beam clashes redrawn; Ocean's Wrath 2400 wide; **the config follows changed
 defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). A hotfix after it
 (`58eccd3`) let the tsunami packet carry 129 columns (it allowed 64 and disconnected every client).
-**Rounds 17 to 23 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
+**Rounds 17 to 30 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
 round 16 of `claude/avatar-bending-mod`. They have not been brought into `claude/avatar-bending-mod`: ask the owner,
 or fast-forward it if they say so, before building on the older branch.
 **Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
@@ -237,7 +263,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **138**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **139**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -287,22 +313,29 @@ The container's network blocks the Mojang and Fabric maven hosts, so **`./gradle
 builds run on **GitHub Actions**:
 
 - `.github/workflows/build.yml` runs on every push except to `ci-inspect`:
-  1. `./gradlew build`;
-  2. uploads the `avatarbending-jar` artifact;
-  3. runs the server smoke test (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`). The log must contain
-     `SMOKE TEST PASSED` and no `ERROR` lines from avatarbending.
+  1. "editions up to date" (`python3 tools/gen_editions.py --check`): fails while `editions/` is stale;
+  2. `./gradlew build` (the full jar);
+  3. uploads the `avatarbending-jar` artifact;
+  4. runs the server smoke test (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`). The log must contain
+     `SMOKE TEST PASSED` and no `ERROR` lines from avatarbending;
+  5. builds and smoke-tests the lite, classic and classic lite jars in turn (a fresh world each, one config file for
+     all), each followed by `tools/ci/check_edition.py` (`EDITION CHECK PASSED: <edition> (...)`);
+  6. for a `[release]` commit, the draft release with all four jars.
 
   The smoke test also runs `WorldTest` (all 4 structures generated, plus the quest checks) and `GameplayTest` (NPC
   fights; every ability cast for real). If compilation fails, an extra `errors` job prints just the compiler errors.
 - **Wait for a run**: `tools/ci/waitci.sh <sha>` (or `waitci.sh <sha> inspect`) polls the public API and prints
   `completed success <run id> #<n>`. It sleeps between polls, so start it with the Bash tool's `run_in_background`
   and wait for it to finish. Never use a foreground `sleep`.
-- **Read the logs**:
-  1. Load the GitHub MCP tools with ToolSearch (`select:mcp__github__actions_list,mcp__github__get_job_logs`).
-  2. `actions_list` with method `list_workflow_jobs` (owner, repo, run id) gives the job ids.
-  3. `get_job_logs` with `job_id`, `return_content: true` and `tail_lines: 2500` returns the log. Large results are
-     saved to a file.
-  4. `python3 tools/ci/unfold_log.py <saved file> <out.txt>` turns it into plain text, then grep it.
+- **Read the logs** with `gh api` (REST only: GraphQL and `gh run`, `gh pr`, `gh release list` are refused; round 30's
+  session had no GitHub MCP tools):
+  1. `gh api repos/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/jobs` gives the job ids and each
+     step's result.
+  2. `gh api repos/rhijnvanderweel-art/Avatar-bending-mod/actions/jobs/<job id>/logs > <file>` saves the whole log.
+  3. `python3 tools/ci/unfold_log.py <file> <out.txt>` turns it into plain text, then grep it.
+
+  Where the GitHub MCP tools exist instead: `actions_list` (method `list_workflow_jobs`), then `get_job_logs` with
+  `job_id`, `return_content: true` and `tail_lines: 2500` (it returns at most the last 5,000 lines).
 
   Plain curl of the log URL is blocked by the proxy. Fix every failure at its root cause. Never disable or skip a
   test.
@@ -311,15 +344,15 @@ builds run on **GitHub Actions**:
   `-PclientShots`) under Xvfb with Mesa's software rendering and takes screenshots (a few minutes). 26.3 opens its window
   with SDL3: under Xvfb only EGL works (`SDL_VIDEO_FORCE_EGL=1`); it tries OpenGL, then Vulkan (lavapipe), and if both
   fail it waits on an error box for ever (the job's watchdog stops it). The pictures are printed into the job's log as
-  base64 (artifacts cannot be downloaded here): `get_job_logs` (it returns only the last 5,000 lines, saved to a file),
-  `tools/ci/unfold_log.py`, then `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
+  base64 (artifacts cannot be downloaded here): save the shots job's log (see above), `tools/ci/unfold_log.py`, then `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
   Change what is shown in `KoizillaShots` (a view distance under 8 puts the giant in fog).
 - **Download link** for the owner: the account's artifact storage is full (uploads no longer fail the build, but
   they may not exist). Put `[release]` in the round's last commit message, and nowhere else: the workflow finds the
   text anywhere in a message, its body too (round 29's checkpoint made an extra draft by naming it). The build job then
   makes a **draft release** with the jars (`gh release create --draft`); its page is
   `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases` (drafts are visible to the owner only). When an
-  artifact does exist: `actions_list` with method `list_workflow_run_artifacts` (run id) gives its id, and the link is
+  artifact does exist: `gh api repos/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts` gives its id,
+  and the link is
   `https://github.com/rhijnvanderweel-art/Avatar-bending-mod/actions/runs/<run id>/artifacts/<artifact id>`.
 
 ## Checking the real 26.3 API (the inspect workflow)
@@ -474,10 +507,28 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   - `Level.getHeight` / `getHeightmapPos` read a chunk that is not loaded as the world's bottom (`getMinY()`); they do not
     load it. Load it first (`level.getChunk(cx, cz)`) when nobody may be near (the dragon egg's return read the End's
     centre that way and never came back; a smoke test passed only because an earlier `getBlockState` there loaded it).
+- Decision 138:
+  - Custom entrypoints: `FabricLoader.getInstance().getEntrypoints("avatarbending:extension", Extension.class)` gives
+    them in the order `fabric.mod.json` lists them. A mixin config may be listed or not per jar.
+  - `RegistryAccess.registries()` is a `Stream<RegistryAccess.RegistryEntry<?>>` (a record: `key()`, `value()`);
+    `Registry.keySet()` is a `Set<Identifier>`; `ResourceKey.identifier()`; `BuiltInRegistries.REGISTRY` holds the
+    built-in registries. `server.getCommands().getDispatcher()` gives every command;
+    `ServerAdvancementManager.getAllAdvancements()` is a `Collection<AdvancementHolder>`.
+  - `ServerPlayer.findRespawnPositionAndUseSpawnBlock(boolean, TeleportTransition.PostTeleportTransition)` is public
+    (`false`: no anchor charge used), and `teleport(TeleportTransition)` goes there. Its spawn is random within the
+    spawn radius.
+  - World generation gives every block of an `EntityBlock` a placeholder block entity. If `newBlockEntity` returns
+    null for some states, each such block is logged as "Tried to load a block entity for block ... but failed" (the
+    oasis seal's parts did). Return one for every state and tick only the ones that matter.
+  - Python 3.13's `re` refuses a global flag such as `(?i)` anywhere but at the start: joined patterns need the
+    scoped form `(?i:...)` (`gen_editions.py`'s `scoped`).
 
 ## Conventions in the code
 
 - Tabs; one class per concept.
+- The Koizilla, the spirit wilds and the trials are extensions (decision 138). Shared code never imports one of their
+  classes: it asks the hooks of `Extension` / `ClientExtension`. Each extension registers its things in its `init`.
+  Run `tools/gen_editions.py` after adding anything (see "Four editions").
 - A javadoc on **every class**, explaining what it is for in plain words, with decision numbers where they apply
   (`gen_notes_index.py` reads the first sentences). Comment density is moderate: say *why*, not *what*.
 - Abilities:
@@ -494,11 +545,10 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   bursts go through `Fx.send(...)` → `FxPlayer`. Moving things are `BendingEffectEntity` subclasses.
 - Generated files: **never hand-edit** `en_us.json` (from `tools/lang_base.py` + `gen_lang.py`), `sounds.json` and
   `sound_cue/` (from `tools/sound_defs.py`), the structure `.nbt` and worldgen JSON (from
-  `tools/gen_structures.py`), advancements (`gen_advancements.py`), `classic/excludes.txt` and `src/classic/resources`
-  (`tools/gen_classic.py`), textures (the `tools/*_textures.py` scripts and
+  `tools/gen_structures.py`), advancements (`gen_advancements.py`), `editions/` and `src/main/resources/fabric.mod.json`
+  (`tools/gen_editions.py`, from `tools/editions_modules.py`), textures (the `tools/*_textures.py` scripts and
   `gen_textures.py`; the entrance blocks' models and blockstates come from `tools/entrance_textures.py` too), the
-  spirit wilds' dimension, noise, biomes and features (`tools/gen_spirit_wilds.py`), `lite/excludes.txt` and
-  `src/lite/resources` (`tools/gen_lite.py`), `SOUNDS.md`, `ASSETS_TODO.md`,
+  spirit wilds' dimension, noise, biomes and features (`tools/gen_spirit_wilds.py`), `SOUNDS.md`, `ASSETS_TODO.md`,
   or the NOTES.md appendix (`gen_notes_index.py`), or the
   Blender outputs (`models/mesh/*.abm`, `models/voxel/*.abv`, `cutscene/*.json`, `tools/blender/blend/`,
   `tools/blender/previews/`; from `tools/blender/*.py`). Change the generator and rerun it.
