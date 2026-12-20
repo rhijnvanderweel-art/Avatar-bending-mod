@@ -83,7 +83,9 @@ public final class ServerEvents {
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			Possession.endAll(); // first: everyone gets their own things back before they are saved
-			com.avatarbending.ability.koizilla.Koizilla.clear(); // nobody is saved as a giant
+			// decision 138: then the extensions let go of theirs (nobody is saved as a giant or inside a trial), before any
+			// ability ends and before the temporary blocks go (the trials' air course stands on one)
+			com.avatarbending.extension.Extensions.stopping(server);
 			AbilityRunner.shutdown();
 			com.avatarbending.ability.avatar.AvatarAbilities.clear();
 			com.avatarbending.world.CelestialEvents.clear();
@@ -91,8 +93,6 @@ public final class ServerEvents {
 			com.avatarbending.spirit.AvatarSpirits.clear();
 			com.avatarbending.world.raid.FireNationRaid.clear();
 			com.avatarbending.ability.earth.SeismicSense.clear();
-			com.avatarbending.world.entrance.Entrances.clear();
-			com.avatarbending.trials.Trials.clear(server); // before the temporary blocks go: the air course's platform is one
 			WindSpheres.clear();
 			Scheduler.clear();
 			Restraints.clear();
@@ -116,11 +116,6 @@ public final class ServerEvents {
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
-		com.avatarbending.spirit.library.Library.register();
-		com.avatarbending.world.entrance.Entrances.register();
-		com.avatarbending.trials.Trials.register(); // decision 135
-		// decision 128: no eating or drinking without a face
-		UseItemCallback.EVENT.register((player, level, hand) -> com.avatarbending.spirit.koh.FaceTheft.mayUse(player, player.getItemInHand(hand)));
 		// temporary earth (walls, pillars) cannot be mined (PLAN decision 40): it goes away by itself
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
 				!(level instanceof ServerLevel sl && TempBlocks.isTemp(sl, pos)));
@@ -149,10 +144,7 @@ public final class ServerEvents {
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
 			Possession.onLeave(player);
-			com.avatarbending.ability.koizilla.Koizilla.forget(player);
-			com.avatarbending.spirit.Insanity.forget(player);
-			com.avatarbending.spirit.library.Library.forget(player);
-			com.avatarbending.spirit.koh.KohTalk.forget(player);
+			com.avatarbending.extension.Extensions.left(player);
 			com.avatarbending.ability.avatar.AvatarAbilities.forget(player.getUUID());
 			AbilityRunner.endAll(player, EndReason.LOGOUT);
 			leaveRide(player);
@@ -204,7 +196,7 @@ public final class ServerEvents {
 			}
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
-			if (entity instanceof ServerPlayer p) com.avatarbending.ability.koizilla.Koizilla.forget(p);
+			com.avatarbending.extension.Extensions.died(entity);
 			AbilityRunner.endAll(entity, EndReason.DEATH);
 			AnimationSync.stopAll(entity);
 			if (entity instanceof ServerPlayer p) AvatarState.reset(p);
@@ -222,8 +214,7 @@ public final class ServerEvents {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			// nobody is hurt while they watch a cutscene (decision 118); the void and /kill still count
 			if (com.avatarbending.combat.CutsceneGuard.isProtected(entity) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-			// falling through the void under the bedrock leads into the spirit wilds (decision 128): it does not hurt
-			if (!com.avatarbending.spirit.SpiritWilds.allowDamage(entity, source)) return false;
+			if (!com.avatarbending.extension.Extensions.allowDamage(entity, source)) return false;
 			if (com.avatarbending.combat.ClashSimulator.shielded(entity)) return false;
 			// Grounded (earth passive): no suffocation damage for earth benders and earth-main avatars.
 			if (source.is(DamageTypes.IN_WALL)) {
@@ -266,8 +257,8 @@ public final class ServerEvents {
 	}
 
 	private static InteractionResult restrained(Player player) {
-		// a Koizilla has no hands for items: nothing is used, eaten, attacked or broken the ordinary way (decision 126)
-		if (com.avatarbending.ability.koizilla.Koizilla.involved(player)) return InteractionResult.FAIL;
+		// taken up by an extension's form, a player has no hands for items: nothing is used, eaten, attacked or broken
+		if (com.avatarbending.extension.Extensions.handsTaken(player)) return InteractionResult.FAIL;
 		if (!player.level().isClientSide()) {
 			Restraints.Kind kind = Restraints.kind(player);
 			if (kind != null) return InteractionResult.FAIL; // frozen, puppeted or stunned (decision 121)
@@ -278,7 +269,7 @@ public final class ServerEvents {
 	private static void loadData(MinecraftServer server) {
 		AnimationRegistry.load(server.getResourceManager());
 		SoundCueLoader.load(server.getResourceManager());
-		com.avatarbending.trials.TrialLayout.load(server.getResourceManager());
+		com.avatarbending.extension.Extensions.loadData(server);
 	}
 
 	private static void tick(MinecraftServer server) {
@@ -286,14 +277,8 @@ public final class ServerEvents {
 		AbilityRunner.tick(server);
 		Possession.tickAll();
 		com.avatarbending.ability.avatar.AvatarAbilities.tick(server);
-		com.avatarbending.ability.koizilla.KoizillaAbilities.tick(server);
-		com.avatarbending.spirit.SpiritWilds.tick(server);
-		com.avatarbending.world.entrance.Entrances.tick(server);
-		com.avatarbending.trials.Trials.tick(server);
-		com.avatarbending.spirit.library.Library.tick(server);
-		com.avatarbending.spirit.koh.FaceTheft.tick(server);
+		com.avatarbending.extension.Extensions.tick(server);
 		com.avatarbending.advancement.Achievements.checkAll(server);
-		com.avatarbending.spirit.Insanity.tick(server);
 		com.avatarbending.world.CelestialEvents.tick(server);
 		com.avatarbending.spirit.AvatarSpirits.tick(server);
 		com.avatarbending.world.raid.FireNationRaid.tick(server);

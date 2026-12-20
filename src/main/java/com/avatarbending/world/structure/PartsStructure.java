@@ -22,6 +22,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
@@ -37,8 +38,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * {@code max_slope}, a building standing mostly in water, or (decision 129) one of the structure's {@code avoid_biomes}
  * within {@code avoid_radius} blocks of its middle.
  * <p>
- * Decision 130: a structure with a {@code shaft} (the element entrances) also gets the rough shaft under its seal,
- * down through the bedrock ({@link com.avatarbending.world.entrance.EntranceShaftPiece}).
+ * Decision 130: a structure with a {@code shaft} also gets the rough shaft under its seal, down through the bedrock, made
+ * by the piece maker an extension sets ({@link #shaftPieces}; decision 138).
  */
 public final class PartsStructure extends Structure {
 	public static final MapCodec<PartsStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -51,8 +52,8 @@ public final class PartsStructure extends Structure {
 	).apply(i, PartsStructure::new));
 
 	/**
-	 * Decision 130: a shaft under a seal (the element entrances). {@code x, y, z}: the seal's middle block in the first
-	 * rigid part's template; the shaft runs from right under it down to the bottom of the world.
+	 * Decision 130: a shaft under a seal. {@code x, y, z}: the seal's middle block in the first rigid part's template;
+	 * the shaft runs from right under it down to the bottom of the world.
 	 */
 	public record Shaft(int x, int y, int z, String element) {
 		public static final Codec<Shaft> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -61,6 +62,19 @@ public final class PartsStructure extends Structure {
 				Codec.INT.fieldOf("z").forGetter(Shaft::z),
 				Codec.STRING.fieldOf("element").forGetter(Shaft::element)
 		).apply(i, Shaft::new));
+	}
+
+	/** Makes the piece under a seal ({@code x, y, z}: just under its middle; down to {@code worldBottom}). */
+	@FunctionalInterface
+	public interface ShaftPieces {
+		StructurePiece make(int x, int y, int z, int worldBottom, String element, long seed);
+	}
+
+	private static ShaftPieces shaftPieces;
+
+	/** Sets who makes the shafts' pieces (an extension, during start-up; decision 138). Without one no shaft is dug. */
+	public static void shaftPieces(ShaftPieces maker) {
+		shaftPieces = maker;
 	}
 
 	/** The gameplay test places structures on whatever ground it has: the site checks are skipped while this is set. */
@@ -161,15 +175,15 @@ public final class PartsStructure extends Structure {
 				: null;
 		long shaftSeed = context.random().nextLong();
 		int worldBottom = context.heightAccessor().getMinY();
+		ShaftPieces maker = shaftPieces;
 		return Optional.of(new GenerationStub(new BlockPos(cx, centreY, cz), builder -> {
 			// buildings and natural parts first: the ground parts then follow the reshaped ground
 			for (Placed p : rigid) builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin()));
 			for (Placed p : ground) {
 				builder.addPiece(new PartPiece(templates, p.part(), p.rotation(), p.origin().atY(groundY - p.part().ground())));
 			}
-			if (seal != null) {
-				builder.addPiece(new com.avatarbending.world.entrance.EntranceShaftPiece(seal.getX(), seal.getY() - 1, seal.getZ(), worldBottom,
-						com.avatarbending.bender.Element.byName(shaft.get().element()), shaftSeed));
+			if (seal != null && maker != null) {
+				builder.addPiece(maker.make(seal.getX(), seal.getY() - 1, seal.getZ(), worldBottom, shaft.get().element(), shaftSeed));
 			}
 		}));
 	}

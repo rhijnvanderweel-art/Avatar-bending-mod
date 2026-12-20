@@ -48,11 +48,8 @@ public class AvatarBending implements ModInitializer {
 		Abilities.bootstrap();
 		ModAttachments.init();
 		ModEffects.init();
-		com.avatarbending.registry.ModPotions.init();
-		com.avatarbending.spirit.PeacefulLoot.register();
 		ModGameRules.init();
 		ModSounds.init();
-		ModBlocks.init();
 		ModItems.init();
 		ModEntities.init();
 		ModStructures.init();
@@ -66,7 +63,9 @@ public class AvatarBending implements ModInitializer {
 		WaterAbilities.register();
 		BloodAbilities.register();
 		com.avatarbending.ability.avatar.AvatarAbilities.register();
-		com.avatarbending.ability.koizilla.KoizillaAbilities.register();
+		// decision 138: the extensions this jar holds register what they add, then every block's state cache is built
+		com.avatarbending.extension.Extensions.init();
+		ModBlocks.init();
 		AvatarState.init();
 		Achievements.init();
 		ServerNetworking.register();

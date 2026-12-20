@@ -1106,9 +1106,6 @@ for key, text in [
     L["talk.avatarbending.trial_orb." + key] = text
 for key, text in [
         ("missing", "The potion fizzles and goes still: the way to the trials cannot be found."),
-        # decision 137: a potion brought into a world played with a classic jar
-        ("classic", "The potion stays still: the classic edition of the mod has no trials. Its Avatar is chosen on the element "
-                    "selection screen."),
         ("already_in", "You are already in the trials."),
         ("no_element", "Choose your element before you take the Avatar's trial."),
         ("already_avatar", "You are already the Avatar."),

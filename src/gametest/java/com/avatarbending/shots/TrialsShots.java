@@ -24,10 +24,10 @@ import com.avatarbending.block.TrialTileBlock;
 import com.avatarbending.client.render.TrialOrbRenderer;
 import com.avatarbending.client.render.TrialRingRenderer;
 import com.avatarbending.entity.TrialOrb;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.registry.ModItems;
 import com.avatarbending.trials.TrialLayout;
 import com.avatarbending.trials.Trials;
+import com.avatarbending.trials.TrialBlocks;
+import com.avatarbending.trials.TrialsRegistry;
 
 /**
  * Screenshots of the Avatar trials in a real client (decision 135), played through their own code as far as a test can:
@@ -78,7 +78,7 @@ public class TrialsShots implements FabricClientGameTest {
 	// ================================================================== the hall
 
 	private static void hall(ClientGameTestContext context, TestServerContext server, int[] n) {
-		server.runOnServer(s -> Trials.drink(player(s), new ItemStack(ModItems.POTION_OF_TRIALS)));
+		server.runOnServer(s -> Trials.drink(player(s), new ItemStack(TrialsRegistry.POTION_OF_TRIALS)));
 		context.waitTicks(40);
 		AvatarBending.LOGGER.info("Shots: in the trials: {}, room {}", server.computeOnServer(s -> Trials.inTrialsLevel(player(s))),
 				server.computeOnServer(s -> Trials.state(player(s)).room));
@@ -240,7 +240,7 @@ public class TrialsShots implements FabricClientGameTest {
 		int phase = 0, safe = -1;
 		for (int k = 0; k < squares * squares; k++) {
 			BlockState st = level.getBlockState(grid.offset((k % squares) * (tile + 1), 0, (k / squares) * (tile + 1)));
-			if (!st.is(ModBlocks.TRIAL_TILE)) continue;
+			if (!st.is(TrialBlocks.TRIAL_TILE)) continue;
 			TrialTileBlock.Phase ph = st.getValue(TrialTileBlock.PHASE);
 			if (ph == TrialTileBlock.Phase.WARN) phase = Math.max(phase, 1);
 			else if (ph == TrialTileBlock.Phase.BURN) phase = 2;

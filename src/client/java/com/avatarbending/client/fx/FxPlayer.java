@@ -23,6 +23,7 @@ public final class FxPlayer {
 	}
 
 	private static final Map<String, Handler> HANDLERS = new HashMap<>();
+	private static final java.util.Set<String> FAR = new java.util.concurrent.CopyOnWriteArraySet<>();
 	private static final Set<String> MISSING = new HashSet<>();
 
 	private FxPlayer() {
@@ -32,16 +33,23 @@ public final class FxPlayer {
 		HANDLERS.put(id, handler);
 	}
 
+	/**
+	 * Effects whose id starts with {@code prefix} are never dropped for being far from the camera (decision 138: an
+	 * extension's giant effects, meant to be seen from far off).
+	 */
+	public static void far(String prefix) {
+		FAR.add(prefix);
+	}
+
 	public static void play(Payloads.Fx fx) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) return;
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
 		double cull = BendingConfig.local().d("client.fxCullDistance");
-		// the Koizilla's effects are a giant's and meant to be seen from far off, and its own player's camera stands far
-		// from it: they, and a cutscene, a shake or an impact frame (which fade with distance themselves), are never dropped
-		// for being far (decision 126)
+		// a cutscene, a shake or an impact frame (which fade with distance themselves), and the effects an extension marks as
+		// a giant's (decisions 126, 138), are never dropped for being far
 		String id = fx.fxId();
-		boolean far = id.startsWith("koizilla.") || id.startsWith("cutscene.") || id.equals("avatar.shake") || id.equals("avatar.impact_frame");
+		boolean far = id.startsWith("cutscene.") || id.equals("avatar.shake") || id.equals("avatar.impact_frame") || isFar(id);
 		if (!far && cam.distanceToSqr(fx.x(), fx.y(), fx.z()) > cull * cull) return;
 		Handler h = HANDLERS.get(fx.fxId());
 		if (h == null) {
@@ -49,6 +57,13 @@ public final class FxPlayer {
 			return;
 		}
 		h.play(mc.level, fx, quality());
+	}
+
+	private static boolean isFar(String id) {
+		for (String prefix : FAR) {
+			if (id.startsWith(prefix)) return true;
+		}
+		return false;
 	}
 
 	/** True if an entity is further from the camera than {@code client.fxCullDistance} (its particles are skipped). */

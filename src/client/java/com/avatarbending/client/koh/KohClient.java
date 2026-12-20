@@ -16,15 +16,16 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.client.fx.Cinema;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.sound.ClientSounds;
-import com.avatarbending.net.Payloads;
 import com.avatarbending.spirit.koh.KohEncounter;
+import com.avatarbending.spirit.koh.KohAnswer;
+import com.avatarbending.spirit.koh.KohCue;
 
 /**
  * Koh on the client (decision 128): the keys he flashes on the screen, the scares, the jumpscare and the lair's sound.
  * <ul>
  * <li>A key: a pale key cap in the middle of the screen with its letter and a ring of darkness closing round it as
  * the time runs out. Pressing that key in time answers it; pressing one of his other keys, or letting it run out, is a
- * miss ({@link Payloads.KohAnswer}; the server keeps its own deadline).</li>
+ * miss ({@link KohAnswer}; the server keeps its own deadline).</li>
  * <li>His face suddenly before yours: the view jolts and the edges go black for a moment.</li>
  * <li>The jumpscare: his face, the one he wore, fills the screen with a red flash and a hard shake, a different way each
  * time (decision 129): lunging in, strobing, sliding in from the side, rising from below.</li>
@@ -62,7 +63,7 @@ public final class KohClient {
 		if (KEYS.length != KohEncounter.KEYS) throw new IllegalStateException("Koh's keys differ between client and server");
 	}
 
-	public static void cue(Payloads.KohCue cue) {
+	public static void cue(KohCue cue) {
 		Minecraft mc = Minecraft.getInstance();
 		switch (cue.kind()) {
 			case "prompt" -> {
@@ -136,7 +137,7 @@ public final class KohClient {
 	}
 
 	private static void answer(boolean hit) {
-		ClientPlayNetworking.send(new Payloads.KohAnswer(promptId, hit));
+		ClientPlayNetworking.send(new KohAnswer(promptId, hit));
 		ClientSounds.ui(hit ? "koh.prompt_hit" : "koh.prompt_miss");
 		promptId = -1;
 	}

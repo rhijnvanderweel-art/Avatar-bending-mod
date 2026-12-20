@@ -21,6 +21,7 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.air.ScooterRide;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModAttachments;
+import com.avatarbending.client.extension.ClientExtensions;
 
 /**
  * 3D effects drawn around benders from their public visual flags, in world space so they also show in first person:
@@ -90,10 +91,7 @@ public final class BenderVisualsRenderer {
 			Vfx.clear();
 			DaggerVisuals.clear();
 			GliderVisuals.clear();
-			KoizillaVisuals.clear();
-			KoizillaRenderer.clear();
-			KoiWaterRenderer.clear();
-			KoizillaRegenVisuals.clear();
+			ClientExtensions.clearVisuals();
 			com.avatarbending.client.fx.SanctuaryDoorFx.clear();
 		}
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -133,7 +131,7 @@ public final class BenderVisualsRenderer {
 		AvatarMovesRenderer.transients(pose, collector, now, cam);
 		GroundCracks.render(pose, collector, now, cam, level);
 		com.avatarbending.client.water.TsunamiClient.render(pose, collector, cam, pt);
-		KoizillaVisuals.render(pose, collector, now, cam, level);
+		ClientExtensions.renderVisuals(pose, collector, now, cam, level);
 		FireBowVisuals.render(pose, collector, now, cam);
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);

@@ -20,20 +20,20 @@ public final class TrialGear {
 	}
 
 	public static boolean is(ItemStack stack) {
-		return !stack.isEmpty() && stack.has(ModItems.TRIAL_GEAR);
+		return !stack.isEmpty() && stack.has(TrialsRegistry.TRIAL_GEAR);
 	}
 
 	/** Puts the elytra on and fills the selected hotbar slot with rockets (afresh after every fall). */
 	public static void give(ServerPlayer p) {
 		strip(p);
 		ItemStack elytra = new ItemStack(Items.ELYTRA);
-		elytra.set(ModItems.TRIAL_GEAR, Unit.INSTANCE);
+		elytra.set(TrialsRegistry.TRIAL_GEAR, Unit.INSTANCE);
 		elytra.set(net.minecraft.core.component.DataComponents.UNBREAKABLE, Unit.INSTANCE);
 		p.setItemSlot(EquipmentSlot.CHEST, elytra);
 		ItemStack rockets = new ItemStack(Items.FIREWORK_ROCKET, Math.max(1, Math.min(64, BendingConfig.get().i("trials.air.rockets"))));
 		rockets.set(net.minecraft.core.component.DataComponents.FIREWORKS,
 				new Fireworks(Math.max(1, BendingConfig.get().i("trials.air.rocketFlight")), java.util.List.of()));
-		rockets.set(ModItems.TRIAL_GEAR, Unit.INSTANCE);
+		rockets.set(TrialsRegistry.TRIAL_GEAR, Unit.INSTANCE);
 		p.getInventory().setItem(p.getInventory().getSelectedSlot(), rockets);
 		p.containerMenu.broadcastChanges();
 	}

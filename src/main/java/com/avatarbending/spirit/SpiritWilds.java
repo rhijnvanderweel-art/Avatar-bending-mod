@@ -22,6 +22,7 @@ import com.avatarbending.combat.FallGuard;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.sound.BendingSounds;
+import com.avatarbending.spirit.wilds.WildsEffects;
 
 /**
  * The spirit wilds (decision 128): a second spirit world, open to everyone, that lies under the overworld's bedrock.
@@ -66,7 +67,7 @@ public final class SpiritWilds {
 		ConfigTree.Section c = BendingConfig.get().section(CFG);
 		for (ServerPlayer p : new ArrayList<>(over.players())) {
 			// decision 130: under the bedrock without the Potion of Spirit Passage the void tears at them; they are told why
-			if (p.getY() < over.getMinY() && !p.isSpectator() && !p.hasEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE)) {
+			if (p.getY() < over.getMinY() && !p.isSpectator() && !p.hasEffect(WildsEffects.SPIRIT_PASSAGE)) {
 				if (WARNED.add(p.getUUID())) {
 					p.sendOverlayMessage(Component.translatable("message.avatarbending.spirit_wilds.no_passage"));
 					BendingSounds.play(p, "fog.enter", 1f);
@@ -76,7 +77,7 @@ public final class SpiritWilds {
 			}
 			if (p.isSpectator() || p.isPassenger() || p.getY() >= c.d("transferY")) continue;
 			// decision 131: the spirit wilds let in only someone under Spirit Passage; anyone else falls on in the void
-			if (!p.hasEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE)) continue;
+			if (!p.hasEffect(WildsEffects.SPIRIT_PASSAGE)) continue;
 			fallIn(p, wilds, c);
 		}
 		for (ServerPlayer p : new ArrayList<>(wilds.players())) {
@@ -94,7 +95,7 @@ public final class SpiritWilds {
 		FallGuard.grant(p, c.i("arrivalGuardTicks"));
 		p.sendOverlayMessage(Component.translatable("message.avatarbending.spirit_wilds.fall_in"));
 		BendingSounds.play(p, "spirit.wilds_arrive", 1f);
-		com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.SPIRIT_WILDS);
+		com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.SPIRIT_WILDS);
 	}
 
 	/** Out of the top of the spirit wilds: under the overworld's bedrock again, still rising. */
@@ -111,7 +112,7 @@ public final class SpiritWilds {
 	public static boolean allowDamage(LivingEntity e, DamageSource source) {
 		if (!(e instanceof Player) || !source.is(DamageTypes.FELL_OUT_OF_WORLD)) return true;
 		if (e.level().dimension() != Level.OVERWORLD) return true;
-		if (!e.hasEffect(com.avatarbending.registry.ModEffects.SPIRIT_PASSAGE)) return true;
+		if (!e.hasEffect(WildsEffects.SPIRIT_PASSAGE)) return true;
 		return e.getY() < BendingConfig.get().d(CFG + ".voidSafeAbove");
 	}
 }

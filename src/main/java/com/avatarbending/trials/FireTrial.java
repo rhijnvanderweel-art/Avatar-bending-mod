@@ -14,7 +14,6 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.block.TrialTileBlock;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.sound.BendingSounds;
 
 /**
@@ -88,7 +87,7 @@ final class FireTrial implements TrialSession {
 				for (int dz = 0; dz < tile; dz++) {
 					BlockPos q = c.offset(dx, 0, dz);
 					BlockState st = level.getBlockState(q);
-					if (st.is(ModBlocks.TRIAL_TILE) && st.getValue(TrialTileBlock.PHASE) != want) {
+					if (st.is(TrialBlocks.TRIAL_TILE) && st.getValue(TrialTileBlock.PHASE) != want) {
 						level.setBlock(q, st.setValue(TrialTileBlock.PHASE, want), Block.UPDATE_CLIENTS);
 					}
 				}

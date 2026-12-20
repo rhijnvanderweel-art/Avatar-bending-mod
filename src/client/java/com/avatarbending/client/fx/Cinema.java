@@ -29,9 +29,11 @@ public final class Cinema {
 	private record Shake(Vec3 pos, double radius, float strength, long start, int ticks) {
 	}
 
-	/** Every cutscene the server can start; each has a track in assets/avatarbending/cutscene/. */
-	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon", "sanctuary_door", "avatar_state",
-			"koizilla_transform", "koizilla_domain"};
+	/**
+	 * Every shared cutscene the server can start; each has a track in assets/avatarbending/cutscene/. Extensions add their
+	 * own with {@link #scene} (decision 138).
+	 */
+	private static final String[] SCENES = {"sky_maelstrom", "gale_cannon", "comet_fall", "titan_wall", "earthen_moon", "sanctuary_door", "avatar_state"};
 	private static final List<Shake> SHAKES = new ArrayList<>();
 	private static CutsceneTrack track;
 	private static long sceneStart;
@@ -49,10 +51,13 @@ public final class Cinema {
 	private Cinema() {
 	}
 
+	/** A cutscene an extension adds (its track in assets/avatarbending/cutscene/{@code id}.json). */
+	public static void scene(String id) {
+		FxPlayer.register("cutscene." + id, (level, fx, q) -> start(id, fx));
+	}
+
 	public static void register() {
-		for (String id : SCENES) {
-			FxPlayer.register("cutscene." + id, (level, fx, q) -> start(id, fx));
-		}
+		for (String id : SCENES) scene(id);
 		FxPlayer.register("avatar.shake", (level, fx, q) -> {
 			synchronized (SHAKES) {
 				if (SHAKES.size() > 12) SHAKES.remove(0);

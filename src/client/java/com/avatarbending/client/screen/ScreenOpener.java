@@ -1,6 +1,9 @@
 package com.avatarbending.client.screen;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -12,6 +15,8 @@ import com.avatarbending.client.sound.ClientSounds;
 
 /** Opens the mod's screens (from keys or from the server's OpenScreen packet). */
 public final class ScreenOpener {
+	private static final Map<String, Consumer<List<String>>> EXTRA = new HashMap<>();
+
 	private ScreenOpener() {
 	}
 
@@ -38,10 +43,16 @@ public final class ScreenOpener {
 				}
 			}
 			case "spirit_flash" -> SpiritHud.veil(args.isEmpty() ? "enter" : args.getFirst());
-			case "talk" -> Minecraft.getInstance().gui.setScreen(new TalkScreen(args));
 			default -> {
+				Consumer<List<String>> opener = EXTRA.get(screen);
+				if (opener != null) opener.accept(args);
 			}
 		}
+	}
+
+	/** A screen an extension adds (decision 138), opened by the server's OpenScreen packet under this name. */
+	public static void register(String screen, Consumer<List<String>> opener) {
+		EXTRA.put(screen, opener);
 	}
 
 	public static void openElementSelect(boolean forced) {

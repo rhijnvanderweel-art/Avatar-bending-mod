@@ -19,7 +19,8 @@ import com.google.gson.JsonParser;
  * The single config file of the mod: {@code config/avatarbending.json}.
  *
  * <p>The bundled {@code avatarbending_defaults.json} holds every tunable number. On load, missing keys are added to
- * the user's file (so new versions add their new keys) and unknown keys are kept. The {@code client} section is
+ * the user's file (so new versions add their new keys) and keys of the player's own are kept; keys an earlier jar's
+ * defaults had and this one's do not are taken out (decision 138). The {@code client} section is
  * always the local one; every other section comes from the server while connected to one (see {@link #applyServer}).
  *
  * <p>Decision 125: the file follows the defaults. Until then a value written into the file once stayed for ever, so
@@ -74,22 +75,26 @@ public final class BendingConfig {
 			}
 		}
 		int followed = 0;
+		int dropped = 0;
 		boolean comments = false;
 		if (readable) {
 			// values the player never changed follow their new defaults (decision 125)
 			JsonObject seen = readJson(seenFile);
 			followed = seen != null ? ConfigTree.followDefaults(user, seen, defaults) : ConfigTree.followHistory(user, defaults, readOldDefaults(), "");
+			// settings this jar does not have go (decision 138: another edition's jar or an older version wrote them)
+			if (seen != null) dropped = ConfigTree.dropRetired(user, seen, defaults);
 			comments = ConfigTree.refreshComments(user, defaults);
 			if (followed > 0) {
 				info.accept("Config: " + followed + " values you had not changed were brought up to date with this version's defaults"
 						+ " (your own changes in " + FILE_NAME + " are kept).");
 			}
+			if (dropped > 0) info.accept("Config: " + dropped + " settings this version does not have were taken out of " + FILE_NAME + ".");
 		}
 		boolean added = ConfigTree.fillMissing(user, defaults);
 		if (readable || !existed) {
 			try {
 				Files.createDirectories(configDir);
-				if (added || followed > 0 || comments || !existed) Files.writeString(file, pretty(user), StandardCharsets.UTF_8);
+				if (added || followed > 0 || dropped > 0 || comments || !existed) Files.writeString(file, pretty(user), StandardCharsets.UTF_8);
 				JsonObject seenNow = defaults.deepCopy();
 				seenNow.addProperty("_about", "Written by Avatar Bending, do not edit: the default values your " + FILE_NAME
 						+ " was last brought up to date with. It lets a new version update every value you never changed and keep"

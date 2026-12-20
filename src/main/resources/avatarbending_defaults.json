@@ -165,7 +165,7 @@
       "fissureDepth": 0.2
     },
     "sanctuary": {
-      "_comment": "The air temple sanctuary (decision 115). Doors: open for wind (an airbending effect within doorWindReach in front of the doorway, through the door cutscene below) or a right click from inside, swing over doorSwingTicks, shut after doorOpenTicks unless someone stands in the doorway. Statues: drawn up to statueViewDistance blocks away. The air trial: an avatar who reads every air statue's plaque within trialRadius of a pedestal wakes them: their eyes glow for statueGlowTicks and wind bursts from statueHeadHeight above each statue block; after burstTicks everyone within blackoutRadius blacks out for blackoutTicks, then the avatar learns air's full potential.",
+      "_comment": "The air temple sanctuary (decision 115). Doors: open for wind (an airbending effect within doorWindReach in front of the doorway, through the door cutscene below) or a right click from inside, swing over doorSwingTicks, shut after doorOpenTicks unless someone stands in the doorway. Statues: drawn up to statueViewDistance blocks away. Waking the statues: an avatar who reads every air statue's plaque within trialRadius of a pedestal wakes them: their eyes glow for statueGlowTicks and wind bursts from statueHeadHeight above each statue block; after burstTicks everyone within blackoutRadius blacks out for blackoutTicks, then the avatar learns air's full potential.",
       "doorOpenTicks": 200,
       "doorSwingTicks": 30,
       "doorWindReach": 4.0,
@@ -245,7 +245,7 @@
       "healthBonusMax": 1.5
     },
     "beams": {
-      "_comment": "Beams against those who cannot step out of them (decision 129): Inferno Blast, Flame Stream, Water Cannon and Gale Cannon deal vsBender of their damage to the mod's benders and vsBoss to its bosses (Hama, Iroh, Koh). Players and every other creature take all of it.",
+      "_comment": "Beams against those who cannot step out of them (decision 129): Inferno Blast, Flame Stream, Water Cannon and Gale Cannon deal vsBender of their damage to the mod's benders and vsBoss to its bosses. Players and every other creature take all of it.",
       "vsBender": 0.4,
       "vsBoss": 0.22
     },

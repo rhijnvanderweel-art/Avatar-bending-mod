@@ -12,7 +12,6 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.block.TrialVeilBlock;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.sound.BendingSounds;
 
 /**
@@ -43,7 +42,7 @@ final class WaterTrial implements TrialSession {
 		for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(exit.minX, exit.minY, exit.maxZ - 1),
 				BlockPos.containing(exit.maxX - 1, exit.maxY - 1, exit.maxZ))) {
 			BlockState st = level.getBlockState(q);
-			if (st.is(ModBlocks.TRIAL_VEIL)) level.setBlock(q, st.setValue(TrialVeilBlock.GATE, TrialVeilBlock.Gate.OPEN), Block.UPDATE_CLIENTS);
+			if (st.is(TrialBlocks.TRIAL_VEIL)) level.setBlock(q, st.setValue(TrialVeilBlock.GATE, TrialVeilBlock.Gate.OPEN), Block.UPDATE_CLIENTS);
 		}
 	}
 

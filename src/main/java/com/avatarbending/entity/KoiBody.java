@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
  * <p>One more kind of piece (index -1, decision 128) covers a Koizilla's water form ({@link KoiWaterEntity}): its box
  * is the water's own, whatever shape the space round it gives it.
  */
-public class KoiBody extends Mob {
+public class KoiBody extends Mob implements OwnedPart {
 	private static final EntityDataAccessor<Integer> BODY = SynchedEntityData.defineId(KoiBody.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> INDEX = SynchedEntityData.defineId(KoiBody.class, EntityDataSerializers.INT);
 	/** Each piece's bottom, top and width, in parts of the body's height (foot, legs, waist, belly, chest and shoulders, head). */
@@ -104,6 +104,7 @@ public class KoiBody extends Mob {
 	}
 
 	/** True if this piece is part of the body {@code owner} became (a Koizilla never hits itself). */
+	@Override
 	public boolean belongsTo(Entity owner) {
 		if (owner == null) return false;
 		KoiWaterEntity w = water();

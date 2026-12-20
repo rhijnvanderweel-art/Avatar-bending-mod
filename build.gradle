@@ -27,43 +27,35 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
-// Decision 132: the lite edition, the same mod without the Koizilla and the spirit wilds, is built from the same code
-// with -Plite: its resources leave out what lite/excludes.txt lists and add src/lite/resources (the edition marker,
-// loot tables without the wilds' potions); both are written by tools/gen_lite.py. The jar is avatarbending-lite-*.jar.
-// Decision 137: the classic edition, the same mod without the trials of the Avatar (the Avatar is chosen on the element
-// selection screen beside the four elements, as before round 27), is built with -Pclassic, alone or with -Plite: its
-// resources leave out what classic/excludes.txt lists and add src/classic/resources (the edition marker); both are
-// written by tools/gen_classic.py. The jars are avatarbending-classic-*.jar and avatarbending-classic-lite-*.jar.
+// Decision 138: four editions from the same code. -Plite leaves out the Koizilla and the spirit wilds, -Pclassic the
+// trials of the Avatar, both together make classic lite. tools/gen_editions.py writes what each leaves out into
+// editions/<edition>.json (the Java sources and resources not built into it) and editions/<edition>/resources (the shared
+// files rewritten without it, packed in place of the originals, its fabric.mod.json among them): what an edition leaves
+// out is not compiled, not packed and not registered. The jars: avatarbending-*.jar, avatarbending-lite-*.jar,
+// avatarbending-classic-*.jar and avatarbending-classic-lite-*.jar.
 def lite = project.hasProperty('lite')
 def classic = project.hasProperty('classic')
 def editionId = [classic ? 'classic' : null, lite ? 'lite' : null].findAll { it != null }.join('-')
+def editionName = editionId ?: 'full'
+def edition = new groovy.json.JsonSlurper().parse(file("editions/${editionName}.json"))
 if (editionId) {
 	base {
 		archivesName = 'avatarbending-' + editionId
 	}
 }
-def editionExcludes = { String path -> file(path).readLines().findAll { it.trim() && !it.startsWith('#') } }
-if (lite) {
-	sourceSets.main.resources.exclude(editionExcludes('lite/excludes.txt'))
-}
-if (classic) {
-	sourceSets.main.resources.exclude(editionExcludes('classic/excludes.txt'))
-}
+sourceSets.main.java.exclude(edition.exclude.main_java)
+sourceSets.client.java.exclude(edition.exclude.client_java)
+sourceSets.main.resources.exclude(edition.exclude.main_resources)
+sourceSets.client.resources.exclude(edition.exclude.client_resources)
 
 processResources {
 	def version = project.version
 	inputs.property "version", version
-	inputs.property "lite", lite
-	inputs.property "classic", classic
-	if (lite) {
-		from('src/lite/resources')
-	}
-	if (classic) {
-		from('src/classic/resources')
-	}
+	inputs.property "edition", editionName
+	from("editions/${editionName}/resources")
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version, "edition": (classic ? " Classic" : "") + (lite ? " Lite" : "")
+		expand "version": version
 	}
 }
 
@@ -73,7 +65,8 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	withSourcesJar()
+	// the sources of the full edition only (a reduced edition's jars hold nothing of what it leaves out, decision 138)
+	if (!editionId) withSourcesJar()
 
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
@@ -82,6 +75,7 @@ java {
 // In-game screenshots (decision 127): only with -PclientShots, which the "shots" CI job passes for a commit whose message
 // has [shots] in it. A client runs src/gametest (KoizillaShots) under a virtual display; the normal build never sees it.
 if (project.hasProperty('clientShots')) {
+	if (editionId) throw new GradleException('-PclientShots takes pictures of the full edition only')
 	fabricApi {
 		configureTests {
 			createSourceSet = true

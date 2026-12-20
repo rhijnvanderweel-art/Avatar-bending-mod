@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.client.fx.AvatarMovesClientFx;
 import com.avatarbending.client.fx.Cinema;
 import com.avatarbending.client.render.ClashRenderer;
+import com.avatarbending.client.extension.ClientExtensions;
 
 /**
  * The Avatar State's camera work (decisions 109, 113, 114): after vanilla placed the camera, a running cutscene moves
@@ -100,17 +101,16 @@ public abstract class CameraMixin {
 			setPosition(clash[0]);
 			detached = true;
 		}
-		// the Koizilla: third person stands far behind the giant, not four blocks behind the figure in its chest (decision 126)
-		Vec3 koi = scene == null && ride == null && clash == null
-				? com.avatarbending.client.koizilla.KoizillaClient.camera(partialTicks, avatarbending$look()) : null;
-		if (koi != null) {
-			setPosition(koi);
+		// another form's own third-person camera (decisions 126, 138)
+		Vec3 form = scene == null && ride == null && clash == null
+				? ClientExtensions.camera(partialTicks, avatarbending$look()) : null;
+		if (form != null) {
+			setPosition(form);
 			detached = true;
 		}
-		// the Koizilla turning into water or back, or melting as the form ends: seen from as far as the giant's camera
-		// (decision 129)
-		Vec3 turn = scene == null && ride == null && clash == null && koi == null
-				? com.avatarbending.client.koizilla.KoizillaClient.transitionCamera(partialTicks, avatarbending$look(), position()) : null;
+		// the form changing: seen from as far as its own camera (decision 129)
+		Vec3 turn = scene == null && ride == null && clash == null && form == null
+				? ClientExtensions.transitionCamera(partialTicks, avatarbending$look(), position()) : null;
 		if (turn != null) {
 			setPosition(turn);
 			detached = true;

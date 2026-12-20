@@ -23,8 +23,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import com.avatarbending.bender.Element;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.world.structure.ModStructures;
+import com.avatarbending.stones.ElementStones;
+import com.avatarbending.spirit.wilds.WildsWorldgen;
 
 /**
  * The shaft under an element entrance's seal (decision 130), down through the bedrock into the void: the way into the
@@ -48,7 +48,7 @@ public class EntranceShaftPiece extends StructurePiece {
 	private volatile ShaftShape shape;
 
 	public EntranceShaftPiece(int cx, int top, int cz, int bottom, Element element, long seed) {
-		super(ModStructures.ENTRANCE_SHAFT, 0, box(cx, top, cz, bottom));
+		super(WildsWorldgen.ENTRANCE_SHAFT, 0, box(cx, top, cz, bottom));
 		this.cx = cx;
 		this.cz = cz;
 		this.top = top;
@@ -59,7 +59,7 @@ public class EntranceShaftPiece extends StructurePiece {
 	}
 
 	public EntranceShaftPiece(CompoundTag tag) {
-		super(ModStructures.ENTRANCE_SHAFT, tag);
+		super(WildsWorldgen.ENTRANCE_SHAFT, tag);
 		this.cx = tag.getIntOr("CX", 0);
 		this.cz = tag.getIntOr("CZ", 0);
 		this.top = tag.getIntOr("Top", 0);
@@ -103,7 +103,7 @@ public class EntranceShaftPiece extends StructurePiece {
 		int y0 = Math.max(floor, bottom), y1 = Math.min(chunkBox.maxY(), top);
 		if (x0 > x1 || z0 > z1 || y0 > y1) return;
 		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-		BlockState stone = ModBlocks.PASSAGE_STONE.defaultBlockState();
+		BlockState stone = ElementStones.PASSAGE_STONE.defaultBlockState();
 		BlockState air = Blocks.AIR.defaultBlockState();
 		int band = Math.max(3, c.i("runeBandSpacing"));
 		int glowZone = c.i("bottomGlowDepth");
@@ -139,11 +139,11 @@ public class EntranceShaftPiece extends StructurePiece {
 	private BlockState skin(ShaftShape shape, int x, int y, int z, int band, int glowZone, ConfigTree.Section c) {
 		int depth = top - y;
 		boolean low = y < bottom + glowZone;
-		if (depth == 1 || depth % band == band / 2 || (low && (y - bottom) % 3 == 0)) return ModBlocks.rune(element).defaultBlockState();
+		if (depth == 1 || depth % band == band / 2 || (low && (y - bottom) % 3 == 0)) return ElementStones.rune(element).defaultBlockState();
 		double h = shape.hash(x, y, z, 1);
-		if (h < c.d("runeChance")) return ModBlocks.rune(element).defaultBlockState();
+		if (h < c.d("runeChance")) return ElementStones.rune(element).defaultBlockState();
 		if (h < c.d("runeChance") + c.d("accentChance")) return accent(shape.hash(x, y, z, 2));
-		return ModBlocks.PASSAGE_STONE.defaultBlockState();
+		return ElementStones.PASSAGE_STONE.defaultBlockState();
 	}
 
 	/** The element's own stones in the wall (one in eight of them a light). */
@@ -173,7 +173,7 @@ public class EntranceShaftPiece extends StructurePiece {
 		double crystal = c.d("crystalChance") * (low ? 4 : 1);
 		at.set(x, y, z);
 		if (h < crystal) {
-			level.setBlock(at, ModBlocks.crystal(element).defaultBlockState().setValue(AmethystClusterBlock.FACING, wall.getOpposite()),
+			level.setBlock(at, ElementStones.crystal(element).defaultBlockState().setValue(AmethystClusterBlock.FACING, wall.getOpposite()),
 					Block.UPDATE_CLIENTS);
 			return;
 		}

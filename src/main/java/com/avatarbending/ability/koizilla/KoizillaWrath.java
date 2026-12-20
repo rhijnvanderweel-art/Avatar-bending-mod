@@ -28,7 +28,7 @@ final class KoizillaWrath extends ActiveAbility {
 	private boolean raised;
 
 	KoizillaWrath(Bender bender) {
-		super(bender, Abilities.KOI_WRATH);
+		super(bender, KoizillaMoves.WRATH);
 	}
 
 	@Override

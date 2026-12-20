@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.block.PrismCrystalBlock;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * The rock and crystal formations of the spirit wilds' new lands (decision 130), grown by code like the trees
@@ -582,8 +583,8 @@ public record WildsFormationFeature(String style, BlockState main, BlockState ac
 			int d2 = a * a + b * b;
 			if (d2 > (R + 1) * (R + 1)) continue;
 			if (d2 <= R * R) {
-				if (accent.is(com.avatarbending.registry.ModBlocks.MOON_LOTUS)) w.put(x + a, top + 1, z + b, accent, false);
-			} else if (!accent.is(com.avatarbending.registry.ModBlocks.MOON_LOTUS)) {
+				if (accent.is(WildsBlocks.MOON_LOTUS)) w.put(x + a, top + 1, z + b, accent, false);
+			} else if (!accent.is(WildsBlocks.MOON_LOTUS)) {
 				w.put(x + a, top + 1, z + b, accent, false);
 			}
 		}

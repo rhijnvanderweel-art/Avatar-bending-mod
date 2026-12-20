@@ -22,7 +22,7 @@ public abstract class PistonBaseBlockMixin {
 	@Inject(method = "isPushable", at = @At("HEAD"), cancellable = true)
 	private static void avatarbending$keepTempBlocks(BlockState state, Level level, BlockPos pos, Direction direction, boolean allowDestroy,
 			Direction pistonFacing, CallbackInfoReturnable<Boolean> cir) {
-		if (!level.isClientSide() && (TempBlocks.isTemp(level, pos) || com.avatarbending.world.entrance.Entrances.protects(level, pos))) {
+		if (!level.isClientSide() && (TempBlocks.isTemp(level, pos) || com.avatarbending.extension.Extensions.pinned(level, pos))) {
 			cir.setReturnValue(false);
 		}
 	}

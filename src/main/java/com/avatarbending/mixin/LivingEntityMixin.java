@@ -4,7 +4,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.server.level.ServerLevel;
@@ -32,16 +31,6 @@ public abstract class LivingEntityMixin {
 	 * A mob possessed through Puppet Master is only the look of the bloodbender inside it (decision 107): on both sides
 	 * it neither pushes nor can be picked or shot, so clicks and arrows land on the bloodbender.
 	 */
-	/** Decision 128: whatever a player finishes eating or drinking calms the Fog of Lost Souls' insanity. */
-	@Inject(method = "completeUsingItem", at = @At("HEAD"))
-	private void avatarbending$ateOrDrank(CallbackInfo ci) {
-		LivingEntity self = (LivingEntity) (Object) this;
-		if (!(self instanceof net.minecraft.server.level.ServerPlayer p)) return;
-		net.minecraft.world.item.ItemStack used = self.getUseItem();
-		if (used.isEmpty() || !used.has(net.minecraft.core.component.DataComponents.CONSUMABLE)) return;
-		com.avatarbending.spirit.Insanity.consumed(p, used.copy());
-	}
-
 	@Inject(method = "isPushable", at = @At("HEAD"), cancellable = true)
 	private void avatarbending$possessedNotPushable(CallbackInfoReturnable<Boolean> cir) {
 		if (Benders.publicState((LivingEntity) (Object) this).visual(Possession.BODY_VISUAL) != 0) cir.setReturnValue(false);

@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.library.LibraryBlockEntity;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * Wan Shi Tong's place in the middle of his library (decision 128), an invisible marker whose block entity is the
@@ -28,7 +28,7 @@ public class LibraryGuardianBlock extends SpiritMarkerBlock implements EntityBlo
 	@Override
 	@SuppressWarnings("unchecked")
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (level.isClientSide() || type != ModBlocks.LIBRARY_ENTITY) return null;
+		if (level.isClientSide() || type != WildsBlocks.LIBRARY_ENTITY) return null;
 		return (l, p, s, be) -> ((LibraryBlockEntity) be).serverTick();
 	}
 }

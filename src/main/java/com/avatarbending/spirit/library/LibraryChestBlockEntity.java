@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-import com.avatarbending.registry.ModBlocks;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * A treasure chest of Wan Shi Tong's library as the structure leaves it (decision 128): it knows which of the four it
@@ -23,7 +23,7 @@ public class LibraryChestBlockEntity extends BlockEntity {
 	private int index;
 
 	public LibraryChestBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlocks.LIBRARY_CHEST_ENTITY, pos, state);
+		super(WildsBlocks.LIBRARY_CHEST_ENTITY, pos, state);
 	}
 
 	public void serverTick() {

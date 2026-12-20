@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "avatarbending",
 	"version": "${version}",
-	"name": "Avatar Bending${edition}",
+	"name": "Avatar Bending",
 	"description": "Air, water, fire and earth bending, the Avatar, sub-bending, hostile benders, scrolls, temples and a small Spirit World.",
 	"authors": [
 		"rhijnvanderweel-art"
@@ -17,6 +17,16 @@
 		],
 		"client": [
 			"com.avatarbending.client.AvatarBendingClient"
+		],
+		"avatarbending:extension": [
+			"com.avatarbending.spirit.wilds.WildsExtension",
+			"com.avatarbending.ability.koizilla.KoizillaExtension",
+			"com.avatarbending.trials.TrialsExtension"
+		],
+		"avatarbending:client_extension": [
+			"com.avatarbending.client.wilds.WildsClientExtension",
+			"com.avatarbending.client.koizilla.KoizillaClientExtension",
+			"com.avatarbending.client.trials.TrialsClientExtension"
 		]
 	},
 	"mixins": [
@@ -24,7 +34,14 @@
 		{
 			"config": "avatarbending.client.mixins.json",
 			"environment": "client"
-		}
+		},
+		"avatarbending.wilds.mixins.json",
+		"avatarbending.koizilla.mixins.json",
+		{
+			"config": "avatarbending.koizilla.client.mixins.json",
+			"environment": "client"
+		},
+		"avatarbending.trials.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",

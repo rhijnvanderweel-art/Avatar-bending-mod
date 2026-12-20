@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.avatar.Cinematics;
@@ -24,7 +23,7 @@ final class KoizillaDomain extends ActiveAbility {
 	private boolean raised;
 
 	KoizillaDomain(Bender bender) {
-		super(bender, Abilities.KOI_DOMAIN);
+		super(bender, KoizillaMoves.DOMAIN);
 	}
 
 	@Override

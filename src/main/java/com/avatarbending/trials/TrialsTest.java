@@ -1,39 +1,23 @@
 package com.avatarbending.trials;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.UUID;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.mojang.authlib.GameProfile;
-
-import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.AvatarBending;
-import com.avatarbending.bender.BenderData;
-import com.avatarbending.bender.Benders;
-import com.avatarbending.bender.Element;
 import com.avatarbending.block.TrialVeilBlock;
-import com.avatarbending.registry.ModAttachments;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.registry.ModItems;
 
 /**
  * Part of the CI smoke test (decision 135; the world test calls it in the full and lite jars, and {@link #classic} in
@@ -75,59 +59,6 @@ public final class TrialsTest {
 		egg(server, problems);
 	}
 
-	/**
-	 * The classic jars (decision 137; the world test calls this instead of {@link #run}): no trials at all. The layout is
-	 * not loaded, there is no trials dimension, and the potion's recipe, the rooms and the six trial achievements are not
-	 * in the data (Avatar of Everything is); a Potion of Trials brought from a world played with another jar is refused
-	 * and kept; a player saved in the middle of the trials by another jar comes home with their things on joining.
-	 */
-	public static void classic(MinecraftServer server, List<String> problems) {
-		if (TrialLayout.loaded()) problems.add("classic: the trials' layout was loaded");
-		if (Trials.level(server) != null) problems.add("classic: the trials dimension " + Trials.LEVEL.identifier() + " is there");
-		for (String path : List.of("recipe/potion_of_trials.json", "trials/layout.json", "structure/trials/hall.nbt", "dimension/trials.json")) {
-			if (server.getResourceManager().getResource(AvatarBending.id(path)).isPresent()) problems.add("classic: data/avatarbending/" + path + " is in the jar");
-		}
-		for (String name : List.of("the_trials_begin", "on_the_wind", "still_waters", "the_long_climb", "through_the_fire", "the_avatar_reborn")) {
-			if (server.getAdvancements().get(AvatarBending.id("bending/" + name)) != null) problems.add("classic: the trial achievement " + name + " is there");
-		}
-		if (server.getAdvancements().get(AvatarBending.id("bending/every_achievement")) == null) problems.add("classic: Avatar of Everything is missing");
-		ServerLevel overworld = server.overworld();
-		FakePlayer p = FakePlayer.get(overworld, new GameProfile(UUID.nameUUIDFromBytes("avatarbending:classic_test".getBytes(StandardCharsets.UTF_8)),
-				"classic_test"));
-		BenderData d = Benders.data(p);
-		try {
-			d.setElement(Element.WATER);
-			ItemStack potion = new ItemStack(ModItems.POTION_OF_TRIALS);
-			Trials.drink(p, potion);
-			if (potion.getCount() != 1) problems.add("classic: drinking a Potion of Trials used it up");
-			if (Trials.active(p)) problems.add("classic: drinking a Potion of Trials took the player into the trials");
-			// saved by another jar in the trials' hall, with three diamonds and Speed kept safe
-			p.getInventory().clearContent();
-			TrialState s = new TrialState();
-			s.active = true;
-			s.instance = 0;
-			s.room = "hall";
-			s.element = Element.WATER.id();
-			Vec3 home = new Vec3(16.5, 200, 16.5); // where they drank (the fake player is in no chunk: any spot will do)
-			s.back = new TrialState.Return(Level.OVERWORLD, home, 0f, 0f);
-			s.items = new java.util.ArrayList<>(List.of(new ItemStack(Items.DIAMOND, 3)));
-			s.effects = new java.util.ArrayList<>(List.of(new MobEffectInstance(MobEffects.SPEED, 1200)));
-			p.setAttached(ModAttachments.TRIAL_STATE, s);
-			Trials.rejoined(p);
-			ItemStack first = p.getInventory().getItem(0);
-			if (Trials.active(p)) problems.add("classic: a player saved in the trials by another jar is still in them after joining");
-			if (!first.is(Items.DIAMOND) || first.getCount() != 3) problems.add("classic: a player saved in the trials got back " + first + ", not their 3 diamonds");
-			if (!p.hasEffect(MobEffects.SPEED)) problems.add("classic: a player saved in the trials did not get their effects back");
-			if (p.position().distanceTo(home) > 1) problems.add("classic: a player saved in the trials was put at " + p.blockPosition().toShortString() + ", not where they drank");
-		} finally {
-			p.getInventory().clearContent();
-			p.removeAllEffects();
-			p.setAttached(ModAttachments.TRIAL_STATE, new TrialState());
-			d.setElement(null);
-		}
-		AvatarBending.LOGGER.info("World test: the classic jar leaves out the trials of the Avatar");
-	}
-
 	/** Where a player arrives in a room: two blocks to stand in, a floor under them; the orb floats in the open. */
 	private static void startFree(ServerLevel level, String room, List<String> problems) {
 		TrialLayout.Room r = TrialLayout.room(room);
@@ -162,7 +93,7 @@ public final class TrialsTest {
 		for (BlockPos q : BlockPos.betweenClosed(a, b)) {
 			total++;
 			BlockState st = level.getBlockState(q);
-			if (st.is(ModBlocks.TRIAL_VEIL) && st.getValue(TrialVeilBlock.KIND).getSerializedName().equals(trial) && st.getValue(TrialVeilBlock.GATE) == want) ok++;
+			if (st.is(TrialBlocks.TRIAL_VEIL) && st.getValue(TrialVeilBlock.KIND).getSerializedName().equals(trial) && st.getValue(TrialVeilBlock.GATE) == want) ok++;
 			else if (other == null) other = q.toShortString() + " is " + st;
 		}
 		if (total == 0 || ok != total) {
@@ -177,9 +108,9 @@ public final class TrialsTest {
 		BlockPos origin = TrialLayout.origin(INSTANCE, "water");
 		AABB pool = r.box("pool").world(origin);
 		int cells = (int) Math.round((pool.maxX - pool.minX) * (pool.maxZ - pool.minZ));
-		int water = count(level, pool, ModBlocks.TRIAL_WATER);
+		int water = count(level, pool, TrialBlocks.TRIAL_WATER);
 		if (water < cells * 0.7) problems.add("trials: the water room's pool holds " + water + " blocks of still water for its " + cells + " cells");
-		if (count(level, r.box("exit").world(origin), ModBlocks.TRIAL_VEIL) == 0) problems.add("trials: no veil over the water room's way out");
+		if (count(level, r.box("exit").world(origin), TrialBlocks.TRIAL_VEIL) == 0) problems.add("trials: no veil over the water room's way out");
 	}
 
 	/** The earth course climbs: its finish is high above the start and has a platform under it. */
@@ -205,7 +136,7 @@ public final class TrialsTest {
 		BlockPos corner = TrialLayout.origin(INSTANCE, "fire").offset(grid.get("x").getAsInt(), grid.get("y").getAsInt(), grid.get("z").getAsInt());
 		int span = squares * (tile + 1) - 1;
 		int tiles = count(level, new AABB(corner.getX(), corner.getY(), corner.getZ(), corner.getX() + span, corner.getY() + 1, corner.getZ() + span),
-				ModBlocks.TRIAL_TILE);
+				TrialBlocks.TRIAL_TILE);
 		if (tiles != squares * squares * tile * tile) problems.add("trials: the fire grid has " + tiles + " tiles, not " + squares * squares * tile * tile);
 	}
 
@@ -231,7 +162,7 @@ public final class TrialsTest {
 		Trials.onUnload(empty, overworld);
 		if (DragonEgg.returnLost(server) != null || end.getBlockState(before).is(Blocks.DRAGON_EGG)) problems.add("trials: a picked-up Potion of Trials brought the egg back");
 		end.setBlock(before, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-		ItemEntity lost = new ItemEntity(overworld, 0, 100, 0, new ItemStack(ModItems.POTION_OF_TRIALS));
+		ItemEntity lost = new ItemEntity(overworld, 0, 100, 0, new ItemStack(TrialsRegistry.POTION_OF_TRIALS));
 		lost.discard();
 		Trials.onUnload(lost, overworld);
 		// what the end of the tick does (Trials.tick)

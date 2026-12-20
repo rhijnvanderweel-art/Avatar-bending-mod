@@ -71,7 +71,7 @@ import com.avatarbending.util.Motion;
  * Beaten, he sinks back into the dark (he returns to his lair later) and everyone he has robbed in it gets their face
  * back.
  */
-public class Koh extends PathfinderMob {
+public class Koh extends PathfinderMob implements com.avatarbending.combat.Boss {
 	/** LOOM: face to face, his face dropped to the eyes of the one he scares and his body arched up behind. */
 	public static final int IDLE = 0, CRAWL = 1, STRIKE = 2, LUNGE = 3, LOOM = 4;
 	public static final int FACE_OWN = 0, FACE_MONKEY = 1, FACE_MONSTER = 2, FACE_BENDER = 3;
@@ -424,7 +424,7 @@ public class Koh extends PathfinderMob {
 		BendingSounds.play(this, "koh.roar");
 		Cinematics.shake(level, position(), 40, 0.6f, 20);
 		for (ServerPlayer p : level.players()) {
-			if (p.distanceToSqr(this) < 64 * 64) Achievements.fire(p, Achievements.KOH_MET);
+			if (p.distanceToSqr(this) < 64 * 64) Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.KOH_MET);
 		}
 	}
 
@@ -755,7 +755,7 @@ public class Koh extends PathfinderMob {
 			Fx.send(level, "koh.defeat", position().add(0, 1, 0), Vec3.ZERO, 1f, 0x0A0608);
 			for (ServerPlayer p : level.players()) {
 				if (p.distanceToSqr(this) > 80 * 80) continue;
-				if (foes.contains(p.getUUID())) Achievements.fire(p, Achievements.KOH_DEFEATED);
+				if (foes.contains(p.getUUID())) Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.KOH_DEFEATED);
 				FaceTheft.restore(p);
 			}
 			if (home != null && level.getBlockEntity(home) instanceof KohLairBlockEntity lair) lair.defeated(level.getGameTime());

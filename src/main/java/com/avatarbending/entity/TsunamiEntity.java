@@ -345,7 +345,7 @@ public class TsunamiEntity extends BendingEffectEntity {
 		Vec3 d = dir(), r = right();
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, this::canAffect)) {
 			if (carried.containsKey(e.getUUID())) continue;
-			if (com.avatarbending.ability.koizilla.Koizilla.unstoppable(e)) {
+			if (com.avatarbending.extension.Extensions.unstoppable(e)) {
 				// a Koizilla stands in the wave: it is hurt by it like anyone, but nothing carries it off (decision 126)
 				Integer last = lastHit.get(e.getUUID());
 				if (inside(e.getBoundingBox().getCenter()) && (last == null || life - last >= c.i("hitInterval")) && owner != null) {

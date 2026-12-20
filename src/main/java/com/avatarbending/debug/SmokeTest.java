@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 
 import net.minecraft.core.BlockPos;
@@ -17,6 +20,7 @@ import net.minecraft.world.phys.AABB;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.SpiritWorld;
@@ -44,6 +48,13 @@ public final class SmokeTest {
 
 	private static void run(MinecraftServer server) {
 		List<String> problems = new ArrayList<>();
+		// decision 138: what this jar registers, for CI's check that nothing of what its edition leaves out is there
+		try {
+			EditionAudit.write(server, problems);
+		} catch (RuntimeException e) {
+			AvatarBending.LOGGER.error("Edition audit crashed", e);
+			problems.add("edition audit crash: " + e);
+		}
 		try {
 			check(server, problems);
 		} catch (RuntimeException e) {
@@ -83,6 +94,14 @@ public final class SmokeTest {
 	}
 
 	private static void check(MinecraftServer server, List<String> problems) {
+		// decision 138: settings an earlier jar's defaults had and this one's do not leave the file, the player's own stay
+		JsonObject user = JsonParser.parseString("{\"a\": 1, \"b\": {\"c\": 2, \"d\": 3}, \"mine\": 4, \"gone\": {\"e\": 5}}").getAsJsonObject();
+		JsonObject seen = JsonParser.parseString("{\"a\": 1, \"b\": {\"c\": 2, \"d\": 3}, \"gone\": {\"e\": 5}}").getAsJsonObject();
+		JsonObject now = JsonParser.parseString("{\"a\": 1, \"b\": {\"c\": 2}}").getAsJsonObject();
+		int dropped = ConfigTree.dropRetired(user, seen, now);
+		if (dropped != 2 || user.has("gone") || user.getAsJsonObject("b").has("d") || !user.has("mine") || !user.has("a")) {
+			problems.add("config: retired settings were not taken out right (" + dropped + " taken out, left " + user + ")");
+		}
 		// the overworld structures' part templates are checked by placing the structures (WorldTest)
 		List<String> templates = List.of("spirit_island");
 		for (String name : templates) {

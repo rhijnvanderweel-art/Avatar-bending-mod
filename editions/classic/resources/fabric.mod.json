@@ -1,0 +1,49 @@
+{
+	"schemaVersion": 1,
+	"id": "avatarbending",
+	"version": "${version}",
+	"name": "Avatar Bending Classic",
+	"description": "Air, water, fire and earth bending, the Avatar, sub-bending, hostile benders, scrolls, temples and a small Spirit World.",
+	"authors": [
+		"rhijnvanderweel-art"
+	],
+	"contact": {},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/avatarbending/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.avatarbending.AvatarBending"
+		],
+		"client": [
+			"com.avatarbending.client.AvatarBendingClient"
+		],
+		"avatarbending:extension": [
+			"com.avatarbending.spirit.wilds.WildsExtension",
+			"com.avatarbending.ability.koizilla.KoizillaExtension"
+		],
+		"avatarbending:client_extension": [
+			"com.avatarbending.client.wilds.WildsClientExtension",
+			"com.avatarbending.client.koizilla.KoizillaClientExtension"
+		]
+	},
+	"mixins": [
+		"avatarbending.mixins.json",
+		{
+			"config": "avatarbending.client.mixins.json",
+			"environment": "client"
+		},
+		"avatarbending.wilds.mixins.json",
+		"avatarbending.koizilla.mixins.json",
+		{
+			"config": "avatarbending.koizilla.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

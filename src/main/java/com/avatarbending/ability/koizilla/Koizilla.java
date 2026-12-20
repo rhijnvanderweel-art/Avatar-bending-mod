@@ -20,7 +20,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.ActiveAbility;
@@ -41,7 +40,6 @@ import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.registry.ModEffects;
-import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Attr;
 import com.avatarbending.world.TempLights;
@@ -52,7 +50,7 @@ import com.avatarbending.world.TempLights;
  * <p>Whoever was granted the form ({@code /bending creative koizilla}, the stat {@link #GRANTED}) transforms with the
  * Koizilla key. La circles them twice, swims up and dives into their head; the impact is a burst of light, and out of
  * the light the giant rises ({@link KoizillaEntity}) with the player in its chest, glowing like in the Avatar State.
- * As the giant they have four moves of their own in fighting slots 1-4 ({@link Abilities#koizillaMoves()}) and nothing
+ * As the giant they have four moves of their own in fighting slots 1-4 ({@link KoizillaMoves#ALL}) and nothing
  * else: no bending, no Avatar State moves, no items (so no eating either). They take only part of every hit
  * ({@code koizilla.damageTaken}), have far more health and heal slowly; nothing freezes, holds, possesses or pushes
  * them. Sneaking three times quickly ends the form; so do death and leaving the game.
@@ -119,7 +117,7 @@ public final class Koizilla {
 	// ------------------------------------------------------------------ queries
 
 	public static boolean granted(ServerPlayer p) {
-		return !com.avatarbending.Edition.lite() && Benders.data(p).stat(GRANTED) > 0; // decision 132: no Koizilla in the lite jar
+		return Benders.data(p).stat(GRANTED) > 0;
 	}
 
 	/** Gives or takes the power to transform; taking it ends a running form. */
@@ -213,7 +211,7 @@ public final class Koizilla {
 		become(f, BendingConfig.get().section(CFG));
 		if (f.body == null) return false;
 		f.body.finishGrowing();
-		com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.KOIZILLA);
+		com.avatarbending.advancement.Achievements.fire(p, "koizilla"); // the Koizilla's achievement (decision 126)
 		return true;
 	}
 
@@ -225,7 +223,7 @@ public final class Koizilla {
 				|| com.avatarbending.ability.blood.Possession.involved(p) || CutsceneGuard.isProtected(p)) return "not_now";
 		ServerLevel level = (ServerLevel) p.level();
 		if (level.dimension() == com.avatarbending.spirit.SpiritWorld.LEVEL) return "not_here";
-		if (com.avatarbending.trials.Trials.active(p) || com.avatarbending.trials.Trials.inTrialsLevel(p)) return "not_here"; // decision 135
+		if (com.avatarbending.extension.Extensions.confines(p)) return "not_here"; // decision 135: not in the trials
 		// the giant needs the sky over it
 		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, p.getBlockX(), p.getBlockZ());
 		if (top > p.getBlockY() + 3) return "no_room";
@@ -285,13 +283,13 @@ public final class Koizilla {
 	/** Out of the light: the body rises with the player in its chest. */
 	private static void become(Form f, ConfigTree.Section c) {
 		ServerPlayer p = f.player;
-		KoizillaEntity body = ModEntities.KOIZILLA.create(f.level, EntitySpawnReason.TRIGGERED);
+		KoizillaEntity body = KoizillaEntities.KOIZILLA.create(f.level, EntitySpawnReason.TRIGGERED);
 		if (body == null) {
 			end(p, false);
 			return;
 		}
 		PlayerBender b = new PlayerBender(p);
-		body.init(b, Abilities.KOI_FISTS, false);
+		body.init(b, KoizillaMoves.FISTS, false);
 		// decision 129: the water has taken the giant's shape: it stands there at once, the water clearing off it
 		body.setupRisen(c.f("height"));
 		body.setPos(p.getX(), p.getY() + body.seat(1f), p.getZ());
@@ -308,7 +306,7 @@ public final class Koizilla {
 		p.removeEffect(ModEffects.BURN_OUT);
 		Benders.setPublic(p, Benders.publicState(p).withVisual(VISUAL, 2).withAvatarState(true).withVisual(STAMINA, Math.round(f.stamina * 1000)));
 		f.sent = f.stamina;
-		AbilityRunner.forceStart(b, Abilities.KOI_FISTS, false, false, false);
+		AbilityRunner.forceStart(b, KoizillaMoves.FISTS, false, false, false);
 		BendingSounds.play(p, "koizilla.rise", 4f);
 		Cinematics.shake(f.level, p.position(), c.d("farRadius") * 0.5, 0.8f, c.i("growTicks") + 10);
 		far(f.level, "koizilla.rise", p.position(), Vec3.ZERO, c.f("height"), p.getId());
@@ -330,7 +328,7 @@ public final class Koizilla {
 		} else f.unmounted = 0;
 		PlayerBender b = new PlayerBender(p);
 		if (!b.fighting()) ServerNetworking.setFighting(p, true);
-		if (!AbilityRunner.isActive(b, Abilities.KOI_FISTS.id())) AbilityRunner.forceStart(b, Abilities.KOI_FISTS, false, false, false);
+		if (!AbilityRunner.isActive(b, KoizillaMoves.FISTS.id())) AbilityRunner.forceStart(b, KoizillaMoves.FISTS, false, false, false);
 		if (f.level.getGameTime() % 20 == 0 && p.getHealth() < p.getMaxHealth()) p.heal(c.f("healPerSecond"));
 		if (!f.body.growing()) drain(f, c, f.body.swimming() ? c.f("staminaInWaterDrain") : 1f);
 	}
@@ -407,8 +405,8 @@ public final class Koizilla {
 		ConfigTree.Section w = BendingConfig.get().section(WATER_CFG);
 		PlayerBender b = new PlayerBender(p);
 		// whatever the giant was doing stops (the water form's own toggle runs on)
-		for (AbilityDef def : Abilities.koizillaMoves()) {
-			if (def == Abilities.KOI_WATER) continue;
+		for (AbilityDef def : KoizillaMoves.ALL) {
+			if (def == KoizillaMoves.WATER) continue;
 			ActiveAbility a = AbilityRunner.active(b, def.id());
 			if (a != null) a.finish(EndReason.INTERRUPTED);
 		}
@@ -424,13 +422,13 @@ public final class Koizilla {
 		p.teleportTo(at.x, y, at.z);
 		p.resetFallDistance();
 		FallGuard.grant(p, 100);
-		KoiWaterEntity water = ModEntities.KOI_WATER.create(f.level, EntitySpawnReason.TRIGGERED);
+		KoiWaterEntity water = KoizillaEntities.KOI_WATER.create(f.level, EntitySpawnReason.TRIGGERED);
 		if (water == null) {
 			end(p, false);
 			return false;
 		}
 		if (f.size < 0f) f.size = w.f("startSize");
-		water.init(b, Abilities.KOI_WATER, false);
+		water.init(b, KoizillaMoves.WATER, false);
 		water.setTargetSize(f.size);
 		water.setPhase(KoiWaterEntity.FORMING);
 		water.setPos(p.getX(), p.getY(), p.getZ());
@@ -527,7 +525,7 @@ public final class Koizilla {
 	/** The swelling water becomes the giant again, rising out of it, with the player back in its chest. */
 	private static void rebody(Form f, ConfigTree.Section c) {
 		ServerPlayer p = f.player;
-		KoizillaEntity body = ModEntities.KOIZILLA.create(f.level, EntitySpawnReason.TRIGGERED);
+		KoizillaEntity body = KoizillaEntities.KOIZILLA.create(f.level, EntitySpawnReason.TRIGGERED);
 		if (body == null) {
 			end(p, false);
 			return;
@@ -539,7 +537,7 @@ public final class Koizilla {
 		f.water = null;
 		f.regrow = -1;
 		water.setPhase(KoiWaterEntity.FADING);
-		body.init(b, Abilities.KOI_FISTS, false);
+		body.init(b, KoizillaMoves.FISTS, false);
 		// decision 129: the water has taken the giant's shape: it stands there at once, the water clearing off it
 		body.setupRisen(c.f("height"));
 		body.setPos(p.getX(), p.getY() + body.seat(1f), p.getZ());
@@ -548,9 +546,9 @@ public final class Koizilla {
 		f.body = body;
 		p.startRiding(body, true, true);
 		Benders.setPublic(p, Benders.publicState(p).withVisual(WATER, 0));
-		ActiveAbility toggle = AbilityRunner.active(b, Abilities.KOI_WATER.id());
+		ActiveAbility toggle = AbilityRunner.active(b, KoizillaMoves.WATER.id());
 		if (toggle != null) toggle.finish(EndReason.FINISHED);
-		AbilityRunner.forceStart(b, Abilities.KOI_FISTS, false, false, false);
+		AbilityRunner.forceStart(b, KoizillaMoves.FISTS, false, false, false);
 		BendingSounds.play(p, "koizilla.rise", 4f);
 		Cinematics.shake(f.level, p.position(), c.d("farRadius") * 0.4, 0.6f, c.i("growTicks") + 10);
 		far(f.level, "koizilla.rise", p.position(), Vec3.ZERO, c.f("height"), p.getId());

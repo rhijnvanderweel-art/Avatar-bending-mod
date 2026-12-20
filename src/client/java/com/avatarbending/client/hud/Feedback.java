@@ -51,20 +51,30 @@ public final class Feedback {
 		Minecraft.getInstance().gui.toastManager().addToast(toast);
 	}
 
+	/** The icon and colour of a notice an extension sends (decision 138). */
+	private record NoticeStyle(Element icon, int accent) {
+	}
+
+	private static final java.util.Map<String, NoticeStyle> NOTICES = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** Registers the look of a notice an extension sends ({@code Unlock("notice", id)}; its toast's lang keys and sound). */
+	public static void noticeStyle(String id, Element icon, int accent) {
+		NOTICES.put(id, new NoticeStyle(icon, accent));
+	}
+
 	/**
 	 * A one-off notice with its own toast and sound (decision 115): {@code full_moon} and {@code high_noon} when a
 	 * bender's abilities reach full power, {@code blue_fire} when a new fire bender's flames turn out blue.
 	 */
 	private static void notice(String id) {
-		Element icon = switch (id) {
+		NoticeStyle style = NOTICES.get(id);
+		Element icon = style != null ? style.icon() : switch (id) {
 			case "full_moon" -> Element.WATER;
-			case "avatar_trials" -> Element.AVATAR;
 			default -> Element.FIRE;
 		};
-		int accent = switch (id) {
+		int accent = style != null ? style.accent() : switch (id) {
 			case "full_moon" -> 0xBFD8FF;
 			case "high_noon" -> 0xFFC23A;
-			case "avatar_trials" -> 0xFFF4DC;
 			default -> 0x3F8CF0;
 		};
 		ClientSounds.ui("status." + id);

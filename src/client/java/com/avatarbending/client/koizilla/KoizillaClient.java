@@ -1,8 +1,12 @@
 package com.avatarbending.client.koizilla;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.CameraType;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -32,12 +36,19 @@ import com.avatarbending.net.Payloads;
  * giant instead of four blocks behind the small figure in its chest.
  */
 public final class KoizillaClient {
+	/** The Koizilla key (B; decision 126), registered by {@link KoizillaClientExtension}. */
+	private static KeyMapping key;
 	private static int lastForm;
 	private static CameraType before;
 	/** The giant this player last rode (it melts after the form ends) and their water form, by entity id, or -1. */
 	private static int lastBody = -1, waterId = -1;
 
 	private KoizillaClient() {
+	}
+
+	/** Adds the Koizilla key to the controls (category "Avatar Bending"). */
+	static void registerKey() {
+		key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.koizilla", InputConstants.KEY_B, Keys.CATEGORY));
 	}
 
 	/** True if this player was granted the form. */
@@ -62,7 +73,7 @@ public final class KoizillaClient {
 			before = null;
 			return;
 		}
-		while (Keys.KOIZILLA != null && Keys.KOIZILLA.consumeClick()) {
+		while (key != null && key.consumeClick()) {
 			if (mc.gui.screen() != null || form() != 0) continue;
 			if (!granted()) {
 				Feedback.overlay(Component.translatable("message.avatarbending.koizilla.not_granted"));

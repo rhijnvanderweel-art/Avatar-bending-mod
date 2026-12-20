@@ -18,7 +18,7 @@ import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.sound.BendingSounds;
-import com.avatarbending.spirit.Talk;
+import com.avatarbending.talk.Talk;
 import com.avatarbending.spirit.library.Library;
 
 /**
@@ -102,7 +102,7 @@ public final class KohTalk {
 				}
 				Benders.data(p).setStat(SECRET, 1);
 				Benders.syncData(p);
-				Achievements.fire(p, Achievements.KOH_SECRET);
+				Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.KOH_SECRET);
 				BendingSounds.play(p, "koh.secret", 1f);
 				ASKING.put(p.getUUID(), new Asking(koh.getId(), 2));
 				Talk.open(p, "koh", koh.faceName(), List.of("secret_1", "secret_2", "secret_3"), List.of("leave"));

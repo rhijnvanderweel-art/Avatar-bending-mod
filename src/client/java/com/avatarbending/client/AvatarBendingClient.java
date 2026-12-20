@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec2;
@@ -33,7 +32,6 @@ import com.avatarbending.client.fx.WaterParticle;
 import com.avatarbending.client.hud.AvatarHud;
 import com.avatarbending.client.hud.SpiritHud;
 import com.avatarbending.client.render.SpiritFishRenderer;
-import com.avatarbending.client.fx.SpiritClientFx;
 import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.hud.StaminaHud;
 import com.avatarbending.client.input.FightingInput;
@@ -72,6 +70,7 @@ import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModEntities;
 import com.avatarbending.registry.ModParticles;
 import com.avatarbending.client.sound.ClientSounds;
+import com.avatarbending.client.extension.ClientExtensions;
 
 /**
  * Client entrypoint: key mappings, client networking, entity and block entity renderers, particle providers, the HUD
@@ -93,10 +92,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 			ScooterRide.tick(mc);
 			com.avatarbending.client.air.GliderFlight.tick(mc);
 			com.avatarbending.client.water.TsunamiClient.tick(mc);
-			com.avatarbending.client.koizilla.KoizillaClient.tick(mc);
 			com.avatarbending.client.fire.FireJetClient.tick(mc);
-			com.avatarbending.client.fog.InsanityClient.tick(mc);
-			com.avatarbending.client.koh.KohClient.tick(mc);
+			ClientExtensions.tick(mc);
 			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
 			BendingConfig.saveIfDirty();
@@ -107,10 +104,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		});
 		// the stamina bar takes the experience bar's place while fighting (also in creative, where there is no XP bar)
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("stamina"), StaminaHud::extract);
-		// decision 128: the Fog of Lost Souls' insanity meter and the view closing in
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, AvatarBending.id("insanity"), com.avatarbending.client.fog.InsanityClient::hud);
-		// decision 128: Koh's keys, scares and jumpscare go over everything else
-		HudElementRegistry.addLast(AvatarBending.id("koh"), com.avatarbending.client.koh.KohClient::hud);
 		// Avatar State flash and edge glow, under the rest of the HUD
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, AvatarBending.id("avatar_state"), AvatarHud::extract);
 		// inside the tsunami: the murk over the view (decision 121)
@@ -144,6 +137,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.fx.SanctuaryDoorFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.earth.SeismicClient::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> BendingConfig.saveNow());
+		// the client halves of the features this jar holds (decision 138), after everything shared
+		ClientExtensions.init();
 		AvatarBending.LOGGER.info("Avatar Bending client initialized");
 	}
 
@@ -187,23 +182,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.COMET, com.avatarbending.client.render.CometRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TITAN_WALL, com.avatarbending.client.render.TitanWallRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTHEN_MOON, com.avatarbending.client.render.EarthenMoonRenderer::new);
-		// the Koizilla (decision 126): its body, the lump of ground it throws; the pieces that take its hits are never drawn
-		EntityRendererRegistry.register(ModEntities.KOIZILLA, com.avatarbending.client.render.KoizillaRenderer::new);
-		EntityRendererRegistry.register(ModEntities.KOI_CHUNK, com.avatarbending.client.render.KoiChunkRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LIFTED_EARTH, com.avatarbending.client.render.LiftedEarthRenderer::new);
-		EntityRendererRegistry.register(ModEntities.KOI_BODY, NoopRenderer::new);
-		// decision 128: the water form and the whirlpool
-		EntityRendererRegistry.register(ModEntities.KOI_WATER, com.avatarbending.client.render.KoiWaterRenderer::new);
-		EntityRendererRegistry.register(ModEntities.WHIRLPOOL, com.avatarbending.client.render.WhirlpoolRenderer::new);
-		EntityRendererRegistry.register(ModEntities.LOST_SOUL, com.avatarbending.client.render.LostSoulRenderer::new);
-		EntityRendererRegistry.register(ModEntities.WAN_SHI_TONG, com.avatarbending.client.render.WanShiTongRenderer::new);
-		EntityRendererRegistry.register(ModEntities.KOH, com.avatarbending.client.render.KohRenderer::new);
-		// the Avatar trials (decision 135): the white orb and the air trial's rings
-		EntityRendererRegistry.register(ModEntities.TRIAL_ORB, com.avatarbending.client.render.TrialOrbRenderer::new);
-		EntityRendererRegistry.register(ModEntities.TRIAL_RING, com.avatarbending.client.render.TrialRingRenderer::new);
-		for (com.avatarbending.npc.Spirit.Kind kind : com.avatarbending.npc.Spirit.Kind.values()) {
-			EntityRendererRegistry.register(ModEntities.spiritType(kind), ctx -> new com.avatarbending.client.render.SpiritRenderer(ctx, kind));
-		}
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -213,7 +192,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 				helper.register(new EarthLayers<>(avatar));
 				helper.register(new WaterLayers<>(avatar));
 				helper.register(new AvatarEyesLayer<>(avatar));
-				helper.register(new com.avatarbending.client.render.FacelessLayer<>(avatar));
 			}
 		});
 		// hostile benders: player-shaped, same pose layer and bending layers as players
@@ -230,10 +208,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		ClientBridge.install(new ClientBridge() {
 			@Override
 			public void effectTick(BendingEffectEntity entity) {
-				if (entity instanceof com.avatarbending.entity.KoizillaEntity || entity instanceof com.avatarbending.entity.KoiChunk
-						|| entity instanceof com.avatarbending.entity.KoiWaterEntity || entity instanceof com.avatarbending.entity.WhirlpoolEntity) {
-					com.avatarbending.client.fx.KoizillaClientFx.effectTick(entity);
-				} else if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
+				// an extension's own effect entities first (decision 138)
+				if (ClientExtensions.effectTick(entity)) return;
+				if (entity instanceof FireProjectile fire) FireClientFx.effectTick(fire);
 				else if (entity instanceof EarthBoulder || entity instanceof DustCloud) EarthClientFx.effectTick(entity);
 				else if (entity instanceof WaterSpout || entity instanceof WaterWave || entity instanceof IceSpike || entity instanceof WaterBlob) {
 					WaterClientFx.effectTick(entity);
@@ -253,15 +230,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		WaterClientFx.register();
 		AvatarClientFx.register();
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
-		com.avatarbending.client.fx.KoizillaClientFx.register();
-		SpiritClientFx.register();
-		com.avatarbending.client.fx.LibraryClientFx.register();
-		com.avatarbending.client.fx.KohClientFx.register();
 		com.avatarbending.client.fx.ClashFx.register();
 		com.avatarbending.client.fx.SanctuaryClientFx.register();
 		com.avatarbending.client.fx.SanctuaryDoorFx.register();
 		com.avatarbending.client.fx.OasisClientFx.register();
-		com.avatarbending.client.fx.EntranceClientFx.register();
-		com.avatarbending.client.fx.TrialsClientFx.register();
 	}
 }

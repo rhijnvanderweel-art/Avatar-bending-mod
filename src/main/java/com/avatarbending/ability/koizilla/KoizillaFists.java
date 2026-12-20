@@ -16,7 +16,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.Aim;
 import com.avatarbending.ability.EndReason;
@@ -76,7 +75,7 @@ final class KoizillaFists extends ActiveAbility {
 	private final List<Thrown> thrown = new ArrayList<>();
 
 	KoizillaFists(Bender bender) {
-		super(bender, Abilities.KOI_FISTS);
+		super(bender, KoizillaMoves.FISTS);
 	}
 
 	@Override

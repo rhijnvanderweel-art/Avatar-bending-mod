@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.npc.Spirit;
-import com.avatarbending.registry.ModEntities;
+import com.avatarbending.spirit.wilds.WildsEntities;
 
 /**
  * Brings the wild spirits round players in the spirit wilds (decision 128): every {@code spirits.spawnEveryTicks}, a
@@ -60,7 +60,7 @@ public final class SpiritSpawner {
 			if (!wilds.getFluidState(at.below()).is(FluidTags.WATER)) return null;
 			sy = y - 1.6;
 		}
-		Spirit s = ModEntities.spiritType(kind).create(wilds, EntitySpawnReason.NATURAL);
+		Spirit s = WildsEntities.spiritType(kind).create(wilds, EntitySpawnReason.NATURAL);
 		if (s == null) return null;
 		s.snapTo(x + 0.5, sy, z + 0.5, wilds.getRandom().nextFloat() * 360f, 0f);
 		s.configure();

@@ -7,7 +7,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
@@ -28,7 +27,7 @@ final class KoizillaRegeneration extends ActiveAbility {
 	private float radius;
 
 	KoizillaRegeneration(Bender bender) {
-		super(bender, Abilities.KOI_REGEN);
+		super(bender, KoizillaMoves.REGEN);
 	}
 
 	@Override

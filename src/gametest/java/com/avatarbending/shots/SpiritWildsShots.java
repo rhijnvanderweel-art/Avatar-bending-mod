@@ -22,12 +22,14 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.debug.StructurePlacer;
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.Insanity;
 import com.avatarbending.spirit.library.LibraryBlockEntity;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.spirit.SpiritWilds;
+import com.avatarbending.spirit.wilds.WildsBlocks;
+import com.avatarbending.spirit.wilds.WildsEntities;
+import com.avatarbending.spirit.koh.KohCue;
 
 /**
  * Screenshots of round 20's spirit wilds in a real client (decision 128): the land, Wan Shi Tong, Koh, the five wild
@@ -182,7 +184,7 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			look(context, CameraType.FIRST_PERSON, 6f, 0f);
 			int kohId = server.computeOnServer(s -> {
 				ServerPlayer p = player(s);
-				var koh = com.avatarbending.registry.ModEntities.KOH.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				var koh = WildsEntities.KOH.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
 				if (koh == null) return -1;
 				koh.snapTo(p.getX() - 14, p.getY(), p.getZ() + 22, -90f, 0f);
 				p.level().addFreshEntity(koh);
@@ -217,10 +219,10 @@ public class SpiritWildsShots implements FabricClientGameTest {
 			look(context, CameraType.FIRST_PERSON, 0f, 0f);
 
 			// one of Koh's keys, then his jumpscare
-			server.runOnServer(s -> ServerNet.send(player(s), new Payloads.KohCue("prompt", 1, 3, 60)));
+			server.runOnServer(s -> ServerNet.send(player(s), new KohCue("prompt", 1, 3, 60)));
 			context.waitTicks(20);
 			shot(context, String.format("w%02d-koh-key", n++));
-			server.runOnServer(s -> ServerNet.send(player(s), new Payloads.KohCue("jumpscare", 0, 0, 40)));
+			server.runOnServer(s -> ServerNet.send(player(s), new KohCue("jumpscare", 0, 0, 40)));
 			context.waitTicks(8);
 			shot(context, String.format("w%02d-koh-jumpscare", n++));
 			context.waitTicks(40);
@@ -257,7 +259,7 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				float[] hall = server.computeOnServer(s -> {
 					ServerPlayer p = player(s);
 					ServerLevel level = p.level();
-					BlockPos g = find(level, libraryBox, ModBlocks.LIBRARY_GUARDIAN);
+					BlockPos g = find(level, libraryBox, WildsBlocks.LIBRARY_GUARDIAN);
 					AvatarBending.LOGGER.info("Shots: library guardian's place at {}", g);
 					if (g == null) return null;
 					BlockPos door = level.getBlockEntity(g) instanceof LibraryBlockEntity be && be.located() && !be.doorCells().isEmpty()
@@ -284,7 +286,7 @@ public class SpiritWildsShots implements FabricClientGameTest {
 				BoundingBox box = StructurePlacer.place(s, level, "kohs_lair", start.getX() + 400, start.getZ());
 				AvatarBending.LOGGER.info("Shots: Koh's lair placed in {}", box);
 				if (box == null) return null;
-				BlockPos c = find(level, box, ModBlocks.KOH_LAIR_CENTER);
+				BlockPos c = find(level, box, WildsBlocks.KOH_LAIR_CENTER);
 				AvatarBending.LOGGER.info("Shots: Koh's lair heart at {}", c);
 				if (c == null) return null;
 				Vec3 at = Vec3.atBottomCenterOf(c).add(0, 6, 0);

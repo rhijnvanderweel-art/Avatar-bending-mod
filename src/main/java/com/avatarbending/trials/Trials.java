@@ -70,13 +70,9 @@ import com.avatarbending.net.Fx;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.net.ServerNetworking;
-import com.avatarbending.registry.ModAttachments;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.registry.ModEntities;
-import com.avatarbending.registry.ModItems;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.spirit.Meditation;
-import com.avatarbending.spirit.Talk;
+import com.avatarbending.talk.Talk;
 import com.avatarbending.world.Scheduler;
 
 /**
@@ -100,6 +96,11 @@ import com.avatarbending.world.Scheduler;
  * trials by another jar is sent home with their things ({@link #available}).
  */
 public final class Trials {
+	/** The trials' achievement events (decision 135): the Potion of Trials drunk, "trial_passed.<trial>" for each trial, all four. */
+	private static final String TRIALS_BEGIN = "trials_entered";
+	private static final String TRIAL_PASSED = "trial_passed";
+	private static final String AVATAR_REBORN = "trials_avatar";
+
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, AvatarBending.id("trials"));
 	/** The four trials, in the order the hall lists its gates. */
 	public static final List<String> TRIALS = List.of("air", "water", "earth", "fire");
@@ -138,12 +139,12 @@ public final class Trials {
 	// ================================================================== who is where
 
 	public static TrialState state(Player p) {
-		return p.getAttachedOrCreate(ModAttachments.TRIAL_STATE);
+		return p.getAttachedOrCreate(TrialsRegistry.TRIAL_STATE);
 	}
 
 	/** In the trials now, wherever (the trials' rooms or the air trial's course out in the overworld). Server only. */
 	public static boolean active(Player p) {
-		return p.hasAttached(ModAttachments.TRIAL_STATE) && state(p).active;
+		return p.hasAttached(TrialsRegistry.TRIAL_STATE) && state(p).active;
 	}
 
 	public static boolean inTrialsLevel(Entity e) {
@@ -196,14 +197,13 @@ public final class Trials {
 
 	/** Why a player cannot go in now (a lang key under {@code message.avatarbending.trials.}), or null. */
 	private static String refusal(ServerPlayer p) {
-		// decision 137: a potion brought from a world played with another jar; the classic jars have no trials
-		if (com.avatarbending.Edition.classic()) return "classic";
 		if (!available(p.level().getServer())) return "missing";
 		if (active(p) || inTrialsLevel(p)) return "already_in";
 		BenderData d = Benders.data(p);
 		if (!d.hasElement()) return "no_element";
 		if (d.element() == Element.AVATAR) return "already_avatar";
-		if (com.avatarbending.ability.blood.Possession.involved(p) || com.avatarbending.ability.koizilla.Koizilla.involved(p)
+		// a transformation of another extension leaves no hands for the bottle (decision 138: the Koizilla's)
+		if (com.avatarbending.ability.blood.Possession.involved(p) || com.avatarbending.extension.Extensions.handsTaken(p)
 				|| com.avatarbending.combat.CutsceneGuard.isProtected(p)) return "not_now";
 		return null;
 	}
@@ -237,10 +237,10 @@ public final class Trials {
 		p.stopRiding();
 		p.stopFallFlying();
 		stow(p, s);
-		p.setAttached(ModAttachments.TRIAL_STATE, s);
+		p.setAttached(TrialsRegistry.TRIAL_STATE, s);
 		AvatarBending.LOGGER.info("{} drank the Potion of Trials (instance {})", p.getName().getString(), s.instance);
 		enterHall(p, true);
-		Achievements.fire(p, Achievements.TRIALS_BEGIN);
+		Achievements.fire(p, TRIALS_BEGIN);
 	}
 
 	/** Takes everything the player carries, and every effect on them, into keeping. */
@@ -318,7 +318,7 @@ public final class Trials {
 			BlockPos a = at(s.instance, "hall", plane.get(0).getAsJsonArray()), b = at(s.instance, "hall", plane.get(1).getAsJsonArray());
 			for (BlockPos q : BlockPos.betweenClosed(a, b)) {
 				BlockState st = level.getBlockState(q);
-				if (st.is(ModBlocks.TRIAL_VEIL) && st.getValue(TrialVeilBlock.GATE) != want) {
+				if (st.is(TrialBlocks.TRIAL_VEIL) && st.getValue(TrialVeilBlock.GATE) != want) {
 					level.setBlock(q, st.setValue(TrialVeilBlock.GATE, want), Block.UPDATE_CLIENTS);
 				}
 			}
@@ -382,15 +382,15 @@ public final class Trials {
 		int radius = Math.max(Math.max(cx - x0, x1 - cx), Math.max(cz - z0, z1 - cz)) + 1;
 		RoomHold hold = new RoomHold(new ChunkPos(cx, cz), radius);
 		RoomHold old = HOLDS.put(p.getUUID(), hold);
-		if (old != null && !old.equals(hold)) level.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, old.center(), old.radius());
-		level.getChunkSource().addTicketWithRadius(ModEntities.TRIAL_TICKET, hold.center(), hold.radius());
+		if (old != null && !old.equals(hold)) level.getChunkSource().removeTicketWithRadius(TrialsRegistry.TRIAL_TICKET, old.center(), old.radius());
+		level.getChunkSource().addTicketWithRadius(TrialsRegistry.TRIAL_TICKET, hold.center(), hold.radius());
 	}
 
 	/** The player's room is no longer held (they left the trials, or went out to the air trial's course). */
 	private static void releaseRoom(MinecraftServer server, UUID id) {
 		RoomHold old = HOLDS.remove(id);
 		ServerLevel level = level(server);
-		if (old != null && level != null) level.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, old.center(), old.radius());
+		if (old != null && level != null) level.getChunkSource().removeTicketWithRadius(TrialsRegistry.TRIAL_TICKET, old.center(), old.radius());
 	}
 
 	/** Puts the player's orb at a spot (their old orb, wherever it was, goes), with a flash and its chime. */
@@ -407,7 +407,7 @@ public final class Trials {
 		dropOrb(p.getUUID());
 		BlockPos spot = BlockPos.containing(at);
 		level.getChunk(spot.getX() >> 4, spot.getZ() >> 4);
-		TrialOrb orb = new TrialOrb(ModEntities.TRIAL_ORB, level);
+		TrialOrb orb = new TrialOrb(TrialsRegistry.TRIAL_ORB, level);
 		orb.setup(p.getUUID(), room);
 		orb.setPos(at.x, at.y, at.z);
 		if (!level.addFreshEntity(orb)) AvatarBending.LOGGER.warn("Trial orb of {} could not be added in {}", p.getName().getString(), room);
@@ -629,8 +629,8 @@ public final class Trials {
 		TrialState s = state(p);
 		endSession(p);
 		if (!s.done.contains(trial)) s.done.add(trial);
-		p.setAttached(ModAttachments.TRIAL_STATE, s);
-		Achievements.fire(p, Achievements.TRIAL_PASSED + "." + trial);
+		p.setAttached(TrialsRegistry.TRIAL_STATE, s);
+		Achievements.fire(p, TRIAL_PASSED + "." + trial);
 		if (s.done.containsAll(TRIALS)) {
 			becomeAvatar(p);
 			return;
@@ -666,7 +666,7 @@ public final class Trials {
 		Benders.syncData(p);
 		Benders.refreshPublic(p);
 		ServerNet.send(p, new Payloads.Unlock("notice", "avatar_trials"));
-		Achievements.fire(p, Achievements.AVATAR_REBORN);
+		Achievements.fire(p, AVATAR_REBORN);
 		Fx.send((ServerLevel) p.level(), "trials.avatar", p.position().add(0, 1, 0), Vec3.ZERO, 2f, 0xFFFFFF);
 		BendingSounds.play(p, "trials.avatar");
 		p.sendSystemMessage(Component.translatable("message.avatarbending.trials.avatar",
@@ -696,7 +696,7 @@ public final class Trials {
 		unstow(p, s);
 		TrialState.Return back = s.back;
 		s.clear();
-		p.setAttached(ModAttachments.TRIAL_STATE, s);
+		p.setAttached(TrialsRegistry.TRIAL_STATE, s);
 		MinecraftServer server = p.level().getServer();
 		ServerLevel target = back == null ? null : server.getLevel(back.dimension());
 		p.stopFallFlying();
@@ -809,7 +809,7 @@ public final class Trials {
 		if (why == null || !why.shouldDestroy()) return;
 		ItemStack stack = item.getItem();
 		// a pickup or a hopper empties the stack before the entity goes: only a full one was lost
-		if (stack.isEmpty() || !stack.is(ModItems.POTION_OF_TRIALS)) return;
+		if (stack.isEmpty() || !stack.is(TrialsRegistry.POTION_OF_TRIALS)) return;
 		AvatarBending.LOGGER.info("A Potion of Trials was lost ({}) at {}", why, item.blockPosition());
 		DragonEgg.lost(); // put back at the end of this tick (tick), outside the game's handling of the removed item
 	}

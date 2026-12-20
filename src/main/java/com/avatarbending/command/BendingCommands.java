@@ -72,6 +72,14 @@ public final class BendingCommands {
 	private BendingCommands() {
 	}
 
+	/**
+	 * The {@code /bending} command's root, with its permission. An extension adds its own branches by registering a tree
+	 * that starts with it (decision 138): brigadier merges nodes of the same name, keeping the first node's requirement.
+	 */
+	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root() {
+		return Commands.literal("bending").requires(PermissionPredicates.require(AvatarBending.id("command.debug"), PermissionLevel.GAMEMASTERS));
+	}
+
 	public static void register(CommandDispatcher<CommandSourceStack> d) {
 		d.register(Commands.literal("element")
 				.requires(PermissionPredicates.require(AvatarBending.id("command.element"), PermissionLevel.GAMEMASTERS))
@@ -94,8 +102,7 @@ public final class BendingCommands {
 					return 1;
 				})));
 
-		d.register(Commands.literal("bending")
-				.requires(PermissionPredicates.require(AvatarBending.id("command.debug"), PermissionLevel.GAMEMASTERS))
+		d.register(root()
 				// decision 115: show or hide the benders' blessing necklace on NPC benders
 				.then(Commands.literal("blessing").then(Commands.argument("targets", EntityArgument.entities())
 						.then(Commands.argument("visible", BoolArgumentType.bool()).executes(BendingCommands::blessing))))
@@ -104,13 +111,6 @@ public final class BendingCommands {
 						.then(testModeCommand("nostamina", TestModes.NO_STAMINA))
 						.then(testModeCommand("nocooldowns", TestModes.NO_COOLDOWNS))
 						.then(testModeCommand("avatarstate", TestModes.ENDLESS_AVATAR_STATE))
-						// decision 126: the power to become the Koizilla (the Koizilla key transforms); "false" takes it away
-						.then(Commands.literal("koizilla").requires(src -> !com.avatarbending.Edition.lite()) // decision 132
-								.executes(c -> koizilla(c, List.of(c.getSource().getPlayerOrException()), true))
-								.then(Commands.argument("targets", EntityArgument.players())
-										.executes(c -> koizilla(c, EntityArgument.getPlayers(c, "targets"), true))
-										.then(Commands.argument("on", BoolArgumentType.bool())
-												.executes(c -> koizilla(c, EntityArgument.getPlayers(c, "targets"), BoolArgumentType.getBool(c, "on"))))))
 						// decision 115: sub-bending without the quests, and bending exp to spend on your own picks
 						.then(Commands.literal("sub").then(Commands.argument("sub", StringArgumentType.word())
 								.suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("lightning", "blood"), b))
@@ -247,16 +247,6 @@ public final class BendingCommands {
 							}
 							return ok(c, "config_reload");
 						})))));
-	}
-
-	/** {@code /bending creative koizilla [targets] [true|false]}: gives (or takes) the power to become the Koizilla. */
-	private static int koizilla(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> targets, boolean on) {
-		for (ServerPlayer p : targets) {
-			com.avatarbending.ability.koizilla.Koizilla.grant(p, on);
-			c.getSource().sendSuccess(() -> Component.translatable("command.avatarbending.creative.koizilla." + on, p.getName()), true);
-			if (on) p.sendSystemMessage(Component.translatable("message.avatarbending.koizilla.granted"));
-		}
-		return targets.size();
 	}
 
 	/** {@code /bending creative <name> <true|false> [targets]}: switches a testing mode for yourself or the targets. */

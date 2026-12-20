@@ -28,8 +28,6 @@ public final class Keys {
 	public static KeyMapping SKILL_TREE;
 	public static KeyMapping CHOOSE_ELEMENT;
 	public static KeyMapping SEISMIC_MENU;
-	/** Decision 126: transforms into the Koizilla (for those granted the form). */
-	public static KeyMapping KOIZILLA;
 	/** The fighting keys by binding id ({@link KeyBindings}), in Controls order. */
 	private static final Map<String, KeyMapping> FIGHTING = new LinkedHashMap<>();
 	private static boolean migrated;
@@ -43,10 +41,6 @@ public final class Keys {
 		CHOOSE_ELEMENT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.choose_element", InputConstants.KEY_G, CATEGORY));
 		// decision 115: crouch and press it to choose who earth's seismic sense shows
 		SEISMIC_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.seismic_menu", InputConstants.KEY_UP, CATEGORY));
-		// decision 132: the lite jar has no Koizilla, so no key for it in the controls
-		if (!com.avatarbending.Edition.lite()) {
-			KOIZILLA = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.avatarbending.koizilla", InputConstants.KEY_B, CATEGORY));
-		}
 		int order = 10;
 		for (String binding : KeyBindings.FIGHTING_ORDER) {
 			InputConstants.Key key = FightingInput.key(KeyBindings.defaultKey(binding));

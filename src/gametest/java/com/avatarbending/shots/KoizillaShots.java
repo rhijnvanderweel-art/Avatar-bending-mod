@@ -18,6 +18,7 @@ import com.avatarbending.ability.koizilla.Koizilla;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.ability.koizilla.KoizillaEntities;
 
 /**
  * Screenshots of the Koizilla in a real client (decision 127), for checking how it looks before the owner sees it: the
@@ -167,10 +168,10 @@ public class KoizillaShots implements FabricClientGameTest {
 			context.waitTicks(100);
 			server.runOnServer(s -> {
 				ServerPlayer p = player(s);
-				com.avatarbending.entity.WhirlpoolEntity pool = com.avatarbending.registry.ModEntities.WHIRLPOOL.create(p.level(),
+				com.avatarbending.entity.WhirlpoolEntity pool = KoizillaEntities.WHIRLPOOL.create(p.level(),
 						net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
 				if (pool == null) return;
-				pool.init(new com.avatarbending.bender.PlayerBender(p), com.avatarbending.ability.Abilities.KOI_WHIRLPOOL, true);
+				pool.init(new com.avatarbending.bender.PlayerBender(p), com.avatarbending.ability.koizilla.KoizillaMoves.WHIRLPOOL, true);
 				pool.setPos(sx + 40.5, sy - 0.1, sz + 40.5);
 				pool.setup(24f, 12f, 600);
 				p.level().addFreshEntity(pool);
@@ -187,7 +188,7 @@ public class KoizillaShots implements FabricClientGameTest {
 			context.waitTicks(BendingConfig.get().i("abilities.koizilla.spirit_regeneration.channelTicks") * 2 / 3 + 2);
 			// what runs on the server and what the client draws of it, for the log
 			server.runOnServer(s -> step("Spirit Regeneration running on the server: "
-					+ (AbilityRunner.active(new com.avatarbending.bender.PlayerBender(player(s)), com.avatarbending.ability.Abilities.KOI_REGEN.id()) != null)));
+					+ (AbilityRunner.active(new com.avatarbending.bender.PlayerBender(player(s)), com.avatarbending.ability.koizilla.KoizillaMoves.REGEN.id()) != null)));
 			context.runOnClient(mc -> step("regeneration streams at client time " + (mc.level == null ? -1 : mc.level.getGameTime()) + ": "
 					+ com.avatarbending.client.render.KoizillaRegenVisuals.describe()));
 			shot(context, "21-regeneration");

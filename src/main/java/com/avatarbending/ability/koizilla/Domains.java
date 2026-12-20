@@ -14,14 +14,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.combat.CutsceneGuard;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
-import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Motion;
@@ -29,7 +27,7 @@ import com.avatarbending.util.Motion;
 /**
  * The Koizilla's domains (decisions 126, 127): rings of glowing water round the place where the giant raised its
  * hands. The wall is far too big to be made of blocks, so it is a thing of its own: this class keeps it on the server
- * and decides what it does, and the clients are sent it ({@link Payloads.KoiDomain}) and draw it.
+ * and decides what it does, and the clients are sent it ({@link KoiDomain}) and draw it.
  *
  * <p>Decision 127: the wall is a body of water, not a sheet. Its inside is a sheer wall {@code radius} out and
  * {@code height} high; from its crest it slopes down outwards, gently at first and then flattening out, until it meets
@@ -67,9 +65,9 @@ public final class Domains {
 			this.life = life;
 		}
 
-		Payloads.KoiDomain packet() {
+		KoiDomain packet() {
 			long now = level.getGameTime();
-			return new Payloads.KoiDomain(id, center.x, center.y, center.z, radius, height, depth, slope, (int) (now - born), life,
+			return new KoiDomain(id, center.x, center.y, center.z, radius, height, depth, slope, (int) (now - born), life,
 					closedAt < 0 ? -1 : (int) (now - closedAt));
 		}
 	}
@@ -187,7 +185,7 @@ public final class Domains {
 			// a creature that was just hurt shrugs off the next half second of hits, so a tick's worth each tick would mostly
 			// be lost: the same damage is dealt in one piece every ten ticks
 			if ((age + e.getId()) % 10 == 0) {
-				BendingDamage.pierce(maker, e, Abilities.KOI_DOMAIN, BendingDamage.Kind.WATER, c.f("wallDamagePerTick") * 10);
+				BendingDamage.pierce(maker, e, KoizillaMoves.DOMAIN, BendingDamage.Kind.WATER, c.f("wallDamagePerTick") * 10);
 				BendingSounds.play(e, "koizilla.domain_burn", 1f);
 				Fx.send(d.level, "koizilla.domain_burn", e.position().add(0, e.getBbHeight() * 0.5, 0), toCentre.scale(in ? 1 : -1), 1f, 0);
 			}

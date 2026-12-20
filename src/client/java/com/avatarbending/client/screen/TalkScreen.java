@@ -17,15 +17,17 @@ import net.minecraft.util.FormattedCharSequence;
 import com.avatarbending.AvatarBending;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.sound.ClientSounds;
-import com.avatarbending.net.Payloads;
+import com.avatarbending.client.talk.TalkClient;
+import com.avatarbending.talk.TalkChoice;
 
 /**
- * A conversation with a spirit of the spirit wilds (decision 128): Wan Shi Tong or Koh, and since decision 135 the white
- * orb of the Avatar trials. The server sends who speaks (and, for Koh, which face he wears), the lines and the answers
+ * A conversation with a speaker's portrait (decisions 128, 135; part of the conversations library since decision 138).
+ * The server sends who speaks (and which of their faces to show), the lines and the answers
  * ({@code OpenScreen("talk", [speaker, face, lines..., "|", options...])}); the box at the bottom shows the speaker's
- * portrait and name, the text letter by letter with a blip per letter (the owl low and slow, Koh low and uneven, the
- * orb high and bubbly), and after the last line the answers. Space, Enter or a click finishes a line or goes on. The answer goes back as {@link Payloads.TalkChoice}; closing the screen answers
- * "close". A line key may carry arguments after a {@code ;} (Koh's coordinates of the nearest library).
+ * portrait and name, the text letter by letter with a blip per letter in the speaker's own voice
+ * ({@link TalkClient#speaker}), and after the last line the answers. Space, Enter or a click finishes a line or goes on.
+ * The answer goes back as {@link TalkChoice}; closing the screen answers "close". A line key may carry arguments after a
+ * {@code ;}.
  */
 public class TalkScreen extends BendingScreen {
 	private static final float LETTERS_PER_SECOND = 34f;
@@ -41,7 +43,7 @@ public class TalkScreen extends BendingScreen {
 
 	public TalkScreen(List<String> args) {
 		super(Component.translatable("screen.avatarbending.talk.title"));
-		this.speaker = args.isEmpty() ? "wan_shi_tong" : args.get(0);
+		this.speaker = args.isEmpty() ? "" : args.get(0);
 		this.face = args.size() > 1 ? args.get(1) : "";
 		boolean opts = false;
 		for (int i = 2; i < args.size(); i++) {
@@ -91,7 +93,7 @@ public class TalkScreen extends BendingScreen {
 
 	private void choose(String option) {
 		answered = true;
-		ClientPlayNetworking.send(new Payloads.TalkChoice(speaker, option));
+		ClientPlayNetworking.send(new TalkChoice(speaker, option));
 		silentClose = true;
 		ClientSounds.ui("dialogue.close");
 		onClose();
@@ -122,12 +124,8 @@ public class TalkScreen extends BendingScreen {
 	}
 
 	private void blip() {
-		// the owl low and slow, Koh low and uneven, the trials' orb high and bubbly (decision 135)
-		float base = switch (speaker) {
-			case "koh" -> 0.55f + random.nextFloat() * 0.25f;
-			case "trial_orb" -> 1.05f + random.nextFloat() * 0.3f;
-			default -> 0.62f;
-		};
+		// each speaker's own voice, registered by its extension (decisions 135, 138)
+		float base = TalkClient.pitch(speaker, random);
 		ClientSounds.ui("dialogue.blip", base + (random.nextFloat() * 2f - 1f) * 0.05f);
 	}
 
@@ -172,7 +170,7 @@ public class TalkScreen extends BendingScreen {
 	public void onClose() {
 		if (!answered) {
 			answered = true;
-			ClientPlayNetworking.send(new Payloads.TalkChoice(speaker, "close"));
+			ClientPlayNetworking.send(new TalkChoice(speaker, "close"));
 			if (!silentClose) {
 				ClientSounds.ui("dialogue.close");
 				silentClose = true;

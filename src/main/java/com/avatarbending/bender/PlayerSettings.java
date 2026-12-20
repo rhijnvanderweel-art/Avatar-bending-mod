@@ -1,5 +1,9 @@
 package com.avatarbending.bender;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -18,11 +22,24 @@ public final class PlayerSettings {
 	/** Stat: the scheme was chosen once (the element screen asks only the first time). */
 	public static final String HOTBAR_CHOSEN = "hotbar_scheme_chosen";
 
+	/** Settings an extension adds (decision 138: the Koizilla's key), by key. */
+	private static final Map<String, BiConsumer<ServerPlayer, String>> EXTRA = new HashMap<>();
+
 	private PlayerSettings() {
+	}
+
+	/** Lets an extension handle a setting of its own (decision 138). */
+	public static void register(String key, BiConsumer<ServerPlayer, String> handler) {
+		EXTRA.put(key, handler);
 	}
 
 	public static void apply(ServerPlayer p, String key, String value) {
 		BenderData d = Benders.data(p);
+		BiConsumer<ServerPlayer, String> extra = EXTRA.get(key);
+		if (extra != null) {
+			extra.accept(p, value);
+			return;
+		}
 		switch (key) {
 			case "refuse_blue_fire" -> {
 				if (!d.blueFire()) return;
@@ -43,8 +60,6 @@ public final class PlayerSettings {
 				int bar = value.lastIndexOf('|');
 				if (bar > 0) com.avatarbending.ability.earth.SeismicSense.toggle(p, value.substring(0, bar), value.endsWith("|1"));
 			}
-			// the Koizilla key (decision 126)
-			case "koizilla" -> com.avatarbending.ability.koizilla.Koizilla.request(p);
 			default -> {
 			}
 		}

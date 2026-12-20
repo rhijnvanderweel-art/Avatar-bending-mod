@@ -19,7 +19,8 @@ public final class Payloads {
 	private Payloads() {
 	}
 
-	private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> newType(String name) {
+	/** A packet type in the mod's namespace (the extensions' own packets use it too, decision 138). */
+	public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> newType(String name) {
 		return new CustomPacketPayload.Type<>(AvatarBending.id(name));
 	}
 
@@ -50,57 +51,6 @@ public final class Payloads {
 	}
 
 	/** An option picked in the spirit dialogue: {@code trade}, {@code leave} or {@code close}. */
-	/**
-	 * Koh to one client (decision 128): {@code prompt} (a key to press: {@code id}, which key, the window in ticks),
-	 * {@code prompt_clear}, {@code scare} (his face is suddenly before theirs), {@code jumpscare} (which face, how long),
-	 * {@code talk} (he talks to them: 1, or stopped: 0) and {@code lair} (they are in his lair: 1, or left it: 0).
-	 */
-	public record KohCue(String kind, int id, int key, int ticks) implements CustomPacketPayload {
-		public static final Type<KohCue> TYPE = newType("koh_cue");
-		public static final StreamCodec<RegistryFriendlyByteBuf, KohCue> CODEC = StreamCodec.of(
-				(buf, p) -> {
-					buf.writeUtf(p.kind, 16);
-					buf.writeVarInt(p.id);
-					buf.writeVarInt(p.key);
-					buf.writeVarInt(p.ticks);
-				}, buf -> new KohCue(buf.readUtf(16), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
-
-		@Override
-		public Type<? extends CustomPacketPayload> type() {
-			return TYPE;
-		}
-	}
-
-	/** A client's answer to one of Koh's keys: pressed in time, or missed / the wrong key. */
-	public record KohAnswer(int id, boolean hit) implements CustomPacketPayload {
-		public static final Type<KohAnswer> TYPE = newType("koh_answer");
-		public static final StreamCodec<RegistryFriendlyByteBuf, KohAnswer> CODEC = StreamCodec.of(
-				(buf, p) -> {
-					buf.writeVarInt(p.id);
-					buf.writeBoolean(p.hit);
-				}, buf -> new KohAnswer(buf.readVarInt(), buf.readBoolean()));
-
-		@Override
-		public Type<? extends CustomPacketPayload> type() {
-			return TYPE;
-		}
-	}
-
-	/** An answer in a conversation with a spirit of the spirit wilds (decision 128): who it was said to, and what. */
-	public record TalkChoice(String speaker, String choice) implements CustomPacketPayload {
-		public static final Type<TalkChoice> TYPE = newType("talk_choice");
-		public static final StreamCodec<RegistryFriendlyByteBuf, TalkChoice> CODEC = StreamCodec.of(
-				(buf, p) -> {
-					buf.writeUtf(p.speaker, 32);
-					buf.writeUtf(p.choice, 32);
-				}, buf -> new TalkChoice(buf.readUtf(32), buf.readUtf(32)));
-
-		@Override
-		public Type<? extends CustomPacketPayload> type() {
-			return TYPE;
-		}
-	}
-
 	public record SpiritChoice(String choice) implements CustomPacketPayload {
 		public static final Type<SpiritChoice> TYPE = newType("spirit_choice");
 		public static final StreamCodec<RegistryFriendlyByteBuf, SpiritChoice> CODEC = StreamCodec.of(
@@ -536,36 +486,6 @@ public final class Payloads {
 			buf.writeBoolean(p.alive);
 		}, buf -> new Tsunami(buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(),
 				buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(1024), buf.readBoolean()));
-
-		@Override
-		public Type<? extends CustomPacketPayload> type() {
-			return TYPE;
-		}
-	}
-
-	/**
-	 * A Koizilla's domain (decision 126), sent to everyone near it when it rises, once a second while it stands and when
-	 * it falls: the ring of water round ({@code x}, {@code y}, {@code z}), {@code radius} out, {@code height} high and
-	 * {@code depth} deep below that point, sloping down outwards over {@code slope} (decision 127); {@code age} and
-	 * {@code life} in ticks; {@code closing} the ticks since the wall began to fall (-1 while it stands).
-	 */
-	public record KoiDomain(int id, double x, double y, double z, float radius, float height, float depth, float slope, int age, int life,
-			int closing) implements CustomPacketPayload {
-		public static final Type<KoiDomain> TYPE = newType("koi_domain");
-		public static final StreamCodec<RegistryFriendlyByteBuf, KoiDomain> CODEC = StreamCodec.of((buf, p) -> {
-			buf.writeVarInt(p.id);
-			buf.writeDouble(p.x);
-			buf.writeDouble(p.y);
-			buf.writeDouble(p.z);
-			buf.writeFloat(p.radius);
-			buf.writeFloat(p.height);
-			buf.writeFloat(p.depth);
-			buf.writeFloat(p.slope);
-			buf.writeVarInt(p.age);
-			buf.writeVarInt(p.life);
-			buf.writeInt(p.closing);
-		}, buf -> new KoiDomain(buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(),
-				buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readInt()));
 
 		@Override
 		public Type<? extends CustomPacketPayload> type() {

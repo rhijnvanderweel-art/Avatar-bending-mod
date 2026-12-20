@@ -50,8 +50,8 @@ public final class Benders {
 	public static void refreshPublic(ServerPlayer player) {
 		BenderData d = data(player);
 		RuntimeState r = runtime(player);
-		// a Koizilla glows like an avatar in the Avatar State (decision 126)
-		boolean avatarState = r.avatarStateUntil() > player.level().getGameTime() || com.avatarbending.ability.koizilla.Koizilla.inForm(player);
+		// a Koizilla glows like an avatar in the Avatar State (decisions 126, 138: anyone in an extension's form)
+		boolean avatarState = r.avatarStateUntil() > player.level().getGameTime() || com.avatarbending.extension.Extensions.inForm(player);
 		setPublic(player, publicState(player).withElement(d.element(), d.blueFire()).withFighting(r.fighting()).withAvatarState(avatarState));
 	}
 

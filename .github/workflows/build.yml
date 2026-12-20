@@ -34,6 +34,9 @@ jobs:
           add-job-summary: never
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      # decision 138: what each edition leaves out is generated data; it must match the sources it was made from
+      - name: editions up to date
+        run: python3 tools/gen_editions.py --check
       - name: build
         run: ./gradlew build --no-daemon > build.log 2>&1 || (grep -E -A3 "error:|What went wrong|Caused by" build.log | grep -v "^--$" | head -200; tail -40 build.log; exit 1)
       - name: capture build artifacts
@@ -49,41 +52,39 @@ jobs:
           echo "eula=true" > run/eula.txt
           # never pause the empty server (the gameplay test runs for minutes with no player), no watchdog
           printf "pause-when-empty-seconds=0\nmax-tick-time=-1\nonline-mode=false\n" > run/server.properties
-          AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
-          grep -E "SMOKE TEST|Smoke test|Gameplay test|Spirit World|ERROR|WARN|Exception|Caused by" server.log | head -300 || true
+          AVATARBENDING_SMOKE_TEST=1 AVATARBENDING_AUDIT_FILE="$PWD/audit-full.txt" timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1 || true
+          grep -E "SMOKE TEST|Smoke test|Gameplay test|Spirit World|Edition audit|extension|ERROR|WARN|Exception|Caused by" server.log | head -300 || true
           # a server crash: show the report's stack trace
           for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
           grep -q "SMOKE TEST PASSED" server.log
           if grep -E "/ERROR\]|ERROR " server.log | grep -qi "avatarbending"; then echo "mod errors in the server log"; exit 1; fi
-      # decision 132: the lite edition (no Koizilla, no spirit wilds) from the same code, with its own smoke test in a
-      # fresh world (the full test's world holds the spirit wilds)
-      - name: lite edition (build and server smoke test)
+          V=$(sed -n 's/^version=//p' gradle.properties)
+          python3 tools/ci/check_edition.py full "build/libs/avatarbending-$V.jar" audit-full.txt build/libs
+      # decision 138: the reduced editions from the same code, each without what it leaves out (not compiled, not packed,
+      # not registered): lite (no Koizilla, no spirit wilds), classic (no trials of the Avatar) and classic lite (none of
+      # the three). Each gets its own smoke test in a fresh world, over the config file the jar before it wrote (the
+      # settings it does not have must leave that file), and the edition check of its jar and of what it registered.
+      - name: lite and classic editions (build, server smoke test, edition check)
         run: |
-          # the full build's resources must not linger in the lite jar (a copy task does not always clear what it left)
-          rm -rf build/resources/main
-          ./gradlew build -Plite --no-daemon > build-lite.log 2>&1 || (grep -E -A3 "error:|What went wrong|Caused by" build-lite.log | grep -v "^--$" | head -100; tail -40 build-lite.log; exit 1)
-          rm -rf run/world run/crash-reports
-          AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer -Plite --no-daemon > server-lite.log 2>&1 || true
-          grep -E "SMOKE TEST|Smoke test|World test: the lite|ERROR|WARN|Exception|Caused by" server-lite.log | grep -v "Gameplay test" | head -200 || true
-          for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
-          grep -q "SMOKE TEST PASSED" server-lite.log
-          if grep -E "/ERROR\]|ERROR " server-lite.log | grep -qi "avatarbending"; then echo "mod errors in the lite server log"; exit 1; fi
-          ls -la build/libs
-      # decision 137: the classic editions (no trials of the Avatar: the Avatar is picked on the element selection screen),
-      # of the full and of the lite jar, from the same code, each with its own smoke test in a fresh world
-      - name: classic editions (build and server smoke tests)
-        run: |
-          for edition in "-Pclassic" "-Pclassic -Plite"; do
-            echo "== $edition"
-            rm -rf build/resources/main
-            ./gradlew build $edition --no-daemon > build-classic.log 2>&1 || (grep -E -A3 "error:|What went wrong|Caused by" build-classic.log | grep -v "^--$" | head -100; tail -40 build-classic.log; exit 1)
+          V=$(sed -n 's/^version=//p' gradle.properties)
+          for edition in lite classic classic-lite; do
+            case $edition in
+              lite) flags="-Plite" ;;
+              classic) flags="-Pclassic" ;;
+              classic-lite) flags="-Pclassic -Plite" ;;
+            esac
+            echo "== $edition ($flags)"
+            # the last build's classes and resources must not linger (a copy task does not clear what it left)
+            rm -rf build/classes build/resources
+            ./gradlew build $flags --no-daemon > build-$edition.log 2>&1 || (grep -E -A3 "error:|What went wrong|Caused by" build-$edition.log | grep -v "^--$" | head -100; tail -40 build-$edition.log; exit 1)
             rm -rf run/world run/crash-reports
-            AVATARBENDING_SMOKE_TEST=1 timeout 900 ./gradlew runServer $edition --no-daemon > server-classic.log 2>&1 || true
-            grep -E "SMOKE TEST|Smoke test|World test: the (lite|classic)|ERROR|WARN|Exception|Caused by" server-classic.log | grep -v "Gameplay test" | head -200 || true
+            AVATARBENDING_SMOKE_TEST=1 AVATARBENDING_AUDIT_FILE="$PWD/audit-$edition.txt" timeout 900 ./gradlew runServer $flags --no-daemon > server-$edition.log 2>&1 || true
+            grep -E "SMOKE TEST|Smoke test|Edition audit|Config:|extension|ERROR|WARN|Exception|Caused by" server-$edition.log | grep -v "Gameplay test" | head -200 || true
             for f in run/crash-reports/*.txt; do [ -f "$f" ] && sed -n '1,90p' "$f"; done
-            grep -q "SMOKE TEST PASSED" server-classic.log
-            grep -q "World test: the classic jar leaves out the trials" server-classic.log
-            if grep -E "/ERROR\]|ERROR " server-classic.log | grep -qi "avatarbending"; then echo "mod errors in the $edition server log"; exit 1; fi
+            grep -q "SMOKE TEST PASSED" server-$edition.log
+            if grep -E "/ERROR\]|ERROR " server-$edition.log | grep -qi "avatarbending"; then echo "mod errors in the $edition server log"; exit 1; fi
+            python3 tools/ci/check_edition.py $edition "build/libs/avatarbending-$edition-$V.jar" audit-$edition.txt build/libs \
+              --also run/config/avatarbending.json run/config/avatarbending.defaults.json
           done
           ls -la build/libs
       - name: draft release with the jars (commits with [release] in the message)

@@ -11,7 +11,6 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.advancement.Achievements;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.sound.BendingSounds;
 
@@ -34,7 +33,7 @@ import com.avatarbending.sound.BendingSounds;
  * while.</li>
  * </ol>
  * Creative players are not spared (round 21: the owner tests in creative). The keys go to the client as
- * {@link Payloads.KohCue} and come back as {@link Payloads.KohAnswer}; the server keeps the deadlines, so a late answer is
+ * {@link KohCue} and come back as {@link KohAnswer}; the server keeps the deadlines, so a late answer is
  * still a miss.
  */
 public final class KohEncounter {
@@ -134,7 +133,7 @@ public final class KohEncounter {
 		phase = Phase.APPROACH;
 		ticks = 0;
 		BendingSounds.play(best, "koh.notice", 1f);
-		Achievements.fire(best, Achievements.KOH_MET);
+		Achievements.fire(best, com.avatarbending.spirit.wilds.WildsAchievements.KOH_MET);
 	}
 
 	private void approach(ServerLevel level, ServerPlayer p) {
@@ -181,7 +180,7 @@ public final class KohEncounter {
 		wasSprinting = p.isSprinting();
 		lastSprintFast = -100;
 		java.util.Arrays.fill(turns, 0f);
-		ServerNet.send(p, new Payloads.KohCue("talk", 0, 1, 0));
+		ServerNet.send(p, new KohCue("talk", 0, 1, 0));
 	}
 
 	private void talk(ServerLevel level, ServerPlayer p) {
@@ -209,7 +208,7 @@ public final class KohEncounter {
 			if (lines >= c.i("talkLines")) {
 				// they showed him nothing all the while
 				KohTalk.sayTo(p, koh, "unmoved");
-				if (test) Achievements.fire(p, Achievements.KOH_UNMOVED);
+				if (test) Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.KOH_UNMOVED);
 				release(level);
 				return;
 			}
@@ -277,7 +276,7 @@ public final class KohEncounter {
 				if (scareTicks == c.i("dropWaitTicks") + 4) {
 					koh.faceTowards(p.getEyePosition(), 180f);
 					koh.setAnim(Koh.LOOM);
-					ServerNet.send(p, new Payloads.KohCue("scare", 0, 0, 24));
+					ServerNet.send(p, new KohCue("scare", 0, 0, 24));
 					BendingSounds.play(p, "koh.sting", 1f);
 				}
 				if (scareTicks > c.i("dropWaitTicks") + c.i("faceToFaceTicks")) endScare(c);
@@ -305,7 +304,7 @@ public final class KohEncounter {
 					koh.blinkTo(level, p.position().add(flat.scale(c.d("faceToFaceDistance"))), false);
 					koh.faceTowards(p.getEyePosition(), 180f);
 					koh.setAnim(Koh.LOOM);
-					ServerNet.send(p, new Payloads.KohCue("scare", 0, 0, 30));
+					ServerNet.send(p, new KohCue("scare", 0, 0, 30));
 					BendingSounds.play(p, "koh.sting", 1f);
 					scareTicks = Math.max(scareTicks, c.i("behindTicks") - c.i("faceToFaceTicks"));
 				}
@@ -330,7 +329,7 @@ public final class KohEncounter {
 				koh.blinkTo(level, p.position().add(flat.scale(c.d("faceToFaceDistance"))));
 				koh.faceTowards(p.getEyePosition(), 180f);
 				koh.setAnim(Koh.LOOM);
-				ServerNet.send(p, new Payloads.KohCue("scare", 0, 0, 30));
+				ServerNet.send(p, new KohCue("scare", 0, 0, 30));
 				BendingSounds.play(p, "koh.sting", 1f);
 			}
 			case RUSH -> {
@@ -354,7 +353,7 @@ public final class KohEncounter {
 				koh.crawler().place(s);
 				BendingSounds.play(p, "koh.creak", 0.9f);
 			}
-			case FLICKER -> ServerNet.send(p, new Payloads.KohCue("flicker", 0, c.i("flickers"), c.i("flickerEveryTicks")));
+			case FLICKER -> ServerNet.send(p, new KohCue("flicker", 0, c.i("flickers"), c.i("flickerEveryTicks")));
 			case BEHIND -> {
 				scareYaw = p.getYRot();
 				if (!koh.blinkTo(level, p.position().subtract(flat.scale(2.6)), false)) {
@@ -397,7 +396,7 @@ public final class KohEncounter {
 		promptId++;
 		int w = window(c);
 		promptDeadline = ticks + w;
-		ServerNet.send(p, new Payloads.KohCue("prompt", promptId, promptKey, w));
+		ServerNet.send(p, new KohCue("prompt", promptId, promptKey, w));
 		BendingSounds.play(p, "koh.prompt", 0.9f);
 		if (scare == BURST) burstLeft--;
 	}
@@ -455,7 +454,7 @@ public final class KohEncounter {
 		koh.faceTowards(p.getEyePosition(), 180f);
 		koh.setAnim(Koh.LUNGE);
 		// the id carries how it comes at them (decision 129): a lunge, a strobe, a slide from the side, a rise from below
-		ServerNet.send(p, new Payloads.KohCue("jumpscare", koh.getRandom().nextInt(4), koh.face(), cfg().i("jumpscareTicks")));
+		ServerNet.send(p, new KohCue("jumpscare", koh.getRandom().nextInt(4), koh.face(), cfg().i("jumpscareTicks")));
 		BendingSounds.play(koh, "koh.scream");
 		KohTalk.sayTo(p, koh, "caught_" + why);
 		FaceTheft.take(p);
@@ -468,8 +467,8 @@ public final class KohEncounter {
 		if (koh.anim() == Koh.LOOM) koh.setAnim(Koh.IDLE);
 		ServerPlayer p = target(level);
 		if (p != null) {
-			ServerNet.send(p, new Payloads.KohCue("talk", 0, 0, 0));
-			if (promptKey >= 0) ServerNet.send(p, new Payloads.KohCue("prompt_clear", promptId, 0, 0));
+			ServerNet.send(p, new KohCue("talk", 0, 0, 0));
+			if (promptKey >= 0) ServerNet.send(p, new KohCue("prompt_clear", promptId, 0, 0));
 			if (!FaceTheft.faceless(p)) leaveBe.put(p.getUUID(), level.getGameTime() + cfg().i("leaveBeTicks"));
 		}
 		phase = Phase.NONE;

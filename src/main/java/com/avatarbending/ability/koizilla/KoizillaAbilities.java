@@ -2,7 +2,6 @@ package com.avatarbending.ability.koizilla;
 
 import net.minecraft.server.MinecraftServer;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityImpl;
 import com.avatarbending.ability.AbilityRegistry;
 import com.avatarbending.combat.BendingDamage;
@@ -19,17 +18,17 @@ public final class KoizillaAbilities {
 	}
 
 	public static void register() {
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_FISTS, Koizilla::check, KoizillaFists::new));
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_WRATH, b -> {
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.FISTS, Koizilla::check, KoizillaFists::new));
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.WRATH, b -> {
 			String why = Koizilla.check(b);
 			if (why != null) return why;
 			return Domains.inside(b.level(), b.entity().position()) ? "koizilla_domain" : null;
 		}, KoizillaWrath::new));
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_DOMAIN, Koizilla::check, KoizillaDomain::new));
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_SPIKES, Koizilla::check, KoizillaIceSpikes::new));
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_WATER, Koizilla::checkAny, KoizillaWaterForm::new));
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_WHIRLPOOL, Koizilla::check, KoizillaWhirlpool::new));
-		AbilityRegistry.register(new AbilityImpl(Abilities.KOI_REGEN, Koizilla::checkAny, KoizillaRegeneration::new));
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.DOMAIN, Koizilla::check, KoizillaDomain::new));
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.SPIKES, Koizilla::check, KoizillaIceSpikes::new));
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.WATER, Koizilla::checkAny, KoizillaWaterForm::new));
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.WHIRLPOOL, Koizilla::check, KoizillaWhirlpool::new));
+		AbilityRegistry.register(new AbilityImpl(KoizillaMoves.REGEN, Koizilla::checkAny, KoizillaRegeneration::new));
 		DamageReducers.add((target, source, amount) -> Koizilla.inForm(target) ? amount * BendingConfig.get().f("koizilla.damageTaken") : amount);
 		BendingDamage.addKnockbackGuard(Koizilla::unstoppable);
 	}

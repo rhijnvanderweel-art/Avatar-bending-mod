@@ -9,7 +9,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.avatar.Cinematics;
@@ -17,7 +16,6 @@ import com.avatarbending.bender.Bender;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.KoizillaEntity;
 import com.avatarbending.entity.WhirlpoolEntity;
-import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
 
 /**
@@ -32,7 +30,7 @@ final class KoizillaWhirlpool extends ActiveAbility {
 	private boolean opened;
 
 	KoizillaWhirlpool(Bender bender) {
-		super(bender, Abilities.KOI_WHIRLPOOL);
+		super(bender, KoizillaMoves.WHIRLPOOL);
 	}
 
 	@Override
@@ -104,7 +102,7 @@ final class KoizillaWhirlpool extends ActiveAbility {
 
 	private void open(ConfigTree.Section c) {
 		ServerLevel level = level();
-		WhirlpoolEntity pool = ModEntities.WHIRLPOOL.create(level, EntitySpawnReason.TRIGGERED);
+		WhirlpoolEntity pool = KoizillaEntities.WHIRLPOOL.create(level, EntitySpawnReason.TRIGGERED);
 		if (pool == null) {
 			finish(EndReason.INTERRUPTED);
 			return;

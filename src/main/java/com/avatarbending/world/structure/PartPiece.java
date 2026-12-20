@@ -298,7 +298,7 @@ public class PartPiece extends TemplateStructurePiece {
 	}
 
 	/** The spirit wilds' ground and plants (decision 129; the tag is written by tools/gen_structures.py). */
-	private static final TagKey<Block> WILDS_GROUND = TagKey.create(Registries.BLOCK, AvatarBending.id("natural_ground"));
+	private static final TagKey<Block> NATURAL_GROUND = TagKey.create(Registries.BLOCK, AvatarBending.id("natural_ground"));
 
 	/**
 	 * Natural terrain the shaping may cut or copy: soil, stone, sand, terracotta, gravel, snow, plants, trees. Turf counts
@@ -306,7 +306,7 @@ public class PartPiece extends TemplateStructurePiece {
 	 * the structures in grassland and left turf standing where it cut the ground down).
 	 */
 	static boolean isNaturalGround(BlockState s) {
-		return s.is(WILDS_GROUND) || com.avatarbending.world.Soil.is(s) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
+		return s.is(NATURAL_GROUND) || com.avatarbending.world.Soil.is(s) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA)
 				|| s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW) || s.is(Blocks.POWDER_SNOW)
 				|| s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(Blocks.CALCITE) || s.is(Blocks.SMOOTH_BASALT)
 				|| s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || (s.canBeReplaced() && s.getFluidState().isEmpty() && !s.isAir());

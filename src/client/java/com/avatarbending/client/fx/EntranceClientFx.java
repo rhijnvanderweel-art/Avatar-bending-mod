@@ -9,9 +9,9 @@ import net.minecraft.core.particles.ParticleTypes;
 
 import com.avatarbending.bender.Element;
 import com.avatarbending.net.Payloads;
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.registry.ModParticles;
-import com.avatarbending.world.entrance.EntranceMotes;
+import com.avatarbending.stones.ElementMotes;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * The element entrances' seals (decision 130), for everyone around. Opening: a ring of the element's light runs out
@@ -56,7 +56,7 @@ public final class EntranceClientFx {
 	/** x, y, z: just over the seal's middle; dy: the glyph's height above it. */
 	private static void open(ClientLevel level, Payloads.Fx fx, float q) {
 		Element e = element(fx.color());
-		ParticleOptions mote = EntranceMotes.particle(e);
+		ParticleOptions mote = ElementMotes.particle(e);
 		int n = Math.max(12, (int) (48 * q));
 		// a ring of light running out over the seal and the curb
 		for (int k = 0; k < n; k++) {
@@ -76,7 +76,7 @@ public final class EntranceClientFx {
 					Math.cos(a) * 0.08, -0.01, Math.sin(a) * 0.08);
 		}
 		// the seal's stone breaking up and falling into the shaft
-		ParticleOptions chips = new BlockParticleOption(ParticleTypes.BLOCK, ModBlocks.seal(e).defaultBlockState());
+		ParticleOptions chips = new BlockParticleOption(ParticleTypes.BLOCK, WildsBlocks.seal(e).defaultBlockState());
 		for (int k = 0; k < n; k++) {
 			AirClientFx.spawn(level, chips, fx.x() + r1(1.4), fx.y() - 0.2, fx.z() + r1(1.4), r1(0.05), -0.2 - RANDOM.nextDouble() * 0.3, r1(0.05));
 		}
@@ -101,7 +101,7 @@ public final class EntranceClientFx {
 			AirClientFx.spawn(level, ModParticles.DUST, fx.x() + r1(1.4), fx.y() + 0.1, fx.z() + r1(1.4), r1(0.02), 0.01, r1(0.02));
 		}
 		for (int k = 0; k < 6; k++) {
-			AirClientFx.spawn(level, EntranceMotes.particle(e), fx.x() + r1(1.2), fx.y() + 0.15, fx.z() + r1(1.2), 0, 0.03, 0);
+			AirClientFx.spawn(level, ElementMotes.particle(e), fx.x() + r1(1.2), fx.y() + 0.15, fx.z() + r1(1.2), 0, 0.03, 0);
 		}
 	}
 }

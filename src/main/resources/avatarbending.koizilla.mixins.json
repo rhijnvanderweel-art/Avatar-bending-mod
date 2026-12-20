@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.avatarbending.mixin.koizilla",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"KoiEntityMixin",
+		"KoiPlayerMixin",
+		"LevelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

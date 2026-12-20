@@ -138,10 +138,11 @@ public final class Meditation {
 					switch (spot) {
 						case TEMPLE -> templeReward(p);
 						case OASIS -> {
-							// decision 128: only one who learned the secret from Koh finds the way to Tui and La
-							if (com.avatarbending.Edition.lite() || com.avatarbending.spirit.koh.KohTalk.knowsSecret(p)) Minigame.offer(p); // decision 132: no Koh in the lite jar
+							// decision 138: an extension may keep the way to Tui and La closed (decision 128: Koh's secret)
+							String refusal = com.avatarbending.extension.Extensions.oasisRefusal(p);
+							if (refusal == null) Minigame.offer(p);
 							else {
-								p.sendSystemMessage(Component.translatable("message.avatarbending.spirit.no_secret")
+								p.sendSystemMessage(Component.translatable(refusal)
 										.withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
 								BendingSounds.play(p, "spirit.minigame_fail");
 							}

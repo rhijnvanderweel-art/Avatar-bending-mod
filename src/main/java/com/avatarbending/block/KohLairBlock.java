@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.koh.KohLairBlockEntity;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * The heart of Koh's lair, in front of the dead tree (decision 128): an invisible marker whose block entity keeps
@@ -28,7 +28,7 @@ public class KohLairBlock extends SpiritMarkerBlock implements EntityBlock {
 	@Override
 	@SuppressWarnings("unchecked")
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (level.isClientSide() || type != ModBlocks.KOH_LAIR_ENTITY) return null;
+		if (level.isClientSide() || type != WildsBlocks.KOH_LAIR_ENTITY) return null;
 		return (l, p, s, be) -> ((KohLairBlockEntity) be).serverTick();
 	}
 }

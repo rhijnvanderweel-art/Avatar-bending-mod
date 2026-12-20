@@ -10,9 +10,8 @@ import com.avatarbending.effect.BurnOutEffect;
 import com.avatarbending.effect.WetEffect;
 
 /**
- * The mod's mob effects: {@code burn_out} (cannot bend, after running out of stamina), {@code wet} (soaked by water
- * bending), {@code peace_of_mind} (the Potion of Peaceful's calm, decision 128) and {@code spirit_passage} (the void
- * cannot hurt, decision 130).
+ * The mod's mob effects: {@code burn_out} (cannot bend, after running out of stamina) and {@code wet} (soaked by water
+ * bending). The spirit wilds' own effects are in their extension (decision 138).
  */
 public final class ModEffects {
 	public static final Holder<MobEffect> BURN_OUT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
@@ -20,13 +19,6 @@ public final class ModEffects {
 	/** Applied by Water Whip / Frost Barrage (Full Moon); makes Deep Freeze possible and drips water particles. */
 	public static final Holder<MobEffect> WET = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
 			AvatarBending.id("wet"), new WetEffect());
-	/** Decision 128: from the Potion of Peaceful; the Fog of Lost Souls eats at the mind more slowly. */
-	public static final Holder<MobEffect> PEACE_OF_MIND = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
-			AvatarBending.id("peace_of_mind"), new com.avatarbending.effect.PeaceOfMindEffect());
-
-	/** Decision 130: from the Potion of Spirit Passage; the overworld's void cannot hurt its drinker. */
-	public static final Holder<MobEffect> SPIRIT_PASSAGE = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
-			AvatarBending.id("spirit_passage"), new com.avatarbending.effect.SpiritPassageEffect());
 
 	private ModEffects() {
 	}

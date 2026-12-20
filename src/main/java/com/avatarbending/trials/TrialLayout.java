@@ -59,7 +59,6 @@ public final class TrialLayout {
 	public static void load(ResourceManager manager) {
 		ROOM_Z.clear();
 		ROOMS.clear();
-		if (com.avatarbending.Edition.classic()) return; // decision 137: the classic jars leave the trials out
 		Optional<Resource> res = manager.getResource(FILE);
 		if (res.isEmpty()) {
 			AvatarBending.LOGGER.error("The trials' layout {} is missing", FILE);

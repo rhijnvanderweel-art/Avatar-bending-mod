@@ -9,6 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.client.render.Vfx;
 import com.avatarbending.net.Payloads;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * The wild spirits' bursts (decision 128), drawn with the mod's soft sprites: the lantern wisp's flare of light, the
@@ -184,7 +185,7 @@ public final class SpiritClientFx {
 		FxPlayer.register("spirit.warden_roots", (level, fx, q) -> {
 			Vec3 c = at(fx);
 			float r = Math.max(1f, fx.scale());
-			var bark = new BlockParticleOption(ParticleTypes.BLOCK, com.avatarbending.registry.ModBlocks.KOH_ROOTS.defaultBlockState());
+			var bark = new BlockParticleOption(ParticleTypes.BLOCK, WildsBlocks.KOH_ROOTS.defaultBlockState());
 			for (int k = 0; k < Vfx.count(30); k++) {
 				level.addParticle(bark, c.x + rnd(r), c.y + 0.3, c.z + rnd(r), rnd(0.25), 0.3 + RANDOM.nextDouble() * 0.4, rnd(0.25));
 			}

@@ -52,7 +52,7 @@ import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.spirit.SpiritWilds;
-import com.avatarbending.spirit.Talk;
+import com.avatarbending.talk.Talk;
 
 /**
  * Wan Shi Tong's library in the spirit wilds (decision 128): the rules that keep its treasure in it, and its guardian's
@@ -175,7 +175,7 @@ public final class Library {
 	static void talk(ServerPlayer p, WanShiTong owl) {
 		TALKING.put(p.getUUID(), owl.getId());
 		owl.talk();
-		Achievements.fire(p, Achievements.WAN_SHI_TONG);
+		Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.WAN_SHI_TONG);
 		if (!owl.inRoom()) {
 			Talk.open(p, "wan_shi_tong", List.of("hall_1", "hall_2", "hall_3"), List.of("goodbye"));
 		} else if (Treasure.carries(p)) {
@@ -215,7 +215,7 @@ public final class Library {
 		p.resetFallDistance();
 		FallGuard.grant(p, BendingConfig.get().i("library.carryFallGuardTicks"));
 		BendingSounds.play(p, "owl.carry", 0.8f);
-		Achievements.fire(p, Achievements.CARRIED_OUT);
+		Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.CARRIED_OUT);
 	}
 
 	public static void forget(ServerPlayer p) {

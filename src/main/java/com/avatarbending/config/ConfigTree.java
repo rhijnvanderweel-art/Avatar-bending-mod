@@ -1,5 +1,6 @@
 package com.avatarbending.config;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -162,6 +163,27 @@ public final class ConfigTree {
 			}
 		}
 		return changed;
+	}
+
+	/**
+	 * Decision 138: removes from the user's tree every key that the defaults it was last brought up to date with had
+	 * ({@code before}) and the bundled ones ({@code now}) do not: the settings of something this jar does not hold
+	 * (another edition's jar wrote them) or that a later version took out. A key the user added themselves (in
+	 * neither) stays. Returns how many keys were removed.
+	 */
+	public static int dropRetired(JsonObject user, JsonObject before, JsonObject now) {
+		int dropped = 0;
+		for (String key : new ArrayList<>(user.keySet())) {
+			JsonElement mine = user.get(key), old = before.get(key), fresh = now.get(key);
+			if (old == null) continue;
+			if (fresh == null) {
+				user.remove(key);
+				dropped++;
+			} else if (mine.isJsonObject() && old.isJsonObject() && fresh.isJsonObject()) {
+				dropped += dropRetired(mine.getAsJsonObject(), old.getAsJsonObject(), fresh.getAsJsonObject());
+			}
+		}
+		return dropped;
 	}
 
 	/**

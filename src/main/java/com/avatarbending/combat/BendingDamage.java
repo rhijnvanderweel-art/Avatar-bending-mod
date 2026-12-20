@@ -121,7 +121,7 @@ public final class BendingDamage {
 	public static float againstBeam(AbilityDef ability, LivingEntity target) {
 		if (ability == null || !BEAMS.contains(ability.id()) || target instanceof net.minecraft.world.entity.player.Player) return 1f;
 		com.avatarbending.config.ConfigTree.Section c = com.avatarbending.config.BendingConfig.get().section("combat.beams");
-		if (target instanceof com.avatarbending.spirit.koh.Koh || (target instanceof com.avatarbending.npc.BenderNpc npc
+		if (target instanceof Boss || (target instanceof com.avatarbending.npc.BenderNpc npc
 				&& npc.variant().kind() == com.avatarbending.npc.NpcVariant.Kind.CHARACTER)) return c.f("vsBoss");
 		if (target instanceof com.avatarbending.npc.BenderNpc || target instanceof Benders.BenderProvider) return c.f("vsBender");
 		return 1f;
@@ -138,7 +138,7 @@ public final class BendingDamage {
 	 */
 	public static float againstCreature(LivingEntity target) {
 		if (target instanceof net.minecraft.world.entity.player.Player || target instanceof Benders.BenderProvider
-				|| target instanceof com.avatarbending.npc.BenderNpc || target instanceof com.avatarbending.spirit.koh.Koh) return 1f;
+				|| target instanceof com.avatarbending.npc.BenderNpc || target instanceof Boss) return 1f;
 		com.avatarbending.config.ConfigTree.Section c = com.avatarbending.config.BendingConfig.get().section("combat.mobs");
 		float m = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target.getType()).is(BIG_GAME)
 				? c.f("bigGameMultiplier") : c.f("damageMultiplier");

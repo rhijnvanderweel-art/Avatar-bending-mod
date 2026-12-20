@@ -62,7 +62,7 @@ public final class Sprites {
 	/** The ability's symbol; water abilities show their dark blue full-moon symbol while their full-moon versions are active. */
 	public static Identifier ability(AbilityDef def) {
 		if (def.element() == Element.WATER && !def.isSub() && def.activation() != AbilityDef.ActivationType.PASSIVE
-				&& !com.avatarbending.ability.Abilities.isKoizillaMove(def)) {
+				&& !com.avatarbending.ability.Abilities.isFormMove(def)) {
 			LocalPlayer p = Minecraft.getInstance().player;
 			if (p != null && Passives.moonlit(p)) return id(def.iconPath() + "_moon");
 		}

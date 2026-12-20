@@ -17,10 +17,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.config.BendingConfig;
-import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.registry.ModEntities;
+import com.avatarbending.spirit.wilds.WildsBlocks;
+import com.avatarbending.spirit.wilds.WildsEntities;
 
 /**
  * The heart of Koh's lair (decision 128), the invisible marker in front of the dead tree: it keeps Koh there (calls
@@ -34,7 +33,7 @@ public class KohLairBlockEntity extends BlockEntity {
 	private final Set<UUID> inside = new HashSet<>();
 
 	public KohLairBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlocks.KOH_LAIR_ENTITY, pos, state);
+		super(WildsBlocks.KOH_LAIR_ENTITY, pos, state);
 	}
 
 	public void serverTick() {
@@ -48,10 +47,10 @@ public class KohLairBlockEntity extends BlockEntity {
 			if (!p.isSpectator() && Math.abs(p.getY() - c.y) < 32 && p.position().distanceToSqr(c) < r * r) now.add(p.getUUID());
 		}
 		for (UUID id : now) {
-			if (!inside.contains(id) && level.getPlayerByUUID(id) instanceof ServerPlayer p) ServerNet.send(p, new Payloads.KohCue("lair", 0, 1, 0));
+			if (!inside.contains(id) && level.getPlayerByUUID(id) instanceof ServerPlayer p) ServerNet.send(p, new KohCue("lair", 0, 1, 0));
 		}
 		for (UUID id : inside) {
-			if (!now.contains(id) && level.getPlayerByUUID(id) instanceof ServerPlayer p) ServerNet.send(p, new Payloads.KohCue("lair", 0, 0, 0));
+			if (!now.contains(id) && level.getPlayerByUUID(id) instanceof ServerPlayer p) ServerNet.send(p, new KohCue("lair", 0, 0, 0));
 		}
 		inside.clear();
 		inside.addAll(now);
@@ -74,7 +73,7 @@ public class KohLairBlockEntity extends BlockEntity {
 			return;
 		}
 		if (++missing < BendingConfig.get().i("koh.waitChecks")) return;
-		Koh k = ModEntities.KOH.create(level, EntitySpawnReason.STRUCTURE);
+		Koh k = WildsEntities.KOH.create(level, EntitySpawnReason.STRUCTURE);
 		if (k == null) return;
 		k.snapTo(worldPosition.getX() + 0.5, worldPosition.getY(), worldPosition.getZ() + 0.5, level.getRandom().nextFloat() * 360f, 0f);
 		k.setHome(worldPosition);

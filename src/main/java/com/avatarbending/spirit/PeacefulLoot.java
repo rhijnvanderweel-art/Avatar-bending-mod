@@ -14,7 +14,7 @@ import net.minecraft.world.level.storage.loot.functions.SetPotionFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 
 import com.avatarbending.config.BendingConfig;
-import com.avatarbending.registry.ModPotions;
+import com.avatarbending.spirit.wilds.WildsPotions;
 
 /**
  * The Potion of Peaceful in the game's own shipwrecks (decision 128): their supply and treasure chests sometimes hold
@@ -30,13 +30,12 @@ public final class PeacefulLoot {
 	}
 
 	public static void register() {
-		if (com.avatarbending.Edition.lite()) return; // decision 132: no Potion of Peaceful in the lite jar
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (!source.isBuiltin() || !SHIPWRECKS.contains(key)) return;
 			float chance = BendingConfig.get().f("fogOfLostSouls.shipwreckPotionChance");
 			// one roll (a pool's default), and only now and then
 			builder.withPool(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(chance))
-					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(ModPotions.PEACEFUL))));
+					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(WildsPotions.PEACEFUL))));
 		});
 	}
 }

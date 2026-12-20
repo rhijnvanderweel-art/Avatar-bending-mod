@@ -122,7 +122,7 @@ public abstract class BendingEffectEntity extends Entity {
 	protected boolean canAffect(LivingEntity e) {
 		if (!e.isAlive() || isOwner(e) || e.isSpectator()) return false;
 		Entity owner = ownerEntity();
-		if (e instanceof KoiBody part && part.belongsTo(owner)) return false; // the pieces of the owner's own Koizilla body
+		if (e instanceof OwnedPart part && part.belongsTo(owner)) return false; // the pieces of the owner's own Koizilla body
 		return owner == null || !BendingDamage.sameRide(owner, e);
 	}
 

@@ -5,7 +5,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.bender.Bender;
@@ -24,7 +23,7 @@ final class KoizillaIceSpikes extends ActiveAbility {
 	private Vec3 aim = Vec3.ZERO;
 
 	KoizillaIceSpikes(Bender bender) {
-		super(bender, Abilities.KOI_SPIKES);
+		super(bender, KoizillaMoves.SPIKES);
 	}
 
 	@Override

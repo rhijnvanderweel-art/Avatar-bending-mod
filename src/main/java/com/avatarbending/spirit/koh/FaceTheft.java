@@ -43,7 +43,7 @@ public final class FaceTheft {
 		Benders.setPublic(p, Benders.publicState(p).withVisual(VISUAL, 1));
 		p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0, false, false, true));
 		p.sendSystemMessage(Component.translatable("message.avatarbending.koh.face_taken").withStyle(ChatFormatting.DARK_RED));
-		Achievements.fire(p, Achievements.KOH_FACE_TAKEN);
+		Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.KOH_FACE_TAKEN);
 	}
 
 	/** Gives {@code p} their face back (the time ran out, or they beat Koh). */

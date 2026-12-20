@@ -27,10 +27,10 @@ import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
-import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.world.BlockJobs;
 import com.avatarbending.world.Craters;
+import com.avatarbending.ability.koizilla.KoizillaEntities;
 
 /**
  * The piece of ground the Koizilla threw (decision 126): a {@link BlockLump} of the real blocks it tore out, flying
@@ -56,7 +56,7 @@ public class KoiChunk extends BendingEffectEntity {
 
 	/** Throws {@code lump} from {@code from} with {@code velocity} (blocks a tick). */
 	public static KoiChunk spawn(ServerLevel level, Bender owner, AbilityDef ability, boolean harmless, String lump, Vec3 from, Vec3 velocity) {
-		KoiChunk chunk = ModEntities.KOI_CHUNK.create(level, EntitySpawnReason.TRIGGERED);
+		KoiChunk chunk = KoizillaEntities.KOI_CHUNK.create(level, EntitySpawnReason.TRIGGERED);
 		if (chunk == null) return null;
 		chunk.init(owner, ability, harmless);
 		chunk.entityData.set(LUMP, lump);

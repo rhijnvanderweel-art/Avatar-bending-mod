@@ -9,6 +9,7 @@ import com.avatarbending.client.ClientState;
 import com.avatarbending.client.gui.Sprites;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.config.BendingConfig;
+import com.avatarbending.client.extension.ClientExtensions;
 
 /**
  * Stamina bar above the ability slots, only in fighting mode. It takes the place of the experience bar (vanilla XP is
@@ -25,11 +26,8 @@ public final class StaminaHud {
 
 	public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
 		if (!FightingHud.active()) return;
-		// the Koizilla's own spirit takes the bar's place (decision 128)
-		if (com.avatarbending.client.koizilla.KoizillaClient.inForm()) {
-			FightingHud.spiritBar(g);
-			return;
-		}
+		// another form's own bar takes the stamina bar's place (decisions 128, 138)
+		if (ClientExtensions.staminaBar(g)) return;
 		BenderData data = ClientState.data();
 		float max = ClientState.maxStamina;
 		if (data == null || max <= 0 || ClientState.stamina < 0) return;

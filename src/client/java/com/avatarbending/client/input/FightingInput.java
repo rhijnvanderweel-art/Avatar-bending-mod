@@ -30,6 +30,7 @@ import com.avatarbending.client.screen.ScreenOpener;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Payloads;
+import com.avatarbending.client.extension.ClientExtensions;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -104,11 +105,11 @@ public final class FightingInput {
 		}
 
 		// keys scheme: the mouse only bends with an empty hand, so items in hand work as usual
-		// (a Koizilla has no use for items: its mouse always bends, decision 126)
-		boolean koi = com.avatarbending.client.koizilla.KoizillaClient.form() != 0;
-		boolean mouseBends = !keysScheme || koi || player.getMainHandItem().isEmpty();
+		// (another form has no use for items: its mouse always bends, decision 126)
+		boolean form = ClientExtensions.form() != 0;
+		boolean mouseBends = !keysScheme || form || player.getMainHandItem().isEmpty();
 		// scroll scheme (decision 121): bending comes first, whatever is in either hand (food, a shield, a bow...)
-		boolean use = mouseBends && mc.options.keyUse.isDown() && (!keysScheme || koi || !hasOwnUse(player.getMainHandItem()));
+		boolean use = mouseBends && mc.options.keyUse.isDown() && (!keysScheme || form || !hasOwnUse(player.getMainHandItem()));
 		if (use != useDown) {
 			useDown = use;
 			useDownSince = use ? mc.level.getGameTime() : -1;
@@ -225,7 +226,7 @@ public final class FightingInput {
 	 */
 	public static boolean blocksUse(Minecraft mc) {
 		if (!ClientState.fighting || mc.player == null || mc.gui.screen() != null) return false;
-		if (!keysScheme() || com.avatarbending.client.koizilla.KoizillaClient.form() != 0) return true;
+		if (!keysScheme() || ClientExtensions.form() != 0) return true;
 		if (!mc.player.getMainHandItem().isEmpty()) return false;
 		return !hasOwnUse(mc.player.getMainHandItem());
 	}
@@ -233,7 +234,7 @@ public final class FightingInput {
 	/** True while vanilla attacking/mining should be suppressed (a running ability uses the left button). */
 	public static boolean blocksAttack(Minecraft mc) {
 		if (!ClientState.fighting || mc.player == null) return false;
-		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0) return true; // the giant's fists, never the player's own hand
+		if (ClientExtensions.form() != 0) return true; // the form's own blows, never the player's own hand
 		if (keysScheme() && !mc.player.getMainHandItem().isEmpty()) return false;
 		for (String id : CAPTURES_LEFT_CLICK) {
 			if (ClientState.publicState().visual(id) != 0) return true;
@@ -253,22 +254,18 @@ public final class FightingInput {
 	 */
 	public static boolean onScroll(int direction) {
 		if (!ClientState.fighting || isDown("key.keyboard.left.alt") || isDown("key.keyboard.right.alt")) return false;
-		// a running Vortex Beam takes the wheel in either scheme (decision 121): the wheel moves its catch along the beam
-		if (ClientState.publicState().visual("air.vortex_beam") != 0) {
+		// a running Vortex Beam takes the wheel in either scheme (decision 121): the wheel moves its catch along the beam;
+		// so may a running move of another form (decisions 128, 138)
+		if (ClientState.publicState().visual("air.vortex_beam") != 0 || ClientExtensions.wheelTaken()) {
 			Minecraft mc = Minecraft.getInstance();
 			// vanilla's wheel steps one slot to the right for "down"; away from you is the wheel rolled up
 			send(direction < 0 ? InputAction.SCROLL_UP : InputAction.SCROLL_DOWN, mc.player != null && mc.player.isShiftKeyDown());
 			return true;
 		}
-		// the Koizilla's water form (decision 128): the wheel makes the water bigger (away from you) or smaller
-		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0 && ClientState.publicState().visual(com.avatarbending.ability.koizilla.Koizilla.WATER) == 1) {
-			Minecraft mc = Minecraft.getInstance();
-			send(direction < 0 ? InputAction.SCROLL_UP : InputAction.SCROLL_DOWN, mc.player != null && mc.player.isShiftKeyDown());
-			return true;
-		}
-		// a Koizilla cannot change the item in its hand (decision 126): the wheel only walks its moves (scroll scheme)
-		if (com.avatarbending.client.koizilla.KoizillaClient.form() != 0) {
-			if (!keysScheme()) selectSlot(Math.floorMod((ClientState.subActive ? 0 : ClientState.slot) + direction, com.avatarbending.ability.Abilities.koizillaMoves().size()));
+		// another form cannot change the item in its hand (decision 126): the wheel only walks its moves (scroll scheme)
+		if (ClientExtensions.form() != 0) {
+			int moves = ClientExtensions.formMoves().size();
+			if (!keysScheme() && moves > 0) selectSlot(Math.floorMod((ClientState.subActive ? 0 : ClientState.slot) + direction, moves));
 			return true;
 		}
 		if (keysScheme()) return false;

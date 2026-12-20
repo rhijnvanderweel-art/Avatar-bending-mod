@@ -150,7 +150,7 @@ public final class Possession {
 	/** Can a player possess this creature: another player (not a spectator) or one of {@code possessTypes}? */
 	public static boolean canPossess(LivingEntity e) {
 		if (involved(e) || com.avatarbending.combat.CutsceneGuard.isProtected(e)) return false;
-		if (com.avatarbending.ability.koizilla.Koizilla.unstoppable(e)) return false; // a Koizilla is no one's puppet (decision 126)
+		if (com.avatarbending.extension.Extensions.unstoppable(e)) return false; // a Koizilla is no one's puppet (decisions 126, 138)
 		if (e instanceof ServerPlayer p) return !p.isSpectator();
 		String id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
 		for (String allowed : BendingConfig.get().strings(SECTION + ".possessTypes")) {

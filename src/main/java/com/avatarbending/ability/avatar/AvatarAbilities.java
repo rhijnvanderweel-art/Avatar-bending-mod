@@ -16,9 +16,8 @@ public final class AvatarAbilities {
 	public static void register() {
 		AbilityRegistry.register(AbilityImpl.of(Abilities.SKY_MAELSTROM, SkyMaelstrom::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.GALE_CANNON, GaleCannon::new));
-		// no tsunami rises inside a Koizilla's domain (decision 126)
-		AbilityRegistry.register(new AbilityImpl(Abilities.OCEANS_WRATH,
-				b -> com.avatarbending.ability.koizilla.Domains.inside(b.level(), b.entity().position()) ? "koizilla_domain" : null, OceansWrath::new));
+		// decision 138: an extension may still refuse it (no tsunami rises inside a Koizilla's domain, decision 126)
+		AbilityRegistry.register(AbilityImpl.of(Abilities.OCEANS_WRATH, OceansWrath::new));
 		AbilityRegistry.register(new AbilityImpl(Abilities.BLOOD_FRENZY, b -> BloodFrenzy.victim(b) == null ? "no_target" : null,
 				BloodFrenzy::new));
 		AbilityRegistry.register(AbilityImpl.of(Abilities.MOON_CALL, MoonCall::new));

@@ -28,11 +28,10 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.entity.TrialRing;
 import com.avatarbending.net.Fx;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.world.Scheduler;
 import com.avatarbending.world.TempBlocks;
+import com.avatarbending.stones.ElementStones;
 
 /**
  * The trial of air (decision 135): a course of rings high in the sky of the overworld, at a random spot where no chunk
@@ -162,14 +161,14 @@ final class AirTrial implements TrialSession {
 	/** A search stops: its ticket goes (a pending load of its chunks then finds it over). */
 	private static void end(Search search) {
 		search.over = true;
-		if (search.ticketAt != null) search.world.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, search.ticketAt, search.ticketRadius);
+		if (search.ticketAt != null) search.world.getChunkSource().removeTicketWithRadius(TrialsRegistry.TRIAL_TICKET, search.ticketAt, search.ticketRadius);
 	}
 
 	/** Keeps the course's ticket from running out while its far chunks are made, and the player told it still looks. */
 	private static void renew(MinecraftServer server, UUID id, Search search) {
 		Scheduler.later(40, () -> {
 			if (!current(id, search)) return;
-			search.world.getChunkSource().addTicketWithRadius(ModEntities.TRIAL_TICKET, search.ticketAt, search.ticketRadius);
+			search.world.getChunkSource().addTicketWithRadius(TrialsRegistry.TRIAL_TICKET, search.ticketAt, search.ticketRadius);
 			ServerPlayer p = server.getPlayerList().getPlayer(id);
 			if (p != null) p.sendOverlayMessage(Component.translatable("message.avatarbending.trials.air.searching"));
 			renew(server, id, search);
@@ -210,7 +209,7 @@ final class AirTrial implements TrialSession {
 		AvatarBending.LOGGER.info("Air trial: free sky at {} {} after {} tries ({} ms), ground up to y {}; loading its chunks", x, z, tries,
 				Util.getMillis() - search.began, top);
 		renew(server, id, search);
-		world.getChunkSource().addTicketAndLoadWithRadius(ModEntities.TRIAL_TICKET, ticketAt, ticketRadius)
+		world.getChunkSource().addTicketAndLoadWithRadius(TrialsRegistry.TRIAL_TICKET, ticketAt, ticketRadius)
 				.whenComplete((done, error) -> server.execute(() -> {
 					ServerPlayer now = server.getPlayerList().getPlayer(id);
 					if (error != null) AvatarBending.LOGGER.warn("Air trial: loading the course's chunks failed", error);
@@ -258,7 +257,7 @@ final class AirTrial implements TrialSession {
 		for (int w = -1; w <= 1; w++) {
 			for (int d = -1; d <= 0; d++) {
 				BlockPos q = platform.relative(side, w).relative(facing, d);
-				if (TempBlocks.place(level, q, ModBlocks.PASSAGE_STONE.defaultBlockState())) blocks.add(q);
+				if (TempBlocks.place(level, q, ElementStones.PASSAGE_STONE.defaultBlockState())) blocks.add(q);
 			}
 		}
 		// the rings: round the loop from the platform and back to it, dipping down and climbing again
@@ -280,7 +279,7 @@ final class AirTrial implements TrialSession {
 		for (int i = 1; i <= n; i++) {
 			Vec3 at = spots.get(i);
 			Vec3 normal = spots.get(i + 1).subtract(spots.get(i - 1)).normalize();
-			TrialRing ring = new TrialRing(ModEntities.TRIAL_RING, level);
+			TrialRing ring = new TrialRing(TrialsRegistry.TRIAL_RING, level);
 			float yaw = (float) (Mth.atan2(-normal.x, normal.z) * Mth.RAD_TO_DEG);
 			float pitch = (float) (Math.asin(-normal.y) * Mth.RAD_TO_DEG);
 			ring.setup(ringRadius, yaw, pitch);
@@ -332,7 +331,7 @@ final class AirTrial implements TrialSession {
 		}
 		if (++ticketAge >= 40) {
 			ticketAge = 0;
-			level.getChunkSource().addTicketWithRadius(ModEntities.TRIAL_TICKET, ticketAt, ticketRadius);
+			level.getChunkSource().addTicketWithRadius(TrialsRegistry.TRIAL_TICKET, ticketAt, ticketRadius);
 		}
 		Vec3 feet = p.position();
 		Vec3 now = feet.add(0, p.getBbHeight() * 0.5, 0);
@@ -412,6 +411,6 @@ final class AirTrial implements TrialSession {
 		}
 		for (BlockPos b : blocks) TempBlocks.remove(level, b, false);
 		blocks.clear();
-		level.getChunkSource().removeTicketWithRadius(ModEntities.TRIAL_TICKET, ticketAt, ticketRadius);
+		level.getChunkSource().removeTicketWithRadius(TrialsRegistry.TRIAL_TICKET, ticketAt, ticketRadius);
 	}
 }

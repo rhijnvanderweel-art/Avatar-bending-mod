@@ -14,8 +14,6 @@ import com.avatarbending.AvatarBending;
 import com.avatarbending.entity.AirProjectile;
 import com.avatarbending.entity.CometEntity;
 import com.avatarbending.entity.EarthenMoonEntity;
-import com.avatarbending.entity.KoiWaterEntity;
-import com.avatarbending.entity.WhirlpoolEntity;
 import com.avatarbending.entity.MaelstromEntity;
 import com.avatarbending.entity.PhoenixEntity;
 import com.avatarbending.entity.TitanWallEntity;
@@ -26,9 +24,6 @@ import com.avatarbending.entity.EarthBoulder;
 import com.avatarbending.entity.EarthWaveMount;
 import com.avatarbending.entity.FireProjectile;
 import com.avatarbending.entity.IceSpike;
-import com.avatarbending.entity.KoiBody;
-import com.avatarbending.entity.KoiChunk;
-import com.avatarbending.entity.KoizillaEntity;
 import com.avatarbending.entity.SpiritFish;
 import com.avatarbending.entity.TwisterEntity;
 import com.avatarbending.entity.WaterBlob;
@@ -110,92 +105,10 @@ public final class ModEntities {
 			EntityType.Builder.<EarthenMoonEntity>of(EarthenMoonEntity::new, MobCategory.MISC).sized(4.0f, 4.0f).clientTrackingRange(24)
 					.updateInterval(1).noSave().fireImmune());
 
-	// the Koizilla (decision 126): its body is ridden (so it is not noSave, like the spout), seen from as far as chunks load
-	public static final EntityType<KoizillaEntity> KOIZILLA = register("koizilla",
-			EntityType.Builder.<KoizillaEntity>of(KoizillaEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(32)
-					.updateInterval(1).fireImmune());
-	/** A piece of the Koizilla's body that can be hit. */
-	public static final EntityType<KoiBody> KOI_BODY = register("koi_body",
-			FabricEntityType.Builder.<KoiBody>createMob(KoiBody::new, MobCategory.MISC, b -> b.defaultAttributes(KoiBody::createAttributes))
-					.sized(1.0f, 1.0f).clientTrackingRange(32).updateInterval(2).noSave().fireImmune());
-	/** A lost soul of the Fog of Lost Souls (decision 128): wanders, head down, never saved. */
-	public static final EntityType<com.avatarbending.npc.LostSoul> LOST_SOUL = register("lost_soul",
-			FabricEntityType.Builder.<com.avatarbending.npc.LostSoul>createMob(com.avatarbending.npc.LostSoul::new, MobCategory.CREATURE,
-					b -> b.defaultAttributes(com.avatarbending.npc.LostSoul::createAttributes)).sized(0.6f, 1.8f).clientTrackingRange(10).noSave());
-	// the spirits of the spirit wilds (decision 128): one class, five kinds, each its own model and attack
-	public static final EntityType<com.avatarbending.npc.Spirit> LANTERN_WISP = spirit("lantern_wisp", com.avatarbending.npc.Spirit.Kind.WISP, 0.8f, 1.8f);
-	public static final EntityType<com.avatarbending.npc.Spirit> HOLLOW_STAG = spirit("hollow_stag", com.avatarbending.npc.Spirit.Kind.STAG, 1.2f, 2.2f);
-	public static final EntityType<com.avatarbending.npc.Spirit> INK_SERPENT = spirit("ink_serpent", com.avatarbending.npc.Spirit.Kind.SERPENT, 1.0f, 1.2f);
-	public static final EntityType<com.avatarbending.npc.Spirit> MASK_WATCHER = spirit("mask_watcher", com.avatarbending.npc.Spirit.Kind.WATCHER, 0.8f, 2.4f);
-	public static final EntityType<com.avatarbending.npc.Spirit> STONE_CRAB = spirit("stone_crab", com.avatarbending.npc.Spirit.Kind.CRAB, 1.6f, 1.1f);
-	// decision 129: the spirits of the Lantern Marsh, the Elder Grove and the Petal Drifts
-	public static final EntityType<com.avatarbending.npc.Spirit> BOG_LURKER = spirit("bog_lurker", com.avatarbending.npc.Spirit.Kind.LURKER, 0.9f, 2.4f);
-	public static final EntityType<com.avatarbending.npc.Spirit> ROOT_WARDEN = spirit("root_warden", com.avatarbending.npc.Spirit.Kind.WARDEN, 1.4f, 3.2f);
-	public static final EntityType<com.avatarbending.npc.Spirit> PETAL_SWARM = spirit("petal_swarm", com.avatarbending.npc.Spirit.Kind.SWARM, 1.2f, 1.2f);
-
-	private static EntityType<com.avatarbending.npc.Spirit> spirit(String id, com.avatarbending.npc.Spirit.Kind kind, float width, float height) {
-		return register(id, FabricEntityType.Builder.<com.avatarbending.npc.Spirit>createMob(
-				(type, level) -> new com.avatarbending.npc.Spirit(type, level, kind), MobCategory.MONSTER,
-				b -> b.defaultAttributes(() -> com.avatarbending.npc.Spirit.attributes(kind))).sized(width, height).clientTrackingRange(10).noSave());
-	}
-
-	/** The spirit of each kind. */
-	public static EntityType<com.avatarbending.npc.Spirit> spiritType(com.avatarbending.npc.Spirit.Kind kind) {
-		return switch (kind) {
-			case WISP -> LANTERN_WISP;
-			case STAG -> HOLLOW_STAG;
-			case SERPENT -> INK_SERPENT;
-			case WATCHER -> MASK_WATCHER;
-			case CRAB -> STONE_CRAB;
-			case LURKER -> BOG_LURKER;
-			case WARDEN -> ROOT_WARDEN;
-			case SWARM -> PETAL_SWARM;
-		};
-	}
-
-	/** Wan Shi Tong, the guardian of the library (decision 128): saved with the world, five blocks tall. */
-	public static final EntityType<com.avatarbending.spirit.library.WanShiTong> WAN_SHI_TONG = register("wan_shi_tong",
-			FabricEntityType.Builder.<com.avatarbending.spirit.library.WanShiTong>createMob(com.avatarbending.spirit.library.WanShiTong::new,
-					MobCategory.MISC, b -> b.defaultAttributes(com.avatarbending.spirit.library.WanShiTong::createAttributes))
-					.sized(2.4f, 5.2f).clientTrackingRange(10).fireImmune());
-	/** Koh, the Face Stealer (decision 128): saved with the world; his hit box is his head and front, his body trails. */
-	public static final EntityType<com.avatarbending.spirit.koh.Koh> KOH = register("koh",
-			FabricEntityType.Builder.<com.avatarbending.spirit.koh.Koh>createMob(com.avatarbending.spirit.koh.Koh::new, MobCategory.MONSTER,
-					b -> b.defaultAttributes(com.avatarbending.spirit.koh.Koh::createAttributes)).sized(3.2f, 2.6f).clientTrackingRange(12).fireImmune());
-	/** The Koizilla's water form (decision 128): follows its player, who moves themselves. */
-	public static final EntityType<KoiWaterEntity> KOI_WATER = register("koi_water",
-			EntityType.Builder.<KoiWaterEntity>of(KoiWaterEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(16)
-					.updateInterval(1).noSave().fireImmune());
-	/** The Koizilla's whirlpool (decision 128). */
-	public static final EntityType<WhirlpoolEntity> WHIRLPOOL = register("whirlpool",
-			EntityType.Builder.<WhirlpoolEntity>of(WhirlpoolEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(24)
-					.updateInterval(2).noSave().fireImmune());
-	/** The piece of ground a Koizilla threw. */
 	/** Decision 131: a mass of ground or a whole tree held up by Earth Lift (real blocks, set down again where it lands). */
 	public static final EntityType<com.avatarbending.entity.LiftedEarth> LIFTED_EARTH = register("lifted_earth",
 			EntityType.Builder.<com.avatarbending.entity.LiftedEarth>of(com.avatarbending.entity.LiftedEarth::new, MobCategory.MISC).sized(1.0f, 1.0f)
 					.clientTrackingRange(32).updateInterval(1).noSave().fireImmune());
-
-	/** Decision 135: the white orb of the Avatar trials (made again whenever its player comes into a room; never saved). */
-	public static final EntityType<com.avatarbending.entity.TrialOrb> TRIAL_ORB = register("trial_orb",
-			EntityType.Builder.<com.avatarbending.entity.TrialOrb>of(com.avatarbending.entity.TrialOrb::new, MobCategory.MISC).sized(0.8f, 0.8f)
-					.clientTrackingRange(10).updateInterval(5).noSave().fireImmune());
-	/** Decision 135: a ring of the air trial's course, seen from across the whole course. */
-	public static final EntityType<com.avatarbending.entity.TrialRing> TRIAL_RING = register("trial_ring",
-			EntityType.Builder.<com.avatarbending.entity.TrialRing>of(com.avatarbending.entity.TrialRing::new, MobCategory.MISC).sized(1.0f, 1.0f)
-					.clientTrackingRange(16).updateInterval(20).noSave().fireImmune());
-	/**
-	 * Decision 135: keeps the air trial's course loaded and ticking while its player flies it (renewed every couple of
-	 * seconds; it runs out 100 ticks after the trial stops renewing it).
-	 */
-	public static final net.minecraft.server.level.TicketType TRIAL_TICKET = Registry.register(BuiltInRegistries.TICKET_TYPE,
-			AvatarBending.id("trial"),
-			new net.minecraft.server.level.TicketType(100L, net.minecraft.server.level.TicketType.FLAG_LOADING
-					| net.minecraft.server.level.TicketType.FLAG_SIMULATION));
-
-	public static final EntityType<KoiChunk> KOI_CHUNK = register("koi_chunk",
-			EntityType.Builder.<KoiChunk>of(KoiChunk::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(32)
-					.updateInterval(1).noSave().fireImmune());
 
 	/** Tui and La: saved with the structure they live in (the oasis, the Spirit World island). */
 	public static final EntityType<SpiritFish> SPIRIT_FISH = register("spirit_fish",
@@ -210,7 +123,8 @@ public final class ModEntities {
 			FabricEntityType.Builder.<AvatarSpirit>createMob(AvatarSpirit::new, MobCategory.MISC, b -> b.defaultAttributes(AvatarSpirit::createAttributes))
 					.sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).noSave().fireImmune());
 
-	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+	/** Registers an entity type of the mod (the extensions' types too, decision 138). */
+	public static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AvatarBending.id(name));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
 	}

@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.avatarbending.registry.ModBlocks;
 import com.avatarbending.spirit.library.LibraryChestBlockEntity;
+import com.avatarbending.spirit.wilds.WildsBlocks;
 
 /**
  * One of the four treasure chests hidden in Wan Shi Tong's library (decision 128), as the structure leaves it: the
@@ -40,7 +40,7 @@ public class LibraryChestBlock extends Block implements EntityBlock {
 	@Override
 	@SuppressWarnings("unchecked")
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (level.isClientSide() || type != ModBlocks.LIBRARY_CHEST_ENTITY) return null;
+		if (level.isClientSide() || type != WildsBlocks.LIBRARY_CHEST_ENTITY) return null;
 		return (l, p, s, be) -> ((LibraryChestBlockEntity) be).serverTick();
 	}
 }

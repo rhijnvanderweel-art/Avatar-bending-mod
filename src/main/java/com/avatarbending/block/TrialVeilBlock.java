@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.avatarbending.bender.Element;
-import com.avatarbending.world.entrance.EntranceMotes;
+import com.avatarbending.stones.ElementMotes;
 
 /**
  * The shimmering veil filling a gate of the Avatar trials (decision 135): one in each wall of the trials hall, of its
@@ -97,6 +97,6 @@ public class TrialVeilBlock extends Block {
 		if (gate == Gate.SEALED || random.nextFloat() >= (gate == Gate.OPEN ? 0.18f : 0.04f)) return;
 		Direction face = Direction.Plane.HORIZONTAL.getRandomDirection(random);
 		if (!level.getBlockState(pos.relative(face)).isAir()) return;
-		EntranceMotes.drift(level, state.getValue(KIND).element(), pos, face, random);
+		ElementMotes.drift(level, state.getValue(KIND).element(), pos, face, random);
 	}
 }

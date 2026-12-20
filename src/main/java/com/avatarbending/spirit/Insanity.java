@@ -34,11 +34,11 @@ import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.registry.ModEffects;
-import com.avatarbending.registry.ModEntities;
-import com.avatarbending.registry.ModPotions;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Attr;
+import com.avatarbending.spirit.wilds.WildsEffects;
+import com.avatarbending.spirit.wilds.WildsPotions;
+import com.avatarbending.spirit.wilds.WildsEntities;
 
 /**
  * The Fog of Lost Souls (decision 128): the spirit wilds' grey valley, where the mind slips.
@@ -143,7 +143,7 @@ public final class Insanity {
 				BendingSounds.play(p, "fog.enter", 1f);
 			}
 			float rate = 100f / Math.max(1f, c.f("riseSeconds") * 20f);
-			if (p.hasEffect(ModEffects.PEACE_OF_MIND)) rate *= c.f("peaceRiseScale");
+			if (p.hasEffect(WildsEffects.PEACE_OF_MIND)) rate *= c.f("peaceRiseScale");
 			now = Math.min(100f, now + rate);
 		} else if (now > 0f) {
 			now = Math.max(0f, now - 100f / Math.max(1f, c.f("fallSeconds") * 20f));
@@ -166,7 +166,7 @@ public final class Insanity {
 			ServerLevel lvl = (ServerLevel) p.level();
 			DamageSource source = new DamageSource(lvl.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(LOST_MIND));
 			p.hurtServer(lvl, source, c.f("possessedDamage"));
-			com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.FOG_POSSESSED);
+			com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.FOG_POSSESSED);
 			if (p.tickCount % 40 == 0) BendingSounds.play(p, "fog.possessed", 0.8f);
 		}
 	}
@@ -194,7 +194,7 @@ public final class Insanity {
 		float base;
 		boolean full = false;
 		PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
-		if (potion != null && ModPotions.PEACEFUL != null && (potion.is(ModPotions.PEACEFUL) || potion.is(ModPotions.LONG_PEACEFUL))) {
+		if (potion != null && WildsPotions.PEACEFUL != null && (potion.is(WildsPotions.PEACEFUL) || potion.is(WildsPotions.LONG_PEACEFUL))) {
 			base = c.f("peacefulPotion");
 		} else if (stack.is(Items.ENCHANTED_GOLDEN_APPLE)) {
 			full = true;
@@ -212,7 +212,7 @@ public final class Insanity {
 		set(p, level - relief);
 		if (relief >= 4f) BendingSounds.play(p, "fog.calm", Math.min(1f, relief / 30f) + 0.3f);
 		// brought back from the edge: from possessed (or nearly) to calm enough
-		if (level >= 95f && level - relief <= 50f) com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.FOG_CALMED);
+		if (level >= 95f && level - relief <= 50f) com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.FOG_CALMED);
 	}
 
 	/** True while {@code p} sees the meter: in the fog, or with insanity still draining. */
@@ -241,7 +241,7 @@ public final class Insanity {
 		int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 		BlockPos pos = new BlockPos(x, y, z);
 		if (!inFog(level, pos) || y < c.i("soulMinY")) return null;
-		var soul = ModEntities.LOST_SOUL.create(level, EntitySpawnReason.NATURAL);
+		var soul = WildsEntities.LOST_SOUL.create(level, EntitySpawnReason.NATURAL);
 		if (soul == null) return null;
 		soul.snapTo(x + 0.5, y, z + 0.5, level.getRandom().nextFloat() * 360f, 30f);
 		soul.setVariant(level.getRandom().nextInt(com.avatarbending.npc.LostSoul.VARIANTS));

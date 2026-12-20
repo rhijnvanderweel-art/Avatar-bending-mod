@@ -34,6 +34,8 @@ import com.avatarbending.net.Fx;
 import com.avatarbending.world.Scheduler;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Motion;
+import com.avatarbending.spirit.wilds.WildsBlocks;
+import com.avatarbending.spirit.wilds.WildsEntities;
 
 /**
  * A wild spirit of the spirit wilds (decision 128). Five kinds, each with its own Blender model and its own attack,
@@ -534,7 +536,7 @@ public class Spirit extends PathfinderMob {
 			int tall = 1 + random.nextInt(2);
 			for (int h = 0; h < tall; h++) {
 				net.minecraft.core.BlockPos q = b.above(h);
-				if (com.avatarbending.world.TempBlocks.place(server, q, com.avatarbending.registry.ModBlocks.KOH_ROOTS.defaultBlockState())) roots.add(q);
+				if (com.avatarbending.world.TempBlocks.place(server, q, WildsBlocks.KOH_ROOTS.defaultBlockState())) roots.add(q);
 			}
 		}
 		Scheduler.later(c.i("rootTicks"), () -> roots.forEach(q -> com.avatarbending.world.TempBlocks.remove(server, q, true)));
@@ -592,7 +594,7 @@ public class Spirit extends PathfinderMob {
 	private void split(ServerLevel server, ConfigTree.Section c) {
 		if (generation() >= c.i("splits") || getHealth() < 4f) return;
 		float half = getHealth() * 0.5f;
-		Spirit other = com.avatarbending.registry.ModEntities.spiritType(Kind.SWARM).create(server, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+		Spirit other = WildsEntities.spiritType(Kind.SWARM).create(server, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
 		if (other == null) return;
 		other.snapTo(getX() + random.nextGaussian() * 0.8, getY() + 0.3, getZ() + random.nextGaussian() * 0.8, getYRot(), 0f);
 		other.configure();
@@ -755,7 +757,7 @@ public class Spirit extends PathfinderMob {
 			BendingSounds.play(server, position(), "spirit.fade", 1f);
 			Fx.send(server, "spirit.fade", position().add(0, getBbHeight() * 0.5, 0), Vec3.ZERO, getBbWidth(), 0);
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
-				com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.SPIRIT_SLAIN);
+				com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.SPIRIT_SLAIN);
 			}
 		}
 		super.die(source);

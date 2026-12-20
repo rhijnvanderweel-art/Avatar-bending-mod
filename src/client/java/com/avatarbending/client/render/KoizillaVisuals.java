@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.AvatarBending;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.net.Payloads;
+import com.avatarbending.ability.koizilla.KoiDomain;
 
 /**
  * What the Koizilla draws into the world besides its body (decision 126).
@@ -36,7 +36,7 @@ import com.avatarbending.net.Payloads;
  * <li><b>The burst of light</b> where it struck: balls of white and pale blue light that swell over
  * {@code flashTicks} until they hide everything near, and fade over {@code flashFadeTicks} while the giant rises out
  * of them.</li>
- * <li><b>A domain's wall</b> ({@link Payloads.KoiDomain}): a ring of glowing water that rises out of the ground, its
+ * <li><b>A domain's wall</b> ({@link KoiDomain}): a ring of glowing water that rises out of the ground, its
  * surface running upwards and heaving, its crest uneven, and sinks back when the domain ends. Too big for blocks, so
  * it is drawn here as one sheet, the far side first.</li>
  * </ul>
@@ -101,7 +101,7 @@ public final class KoizillaVisuals {
 	}
 
 	/** The server's word on a domain. */
-	public static void onDomain(Payloads.KoiDomain p) {
+	public static void onDomain(KoiDomain p) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) return;
 		long now = mc.level.getGameTime();

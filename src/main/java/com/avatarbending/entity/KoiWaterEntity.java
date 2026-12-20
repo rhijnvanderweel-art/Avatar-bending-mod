@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.koizilla.WaterShape;
 import com.avatarbending.config.BendingConfig;
-import com.avatarbending.registry.ModEntities;
+import com.avatarbending.ability.koizilla.KoizillaEntities;
 
 /**
  * The Koizilla's water form (decision 128): the mass of living water a Koizilla becomes to travel, with La's blue light
@@ -153,7 +153,7 @@ public class KoiWaterEntity extends BendingEffectEntity {
 		// the piece that can be hit: the size of the water while it travels
 		if (phase() == ACTIVE || phase() == FORMING) {
 			if (part == null || part.isRemoved()) {
-				part = ModEntities.KOI_BODY.create(level, EntitySpawnReason.TRIGGERED);
+				part = KoizillaEntities.KOI_BODY.create(level, EntitySpawnReason.TRIGGERED);
 				if (part != null) {
 					part.attachWater(this);
 					level.addFreshEntity(part);

@@ -24,8 +24,6 @@ public abstract class EntityRendererMixin {
 			CallbackInfoReturnable<Boolean> cir) {
 		PossessionData.Disguise d = entity.getAttached(ModAttachments.DISGUISE);
 		if (d != null && d.bodyId() != 0) cir.setReturnValue(false);
-		// a Koizilla's water form (decision 128): the player is the water, drawn by KoiWaterRenderer, never themselves
-		if (com.avatarbending.ability.koizilla.Koizilla.inWater(entity)) cir.setReturnValue(false);
 		// and in first person the bloodbender does not see the inside of the creature's head they look out of
 		var mc = net.minecraft.client.Minecraft.getInstance();
 		if (mc.player != null && mc.options.getCameraType().isFirstPerson()) {

@@ -32,9 +32,9 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.net.Fx;
-import com.avatarbending.registry.ModBlocks;
-import com.avatarbending.registry.ModEntities;
 import com.avatarbending.sound.BendingSounds;
+import com.avatarbending.spirit.wilds.WildsBlocks;
+import com.avatarbending.spirit.wilds.WildsEntities;
 
 /**
  * The memory of one Wan Shi Tong's library (decision 128), kept by the invisible marker at the guardian's place in its
@@ -65,7 +65,7 @@ public class LibraryBlockEntity extends BlockEntity {
 	private final Set<UUID> carrying = new HashSet<>();
 
 	public LibraryBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlocks.LIBRARY_ENTITY, pos, state);
+		super(WildsBlocks.LIBRARY_ENTITY, pos, state);
 	}
 
 	public boolean sealed() {
@@ -125,7 +125,7 @@ public class LibraryBlockEntity extends BlockEntity {
 			for (ServerPlayer p : inside) {
 				if (now.contains(p.getUUID()) && !carrying.contains(p.getUUID())) {
 					guardian.taunt(p);
-					com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.advancement.Achievements.LIBRARY_THIEF);
+					com.avatarbending.advancement.Achievements.fire(p, com.avatarbending.spirit.wilds.WildsAchievements.LIBRARY_THIEF);
 				}
 			}
 		}
@@ -151,13 +151,13 @@ public class LibraryBlockEntity extends BlockEntity {
 			BlockPos d = worldPosition.offset(new BlockPos(doorDx, doorDy, doorDz).rotate(rot));
 			if (!level.isLoaded(d)) return false;
 			BlockState s = level.getBlockState(d);
-			if (!s.is(ModBlocks.LIBRARY_ENTRANCE)) continue;
+			if (!s.is(WildsBlocks.LIBRARY_ENTRANCE)) continue;
 			door = d;
 			doorFacing = s.getValue(HorizontalDirectionalBlock.FACING);
 			dome = worldPosition.offset(new BlockPos(domeDx, domeDy, domeDz).rotate(rot));
 			room = worldPosition.offset(new BlockPos(roomDx, roomDy, roomDz).rotate(rot));
 			domeFacing = rot.rotate(Direction.NORTH);
-			if (level.isLoaded(dome) && level.getBlockState(dome).is(ModBlocks.LIBRARY_DOME_ENTRANCE)) {
+			if (level.isLoaded(dome) && level.getBlockState(dome).is(WildsBlocks.LIBRARY_DOME_ENTRANCE)) {
 				domeFacing = level.getBlockState(dome).getValue(HorizontalDirectionalBlock.FACING);
 			}
 			located = true;
@@ -197,7 +197,7 @@ public class LibraryBlockEntity extends BlockEntity {
 		}
 		// entities load a little after their chunk: wait a few seconds before deciding he is really gone
 		if (++owlMissing < BendingConfig.get().i("library.guardianWaitChecks")) return null;
-		WanShiTong w = ModEntities.WAN_SHI_TONG.create(level, EntitySpawnReason.STRUCTURE);
+		WanShiTong w = WildsEntities.WAN_SHI_TONG.create(level, EntitySpawnReason.STRUCTURE);
 		if (w == null) return null;
 		w.snapTo(worldPosition.getX() + 0.5, worldPosition.getY(), worldPosition.getZ() + 0.5, doorFacing.toYRot(), 0f);
 		w.setHome(this);
@@ -248,7 +248,7 @@ public class LibraryBlockEntity extends BlockEntity {
 	private void seal(ServerLevel level, WanShiTong guardian, List<ServerPlayer> inside) {
 		sealed = true;
 		setChanged();
-		BlockState glyphs = ModBlocks.LIBRARY_SEAL.defaultBlockState();
+		BlockState glyphs = WildsBlocks.LIBRARY_SEAL.defaultBlockState();
 		for (BlockPos[] opening : openings()) {
 			BlockPos marker = opening[0];
 			Direction facing = marker.equals(door) ? doorFacing : domeFacing;
@@ -261,7 +261,7 @@ public class LibraryBlockEntity extends BlockEntity {
 					}
 				}
 				BlockState s = level.getBlockState(c);
-				if (s.isAir() || s.is(ModBlocks.LIBRARY_ENTRANCE) || s.is(ModBlocks.LIBRARY_DOME_ENTRANCE) || s.canBeReplaced()) {
+				if (s.isAir() || s.is(WildsBlocks.LIBRARY_ENTRANCE) || s.is(WildsBlocks.LIBRARY_DOME_ENTRANCE) || s.canBeReplaced()) {
 					level.setBlock(c, glyphs, Block.UPDATE_ALL);
 				}
 			}
@@ -280,9 +280,9 @@ public class LibraryBlockEntity extends BlockEntity {
 			boolean front = marker.equals(door);
 			Direction facing = front ? doorFacing : domeFacing;
 			for (BlockPos c : cells(marker, facing)) {
-				if (level.getBlockState(c).is(ModBlocks.LIBRARY_SEAL)) level.setBlock(c, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+				if (level.getBlockState(c).is(WildsBlocks.LIBRARY_SEAL)) level.setBlock(c, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 			}
-			BlockState mark = (front ? ModBlocks.LIBRARY_ENTRANCE : ModBlocks.LIBRARY_DOME_ENTRANCE).defaultBlockState()
+			BlockState mark = (front ? WildsBlocks.LIBRARY_ENTRANCE : WildsBlocks.LIBRARY_DOME_ENTRANCE).defaultBlockState()
 					.setValue(HorizontalDirectionalBlock.FACING, facing);
 			if (level.getBlockState(marker).isAir()) level.setBlock(marker, mark, Block.UPDATE_ALL);
 			Vec3 mid = Vec3.atBottomCenterOf(marker).add(0, 2, 0);

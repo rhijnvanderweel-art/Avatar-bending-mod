@@ -3,7 +3,6 @@ package com.avatarbending.ability.koizilla;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
@@ -18,7 +17,7 @@ import com.avatarbending.sound.BendingSounds;
  */
 final class KoizillaWaterForm extends ActiveAbility {
 	KoizillaWaterForm(Bender bender) {
-		super(bender, Abilities.KOI_WATER);
+		super(bender, KoizillaMoves.WATER);
 	}
 
 	@Override

@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.registry.ModEntities;
+import com.avatarbending.ability.koizilla.KoizillaEntities;
 
 /**
  * The Koizilla (decision 126): the giant of glowing water that the ocean spirit La and a bender become together, a
@@ -440,7 +440,7 @@ public class KoizillaEntity extends BendingEffectEntity implements StandingRide 
 		for (int i = 0; i < KoiBody.LAYOUT.length; i++) {
 			KoiBody part = i < parts.size() ? parts.get(i) : null;
 			if (part == null || part.isRemoved()) {
-				part = ModEntities.KOI_BODY.create(level, EntitySpawnReason.TRIGGERED);
+				part = KoizillaEntities.KOI_BODY.create(level, EntitySpawnReason.TRIGGERED);
 				if (part == null) continue;
 				part.attach(this, i);
 				level.addFreshEntity(part);

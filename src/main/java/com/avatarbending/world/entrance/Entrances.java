@@ -34,14 +34,14 @@ import com.avatarbending.advancement.Achievements;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
-import com.avatarbending.block.EntranceLightBlock;
+import com.avatarbending.stones.ElementLightBlock;
 import com.avatarbending.block.EntranceSealBlock;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
 import com.avatarbending.net.Fx;
-import com.avatarbending.registry.ModEffects;
 import com.avatarbending.sound.BendingSounds;
 import com.avatarbending.util.Motion;
+import com.avatarbending.spirit.wilds.WildsEffects;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 
@@ -188,10 +188,10 @@ public final class Entrances {
 		BendingSounds.play(level, at, "entrance.open_" + seal.element().id(), 1f);
 		if (by != null) {
 			by.sendOverlayMessage(Component.translatable("message.avatarbending.entrance.opened." + seal.element().id()));
-			if (!by.hasEffect(ModEffects.SPIRIT_PASSAGE)) {
+			if (!by.hasEffect(WildsEffects.SPIRIT_PASSAGE)) {
 				by.sendSystemMessage(Component.translatable("message.avatarbending.entrance.no_passage").withStyle(ChatFormatting.DARK_AQUA));
 			}
-			Achievements.fire(by, Achievements.ENTRANCE_OPENED);
+			Achievements.fire(by, com.avatarbending.spirit.wilds.WildsAchievements.ENTRANCE_OPENED);
 			if (by instanceof net.fabricmc.fabric.api.entity.FakePlayer) TESTERS.add(by);
 		}
 		return true;
@@ -200,7 +200,7 @@ public final class Entrances {
 	/** How far above the seal's top the glyph in the dome is (where the opening's light reaches up to). */
 	private static double glyphHeight(ServerLevel level, BlockPos middle) {
 		for (int dy = 2; dy <= GLYPH_SEARCH; dy++) {
-			if (level.getBlockState(middle.above(dy)).getBlock() instanceof EntranceLightBlock) return dy - 1;
+			if (level.getBlockState(middle.above(dy)).getBlock() instanceof ElementLightBlock) return dy - 1;
 		}
 		return 5;
 	}

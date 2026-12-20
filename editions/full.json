@@ -1,0 +1,25 @@
+{
+	"_comment": "Written by tools/gen_editions.py (decision 138): do not edit.",
+	"edition": "full",
+	"title": "Avatar Bending",
+	"modules": [
+		"koizilla",
+		"wilds",
+		"trials",
+		"talk",
+		"stones"
+	],
+	"left_out": [],
+	"exclude": {
+		"main_java": [],
+		"client_java": [],
+		"gametest_java": [],
+		"main_resources": [],
+		"client_resources": []
+	},
+	"gone_classes": [],
+	"gone_ids": [],
+	"gone_sounds": [],
+	"traces": [],
+	"allow": []
+}
