@@ -222,6 +222,15 @@ public final class WildsTest {
 		// entities: checked by hand, TESTING.md)
 		bender.snapTo(middle.getX() - 40.5, middle.getY() + 1, middle.getZ() + 0.5, 0f, 0f);
 		com.avatarbending.world.entrance.Entrances.tick(server);
+		// the test put the shrine over land whose animals world generation had already made (real generation places a
+		// structure first): one left standing where the seal is now would keep it open, since a seal never closes on
+		// anyone in it (run #464). Nobody of the test's own is there, so the seal is cleared first.
+		AABB sealBox = new AABB(middle).inflate(1, 0, 1);
+		for (net.minecraft.world.entity.Entity e : level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sealBox,
+				x -> !(x instanceof net.minecraft.world.entity.player.Player))) {
+			AvatarBending.LOGGER.info("World test: {} cleared a {} out of its open seal", name, BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));
+			e.discard();
+		}
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int dz = -1; dz <= 1; dz++) {
 				BlockPos t = middle.offset(dx, 0, dz);
@@ -229,7 +238,11 @@ public final class WildsTest {
 				if (st.getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) com.avatarbending.world.entrance.Entrances.closeTile(level, t, st);
 			}
 		}
-		if (level.getBlockState(middle).getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) problems.add(name + ": the seal does not close again");
+		if (level.getBlockState(middle).getValue(com.avatarbending.block.EntranceSealBlock.OPEN)) {
+			List<String> inside = level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sealBox, e -> true).stream()
+					.map(e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()) + " at " + e.blockPosition().toShortString()).toList();
+			problems.add(name + ": the seal does not close again" + (inside.isEmpty() ? "" : " (in it: " + String.join(", ", inside) + ")"));
+		}
 		else AvatarBending.LOGGER.info("World test: {} opened for a {}bender and closed again; the shaft runs from y {} to {}", name, el.id(),
 				middle.getY() - 1, level.getMinY());
 	}

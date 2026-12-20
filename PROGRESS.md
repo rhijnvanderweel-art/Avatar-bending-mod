@@ -1878,7 +1878,9 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
   All four jars passed in CI run #461.
 - **The config file follows**: settings that an earlier jar had and this jar does not are taken out of `avatarbending.json`. A player who moves from the full jar to a lite one is left with no Koizilla or wilds settings; settings they added themselves stay.
 - **A player saved somewhere the jar does not have** (inside the trials or the spirit wilds, when the world was last played with another jar) wakes at their respawn point with a message, instead of in the overworld at the same coordinates (inside rock, in the air or under the world).
-- **Found and fixed on the way**: the moon seal of the spirit oasis made the server log eight warnings each time world generation placed it ("Tried to load a block entity ... but failed"). It no longer does.
+- **Found and fixed on the way**:
+  - the moon seal of the spirit oasis made the server log eight warnings each time world generation placed it ("Tried to load a block entity ... but failed"). It no longer does;
+  - the world test of the element entrances could fail on an unlucky world (CI run #464: "the seal does not close again"). The test puts a shrine over land that already has its animals, and one left standing where the seal now is kept it open, since a seal never closes on anyone in it. The test now clears the seal first, and names whatever is in it if it still stays open. In a real world the shrine is built before any animal appears.
 - **For players**: the full jar plays as before. The lite, classic and classic lite jars play as in rounds 24 and 29, without anything of what they leave out.
 
 **Animations**

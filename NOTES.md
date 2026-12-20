@@ -1771,9 +1771,13 @@ any missing level). The ask and the Avatar card below still hold; the rest is ho
   `TrialsTest`). Round 24's `liteLeavesOut` and round 29's `TrialsTest.classic` went with the code they needed; the
   edition check proves the absence now. `ProgressionTest.avatarCard` still picks the Avatar on the selection screen in
   every jar.
-- **Found on the way**: the oasis seal's eight parts beside the key made no block entity, so world generation warned for
-  each one ("Tried to load a block entity for block ... but failed"). Every part holds one now, and only the key's
-  ticks.
+- **Found on the way**:
+  - The oasis seal's eight parts beside the key made no block entity, so world generation warned for each one ("Tried
+    to load a block entity for block ... but failed"). Every part holds one now, and only the key's ticks.
+  - `WildsTest.sealUse` failed once (run #464: "the seal does not close again"). `StructurePlacer` builds a shrine over
+    land whose animals were already made, and a seal never closes on anyone in it (`Entrances.closeTile`). The test
+    clears the seal's tiles of everything but players before closing, and names what is in it if it still stays
+    open.
 
 ## 5. Recipes: how to change things
 
