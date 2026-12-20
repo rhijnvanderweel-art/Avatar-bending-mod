@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.GameType;
 
 import com.avatarbending.AvatarBending;
@@ -36,6 +37,13 @@ public final class ModAttachments {
 			builder -> builder
 					.initializer(() -> PublicBenderState.EMPTY)
 					.syncWith(Codecs.viaNbt(PublicBenderState.CODEC), AttachmentSyncPredicate.all()));
+
+	/**
+	 * The level a player was last in (decision 138), so that a jar without that level (another edition's jar wrote the
+	 * save) sends them to their respawn point (`world/LostLevel`). Saved, kept on death.
+	 */
+	public static final AttachmentType<Identifier> LAST_LEVEL = AttachmentRegistry.create(AvatarBending.id("last_level"),
+			builder -> builder.persistent(Identifier.CODEC).copyOnDeath());
 
 	/** Where a player inside the Spirit World goes back to when leaving. Saved; not kept on death (death leaves the Spirit World). */
 	public static final AttachmentType<SpiritWorld.Return> SPIRIT_RETURN = AttachmentRegistry.create(AvatarBending.id("spirit_return"),

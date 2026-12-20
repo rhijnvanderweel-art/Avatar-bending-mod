@@ -451,6 +451,7 @@ for key, text in [
         ("spirit.entered", "You crossed into the Spirit World."),
         ("spirit.left", "You wake up where you began your meditation."),
         ("spirit.caught", "The spirits catch you and set you back on the island."),
+        ("lost_level", "The place you were in is not part of this world any more. You wake up at your spawn point."),
         ("meditate.temple_calm", "The temple is quiet. Your mind is calm."),
         ("meditate.temple_known", "The sun already fuels you."),
         ("meditate.temple_noon", "The temple waits for the sun at its highest. Come back at noon."),

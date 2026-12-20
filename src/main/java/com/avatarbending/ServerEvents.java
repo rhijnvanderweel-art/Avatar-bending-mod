@@ -133,6 +133,7 @@ public final class ServerEvents {
 		UseItemCallback.EVENT.register((player, level, hand) -> SpiritWorld.guardUse(player, player.getItemInHand(hand)));
 
 		ServerPlayerEvents.JOIN.register(player -> {
+			com.avatarbending.world.LostLevel.onJoin(player); // decision 138: saved in a level this jar does not have
 			Hover.repair(player);
 			Progression.migrate(player); // decision 135: saves from before the water swap
 			ServerNetworking.sendInitialState(player);
@@ -143,6 +144,7 @@ public final class ServerEvents {
 			Possession.onJoin(player);
 		});
 		ServerPlayerEvents.LEAVE.register(player -> {
+			com.avatarbending.world.LostLevel.remember(player);
 			Possession.onLeave(player);
 			com.avatarbending.extension.Extensions.left(player);
 			com.avatarbending.ability.avatar.AvatarAbilities.forget(player.getUUID());
@@ -183,6 +185,7 @@ public final class ServerEvents {
 			if (!alive) AvatarState.reset(newPlayer);
 			else Benders.refreshPublic(newPlayer);
 			Meditation.forget(newPlayer.getUUID());
+			com.avatarbending.world.LostLevel.remember(newPlayer);
 			Hover.repair(newPlayer);
 			ServerNetworking.sendInitialState(newPlayer);
 			// the client builds its new player from the respawn packet: send the bender's data (blue fire and all) again
@@ -296,6 +299,7 @@ public final class ServerEvents {
 			WindStaffItem.tick(p);
 			Meditation.tick(p);
 			SpiritWorld.tick(p);
+			if (server.getTickCount() % 20 == 11) com.avatarbending.world.LostLevel.remember(p);
 			b.runtime().expireCooldowns(p.level().getGameTime());
 			ServerNetworking.syncRuntime(p, false);
 		}

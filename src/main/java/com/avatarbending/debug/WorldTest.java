@@ -80,6 +80,8 @@ public final class WorldTest {
 		earthLift(server, problems);
 		// decision 136: water's slot order (Water Whip 1, Tide Shield 2), old saves moved, vanilla experience
 		com.avatarbending.bender.ProgressionTest.run(server, problems);
+		// decision 138: a player saved in a level the jar does not have wakes at their respawn point
+		com.avatarbending.world.LostLevelTest.run(server, problems);
 	}
 
 	/**
