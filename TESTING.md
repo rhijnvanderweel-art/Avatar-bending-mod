@@ -1398,3 +1398,49 @@ Setup: the classic jar (`avatarbending-classic-*.jar`) or the classic lite jar (
 **Animation review**
 
 - [ ] Nothing new to look at: drinking a refused Potion of Trials shows the normal drinking and nothing after it; spot-check the Avatar's moves of a few elements in the classic jar (the same as in the full jar).
+
+## Requests round 30 (no trace of what a jar leaves out)
+
+Setup: one of the jars alone in the mods folder (never two of them together), a new world in creative with cheats on. "Lite" means the lite and the classic lite jar (no Koizilla, no spirit wilds); "classic" means the classic and the classic lite jar (no trials of the Avatar).
+
+- [ ] **`/summon`**: type `/summon avatarbending:` and look at the suggestions.
+  - Lite: no `koizilla`, `koi_body`, `koi_chunk`, `koi_water`, `whirlpool`, `koh`, `wan_shi_tong`, `lost_soul` or wild spirit (lantern wisp, hollow stag, ink serpent, mask watcher, stone crab, bog lurker, root warden, petal swarm). `/summon avatarbending:koh` says the entity is unknown.
+  - Classic: no `trial_orb` or `trial_ring`.
+  - The benders, Hama, Iroh, the Kyoshi Warriors and the effects of the moves are still there.
+- [ ] **`/give`**: type `/give @s avatarbending:`.
+  - Lite: none of the spirit wilds' blocks (glowcap, elder log, lantern reed, library bricks, Koh's stone, the entrance seals and stones), no library treasure, no spirit marker.
+  - Classic: no `potion_of_trials` and no trial tiles, veil or water.
+- [ ] **Potions and effects**:
+  - lite: `/effect give @s avatarbending:` offers only Burn Out and Wet, the brewing stand makes no Potion of Peaceful, and the Water Tribe's chests hold no Potion of Spirit Passage;
+  - the creative tabs and the inventory search ("koh", "spirit passage", "peaceful", "trials", "koizilla") find nothing of the left-out parts.
+- [ ] **Other commands**:
+  - lite: `/bending creative koizilla @s` does not exist (the suggestions after `/bending creative` have no `koizilla`); `/execute in avatarbending:spirit_wilds run tp @s 0 -100 0` is refused (no such dimension); `/locate structure avatarbending:` offers no library, Koh's lair, fog horn, spirit ruin or entrance;
+  - classic: `/execute in avatarbending:trials run tp @s 0 100 0` is refused.
+- [ ] **Achievements**:
+  - lite: the Bending tab has none of the spirit wilds' achievements (The Way Below, Into the Wilds, Lost in the Fog, He Who Knows, Face to Face and the others) and no Koizilla achievement;
+  - classic: none of the six trial achievements;
+  - Avatar of Everything comes once all the others in the tab are earned.
+- [ ] **Keys**: lite: the controls list has no Koizilla key.
+- [ ] **The jar itself**: open the jar as a zip file. Lite: no path or file name contains `koizilla`, `wilds`, `koh`, `library` or `entrance`. Classic: none contains `trial`. The full jar still has them all.
+- [ ] **The config file**: play a world once with the full jar, close the game and start it with the lite jar. The log says "Config: 8 settings this version does not have were taken out of avatarbending.json." `config/avatarbending.json` has no `koizilla`, `spiritWilds`, `entrances`, `fogOfLostSouls`, `spirits`, `library` or `koh` section any more. A setting you added yourself (any name the mod never had) is still there. Back with the full jar, those sections come back with their defaults.
+- [ ] **A player saved somewhere the jar does not have**:
+  - with the full jar, drink a Potion of Spirit Passage, fall through the bedrock into the spirit wilds and quit there;
+  - open the world with the lite jar: you wake at your spawn point (or bed) with the message "The place you were in is not part of this world any more. You wake up at your spawn point.";
+  - the same with a classic jar for a player who quit inside the trials (their kept things are lost there: see PROGRESS.md);
+  - a player saved in the overworld, the Nether or the End is never moved.
+- [ ] **The full jar is unchanged**: the Koizilla (`/bending creative koizilla @s`, B), a fall into the spirit wilds, Koh, the library and the trials work as in rounds 27 to 29.
+- [ ] **The oasis seal**: in a world where the Northern Water Tribe generates, the server log has no "Tried to load a block entity for block Block{avatarbending:oasis_seal}" lines; the moon seal still reads its riddle, opens from inside and closes again after a while.
+
+**2 players**
+
+- [ ] Both with the same lite (or classic lite) jar on a server of that jar: both bend, see each other's moves, and neither has anything of the left-out parts in `/summon`, `/give` or the creative tabs.
+- [ ] A player with a different jar (for example the full jar against a lite server) cannot join: the game refuses because the mods' registries differ. Use the same jar on the server and every player.
+- [ ] A friend saved inside the spirit wilds on a full-jar server, when the server switches to the lite jar, joins at their spawn point with the message; the other player who was in the overworld stays where they were.
+
+**Animation review**
+
+- [ ] Nothing new to animate. Check that the extension split changed nothing you can see:
+  - **full jar**: the Koizilla's transformation, its far camera, the waves round the hotbar, its spirit bar where the stamina bar was, and the whirlpool;
+  - **full or classic jar**: Koh crawling, the fog's grey and the insanity vignette in the Fog of Lost Souls, Wan Shi Tong's talk box;
+  - **full or lite jar**: the trials' orb and its talk box, the air trial's rings;
+  - **every jar**: the bending HUD, the stamina bar and the camera are drawn as before.

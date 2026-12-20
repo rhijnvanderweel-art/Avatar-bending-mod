@@ -1674,7 +1674,8 @@ any missing level). The ask and the Avatar card below still hold; the rest is ho
       `press`, `fightingRefusal`, `guards`, `refusesTempBlocks`, `pinned`, `oasisRefusal`.
   - The client hooks: `tick`, `form`, `formMoves`, `wheelTaken`, `formHud`, `staminaBar`, `camera`,
     `transitionCamera`, `fog`, `fogColor`, `clearVisuals`, `renderVisuals`, `effectTick`.
-  - `Extensions` asks every loaded extension: any true wins, or the first answer that is not null.
+  - `Extensions` asks every loaded extension in order: a yes from any of them wins, or the first reason that is not
+    null; for `allowDamage` any of them can cancel the damage.
   - The shared code names no class of an extension. The compiler proves it, because a reduced jar is compiled without
     the left-out sources.
   - Two libraries: the talk box (`talk/`, `client/talk/`, `client/screen/TalkScreen`) and the element stones

@@ -9,7 +9,7 @@ Everything is server-authoritative and built for multiplayer: other players see 
 ---
 
 
-**Four versions** (decisions 132 and 137): every release has four jars.
+**Four versions** (decisions 132, 137 and 138): every release has four jars.
 
 | Jar | Name in the mod list | What it has |
 |---|---|---|
@@ -19,6 +19,12 @@ Everything is server-authoritative and built for multiplayer: other players see 
 | `avatarbending-classic-lite-*.jar` | Avatar Bending Classic Lite | The lite version without the trials of the Avatar. |
 
 Put one of them in the mods folder, not more, and the same one on a server and its players.
+
+A smaller jar holds **nothing** of what it leaves out (since round 30). Those creatures, blocks, items, potions and
+effects do not exist there: they are not in `/summon`, `/give` or any other command, nor in the creative tabs. Their
+textures, sounds, texts, achievements, settings and code are not in the jar at all. Settings an earlier jar had and
+this one does not are taken out of `config/avatarbending.json`. A world moved to a smaller jar loses those things the
+way it would with any removed mod. A player who was inside the spirit wilds or the trials wakes at their spawn point.
 
 ## Installing
 

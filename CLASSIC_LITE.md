@@ -5,16 +5,17 @@ This file describes **the classic lite edition** of the Avatar Bending mod (`ava
 test it, and the rules the owner set. It combines the two roles of `CLAUDE.md` (rules, workflow, traps) and `NOTES.md`
 (the map of the code), but leaves out everything that classic lite does not contain.
 
-- **Snapshot**: written after round 29, at commit `b1cffc0` on branch `claude/upbeat-bohr-qtwwwm`. Later rounds may
-  have changed things. Where this file and the code disagree, the code wins. Update this file when you change classic
-  lite.
-- **Same code, four jars.** Classic lite is not a separate project. One source tree builds four jars; classic lite is
-  the full mod with three big features switched off and their data left out. Every change you make to shared code
+- **Snapshot**: written after round 29 and rewritten for round 30 (decision 138), on branch
+  `claude/upbeat-bohr-qtwwwm`. Later rounds may have changed things. Where this file and the code disagree, the code
+  wins. Update this file when you change classic lite.
+- **Same code, four jars.** Classic lite is not a separate project. One source tree builds four jars. Since round 30
+  classic lite is the shared mod built **without** three removable extensions, so nothing of them is in it: no class,
+  registry entry, command, texture, sound, lang line, data file or config setting. Every change you make to shared code
   reaches all four jars. Section 1 explains this and what it means for your work.
 - **More detail**: `NOTES.md` has the generated appendices: every ability (A), animation file (B), sound cue (C),
   config default (D), registry entry and packet (E), tool (F) and a one-line description of every class (G). Read
-  them against the "left out" list in section 1.3: they cover all four editions. `PLAN.md` §18 has the numbered design
-  decisions (1 to 137).
+  them against the "left out" list in section 1.3: they cover all four editions (appendix E names what each extension
+  registers). `PLAN.md` §18 has the numbered design decisions (1 to 138).
 
 ---
 
@@ -23,16 +24,18 @@ test it, and the rules the owner set. It combines the two roles of `CLAUDE.md` (
 1. **There is no local build.** The container's network blocks the Mojang and Fabric maven hosts, so `./gradlew`
    cannot run here. Every build and test runs on GitHub Actions (section 3). Don't try gradle locally.
 2. **Shared code.** A change to an ability, NPC, structure or screen changes the full, lite, classic and classic lite
-   jars at once. Only the `Edition` switches and the two exclude lists make classic lite differ (section 1).
-3. **New features of the Koizilla, the spirit wilds or the trials must stay out of classic lite**: gate their entry
-   points in code with `Edition.lite()` / `Edition.classic()` and add their data to `tools/gen_lite.py` /
-   `tools/gen_classic.py`, then rerun those generators.
-4. **Rerun the edition generators** after changing generated data: `tools/gen_lite.py` after `gen_structures.py`,
-   `gen_spirit_wilds.py` or `gen_advancements.py`; `tools/gen_classic.py` after `gen_trials.py` or
-   `gen_advancements.py`. Both fail loudly if a pattern matches nothing.
+   jars at once. Classic lite differs only by what it is built without: the Koizilla, the spirit wilds and the trials
+   (and the talk box and element stones they share). See section 1.
+3. **Shared code must never use an extension's class.** Classic lite is compiled without them, so such a use breaks
+   its build. Shared code asks the hooks of `extension/Extension` and `client/extension/ClientExtension` instead. New
+   features of the Koizilla, the spirit wilds or the trials go in their extension (section 1.4).
+4. **Rerun `python3 tools/gen_editions.py`** after any generator (structures, spirit wilds, trials, advancements,
+   lang, sounds, config history, textures, Blender) and after Java that registers or names something. It refuses to
+   write an edition while anything kept still names something left out; CI's first step (`--check`) fails while
+   `editions/` is stale.
 5. **Never hand-edit generated files** (language file, `sounds.json`, sound cues, structure `.nbt` and worldgen JSON,
-   advancements, textures, the exclude lists, the NOTES appendix, Blender outputs). Change the generator and rerun
-   it (section 8).
+   advancements, textures, `editions/`, `fabric.mod.json`, the NOTES appendix, Blender outputs). Change the generator
+   and rerun it (section 8).
 6. **One config file.** Every tunable number goes in `src/main/resources/avatarbending_defaults.json` with a
    `_comment`, read through `BendingConfig.get()`. After changing any default, run
    `python3 tools/gen_config_history.py`.
@@ -52,7 +55,7 @@ test it, and the rules the owner set. It combines the two roles of `CLAUDE.md` (
 13. **The 26.3 API is not the one you remember.** Mojang names, `Identifier` not `ResourceLocation`, new rendering
     and GUI pipelines. Check unfamiliar API with the inspect workflow (section 3.6); section 9 lists the known traps.
 14. **`Element.CLASSIC`** is the array of the four classical elements (air, water, fire, earth). It has nothing to do
-    with the classic edition. The edition is `Edition.classic()`.
+    with the classic edition, which is simply the jar built without the trials (`Edition.title()` names the jar).
 15. **Decide, don't ask.** Make reasonable design choices yourself and record them as `PLAN.md` decisions. Only ask
     the owner about things that are truly theirs to decide.
 
@@ -113,105 +116,104 @@ an element.
 
 ### 1.3 What classic lite leaves out (and how)
 
-| Left out | Data removed by | Switched off in code by |
+Since round 30 (decision 138) classic lite holds **nothing** of these. Their classes are not compiled, their files
+are not packed, and nothing of them is registered: they are in no command (`/summon`, `/give`, `/effect`, `/place`,
+`/locate`, `/bending creative koizilla`), in no creative tab and in no registry.
+
+| Left out | The extension | What goes with it |
 |---|---|---|
-| **The Koizilla** (round 18 on): the giant water form, its seven moves, its camera, HUD waves and spirit bar | `lite/excludes.txt` (its achievement `koizilla`) | `Koizilla.granted` always false (`ability/koizilla/Koizilla.java:122`); `Keys.KOIZILLA` not registered, so null (`client/input/Keys.java:47`); `/bending creative koizilla` hidden (`command/BendingCommands.java:108`) |
-| **The spirit wilds** (round 20 on): the dimension under the bedrock and its eleven lands, rivers, wild spirits, the Fog of Lost Souls and its insanity, Wan Shi Tong's library, Koh's lair and Koh, the fog horns, spirit ruins, the **four element entrances**, the Potions of Spirit Passage and Peaceful | `lite/excludes.txt`: the dimension, its type, noises, noise settings, material rule, biomes, features and placed features; the structures, structure sets, biome tags and templates of the library, the lair, the horns, the ruins and the entrances; 14 achievements; the Peaceful's brewing recipes; four chest loot tables replaced by copies without the wilds' potions (`src/lite/resources/data/avatarbending/loot_table/chests/`: `fn_wreck`, `hama_house`, `kyoshi_island`, `water_tribe_house`) | `ModPotions.PEACEFUL/LONG_PEACEFUL/SPIRIT_PASSAGE` are null (`registry/ModPotions.java:20-29`); `PeacefulLoot.register` returns at once; the wilds' blocks are not in the creative tabs (`ModItems.init`); `Meditation` offers the Spirit World without Koh's secret (`spirit/Meditation.java:142`); every tick that looks for the wilds' level finds none and returns (`SpiritWilds.tick`: `if (wilds == null) return;`) |
-| **The trials of the Avatar** (round 27): the Potion of Trials, the trials dimension, the hall, the orb, the air, water, earth and fire trials, the dragon egg's return | `classic/excludes.txt`: the dimension, its type, the biome, the timeline tag `in_trials`, the room templates `structure/trials/**`, `trials/layout.json`, the potion's recipe, the six trial achievements | the Potion of Trials is not in the creative tab (`ModItems.java:108`); `TrialLayout.load` returns at once (`trials/TrialLayout.java:62`); drinking one is refused with `message.avatarbending.trials.classic` and the potion is kept (`Trials.refusal`, `trials/Trials.java:200`); `Trials.available(server)` is false, so a player saved inside the trials by another jar is sent home with their things on the tick, on join and on respawn |
+| **The Koizilla** (round 18 on): the giant water form, its seven moves, its camera, HUD waves and spirit bar | `koizilla` (`ability/koizilla/KoizillaExtension`, `client/koizilla/KoizillaClientExtension`, mixin configs `avatarbending.koizilla.mixins.json` and `avatarbending.koizilla.client.mixins.json`) | its entity types (`koizilla`, `koi_body`, `koi_chunk`, `koi_water`, `whirlpool`), its rig and textures, its animation, cues and sounds, its achievement, its key, its config sections `koizilla` and `abilities.koizilla`, the `koi_domain` packet |
+| **The spirit wilds** (round 20 on): the dimension under the bedrock and its eleven lands, rivers, wild spirits, the Fog of Lost Souls and its insanity, Wan Shi Tong's library, Koh's lair and Koh, the fog horns, spirit ruins, the **four element entrances**, the Potions of Spirit Passage and Peaceful | `wilds` (`spirit/wilds/WildsExtension`, `client/wilds/WildsClientExtension`, `avatarbending.wilds.mixins.json`) | the dimension and all its worldgen, the structures, templates and sets, its blocks and their loot tables, its entities, effects (`peace_of_mind`, `spirit_passage`) and potions, the damage type `lost_mind`, 13 achievements, its sounds and cues, its config sections, the packets `koh_cue` and `koh_answer`; the wilds' potions are taken out of the four chest loot tables that had them |
+| **The trials of the Avatar** (round 27): the Potion of Trials, the trials dimension, the hall, the orb, the air, water, earth and fire trials, the dragon egg's return | `trials` (`trials/TrialsExtension`, `client/trials/TrialsClientExtension`, `avatarbending.trials.mixins.json`) | the dimension, its type, biome and timeline tag, the room templates, `trials/layout.json`, the potion and its recipe, its blocks, entities (`trial_orb`, `trial_ring`), the attachment `trial_state`, the item component `trial_gear` and the ticket type `trial`, six achievements, its sounds, cues and config section |
+| **The talk box** and **the element stones** (libraries) | `talk` (`talk/`, `client/talk/`, `client/screen/TalkScreen`) and `stones` (`stones/`) | gone only because both their users (the wilds and the trials) are: the `talk_choice` packet, the portraits, the glyph, rune, crystal, light and passage-stone blocks |
 
-**What stays although it belongs to a left-out feature** (known, accepted; `NOTES.md` §7):
+How you can see that nothing is left:
 
-- **The code.** All classes are compiled into every jar (list in 1.5). They are switched off, not removed.
-- **Registry entries**:
-  - every block of the wilds, the entrances and the trials;
-  - every entity type: `koizilla`, `koi_body`, `koi_chunk`, `koi_water`, `whirlpool`, `lost_soul`, the wild spirits,
-    `wan_shi_tong`, `koh`, `trial_orb`, `trial_ring`;
-  - the items `potion_of_trials` and the spirit wilds' block items;
-  - the mob effects `peace_of_mind` and `spirit_passage`;
-  - the attachment `trial_state`;
-  - the ticket type `TRIAL_TICKET`.
+- **CI** checks the built jar with `tools/ci/check_edition.py`: every path and file name, every text file, every
+  class's constant pool (class names, descriptors, strings), `fabric.mod.json`, and the list of every registry entry,
+  achievement and command path the running jar wrote (`debug/EditionAudit`). Round 29's classic lite jar had 4,781
+  leftovers by that check; round 30's has none (CI run #461: `EDITION CHECK PASSED: classic-lite (... nothing of
+  koizilla, stones, talk, trials, wilds)`).
+- **The config file**: the left-out parts' sections are not in classic lite's defaults. A file an earlier jar wrote
+  loses them when classic lite loads it (`ConfigTree.dropRetired`); settings a player added stay.
 
-  An operator's `/give` or `/summon` can still make them. A summoned dormant entity is unsupported.
-- **Art and sound.** All textures, models, sounds and sound cues of the left-out features are still in the jar. The
-  one `koizilla` animation JSON is too. The exclude lists only touch `data/` files that change the game.
-- **Leftover data files**: the wilds' block loot tables (the blocks are still registered), the damage type
-  `lost_mind`, and the timeline tag `in_spirit_wilds`.
-- **Config sections** that do nothing in classic lite: `koizilla`, `spiritWilds`, `entrances`, `fogOfLostSouls`,
-  `spirits`, `library`, `koh`, `trials`, `abilities.koizilla`. They are still written to the config file.
-- **Event handlers.** The trials' handlers stay registered, but they act only on players in the trials. A lost Potion
-  of Trials item still sends the dragon egg back to the End.
-- **Multiplayer and old worlds.** Use one jar per world and server, the same on the server and every client. A world
-  played with another jar can hold things classic lite does not know (a dragon egg used up for a Potion of Trials
-  stays used).
+What a world moved to classic lite loses (accepted, as with any removed mod):
+
+- Minecraft drops the blocks, items, creatures and player data it does not know.
+- A player saved inside the trials or the spirit wilds wakes at their respawn point with a message (`world/LostLevel`,
+  only for saves written by a round 30 jar or later). Their things kept safe by the trials are lost, and a dragon egg
+  spent on a Potion of Trials does not come back.
+- Use one jar per world and server, the same on the server and every client: a client with another jar cannot join.
 
 ### 1.4 How the edition is built
 
-- **Flags in `build.gradle`**:
-  - `-Plite` and `-Pclassic` set `lite` / `classic`.
-  - `editionId` joins them (`classic-lite`) for `archivesName`, giving `avatarbending-classic-lite`.
-  - The patterns of `lite/excludes.txt` and `classic/excludes.txt` (Ant patterns, `**` and `*`) are excluded from
-    `sourceSets.main.resources`.
-  - `processResources` adds `src/lite/resources` and `src/classic/resources` as child copy specs, so the exclusions do
-    not hit their replacements.
-  - `fabric.mod.json`'s name gets `${edition}` = `" Classic"` + `" Lite"`.
-- **Markers**: `avatarbending_lite.marker` (in `src/lite/resources`) and `avatarbending_classic.marker` (in
-  `src/classic/resources`). `Edition` looks for them on the classpath:
-  - `Edition.lite()` and `Edition.classic()` answer whether this jar is lite / classic;
-  - `Edition.title()` returns "Avatar Bending Classic Lite", which appears in the start-up log line
-    `"{} initialized"` and in the smoke test's first line.
-- **Generators**:
-  - `tools/gen_lite.py` writes `lite/excludes.txt` and `src/lite/resources` (marker plus the four loot tables). It
-    fails if a pattern matches nothing or the wilds' feature folders hold anything else.
-  - `tools/gen_classic.py` writes `classic/excludes.txt` and `src/classic/resources/avatarbending_classic.marker`. It
-    finds the trial achievements by their parent chain from `the_trials_begin`, and fails if a pattern matches nothing
-    or a data file left in the jar still names `avatarbending:trials` or the potion.
-- **The classic lite jar's data, by kind** (2100 resource files in all, against 2346 in the full jar):
+- **The extensions** (`extension/Extension`, `extension/Extensions`; `client/extension/ClientExtension`,
+  `client/extension/ClientExtensions`):
+  - A jar's `fabric.mod.json` lists the extensions it holds as the custom entrypoints `avatarbending:extension` and
+    `avatarbending:client_extension`. Classic lite lists none.
+  - `Extensions.init` loads them after the shared registries and logs "0 extension(s) loaded" in classic lite. Every
+    hook then answers the shared way: nothing refused, nothing guarded, no form, vanilla camera and fog.
+- **`tools/editions_modules.py`** lists each module's Java files, resources, structures, advancements, lang patterns,
+  config sections, sound patterns and traces. Traces are names that must not appear anywhere in a jar without it.
+  `EDITIONS['classic-lite']` leaves out `koizilla`, `wilds` and `trials`; the libraries `talk` and `stones` follow
+  (`library_of`).
+- **`tools/gen_editions.py`** writes `editions/classic-lite.json` and `editions/classic-lite/resources/`:
+  - the JSON holds the sources and resources classic lite is built without, its gone classes, ids and sounds, and its
+    traces;
+  - the resources are the 16 shared files rewritten without the left-out parts: the lang file, `sounds.json`, the
+    config defaults and their history, tags, the four chest loot tables, the achievement icon item, `fabric.mod.json`
+    ("Avatar Bending Classic Lite", no extension entrypoints, only the two shared mixin configs).
+
+  Beyond the module lists it also leaves out what only left-out code registers, draws, plays or names: blockstates,
+  models, textures, block loot tables, effect icons, sound cues, sound events, ogg files and lang keys. It refuses to
+  write the edition while anything kept still names something left out.
+- **`build.gradle`**: `-Pclassic -Plite` picks `editions/classic-lite.json`. It excludes those files from the main
+  and client source sets and adds `editions/classic-lite/resources` to `processResources`, where those files win.
+  The jar is named `avatarbending-classic-lite-<version>.jar`, and no sources jar is built for it.
+- **`Edition.title()`** reads the jar's name from its own metadata ("Avatar Bending Classic Lite"). It appears in the
+  start-up log line `"{} initialized"` and in the smoke test's first line. There is no other edition switch in code.
+- **The classic lite jar's data, by kind** (1,308 resource files, against 2,351 in the full jar's sources):
 
   | Kind | Count | What |
   |---|---|---|
   | advancements | 38 | |
-  | animation JSON files | 148 | |
-  | sound cue files | 279 | |
-  | damage types | 8 | |
+  | animation JSON files | 147 | |
+  | sound cue files | 168 | |
+  | sound files (ogg) | 238 | |
+  | damage types | 7 | air, water, ice, fire, lightning, earth, blood |
   | dimension | 1 | `spirit_world` |
   | structure templates | 26 | the eight structures' parts and `spirit_island.nbt` |
   | worldgen structures | 8 | |
   | structure sets | 7 | |
   | biome | 1 | `spirit_meadow` |
   | recipes | 2 | waterskin, wind staff |
-  | chest loot tables | 8 | plus the 49 block loot tables |
+  | chest loot tables | 8 | (no block loot tables: every one belonged to the wilds' blocks) |
 
-  To list it again, apply both exclude lists to `src/main/resources` and add the two `src/*/resources` folders.
+  To list it again, take `src/main/resources` and `src/client/resources` without the paths in
+  `editions/classic-lite.json` and add `editions/classic-lite/resources`.
 
-**Making something differ only in classic lite**: there is no single flag. Use
-`Edition.classic() && Edition.lite()` in code, or a data file that only one of the exclude lists removes. Prefer
-gating by feature ("this belongs to the wilds", "this belongs to the trials") over gating by jar: a feature gate is
-right for all four jars at once.
+**Making something differ only in classic lite**: there is no flag, on purpose. A difference belongs to a feature
+("this is part of the wilds", "this is part of the trials"): put it in that extension, and every jar is right at once.
 
-### 1.5 Code that is compiled in but dormant in classic lite
+### 1.5 Code that is not in classic lite
 
-Leave these alone unless you work on the full jar, and never call into them from classic lite features.
+These are not compiled into classic lite (the module lists in `tools/editions_modules.py` are the exact list). Never
+call into them from shared code.
 
-- **Koizilla**:
-  - common: `ability/koizilla/*`, `entity/KoizillaEntity`, `KoiBody`, `KoiChunk`, `KoiWaterEntity`,
-    `WhirlpoolEntity`, `mixin/LevelMixin` (it runs, but finds no Koizilla pieces);
-  - client: `client/koizilla/KoizillaClient`, `client/render/Koizilla*`, `KoiChunkRenderer`, `KoiWaterRenderer`,
-    `WhirlpoolRenderer`, `client/water/WhirlpoolHoles`, `client/mixin/FluidRendererMixin`, `client/fx/KoizillaClientFx`,
-    `client/render/model/RigAsset`, and the hotbar waves in `FightingHud`.
-- **Spirit wilds**:
-  - common: `spirit/SpiritWilds`, `SpiritSpawner`, `Insanity`, `LostSoulSpawner`, `PeacefulLoot`, `Talk`,
-    `spirit/library/*`, `spirit/koh/*`, `npc/Spirit`, `npc/LostSoul`, `effect/PeaceOfMindEffect`,
-    `effect/SpiritPassageEffect`, `world/entrance/*`, `world/feature/*`;
-  - blocks: `block/Entrance*`, `KohLairBlock`, `Library*Block`, `PrismCrystalBlock`, `MoonLotusBlock`,
-    `SpiritMarkerBlock`;
-  - mixins: `mixin/NoiseBasedChunkGeneratorMixin`, `ServerLevelMixin` (the wilds' build limits),
-    `ServerExplosionMixin` (protects entrances), `CraftingMenuMixin` (the library's mark);
-  - client: `client/fog/InsanityClient`, `client/koh/KohClient`, `client/fx/KohClientFx`, `LibraryClientFx`,
-    `EntranceClientFx`, `SpiritClientFx`, `client/render/KohRenderer`, `LostSoulRenderer`, `SpiritRenderer`,
-    `WanShiTongRenderer`, `FacelessLayer`, `client/screen/TalkScreen`.
-- **Trials**: `trials/*` (except that `TrialsTest.classic` runs in the smoke test), `entity/TrialOrb`, `TrialRing`,
-  `block/TrialTileBlock`, `TrialVeilBlock`, `TrialWaterBlock`, `item/PotionOfTrialsItem`, client `TrialOrbRenderer`,
-  `TrialRingRenderer`, `TrialsClientFx`.
+- **Koizilla**: `ability/koizilla/*` (with `KoizillaExtension`, `KoizillaEntities`, `KoizillaCommands`,
+  `KoizillaMoves`, `KoizillaTest`), `entity/KoizillaEntity`, `KoiBody`, `KoiChunk`, `KoiWaterEntity`, `WhirlpoolEntity`,
+  `mixin/koizilla/*`; client `client/koizilla/*`, `client/render/Koizilla*`, `KoiChunkRenderer`, `KoiWaterRenderer`,
+  `WhirlpoolRenderer`, `client/water/WhirlpoolHoles`, `client/fx/KoizillaClientFx`, `client/render/model/RigAsset`,
+  `client/mixin/koizilla/*`.
+- **Spirit wilds**: `spirit/wilds/*` (with `WildsExtension`, `WildsBlocks`, `WildsEntities`, `WildsEffects`,
+  `WildsPotions`, `WildsWorldgen`, `WildsAchievements`, `WildsTest`), `spirit/library/*`, `spirit/koh/*`,
+  `spirit/SpiritWilds`, `SpiritSpawner`, `Insanity`, `LostSoulSpawner`, `PeacefulLoot`, `npc/Spirit`, `npc/LostSoul`,
+  `effect/PeaceOfMindEffect`, `effect/SpiritPassageEffect`, `world/entrance/*`, `world/feature/*`, the wilds' blocks,
+  `mixin/wilds/*`; client `client/wilds/*`, `client/fog/*`, `client/koh/*`, their `*ClientFx` and renderers.
+- **Trials**: `trials/*` (with `TrialsExtension`, `TrialsRegistry`, `TrialBlocks`, `TrialsTest`), `entity/TrialOrb`,
+  `TrialRing`, `block/Trial*Block`, `item/PotionOfTrialsItem`, `mixin/trials/*`; client `client/trials/*`,
+  `TrialOrbRenderer`, `TrialRingRenderer`, `TrialsClientFx`.
+- **Libraries**: `talk/*`, `client/talk/*`, `client/screen/TalkScreen` and `stones/*`.
 
 Shared pieces that classic lite **does** use, though they were built for a left-out feature:
 
@@ -220,7 +222,8 @@ Shared pieces that classic lite **does** use, though they were built for a left-
 - `PartPiece.fillWins` (structure blending);
 - `world/Soil`;
 - `debug/StructurePlacer`;
-- the `Payloads.PlayerSetting` packet.
+- the `Payloads.PlayerSetting` packet;
+- `npc/Boss` (a creature fought as a boss without being a bender), `entity/OwnedPart`.
 
 ---
 
@@ -318,28 +321,31 @@ Shared pieces that classic lite **does** use, though they were built for a left-
 
 `.github/workflows/build.yml` runs on every push except to `ci-inspect`. Its build job runs these steps in order:
 
-1. `./gradlew build` (the full jar) and its server smoke test: `AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`.
-2. The lite jar: build `-Plite` and smoke-test it. It deletes `build/resources/main` and uses a fresh `run/world`
-   first.
-3. **"classic editions (build and server smoke tests)"**: a loop over `"-Pclassic"` and **`"-Pclassic -Plite"`**. The
-   second pass builds classic lite and smoke-tests it on a fresh server and world.
+1. **"editions up to date"**: `python3 tools/gen_editions.py --check` (fails while `editions/` is stale).
+2. `./gradlew build` (the full jar) and its server smoke test (`AVATARBENDING_SMOKE_TEST=1 ./gradlew runServer`), then
+   `check_edition.py full`.
+3. **"lite and classic editions (build, server smoke test, edition check)"**: a loop over `lite`, `classic` and
+   **`classic-lite`** (`-Pclassic -Plite`). Each pass:
+   - deletes `build/classes` and `build/resources` and builds;
+   - smoke-tests the jar on a fresh `run/world` with `AVATARBENDING_AUDIT_FILE` set (one `run/config` for all, so each
+     pass also takes the settings it does not have out of the config file);
+   - runs `tools/ci/check_edition.py <edition> <jar> <audit> build/libs --also run/config/avatarbending.json
+     run/config/avatarbending.defaults.json`.
 4. With `[release]` in the commit message: a **draft release** "Avatar Bending test build `<short sha>`" with all four
    jars, attached by their exact names (`V=$(sed -n 's/^version=//p' gradle.properties)`).
 
 Each smoke test passes when the server log contains `SMOKE TEST PASSED` and no `ERROR` line from avatarbending. If
 compilation fails, an extra `errors` job prints only the compiler errors.
 
-**A classic lite pass is good when** the job log, after the line `== -Pclassic -Plite`, shows:
+**A classic lite pass is good when** the job log, after the line `== classic-lite (-Pclassic -Plite)`, shows:
 
+- `Config: N settings this version does not have were taken out of avatarbending.json.` (after the classic pass);
+- `0 extension(s) loaded`;
 - `Smoke test enabled (Avatar Bending Classic Lite): the server stops once it has started and been checked`;
-- `World test: the lite jar leaves out the Koizilla and the spirit wilds` (`WorldTest.liteLeavesOut`);
-- `World test: the classic jar leaves out the trials of the Avatar` (`TrialsTest.classic`);
-- `SMOKE TEST PASSED`.
-
-The step fails unless the server log holds `SMOKE TEST PASSED` and `World test: the classic jar leaves out the
-trials`, and no avatarbending `ERROR` line. The server's start-up line `Avatar Bending Classic Lite initialized`
-(`AvatarBending.java:76`) is written to `server-classic.log` but not echoed into the job log, and that file is not
-kept (the `server-log` artifact holds only the full edition's `server.log`).
+- `Edition audit: N lines written to .../audit-classic-lite.txt` (3,069 in run #461);
+- `SMOKE TEST PASSED`;
+- `EDITION CHECK PASSED: classic-lite (avatarbending-classic-lite-0.1.0.jar: nothing of koizilla, stones, talk,
+  trials, wilds)`.
 
 ### 3.3 Waiting for CI and reading logs
 
@@ -357,10 +363,10 @@ Limits and traps:
   (`actions_list`, `get_job_logs`) instead, `CLAUDE.md` explains them.
 - The CI log only keeps lines matching ERROR, WARN or Exception from the game, so a crash's stack frames are not in
   it. Put what a failure needs into the problem text of the test.
-- Each smoke step echoes only the server log lines its `grep -E` matches. The classic loop's pattern is
-  `SMOKE TEST|Smoke test|World test: the (lite|classic)|ERROR|WARN|Exception|Caused by`, with "Gameplay test" lines
-  dropped. The world test's other "World test:" lines are never shown, so a failure has to say everything in its
-  problem text.
+- Each smoke step echoes only the server log lines its `grep -E` matches. The editions loop's pattern is
+  `SMOKE TEST|Smoke test|Edition audit|Config:|extension|ERROR|WARN|Exception|Caused by`, with "Gameplay test" lines
+  dropped. The world test's "World test:" lines are never shown, so a failure has to say everything in its problem
+  text. `check_edition.py` prints each problem as `EDITION CHECK PROBLEM: ...`.
 - A `NullPointerException` without a message is an `Objects.requireNonNull` or a switch on null inside Minecraft.
 
 ### 3.4 The download link
@@ -377,12 +383,14 @@ Don't delete releases.
 ### 3.5 In-game screenshots (`[shots]`)
 
 - **How it runs**: a commit whose message contains `[shots]` also runs the `shots` job. A real client runs
-  `src/gametest` under Xvfb with Mesa's software rendering. It is compiled only with `-PclientShots` and always as the
-  **full** edition.
+  `src/gametest` under Xvfb with Mesa's software rendering, compiled only with `-PclientShots`. Since round 30 it runs
+  twice: the **full** edition with every test, then **classic lite** with the shared tests only (the tests of the
+  left-out parts are not compiled and their entrypoints are taken out of the test mod's `fabric.mod.json`). The
+  pictures are named `full-*` and `classic-lite-*`.
 - **Getting the pictures**: they are printed into the job's log as base64. Run `tools/ci/unfold_log.py`, then
   `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
-- **Which tests matter for classic lite**: `AbilityShots` (the moves, also in first person) and `BlueFireChecks`.
-  `KoizillaShots`, `SpiritWildsShots`, `EntranceShots` and `TrialsShots` show left-out features.
+- **Which tests run for classic lite**: `AbilityShots` (the moves, also in first person) and `BlueFireChecks`.
+  `KoizillaShots`, `SpiritWildsShots`, `EntranceShots` and `TrialsShots` show left-out features (full edition only).
 - **Known limits**:
   - 26.3 opens its window with SDL3; under Xvfb only EGL works (`SDL_VIDEO_FORCE_EGL=1`).
   - A shot taken 20 ticks after raising the view distance shows only fog; wait about 100 ticks.
@@ -931,19 +939,19 @@ The tree, by parent:
 
 ```
 build.gradle, gradle.properties, settings.gradle, gradlew   Loom, MC 26.3, Fabric; the edition flags (-Plite, -Pclassic, -PclientShots)
-.github/workflows/build.yml    build → smoke tests of all four jars → [release] draft; shots job ([shots])
+.github/workflows/build.yml    editions check → build and smoke tests of all four jars, edition checks → [release] draft; shots job ([shots])
 .github/workflows/inspect.yml  pushes to ci-inspect: questions about the 26.3 jars
-lite/excludes.txt, classic/excludes.txt     what the lite / classic jars leave out (generated)
-src/lite/resources, src/classic/resources   their markers and replacement files (generated)
+editions/<edition>.json        what each edition is built without (generated by tools/gen_editions.py)
+editions/<edition>/resources/  the shared files rewritten for it, fabric.mod.json among them (generated)
 src/main/java/com/avatarbending/      common code (both sides)
-  AvatarBending, Edition, ServerEvents
-  ability/ (+ air water fire earth lightning blood avatar | koizilla)   framework and every ability
+  AvatarBending, Edition, ServerEvents; extension/ (the hooks)
+  ability/ (+ air water fire earth lightning blood avatar | koizilla: not in classic lite)   framework and every ability
   advancement/ anim/ bender/ block/ combat/ command/ config/ debug/ effect/ entity/ item/ mixin/ net/ npc/
-  registry/ sound/ spirit/ (+ library/ koh/: dormant) trials/ (dormant) util/ water/
-  world/ (+ structure/ sanctuary/ oasis/ raid/ | entrance/ feature/: dormant)
+  registry/ sound/ spirit/ util/ water/ | spirit/wilds/ library/ koh/ trials/ talk/ stones/: not in classic lite
+  world/ (+ structure/ sanctuary/ oasis/ raid/ | entrance/ feature/: not in classic lite)
 src/client/java/com/avatarbending/client/   client-only code
-  AvatarBendingClient, ClientState; air/ anim/ earth/ fire/ fx/ gui/ hud/ input/ mixin/ net/ render/ (+ model/
-  organic/) screen/ sound/ water/ | fog/ koh/ koizilla/ (dormant)
+  AvatarBendingClient, ClientState; extension/ (the hooks); air/ anim/ earth/ fire/ fx/ gui/ hud/ input/ mixin/ net/
+  render/ (+ model/ organic/) screen/ sound/ water/ | fog/ koh/ koizilla/ wilds/ trials/ talk/: not in classic lite
 src/gametest/   client screenshot tests (only with -PclientShots)
 src/main/resources/
   fabric.mod.json, avatarbending.mixins.json, avatarbending_defaults.json, avatarbending_old_defaults.json
@@ -964,21 +972,24 @@ docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSE
 
 1. `BendingConfig.load` (the config first);
 2. `Abilities.bootstrap`;
-3. registries: `ModAttachments`, `ModEffects`, `ModPotions` (wilds potions null in lite), `PeacefulLoot` (returns in
-   lite), `ModGameRules`, `ModSounds`, `ModBlocks` (also `initCache()` on every state of the mod's blocks, a 26.3
-   need), `ModItems` (creative tabs gated by edition), `ModEntities`, `ModStructures`, `Npcs` (types, eggs,
-   attributes, spawns, death handling), `BendersBlessing`, `ModParticles`;
-4. each element's `<El>Abilities.register()` (air, fire, lightning, earth, water, blood, avatar, koizilla);
-5. `AvatarState.init`, `Achievements.init`, `ServerNetworking.register`, `ServerEvents.register`,
+3. registries: `ModAttachments`, `ModEffects` (`burn_out`, `wet`), `ModGameRules`, `ModSounds`, `ModItems`,
+   `ModEntities`, `ModStructures`, `Npcs` (types, eggs, attributes, spawns, death handling), `BendersBlessing`,
+   `ModParticles`;
+4. each element's `<El>Abilities.register()` (air, fire, lightning, earth, water, blood, avatar);
+5. `Extensions.init`: the extensions the jar holds register what they add (none in classic lite; "0 extension(s)
+   loaded");
+6. `ModBlocks.init` (also `initCache()` on every state of the mod's blocks, a 26.3 need, after the extensions so
+   theirs are included);
+7. `AvatarState.init`, `Achievements.init`, `ServerNetworking.register`, `ServerEvents.register`,
    `SmokeTest.register`, the commands;
-6. the log line `"{} initialized"` with `Edition.title()`.
+8. the log line `"{} initialized"` with `Edition.title()`.
 
 **Client** (`AvatarBendingClient.onInitializeClient`):
 
 1. `Keys.register`, `ClientNetworking.register`, the effect registrations;
 2. one end-of-tick hook: `FightingInput`, `PoseLayer`, `FrozenPoses`, `ShellGrowth`, `ClientSounds`, `ScooterRide`,
-   `GliderFlight`, `TsunamiClient`, `FireJetClient`, `TsunamiView`, `ClashRenderer`, and the config save. The
-   Koizilla, insanity and Koh client ticks are also called; they do nothing in classic lite.
+   `GliderFlight`, `TsunamiClient`, `FireJetClient`, `ClientExtensions.tick` (nothing in classic lite), `TsunamiView`,
+   `ClashRenderer`, and the config save.
 3. HUD elements through `HudElementRegistry`:
    - the fighting hotbar replaces `VanillaHudElements.HOTBAR`;
    - stamina, glider meter and spirit ring after it;
@@ -986,6 +997,7 @@ docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSE
    - the cinema bars, clash meter and sanctuary blackout last;
    - `INFO_BAR` and `EXPERIENCE_LEVEL` hidden while fighting.
 4. Start-of-tick hooks for every `*ClientFx`, `Vfx`, `DustClouds`, `LocalRestraint`, `SeismicClient` and others.
+5. `ClientExtensions.init` last: the client halves of the extensions the jar holds (none in classic lite).
 
 ### 5.3 How one bend works, end to end
 
@@ -997,7 +1009,7 @@ docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSE
      `AvatarMoves.replacement` swaps the slot's ability.
    - **Checks**, in a fixed order: element and unlocked → fighting mode → burn-out → restrained (frozen, puppeted,
      stunned) → exclusive toggle → cooldown → stamina → water source → the ability's own `canStart`. Extra refusals:
-     possession (`possessing`), `Trials.bendingBlocked`, never true in classic lite.
+     possession (`possessing`), `Extensions.bendingRefusal` (an extension's own refusal; none in classic lite).
    - A failure sends `Payloads.Fail(reason, abilityId)`; the client shows `message.avatarbending.fail.<reason>` and
      plays a failure sound.
 3. **Start**: `AbilityImpl` creates the `ActiveAbility` subclass. `start(fullMoon, noon)` applies a variant only if
@@ -1006,7 +1018,7 @@ docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSE
    (`anim/AnimationSync`) and schedules the animation's `events` on the ability. On that tick `onEvent("release")`
    fires and the event's sound cue plays: damage, sound and particles land together.
 5. **Effect**: an effect entity (`entity/*`) or a direct hit. Hits go through `combat/BendingDamage`:
-   - eight damage types: air, water, ice, fire, lightning, earth, blood, and the dormant `lost_mind`. They bypass
+   - seven damage types: air, water, ice, fire, lightning, earth, blood. They bypass
      armour; tag `avatarbending:bending`.
    - `Modifiers` multipliers;
    - shields, spheres, Tide Shield, Flame Guard reflection, PvP and team checks;
@@ -1038,7 +1050,7 @@ would.
   | `avatarbending:public` → `PublicBenderState` | Synced to everyone tracking; rebuilt from the other two. What other clients need to draw: element, blue fire, stance, glows, per-ability visual flags |
   | `spirit_return` | Where to send a player back from the Spirit World |
   | `possession_backup`, `possessed_mode`, `disguise` | Puppet Master possession (section 5.11) |
-  | `trial_state` | The trials (dormant) |
+  | `last_level` | The level a player was last in, so a jar without that level sends them to their respawn point (`world/LostLevel`, decision 138) |
 
 - **Helpers**:
   - `Benders`: lookups and sync (`Benders.data(p)`, `runtime(p)`, `publicState(e)`, `syncData`, `refreshPublic`).
@@ -1160,9 +1172,9 @@ would.
 
 The mod's own data-driven pose layer (no library supports 26.3); players and NPCs animate the same way.
 
-**Files**: `data/avatarbending/bending_animation/<group>/<name>.json`, id `<group>/<name>`. There are 148 in the
-classic lite jar: air 25, avatar 21, blood 4, common 9, earth 26, fire 27, lightning 4, water 31, and one dormant
-koizilla file. `NOTES.md` appendix B lists every file with its motion.
+**Files**: `data/avatarbending/bending_animation/<group>/<name>.json`, id `<group>/<name>`. There are 147 in the
+classic lite jar: air 25, avatar 21, blood 4, common 9, earth 26, fire 27, lightning 4, water 31 (the Koizilla's one
+file is not in it). `NOTES.md` appendix B lists every file with its motion.
 
 ```jsonc
 {
@@ -1278,7 +1290,7 @@ koizilla file. `NOTES.md` appendix B lists every file with its motion.
   1. change `tools/gen_structures.py` and run it (it writes the `.nbt` templates, worldgen JSON, sets and tags);
   2. preview with `python3 tools/structure_preview.py [name/part] [--structure <name>] [--view se] [--cut-z N]`
      (`--structure` draws a whole layout on hills) and look at the PNGs with Read;
-  3. rerun `tools/gen_lite.py`;
+  3. rerun `tools/gen_editions.py`;
   4. check that the world test still passes.
 
   `tools/nbt.py` is the NBT writer. Spacing is in `worldgen/structure_set/<name>.json`, biomes in
@@ -1294,7 +1306,8 @@ koizilla file. `NOTES.md` appendix B lists every file with its motion.
   server's gameplay config, so the HUD matches), `OpenScreen`, `Fx`, `Clash`, `Tsunami` (sent every tick to players
   near the wave), `MeditationProgress`, `SeismicTargets`, `Stamina`, `Puppet` (Hama's hold: her movement keys and
   look for the held player's own client, `client/water/LocalRestraint`, every tick).
-- **Dormant in classic lite**: `KohCue`, `KohAnswer`, `TalkChoice`, `KoiDomain`.
+- **Not in classic lite**: the extensions register their own packets (`koh_cue`, `koh_answer`, `talk_choice`,
+  `koi_domain`) with `Payloads.newType`; none of them exists there.
 
 ### 5.14 HUD and screens (client)
 
@@ -1333,7 +1346,9 @@ koizilla file. `NOTES.md` appendix B lists every file with its motion.
   `water`, `animation`, `sound`, `debug`, `combat` (`mobs`, `beams`, `beamClash`), `items` (`windStaff`), `npc`
   (`abilities`, `spawnWeight`, `characters`, `blessing`, `boss`), `spirit` (`minigame`, `avatars`), `evil`, and
   `abilities.<air|water|blood|fire|lightning|earth>.<name>`.
-- **Dormant sections**: listed in 1.3.
+- **The left-out parts' sections** (`koizilla`, `abilities.koizilla`, `spiritWilds`, `entrances`, `fogOfLostSouls`,
+  `spirits`, `library`, `koh`, `trials`) are not in classic lite's defaults. Loading a file an earlier jar wrote takes
+  them out (`ConfigTree.dropRetired`, from the record of seen defaults); keys a player added themselves stay.
 - **In data packs instead**: structure spacing (`worldgen/structure_set/`) and chest loot (`loot_table/chests/`).
 
 ### 5.16 Mixins
@@ -1349,7 +1364,7 @@ koizilla file. `NOTES.md` appendix B lists every file with its motion.
 | `MannequinAccess` | The possession shell |
 | `PistonBaseBlockMixin` | Temp blocks can't be pushed |
 | `ServerGamePacketListenerImplMixin` | Possession |
-| `ServerPlayerMixin` | Vanilla exp → bending exp; the trial gear's drops, dormant |
+| `ServerPlayerMixin` | Vanilla exp → bending exp |
 | `StructureTemplateAccess` | Part footprints |
 | `WindStaffGlideMixin` | Glider for air benders and avatars only |
 
@@ -1372,8 +1387,11 @@ Client (`avatarbending.client.mixins.json`):
 | `MouseHandlerMixin` | Slot wheel |
 | `SoundOptionsScreenMixin` | The volume slider |
 
-**Dormant in classic lite**: `LevelMixin` (Koizilla pieces), `NoiseBasedChunkGeneratorMixin`, `ServerLevelMixin`,
-`ServerExplosionMixin`, `CraftingMenuMixin`, client `FluidRendererMixin`.
+**Not in classic lite**: the extensions' own mixin configs and their mixins: `avatarbending.koizilla.mixins.json`
+(`LevelMixin`, `KoiEntityMixin`, `KoiPlayerMixin`), `avatarbending.koizilla.client.mixins.json`
+(`FluidRendererMixin`, `KoiEntityRendererMixin`), `avatarbending.wilds.mixins.json` (`NoiseBasedChunkGeneratorMixin`, `ServerLevelMixin`,
+`ServerExplosionMixin`, `CraftingMenuMixin`, `ConsumeMixin`) and `avatarbending.trials.mixins.json` (`TrialGearMixin`).
+Classic lite's `fabric.mod.json` lists only the two shared configs.
 
 ---
 
@@ -1398,26 +1416,32 @@ variable `AVATARBENDING_SMOKE_TEST` is set.
      - evil meter points and bands;
      - a sword kill is no bending kill, a blood kill is;
      - possession of a fake player and of a skeleton, and a cow refused.
-   - `liteLeavesOut`: no wilds dimension, structures, potions or achievements; Tui and La's achievement present; the
-     Koizilla stat ignored; the Water Tribe loot table present.
    - `earthLift`: a grown tree found whole, a log column that is no tree, a radius-5 lawn piece, and a dropped mass
      landing on the grid.
-   - `TrialsTest.classic`:
-     - no layout, dimension, files or trial achievements; Avatar of Everything present;
-     - a brought Potion of Trials refused and kept;
-     - `Trials.rejoined` sends a fake player saved in the hall home with their things.
+   - `Extensions.worldTest`: each extension checks its own things (`KoizillaTest`, `WildsTest`, `TrialsTest`); none
+     runs in classic lite. Round 24's `liteLeavesOut` and round 29's `TrialsTest.classic` went with the code they
+     needed: the edition check (below) proves the absence now.
    - `ProgressionTest` (every jar):
      - every ability 1 is free;
      - water's order (Water Whip slot 1 tap, Tide Shield ability 2 in slot 2 at its threshold);
      - a round 26 save migrated;
      - vanilla exp a fifth and capped;
      - `avatarCard`: the Avatar picked through `chooseFromScreen`, a second pick refused.
+   - `LostLevelTest` (every jar): a player saved in a level the world has stays put on joining; one saved in a level
+     it does not have is put at their respawn point; the level kept is the one they are in.
 3. **`GameplayTest`**, in arenas in the Spirit World's void:
    - every hostile bender variant fights a motionless iron golem and must hurt it within 30 s;
    - **every ability** (`Abilities.all()` except passives, triggers and Koizilla moves) is cast by an NPC at a golem
      10 blocks away, driven as a player would, then in its full-moon, noon and sub variants; ranged attacks must
      hurt the golem;
    - afterwards no effect entities, temp blocks, lights or running abilities may be left.
+
+4. **`SmokeTest.check`** starts with `ConfigTree.dropRetired` on its own (retired keys out, own keys kept).
+5. **`debug/EditionAudit`** (with `AVATARBENDING_AUDIT_FILE` set) writes every registry entry of the mod's namespace,
+   every advancement and every command path; **`tools/ci/check_edition.py`** then checks the jar, that list and the
+   config file the jar wrote (section 3.2).
+6. **The shots job** (`[shots]`) starts a real classic lite client and runs `AbilityShots` and `BlueFireChecks`
+   (section 3.5).
 
 **What CI cannot check**: anything visual or audible, the client's input, two players, and the feel of a move.
 That's what `TESTING.md`'s per-round checklists are for. Write them for the owner.
@@ -1464,8 +1488,7 @@ block entity" warning while placing the air temple cave (run #456).
 - **Textures**: the generator scripts (`gen_textures.py` calls `ui_textures`, `ability_icons`, `item_textures`,
   `spirit_textures`, `quest_textures`, `sanctuary_textures`, `oasis_textures`, `npc_skins`, `official_symbols`,
   `vfx_textures`, `matter_textures`, ...). Then `gen_assets_todo.py`. Review the PNGs with Read before committing.
-- **Structures**: section 5.12. **Achievements**: `tools/gen_advancements.py`, then `tools/gen_lite.py` and
-  `tools/gen_classic.py`.
+- **Structures**: section 5.12. **Achievements**: `tools/gen_advancements.py`, then `tools/gen_editions.py`.
 - **A new block**: register it in `ModBlocks` (its states get `initCache()` there). If it is solid, add it to the
   motion tags (`gen_structures.py`). Add its model, blockstate and loot table through the generators.
 - **Generator order** after big changes:
@@ -1474,10 +1497,15 @@ block entity" warning while placing the air temple cave (run #456).
   3. `gen_lang.py`;
   4. `gen_advancements.py`;
   5. `gen_structures.py`;
-  6. `gen_lite.py` and `gen_classic.py`;
-  7. `gen_config_history.py` (if defaults changed);
+  6. `gen_config_history.py` (if defaults changed);
+  7. `gen_editions.py`;
   8. `gen_assets_todo.py`;
   9. `gen_notes_index.py`.
+- **Something for the Koizilla, the spirit wilds or the trials** (full, lite or classic jars only): put it in that
+  extension's packages (or list the file in its module in `tools/editions_modules.py`), register it from the
+  extension's `init`, reach shared code through a hook (add one to `Extension` / `ClientExtension` that defaults to
+  the shared way if none fits), put mixins in its mixin config, then run `gen_editions.py` and fix what it reports.
+  Never add to `ALLOW` to silence it.
 - **Blender models and cutscenes**: change the script in `tools/blender/`, run it with `bpy`, look at
   `tools/blender/previews/` with Read.
 - **Delegating art**: parallel sub-agents worked well for skins, textures and structures, but only when the owner or
@@ -1495,8 +1523,7 @@ block entity" warning while placing the air temple cave (run #456).
 | structure `.nbt`, `worldgen/structure*`, structure tags, motion tags | `tools/gen_structures.py` |
 | `data/avatarbending/advancement/**` | `tools/gen_advancements.py` |
 | textures and `tools/manifest_textures.json` | `tools/gen_textures.py` and the `tools/*_textures.py` scripts |
-| `lite/excludes.txt`, `src/lite/resources` | `tools/gen_lite.py` |
-| `classic/excludes.txt`, `src/classic/resources` | `tools/gen_classic.py` |
+| `editions/**`, `src/main/resources/fabric.mod.json` | `tools/gen_editions.py` (from `tools/editions_modules.py`) |
 | `avatarbending_old_defaults.json` | `tools/gen_config_history.py` |
 | `ASSETS_TODO.md` | `tools/gen_assets_todo.py` |
 | the `NOTES.md` appendix (between `generated:begin`/`end`) | `tools/gen_notes_index.py` |
@@ -1615,6 +1642,10 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
 - **Round 28**: vanilla exp only a fifth, at most 50 a day.
 - **Round 29**: the classic editions, the first build of classic lite. Release: "Avatar Bending test build 89058cc",
   CI run #457, https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-5de13fd586c252b8ae61
+- **Round 30** (decision 138): no trace of what a jar leaves out. The Koizilla, the spirit wilds and the trials became
+  removable extensions and the editions generated data (`gen_editions.py`). A jar check runs in CI; retired settings
+  are taken out of the config file; a player saved in a missing level wakes at their respawn point; the oasis seal no
+  longer makes world generation warn.
 
 ---
 
@@ -1622,8 +1653,8 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
 
 - **Unseen by the owner**:
   - most animations, effects, sounds and screens since round 20;
-  - rounds 25 to 29 entirely (the earth's old looks, fire over ice, Fire Jet's pose, vanilla exp, the free first
-    ability, the water slot order, the classic jars).
+  - rounds 25 to 30 entirely (the earth's old looks, fire over ice, Fire Jet's pose, vanilla exp, the free first
+    ability, the water slot order, the classic jars, the jars without a trace).
 
   Keep writing "implemented, not visually verified / not heard".
 - **Seen only offline**: the Blender models and cutscenes, in Blender renders with stand-ins. The camera roll's
@@ -1647,8 +1678,10 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
   - the soldiers' extra fire-lands spawn weight is off by default;
   - Earth 3 is pillar or bridge depending on the look;
   - Frost Barrage is not given to NPCs.
-- **Edition-specific**: the left-out features' code, art and registry entries stay in the jar (1.3). Use one jar per
-  world and server.
+- **Edition-specific**: a world moved to classic lite loses what it leaves out (1.3); the respawn-point rescue needs a
+  save written by a round 30 jar or later. Use one jar per world and server.
+- `gen_editions.py` follows names written out in code and data: a sound, lang key or texture name put together while
+  the game runs is not seen (the jar check still catches the left-out parts' own names).
 
 ---
 
@@ -1666,7 +1699,7 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
   - appendix G: every class.
 
   Skip what section 1.3 lists as left out.
-- **`PLAN.md`** §18: decisions 1–137. Those about the left-out features are 126–132 in part, 135 in part and 137.
+- **`PLAN.md`** §18: decisions 1–138. Those about the left-out features are 126–132 in part, 135 in part, 137 and 138.
 - **`PROGRESS.md`** and **`TESTING.md`**: per round, what was done and what to check in game.
 - **`README.md`**: the player's manual. Its sections on the Koizilla, the spirit wilds, the element entrances and the
   trials do not apply to classic lite.
