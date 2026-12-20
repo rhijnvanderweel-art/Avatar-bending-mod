@@ -1,9 +1,3 @@
-javapg net.minecraft.core.RegistryAccess registries|RegistryEntry|lookup
-javap net.minecraft.core.RegistryAccess$RegistryEntry
-javapg net.minecraft.core.Registry keySet|key\(|getKey
-javapg net.minecraft.resources.ResourceKey identifier|location|registry
-javapg net.minecraft.server.MinecraftServer getCommands|registryAccess|getAdvancements
-javapg net.minecraft.commands.Commands getDispatcher
-javapg com.mojang.brigadier.tree.CommandNode getChildren|getName|getChild
-javapg net.minecraft.server.ServerAdvancementManager getAllAdvancements
-javapg net.minecraft.core.registries.BuiltInRegistries REGISTRY
+src net.minecraft.server.players.PlayerList
+javapg net.minecraft.server.level.ServerPlayer findRespawnPositionAndUseSpawnBlock|getRespawnConfig|teleport\(
+javapg net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents JOIN
