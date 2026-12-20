@@ -7,6 +7,10 @@ animation file with its motion, every sound cue, every config default, every reg
 one-line description of all 485 classes. Read the relevant NOTES.md section before you change a system.
 `PLAN.md` §18 has the numbered design decisions (137 so far).
 
+**`CLASSIC_LITE.md`** describes the whole mod as the classic lite jar has it (no Koizilla, no spirit wilds, no trials):
+the rules, the CI steps for that jar, every system it contains, the traps, and what is compiled in but switched off.
+Read it first when the work is for classic lite, and update it when you change something a classic lite player notices.
+
 ## The project
 
 A Fabric mod based on *Avatar: The Last Airbender*, for the owner (GitHub user `rhijnvanderweel-art`, repository
