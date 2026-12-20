@@ -579,6 +579,11 @@ public final class WorldTest {
 	}
 
 	/** A fake player for the tests (the extensions' tests too). */
+	/** A block's id path, for problem texts. */
+	public static String blockName(ServerLevel level, BlockPos pos) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
+	}
+
 	public static FakePlayer player(ServerLevel level, String name) {
 		return FakePlayer.get(level, new GameProfile(UUID.nameUUIDFromBytes(("avatarbending:" + name).getBytes()), name));
 	}

@@ -28,6 +28,7 @@ import com.avatarbending.spirit.wilds.WildsBlocks;
 import com.avatarbending.stones.ElementStones;
 import com.avatarbending.spirit.wilds.WildsEffects;
 import com.avatarbending.spirit.wilds.WildsEntities;
+import com.avatarbending.debug.StructurePlacer;
 import com.avatarbending.debug.WorldTest;
 
 /**
@@ -139,8 +140,8 @@ public final class WildsTest {
 				if (Math.abs(q.getX() - middle.getX()) >= r || Math.abs(q.getZ() - middle.getZ()) >= r) {
 					leaked = true;
 					if (firstLeak == Integer.MIN_VALUE) {
-						how = " (out at " + q.toShortString() + ", " + blockName(level, q) + (breach == null ? "" : "; first through "
-								+ breach.toShortString() + ", " + blockName(level, breach) + ", the shape's kind " + shape.kind(breach.getX(), breach.getY(), breach.getZ())) + ")";
+						how = " (out at " + q.toShortString() + ", " + WorldTest.blockName(level, q) + (breach == null ? "" : "; first through "
+								+ breach.toShortString() + ", " + WorldTest.blockName(level, breach) + ", the shape's kind " + shape.kind(breach.getX(), breach.getY(), breach.getZ())) + ")";
 					}
 					break;
 				}
@@ -169,7 +170,7 @@ public final class WildsTest {
 		BlockPos dais = middle.offset(5, 0, 1);
 		BlockState daisState = level.getBlockState(dais);
 		if (daisState.isAir() || com.avatarbending.world.BlockJobs.breakable(level, dais, daisState, 1000f)) {
-			problems.add(name + ": bending may break the dais at " + dais.toShortString() + " (" + blockName(level, dais) + ")");
+			problems.add(name + ": bending may break the dais at " + dais.toShortString() + " (" + WorldTest.blockName(level, dais) + ")");
 		}
 		BlockPos wall = null;
 		int y = (middle.getY() + level.getMinY()) / 2;
@@ -212,7 +213,7 @@ public final class WildsTest {
 			}
 		}
 		if (open != 9) problems.add(name + ": " + open + " of the seal's 9 tiles opened");
-		if (!level.getBlockState(floor).isAir()) problems.add(name + ": opening the seal left " + blockName(level, floor) + " at the bottom of the shaft");
+		if (!level.getBlockState(floor).isAir()) problems.add(name + ": opening the seal left " + WorldTest.blockName(level, floor) + " at the bottom of the shaft");
 		// in the mouth of the shaft: the descent takes them; the seal does not close on them
 		bender.snapTo(middle.getX() + 0.5, middle.getY() - 0.4, middle.getZ() + 0.5, 0f, 0f);
 		com.avatarbending.world.entrance.Entrances.tick(server);
@@ -516,7 +517,7 @@ public final class WildsTest {
 		}
 		wilds.getChunk(0, 0);
 		int ground = wilds.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 8, 8);
-		String top = blockName(wilds, new net.minecraft.core.BlockPos(8, ground - 1, 8));
+		String top = WorldTest.blockName(wilds, new net.minecraft.core.BlockPos(8, ground - 1, 8));
 		// decision 130: over the Drifting Isles the first thing from above may be a floating island
 		boolean isles = wilds.getBiome(new net.minecraft.core.BlockPos(8, -330, 8)).unwrapKey()
 				.map(k -> k.identifier().getPath().equals("drifting_isles")).orElse(false);
@@ -655,10 +656,6 @@ public final class WildsTest {
 		return new Vec3(at.getX() + 0.5, y + 0.1, at.getZ() + 0.5);
 	}
 
-	private static String blockName(ServerLevel level, net.minecraft.core.BlockPos pos) {
-		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
-	}
-
 	/**
 	 * What the spirit wilds' terrain looks like where the ground check failed: the surface the noise alone gives (no
 	 * structures, no surface rules), the real ground at a few places, the biome, the structures there and a column of
@@ -681,7 +678,7 @@ public final class WildsTest {
 				.map(st -> String.valueOf(wilds.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(st))).toList());
 		out.append(" | column");
 		for (int y : new int[] {-383, -380, -376, -372, -366, -356, -346, -336, -326, -316, -300, -260, -200, -100, -10}) {
-			out.append(' ').append(y).append('=').append(blockName(wilds, new net.minecraft.core.BlockPos(8, y, 8)));
+			out.append(' ').append(y).append('=').append(WorldTest.blockName(wilds, new net.minecraft.core.BlockPos(8, y, 8)));
 		}
 		return out.toString();
 	}

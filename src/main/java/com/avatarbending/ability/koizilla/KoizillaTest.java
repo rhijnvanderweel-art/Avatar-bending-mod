@@ -59,7 +59,7 @@ public final class KoizillaTest {
 			if (Math.abs(cut - plain * com.avatarbending.config.BendingConfig.get().f("koizilla.damageTaken")) > 0.01f) {
 				problems.add("koizilla: a hit of " + plain + " is cut to " + cut + ", not to the configured share");
 			}
-			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_FISTS.id())) {
+			if (!com.avatarbending.ability.AbilityRunner.isActive(b, KoizillaMoves.FISTS.id())) {
 				problems.add("koizilla: the fists are not out");
 			}
 			body.tick();
@@ -95,26 +95,26 @@ public final class KoizillaTest {
 			// slot 4: spikes of ice, made of temporary blocks
 			p.setXRot(60f);
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 3, false);
-			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_SPIKES.id())) {
-				problems.add("koizilla: the ice spikes did not start (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_SPIKES) + ")");
+			if (!com.avatarbending.ability.AbilityRunner.isActive(b, KoizillaMoves.SPIKES.id())) {
+				problems.add("koizilla: the ice spikes did not start (" + koiState(p, b, KoizillaMoves.SPIKES) + ")");
 			}
 			for (int k = 0; k < 40; k++) {
 				com.avatarbending.ability.AbilityRunner.tick(server);
 				com.avatarbending.ability.koizilla.IceSpikes.tick(server);
 			}
 			if (com.avatarbending.world.TempBlocks.count() <= tempBefore) {
-				problems.add("koizilla: the ice spikes placed no blocks (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_SPIKES) + ")");
+				problems.add("koizilla: the ice spikes placed no blocks (" + koiState(p, b, KoizillaMoves.SPIKES) + ")");
 			}
 
 			// slot 3: the domain, and no tsunami inside it
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 2, false);
-			if (!com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_DOMAIN.id())) {
-				problems.add("koizilla: the domain did not start (" + koiState(p, b, com.avatarbending.ability.Abilities.KOI_DOMAIN) + ")");
+			if (!com.avatarbending.ability.AbilityRunner.isActive(b, KoizillaMoves.DOMAIN.id())) {
+				problems.add("koizilla: the domain did not start (" + koiState(p, b, KoizillaMoves.DOMAIN) + ")");
 			}
 			for (int k = 0; k < 50; k++) com.avatarbending.ability.AbilityRunner.tick(server);
 			if (!com.avatarbending.ability.koizilla.Domains.inside(level, p.position())) problems.add("koizilla: no domain stands round the giant after the cast");
 			com.avatarbending.ability.AbilityRunner.handleInput(p, com.avatarbending.ability.InputAction.RIGHT_PRESS, false, 1, false);
-			if (com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_WRATH.id())) {
+			if (com.avatarbending.ability.AbilityRunner.isActive(b, KoizillaMoves.WRATH.id())) {
 				problems.add("koizilla: Ocean's Wrath started inside a domain");
 			}
 		} finally {
@@ -141,7 +141,7 @@ public final class KoizillaTest {
 				+ " alive=" + p.isAlive() + " removed=" + p.isRemoved() + " spectator=" + p.isSpectator() + " element=" + b.element()
 				+ " restrained=" + com.avatarbending.ability.Restraints.isRestrained(p) + " possessing=" + Possession.isPossessing(p)
 				+ " cooldown=" + b.runtime().onCooldown(def.id(), b.now()) + " check=" + com.avatarbending.ability.koizilla.Koizilla.check(b)
-				+ " fists=" + com.avatarbending.ability.AbilityRunner.isActive(b, com.avatarbending.ability.Abilities.KOI_FISTS.id())
+				+ " fists=" + com.avatarbending.ability.AbilityRunner.isActive(b, KoizillaMoves.FISTS.id())
 				+ " health=" + p.getHealth() + " stamina=" + b.runtime().stamina() + " at=" + p.blockPosition() + " loaded=" + ((ServerLevel) p.level()).isLoaded(p.blockPosition());
 	}
 }
