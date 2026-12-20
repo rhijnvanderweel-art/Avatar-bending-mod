@@ -1732,7 +1732,13 @@ any missing level). The ask and the Avatar card below still hold; the rest is ho
   - adds `editions/<edition>/resources` to `processResources`, where those files win over the originals;
   - names the jar;
   - builds a sources jar for the full edition only;
-  - refuses `-PclientShots` for a reduced edition.
+  - with `-PclientShots` (the shots job, decision 127), leaves out the client tests of what the edition leaves out
+    (`exclude.gametest_java`) and takes their entrypoint lines out of the test mod's `fabric.mod.json`.
+
+  The shots job starts a client of the full jar and then one of classic lite. It moves each one's pictures out of the
+  game's run folder into `kept-screenshots/` with the edition's name in front (`full-*`, `classic-lite-*`): Loom's
+  `deleteGameTestRunDir` clears that folder, pictures included, when the next client starts. Run #463's full pictures
+  were lost that way; its log still showed that client loading all three extensions and running every test.
 
   `Edition` only reads the jar's name from its own metadata (`Edition.title()`).
 - **CI** (`build.yml`) runs these steps:

@@ -152,6 +152,9 @@ public class AbilityShots implements FabricClientGameTest {
 			shot(context, "a92-earth_lift-tree-88");
 			server.runCommand("execute as @a run bending debug animtest stop");
 			context.waitTicks(30);
+			// the tree goes again (animtest changes nothing, so it still stands seven blocks ahead): it hid the beam clash
+			// further on, which takes place fourteen blocks ahead (decision 138: run #463's shots)
+			server.runCommand("execute as @a at @s run fill ~-4 ~ ~3 ~4 ~10 ~11 minecraft:air");
 
 			// decision 131: the full moon's Water Whip in first person: its lash comes out of the tentacle, not the arm
 			server.runOnServer(srv -> {
@@ -262,7 +265,7 @@ public class AbilityShots implements FabricClientGameTest {
 			context.runOnClient(mc -> {
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 				if (mc.player != null) {
-					// decision 134: up over the ice test's tree, which hid the flyer
+					// decision 134: looking up at the flyer (the Earth Lift test's tree hid it then; it is cleared away now)
 					mc.player.setXRot(-40f);
 					mc.player.xRotO = -40f;
 					mc.player.setYRot(0f);

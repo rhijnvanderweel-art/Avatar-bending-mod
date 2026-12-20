@@ -385,8 +385,9 @@ Don't delete releases.
 - **How it runs**: a commit whose message contains `[shots]` also runs the `shots` job. A real client runs
   `src/gametest` under Xvfb with Mesa's software rendering, compiled only with `-PclientShots`. Since round 30 it runs
   twice: the **full** edition with every test, then **classic lite** with the shared tests only (the tests of the
-  left-out parts are not compiled and their entrypoints are taken out of the test mod's `fabric.mod.json`). The
-  pictures are named `full-*` and `classic-lite-*`.
+  left-out parts are not compiled and their entrypoints are taken out of the test mod's `fabric.mod.json`). After
+  each client, its pictures are moved to `kept-screenshots/` and named `full-*` and `classic-lite-*`: Loom clears the
+  game's run folder (`deleteGameTestRunDir`) when the next client starts.
 - **Getting the pictures**: they are printed into the job's log as base64. Run `tools/ci/unfold_log.py`, then
   `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
 - **Which tests run for classic lite**: `AbilityShots` (the moves, also in first person) and `BlueFireChecks`.

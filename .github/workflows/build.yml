@@ -183,11 +183,13 @@ jobs:
             sleep 3
             tail -40 client-$edition.log
             for f in $(find . -path ./.gradle -prune -o -type d -name crash-reports -print); do for c in "$f"/*.txt; do [ -f "$c" ] && sed -n '1,80p' "$c" && mv "$c" "$c.$edition.seen"; done; done
-            # this edition's pictures are named after it
-            find . -path ./.gradle -prune -o -name "*.png" -path "*screenshots*" -print | while read -r f; do
-              b=$(basename "$f")
-              case "$b" in full-*|classic-lite-*) ;; *) mv "$f" "$(dirname "$f")/$edition-$b" ;; esac
+            # this edition's pictures are named after it and moved out of the game's run folder: Loom's
+            # deleteGameTestRunDir clears that folder, pictures included, when the next edition's client starts
+            mkdir -p kept-screenshots
+            find . -path ./.gradle -prune -o -path ./kept-screenshots -prune -o -name "*.png" -path "*screenshots*" -print | while read -r f; do
+              mv "$f" "kept-screenshots/$edition-$(basename "$f")"
             done
+            echo "== $(ls kept-screenshots | grep -c "^$edition-") pictures of the $edition edition kept"
           done
       - name: print the screenshots
         if: always()

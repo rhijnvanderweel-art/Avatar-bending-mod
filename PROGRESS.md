@@ -1881,6 +1881,8 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **Found and fixed on the way**:
   - the moon seal of the spirit oasis made the server log eight warnings each time world generation placed it ("Tried to load a block entity ... but failed"). It no longer does;
   - the world test of the element entrances could fail on an unlucky world (CI run #464: "the seal does not close again"). The test puts a shrine over land that already has its animals, and one left standing where the seal now is kept it open, since a seal never closes on anyone in it. The test now clears the seal first, and names whatever is in it if it still stays open. In a real world the shrine is built before any animal appears.
+  - the CI's screenshot job lost the full jar's pictures (run #463): Loom clears the game's run folder when the next client (classic lite) starts. Each client's pictures are now moved out of it first;
+  - the screenshots of the beam clash showed a tree: the one grown for the Earth Lift test stood between the camera and the clash. It is cleared away after its test now.
 - **For players**: the full jar plays as before. The lite, classic and classic lite jars play as in rounds 24 and 29, without anything of what they leave out.
 
 **Animations**
