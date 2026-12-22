@@ -143,7 +143,8 @@ final class AirLooks {
 		@Override
 		public void draw(Paint p, Worn w) {
 			if (w.self) return;
-			if (!(w.memory instanceof Hand h)) w.memory = h = new Hand();
+			Hand h = w.memory instanceof Hand had ? had : new Hand();
+			w.memory = h;
 			float now = w.t;
 			if (w.on) {
 				h.right.add(w.cam.x + w.right.x, w.cam.y + w.right.y, w.cam.z + w.right.z, now);
