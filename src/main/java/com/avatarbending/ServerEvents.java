@@ -22,6 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.EndReason;
@@ -45,6 +46,7 @@ import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.combat.FallGuard;
 import com.avatarbending.combat.Hover;
+import com.avatarbending.net.Fx;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.item.WindStaffItem;
@@ -229,7 +231,9 @@ public final class ServerEvents {
 				if (FallGuard.consume(entity)) return false;
 				Bender b = Benders.of(entity);
 				if (b != null && b.hasPassive(Element.AIR) && entity.level() instanceof ServerLevel level) {
-					BendingSounds.play(level, entity.position(), "air.light_step", 1f); // Light Step softened it
+					// Light Step softened it: heard, and seen as a cushion of air under the feet (decision 139)
+					BendingSounds.play(level, entity.position(), "air.light_step", 1f);
+					Fx.send(level, "air.light_step", entity.position(), new Vec3(0, 1, 0), 1f, 0xFFFFFF);
 				}
 			}
 			if (!FlameGuards.allowDamage(entity, source, amount)) return false;

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.render.DaggerLayer;
 
 /** Draws nothing: notes where the fists and shoulders of a bending body ended up once every animation has posed it ({@link Hands}). */
@@ -27,8 +28,10 @@ public class HandsLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector collector, int light, S state, float yRot, float xRot) {
 		Integer entity = state.getData(Hands.ENTITY);
+		if (entity == null) return;
 		PublicBenderState pub = state.getData(DaggerLayer.PUBLIC);
-		if (entity == null || pub == null || pub.visuals().isEmpty()) return;
+		boolean bends = pub != null && !pub.visuals().isEmpty();
+		if (!bends && state.getData(PoseLayer.POSE) == null) return;
 		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
 		for (HumanoidArm arm : HumanoidArm.values()) {
 			boolean right = arm == HumanoidArm.RIGHT;

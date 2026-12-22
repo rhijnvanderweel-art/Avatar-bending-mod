@@ -173,6 +173,19 @@ public final class PoseLayer {
 		return w <= 0 ? null : new Playing(inst.def, time(inst, now, partialTick), w);
 	}
 
+	/** The animation an entity plays whose id starts with {@code prefix} ("air/"), on any channel, or null. */
+	public static Playing playing(Entity entity, String prefix, float partialTick) {
+		EnumMap<Channel, Instance> map = PLAYING.get(entity.getId());
+		if (map == null) return null;
+		long now = now();
+		for (Instance inst : map.values()) {
+			if (!inst.def.id.startsWith(prefix)) continue;
+			float w = weight(inst, now, partialTick);
+			if (w > 0) return new Playing(inst.def, time(inst, now, partialTick), w);
+		}
+		return null;
+	}
+
 	/** Current pose of an entity, or null if it plays nothing. */
 	public static Pose sample(Entity entity, float partialTick) {
 		return sampleAt(entity, now(), partialTick);

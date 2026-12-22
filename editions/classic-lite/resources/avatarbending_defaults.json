@@ -19,7 +19,8 @@
       "normal": 1.0,
       "high": 1.8
     },
-    "fxCullDistance": 48.0,
+    "_comment_cull": "fxCullDistance: how far (blocks) this client still draws bending: what benders do, bursts, shields (decision 139: 80, was 48, now that the moves can be read from afar). Lower it on a slow computer.",
+    "fxCullDistance": 80.0,
     "hud": {
       "showSlotNumbers": true,
       "showCooldownSeconds": true
@@ -276,7 +277,8 @@
     "maxBodyYawDegrees": 75.0
   },
   "sound": {
-    "fxRange": 32.0
+    "_comment": "fxRange: how far (blocks) from a burst (an explosion, a splash, a landing) players are told about it (decision 139: 72, was 32: a shot often lands further away than that).",
+    "fxRange": 72.0
   },
   "debug": {
     "animtestRepeatGapTicks": 20,

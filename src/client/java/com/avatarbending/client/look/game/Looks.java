@@ -20,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.fx.FxPlayer;
 import com.avatarbending.client.look.Act;
 import com.avatarbending.client.look.Ground;
@@ -32,9 +33,10 @@ import com.avatarbending.registry.ModAttachments;
 /**
  * The looks of the basic bending moves in the game (decision 139). It ties the drawing itself (the classes beside
  * {@link Paint}, which know nothing of Minecraft) to what every client knows of the fight: a bender's public visual flags
- * ({@link WornLook}: a stream, a shield), bending's own entities ({@link EntityLook}: a fireball, a wave), and the short
- * bursts the server sends ({@link #play}). Everything is ticked once a client tick and drawn from one place, in world
- * space, so it looks the same in first person, in third person and to everyone else.
+ * ({@link WornLook}: a stream, a shield) and the animation they move in ({@link #moving}: the wind behind a hand), bending's
+ * own entities ({@link EntityLook}: a fireball, a wave), and the short bursts the server sends ({@link #play}). Everything
+ * is ticked once a client tick and drawn from one place, in world space, so it looks the same in first person, in third
+ * person and to everyone else.
  */
 public final class Looks {
 	/** A look a bender wears while a visual flag of theirs is on. */
@@ -52,6 +54,10 @@ public final class Looks {
 
 		default void tick(Stage s, T e) {
 		}
+
+		/** It has just gone, wherever it was: struck something, ran out, or its bender let go. */
+		default void gone(Stage s, T e) {
+		}
 	}
 
 	/** A registered {@link WornLook}: its flag, ticks to come and to go, and how far off it is drawn. */
@@ -59,11 +65,15 @@ public final class Looks {
 	}
 
 	private static final Map<String, Kind> KINDS = new HashMap<>();
+	/** The looks that go with an animation; a kind's id is what the animation's id starts with. */
+	private static final List<Kind> MOVING = new ArrayList<>();
 	private static final Map<EntityType<?>, EntityLook<?>> ENTITIES = new IdentityHashMap<>();
 	private static final LevelGround GROUND = new LevelGround();
 	private static final Stage STAGE = new Stage(GROUND);
 	private static final Paint CLEAR = new Paint(), VEILED = new Paint(), HELD = new Paint();
 	private static final List<Worn> WORN = new ArrayList<>();
+	/** The entities with a look that were near on the last tick. */
+	private static final List<Entity> SEEN = new ArrayList<>();
 	private static WeakReference<ClientLevel> last = new WeakReference<>(null);
 
 	private Looks() {
@@ -73,6 +83,7 @@ public final class Looks {
 	public static void register() {
 		FireLooks.register();
 		WaterLooks.register();
+		AirLooks.register();
 	}
 
 	/** Gives a visual flag its look: {@code in} and {@code out} are the ticks it takes to come and to go. */
@@ -83,6 +94,11 @@ public final class Looks {
 	/** The same, drawn up to {@code far} blocks away (when that is further than the setting). */
 	static void worn(String visual, int in, int out, double far, WornLook look) {
 		KINDS.put(visual, new Kind(visual, look, Math.max(1, in), Math.max(1, out), far));
+	}
+
+	/** Gives a look to whoever plays an animation whose id starts with {@code animations}; its flag's value is always 1. */
+	static void moving(String animations, int in, int out, WornLook look) {
+		MOVING.add(new Kind(animations, look, Math.max(1, in), Math.max(1, out), 0));
 	}
 
 	/** Gives an entity type its look (its renderer then draws nothing itself). */
@@ -134,6 +150,7 @@ public final class Looks {
 
 	private static void clear() {
 		WORN.clear();
+		SEEN.clear();
 		STAGE.clear();
 		Hands.clear();
 	}
@@ -151,15 +168,27 @@ public final class Looks {
 		STAGE.motes.share = Math.min(1f, FxPlayer.quality());
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
 		double far = far();
+		for (Entity e : SEEN) {
+			if (e.isRemoved()) gone(ENTITIES.get(e.getType()), e);
+		}
+		SEEN.clear();
 		for (Worn w : WORN) w.on = false;
 		for (Entity e : level.entitiesForRendering()) {
 			EntityLook<?> look = ENTITIES.get(e.getType());
 			double d = e.distanceToSqr(cam);
 			if (look != null) {
-				if (d < far * far) tick(look, e);
+				if (d < far * far) {
+					tick(look, e);
+					SEEN.add(e);
+				}
 				continue;
 			}
 			if (!(e instanceof LivingEntity living) || e.isSpectator()) continue;
+			if (d < far * far) {
+				for (Kind kind : MOVING) {
+					if (PoseLayer.playing(living, kind.id, 1f) != null) worn(living, kind).set(1, false);
+				}
+			}
 			PublicBenderState pub = living.getAttached(ModAttachments.PUBLIC);
 			if (pub == null || pub.visuals().isEmpty()) continue;
 			for (Map.Entry<String, Integer> flag : pub.visuals().entrySet()) {
@@ -184,6 +213,11 @@ public final class Looks {
 	@SuppressWarnings("unchecked")
 	private static <T extends Entity> void tick(EntityLook<T> look, Entity e) {
 		look.tick(STAGE, (T) e);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static <T extends Entity> void gone(EntityLook<T> look, Entity e) {
+		look.gone(STAGE, (T) e);
 	}
 
 	private static Worn worn(LivingEntity e, Kind kind) {

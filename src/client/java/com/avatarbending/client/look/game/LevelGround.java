@@ -8,6 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -51,7 +52,8 @@ final class LevelGround implements Ground {
 			at.set(bx, by - d, bz);
 			BlockState state = level.getBlockState(at);
 			if (state.isAir()) continue;
-			VoxelShape shape = state.getCollisionShape(level, at);
+			// one layer of snow stops nobody's foot, but it is the ground one sees
+			VoxelShape shape = state.is(Blocks.SNOW) ? state.getShape(level, at) : state.getCollisionShape(level, at);
 			if (!shape.isEmpty()) return by - d + shape.max(Direction.Axis.Y);
 		}
 		return Double.NaN;

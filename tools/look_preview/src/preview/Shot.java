@@ -1,7 +1,9 @@
 package preview;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -44,6 +46,25 @@ abstract class Shot implements Ground {
 		skins.add(material);
 	}
 
+	private final Map<Long, Integer> blocks = new HashMap<>();
+
+	private static long key(int x, int y, int z) {
+		return (x + 1000L) * 4_000_000L + (y + 1000L) * 2000L + z + 1000L;
+	}
+
+	/** A block of the world that stays where it is: the looks find it as ground. Materials as in render.py. */
+	void block(int x, int y, int z, int material) {
+		blocks.put(key(x, y, z), material);
+	}
+
+	/** Puts the blocks among this frame's boxes. */
+	void blocks() {
+		for (Map.Entry<Long, Integer> b : blocks.entrySet()) {
+			long k = b.getKey();
+			box((int) (k / 4_000_000L) - 1000 + 0.5f, (int) (k % 4_000_000L / 2000L) - 1000 + 0.5f, (int) (k % 2000L) - 1000 + 0.5f, 1f, b.getValue());
+		}
+	}
+
 	void box(Matrix4f m, int material) {
 		boxes.add(m);
 		skins.add(material);
@@ -65,12 +86,16 @@ abstract class Shot implements Ground {
 
 	@Override
 	public double floor(double x, double y, double z) {
+		int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+		for (int by = (int) Math.floor(y); by >= 0; by--) {
+			if (blocks.containsKey(key(bx, by, bz))) return by + 1;
+		}
 		return y > -1 ? 0 : Double.NaN;
 	}
 
 	@Override
 	public boolean solid(double x, double y, double z) {
-		return y < 0;
+		return y < 0 || blocks.containsKey(key((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)));
 	}
 
 	@Override

@@ -268,42 +268,13 @@ public final class EarthClientFx {
 				spawn(level, debris(Blocks.STONE.defaultBlockState()), b.getX() + rnd(0.5), b.getY(), b.getZ() + rnd(0.5), rnd(0.05), 0.1, rnd(0.05));
 			}
 			if (s == EarthBoulder.FALLING) ClientSounds.loop("skycrash:" + b.getId(), b, "earth.boulder_fall", 1.2f, 1f);
-		} else if (entity instanceof DustCloud c && c.stomp()) {
-			// Stomp Burst (decisions 121, 122): half a second of grit trickling from the cracks, then white dust bursts out of
-			// them and keeps jetting up without a break, then settles
-			if (c.dispersing() >= 0) {
-				ClientSounds.stopLoop("dust:" + c.getId());
-				return;
-			}
-			java.util.List<Vec3> cracks = com.avatarbending.client.render.GroundCracks.points(c.position(), 2);
-			float spray = c.sprayAge(0f);
-			if (spray < 0f) {
-				for (int k = 0; k < Math.max(1, (int) (4 * q)) && !cracks.isEmpty(); k++) {
-					Vec3 p = cracks.get(RANDOM.nextInt(cracks.size()));
-					spawn(level, ModParticles.DUST, p.x + rnd(0.2), p.y + 0.05, p.z + rnd(0.2), rnd(0.02), 0.04 + RANDOM.nextDouble() * 0.05, rnd(0.02));
-				}
-				return;
-			}
-			boolean burst = spray < 3f;
-			int n = Math.max(2, (int) ((burst ? 40 : 16) * q));
-			for (int k = 0; k < n; k++) {
-				Vec3 p = cracks.isEmpty() ? c.position().add(rnd(c.size()), 0, rnd(c.size())) : cracks.get(RANDOM.nextInt(cracks.size()));
-				double up = (burst ? 0.8 : 0.4) + RANDOM.nextDouble() * (burst ? 0.6 : 0.35);
-				spawn(level, k % 3 == 0 ? ModParticles.AIR_RING : ModParticles.AIR_PUFF, p.x + rnd(0.2), p.y + 0.1, p.z + rnd(0.2), rnd(0.05),
-						up, rnd(0.05));
-			}
-			ClientSounds.loop("dust:" + c.getId(), c, "air.stomp_dust", 1f, 1f);
 		} else if (entity instanceof DustCloud c) {
-			float r = c.size();
-			int n = c.dispersing() >= 0 ? (int) (8 * q) : (int) (3 * q);
-			for (int k = 0; k < Math.max(1, n); k++) {
-				double a = RANDOM.nextDouble() * Math.PI * 2, d = Math.sqrt(RANDOM.nextDouble()) * r;
-				double out = c.dispersing() >= 0 ? 0.25 : 0.02;
-				spawn(level, ModParticles.DUST, c.getX() + Math.cos(a) * d, c.getY() + RANDOM.nextDouble() * c.height(), c.getZ() + Math.sin(a) * d,
-						Math.cos(a) * out, 0.01, Math.sin(a) * out);
-			}
-			if (c.dispersing() < 0) ClientSounds.loop("dust:" + c.getId(), c, "earth.dust_loop", 0.8f, 1f);
-			else ClientSounds.stopLoop("dust:" + c.getId());
+			// the cloud itself is drawn by the looks (decision 139): this is only its sound. Stomp Burst's is heard once the
+			// dust bursts out of the cracks
+			String key = "dust:" + c.getId();
+			if (c.dispersing() >= 0) ClientSounds.stopLoop(key);
+			else if (!c.stomp()) ClientSounds.loop(key, c, "earth.dust_loop", 0.8f, 1f);
+			else if (c.sprayAge(0f) >= 0f) ClientSounds.loop(key, c, "air.stomp_dust", 1f, 1f);
 		}
 	}
 

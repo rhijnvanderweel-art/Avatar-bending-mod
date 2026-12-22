@@ -34,7 +34,7 @@ void main() {
         }
         if (best < 0.0) discard;
         float grit = fbm2(q * 4.0 + sd) - 0.5;
-        float l = 0.46 + 0.40 * n.y - 0.14 * n.x + 0.16 * n.z + 0.16 * q.y + grit * 0.30;
+        float l = 0.46 + 0.40 * n.y - 0.14 * n.x + 0.16 * n.z + 0.16 * q.y + grit * 0.16;
         c = ink(l > 0.86 ? 4 : l > 0.58 ? 3 : l > 0.30 ? 2 : 1);
     } else if (f == 2) {
         // a crumb's side

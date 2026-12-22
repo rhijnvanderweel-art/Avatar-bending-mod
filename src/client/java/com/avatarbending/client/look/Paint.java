@@ -243,6 +243,16 @@ public final class Paint {
 		card(x, y, z, c * hw, 0f, -s * hw, -s * hh, 0f, -c * hh);
 	}
 
+	/**
+	 * One piece of a picture that lies over many blocks ({@link Decal}): four corners (x, y, z of each) with the place each
+	 * has in the picture, in blocks from its middle; {@code reach} is half the picture's width.
+	 */
+	public void patch(float[] at, float[] uv, float reach, float nx, float ny, float nz) {
+		Mesh m = mesh(layer);
+		int size = size(reach, reach * 2f);
+		for (int i = 0; i < 4; i++) corner(m, at[i * 3], at[i * 3 + 1], at[i * 3 + 2], uv[i * 2], uv[i * 2 + 1], a0, size, nx, ny, nz);
+	}
+
 	// ------------------------------------------------------------------ along a line
 
 	/** A band along a line, always turned to the eye. */

@@ -40,16 +40,13 @@ import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.look.game.HandsLayer;
 import com.avatarbending.client.look.game.Looks;
 import com.avatarbending.client.net.ClientNetworking;
-import com.avatarbending.client.render.AirProjectileRenderer;
 import com.avatarbending.client.render.AvatarEyesLayer;
 import com.avatarbending.client.render.BenderVisualsRenderer;
 import com.avatarbending.client.render.BoulderRenderer;
-import com.avatarbending.client.render.DustCloudRenderer;
 import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.NpcRenderer;
 import com.avatarbending.client.render.SunLensRenderer;
-import com.avatarbending.client.render.TwisterRenderer;
 import com.avatarbending.client.render.EarthWaveRenderer;
 import com.avatarbending.client.water.LocalRestraint;
 import com.avatarbending.config.BendingConfig;
@@ -160,8 +157,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		particles.register(ModParticles.BLOOD_MOTE, sprites -> WaterParticle.provider(sprites, WaterParticle.Style.MOTE));
 		particles.register(ModParticles.DUST, sprites -> FireParticle.provider(sprites, FireParticle.Style.DUST, false));
 		// gusts, blades, twisters and fire projectiles are 3D models
-		EntityRendererRegistry.register(ModEntities.AIR_PROJECTILE, AirProjectileRenderer::new);
-		EntityRendererRegistry.register(ModEntities.TWISTER, TwisterRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AIR_PROJECTILE, NoopRenderer::new);
+		EntityRendererRegistry.register(ModEntities.TWISTER, NoopRenderer::new);
 		// drawn by the looks (decision 139), in world space
 		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_SPOUT, NoopRenderer::new);
@@ -169,7 +166,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_BLOB, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, BoulderRenderer::new);
-		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, DustCloudRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_WAVE, EarthWaveRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SPIRIT_FISH, SpiritFishRenderer::new);
 		EntityRendererRegistry.register(ModEntities.AVATAR_SPIRIT, com.avatarbending.client.render.AvatarSpiritRenderer::new);
@@ -222,7 +219,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 				return rider == mc.player && mc.player != null ? mc.player.input.getMoveVector() : null;
 			}
 		});
-		AirClientFx.register();
 		com.avatarbending.client.fx.GliderClientFx.register();
 		FireClientFx.register();
 		EarthClientFx.register();

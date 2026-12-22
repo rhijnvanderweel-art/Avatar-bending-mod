@@ -47,6 +47,7 @@ public final class Main {
 					for (Dummy d : s.dummies) d.pose(t);
 					s.boxes.clear();
 					s.skins.clear();
+					s.blocks();
 					p.begin(0, 0, 0, t, s.light(0, 0, 0));
 					// like the game: everything is drawn relative to the eye
 					ORIGIN.set(s.cam);

@@ -320,6 +320,9 @@
  "avatar.statePowerBurnOutTicks": [
   1200
  ],
+ "client.fxCullDistance": [
+  48.0
+ ],
  "exp.thresholds.water": [
   [
    0,
@@ -446,6 +449,9 @@
  ],
  "npc.spawnWeight.soldierFireLands": [
   4
+ ],
+ "sound.fxRange": [
+  32.0
  ],
  "spirit.avatars.gemHeight": [
   4.4

@@ -3,10 +3,63 @@
 
 // Marks on the ground (decision 139): scorches, frost, cracks, rings. They lie flat and are cut out in pixels; as they
 // fade they crumble away. Colour: r light, g how far it has spread (0 to 1), b how hot it still is; alpha: how much is left.
+// From form 5 on the mark is laid over the blocks (client/look/Decal.java): uv is the place in blocks from its middle.
 
 #include <avatarbending:look.glsl>
 
 layout(location = 0) out vec4 fragColor;
+
+/** The same random numbers as client/look/Rand.java, bit for bit. */
+float rnd(int seed, int i) {
+    uint h = uint(seed) * 0x9E3779B9u + uint(i) * 0x6C8E9CF5u + 0x1234567u;
+    h ^= h >> 16;
+    h *= 0x85EBCA6Bu;
+    h ^= h >> 13;
+    h *= 0xC2B2AE35u;
+    h ^= h >> 16;
+    return float(h >> 8) / 16777216.0;
+}
+
+/** How far off its straight line a crack runs {@code d} blocks out (client/look/Rift.java). */
+float bend(int sd, int row, float d) {
+    float at = d / 0.8;
+    int i = int(floor(at));
+    return mix(rnd(sd, row + i), rnd(sd, row + i + 1), at - float(i)) * 2.0 - 1.0;
+}
+
+/**
+ * The rift of client/look/Rift.java at a place: x how far inside a crack it is (in blocks, below 0 outside), y how far out
+ * along that crack, 0 to 1.
+ */
+vec2 rift(vec2 w, float reach, float spread) {
+    int sd = vCode.y;
+    float a = atan(w.y, w.x), thick = 0.05 + 0.011 * reach;
+    if (a < 0.0) a += TAU;
+    int near = int(floor(a / TAU * 8.0));
+    vec2 best = vec2(-1.0, 1.0);
+    for (int n = -1; n <= 1; n++) {
+        int k = (near + n + 8) % 8;
+        float ang = (float(k) + 0.5 + (rnd(sd, k) - 0.5) * 0.6) / 8.0 * TAU, len = reach * (0.74 + 0.26 * rnd(sd, k + 16));
+        vec2 d = vec2(cos(ang), sin(ang)), side = vec2(-d.y, d.x);
+        float along = dot(w, d), across = dot(w, side), out_ = along / len;
+        if (along > 0.0 && out_ < min(1.0, spread * 1.04)) {
+            float in_ = thick * (1.0 - out_ * 0.85) - abs(across - bend(sd, 64 + k * 40, along) * min(0.45, along * 0.30));
+            if (in_ > best.x) best = vec2(in_, out_);
+        }
+        // it forks twice, to either side
+        for (int m = 0; m < 2; m++) {
+            float from = len * (0.24 + 0.36 * rnd(sd, 400 + k * 2 + m)), turn = (m == 0 ? 1.0 : -1.0) * (0.55 + 0.45 * rnd(sd, 440 + k * 2 + m));
+            vec2 root = d * from + side * bend(sd, 64 + k * 40, from) * min(0.45, from * 0.30);
+            float l2 = len * (0.22 + 0.18 * rnd(sd, 480 + k * 2 + m));
+            vec2 e = d * cos(turn) + side * sin(turn), v = w - root;
+            float al = dot(v, e), f2 = al / l2;
+            if (al < 0.0 || f2 > 1.0 || from + al > len * spread * 1.04) continue;
+            float in_ = thick * 0.62 * (1.0 - f2 * 0.8) - abs(dot(v, vec2(-e.y, e.x)) - bend(sd, 600 + (k * 2 + m) * 20, al) * min(0.30, al * 0.4));
+            if (in_ > best.x) best = vec2(in_, (from + al) / len);
+        }
+    }
+    return best;
+}
 
 void main() {
     Spot s = spot();
@@ -48,6 +101,24 @@ void main() {
         float mid = spread * 0.94, d = (r - mid) / (0.11 * (1.0 - spread * 0.7) + 0.012);
         if (abs(d + (n - 0.5) * 1.1) > 1.0 || grit < gone * 1.3 - 0.1) discard;
         c = ink(d > 0.35 ? 5 : d > -0.3 ? 4 : 3) * max(light, hot);
+    } else if (f == 5) {
+        // ground broken open: dark cracks with a chipped lip, whatever is under it shining through while it is hot
+        vec2 w = s.uv, k = rift(w, s.half_.x, spread);
+        if (abs(s.normal.y) < 0.5) {
+            // down the face of a step only where it runs across that edge, not where it follows it
+            vec2 n = s.normal.xz * 0.20;
+            k.x = min(k.x, min(rift(w + n, s.half_.x, spread).x, rift(w - n, s.half_.x, spread).x) + 0.03);
+        }
+        float far = length(w), px = 1.0 / s.grain;
+        // the plates right in the middle have come loose
+        vec2 plate = cells(w * 0.95 + sd);
+        float heart = (0.55 + 0.10 * s.half_.x) * min(1.0, spread * 2.5);
+        if (far < heart * (0.8 + 0.4 * noise2(vec2(a * 2.0 + sd, 1.0)))) k.x = max(k.x, 0.055 * (1.0 - far / heart * 0.6) - plate.y * 0.55);
+        k.x -= gone * (0.06 + 0.012 * s.half_.x);
+        if (k.x < -px * 1.05 || (k.x < 0.0 && grit > 0.42)) discard;
+        if (k.x < 0.0) c = vec3(0.30, 0.25, 0.20) * light;
+        else if (hot > 0.02 && k.y < hot * 1.15 && k.x > px * 0.5) c = ink(k.x > px * 1.6 ? 5 : k.x > px * 1.0 ? 4 : 3);
+        else c = vec3(0.085, 0.070, 0.075) * light;
     } else {
         // a wet patch
         float edge = spread * (0.66 + 0.34 * noise2(vec2(a * 2.6 + sd, 4.0)));

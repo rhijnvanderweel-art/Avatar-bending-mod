@@ -122,8 +122,8 @@ void main() {
     float px = 1.0 / s.grain;
     if (run < 0.12 + gone * 0.9) discard;
     float edge = 0.62 - full * 0.16;
-    if (run > edge + 0.09) put(l > -0.25 ? 5 : 4, 0.86);
-    else if (run > edge) put(l > 0.1 ? 4 : 3, 0.62);
+    if (run > edge + 0.09) put(l > 0.30 ? 5 : l > -0.20 ? 4 : 3, 0.86);
+    else if (run > edge) put(l > 0.25 ? 4 : l > -0.25 ? 3 : 2, 0.66);
     else if (s.facing < 0.22) put(l > 0.1 ? 4 : 2, 0.46);
     else put(l > 0.2 ? 4 : 3, 0.10 + 0.05 * full);
 }

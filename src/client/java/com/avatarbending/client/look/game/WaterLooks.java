@@ -308,7 +308,7 @@ final class WaterLooks {
 				strike.cracked = true;
 				if (w.since(strike.start) < strike.hit + 4) {
 					Vec3 back = w.entity.getEyePosition().subtract(strike.target).normalize();
-					s.play(new Splash(ink(false), 0.35f, (float) back.x, (float) back.y, (float) back.z, false, true)).at(strike.target.x, strike.target.y, strike.target.z);
+					Looks.play(new Splash(ink(false), 0.35f, (float) back.x, (float) back.y, (float) back.z, false, true), strike.target.x, strike.target.y, strike.target.z);
 				}
 			}
 			int q = s.seed();
@@ -432,7 +432,7 @@ final class WaterLooks {
 				Wave.spray(s, e.getX(), e.getY(), e.getZ(), dx, dz, e.size(), e.height(), speed, ink);
 			} else if (e.state() == WaterWave.FADING && e.stateAge() == 1) {
 				// rolled out, it breaks
-				s.play(new Wave.Crash(ink, dx, dz, e.size())).at(e.getX() + dx * e.height() * 0.5, e.getY(), e.getZ() + dz * e.height() * 0.5);
+				Looks.play(new Wave.Crash(ink, dx, dz, e.size()), e.getX() + dx * e.height() * 0.5, e.getY(), e.getZ() + dz * e.height() * 0.5);
 			}
 		}
 	}
@@ -661,7 +661,7 @@ final class WaterLooks {
 		@Override
 		public void tick(Stage s, WaterSpout e) {
 			Ink ink = ink(moon(e.ownerEntity()));
-			if (e.tickCount == 1) s.play(new Splash(ink, 1.6f, 0f, 1f, 0f, false, true)).at(e.getX(), e.getY() + 0.05, e.getZ());
+			if (e.tickCount == 1) Looks.play(new Splash(ink, 1.6f, 0f, 1f, 0f, false, true), e.getX(), e.getY() + 0.05, e.getZ());
 			Spout.tick(s, e.getX(), e.getY(), e.getZ(), e.currentHeight(1f), ink);
 		}
 	}

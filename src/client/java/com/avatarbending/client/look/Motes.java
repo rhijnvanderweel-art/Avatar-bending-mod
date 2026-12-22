@@ -178,8 +178,8 @@ public final class Motes {
 				case SMOKE -> p.use(Layer.DUST, 0, ink).grain(Paint.G16).seed(sd).tone(1f, 1f, 1f).life(Math.min(left, close))
 						.face(px, py, pz, s * (0.5f + t * 0.9f), s * (0.5f + t * 0.9f), 0f);
 				case DUST -> {
-					tint(p.use(Layer.DUST, 0, ink), tint[i], p.light).grain(Paint.G16).seed(sd).life(Math.min(left, close));
 					float w = s * (0.45f + 0.75f * Rand.out(t, 2.2f));
+					tint(p.use(Layer.DUST, 0, ink), tint[i], p.light).grain(w < 0.42f ? Paint.G24 : Paint.G16).seed(sd).life(Math.min(left, close));
 					p.face(px, py, pz, w, w, 0f);
 				}
 				case MIST -> {
