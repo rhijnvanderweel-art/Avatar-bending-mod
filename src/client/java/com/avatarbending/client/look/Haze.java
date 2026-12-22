@@ -65,7 +65,7 @@ public final class Haze {
 			p.use(Layer.WIND, 3, Ink.AIR).grain(Paint.G12).seed(seed + round).tone(p.light, 0.4f, 0.5f).sheer(2).life(left * 0.8f);
 		} else {
 			float k = p.light * (0.84f + 0.18f * Rand.clamp01(up / h));
-			p.use(Layer.DUST, 0, ink).grain(Paint.G12).seed(seed + round).life(left)
+			p.use(Layer.DUST, ink == Ink.DUST ? 1 : 0, ink).grain(Paint.G12).seed(seed + round).life(left)
 					.tone(Math.min(1f, (rgb >> 16 & 255) / 255f * k), Math.min(1f, (rgb >> 8 & 255) / 255f * k), Math.min(1f, (rgb & 255) / 255f * k));
 		}
 		p.face(px, py, pz, w, w, 0f);

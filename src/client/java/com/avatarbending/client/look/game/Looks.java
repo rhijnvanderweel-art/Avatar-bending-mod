@@ -165,7 +165,7 @@ public final class Looks {
 		}
 		if (level == null || mc.isPaused()) return;
 		GROUND.tick(mc, level);
-		STAGE.motes.share = Math.min(1f, FxPlayer.quality());
+		STAGE.motes.share = STAGE.rubble.share = Math.min(1f, FxPlayer.quality());
 		Vec3 cam = mc.gameRenderer.mainCamera().position();
 		double far = far();
 		for (Entity e : SEEN) {

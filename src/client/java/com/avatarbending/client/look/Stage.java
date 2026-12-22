@@ -4,8 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Everything of the looks that lives on by itself for a moment: the {@link Act}s being played and the small flying
- * {@link Motes} (decision 139). Ticked with the game, drawn every frame; the offline preview runs the very same class.
+ * Everything of the looks that lives on by itself for a moment: the {@link Act}s being played, the small flying
+ * {@link Motes} and the loose pieces of ground, {@link Rubble} (decision 139). Ticked with the game, drawn every frame;
+ * the offline preview runs the very same class.
  */
 public final class Stage {
 	private static final int MOST = 256;
@@ -13,6 +14,7 @@ public final class Stage {
 	private final List<Act> acts = new ArrayList<>();
 	private final List<Act> coming = new ArrayList<>();
 	public final Motes motes = new Motes();
+	public final Rubble rubble = new Rubble();
 	public Ground ground;
 	private int seeds = 1;
 	private boolean ticking;
@@ -48,6 +50,7 @@ public final class Stage {
 		acts.addAll(coming);
 		coming.clear();
 		motes.tick(ground);
+		rubble.tick(ground);
 	}
 
 	/** Draws everything: with {@code clear} what stands free, with {@code veiled} what is seen through water, ice or glass. */
@@ -60,11 +63,13 @@ public final class Stage {
 			a.draw(p, (float) (a.x - camX), (float) (a.y - camY), (float) (a.z - camZ), t);
 		}
 		motes.draw(clear, veiled, partial, camX, camY, camZ);
+		rubble.draw(clear, partial, camX, camY, camZ);
 	}
 
 	public void clear() {
 		acts.clear();
 		coming.clear();
 		motes.clear();
+		rubble.clear();
 	}
 }

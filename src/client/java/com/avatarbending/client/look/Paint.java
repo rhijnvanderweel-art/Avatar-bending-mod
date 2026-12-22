@@ -37,6 +37,7 @@ public final class Paint {
 	private int form, ink, grain = G16, seed, sheer;
 	private boolean closed;
 	private float twist, spin;
+	private Stuff stuff;
 	private float r = 0.5f, g = 0.5f, b = 0.5f, a0 = 1f, a1 = 1f;
 
 	public Paint() {
@@ -77,6 +78,18 @@ public final class Paint {
 		r = g = b = 0.5f;
 		if (layer == Layer.GLOW || layer == Layer.DUST) r = g = b = 1f;
 		a0 = a1 = 1f;
+		return this;
+	}
+
+	/**
+	 * Picks blocks of the world to draw with ({@link Layer#BLOCK}): {@code form} as in the block shader, {@code glow} the ink
+	 * of the light in its cracks and {@code heat} how much of it there is, 0 none to 3. The colour starts as the light here.
+	 */
+	public Paint block(int form, Stuff stuff, Ink glow, int heat) {
+		use(Layer.BLOCK, form, glow);
+		this.stuff = stuff;
+		sheer = heat;
+		r = g = b = light;
 		return this;
 	}
 
@@ -166,8 +179,8 @@ public final class Paint {
 		private Move(Matrix4f to) {
 			was = move;
 			eye.set(cam);
-			move = to;
-			new Matrix4f(to).invert().transformPosition(cam.set(0f, 0f, 0f));
+			move = was == null ? to : new Matrix4f(was).mul(to);
+			new Matrix4f(move).invert().transformPosition(cam.set(0f, 0f, 0f));
 		}
 
 		public void back() {
@@ -176,7 +189,10 @@ public final class Paint {
 		}
 	}
 
-	/** From here on the look is drawn in the space {@code to} carries into the brush's own (whose origin is the eye). */
+	/**
+	 * From here on the look is drawn in the space {@code to} carries into the one it is drawn in now (at first the brush's
+	 * own, whose origin is the eye).
+	 */
 	public Move move(Matrix4f to) {
 		return new Move(new Matrix4f(to));
 	}
@@ -251,6 +267,28 @@ public final class Paint {
 		Mesh m = mesh(layer);
 		int size = size(reach, reach * 2f);
 		for (int i = 0; i < 4; i++) corner(m, at[i * 3], at[i * 3 + 1], at[i * 3 + 2], uv[i * 2], uv[i * 2 + 1], a0, size, nx, ny, nz);
+	}
+
+	/**
+	 * One flat side of a piece of earth, drawn with the picture of that side ({@link Stuff#TOP}, ...) of the blocks picked by
+	 * {@link #block}: four corners (x, y, z of each) and their places on the picture in blocks, v upwards; the picture
+	 * repeats every block, so its pixels are as big as those of the ground.
+	 */
+	public void tile(float[] at, float[] uv, int side, float nx, float ny, float nz) {
+		Mesh m = mesh(Layer.BLOCK);
+		int t = stuff.tint[side], where = stuff.at[side], code = code(), sd = (seed & 0x7FF) << 4 | stuff.log[side];
+		int argb = b8(a0) << 24 | b8(r * (t >> 16 & 255) / 255f) << 16 | b8(g * (t >> 8 & 255) / 255f) << 8 | b8(b * (t & 255) / 255f);
+		if (move != null) {
+			N.set(nx, ny, nz).mulDirection(move).normalize();
+			nx = N.x;
+			ny = N.y;
+			nz = N.z;
+		}
+		for (int i = 0; i < 4; i++) {
+			P.set(at[i * 3], at[i * 3 + 1], at[i * 3 + 2]);
+			if (move != null) P.mulPosition(move);
+			m.corner(P.x, P.y, P.z, uv[i * 2], uv[i * 2 + 1], argb, where, code | sd << 16, nx, ny, nz);
+		}
 	}
 
 	// ------------------------------------------------------------------ along a line

@@ -21,6 +21,7 @@ final class Shots {
 	static Shot make(String name) {
 		if (name.startsWith("water/")) return WaterShots.make(name);
 		if (name.startsWith("air/")) return AirShots.make(name);
+		if (name.startsWith("earth/")) return EarthShots.make(name);
 		return switch (name) {
 			case "fire/fireball" -> new Shot() {
 				{

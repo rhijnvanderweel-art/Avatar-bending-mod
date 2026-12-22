@@ -14,6 +14,8 @@ public enum Layer {
 	DUST(false),
 	/** Marks lying on the ground: scorches, frost, cracks, rings. */
 	MARK(false),
+	/** Bent earth: any shape, wearing the pictures of the world's own blocks ({@link Stuff}). */
+	BLOCK(false),
 	/** Bending water: a deep body with bands of light, foam on its edges. */
 	WATER(true),
 	/** Brush strokes of wind. */

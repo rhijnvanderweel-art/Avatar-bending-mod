@@ -13,8 +13,9 @@ void main() {
     float sd = seed(), gone = 1.0 - vColor.a;
     int f = form();
     vec3 c;
-    if (f == 0) {
-        // a drawn cloud: heaped round lobes, each lit from above, that shrink away one after the other
+    if (f <= 1) {
+        // a drawn cloud: heaped round lobes, each lit from above, that shrink away one after the other. Form 1 is one of the
+        // many that make a standing cloud: softer, or the whole would look like a heap of stones
         vec2 q = vec2(s.p.x, s.p.y * 2.0 - 1.0);
         float turn = sd * 2.7, best = -1.0;
         vec3 n = vec3(0.0, 0.0, 1.0);
@@ -35,7 +36,8 @@ void main() {
         if (best < 0.0) discard;
         float grit = fbm2(q * 4.0 + sd) - 0.5;
         float l = 0.46 + 0.40 * n.y - 0.14 * n.x + 0.16 * n.z + 0.16 * q.y + grit * 0.16;
-        c = ink(l > 0.86 ? 4 : l > 0.58 ? 3 : l > 0.30 ? 2 : 1);
+        if (f == 1) c = ink(l > 0.92 ? 5 : l > 0.52 ? 4 : l > 0.16 ? 3 : 2);
+        else c = ink(l > 0.86 ? 4 : l > 0.58 ? 3 : l > 0.30 ? 2 : 1);
     } else if (f == 2) {
         // a crumb's side
         float g = hash2(floor(s.uv * s.grain) + floor(vec2(sd * 3.0, sd * 7.0)));

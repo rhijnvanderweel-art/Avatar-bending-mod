@@ -119,6 +119,22 @@ void main() {
         if (k.x < 0.0) c = vec3(0.30, 0.25, 0.20) * light;
         else if (hot > 0.02 && k.y < hot * 1.15 && k.x > px * 0.5) c = ink(k.x > px * 1.6 ? 5 : k.x > px * 1.0 ? 4 : 3);
         else c = vec3(0.085, 0.070, 0.075) * light;
+    } else if (f == 6) {
+        // a ring of broken ground: a crack that wanders round the circle, short ones branching off to both sides
+        vec2 w = s.uv;
+        float far = length(w), at = spread * s.half_.x, turn = atan(w.y, w.x) / TAU + 0.5, px = 1.0 / s.grain, thick = 0.075 + 0.012 * at;
+        float steps = floor(at * 4.0) + 5.0, wander = (ringNoise(vec2(turn * steps, sd), steps) - 0.5) * min(0.7, 0.18 + 0.12 * at);
+        float in_ = thick * (0.6 + 0.8 * ringNoise(vec2(turn * steps * 2.0, sd + 9.0), steps * 2.0)) - abs(far - at - wander);
+        float arms = floor(at * 2.5) + 6.0, arm = floor(turn * arms), h = hash1(arm * 7.13 + sd), h2 = hash1(arm * 3.71 + sd * 2.0);
+        float ang = (arm + 0.3 + 0.4 * h - 0.5 * arms) / arms * TAU, long_ = (h2 > 0.42 ? 1.0 : -1.0) * (0.25 + 0.55 * h) * min(1.2, 0.35 + 0.22 * at);
+        float along = (far - at - wander) / long_, off = far * sin(turn * TAU - 0.5 * TAU - ang) + 0.16 * (noise2(vec2(far * 3.0, arm + sd)) - 0.5);
+        if (along > 0.0 && along < 1.0) in_ = max(in_, thick * 0.75 * (1.0 - along * 0.8) - abs(off));
+        in_ -= gone * 0.14;
+        if (abs(s.normal.y) < 0.5) in_ -= 0.03;
+        if (in_ < -px * 1.05 || (in_ < 0.0 && grit > 0.42)) discard;
+        if (in_ < 0.0) c = vec3(0.30, 0.25, 0.20) * light;
+        else if (hot > 0.02 && in_ > px * 0.4) c = ink(in_ > px * 1.4 ? 5 : in_ > px * 0.9 ? 4 : 3);
+        else c = vec3(0.085, 0.070, 0.075) * light;
     } else {
         // a wet patch
         float edge = spread * (0.66 + 0.34 * noise2(vec2(a * 2.6 + sd, 4.0)));

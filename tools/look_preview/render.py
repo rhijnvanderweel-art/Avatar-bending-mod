@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SHADERS = ROOT / "src/client/resources/assets/avatarbending/shaders"
 SKINS = ROOT / "src/main/resources/assets/avatarbending/textures/entity/npc"
-LAYERS = ["flame", "ice", "dust", "mark", "water", "wind", "glow"]
+LAYERS = ["flame", "ice", "dust", "mark", "block", "water", "wind", "glow"]
 BLENDED = {"water", "wind", "glow"}
 SKIN_FILES = ["fire_0.png", "water_0.png", "earth_0.png", "air_nomad_0.png", "fire_1.png"]
 
@@ -273,6 +273,8 @@ class Renderer:
             p = SHADERS / f"core/look_{name}.fsh"
             if p.exists():
                 self.looks[name] = c.program(vs, source(p))
+                if "Sampler1" in self.looks[name]:
+                    self.looks[name]["Sampler1"].value = 1
         self.ubo = {n: c.buffer(reserve=s) for n, s in (("Fog", 48), ("DynamicTransforms", 80), ("Projection", 64), ("Globals", 48))}
         for k, prog in self.looks.items():
             for n, (name, buf) in enumerate(self.ubo.items()):
@@ -336,6 +338,7 @@ class Renderer:
         self.ubo["Projection"].write(proj.T.astype("f4").tobytes())
         self.ubo["Globals"].write(struct.pack("<3if3ff2f2i", 0, 0, 0, 0.0, 0, 0, 0, ((t + 1000) % 24000) / 24000.0, self.w, self.h, 0, 0))
         self.ink.use(0)
+        self.atlas.use(1)
         for name in LAYERS:
             n = r.i()
             f = r.arr("<f4", n * 8).reshape(-1, 8)

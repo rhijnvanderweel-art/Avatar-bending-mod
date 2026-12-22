@@ -57,6 +57,20 @@ abstract class Shot implements Ground {
 		blocks.put(key(x, y, z), material);
 	}
 
+	/** Takes a block of the world away again. */
+	void unblock(int x, int y, int z) {
+		blocks.remove(key(x, y, z));
+	}
+
+	boolean stands(int x, int y, int z) {
+		return y < 0 || blocks.containsKey(key(x, y, z));
+	}
+
+	/** The same blocks as another shot has. */
+	void blocksOf(Shot s) {
+		blocks.putAll(s.blocks);
+	}
+
 	/** Puts the blocks among this frame's boxes. */
 	void blocks() {
 		for (Map.Entry<Long, Integer> b : blocks.entrySet()) {

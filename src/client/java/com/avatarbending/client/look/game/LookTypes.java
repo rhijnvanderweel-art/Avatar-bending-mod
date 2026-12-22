@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 
 import com.avatarbending.AvatarBending;
@@ -26,9 +27,10 @@ import com.avatarbending.client.mixin.RenderTypeInvoker;
 
 /**
  * How the game draws each {@link Layer} of the looks (decision 139): a render type of our own per layer, with our own
- * shaders ({@code shaders/core/look_*.fsh}) and the {@link Ink}s as its only texture. The solid layers are cut out of
- * their shapes and write depth like blocks; the blended ones also have the three pipelines the game's improved
- * transparency asks for. The game compiles them the first time they are used ({@link LookRenderer#warmUp}).
+ * shaders ({@code shaders/core/look_*.fsh}) and the {@link Ink}s as its texture (earth also has the game's picture of all
+ * blocks). The solid layers are cut out of their shapes and write depth like blocks; the blended ones also have the three
+ * pipelines the game's improved transparency asks for. The game compiles them the first time they are used
+ * ({@link LookRenderer#warmUp}).
  */
 final class LookTypes {
 	private static final Identifier INKS = AvatarBending.id("look/inks");
@@ -72,6 +74,7 @@ final class LookTypes {
 					default -> ColorTargetState.DEFAULT;
 				});
 		RenderSetup.RenderSetupBuilder setup = RenderSetup.builder(pipeline.build()).withTexture("Sampler0", INKS);
+		if (layer == Layer.BLOCK) setup.withTexture("Sampler1", TextureAtlas.LOCATION_BLOCKS);
 		if (layer.blended) {
 			setup.setOitPipelines(OitPipelineSet.builder("avatarbending_" + name,
 					shaders(name, layer).withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))).build());
@@ -87,7 +90,8 @@ final class LookTypes {
 				.withFragmentShader(AvatarBending.id("core/" + name))
 				.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 				.withBindGroupLayout(BindGroupLayouts.FOG)
-				.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+				// bent earth also wears the pictures of the world's blocks
+				.withBindGroupLayout(layer == Layer.BLOCK ? BindGroupLayouts.SAMPLER0_SAMPLER1 : BindGroupLayouts.SAMPLER0)
 				.withVertexBinding(0, DefaultVertexFormat.ENTITY)
 				.withPrimitiveTopology(PrimitiveTopology.QUADS)
 				// only water has an outside and an inside; everything else is seen from both sides
