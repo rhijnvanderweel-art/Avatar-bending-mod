@@ -1,18 +1,5 @@
-javap net.minecraft.client.gui.components.toasts.ToastManager
-javapg net.minecraft.client.Minecraft gui|toast|Toast|chat|getWindow|mouseHandler|setScreen|hud
-javapg net.minecraft.client.Options chat|hide|gui|notification|toast|Scale
-javap net.minecraft.client.gui.components.ChatComponent
-javap net.minecraft.world.level.gamerules.GameRules
-src net.minecraft.world.level.gamerules.GameRules
-fgrep client/gametest
-fjavap net.fabricmc.fabric.api.client.gametest.v1.TestInput
-fjavap net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
-fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions
-fjavap net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions
-javap net.minecraft.client.gui.Gui
-javap com.mojang.blaze3d.platform.Window
-src net.minecraft.server.commands.GameModeCommand
-javap net.minecraft.client.renderer.GameRenderer
-src net.minecraft.client.model.player.PlayerModel
-src net.minecraft.client.model.HumanoidModel
-javap net.minecraft.client.renderer.entity.player.AvatarRenderer
+javap net.minecraft.client.input.KeyEvent
+javap net.minecraft.client.input.InputWithModifiers
+javapg com.mojang.blaze3d.platform.Window Gui|Width|Height
+javap net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
+src net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
