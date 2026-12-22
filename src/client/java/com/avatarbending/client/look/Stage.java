@@ -23,6 +23,7 @@ public final class Stage {
 
 	public <T extends Act> T play(T act) {
 		if (act.seed == 0) act.seed = seed();
+		act.veiled = ground.veiled(act.x, act.y, act.z);
 		if (acts.size() + coming.size() < MOST) (ticking ? coming : acts).add(act);
 		return act;
 	}
@@ -38,7 +39,10 @@ public final class Stage {
 			Act a = acts.get(i);
 			a.age++;
 			if (a.age > a.life) acts.remove(i);
-			else if (a.age >= 0) a.tick(this);
+			else if (a.age >= 0) {
+				if ((a.age & 3) == 0) a.veiled = ground.veiled(a.x, a.y, a.z);
+				a.tick(this);
+			}
 		}
 		ticking = false;
 		acts.addAll(coming);
@@ -46,14 +50,16 @@ public final class Stage {
 		motes.tick(ground);
 	}
 
-	public void draw(Paint p, float partial, double camX, double camY, double camZ) {
+	/** Draws everything: with {@code clear} what stands free, with {@code veiled} what is seen through water, ice or glass. */
+	public void draw(Paint clear, Paint veiled, float partial, double camX, double camY, double camZ) {
 		for (Act a : acts) {
 			float t = a.age + partial;
 			if (t < 0f || t > a.life) continue;
+			Paint p = a.veiled ? veiled : clear;
 			p.light = ground.light(a.x, a.y, a.z);
 			a.draw(p, (float) (a.x - camX), (float) (a.y - camY), (float) (a.z - camZ), t);
 		}
-		motes.draw(p, partial, camX, camY, camZ, ground);
+		motes.draw(clear, veiled, partial, camX, camY, camZ);
 	}
 
 	public void clear() {

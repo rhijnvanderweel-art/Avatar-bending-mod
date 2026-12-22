@@ -10,54 +10,43 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.AvatarBending;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
-import com.avatarbending.client.render.model.MeshAsset;
+import com.avatarbending.client.look.Ink;
+import com.avatarbending.client.look.fire.Daggers;
+import com.avatarbending.client.look.game.Looks;
 import com.avatarbending.config.BendingConfig;
 
 /**
- * Fire Daggers' blades (decision 125): a curved, rippling blade of fire from each fist, after the owner's reference
- * picture (a thin white-hot core in an orange glow, wavy, ending in a wisp). The blade is an animated mesh made in
- * Blender ({@code tools/blender/build_fire_dagger.py}, {@code models/mesh/fire_dagger.abm}) whose frames loop, so the
- * fire never sits still; on top of that its length breathes, it flares when it strikes, it grows out of the fist when
- * the daggers are lit and shrinks back into it when they are put out.
+ * Fire Daggers' blades (decision 125): how grown they are, and where each one points. The blade is not fixed in the fist:
+ * every Fire Daggers animation says where it points through the pose layer's blade tracks ({@code right_blade},
+ * {@code left_blade}: swing, plane, roll, stretch, flare): in the guard it trails back along the outside of the forearm
+ * like in the owner's reference picture, and for a stab it whips round to point at the target and stays on it while the
+ * arm drives it in. With no animation it rests in the trailing guard. It grows out of the fist when the daggers are lit,
+ * its length breathes, it flares when it strikes, and it shrinks back into the fist when they are put out.
  *
- * <p>The blade is not fixed in the fist. Every Fire Daggers animation says where each blade points through the pose
- * layer's blade tracks ({@code right_blade}, {@code left_blade}: swing, plane, roll, stretch, flare): in the guard it
- * trails back along the outside of the forearm like in the picture, and for a stab it whips round to point at the
- * target and stays on it while the arm drives it in. With no animation it rests in the trailing guard.
- *
- * <p>Drawn like the Fire Bow: once as see-through emissive fire, once added on top as glow, plus soft light along it.
- * Every client times the lighting and putting out itself from the bender's public visual flag.
+ * <p>Every client times the lighting and putting out itself from the bender's public visual flag. The blade itself is
+ * drawn by the looks ({@link Daggers}, decision 139).
  */
 public final class DaggerVisuals {
 	public static final String ID = "fire.fire_daggers";
-	static final Identifier MESH = AvatarBending.id("models/mesh/fire_dagger.abm");
 	/** The blade at rest: trailing back along the outside of the forearm (keep in sync with tools/gen_combat_anims.py). */
 	private static final float[] REST = {152f, 62f, 0f, 0f, 0f};
 	/** The blade at rest in first person: swept outwards and a little forward from the fist (swing, plane). */
 	private static final float[] FP_REST = {60f, 30f};
 	private static final float DEG = (float) (Math.PI / 180.0);
-	/** How much broader the blade is drawn than modelled (the model is one long; a fist is four pixels across). */
-	private static final float BREADTH = 1.5f;
 
 	/** Where one blade points this frame (degrees) and how stretched and hot it is. */
 	public record Blade(float swing, float plane, float roll, float stretch, float flare) {
 	}
 
 	/** The daggers of one bender this frame: how grown (0..1), their age in ticks, blue fire, and the two blades. */
-	public record Sample(float grow, float age, boolean blue, Blade right, Blade left, int id, boolean world) {
+	public record Sample(float grow, float age, boolean blue, Blade right, Blade left) {
 	}
 
 	/** Carried on the render state from extraction to the layer. */
@@ -79,35 +68,7 @@ public final class DaggerVisuals {
 	/** Forgets the daggers of entities that are gone (once a second). */
 	public static void prune(ClientLevel level) {
 		TRACKS.keySet().removeIf(id -> level.getEntity(id) == null);
-		long now = level.getGameTime();
-		BLADES.values().removeIf(b -> now - b[6] > 40);
 	}
-
-	/**
-	 * Where a bender's blade was last drawn in the world (decision 128: flames lick up off it): {base x, y, z, tip x, y,
-	 * z, game time}, or null if it was not drawn in the last few ticks (first person, out of sight).
-	 */
-	public static double[] points(int id, boolean right) {
-		double[] b = BLADES.get(id * 2 + (right ? 1 : 0));
-		ClientLevel level = Minecraft.getInstance().level;
-		if (b == null || level == null || level.getGameTime() - b[6] > 3) return null;
-		return b;
-	}
-
-	/** Notes where this blade is in the world (its pose is the camera-relative world: third person only). */
-	private static void remember(int id, boolean right, PoseStack pose, float len) {
-		ClientLevel level = Minecraft.getInstance().level;
-		if (level == null) return;
-		Matrix4f m = pose.last().pose();
-		Vector3f base = m.transformPosition(new Vector3f(0f, 0.02f, len * 0.12f));
-		Vector3f tip = m.transformPosition(new Vector3f(0f, 0.02f, len * 0.9f));
-		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
-		BLADES.put(id * 2 + (right ? 1 : 0), new double[] {base.x + cam.x, base.y + cam.y, base.z + cam.z, tip.x + cam.x, tip.y + cam.y,
-				tip.z + cam.z, level.getGameTime()});
-	}
-
-	/** Blades drawn in the world this frame, by entity id * 2 (+1 for the right hand); see {@link #points}. */
-	private static final Map<Integer, double[]> BLADES = new HashMap<>();
 
 	private static float num(String key) {
 		return BendingConfig.get().f("abilities.fire.fire_daggers." + key);
@@ -139,7 +100,7 @@ public final class DaggerVisuals {
 			}
 			grow = (1f - f) * (1f - f);
 		}
-		return new Sample(grow, e.tickCount + pt, t.blue, blade(pose, true), blade(pose, false), e.getId(), true);
+		return new Sample(grow, e.tickCount + pt, t.blue, blade(pose, true), blade(pose, false));
 	}
 
 	/**
@@ -149,7 +110,7 @@ public final class DaggerVisuals {
 	 * far as its arm's stab has gone ({@code thrust} 0..1, from CombatArms).
 	 */
 	public static Sample firstPerson(Sample s, float rightThrust, float leftThrust) {
-		return new Sample(s.grow, s.age, s.blue, firstPersonBlade(rightThrust), firstPersonBlade(leftThrust), s.id, false);
+		return new Sample(s.grow, s.age, s.blue, firstPersonBlade(rightThrust), firstPersonBlade(leftThrust));
 	}
 
 	private static Blade firstPersonBlade(float thrust) {
@@ -175,49 +136,13 @@ public final class DaggerVisuals {
 	public static void draw(PoseStack pose, SubmitNodeCollector collector, Sample s, boolean right) {
 		Blade b = right ? s.right : s.left;
 		float age = s.age + (right ? 0f : 7.3f);
-		float length = num("bladeLength");
-		pose.pushPose();
-		place(pose, right, b);
 		// the fire breathes: its length is never quite the same from one moment to the next
 		float breath = 1f + 0.045f * Mth.sin(age * 0.9f) + 0.03f * Mth.sin(age * 2.3f + 1.1f);
-		float len = length * (1f + b.stretch) * s.grow * breath;
-		float wide = length * BREADTH * (0.55f + 0.45f * s.grow) * (1f + 0.35f * b.flare);
-		MeshAsset mesh = MeshAsset.get(MESH);
-		if (mesh == null) {
-			// the mesh could not be read: the old box blade (it points along -z)
-			pose.rotateDegrees(com.mojang.math.Axis.YP, 180f);
-			pose.scale(1f, 1f, len / 0.75f);
-			EntityRenderState st = new EntityRenderState();
-			st.ageInTicks = age;
-			FireModels.fire(collector, FireModels.dagger(), st, pose, s.blue, 0xF5FFFFFF);
-			pose.popPose();
-			return;
-		}
-		Identifier tex = s.blue ? FireBowVisuals.FLAME_BLUE : FireBowVisuals.FLAME;
-		float frame = age * 0.62f;
-		float scroll = age * 0.055f;
-		float heat = 0.8f + 0.2f * b.flare + 0.06f * Mth.sin(age * 1.7f);
-		// decision 129: round 17's glow again (round 20 made it a saturated flame colour at part strength; the owner wanted
-		// the blades back as they were)
-		int glow = FireModels.scale(s.blue ? 0x8CB4FF : 0xFFB070, heat * s.grow);
-		float glowAlpha = 1f;
-		if (s.world()) remember(s.id(), right, pose, len);
+		float len = num("bladeLength") * (1f + b.stretch) * s.grow * breath;
+		if (len < 0.02f) return;
 		pose.pushPose();
-		pose.scale(wide, wide, Math.max(0.01f, len));
-		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex),
-				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, 0xFFFFFF, 0.92f, WindModels.FULL_BRIGHT, false));
-		collector.order(2).submitCustomGeometry(pose, SoftGlow.over(tex),
-				(p, buffer) -> mesh.submitLoop(p, buffer, frame, 0f, -scroll, glow, glowAlpha, WindModels.FULL_BRIGHT, true));
-		pose.popPose();
-		// soft light along the blade, like the glow round it in the picture; brightest at the fist
-		int halo = FireModels.scale(s.blue ? 0x3F7CFF : 0xFF7A20, (0.2f + 0.16f * b.flare) * s.grow);
-		float r = 0.17f + 0.07f * b.flare;
-		collector.order(3).submitCustomGeometry(pose, SoftGlow.overType(), (p, buffer) -> {
-			SoftGlow.blobOver(p, buffer, 0f, 0.04f * len, len * 0.16f, r, halo);
-			SoftGlow.blobOver(p, buffer, 0f, 0.1f * len, len * 0.5f, r * 0.9f, FireModels.scale(halo, 0.8f));
-			SoftGlow.blobOver(p, buffer, 0f, 0.13f * len, len * 0.84f, r * 0.7f, FireModels.scale(halo, 0.55f));
-
-		});
+		place(pose, right, b);
+		Looks.held(pose, collector, p -> Daggers.draw(p, len, s.grow, b.flare, age, s.blue ? Ink.BLUE_FIRE : Ink.FIRE, right ? 5 : 11));
 		pose.popPose();
 	}
 

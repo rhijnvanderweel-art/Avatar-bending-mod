@@ -18,22 +18,17 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.fx.FireClientFx;
-import com.avatarbending.config.BendingConfig;
-import com.avatarbending.config.ConfigTree;
 import com.avatarbending.client.render.WindModels.WindModel;
 
 /**
- * Fire and lightning drawn in world space (so they also show in first person): the white-hot jets at the fists of
- * Flame Stream and Inferno Blast (enormous at noon), the Flame Guard shield, the fireball gathered for Fire Slam, the
- * arcs around the fingers while Lightning Strike charges, and short-lived shapes started by server bursts: explosion
- * fireballs and rings of fire, the wall of fire of a blast wave, and the lightning bolts themselves (jagged, forked,
- * flickering).
+ * Lightning and the great fires of the Avatar State drawn in world space (so they also show in first person): the arcs
+ * around the fingers while Lightning Strike charges, the lightning bolts themselves (jagged, forked, flickering), and the
+ * short-lived shapes the giant moves start: fireballs, rings of fire and the wall of fire of a blast wave. The basic fire
+ * moves are drawn by the looks (decision 139, {@code client/look}).
  *
- * <p>Decision 128 replaced the boxes of flame texture with soft shapes ({@link Vfx}): the streams themselves are
- * torrents of flame sprites spawned by FireClientFx, and this class adds what has to follow the bender every frame
- * (the jet's white-hot root, the glow along the cone, the shield, the held fireball). A fireball is a churning cluster
- * of flipbook flames round a white heart in a halo of light; a ring of fire is a curtain of flame (a band of the flame
- * texture standing on the ground) racing outwards over a flat ring of light. Lightning keeps its drawing.
+ * <p>Decision 128: a fireball is a churning cluster of flipbook flames round a white heart in a halo of light; a ring of
+ * fire is a curtain of flame (a band of the flame texture standing on the ground) racing outwards over a flat ring of
+ * light.
  */
 public final class FireVisualsRenderer {
 	private static final int SHOCK = 0;
@@ -98,123 +93,7 @@ public final class FireVisualsRenderer {
 	static void bender(PoseStack pose, SubmitNodeCollector c, LivingEntity e, PublicBenderState pub, Vec3 cam, float pt, boolean self) {
 		boolean blue = pub.blueFire();
 		float age = e.tickCount + pt;
-		if (pub.visual("fire.flame_stream") != 0) {
-			ConfigTree.Section s = BendingConfig.get().section("abilities.fire.flame_stream");
-			jet(pose, c, e, cam, pt, age, blue, self, s.d("range"), s.d("coneRadius"), 1f);
-		}
-		// in a beam clash (decision 115) the clash draws the blast instead
-		int inferno = ClashRenderer.inClash(e) ? 0 : pub.visual("fire.inferno_blast");
-		if (inferno != 0) {
-			ConfigTree.Section s = BendingConfig.get().section("abilities.fire.inferno_blast");
-			if (inferno == 2) s = s.variant("noon");
-			jet(pose, c, e, cam, pt, age, blue, self, s.d("range"), s.d("coneRadius"), inferno == 2 ? 2.2f : 1.5f);
-		}
-		if (pub.visual("fire.flame_guard") != 0) guard(pose, c, e, cam, pt, age, blue, self);
-		if (pub.visual("fire.fire_slam") != 0) gathered(pose, c, e, cam, pt, age, blue);
 		if (pub.visual("lightning.lightning_strike") != 0) chargeArcs(pose, c, e, cam, pt, age, blue);
-	}
-
-	/**
-	 * What follows the fists of a stream every frame (the flames themselves are sprites from FireClientFx): from each
-	 * fist a white-hot root of flame streaming along the aim, a bright glow at the fists, and soft light all down the
-	 * cone. {@code weight} is how big the fire is (Inferno Blast more than Flame Stream).
-	 */
-	private static void jet(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue, boolean self,
-			double range, double radius, float weight) {
-		Vec3 eye = e.getEyePosition(pt);
-		Vec3 dir = e.getViewVector(pt);
-		double yaw = Math.toRadians(e.getViewYRot(pt));
-		Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
-		// the view's own up (decision 129: in first person the fists sit low in the corners of the view whichever way it
-		// looks; world up put them in the middle of it looking down)
-		Vec3 up = right.cross(dir);
-		Vfx.Quads band = new Vfx.Quads();
-		Vfx.Quads light = new Vfx.Quads();
-		double rootLen = Math.min(range * 0.45, 1.6 + 0.9 * weight);
-		float flow = age * 0.21f;
-		// in first person the fire roots are slimmer, so the view along the stream stays open
-		float thin = self ? 0.6f : 1f;
-		for (int side = -1; side <= 1; side += 2) {
-			Vec3 fist = self ? eye.add(dir.scale(0.95)).add(right.scale(0.4 * side)).add(up.scale(-0.42)).subtract(cam)
-					: eye.add(dir.scale(0.5)).add(right.scale(0.3 * side)).add(0, -0.35, 0).subtract(cam);
-			Vec3 to = fist.add(dir.scale(rootLen)).add(right.scale(-0.3 * side * 0.8)).add(self ? up.scale(0.3) : Vec3.ZERO);
-			int steps = 4;
-			if (self) {
-				// a strip along the aim is seen end-on from the eye: in the CI's first-person pictures each root was a flat
-				// pale wedge in the middle of the view. Soft glows along the root instead (decision 129)
-				for (int i = 0; i <= steps; i++) {
-					float f = i / (float) steps;
-					Vec3 q = fist.add(to.subtract(fist).scale(f));
-					float r = (0.07f + 0.15f * f) * weight;
-					light.billboard((float) q.x, (float) q.y, (float) q.z, r, r, 0f, Vfx.light(hot(blue), 0.5f * (1f - 0.6f * f)));
-				}
-			} else {
-				for (int i = 0; i < steps; i++) {
-					float f0 = i / (float) steps, f1 = (i + 1) / (float) steps;
-					Vec3 a = fist.add(to.subtract(fist).scale(f0)), b = fist.add(to.subtract(fist).scale(f1));
-					float w0 = (0.1f + 0.28f * f0) * weight * thin, w1 = (0.1f + 0.28f * f1) * weight * thin;
-					int ca = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f0)), cb = Vfx.matter(0xFFFFFF, 0.95f * (1f - 0.6f * f1));
-					// v along the jet, scrolling out: the curtain's tongues lick forward
-					band.strip(a, b, w0, w1, 0f, 1f, 1f - f0 * 0.9f + flow, 1f - f1 * 0.9f + flow, ca, cb);
-				}
-			}
-			float glowSize = (self ? 0.2f : 0.32f) * weight;
-			light.billboard((float) fist.x, (float) fist.y, (float) fist.z, glowSize, glowSize, 0f, Vfx.light(hot(blue), self ? 0.45f : 0.9f));
-		}
-		// light down the cone, wider as it goes
-		int n = 6;
-		for (int k = 1; k <= n; k++) {
-			double f = k / (double) n;
-			Vec3 p = eye.add(dir.scale(range * f * 0.92)).add(0, -0.3 * (1 - f), 0).subtract(cam);
-			float r = (float) (0.4 + radius * 1.05 * f);
-			float flicker = 0.85f + 0.15f * Mth.sin(age * 1.3f + k * 2.1f);
-			light.billboard((float) p.x, (float) p.y, (float) p.z, r, r, 0f, Vfx.light(glow(blue), 0.3f * flicker * (float) (1 - f * 0.55)));
-		}
-		band.submit(c, pose, blue ? Vfx.FIRE_BAND_BLUE : Vfx.FIRE_BAND, 2);
-		light.submit(c, pose, Vfx.GLOW, 3);
-	}
-
-	/**
-	 * Flame Guard (decision 128): a whirling shield of fire across the aim: two whirls of flame light spinning opposite
-	 * ways, a bright rim, flames licking up all round it, and a hot heart. Fainter for its own bender in first person, so
-	 * the view stays clear.
-	 */
-	private static void guard(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue, boolean self) {
-		Vec3 look = e.getViewVector(pt);
-		Vec3 p = e.getEyePosition(pt).add(look.scale(self ? 1.0 : 0.75)).add(0, -0.35, 0).subtract(cam);
-		float k = self ? 0.5f : 1f;
-		float x = (float) p.x, y = (float) p.y, z = (float) p.z;
-		float nx = (float) look.x, ny = (float) look.y, nz = (float) look.z;
-		Vfx.Quads whirl = new Vfx.Quads();
-		whirl.flat(x, y, z, nx, ny, nz, 1.05f, age * 0.42f, Vfx.light(glow(blue), 0.75f * k));
-		whirl.flat(x, y, z, nx, ny, nz, 0.7f, -age * 0.6f, Vfx.light(hot(blue), 0.5f * k));
-		whirl.submit(c, pose, Vfx.SWIRL, 2);
-		Vfx.Quads rim = new Vfx.Quads();
-		rim.flat(x, y, z, nx, ny, nz, 1.12f, age * 0.2f, Vfx.light(glow(blue), 0.85f * k));
-		rim.submit(c, pose, Vfx.RING, 3);
-		Vfx.Quads flames = new Vfx.Quads();
-		Vec3 side = look.cross(new Vec3(0, 1, 0));
-		if (side.lengthSqr() < 1e-4) side = new Vec3(1, 0, 0);
-		side = side.normalize();
-		Vec3 up = side.cross(look).normalize();
-		int n = 12;
-		for (int i = 0; i < n; i++) {
-			double a = i * Math.PI * 2 / n + age * 0.42;
-			Vec3 q = p.add(side.scale(Math.cos(a) * 0.95)).add(up.scale(Math.sin(a) * 0.95));
-			int frame = (int) (age * 0.6f + i * 3) & 7;
-			flames.billboard((float) q.x, (float) q.y + 0.08f, (float) q.z, 0.2f, 0.27f, 0f, frame, 4, 2, Vfx.matter(0xFFFFFF, 0.9f * k));
-		}
-		flames.submit(c, pose, blue ? Vfx.FLAME_BLUE : Vfx.FLAME, 2);
-		Vfx.Quads heart = new Vfx.Quads();
-		heart.billboard(x, y, z, 0.55f, 0.55f, 0f, Vfx.light(hot(blue), 0.6f * k));
-		heart.submit(c, pose, Vfx.GLOW, 3);
-	}
-
-	/** The fireball held overhead between the gather and slam frames of Fire Slam: churning flames round a white heart. */
-	private static void gathered(PoseStack pose, SubmitNodeCollector c, LivingEntity e, Vec3 cam, float pt, float age, boolean blue) {
-		Vec3 at = e.getPosition(pt).add(0, e.getBbHeight() + 0.7, 0).subtract(cam);
-		float pulse = 1.1f + 0.08f * (float) Math.sin(age * 0.9f);
-		fireCluster(c, pose, at, 0.75f * pulse, age, e.getId(), blue, 1f);
 	}
 
 	/**

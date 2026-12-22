@@ -55,6 +55,14 @@ public final class Paint {
 		return meshes[layer.ordinal()];
 	}
 
+	/** Hands over what was drawn in a layer and goes on with {@code fresh} (the game draws a mesh later in the frame). */
+	public Mesh take(Layer layer, Mesh fresh) {
+		Mesh full = meshes[layer.ordinal()];
+		meshes[layer.ordinal()] = fresh;
+		fresh.clear();
+		return full;
+	}
+
 	// ------------------------------------------------------------------ the pen
 
 	/** Picks what to draw with; the rest of the pen goes back to plain. */

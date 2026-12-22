@@ -84,7 +84,7 @@ public final class FireJetPose {
 	 * Where a flyer's soles are and which way the fire leaves them: at the feet pointing back and down while upright,
 	 * behind the body along the flight when stretched out. Returns {x, y, z, dirX, dirY, dirZ} for the middle of the feet.
 	 */
-	static double[] feet(LivingEntity p, Vec3 motion) {
+	public static double[] feet(LivingEntity p, Vec3 motion) {
 		float w = weight(p);
 		double speed = motion.length();
 		Vec3 back = speed > 0.05 ? motion.scale(-1 / speed) : new Vec3(0, -1, 0);

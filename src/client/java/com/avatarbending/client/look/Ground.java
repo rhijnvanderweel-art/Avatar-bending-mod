@@ -10,4 +10,17 @@ public interface Ground {
 
 	/** How light it is there, 0 to 1. */
 	float light(double x, double y, double z);
+
+	/**
+	 * True when something see-through (water, ice, glass) stands between the eye and that place: what blends with the
+	 * picture must then be drawn before it instead of after.
+	 */
+	default boolean veiled(double x, double y, double z) {
+		return false;
+	}
+
+	/** The same, asked for the many small {@link Motes}: a quick guess will do. */
+	default boolean veiledRoughly(double x, double y, double z) {
+		return false;
+	}
 }

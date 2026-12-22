@@ -44,7 +44,7 @@ public class FireBowLayer<S extends HumanoidRenderState, M extends HumanoidModel
 
 		pose.pushPose();
 		toBow(model, state, pose);
-		FireBowVisuals.drawBow(pose, collector, s, drawHand, 0f);
+		FireBowVisuals.drawBow(pose, collector, s, drawHand);
 		pose.popPose();
 
 		float forming = FireBowVisuals.arrowInHand(s);
@@ -54,8 +54,7 @@ public class FireBowLayer<S extends HumanoidRenderState, M extends HumanoidModel
 			model.translateToHand(state, HumanoidArm.RIGHT, pose);
 			pose.translate(-1f / 16f, 11f / 16f, 0f);
 			pose.mulPose(new Matrix4f().rotation(new Quaternionf().rotationTo(0f, 0f, 1f, 0f, 1f, 0f)));
-			pose.translate(0f, 0f, -FireBowVisuals.ARROW_LENGTH * 0.5f);
-			FireBowVisuals.arrow(pose, collector, s, Math.min(1f, forming * 3f), forming, 0f);
+			FireBowVisuals.arrow(pose, collector, s, forming);
 			pose.popPose();
 		}
 	}

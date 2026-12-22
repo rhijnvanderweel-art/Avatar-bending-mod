@@ -48,7 +48,7 @@ public final class Main {
 					// like the game: everything is drawn relative to the eye
 					ORIGIN.set(s.cam);
 					s.draw(p, t);
-					s.stage.draw(p, t - ticked, s.cam.x, s.cam.y, s.cam.z);
+					s.stage.draw(p, p, t - ticked, s.cam.x, s.cam.y, s.cam.z);
 					quads = Math.max(quads, frame(o, s, p, t));
 				}
 			}

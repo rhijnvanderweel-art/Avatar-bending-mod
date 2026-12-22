@@ -11,6 +11,8 @@ public abstract class Act {
 	/** Ticks until it is gone. */
 	public float life = 20f;
 	public int seed;
+	/** Seen through water, ice or glass (kept up by {@link Stage}). */
+	boolean veiled;
 
 	/** Draws it with its place at {@code (ox, oy, oz)} in the brush's space, {@code t} ticks old. */
 	public abstract void draw(Paint p, float ox, float oy, float oz, float t);

@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec2;
@@ -36,6 +37,8 @@ import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.hud.StaminaHud;
 import com.avatarbending.client.input.FightingInput;
 import com.avatarbending.client.input.Keys;
+import com.avatarbending.client.look.game.HandsLayer;
+import com.avatarbending.client.look.game.Looks;
 import com.avatarbending.client.net.ClientNetworking;
 import com.avatarbending.client.render.AirProjectileRenderer;
 import com.avatarbending.client.render.AvatarEyesLayer;
@@ -44,7 +47,6 @@ import com.avatarbending.client.render.BoulderRenderer;
 import com.avatarbending.client.render.DustCloudRenderer;
 import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.DaggerLayer;
-import com.avatarbending.client.render.FireProjectileRenderer;
 import com.avatarbending.client.render.IceSpikeRenderer;
 import com.avatarbending.client.render.NpcRenderer;
 import com.avatarbending.client.render.SunLensRenderer;
@@ -123,6 +125,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.Vfx::tick); // decision 128: the soft sprites move on
+		ClientTickEvents.START_CLIENT_TICK.register(Looks::tick); // decision 139: the basic moves' looks
 		ClientTickEvents.START_CLIENT_TICK.register(AirClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(FireClientFx::tick); // after AirClientFx reset the shared particle budget
 		ClientTickEvents.START_CLIENT_TICK.register(EarthClientFx::tick);
@@ -164,7 +167,8 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// gusts, blades, twisters and fire projectiles are 3D models
 		EntityRendererRegistry.register(ModEntities.AIR_PROJECTILE, AirProjectileRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TWISTER, TwisterRenderer::new);
-		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, FireProjectileRenderer::new);
+		// drawn by the looks (decision 139), in world space
+		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, BoulderRenderer::new);
 		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, DustCloudRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_SPOUT, WaterSpoutRenderer::new);
@@ -186,6 +190,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
+				helper.register(new HandsLayer<>(avatar));
 				helper.register(new DaggerLayer<>(avatar));
 				helper.register(new com.avatarbending.client.render.FireBowLayer<>(avatar));
 				helper.register(new com.avatarbending.client.render.GliderLayer<>(avatar));
@@ -228,6 +233,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		FireClientFx.register();
 		EarthClientFx.register();
 		WaterClientFx.register();
+		Looks.register();
 		AvatarClientFx.register();
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
 		com.avatarbending.client.fx.ClashFx.register();

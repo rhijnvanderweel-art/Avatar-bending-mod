@@ -132,12 +132,13 @@ public final class BenderVisualsRenderer {
 		GroundCracks.render(pose, collector, now, cam, level);
 		com.avatarbending.client.water.TsunamiClient.render(pose, collector, cam, pt);
 		ClientExtensions.renderVisuals(pose, collector, now, cam, level);
-		FireBowVisuals.render(pose, collector, now, cam);
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);
 		ClashRenderer.render(pose, collector, cam, pt, level);
 		// decision 128: the soft sprites fire, air and clashes are made of
 		Vfx.render(pose, collector, cam, pt);
+		// decision 139: the basic moves
+		com.avatarbending.client.look.game.Looks.draw(pose, collector, level, pt, cam);
 	}
 
 	/** Submitted models are posed later, when the frame is drawn, so every submit needs its own state. */

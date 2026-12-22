@@ -17,6 +17,7 @@
 		"LivingEntityRendererMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",
+		"RenderTypeInvoker",
 		"SkyRendererMixin",
 		"SoundOptionsScreenMixin"
 	],

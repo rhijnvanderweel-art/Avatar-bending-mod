@@ -41,6 +41,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 	/** Slim: the player model with 3-pixel arms (Hama). */
 	public NpcRenderer(EntityRendererProvider.Context context, boolean slim) {
 		super(context, new HumanoidModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER)), 0.5f);
+		addLayer(new com.avatarbending.client.look.game.HandsLayer<>(this));
 		addLayer(new DaggerLayer<>(this));
 		addLayer(new FireBowLayer<>(this));
 		addLayer(new EarthLayers<>(this));

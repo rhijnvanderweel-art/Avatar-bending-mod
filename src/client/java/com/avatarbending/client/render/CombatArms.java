@@ -166,12 +166,12 @@ public final class CombatArms {
 			pose.mulPose(frame);
 			// the string comes back to where the drawing fist goes
 			Vector3f drawn = new Matrix4f(frame).invert().transformPosition(new Vector3f(FP_DRAWN));
-			FireBowVisuals.drawBow(pose, collector, s, drawn, 0f);
+			FireBowVisuals.drawBow(pose, collector, s, drawn);
 			float forming = FireBowVisuals.arrowInHand(s);
 			if (forming > 0f) {
 				// the new arrow forms right on the string
-				pose.translate(0.03f, 0f, FireBowVisuals.TIP_Z);
-				FireBowVisuals.arrow(pose, collector, s, Math.min(1f, forming * 3f), forming, 0f);
+				pose.translate(0.03f, 0f, FireBowVisuals.TIP_Z + FireBowVisuals.ARROW_LENGTH * 0.5f);
+				FireBowVisuals.arrow(pose, collector, s, forming);
 			}
 			pose.popPose();
 		}

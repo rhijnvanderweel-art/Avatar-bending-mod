@@ -9,27 +9,29 @@ public final class Motes {
 	/** What a mote is; how it falls, slows and how it is drawn. */
 	public enum Kind {
 		/** gravity (blocks/tick2), drag (kept speed per tick), bounces off the ground. */
-		EMBER(0.006f, 0.93f, false),
-		LICK(-0.012f, 0.90f, false),
-		SMOKE(-0.004f, 0.90f, false),
-		DROP(0.045f, 0.985f, true),
-		FOAM(0.02f, 0.92f, true),
-		MIST(-0.002f, 0.90f, false),
-		SHARD(0.045f, 0.98f, true),
-		FROST(0.004f, 0.90f, false),
-		STAR(0f, 0.86f, false),
-		DUST(-0.002f, 0.88f, false),
-		CRUMB(0.055f, 0.98f, true),
-		WISP(0f, 0.94f, false),
-		LEAF(0.006f, 0.95f, true);
+		EMBER(0.006f, 0.93f, false, false),
+		LICK(-0.012f, 0.90f, false, false),
+		SMOKE(-0.004f, 0.90f, false, false),
+		DROP(0.045f, 0.985f, true, true),
+		FOAM(0.02f, 0.92f, true, true),
+		MIST(-0.002f, 0.90f, false, false),
+		SHARD(0.045f, 0.98f, true, false),
+		FROST(0.004f, 0.90f, false, true),
+		STAR(0f, 0.86f, false, true),
+		DUST(-0.002f, 0.88f, false, false),
+		CRUMB(0.055f, 0.98f, true, false),
+		WISP(0f, 0.94f, false, true),
+		LEAF(0.006f, 0.95f, true, false);
 
 		final float gravity, drag;
-		final boolean lands;
+		/** Stops or bounces on the ground; blends with the picture (and so has to know what it is seen through). */
+		final boolean lands, blended;
 
-		Kind(float gravity, float drag, boolean lands) {
+		Kind(float gravity, float drag, boolean lands, boolean blended) {
 			this.gravity = gravity;
 			this.drag = drag;
 			this.lands = lands;
+			this.blended = blended;
 		}
 	}
 
@@ -42,7 +44,11 @@ public final class Motes {
 	private final double[] ox = new double[MOST], oy = new double[MOST], oz = new double[MOST];
 	private final float[] size = new float[MOST], life = new float[MOST];
 	private final int[] age = new int[MOST], what = new int[MOST], seed = new int[MOST], tint = new int[MOST];
+	private final float[] light = new float[MOST];
+	private final boolean[] veiled = new boolean[MOST];
 	private int count, next, seeds;
+	/** The share of the motes that is really thrown (the player's effect quality). */
+	public float share = 1f;
 
 	public void clear() {
 		count = 0;
@@ -60,6 +66,8 @@ public final class Motes {
 
 	/** The same in a colour (dust and crumbs take the ground's). */
 	public void add(Kind kind, Ink ink, int rgb, double px, double py, double pz, double sx, double sy, double sz, float size, float life) {
+		seeds++;
+		if (share < 1f && Rand.f(seeds, 11) > share) return;
 		int i;
 		if (count < MOST) i = count++;
 		else {
@@ -77,7 +85,8 @@ public final class Motes {
 		age[i] = 0;
 		what[i] = kind.ordinal() | ink.ordinal() << 8;
 		tint[i] = rgb;
-		seed[i] = Rand.i(seeds++, 5) & 0x7FFF;
+		seed[i] = Rand.i(seeds, 5) & 0x7FFF;
+		light[i] = -1f;
 	}
 
 	public void tick(Ground ground) {
@@ -89,6 +98,10 @@ public final class Motes {
 				continue;
 			}
 			Kind k = KINDS[what[i] & 255];
+			if (ground != null && (light[i] < 0f || (age[i] + i & 7) == 0)) {
+				light[i] = ground.light(x[i], y[i], z[i]);
+				veiled[i] = k.blended && ground.veiledRoughly(x[i], y[i], z[i]);
+			}
 			ox[i] = x[i];
 			oy[i] = y[i];
 			oz[i] = z[i];
@@ -135,11 +148,15 @@ public final class Motes {
 		what[to] = what[from];
 		seed[to] = seed[from];
 		tint[to] = tint[from];
+		light[to] = light[from];
+		veiled[to] = veiled[from];
 	}
 
-	public void draw(Paint p, float partial, double camX, double camY, double camZ, Ground ground) {
+	public void draw(Paint clear, Paint behind, float partial, double camX, double camY, double camZ) {
 		for (int i = 0; i < count; i++) {
 			Kind k = KINDS[what[i] & 255];
+			Paint p = veiled[i] ? behind : clear;
+			p.light = light[i] < 0f ? 1f : light[i];
 			Ink ink = INKS[what[i] >> 8];
 			float px = (float) (ox[i] + (x[i] - ox[i]) * partial - camX), py = (float) (oy[i] + (y[i] - oy[i]) * partial - camY),
 					pz = (float) (oz[i] + (z[i] - oz[i]) * partial - camZ);
