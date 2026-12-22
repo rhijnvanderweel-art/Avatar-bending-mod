@@ -1,3 +1,31 @@
-src net.minecraft.server.players.PlayerList
-javapg net.minecraft.server.level.ServerPlayer findRespawnPositionAndUseSpawnBlock|getRespawnConfig|teleport\(
-javapg net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents JOIN
+lsres assets/minecraft/shaders
+src net.minecraft.client.renderer.RenderPipelines
+src com.mojang.blaze3d.pipeline.RenderPipeline
+src net.minecraft.client.renderer.rendertype.RenderTypes
+src net.minecraft.client.renderer.rendertype.RenderType
+src net.minecraft.client.renderer.rendertype.RenderSetup
+grep com/mojang/blaze3d/pipeline/
+grep com/mojang/blaze3d/platform/(Blend|Depth|Dest|Source|Compare|Color|Logic|Polygon)
+src com.mojang.blaze3d.pipeline.BlendFunction
+res assets/minecraft/shaders/core/entity.vsh
+res assets/minecraft/shaders/core/entity.fsh
+res assets/minecraft/shaders/core/position_tex_color.vsh
+res assets/minecraft/shaders/core/position_tex_color.fsh
+res assets/minecraft/shaders/core/particle.vsh
+res assets/minecraft/shaders/core/particle.fsh
+res assets/minecraft/shaders/core/terrain.fsh
+lsres assets/minecraft/shaders/include
+res assets/minecraft/shaders/include/dynamictransforms.glsl
+res assets/minecraft/shaders/include/projection.glsl
+res assets/minecraft/shaders/include/globals.glsl
+res assets/minecraft/shaders/include/fog.glsl
+res assets/minecraft/shaders/include/light.glsl
+res assets/minecraft/shaders/include/sample_lightmap.glsl
+grep net/minecraft/client/renderer/feature/
+src net.minecraft.client.renderer.feature.CustomFeatureRenderer
+src net.minecraft.client.renderer.feature.FeatureRenderDispatcher
+src net.minecraft.client.renderer.SubmitNodeCollector
+src net.minecraft.client.renderer.OrderedSubmitNodeCollector
+src net.minecraft.client.renderer.SubmitNodeCollection
+fgrep client/rendering/v1/level
+fjavap net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
