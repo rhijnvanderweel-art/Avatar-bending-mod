@@ -1,26 +1,14 @@
-javap com.mojang.blaze3d.platform.NativeImage
-src net.minecraft.client.renderer.GameRenderer
-src com.mojang.blaze3d.vertex.BufferBuilder
-src net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer
-src net.minecraft.client.renderer.LightmapRenderStateExtractor
-javap net.minecraft.client.renderer.state.LightmapRenderState
-javapg net.minecraft.client.multiplayer.ClientLevel .*(Light|Sky|Dark|Bright|environment|getMinY|getHeight|isLoaded|getDayTime|getGameTime|Block|Fluid).*
-javapg net.minecraft.world.level.Level .*(Light|Sky|Dark|Bright|environment|isDay|isLoaded|canSee).*
-src net.minecraft.client.renderer.rendertype.RenderType
-javap net.minecraft.client.renderer.OrderedSubmitNodeCollector
-javap net.minecraft.client.renderer.SubmitNodeCollector
-javap net.minecraft.client.model.HumanoidModel
-javap net.minecraft.client.renderer.entity.state.EntityRenderState
-javap net.minecraft.client.Camera
-javap com.mojang.blaze3d.vertex.PoseStack
-javap com.mojang.blaze3d.vertex.PoseStack$Pose
-src net.minecraft.client.gui.render.GuiRenderer
-src net.minecraft.client.renderer.state.gui.BlitRenderState
-grep net/minecraft/client/renderer/state/gui/.*
-src net.minecraft.client.renderer.block.BlockModelRenderState
-javap net.minecraft.client.resources.model.sprite.AtlasManager
-javap net.minecraft.client.renderer.texture.TextureAtlasSprite
-javap net.minecraft.client.renderer.block.BlockStateModelSet
-javap net.minecraft.client.renderer.block.dispatch.BlockStateModel
-javap net.minecraft.client.renderer.block.dispatch.BlockStateModelPart
-javap net.minecraft.client.resources.model.geometry.BakedQuad
+javapg net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase getMapColor|getShape|getCollisionShape|canOcclude|isSolid
+javap net.minecraft.world.level.material.MapColor
+javap net.minecraft.client.renderer.texture.SpriteContents
+javap net.minecraft.client.renderer.texture.TextureAtlas
+src net.minecraft.client.renderer.texture.TextureAtlasSprite
+javap net.minecraft.client.renderer.texture.AbstractTexture
+src net.minecraft.client.renderer.rendertype.RenderTypes
+javapg net.minecraft.world.phys.shapes.VoxelShape max|min|isEmpty|bounds
+javap net.minecraft.world.entity.LivingEntity
+javapg net.minecraft.client.multiplayer.ClientLevel getEntity|entitiesForRendering
+javap net.minecraft.client.gui.screens.Screen
+javapg net.minecraft.client.gui.GuiGraphicsExtractor blit|text|draw|fill|scissor|pose|centered
+javap net.minecraft.client.gui.Font
+src net.minecraft.client.renderer.RenderPipelines
