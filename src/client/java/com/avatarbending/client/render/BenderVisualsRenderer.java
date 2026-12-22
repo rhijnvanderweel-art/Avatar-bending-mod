@@ -83,7 +83,6 @@ public final class BenderVisualsRenderer {
 			if (pub == null || (pub.visuals().isEmpty() && !pub.avatarState())) continue;
 			boolean self = firstPerson && e == viewer;
 			FireVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
-			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			AvatarVisuals.bender(pose, collector, le, pub, cam, pt, self);
 		}

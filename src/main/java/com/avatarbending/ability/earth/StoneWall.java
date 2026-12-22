@@ -3,6 +3,7 @@ package com.avatarbending.ability.earth;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -84,6 +85,8 @@ final class StoneWall extends ActiveAbility {
 		Vec3 center = entity().position().add(dir.scale(c.d("distance")));
 		int width = c.i("width");
 		int height = c.i("height");
+		// where its pillars stand, and how far each is from the middle one (seen slantwise two may share a block)
+		Map<BlockPos, Double> feet = new LinkedHashMap<>();
 		for (int h = 0; h < height; h++) rows.add(new ArrayList<>());
 		for (int i = 0; i < width; i++) {
 			double off = i - (width - 1) / 2.0;
@@ -96,8 +99,22 @@ final class StoneWall extends ActiveAbility {
 				rows.get(h).add(p);
 				materials.put(p, mat);
 			}
-			Fx.send(level, "earth.rise", Vec3.atCenterOf(ground.above()), Vec3.ZERO, 1f, EarthCombat.stateId(level.getBlockState(ground)));
+			feet.merge(ground, Math.abs(off), Math::min);
 		}
+		// decision 139: every pillar is drawn by itself, the middle one shooting up first and highest
+		Vec3 middle = null;
+		double nearest = Double.MAX_VALUE;
+		for (Map.Entry<BlockPos, Double> foot : feet.entrySet()) {
+			BlockPos ground = foot.getKey();
+			double off = foot.getValue();
+			Vec3 at = new Vec3(ground.getX() + 0.5, ground.getY() + 1, ground.getZ() + 0.5);
+			Fx.send(level, "earth.column", at, new Vec3(off, height, 0), 1f, EarthCombat.stateId(level.getBlockState(ground)));
+			if (off < nearest) {
+				nearest = off;
+				middle = at;
+			}
+		}
+		if (middle != null) Fx.send(level, "earth.wall", middle, dir, width, 0);
 	}
 
 	@Override
@@ -172,6 +189,7 @@ final class StoneWall extends ActiveAbility {
 			col.at.add(p);
 		}
 		pushing = new ArrayList<>(columns.values());
+		for (Column col : pushing) Fx.send(level(), "earth.wall_push", new Vec3(col.x + 0.5, col.bottom, col.z + 0.5), new Vec3(stepX, 0, stepZ), 1f, 0);
 		holding = false; // pushed: no more upkeep, and letting go of the button no longer matters
 		setVisual(0);
 		nextStepAt = age;
@@ -229,7 +247,6 @@ final class StoneWall extends ActiveAbility {
 			col.z = nz;
 			col.bottom = bottom;
 			if (blocked) stopped.add(col);
-			else if (pushed % 2 == 0) Fx.send(level, "earth.rise", new Vec3(nx + 0.5, bottom, nz + 0.5), dir, 0.6f, EarthCombat.stateId(col.blocks.get(0)));
 		}
 		for (Column col : stopped) {
 			for (BlockPos p : col.at) {

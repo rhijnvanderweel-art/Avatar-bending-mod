@@ -2,8 +2,6 @@ package com.avatarbending.client.look.game;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.state.BlockState;
 
 import com.avatarbending.client.render.EarthMaterial;
 
@@ -17,14 +15,7 @@ final class Hue {
 
 	/** The dust of the ground at or right below a place. */
 	static int of(ClientLevel level, double x, double y, double z) {
-		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-		for (int d = 0; d <= 3; d++) {
-			at.set(Mth.floor(x), Mth.floor(y + 0.1) - d, Mth.floor(z));
-			BlockState state = level.getBlockState(at);
-			if (state.isAir() || !state.getFluidState().isEmpty() || state.getShape(level, at).isEmpty() || !state.isSolid()) continue;
-			int rgb = EarthMaterial.under(state).getMapColor(level, at).col;
-			return rgb == 0 ? PLAIN : rgb;
-		}
-		return PLAIN;
+		BlockPos ground = Soils.ground(level, x, y, z);
+		return ground == null ? PLAIN : Soils.dust(level, EarthMaterial.under(level.getBlockState(ground)), ground);
 	}
 }

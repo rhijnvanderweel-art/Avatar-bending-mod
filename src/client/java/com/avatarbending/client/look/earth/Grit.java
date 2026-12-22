@@ -62,6 +62,13 @@ public final class Grit {
 		stroke(p, line, widest, f -> Breeze.leaf(f, widest), 1f, life, seed);
 	}
 
+	/** A short cream dash, pointed at both ends, its head at the place given, flying along the unit {@code (dx, dy, dz)}. */
+	public static void dash(Paint p, float x, float y, float z, float dx, float dy, float dz, float half, float len, float life, int seed) {
+		if (life <= 0.02f || len < 0.02f) return;
+		p.use(Layer.WIND, Breeze.DASH, Ink.EARTH).grain(half < 0.07f ? Paint.G64 : half < 0.12f ? Paint.G32 : Paint.G24).seed(seed).tone(p.light, 0.5f, 0.5f).life(life);
+		p.stand(x - dx * len, y - dy * len, z - dz * len, dx * len, dy * len, dz * len, half);
+	}
+
 	/** The golden four-pointed glint. */
 	public static void star(Paint p, float x, float y, float z, float size) {
 		if (size < 0.02f) return;

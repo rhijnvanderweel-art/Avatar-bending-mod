@@ -45,6 +45,11 @@ public final class Worn {
 		this.seed = Rand.i(entity.getId(), kind.id().hashCode()) & 0x7FFF;
 	}
 
+	/** It is the look of this flag. */
+	boolean is(String visual) {
+		return kind.id().equals(visual);
+	}
+
 	void set(int value, boolean blue) {
 		on = true;
 		this.value = value;

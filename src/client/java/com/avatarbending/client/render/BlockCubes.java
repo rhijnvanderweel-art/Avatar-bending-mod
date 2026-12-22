@@ -44,8 +44,8 @@ public final class BlockCubes {
 	/** Bit masks of {@link #NORMALS}' faces. */
 	public static final int ALL = 0b111111, NO_BOTTOM = 0b111110;
 
-	/** One kind of block: per face a sprite and a tint (ARGB). */
-	public record Material(TextureAtlasSprite[] sprites, int[] tints) {
+	/** One kind of block: per face a sprite, a tint (ARGB) and which of the block's tints that is (-1 none). */
+	public record Material(TextureAtlasSprite[] sprites, int[] tints, int[] kinds) {
 	}
 
 	/** A cube of a material: its corner, its size on each axis (in the pose's units), which faces show. */
@@ -77,26 +77,31 @@ public final class BlockCubes {
 		model.collectParts(RandomSource.create(42), parts);
 		TextureAtlasSprite particle = model.particleMaterial().sprite();
 		TextureAtlasSprite[] sprites = new TextureAtlasSprite[6];
-		int[] tints = new int[6];
+		int[] tints = new int[6], kinds = new int[6];
 		for (int d = 0; d < 6; d++) {
 			sprites[d] = particle;
 			tints[d] = 0xFFFFFFFF;
+			kinds[d] = -1;
 			for (BlockStateModelPart part : parts) {
 				List<BakedQuad> quads = part.getQuads(FACE_DIR[d]);
 				if (quads.isEmpty()) continue;
 				BakedQuad.MaterialInfo info = quads.get(0).materialInfo();
 				sprites[d] = info.sprite();
-				if (info.isTinted()) tints[d] = 0xFF000000 | tint(state, info.tintIndex(), at);
+				if (info.isTinted()) {
+					kinds[d] = info.tintIndex();
+					tints[d] = 0xFF000000 | tint(state, kinds[d], at);
+				}
 				break;
 			}
 		}
-		Material m = new Material(sprites, tints);
+		Material m = new Material(sprites, tints, kinds);
 		if (CACHE.size() > 256) CACHE.clear();
 		CACHE.put(state, m);
 		return m;
 	}
 
-	private static int tint(BlockState state, int index, BlockPos at) {
+	/** The colour (rgb) one of a block's tints has at a place: turf is another green in every land. */
+	public static int tint(BlockState state, int index, BlockPos at) {
 		Minecraft mc = Minecraft.getInstance();
 		BlockTintSource source = mc.getBlockColors().getTintSource(state, index);
 		if (source == null) return 0xFFFFFF;

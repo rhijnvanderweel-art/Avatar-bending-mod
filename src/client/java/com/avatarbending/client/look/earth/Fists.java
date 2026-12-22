@@ -1,16 +1,22 @@
 package com.avatarbending.client.look.earth;
 
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
+import com.avatarbending.client.look.Act;
+import com.avatarbending.client.look.Frame;
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.Paint;
+import com.avatarbending.client.look.Path;
 import com.avatarbending.client.look.Rand;
 import com.avatarbending.client.look.Rubble;
+import com.avatarbending.client.look.air.Breeze;
 
 /**
  * Stone Fists (decision 139): a great fist built of blocks round each hand, as in its symbol: four finger blocks with pale
  * ends, a big thumb block laid over them, a pale band at the wrist, and loose stones that hang round the forearm. The
- * blocks fly up from the ground and close round the hand. While they block, plates slide forward over the forearm.
+ * blocks fly up from the ground and close round the hand. While they block, plates slide forward over the forearm. Every
+ * punch flings swooshes off the fist ({@link Blow}).
  */
 public final class Fists {
 	private static final float PX = 1f / 16f, FLIGHT = 6f;
@@ -67,5 +73,46 @@ public final class Fists {
 
 	private static float rad(float d) {
 		return d * 0.017453292f;
+	}
+
+	/** What a punch does to the air, hit or miss: cream swooshes flung round off the fist and dashes flying along with it. */
+	public static final class Blow extends Act {
+		private static final Path RING = new Path();
+		private static final Frame WAY = new Frame();
+		private static final Vector3f AT = new Vector3f();
+
+		private final float dx, dy, dz, size;
+
+		/** It goes the unit way {@code (dx, dy, dz)}; {@code size} 1 seen by others, less in one's own view. */
+		public Blow(float dx, float dy, float dz, float size) {
+			this.dx = dx;
+			this.dy = dy;
+			this.dz = dz;
+			this.size = size;
+			life = 7f;
+		}
+
+		@Override
+		public void draw(Paint p, float ox, float oy, float oz, float t) {
+			WAY.set(ox, oy, oz, dx, dy, dz);
+			float k = Rand.out((t + 0.5f) / 5.5f, 2.2f), w = size * 0.066f * (1f - Rand.smooth(2f, 6.8f, t));
+			for (int n = 0; n < 3; n++) {
+				// three swooshes chasing each other round the blow, the last of them further back
+				float from = seed + n * 2.0944f + 1.1f * k, r = size * Rand.lerp(0.26f, 0.64f - 0.07f * n, k), long_ = 2.5f - 0.35f * n, ahead = size * (Rand.lerp(0.02f, 0.34f, k) - 0.13f * n);
+				RING.clear();
+				for (int i = 0; i <= 20; i++) {
+					float f = i / 20f;
+					WAY.round(ahead - size * 0.22f * (1f - f), r * (0.72f + 0.28f * f), from + long_ * f, AT);
+					RING.add(AT);
+				}
+				RING.done();
+				Grit.bold(p, RING, w, f -> Breeze.leaf(f, w), 1f, 1f, seed + n);
+			}
+			for (int i = 0; i < 6; i++) {
+				float a = (i + 0.6f * Rand.f(seed, i)) / 6f * Grit.TAU, q = size * Rand.in(seed, i + 10, 0.24f, 0.40f), head = size * (Rand.lerp(-0.35f, 0.55f, k) + 0.25f * Rand.f(seed, i + 20)), long_ = size * Rand.in(seed, i + 30, 0.35f, 0.65f) * (1f - Rand.smooth(1.5f, 6f, t));
+				WAY.round(head, q, a, AT);
+				Grit.dash(p, AT.x, AT.y, AT.z, dx, dy, dz, 0.045f * size, long_, 1f - Rand.smooth(3.5f, 7f, t), seed + i);
+			}
+		}
 	}
 }

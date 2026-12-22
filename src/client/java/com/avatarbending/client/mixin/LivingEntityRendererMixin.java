@@ -47,8 +47,6 @@ public abstract class LivingEntityRendererMixin {
 					com.avatarbending.client.render.GliderVisuals.sample(entity, Benders.publicState(entity), partialTick));
 			// Fire Jet: lying along the flight like a flying hero (decision 134)
 			state.setData(com.avatarbending.client.fire.FireJetPose.WEIGHT, com.avatarbending.client.fire.FireJetPose.weight(entity));
-			// Stone Armor climbs up the body when it forms (decision 118)
-			state.setData(com.avatarbending.client.render.EarthLayers.ARMOR_AGE, com.avatarbending.client.render.ShellGrowth.armorAge(entity, partialTick));
 			// riding a Water Spout, a Crashing Wave or an Earth Wave: standing on it, not sitting (applied at the model, see
 			// HumanoidModelMixin)
 			boolean standing = entity.getVehicle() instanceof StandingRide;

@@ -77,8 +77,9 @@ final class BoulderThrow extends ActiveAbility {
 		cue("earth.boulder_throw");
 		Bender owner = bender;
 		boolean harmless = harmless();
+		int material = boulder.material();
 		boulder.launch(aimFrom(boulder.position(), c.d("range")), c.d("speed"), c.d("range"),
-				(at, direct) -> impact(owner, harmless, c, at, direct));
+				(at, direct) -> impact(owner, harmless, c, at, direct, material));
 		fired(false);
 	}
 
@@ -102,9 +103,9 @@ final class BoulderThrow extends ActiveAbility {
 	}
 
 	/** The thrown boulder shatters: a direct hit takes the full blow, a few blocks where it lands break. */
-	private void impact(Bender owner, boolean harmless, ConfigTree.Section c, Vec3 at, LivingEntity direct) {
+	private void impact(Bender owner, boolean harmless, ConfigTree.Section c, Vec3 at, LivingEntity direct, int material) {
 		ServerLevel level = level();
-		Fx.send(level, "earth.shatter", at, Vec3.ZERO, c.f("size"), 0);
+		Fx.send(level, "earth.shatter", at, Vec3.ZERO, c.f("size"), material);
 		BendingSounds.play(level, at, "earth.boulder_impact", 1f);
 		if (direct != null) {
 			Vec3 dir = direct.position().subtract(owner.entity().position());

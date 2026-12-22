@@ -39,15 +39,13 @@ import com.avatarbending.client.input.FightingInput;
 import com.avatarbending.client.input.Keys;
 import com.avatarbending.client.look.game.HandsLayer;
 import com.avatarbending.client.look.game.Looks;
+import com.avatarbending.client.look.game.StoneLayer;
 import com.avatarbending.client.net.ClientNetworking;
 import com.avatarbending.client.render.AvatarEyesLayer;
 import com.avatarbending.client.render.BenderVisualsRenderer;
-import com.avatarbending.client.render.BoulderRenderer;
-import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.DaggerLayer;
 import com.avatarbending.client.render.NpcRenderer;
 import com.avatarbending.client.render.SunLensRenderer;
-import com.avatarbending.client.render.EarthWaveRenderer;
 import com.avatarbending.client.water.LocalRestraint;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
@@ -81,7 +79,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 			FightingInput.tick(mc);
 			PoseLayer.tick();
 			com.avatarbending.client.render.FrozenPoses.tick();
-			com.avatarbending.client.render.ShellGrowth.tick(mc);
 			ClientSounds.tick();
 			ScooterRide.tick(mc);
 			com.avatarbending.client.air.GliderFlight.tick(mc);
@@ -90,6 +87,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 			ClientExtensions.tick(mc);
 			com.avatarbending.client.water.TsunamiView.tick(mc);
 			com.avatarbending.client.render.ClashRenderer.tick(mc);
+			Looks.tick(mc); // decision 139: the basic moves' looks, once everything they follow has moved
 			BendingConfig.saveIfDirty();
 		});
 		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, original -> (graphics, delta) -> {
@@ -117,7 +115,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 			if (!FightingHud.active()) original.extractRenderState(graphics, delta);
 		});
 		ClientTickEvents.START_CLIENT_TICK.register(com.avatarbending.client.render.Vfx::tick); // decision 128: the soft sprites move on
-		ClientTickEvents.START_CLIENT_TICK.register(Looks::tick); // decision 139: the basic moves' looks
 		ClientTickEvents.START_CLIENT_TICK.register(AirClientFx::tick);
 		ClientTickEvents.START_CLIENT_TICK.register(FireClientFx::tick); // after AirClientFx reset the shared particle budget
 		ClientTickEvents.START_CLIENT_TICK.register(EarthClientFx::tick);
@@ -165,9 +162,9 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.WATER_WAVE, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WATER_BLOB, NoopRenderer::new);
-		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, BoulderRenderer::new);
+		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, NoopRenderer::new);
-		EntityRendererRegistry.register(ModEntities.EARTH_WAVE, EarthWaveRenderer::new);
+		EntityRendererRegistry.register(ModEntities.EARTH_WAVE, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SPIRIT_FISH, SpiritFishRenderer::new);
 		EntityRendererRegistry.register(ModEntities.AVATAR_SPIRIT, com.avatarbending.client.render.AvatarSpiritRenderer::new);
 		// the Avatar State's giant moves (decision 109)
@@ -178,7 +175,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.COMET, com.avatarbending.client.render.CometRenderer::new);
 		EntityRendererRegistry.register(ModEntities.TITAN_WALL, com.avatarbending.client.render.TitanWallRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTHEN_MOON, com.avatarbending.client.render.EarthenMoonRenderer::new);
-		EntityRendererRegistry.register(ModEntities.LIFTED_EARTH, com.avatarbending.client.render.LiftedEarthRenderer::new);
+		EntityRendererRegistry.register(ModEntities.LIFTED_EARTH, NoopRenderer::new);
 		// fire daggers, stone armour and stone fists on players (NPC benders register theirs with their renderer)
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -186,7 +183,7 @@ public class AvatarBendingClient implements ClientModInitializer {
 				helper.register(new DaggerLayer<>(avatar));
 				helper.register(new com.avatarbending.client.render.FireBowLayer<>(avatar));
 				helper.register(new com.avatarbending.client.render.GliderLayer<>(avatar));
-				helper.register(new EarthLayers<>(avatar));
+				helper.register(new StoneLayer<>(avatar));
 				helper.register(new AvatarEyesLayer<>(avatar));
 			}
 		});
@@ -221,7 +218,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		});
 		com.avatarbending.client.fx.GliderClientFx.register();
 		FireClientFx.register();
-		EarthClientFx.register();
 		WaterClientFx.register();
 		Looks.register();
 		AvatarClientFx.register();

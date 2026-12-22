@@ -53,6 +53,9 @@ final class RisingPillar extends ActiveAbility {
 	private int top;
 	private double progress;
 	private boolean rising;
+	/** The ground it breaks out of (0: it is a chunk of rock in the air), and whether its look has been sent. */
+	private int groundState;
+	private boolean shown;
 
 	// the bridge
 	private boolean bridge;
@@ -97,20 +100,28 @@ final class RisingPillar extends ActiveAbility {
 		while (top < feet - 1 && top - base.getY() < c.i("maxHeight")) {
 			if (!addLayer(level, user)) break;
 		}
+		groundState = ground == null ? 0 : EarthCombat.stateId(level.getBlockState(ground));
 		if (top > base.getY()) {
 			FallGuard.grant(user, 40);
-			Fx.send(level, "earth.rise", Vec3.atCenterOf(base.above()).add(0.5, 0, 0.5), Vec3.ZERO, 2f, EarthCombat.stateId(material));
+			show();
 		}
 		playAnim("earth/rising_pillar_start");
-		if (ground != null) {
-			Fx.send(level, "earth.rise", Vec3.atCenterOf(ground.above()), Vec3.ZERO, 2f, EarthCombat.stateId(level.getBlockState(ground)));
-		}
+	}
+
+	/** Its look (decision 139): the ground breaking open round it, and the great pillar drawn over its blocks. */
+	private void show() {
+		if (shown) return;
+		shown = true;
+		Vec3 foot = new Vec3(base.getX() + 1, base.getY() + 1, base.getZ() + 1);
+		if (groundState != 0) Fx.send(level(), "earth.rise", foot, new Vec3(1.2, 0, 0), 2f, groundState);
+		Fx.send(level(), "earth.pillar", foot, Vec3.ZERO, 2f, EarthCombat.stateId(material));
 	}
 
 	@Override
 	protected void onEvent(String event) {
 		if (!bridge && event.equals("release") && !rising) {
 			rising = true;
+			show();
 			playAnim("earth/rising_pillar_loop");
 			fired(false);
 		}
@@ -176,8 +187,6 @@ final class RisingPillar extends ActiveAbility {
 			}
 		}
 		top = y;
-		if ((y - base.getY()) % 3 == 0) Fx.send(level, "earth.grind", Vec3.atCenterOf(layer.get(0)).add(0.5, 0, 0.5), Vec3.ZERO, 1f,
-				EarthCombat.stateId(material));
 		return any;
 	}
 
@@ -219,7 +228,7 @@ final class RisingPillar extends ActiveAbility {
 		}
 		playAnim("earth/stone_wall_start");
 		cue("earth.pillar_start");
-		Fx.send(level, "earth.rise", new Vec3(target.x, deck + 1, target.z), Vec3.ZERO, 1.5f, EarthCombat.stateId(material));
+		Fx.send(level, "earth.bridge", new Vec3(from.x, deck, from.z), dir, (float) length, EarthCombat.stateId(material));
 		fired(false);
 	}
 
@@ -239,9 +248,7 @@ final class RisingPillar extends ActiveAbility {
 				if (TempBlocks.place(level, p, material)) blocks.add(p);
 			}
 			if (bridgeNext % 4 == 0 && !group.isEmpty()) {
-				BlockPos p = group.get(0);
-				Fx.send(level, "earth.rise", Vec3.atCenterOf(p).add(0, 0.5, 0), Vec3.ZERO, 0.8f, EarthCombat.stateId(material));
-				BendingSounds.play(level, Vec3.atCenterOf(p), "earth.v_stone", 0.7f);
+				BendingSounds.play(level, Vec3.atCenterOf(group.get(0)), "earth.v_stone", 0.7f);
 			}
 		}
 		if (bridgeNext >= bridgeSteps.size()) finish(EndReason.FINISHED);

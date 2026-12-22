@@ -2,6 +2,8 @@ package com.avatarbending.client.look.game;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import org.joml.Vector3f;
 
@@ -34,6 +36,8 @@ import com.avatarbending.client.look.air.Stomp;
 import com.avatarbending.client.look.air.Swish;
 import com.avatarbending.client.look.air.Tempest;
 import com.avatarbending.client.look.air.Vortex;
+import com.avatarbending.client.look.earth.Soil;
+import com.avatarbending.client.look.earth.Veil;
 import com.avatarbending.client.render.ClashRenderer;
 import com.avatarbending.combat.BendingDamage;
 import com.avatarbending.config.BendingConfig;
@@ -374,13 +378,34 @@ final class AirLooks {
 
 	/** Stomp Burst's white dust and Dust Veil's cloud of the ground's own; whoever raised it sees through it. */
 	private static final class Cloud implements Looks.EntityLook<DustCloud> {
+		private final Map<DustCloud, Soil> grounds = new WeakHashMap<>();
+		private final Map<DustCloud, Boolean> stamped = new WeakHashMap<>();
+
 		@Override
 		public void draw(Paint p, DustCloud e, float x, float y, float z, float t, float partial) {
 			float apart = e.dispersing() < 0 ? 0f : Rand.clamp01((e.dispersing() + partial) / DustCloud.DISPERSE_TICKS);
 			float full = (e.stomp() ? Rand.clamp01(e.sprayAge(partial) / 8f) : Rand.smooth(0f, 14f, t)) * (1f - apart);
 			boolean through = e.ownerEntity() != null && e.ownerEntity() == Minecraft.getInstance().getCameraEntity();
-			int rgb = e.stomp() ? 0xFFFFFF : Breeze.pale(Hue.of((ClientLevel) e.level(), e.getX(), e.getY(), e.getZ()));
-			Haze.draw(p, x, y, z, e.size(), e.height(), e.stomp() ? e.sprayAge(partial) : t, full, apart, e.stomp() ? Ink.CLOUD : Ink.DUST, rgb, through, e.getId() & 0x7FFF);
+			int seed = e.getId() & 0x7FFF;
+			if (e.stomp()) {
+				Haze.draw(p, x, y, z, e.size(), e.height(), e.sprayAge(partial), full, apart, Ink.CLOUD, 0xFFFFFF, through, seed);
+				return;
+			}
+			Haze.draw(p, x, y, z, e.size(), e.height(), t, full, apart, Ink.DUST, Veil.hue(ground(e).dust()), through, seed);
+			Veil.swirls(p, x, y, z, e.size(), e.height(), t, full, through, seed);
+		}
+
+		/** Dust Veil is the dust of the ground it was stamped out of. */
+		private Soil ground(DustCloud e) {
+			return grounds.computeIfAbsent(e, c -> Soils.at((ClientLevel) c.level(), c.getX(), c.getY(), c.getZ()));
+		}
+
+		@Override
+		public void tick(Stage s, DustCloud e) {
+			// it begins with the stamp; whoever comes near later finds it standing
+			if (e.stomp() || stamped.put(e, true) != null || e.tickCount > 5) return;
+			Looks.play(new Veil.Stamp(e.size(), ground(e)), e.getX(), e.getY(), e.getZ());
+			Cinema.localShake(e.position(), 0.25f, 9);
 		}
 	}
 }

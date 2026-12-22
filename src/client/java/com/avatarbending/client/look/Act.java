@@ -21,6 +21,18 @@ public abstract class Act {
 	public void tick(Stage stage) {
 	}
 
+	/** How light it is where it is. What stands round real blocks asks beside them: it is dark inside one. */
+	protected float light(Ground ground) {
+		return Math.max(ground.light(x, y, z), ground.light(x, y + 0.6, z));
+	}
+
+	/** The lightest place right round a block or a stack of them, {@code r} blocks off its middle and at its top. */
+	protected static float beside(Ground ground, double x, double y, double z, double r, double top) {
+		float l = ground.light(x, y + top, z);
+		for (int i = 0; i < 4; i++) l = Math.max(l, ground.light(x + (i == 0 ? r : i == 1 ? -r : 0), y + 0.5, z + (i == 2 ? r : i == 3 ? -r : 0)));
+		return l;
+	}
+
 	public Act at(double x, double y, double z) {
 		this.x = x;
 		this.y = y;

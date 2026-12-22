@@ -12,21 +12,16 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 
-import com.avatarbending.bender.PublicBenderState;
-
 /**
- * Earth drawn in world space: the rolling wave of rock under an Earth Wave rider, and short-lived shapes started by
- * server bursts: rock chunks that fly and fall (shattered boulders, armour and gauntlets falling off), the dust ring
- * marking where a Sky Crash boulder will land, and expanding rings of dust on impact.
+ * Short-lived shapes of earth in world space for the Avatar State's giant moves: rock chunks that fly and fall, and
+ * rings of dust spreading over the ground. The basic earth moves are drawn by the looks (decision 139).
  */
 public final class EarthVisualsRenderer {
 	private static final int CHUNK = 0;
-	private static final int TARGET = 1;
-	private static final int DUST_RING = 2;
+	private static final int DUST_RING = 1;
 	private static final double GRAVITY = 0.04;
 
 	private record Transient(int kind, Vec3 pos, Vec3 vel, float size, float life, long start, int seed) {
@@ -40,11 +35,6 @@ public final class EarthVisualsRenderer {
 	/** A rock chunk thrown from {@code pos} with velocity {@code vel} (blocks per tick), falling under gravity. */
 	public static void chunk(Vec3 pos, Vec3 vel, float size, float life, int seed) {
 		add(new Transient(CHUNK, pos, vel, size, life, now(), seed));
-	}
-
-	/** A ring of swirling dust on the ground where a Sky Crash boulder will land. */
-	public static void target(Vec3 pos, float radius, float life) {
-		add(new Transient(TARGET, pos, Vec3.ZERO, radius, life, now(), 0));
 	}
 
 	/** A ring of dust that spreads over the ground (impacts). */
@@ -65,14 +55,6 @@ public final class EarthVisualsRenderer {
 	public static void clear() {
 		TRANSIENTS.clear();
 	}
-
-	// ------------------------------------------------------------------ per bender
-
-	static void bender(PoseStack pose, SubmitNodeCollector c, LivingEntity e, PublicBenderState pub, Vec3 cam, float pt) {
-	}
-
-	/** A crest of rocks rolling under and behind the rider, rising and falling like a wave. */
-	// ------------------------------------------------------------------ transients
 
 	static void transients(PoseStack pose, SubmitNodeCollector c, double now, Vec3 cam, ClientLevel level) {
 		Iterator<Transient> it = TRANSIENTS.iterator();
@@ -96,17 +78,6 @@ public final class EarthVisualsRenderer {
 					WindModels.rotate(pose, Axis.XP.rotationDegrees((float) (t.seed * 19 + age * 17)));
 					pose.scale(size, size, size);
 					EarthModels.rock(c, EarthModels.chunk(), state((float) age), pose, lightAt(level, p));
-					pose.popPose();
-				}
-				case TARGET -> {
-					Vec3 rel = t.pos.subtract(cam);
-					float pulse = 1f + 0.06f * (float) Math.sin(age * 0.8);
-					pose.pushPose();
-					pose.translate(rel.x, rel.y + 0.1, rel.z);
-					WindModels.rotate(pose, Axis.YP.rotationDegrees((float) (age * 8 % 360)));
-					float s = t.size * pulse / 0.5f;
-					pose.scale(s, 0.8f, s);
-					EarthModels.dust(c, WindModels.ring(), state((float) age), pose, lightAt(level, t.pos), (int) (200 * Math.min(1f, f * 4f)) << 24 | 0xFFFFFF);
 					pose.popPose();
 				}
 				case DUST_RING -> {

@@ -96,10 +96,6 @@ final class EarthWave extends ActiveAbility {
 				if (bender.player() != null) Progression.awardHit(bender.player(), def);
 			}
 		}
-		if (age % 3 == 0) {
-			BlockPos below = BlockPos.containing(now.x, now.y - 0.5, now.z);
-			com.avatarbending.net.Fx.send(level(), "earth.wave_trail", now, dir, 1f, EarthCombat.stateId(level().getBlockState(below)));
-		}
 	}
 
 	@Override
@@ -107,7 +103,6 @@ final class EarthWave extends ActiveAbility {
 		LivingEntity e = entity();
 		if (mount != null) {
 			if (e.getVehicle() == mount) e.stopRiding();
-			com.avatarbending.net.Fx.send(level(), "earth.wave_collapse", mount.position(), e.getLookAngle(), cfg().f("height"), mount.material());
 			mount.discard();
 		}
 		FallGuard.grant(e, 40);

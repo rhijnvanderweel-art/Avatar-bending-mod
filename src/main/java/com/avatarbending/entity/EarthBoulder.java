@@ -163,7 +163,7 @@ public class EarthBoulder extends BendingEffectEntity {
 			case SINKING -> {
 				Vec3 p = position().add(0, -0.12, 0);
 				setPos(p.x, p.y, p.z);
-				if (stateAge % 4 == 0) Fx.send(level, "earth.dust", position().add(0, -size() * 0.3, 0), Vec3.ZERO, size() * 0.6f, 0);
+				if (stateAge % 4 == 0) Fx.send(level, "earth.dust", position().add(0, -size() * 0.3, 0), Vec3.ZERO, size() * 0.6f, material());
 				if (stateAge > SINK_TICKS) discard();
 			}
 			case FLYING, FALLING -> flyTick(level);

@@ -84,6 +84,7 @@ public final class Looks {
 		FireLooks.register();
 		WaterLooks.register();
 		AirLooks.register();
+		EarthLooks.register();
 	}
 
 	/** Gives a visual flag its look: {@code in} and {@code out} are the ticks it takes to come and to go. */
@@ -119,6 +120,14 @@ public final class Looks {
 			}
 		}
 		return best;
+	}
+
+	/** What an entity wears of a flag's look right now; null when nothing. */
+	static Worn wearing(int entity, String visual) {
+		for (Worn w : WORN) {
+			if (w.on && w.entity.getId() == entity && w.kind.id().equals(visual)) return w;
+		}
+		return null;
 	}
 
 	/** Everyone wearing something right now. */
@@ -270,7 +279,8 @@ public final class Looks {
 		Vec3 at = e.getPosition(partial);
 		double y = at.y + e.getBbHeight() * 0.5;
 		Paint p = GROUND.veiled(at.x, y, at.z) ? VEILED : CLEAR;
-		p.light = GROUND.light(at.x, y, at.z);
+		// what is still half in the ground is lit like the air over it
+		p.light = Math.max(GROUND.light(at.x, y, at.z), GROUND.light(at.x, y + 1, at.z));
 		look.draw(p, (T) e, (float) (at.x - cam.x), (float) (at.y - cam.y), (float) (at.z - cam.z), e.tickCount + partial, partial);
 	}
 
@@ -291,12 +301,22 @@ public final class Looks {
 	 * world, on the first-person arms and in the inventory's picture of the player alike.
 	 */
 	public static void held(PoseStack pose, SubmitNodeCollector collector, Held look) {
+		Matrix4f at = pose.last().pose();
+		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
+		held(pose, collector, GROUND.light(cam.x + at.m30(), cam.y + at.m31(), cam.z + at.m32()), look);
+	}
+
+	/** The same for what is lit like the body it is on: {@code light} is the light the game drew that body with. */
+	static void held(PoseStack pose, SubmitNodeCollector collector, int light, Held look) {
+		held(pose, collector, GROUND.light(light), look);
+	}
+
+	private static void held(PoseStack pose, SubmitNodeCollector collector, float light, Held look) {
 		Minecraft mc = Minecraft.getInstance();
 		ClientLevel level = mc.level;
 		if (level == null) return;
 		Matrix4f at = new Matrix4f(pose.last().pose());
-		Vec3 cam = mc.gameRenderer.mainCamera().position();
-		HELD.begin(0f, 0f, 0f, time(level, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)), GROUND.light(cam.x + at.m30(), cam.y + at.m31(), cam.z + at.m32()));
+		HELD.begin(0f, 0f, 0f, time(level, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)), light);
 		Paint.Move move = HELD.move(at);
 		look.draw(HELD);
 		move.back();

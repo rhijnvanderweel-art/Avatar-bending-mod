@@ -3,6 +3,7 @@ package com.avatarbending.client.look.earth;
 import org.joml.Matrix4f;
 
 import com.avatarbending.client.look.Act;
+import com.avatarbending.client.look.Ground;
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.Paint;
 import com.avatarbending.client.look.Path;
@@ -65,6 +66,11 @@ public final class Pillar extends Act {
 		}
 		if (still == 3 && top > 0) Grit.dust(s, x, y + top - 0.25, z, soil.dust(), 9, 1.1f, 0.11f, 0.01f, 0.27f, 16);
 		if (top == 0 && age > 8 || still > 30) life = age;
+	}
+
+	@Override
+	protected float light(Ground ground) {
+		return beside(ground, x, y + Math.max(0, top - 2), z, 1.6, 2.6);
 	}
 
 	private boolean stands(int dy) {
@@ -168,6 +174,12 @@ public final class Pillar extends Act {
 				}
 			}
 			life = (long_ + 1f) / pace + 34f;
+		}
+
+		@Override
+		protected float light(Ground ground) {
+			int middle = n / 2;
+			return n == 0 ? 1f : beside(ground, x + cx[middle] + 0.5, y, z + cz[middle] + 0.5, 2, 1.5);
 		}
 
 		@Override

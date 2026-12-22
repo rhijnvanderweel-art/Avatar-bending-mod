@@ -26,7 +26,7 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
 import com.avatarbending.client.render.CombatArms;
 import com.avatarbending.client.render.DaggerLayer;
-import com.avatarbending.client.render.EarthLayers;
+import com.avatarbending.client.look.game.StoneLayer;
 
 /** Possessing bloodbenders wear the possessed player's skin and name. First person: the local player's arm follows the same bending animation (first_person keys or scaled arms) and holds a fire dagger while Fire Daggers is on. */
 @Mixin(AvatarRenderer.class)
@@ -73,6 +73,7 @@ public abstract class AvatarRendererMixin {
 			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, com.avatarbending.client.render.DaggerVisuals.firstPerson(daggers,
 					CombatArms.drawing ? CombatArms.thrust(true) : 0f, CombatArms.drawing ? CombatArms.thrust(false) : 0f));
 		}
-		if (pub.visual("earth.stone_fists") != 0) EarthLayers.firstPersonFist(poseStack, collector, arm, arm == model.rightArm, light);
+		// Stone Armor and Stone Fists (decision 139)
+		StoneLayer.firstPerson(poseStack, collector, light, arm, arm == model.rightArm);
 	}
 }

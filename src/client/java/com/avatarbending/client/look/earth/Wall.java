@@ -2,6 +2,7 @@ package com.avatarbending.client.look.earth;
 
 import com.avatarbending.client.look.Act;
 import com.avatarbending.client.look.Decal;
+import com.avatarbending.client.look.Ground;
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.Layer;
 import com.avatarbending.client.look.Motes;
@@ -127,6 +128,11 @@ public final class Wall {
 			low = from;
 			left = to;
 			now = to;
+		}
+
+		@Override
+		protected float light(Ground ground) {
+			return beside(ground, x + px, y + py, z + pz, 1, high + 0.5);
 		}
 
 		private boolean stands() {

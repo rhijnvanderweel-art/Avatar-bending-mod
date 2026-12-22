@@ -44,7 +44,7 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 		addLayer(new com.avatarbending.client.look.game.HandsLayer<>(this));
 		addLayer(new DaggerLayer<>(this));
 		addLayer(new FireBowLayer<>(this));
-		addLayer(new EarthLayers<>(this));
+		addLayer(new com.avatarbending.client.look.game.StoneLayer<>(this));
 		addLayer(new BlessingLayer(this));
 	}
 

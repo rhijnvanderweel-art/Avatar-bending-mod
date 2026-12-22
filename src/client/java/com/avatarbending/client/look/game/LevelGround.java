@@ -77,6 +77,12 @@ final class LevelGround implements Ground {
 		return Math.max(least, DARKEST + (1f - DARKEST) * Math.max(s, b));
 	}
 
+	/** The same for a light the game hands over with a body ({@code packed}): right in the inventory's picture too. */
+	float light(int packed) {
+		float s = curve(packed >> 20 & 15) * sky, b = curve(packed >> 4 & 15);
+		return Math.max(least, DARKEST + (1f - DARKEST) * Math.max(s, b));
+	}
+
 	/** The game's own curve from a light level to how bright it looks. */
 	private static float curve(int level) {
 		float l = level / 15f;

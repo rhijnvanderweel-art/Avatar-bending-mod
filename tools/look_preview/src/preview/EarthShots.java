@@ -4,10 +4,14 @@ import org.joml.Vector3f;
 
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.Paint;
+import com.avatarbending.client.look.Path;
 import com.avatarbending.client.look.Rand;
+import com.avatarbending.client.look.air.Swish;
 import com.avatarbending.client.look.earth.Armor;
 import com.avatarbending.client.look.earth.Boulder;
+import com.avatarbending.client.look.earth.Chips;
 import com.avatarbending.client.look.earth.Fists;
+import com.avatarbending.client.look.earth.Grit;
 import com.avatarbending.client.look.earth.Hewn;
 import com.avatarbending.client.look.earth.Lift;
 import com.avatarbending.client.look.earth.Pillar;
@@ -187,20 +191,72 @@ final class EarthShots {
 
 	private static Shot fists(String move, int start) {
 		return new Shot() {
+			/** When the blow of this move lands, and the hand it is struck with. */
+			final int hit = move.endsWith("combo_1") ? 4 : move.endsWith("combo_2") ? 4 : move.endsWith("combo_3") ? 6 : -1;
+			final boolean striking = !move.endsWith("combo_2"), lands = move.endsWith("combo_1");
+			final Swish.Trail right = new Swish.Trail(), left = new Swish.Trail();
+			final Dummy d = dummy(0, 0, 0, 0, 2).play("earth/stone_fists_on", 0, 12).play("earth/stone_fists_loop", 12).play(move, start);
+			float last = start;
+
 			{
-				dummy(0, 0, 0, 0, 2).play("earth/stone_fists_on", 0, 12).play("earth/stone_fists_loop", 12).play(move, start);
 				when(1, 34, 3);
 			}
 
 			@Override
+			void tick(int t) {
+				if (hit < 0 || t != start + hit) return;
+				d.pose(t);
+				Vector3f h = new Vector3f(d.hand(striking));
+				d.pose(t - 1f);
+				Vector3f way = new Vector3f(h).sub(d.hand(striking)).normalize().add(0f, 0f, 0.5f).normalize();
+				stage.play(new Fists.Blow(way.x, way.y, way.z, 1f)).at(h.x + way.x * 0.3, h.y + way.y * 0.3, h.z + way.z * 0.3);
+				if (lands) stage.play(new Chips(Fake.MEADOW, 1f, 0f, 0f, 1f)).at(h.x, h.y, h.z + 0.45);
+			}
+
+			@Override
 			void draw(Paint p, float t) {
-				Dummy d = dummies.get(0);
 				Vector3f o = Main.ORIGIN;
+				if (hit >= 0) {
+					for (float u = last; u <= t + 1e-3f; u += 0.2f) {
+						d.pose(u);
+						Vector3f r = new Vector3f(d.hand(true)), l = d.hand(false);
+						right.add(r.x, r.y, r.z, u);
+						left.add(l.x, l.y, l.z, u);
+					}
+					last = Math.max(last, t);
+					d.pose(t);
+					stroke(p, right.line(o.x, o.y, o.z, t), 5);
+					stroke(p, left.line(o.x, o.y, o.z, t), 6);
+				}
+				float since = t - start - hit, hot = hit < 0 ? 0f : since < 0f ? Rand.smooth(-3f, 0f, since) : 1f - Rand.smooth(1f, 7f, since);
 				for (int i = 2; i < 4; i++) {
 					Paint.Move m = p.move(new org.joml.Matrix4f().translation(-o.x, -o.y, -o.z).mul(d.part[i]));
-					Fists.draw(p, i == 2, Fake.MEADOW, t, move.endsWith("block") ? Rand.clamp01((t - start) / 4f) : 0f, 0f, t, 5 + i);
+					Fists.draw(p, i == 2, Fake.MEADOW, t, move.endsWith("block") ? Rand.clamp01((t - start) / 4f) : 0f, (i == 2) == striking ? hot : 0f, t, 5 + i);
 					m.back();
 				}
+			}
+
+			private void stroke(Paint p, Path line, int seed) {
+				if (line != null) Grit.leaf(p, line, 0.17f, Rand.smooth(0.45f, 1.3f, line.length()), seed);
+			}
+		};
+	}
+
+	/** The stones of a suit coming off: let go, or broken. */
+	private static Shot shed(boolean broken) {
+		return new Shot() {
+			{
+				dummy(0, 0, 0, 0, 2);
+				see(1.9f, 1.9f, 3.1f, 0, 0.8f, 0, 50).when(0, 22, 2);
+			}
+
+			@Override
+			void tick(int t) {
+				if (t == 0) stage.play(new Chips.Shed(Fake.MEADOW, 0.36f, 1.8f, 26, broken ? 1f : 0.35f)).at(0, 0.05, 0);
+			}
+
+			@Override
+			void draw(Paint p, float t) {
 			}
 		};
 	}
@@ -439,6 +495,10 @@ final class EarthShots {
 			case "earth/fists" -> fists("earth/stone_fists_loop", 0).see(1.4f, 1.7f, 2.9f, 0, 1.0f, 0.2f, 45);
 			case "earth/fists_front" -> fists("earth/stone_fists_loop", 0).see(0.5f, 1.8f, 3.2f, 0, 1.15f, 0.2f, 40).when(20, 31, 1);
 			case "earth/fists_1" -> fists("earth/stone_fists_combo_1", 30).see(2.2f, 1.8f, 2.4f, 0, 1.1f, 0.5f, 50).when(30, 41, 1);
+			case "earth/fists_2" -> fists("earth/stone_fists_combo_2", 30).see(2.2f, 1.8f, 2.4f, 0, 1.1f, 0.5f, 50).when(30, 41, 1);
+			case "earth/fists_3" -> fists("earth/stone_fists_combo_3", 30).see(2.2f, 1.8f, 2.4f, 0, 1.1f, 0.5f, 50).when(30, 41, 1);
+			case "earth/shed" -> shed(false);
+			case "earth/shed_broken" -> shed(true);
 			case "earth/fists_block" -> fists("earth/stone_fists_block", 30).see(1.4f, 1.7f, 2.9f, 0, 1.0f, 0.2f, 45).when(30, 41, 1);
 			case "earth/boulder" -> boulder(false).see(4.6f, 2.4f, -1.2f, 0, 1.4f, 2.4f, 60);
 			case "earth/boulder_back" -> boulder(false).see(1.4f, 2.4f, -3.4f, -0.1f, 1.6f, 4f, 60);

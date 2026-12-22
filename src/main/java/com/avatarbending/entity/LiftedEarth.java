@@ -197,7 +197,10 @@ public class LiftedEarth extends BendingEffectEntity {
 				place(level, origin);
 			}
 			float size = (float) Math.min(6, 1 + Math.sqrt(blocks.size()) / 4);
-			Fx.send(level, "earth.lift_land", Vec3.atCenterOf(origin), Vec3.ZERO, size, blocks.isEmpty() ? 0 : blocks.get(0)[3]);
+			// dy: how far its lowest blocks are under its middle, so the crash is drawn on the ground (decision 139)
+			int low = 0;
+			for (int[] b : bottom) low = Math.min(low, b[1]);
+			Fx.send(level, "earth.lift_land", Vec3.atCenterOf(origin), new Vec3(0, low, 0), size, blocks.isEmpty() ? 0 : blocks.get(0)[3]);
 			BendingSounds.play(level, position(), "earth.lift_land", Math.min(3f, 0.8f + blocks.size() / 150f));
 			Cinematics.shake(level, position(), 10 + size * 4, Math.min(1f, 0.2f + blocks.size() / 400f), 10);
 		}
@@ -223,18 +226,6 @@ public class LiftedEarth extends BendingEffectEntity {
 			if (state.isAir()) continue;
 			BlockJobs.put(level, origin.offset(b[0], b[1], b[2]), state);
 		}
-	}
-
-	/** Clients: grit trickles from its underside while it hangs. */
-	@Override
-	protected void clientTick() {
-		super.clientTick();
-		if (state() == FALLING || bottom.isEmpty() || random.nextInt(3) != 0) return;
-		int[] b = bottom.get(random.nextInt(bottom.size()));
-		BlockState s = Block.stateById(b[3]);
-		if (s.isAir()) return;
-		level().addParticle(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.FALLING_DUST, s),
-				getX() + b[0] + random.nextDouble() - 0.5, getY() + b[1] - 0.55, getZ() + b[2] + random.nextDouble() - 0.5, 0, 0, 0);
 	}
 
 	/** The bender let go of it, or stopped holding it some other way: it comes down (never left hanging). */

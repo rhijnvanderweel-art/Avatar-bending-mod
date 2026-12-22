@@ -23,6 +23,7 @@ public final class Swish {
 		private final float[] when = new float[KEPT];
 		private int count, next;
 		private final Path line = new Path();
+		private float oldest;
 
 		/** Notes where the fist is now ({@code now} in ticks); too close to the last place it is left out. */
 		public void add(double px, double py, double pz, float now) {
@@ -40,10 +41,10 @@ public final class Swish {
 			count = Math.min(KEPT, count + 1);
 		}
 
-		/** Draws what is left of it, seen from {@code (cx, cy, cz)}; {@code life} 0 to 1. */
-		public void draw(Paint p, double cx, double cy, double cz, float now, float life, float widest, int seed) {
+		/** What is left of its line, seen from {@code (cx, cy, cz)}, the newest place last; null when there is hardly any. */
+		public Path line(double cx, double cy, double cz, float now) {
 			line.clear();
-			float oldest = LASTS;
+			oldest = LASTS;
 			for (int i = count; i >= 1; i--) {
 				int k = (next + KEPT - i) % KEPT;
 				float age = now - when[k];
@@ -51,8 +52,13 @@ public final class Swish {
 				if (line.size == 0) oldest = age;
 				line.add((float) (x[k] - cx), (float) (y[k] - cy), (float) (z[k] - cz));
 			}
-			if (line.size < 3) return;
-			line.done();
+			return line.size < 3 ? null : line.done();
+		}
+
+		/** Draws what is left of it as wind; {@code life} 0 to 1. */
+		public void draw(Paint p, double cx, double cy, double cz, float now, float life, float widest, int seed) {
+			Path line = line(cx, cy, cz, now);
+			if (line == null) return;
 			// a slow hand leaves hardly anything
 			float quick = Rand.smooth(0.25f, 1.1f, line.length()) * Rand.clamp01(oldest);
 			Breeze.stroke(p, line, widest, f -> widest * (0.10f + 0.90f * f) * (f > 0.92f ? Breeze.round((1f - f) / 0.08f) : 1f), 0.7f, 0.5f, life * quick, 0, seed);
