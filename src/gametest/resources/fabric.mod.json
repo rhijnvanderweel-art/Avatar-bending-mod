@@ -3,12 +3,13 @@
 	"id": "avatarbending-shots",
 	"version": "1.0.0",
 	"name": "Avatar Bending screenshots",
-	"description": "Client game tests for the CI's shots job (decision 127, 128, 135): in-game screenshots and checks. Not part of the mod.",
+	"description": "Client game tests for the CI's shots job (decisions 127, 128, 135 and 139): in-game screenshots and checks. Not part of the mod.",
 	"environment": "client",
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"com.avatarbending.shots.TrialsShots",
 			"com.avatarbending.shots.SpiritWildsShots",
+			"com.avatarbending.shots.LookShots",
 			"com.avatarbending.shots.AbilityShots",
 			"com.avatarbending.shots.EntranceShots",
 			"com.avatarbending.shots.KoizillaShots",

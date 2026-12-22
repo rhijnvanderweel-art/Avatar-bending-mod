@@ -120,7 +120,9 @@ jobs:
     # artifact and printed into the log as small JPEGs in base64 between SHOT-BEGIN and SHOT-END lines (the session that
     # reads them cannot download artifacts). The full edition runs every test; the classic lite edition, which holds no
     # extension at all (decision 138), runs the shared ones, so its client starts and draws for real too.
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[shots]')
+    # [shots:LookShots] runs only that test (several: with commas between them), in the full edition only, and
+    # [shots:LookShots:fire|gust] only its strips whose name matches the pattern (decision 139).
+    if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[shots]') || contains(github.event.head_commit.message, '[shots:'))
     runs-on: ubuntu-24.04
     timeout-minutes: 64
     steps:
@@ -150,17 +152,24 @@ jobs:
           # 26.3 opens its window with SDL3: under Xvfb no GLX visual matches what it asks for, EGL works
           SDL_VIDEO_FORCE_EGL: '1'
           SDL_VIDEO_X11_FORCE_EGL: '1'
+          MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           chmod +x ./gradlew
+          pick=$(printf '%s' "$MESSAGE" | grep -oE '\[shots:[^]]+\]' | head -1 | sed -E 's/^\[shots:(.*)\]$/\1/')
+          only=$(printf '%s' "$pick" | cut -d: -f1 | tr -cd 'A-Za-z,')
+          export SHOTS_TAKES=$(printf '%s' "$pick" | cut -s -d: -f2)
+          editions="full classic-lite"
+          if [ -n "$only" ]; then editions="full"; echo "== only $only $SHOTS_TAKES"; fi
           Xvfb :99 -screen 0 1280x800x24 +extension GLX +render -noreset > /dev/null 2>&1 &
           export DISPLAY=:99
           sleep 2
           glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
-          for edition in full classic-lite; do
+          for edition in $editions; do
             case $edition in
               full) flags=""; limit=150 ;;
               classic-lite) flags="-Pclassic -Plite"; limit=90 ;;
             esac
+            if [ -n "$only" ]; then flags="$flags -PshotsOnly=$only"; fi
             echo "== the client of the $edition edition"
             # the last build's classes and resources must not linger (a copy task does not clear what it left)
             rm -rf build/classes build/resources
@@ -197,11 +206,17 @@ jobs:
           mkdir -p shots
           find . -path ./.gradle -prune -o -name "*.png" -path "*screenshots*" -print | sort > shots/list.txt
           cat shots/list.txt
-          while read -r f; do
+          # the strips of LookShots (decision 139), named <edition>-k<nn>-<name>-<tick>: one sheet for each strip
+          grep -E '/[a-z-]+-k[0-9]+-[^/]*-[0-9]+\.png$' shots/list.txt | sed -E 's/-[0-9]+\.png$//' | sort -u | while read -r s; do
+            n=$(basename "$s").jpg
+            montage "$s"-[0-9]*.png -tile 3x -geometry 560x315+2+2 -background '#202020' -quality 80 "shots/$n"
+            echo "SHOT-BEGIN $n"; base64 -w 2000 "shots/$n"; echo "SHOT-END $n"
+          done
+          grep -vE '/[a-z-]+-k[0-9]+-[^/]*-[0-9]+\.png$' shots/list.txt | while read -r f; do
             n=$(basename "$f" .png).jpg
             convert "$f" -resize 640x -quality 80 "shots/$n"
             echo "SHOT-BEGIN $n"; base64 -w 2000 "shots/$n"; echo "SHOT-END $n"
-          done < shots/list.txt
+          done
           test -s shots/list.txt
       - name: keep the screenshots and the client log
         if: always()

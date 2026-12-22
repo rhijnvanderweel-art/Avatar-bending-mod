@@ -95,10 +95,16 @@ if (project.hasProperty('clientShots')) {
 	// list's last entry, BlueFireChecks, is shared, so what is left stays valid JSON)
 	sourceSets.gametest.java.exclude(edition.exclude.gametest_java)
 	def goneTests = edition.exclude.gametest_java.collect { '"' + it.replace('.java', '').replace('/', '.') + '"' }
+	// -PshotsOnly=LookShots,AbilityShots runs just those tests (and the short BlueFireChecks, which ends the list)
+	def onlyTests = project.hasProperty('shotsOnly') ? project.property('shotsOnly').toString().split(',').toList() + ['BlueFireChecks'] : []
 	tasks.named('processGametestResources') {
 		inputs.property 'edition', editionName
+		inputs.property 'only', onlyTests
 		filesMatching('fabric.mod.json') {
-			filter { String line -> goneTests.any { line.contains(it) } ? null : line }
+			filter { String line ->
+				boolean other = onlyTests && line.contains('"com.avatarbending.shots.') && !onlyTests.any { line.contains('.' + it + '"') }
+				other || goneTests.any { line.contains(it) } ? null : line
+			}
 		}
 	}
 }
