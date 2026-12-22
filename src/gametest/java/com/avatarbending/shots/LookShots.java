@@ -262,9 +262,11 @@ public class LookShots implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		String wanted = System.getenv("SHOTS_TAKES");
 		Pattern only = wanted == null || wanted.isBlank() ? null : Pattern.compile(wanted);
-		context.runOnClient(mc -> mc.options.renderDistance().set(8));
+		// waiting for the chunks gives up after a while, so it waits for few and more come after (as in AbilityShots)
+		context.runOnClient(mc -> mc.options.renderDistance().set(5));
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender();
+			context.runOnClient(mc -> mc.options.renderDistance().set(8));
 			TestServerContext server = world.getServer();
 			server.runCommand("weather clear");
 			server.runCommand("gamemode creative @a");
@@ -275,7 +277,7 @@ public class LookShots implements FabricClientGameTest {
 				server.runCommand(String.format("place feature minecraft:oak %d %d %d", s.getX() - 7, s.getY(), s.getZ() + 16));
 				server.runCommand(String.format("place feature minecraft:oak %d %d %d", s.getX() + 9, s.getY(), s.getZ() + 19));
 			}
-			context.waitTicks(40);
+			context.waitTicks(100);
 			Element[] is = {null};
 			for (int n = 0; n < TAKES.size(); n++) {
 				Take t = TAKES.get(n);
