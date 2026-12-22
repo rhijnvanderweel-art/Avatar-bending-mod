@@ -14,76 +14,77 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png` | 32x32 symbol of air.air_scooter (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png` | 32x32 symbol of air.gale_cannon (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png` | 32x32 symbol of air.gale_slash (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 32x32 symbol of air.gust (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png` | 32x32 symbol of air.light_step (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png` | 32x32 symbol of air.sky_maelstrom (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 32x32 symbol of air.sky_tempest (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png` | 32x32 symbol of air.staff_slash (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 32x32 symbol of air.stomp_burst (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png` | 32x32 symbol of air.twister (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png` | 32x32 symbol of air.vortex_beam (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png` | 32x32 symbol of air.wind_sphere (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png` | 32x32 symbol of avatar.avatar_state (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png` | 32x32 symbol of blood.blood_frenzy (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy_moon.png` | 32x32 night-blue full-moon symbol of blood.blood_frenzy |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png` | 32x32 symbol of blood.disarm (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png` | 32x32 symbol of blood.moon_call (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call_moon.png` | 32x32 night-blue full-moon symbol of blood.moon_call |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png` | 32x32 symbol of blood.puppet_master (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png` | 32x32 symbol of earth.boulder_throw (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 32x32 symbol of earth.dust_veil (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_lift.png` | 32x32 symbol of earth.earth_lift (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 32x32 symbol of earth.earth_wave (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png` | 32x32 symbol of earth.earthen_moon (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 32x32 symbol of earth.grounded (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 32x32 symbol of earth.rising_pillar (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png` | 32x32 symbol of earth.stone_armor (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png` | 32x32 symbol of earth.stone_fists (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 32x32 symbol of earth.stone_wall (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png` | 32x32 symbol of earth.titan_wall (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 32x32 symbol of fire.comet_fall (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 32x32 symbol of fire.ember_skin (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png` | 32x32 symbol of fire.fire_bow (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 32x32 symbol of fire.fire_daggers (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_jet.png` | 32x32 symbol of fire.fire_jet (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 32x32 symbol of fire.fire_slam (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png` | 32x32 symbol of fire.fireball (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png` | 32x32 symbol of fire.flame_guard (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 32x32 symbol of fire.flame_stream (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 32x32 symbol of fire.inferno_blast (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png` | 32x32 symbol of fire.phoenix_dive (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/domain.png` | 32x32 symbol of koizilla.domain (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/fists.png` | 32x32 symbol of koizilla.fists (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/ice_spikes.png` | 32x32 symbol of koizilla.ice_spikes (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/oceans_wrath.png` | 32x32 symbol of koizilla.oceans_wrath (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/spirit_regeneration.png` | 32x32 symbol of koizilla.spirit_regeneration (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/water_form.png` | 32x32 symbol of koizilla.water_form (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/whirlpool.png` | 32x32 symbol of koizilla.whirlpool (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 32x32 symbol of lightning.lightning_strike (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 32x32 symbol of lightning.redirect (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 32x32 symbol of lightning.sky_splitter (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png` | 32x32 symbol of water.crashing_wave (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png` | 32x32 night-blue full-moon symbol of water.crashing_wave |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 32x32 symbol of water.deep_freeze (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png` | 32x32 night-blue full-moon symbol of water.deep_freeze |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png` | 32x32 symbol of water.frost_barrage (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png` | 32x32 night-blue full-moon symbol of water.frost_barrage |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 32x32 symbol of water.icefall (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png` | 32x32 night-blue full-moon symbol of water.icefall |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png` | 32x32 symbol of water.oceans_wrath (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath_moon.png` | 32x32 night-blue full-moon symbol of water.oceans_wrath |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png` | 32x32 symbol of water.tide_shield (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png` | 32x32 night-blue full-moon symbol of water.tide_shield |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png` | 32x32 symbol of water.water_bond (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon.png` | 32x32 symbol of water.water_cannon (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon_moon.png` | 32x32 night-blue full-moon symbol of water.water_cannon |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png` | 32x32 symbol of water.water_spout (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png` | 32x32 night-blue full-moon symbol of water.water_spout |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png` | 32x32 symbol of water.water_whip (hotbar, skill tree, info panel, toast) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png` | 32x32 night-blue full-moon symbol of water.water_whip |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/air_scooter.png` | 64x64 symbol of air.air_scooter (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_cannon.png` | 64x64 symbol of air.gale_cannon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gale_slash.png` | 64x64 symbol of air.gale_slash (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/gust.png` | 64x64 symbol of air.gust (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/light_step.png` | 64x64 symbol of air.light_step (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_maelstrom.png` | 64x64 symbol of air.sky_maelstrom (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/sky_tempest.png` | 64x64 symbol of air.sky_tempest (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/staff_slash.png` | 64x64 symbol of air.staff_slash (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/stomp_burst.png` | 64x64 symbol of air.stomp_burst (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/twister.png` | 64x64 symbol of air.twister (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/vortex_beam.png` | 64x64 symbol of air.vortex_beam (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/air/wind_sphere.png` | 64x64 symbol of air.wind_sphere (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/avatar/avatar_state.png` | 64x64 symbol of avatar.avatar_state (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy.png` | 64x64 symbol of blood.blood_frenzy (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/blood_frenzy_moon.png` | 64x64 symbol of blood.blood_frenzy_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/disarm.png` | 64x64 symbol of blood.disarm (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call.png` | 64x64 symbol of blood.moon_call (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/moon_call_moon.png` | 64x64 symbol of blood.moon_call_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/blood/puppet_master.png` | 64x64 symbol of blood.puppet_master (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/boulder_throw.png` | 64x64 symbol of earth.boulder_throw (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/dust_veil.png` | 64x64 symbol of earth.dust_veil (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_lift.png` | 64x64 symbol of earth.earth_lift (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earth_wave.png` | 64x64 symbol of earth.earth_wave (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/earthen_moon.png` | 64x64 symbol of earth.earthen_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/grounded.png` | 64x64 symbol of earth.grounded (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/rising_pillar.png` | 64x64 symbol of earth.rising_pillar (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_armor.png` | 64x64 symbol of earth.stone_armor (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_fists.png` | 64x64 symbol of earth.stone_fists (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/stone_wall.png` | 64x64 symbol of earth.stone_wall (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/earth/titan_wall.png` | 64x64 symbol of earth.titan_wall (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/comet_fall.png` | 64x64 symbol of fire.comet_fall (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/ember_skin.png` | 64x64 symbol of fire.ember_skin (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_bow.png` | 64x64 symbol of fire.fire_bow (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_daggers.png` | 64x64 symbol of fire.fire_daggers (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_jet.png` | 64x64 symbol of fire.fire_jet (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fire_slam.png` | 64x64 symbol of fire.fire_slam (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/fireball.png` | 64x64 symbol of fire.fireball (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_guard.png` | 64x64 symbol of fire.flame_guard (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/flame_stream.png` | 64x64 symbol of fire.flame_stream (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast.png` | 64x64 symbol of fire.inferno_blast (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/inferno_blast_noon.png` | 64x64 symbol of fire.inferno_blast_noon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/fire/phoenix_dive.png` | 64x64 symbol of fire.phoenix_dive (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/domain.png` | 64x64 symbol of koizilla.domain (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/fists.png` | 64x64 symbol of koizilla.fists (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/ice_spikes.png` | 64x64 symbol of koizilla.ice_spikes (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/oceans_wrath.png` | 64x64 symbol of koizilla.oceans_wrath (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/spirit_regeneration.png` | 64x64 symbol of koizilla.spirit_regeneration (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/water_form.png` | 64x64 symbol of koizilla.water_form (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/koizilla/whirlpool.png` | 64x64 symbol of koizilla.whirlpool (drawn in the style of the owner's sheet; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/lightning_strike.png` | 64x64 symbol of lightning.lightning_strike (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/redirect.png` | 64x64 symbol of lightning.redirect (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/lightning/sky_splitter.png` | 64x64 symbol of lightning.sky_splitter (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave.png` | 64x64 symbol of water.crashing_wave (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/crashing_wave_moon.png` | 64x64 symbol of water.crashing_wave_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze.png` | 64x64 symbol of water.deep_freeze (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/deep_freeze_moon.png` | 64x64 symbol of water.deep_freeze_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage.png` | 64x64 symbol of water.frost_barrage (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/frost_barrage_moon.png` | 64x64 symbol of water.frost_barrage_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall.png` | 64x64 symbol of water.icefall (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/icefall_moon.png` | 64x64 symbol of water.icefall_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath.png` | 64x64 symbol of water.oceans_wrath (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/oceans_wrath_moon.png` | 64x64 symbol of water.oceans_wrath_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield.png` | 64x64 symbol of water.tide_shield (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/tide_shield_moon.png` | 64x64 symbol of water.tide_shield_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_bond.png` | 64x64 symbol of water.water_bond (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon.png` | 64x64 symbol of water.water_cannon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_cannon_moon.png` | 64x64 symbol of water.water_cannon_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout.png` | 64x64 symbol of water.water_spout (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_spout_moon.png` | 64x64 symbol of water.water_spout_moon (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip.png` | 64x64 symbol of water.water_whip (the owner's design; hotbar, skill tree, info panel, toast) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/ability/water/water_whip_moon.png` | 64x64 symbol of water.water_whip_moon (the owner's design; hotbar, skill tree, info panel, toast) |
 
 ### Achievement icons
 
@@ -800,15 +801,22 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
+| `src/main/resources/assets/avatarbending/textures/gui/element_select/background.png` | 1152x648 landscape of the element selection with the logo (the owner's design) |
+| `src/main/resources/assets/avatarbending/textures/gui/element_select/card_air.png` | 180x263 card of the element selection: air (the owner's design; symbol and name are drawn on it) |
+| `src/main/resources/assets/avatarbending/textures/gui/element_select/card_avatar.png` | 180x263 card of the element selection: avatar (the owner's design; symbol and name are drawn on it) |
+| `src/main/resources/assets/avatarbending/textures/gui/element_select/card_earth.png` | 180x263 card of the element selection: earth (the owner's design; symbol and name are drawn on it) |
+| `src/main/resources/assets/avatarbending/textures/gui/element_select/card_fire.png` | 180x263 card of the element selection: fire (the owner's design; symbol and name are drawn on it) |
+| `src/main/resources/assets/avatarbending/textures/gui/element_select/card_water.png` | 180x263 card of the element selection: water (the owner's design; symbol and name are drawn on it) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/hama.png` | 48x48 dialogue portrait of Hama (head and shoulders, transparent) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/dialogue/iroh.png` | 48x48 dialogue portrait of Iroh (head and shoulders, transparent) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_disabled.png` | 40x20 nine-slice button (disabled) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_hover.png` | 40x20 nine-slice button (hover) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_normal.png` | 40x20 nine-slice button (normal) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/button_pressed.png` | 40x20 nine-slice button (pressed) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card.png` | 32x32 nine-slice element card |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card_glow.png` | 32x32 nine-slice card highlight (tinted with the element color) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/check.png` | 8x7 check glyph (ability is in the fighting hotbar) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/choose.png` | 16x20 nine-slice button under the cards of the element selection |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/choose_hover.png` | 16x20 nine-slice button under the cards of the element selection |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/choose_ready.png` | 16x20 nine-slice button under the cards of the element selection |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/close.png` | 9x9 close button of the info panel |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/connector_dot.png` | 4x4 junction dot of skill tree connectors (tinted) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_background.png` | 32x7 nine-slice bending exp bar track |
@@ -818,7 +826,7 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png` | 22x22 skill tree node (unlocked) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png` | 22x22 skill tree node (locked) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png` | 26x26 ring around a selected / available node (tinted) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png` | 32x32 nine-slice window frame (skill tree, element selection) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png` | 32x32 nine-slice window frame (skill tree) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png` | 8x20 slider handle |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle_hover.png` | 8x20 slider handle (hover) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_track.png` | 40x20 nine-slice slider track |

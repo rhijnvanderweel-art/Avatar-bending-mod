@@ -50,4 +50,12 @@ public final class Symbols {
 	public static void draw(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h) {
 		draw(g, id, x, y, w, h, Ui.WHITE);
 	}
+
+	/**
+	 * A part of a picture of its own (not a sprite of the game's sheet) at any size, such as the cards of the element selection:
+	 * from (u, v) of the picture, {@code partW} by {@code partH} of its pixels; a negative part is mirrored.
+	 */
+	public static void picture(GuiGraphicsExtractor g, Identifier texture, int x, int y, int w, int h, int u, int v, int partW, int partH, int fullW, int fullH, int argb) {
+		g.blit(pipeline(), texture, x, y, u, v, w, h, partW, partH, fullW, fullH, argb);
+	}
 }

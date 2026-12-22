@@ -27,14 +27,12 @@ L["element.avatarbending.water"] = "Water"
 L["element.avatarbending.fire"] = "Fire"
 L["element.avatarbending.earth"] = "Earth"
 L["element.avatarbending.avatar"] = "Avatar"
-L["element.avatarbending.air.desc"] = (
-    "Freedom and motion. Airbenders win by never standing still: blast enemies away, ride a ball of air, and "
-    "pull or push anything around you. Light Step: you take only a fraction of fall damage. The sky itself can "
-    "become your weapon once you master it.")
-L["element.avatarbending.water.desc"] = (
-    "Push and pull, like the tides. Waterbenders need water nearby (rain and snow help), whip, shield and freeze "
-    "their foes, and ride waves across the sea. Under a full moon they grow far stronger, and some say an old "
-    "technique lets them bend more than just water...")
+# one line each: it stands under the cards of the element selection
+L["element.avatarbending.air.desc"] = "Ride the wind and blow your foes away. Long falls barely hurt you."
+L["element.avatarbending.water.desc"] = "Whip, freeze and ride the waves. A full moon makes you far stronger."
+L["element.avatarbending.fire.desc"] = "Strike with fire and lightning. Flames and lava cannot burn you."
+L["element.avatarbending.earth.desc"] = "Raise walls, hurl boulders and wear stone. Blocks never suffocate you."
+L["element.avatarbending.avatar.desc"] = "Bend all four elements. When you would die, your past lives save you."
 # effect entity names (shown by commands and the debug screen)
 L["entity.avatarbending.air_projectile"] = "Wind Blast"
 L["entity.avatarbending.twister"] = "Twister"
@@ -48,17 +46,6 @@ L["entity.avatarbending.water_spout"] = "Water Spout"
 L["entity.avatarbending.water_wave"] = "Wave"
 L["entity.avatarbending.ice_spike"] = "Ice Spike"
 L["entity.avatarbending.water_blob"] = "Water"
-L["element.avatarbending.fire.desc"] = (
-    "Power and drive. Firebenders hit hard and fast with fireballs, flames and blades of fire. Ember Skin: "
-    "flames and lava cannot burn you. The sun at its highest fuels your greatest attack, and the most skilled "
-    "firebenders learn to command lightning.")
-L["element.avatarbending.earth.desc"] = (
-    "Strength and patience. Earthbenders stand their ground: walls, boulders, stone armor and pillars that reach "
-    "the clouds. Grounded: you never suffocate inside blocks. Slow to move, but almost impossible to break.")
-L["element.avatarbending.avatar.desc"] = (
-    "The bridge between worlds. The Avatar learns from all four elements, choosing an ability from any of them "
-    "for each slot; the first choice becomes your main element and grants its passive. Avatar State: when you "
-    "would die in battle, your past lives save you, once every few days.")
 
 # ------------------------------------------------------------------ abilities: names and explanations
 ABILITIES = [
@@ -299,9 +286,13 @@ L["toast.avatarbending.blue_fire.body"] = "Your flames burn blue: a rare gift"
 L["message.avatarbending.blue_fire"] = "Your fire burns blue! Only a few firebenders are born with it. (You can give it up in the skill tree's Settings tab, but it never comes back.)"
 L["message.avatarbending.blue_fire_refused"] = "Your flames turn orange again. Blue fire is gone, and it will never return."
 L["screen.avatarbending.element_select.title"] = "Choose your element"
-L["screen.avatarbending.element_select.prompt"] = "Pick an element to read about it. Your choice is for good."
+L["screen.avatarbending.element_select.prompt"] = "Move over a card to read about it, and click to pick it."
 L["screen.avatarbending.element_select.confirm"] = "Become %s"
-L["screen.avatarbending.element_select.pick"] = "Pick an element"
+L["screen.avatarbending.element_select.pick"] = "Select a card"
+L["screen.avatarbending.element_select.once"] = "Once confirmed, your choice is permanent."
+L["screen.avatarbending.element_select.role"] = "%s  /  %s"
+for el, role in [("air", "Agility"), ("water", "Control"), ("fire", "Attack"), ("earth", "Defense"), ("avatar", "Balance")]:
+    L[f"screen.avatarbending.element_select.role.{el}"] = role
 for el, who in [("air", "an Airbender"), ("water", "a Waterbender"), ("fire", "a Firebender"), ("earth", "an Earthbender"),
                 ("avatar", "the Avatar")]:
     L[f"screen.avatarbending.element_select.who.{el}"] = who

@@ -214,7 +214,9 @@ jobs:
           done
           grep -vE '/[a-z-]+-k[0-9]+-[^/]*-[0-9]+\.png$' shots/list.txt | while read -r f; do
             n=$(basename "$f" .png).jpg
-            convert "$f" -resize 640x -quality 80 "shots/$n"
+            # the mod's screens (ScreenShots) at their own size: their pixels are what is looked at
+            case "$n" in *-screen-*) size='1720x>' ;; *) size=640x ;; esac
+            convert "$f" -resize "$size" -quality 86 "shots/$n"
             echo "SHOT-BEGIN $n"; base64 -w 2000 "shots/$n"; echo "SHOT-END $n"
           done
           test -s shots/list.txt

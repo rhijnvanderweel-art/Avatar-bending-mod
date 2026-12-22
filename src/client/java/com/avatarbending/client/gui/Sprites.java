@@ -35,8 +35,6 @@ public final class Sprites {
 	public static final Identifier TAB = id("screen/tab_normal");
 	public static final Identifier TAB_HOVER = id("screen/tab_hover");
 	public static final Identifier TAB_SELECTED = id("screen/tab_selected");
-	public static final Identifier CARD = id("screen/card");
-	public static final Identifier CARD_GLOW = id("screen/card_glow");
 	public static final Identifier NODE = id("screen/node");
 	public static final Identifier NODE_LOCKED = id("screen/node_locked");
 	public static final Identifier NODE_RING = id("screen/node_ring");

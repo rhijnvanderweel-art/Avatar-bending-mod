@@ -18,6 +18,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from pixelart import Canvas, hexc, outline, save, shade  # noqa: E402
 import ability_icons  # noqa: E402
+import element_select_art  # noqa: E402
 import official_symbols  # noqa: E402
 import ui_textures
 import npc_skins  # noqa: E402
@@ -1329,6 +1330,7 @@ def main() -> None:
     koh_textures.generate(TEX, register)
     vfx_textures.generate(TEX, register)
     trials_textures.generate(TEX, register)
+    element_select_art.generate(TEX, register)
     icons = ability_icons.generate(TEX, register)
     check_ability_icons(icons)
     out = ROOT / "tools/manifest_textures.json"

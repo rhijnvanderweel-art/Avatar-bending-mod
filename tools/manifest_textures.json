@@ -1315,6 +1315,36 @@
   "description": "16x16 tiled background of the Bending advancement tab"
  },
  {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/element_select/background.png",
+  "category": "Screens",
+  "description": "1152x648 landscape of the element selection with the logo (the owner's design)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/element_select/card_air.png",
+  "category": "Screens",
+  "description": "180x263 card of the element selection: air (the owner's design; symbol and name are drawn on it)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/element_select/card_avatar.png",
+  "category": "Screens",
+  "description": "180x263 card of the element selection: avatar (the owner's design; symbol and name are drawn on it)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/element_select/card_earth.png",
+  "category": "Screens",
+  "description": "180x263 card of the element selection: earth (the owner's design; symbol and name are drawn on it)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/element_select/card_fire.png",
+  "category": "Screens",
+  "description": "180x263 card of the element selection: fire (the owner's design; symbol and name are drawn on it)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/element_select/card_water.png",
+  "category": "Screens",
+  "description": "180x263 card of the element selection: water (the owner's design; symbol and name are drawn on it)"
+ },
+ {
   "path": "src/main/resources/assets/avatarbending/textures/gui/koizilla/waves_back.png",
   "category": "GUI",
   "description": "1536x128 far swell of the Koizilla hotbar waves (decision 128)"
@@ -1830,19 +1860,24 @@
   "description": "40x20 nine-slice button (pressed)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card.png",
-  "category": "Screens",
-  "description": "32x32 nine-slice element card"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/card_glow.png",
-  "category": "Screens",
-  "description": "32x32 nine-slice card highlight (tinted with the element color)"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/check.png",
   "category": "Screens",
   "description": "8x7 check glyph (ability is in the fighting hotbar)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/choose.png",
+  "category": "Screens",
+  "description": "16x20 nine-slice button under the cards of the element selection"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/choose_hover.png",
+  "category": "Screens",
+  "description": "16x20 nine-slice button under the cards of the element selection"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/choose_ready.png",
+  "category": "Screens",
+  "description": "16x20 nine-slice button under the cards of the element selection"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/close.png",
@@ -1892,7 +1927,7 @@
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png",
   "category": "Screens",
-  "description": "32x32 nine-slice window frame (skill tree, element selection)"
+  "description": "32x32 nine-slice window frame (skill tree)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png",

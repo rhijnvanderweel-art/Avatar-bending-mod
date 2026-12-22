@@ -246,32 +246,6 @@ def tab(state: str) -> Image.Image:
     return img
 
 
-def card() -> Image.Image:
-    """Element card base, nine-slice border 6."""
-    img = blank(32, 32)
-    stone_noise(img, 0, 0, 32, 32, STONE, hexc("#3b3945"))
-    frame(img, 0, 0, 32, 32, OUT)
-    frame(img, 1, 1, 31, 31, STONE_HL)
-    rect(img, 1, 30, 31, 31, STONE_D)
-    rect(img, 30, 1, 31, 31, STONE_D)
-    frame(img, 4, 4, 28, 28, hexc("#26252d"))
-    for x, y in ((0, 0), (31, 0), (0, 31), (31, 31)):
-        img.putpixel((x, y), CLEAR)
-    return img
-
-
-def card_glow() -> Image.Image:
-    """White 2px frame with corner gems, tinted with the element color (hover/selected card), nine-slice border 6."""
-    img = blank(32, 32)
-    frame(img, 1, 1, 31, 31, hexc("#ffffff"))
-    frame(img, 2, 2, 30, 30, hexc("#d0d0d0"))
-    frame(img, 3, 3, 29, 29, (255, 255, 255, 90))
-    for cx, cy in ((0, 0), (28, 0), (0, 28), (28, 28)):
-        rect(img, cx, cy, cx + 4, cy + 4, hexc("#ffffff"))
-        rect(img, cx + 1, cy + 1, cx + 3, cy + 3, hexc("#e8e8e8"))
-    return img
-
-
 def node() -> Image.Image:
     """22x22 skill node: bronze-edged stone square with an 18px well (icon at 3,3)."""
     img = blank(22, 22)
@@ -429,14 +403,12 @@ def generate(tex: Path, register: Callable[[Path, str, str], None]) -> None:
     put("hud/charge_frame", charge_frame(), hud, "18x4 charge meter frame inside the selected slot")
 
     ui = "Screens"
-    put("screen/panel", panel(), ui, "32x32 nine-slice window frame (skill tree, element selection)", 6)
+    put("screen/panel", panel(), ui, "32x32 nine-slice window frame (skill tree)", 6)
     put("screen/inset", inset(), ui, "16x16 nine-slice recessed area (info panel, lists)", 3)
     for state in ("normal", "hover", "disabled", "pressed"):
         put(f"screen/button_{state}", button(state), ui, f"40x20 nine-slice button ({state})", 4)
     for state in ("normal", "hover", "selected"):
         put(f"screen/tab_{state}", tab(state), ui, f"32x22 nine-slice tab ({state})", 5)
-    put("screen/card", card(), ui, "32x32 nine-slice element card", 6)
-    put("screen/card_glow", card_glow(), ui, "32x32 nine-slice card highlight (tinted with the element color)", 6)
     put("screen/node", node(), ui, "22x22 skill tree node (unlocked)")
     put("screen/node_locked", node_locked(), ui, "22x22 skill tree node (locked)")
     put("screen/node_ring", node_ring(), ui, "26x26 ring around a selected / available node (tinted)")
