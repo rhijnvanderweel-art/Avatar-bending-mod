@@ -23,6 +23,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.ChatVisiblity;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
@@ -37,9 +40,11 @@ import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Stamina;
+import com.avatarbending.net.ServerNetworking;
 import com.avatarbending.npc.BenderNpc;
 import com.avatarbending.npc.NpcVariant;
 import com.avatarbending.npc.Npcs;
+import com.avatarbending.water.WaterCombat;
 import com.avatarbending.world.Scheduler;
 import com.avatarbending.world.TimeConditions;
 
@@ -64,11 +69,15 @@ public class LookShots implements FabricClientGameTest {
 		Vec3 eye = new Vec3(4, 2.4, 1), aim = new Vec3(0, 1.2, 3);
 		int[] at = {4, 8, 12, 16, 24, 32};
 		int fov = 60, off;
-		boolean own, behind, moon, noon, night;
+		boolean own, behind, moon, noon, night, wet;
 		float pitch = 4f;
 		double target = 8, up;
 		String ground;
 		boolean pool;
+		/** Who stands against them, how far ahead, and when that one lets the button go. */
+		AbilityDef other;
+		double otherAhead;
+		int otherGo;
 
 		Take(String name, AbilityDef def) {
 			this.name = name;
@@ -153,6 +162,12 @@ public class LookShots implements FabricClientGameTest {
 			return this;
 		}
 
+		/** The golem is soaked, so it can be frozen. */
+		Take wet() {
+			wet = true;
+			return this;
+		}
+
 		/** The ground is made of this block. */
 		Take on(String block) {
 			ground = block;
@@ -162,6 +177,18 @@ public class LookShots implements FabricClientGameTest {
 		/** It stands in a pool of water. */
 		Take pool() {
 			pool = true;
+			return this;
+		}
+
+		/**
+		 * A second bender this far ahead faces the first with a blast of their own, letting go of the button at {@code
+		 * letGo} (0: never): the two beams clash. {@link #off} is then when the second one gives in.
+		 */
+		Take against(AbilityDef def, double ahead, int letGo) {
+			other = def;
+			target = 0;
+			otherAhead = ahead;
+			otherGo = letGo;
 			return this;
 		}
 
@@ -201,9 +228,9 @@ public class LookShots implements FabricClientGameTest {
 			take("tide_shield", Abilities.TIDE_SHIELD).see(3.4, 2.3, 5.2, 0, 1.3, 0.9, 55).golem(0).go(40).at(4, 8, 14, 26, 41, 46),
 			take("tide_shield-own", Abilities.TIDE_SHIELD).own().go(40).at(4, 8, 14, 26, 41, 46),
 			take("tide_shield-moon", Abilities.TIDE_SHIELD).moon().see(4.4, 2.6, 6.8, 0, 1.4, 0.9, 58).golem(0).go(40).at(6, 14, 30),
-			take("deep_freeze", Abilities.DEEP_FREEZE).see(-5.5, 2.8, 1.6, 0, 1.0, 5.0, 62).golem(6).at(7, 10, 13, 18, 28, 60),
-			take("deep_freeze-own", Abilities.DEEP_FREEZE).own().golem(6).at(7, 10, 14),
-			take("deep_freeze-moon", Abilities.DEEP_FREEZE).moon().see(-7, 4.2, 0, 0, 1.0, 5.5, 64).golem(6).at(8, 12, 20),
+			take("deep_freeze", Abilities.DEEP_FREEZE).wet().see(-5.5, 2.8, 1.6, 0, 1.0, 5.0, 62).golem(6).at(7, 10, 13, 18, 28, 60),
+			take("deep_freeze-own", Abilities.DEEP_FREEZE).wet().own().golem(6).at(7, 10, 14),
+			take("deep_freeze-moon", Abilities.DEEP_FREEZE).wet().moon().see(-7, 4.2, 0, 0, 1.0, 5.5, 64).golem(6).at(8, 12, 20),
 			take("crashing_wave", Abilities.CRASHING_WAVE).see(-8, 3.6, 4.5, 0, 1.0, 4.0, 64).go(40).at(14, 38, 47, 51, 55, 62),
 			take("crashing_wave-own", Abilities.CRASHING_WAVE).own().go(40).at(14, 38, 47, 51, 55, 62),
 			take("crashing_wave-moon", Abilities.CRASHING_WAVE).moon().see(-17, 8, 9, 0, 2.4, 5, 64).go(40).at(20, 48, 56),
@@ -250,13 +277,17 @@ public class LookShots implements FabricClientGameTest {
 			take("stone_armor-own", Abilities.STONE_ARMOR).own().golem(0).at(9, 24),
 			take("stone_fists", Abilities.STONE_FISTS).see(2.4, 1.9, 3.0, 0, 1.1, 0.5, 55).golem(2.6).left(16, 26, 36).at(5, 10, 20, 30, 42, 52),
 			take("stone_fists-own", Abilities.STONE_FISTS).own().golem(2.6).left(16, 26, 36).at(6, 12, 20, 30, 42, 52),
-			take("dust_veil", Abilities.DUST_VEIL).see(9, 4.2, 9, 0, 1.4, 0, 60).golem(0).at(7, 9, 12, 20, 40, 60),
+			take("dust_veil", Abilities.DUST_VEIL).see(23, 11, 23, 0, 3.0, 0, 60).golem(0).at(7, 9, 12, 20, 40, 60),
 			take("dust_veil-own", Abilities.DUST_VEIL).own().at(7, 12, 30),
 			take("earth_lift", Abilities.EARTH_LIFT).see(8.5, 4.4, -2.5, 0, 1.8, 5.5, 64).golem(0).pitch(16).go(36).right(70).at(8, 28, 40, 50, 74, 80),
 			take("earth_lift-own", Abilities.EARTH_LIFT).own().golem(0).pitch(16).go(36).right(70).at(8, 28, 40, 50, 74, 80),
 			take("earth_wave", Abilities.EARTH_WAVE).see(6.5, 3.6, 5.5, 0, 1.0, 0.6, 62).golem(0).off(40).at(6, 10, 16, 26, 36, 43),
 			take("earth_wave-own", Abilities.EARTH_WAVE).behind().golem(0).off(40).at(10, 20, 34),
-			take("earth_wave-snow", Abilities.EARTH_WAVE).see(6.5, 3.6, 5.5, 0, 1.0, 0.6, 62).golem(0).on("snow_block").off(40).at(12, 24));
+			take("earth_wave-snow", Abilities.EARTH_WAVE).see(6.5, 3.6, 5.5, 0, 1.0, 0.6, 62).golem(0).on("snow_block").off(40).at(12, 24),
+			// two beams meeting: seen from the side as the two benders see it, close by, and won
+			take("clash", Abilities.INFERNO_BLAST).see(-12, 4.4, 8, 0, 1.2, 8, 66).against(Abilities.WATER_CANNON, 16, 24).off(60).at(28, 32, 44, 58, 63, 70),
+			take("clash-close", Abilities.INFERNO_BLAST).see(-5, 2.8, 8.5, 0, 1.5, 8, 62).against(Abilities.WATER_CANNON, 16, 24).off(60).at(30, 40, 50),
+			take("clash-night", Abilities.WATER_CANNON).moon().see(-12, 4.4, 8, 0, 1.2, 8, 66).go(24).against(Abilities.WATER_CANNON, 16, 24).off(50).at(34, 46, 56));
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -266,13 +297,19 @@ public class LookShots implements FabricClientGameTest {
 		context.runOnClient(mc -> mc.options.renderDistance().set(5));
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender();
-			context.runOnClient(mc -> mc.options.renderDistance().set(8));
+			context.runOnClient(mc -> {
+				mc.options.renderDistance().set(8);
+				mc.options.chatVisibility().set(ChatVisiblity.HIDDEN);
+			});
 			TestServerContext server = world.getServer();
 			server.runCommand("weather clear");
+			// fire stays where a move leaves it, and a stage is put back before the next move
+			server.runCommand("gamerule fire_spread_radius_around_player 0");
+			server.runCommand("gamerule random_tick_speed 0");
 			server.runCommand("gamemode creative @a");
 			BlockPos home = server.computeOnServer(srv -> player(srv.getPlayerList().getPlayers()).blockPosition());
-			// four stages, so what one move leaves on the ground is not in the next one's pictures; two trees behind each
-			for (int i = 0; i < 4; i++) {
+			// four stages, so what one move leaves in the air is not in the next one's pictures; two trees behind each
+			for (int i = 0; i <= FAR; i++) {
 				BlockPos s = stage(home, i);
 				server.runCommand(String.format("place feature minecraft:oak %d %d %d", s.getX() - 7, s.getY(), s.getZ() + 16));
 				server.runCommand(String.format("place feature minecraft:oak %d %d %d", s.getX() + 9, s.getY(), s.getZ() + 19));
@@ -283,7 +320,7 @@ public class LookShots implements FabricClientGameTest {
 				Take t = TAKES.get(n);
 				if (only != null && !only.matcher(t.name).find()) continue;
 				try {
-					shoot(context, server, t, n + 1, stage(home, n % 4), is);
+					shoot(context, server, t, n + 1, stage(home, t.noon ? FAR : n % FAR), is);
 				} catch (RuntimeException e) {
 					AvatarBending.LOGGER.error("Shots: {} could not be shown", t.name, e);
 				}
@@ -295,8 +332,27 @@ public class LookShots implements FabricClientGameTest {
 		}
 	}
 
+	/** The stage of the moves that reach furthest: nothing stands where they go. */
+	private static final int FAR = 4;
+
 	private static BlockPos stage(BlockPos home, int i) {
-		return home.offset(i % 2 * 40, 0, i / 2 * 40);
+		return i == FAR ? home.offset(-85, 0, 0) : home.offset(i % 2 * 40, 0, i / 2 * 40);
+	}
+
+	/** A stage as it was: flat ground, nothing on it but its trees. */
+	private static void restore(ServerLevel level, BlockPos s) {
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+		BlockState air = Blocks.AIR.defaultBlockState(), dirt = Blocks.DIRT.defaultBlockState(), grass = Blocks.GRASS_BLOCK.defaultBlockState();
+		for (int x = -20; x < 20; x++) {
+			for (int z = -20; z < 20; z++) {
+				for (int y = -3; y < 34; y++) {
+					at.set(s.getX() + x, s.getY() + y, s.getZ() + z);
+					BlockState is = level.getBlockState(at), should = y >= 0 ? air : y == -1 ? grass : dirt;
+					String name = BuiltInRegistries.BLOCK.getKey(is.getBlock()).getPath();
+					if (is != should && !(y >= 0 && name.startsWith("oak_"))) level.setBlock(at, should, 2 | 16);
+				}
+			}
+		}
 	}
 
 	private static ServerPlayer player(List<ServerPlayer> all) {
@@ -306,11 +362,7 @@ public class LookShots implements FabricClientGameTest {
 	private static void shoot(ClientGameTestContext context, TestServerContext server, Take t, int n, BlockPos s, Element[] is) {
 		Element element = t.def.element();
 		Vec3 feet = new Vec3(s.getX() + 0.5, s.getY(), s.getZ() + 0.5);
-		if (t.ground != null) fill(server, s, 12, -2, -1, t.ground);
-		if (t.pool) {
-			fill(server, s, 4, -2, -1, "water");
-			feet = feet.add(0, -0.2, 0);
-		}
+		if (t.pool) feet = feet.add(0, -0.2, 0);
 		Vec3 start = feet.add(0, t.up, 0);
 		server.runCommand("time set " + (t.night ? 18000 : t.noon ? 6000 : 4000));
 		server.runCommand("gamemode " + (t.own ? "creative" : "spectator") + " @a");
@@ -319,6 +371,11 @@ public class LookShots implements FabricClientGameTest {
 		boolean becomes = t.own && is[0] != element;
 		if (t.own) is[0] = element;
 		server.runOnServer(srv -> {
+			restore(player(srv.getPlayerList().getPlayers()).level(), s);
+		});
+		if (t.ground != null) fill(server, s, 12, -2, -1, t.ground);
+		if (t.pool) fill(server, s, 4, -2, -1, "water");
+		server.runOnServer(srv -> {
 			TimeConditions.setMoon(t.moon ? TimeConditions.Override.FORCE : TimeConditions.Override.AUTO);
 			TimeConditions.setNoon(t.noon ? TimeConditions.Override.FORCE : TimeConditions.Override.AUTO);
 			ServerPlayer p = player(srv.getPlayerList().getPlayers());
@@ -326,10 +383,12 @@ public class LookShots implements FabricClientGameTest {
 				ElementService.assign(p, element);
 				ElementService.max(p);
 			}
+			// a player only bends in fighting mode
+			if (t.own) ServerNetworking.setFighting(p, true);
 			Stamina.refill(new PlayerBender(p));
 			if (!t.own) p.teleport(new TeleportTransition(p.level(), eye.add(0, -1.62, 0), Vec3.ZERO, yaw, pitch, TeleportTransition.DO_NOTHING));
 			else p.teleport(new TeleportTransition(p.level(), start, Vec3.ZERO, 0f, t.pitch, TeleportTransition.DO_NOTHING));
-			if (t.target > 0) golem(p.level(), start.add(0, -t.up, t.target));
+			if (t.target > 0) golem(p.level(), start.add(0, -t.up, t.target), t.wet);
 		});
 		context.waitTicks(4);
 		context.setScreen(() -> null);
@@ -341,7 +400,7 @@ public class LookShots implements FabricClientGameTest {
 		ActiveAbility[] running = {null};
 		server.runOnServer(srv -> {
 			ServerPlayer p = player(srv.getPlayerList().getPlayers());
-			ActiveAbility a = AbilityRunner.forceStart(t.own ? new PlayerBender(p) : dummy(p.level(), element, start, t.pitch).bender(), t.def, false, t.moon, t.noon);
+			ActiveAbility a = AbilityRunner.forceStart(t.own ? new PlayerBender(p) : dummy(p.level(), element, start, 0f, t.pitch).bender(), t.def, false, t.moon, t.noon);
 			running[0] = a;
 			if (a == null) {
 				AvatarBending.LOGGER.info("Shots: {} did not start", t.name);
@@ -350,7 +409,16 @@ public class LookShots implements FabricClientGameTest {
 			for (Input i : t.inputs) Scheduler.later(i.tick(), () -> {
 				if (!a.ended()) AbilityRunner.debugInput(a, i.action());
 			});
-			if (t.off > 0) Scheduler.later(t.off, () -> {
+			if (t.other != null) {
+				ActiveAbility b = AbilityRunner.forceStart(dummy(p.level(), t.other.element(), start.add(0, 0, t.otherAhead), 180f, 0f).bender(), t.other, false, false, false);
+				if (b == null) throw new IllegalStateException(t.other.id() + " did not start");
+				if (t.otherGo > 0) Scheduler.later(t.otherGo, () -> {
+					if (!b.ended()) AbilityRunner.debugInput(b, InputAction.RIGHT_RELEASE);
+				});
+				if (t.off > 0) Scheduler.later(t.off, () -> {
+					if (!b.ended()) b.finish(EndReason.DEBUG);
+				});
+			} else if (t.off > 0) Scheduler.later(t.off, () -> {
 				if (!a.ended()) AbilityRunner.debugToggleOff(a);
 			});
 		});
@@ -359,6 +427,7 @@ public class LookShots implements FabricClientGameTest {
 			if (tick > now) context.waitTicks(tick - now);
 			now = Math.max(now, tick);
 			String name = String.format(Locale.ROOT, "k%02d-%s-%03d", n, t.name, tick);
+			context.runOnClient(mc -> mc.gui.toastManager().clear());
 			context.takeScreenshot(TestScreenshotOptions.of(name).withSize(WIDTH, HEIGHT).disableCounterPrefix());
 		}
 		int seen = now;
@@ -371,17 +440,13 @@ public class LookShots implements FabricClientGameTest {
 		context.waitTicks(3);
 		server.runCommand("kill @e[type=!player]");
 		context.waitTicks(4);
-		if (t.ground != null || t.pool) {
-			fill(server, s, 12, -2, -2, "dirt");
-			fill(server, s, 12, -1, -1, "grass_block");
-		}
 	}
 
 	private static void fill(TestServerContext server, BlockPos s, int half, int from, int to, String block) {
 		server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:%s", s.getX() - half, s.getY() + from, s.getZ() - half, s.getX() + half, s.getY() + to, s.getZ() + half, block));
 	}
 
-	private static BenderNpc dummy(ServerLevel level, Element element, Vec3 at, float pitch) {
+	private static BenderNpc dummy(ServerLevel level, Element element, Vec3 at, float yaw, float pitch) {
 		NpcVariant who = switch (element) {
 			case WATER -> NpcVariant.TRIBE;
 			case FIRE -> NpcVariant.FIRE;
@@ -390,9 +455,9 @@ public class LookShots implements FabricClientGameTest {
 		};
 		BenderNpc npc = Npcs.TYPES.get(who).create(level, EntitySpawnReason.COMMAND);
 		if (npc == null) throw new IllegalStateException("could not create " + who);
-		npc.snapTo(at.x, at.y, at.z, 0f, pitch);
-		npc.setYHeadRot(0f);
-		npc.setYBodyRot(0f);
+		npc.snapTo(at.x, at.y, at.z, yaw, pitch);
+		npc.setYHeadRot(yaw);
+		npc.setYBodyRot(yaw);
 		npc.setNoAi(true);
 		npc.setPersistenceRequired();
 		level.addFreshEntity(npc);
@@ -400,7 +465,7 @@ public class LookShots implements FabricClientGameTest {
 		return npc;
 	}
 
-	private static void golem(ServerLevel level, Vec3 at) {
+	private static void golem(ServerLevel level, Vec3 at, boolean wet) {
 		Entity made = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("iron_golem")).create(level, EntitySpawnReason.COMMAND);
 		if (!(made instanceof Mob golem)) throw new IllegalStateException("could not create an iron golem");
 		golem.snapTo(at.x, at.y, at.z, 180f, 0f);
@@ -410,6 +475,7 @@ public class LookShots implements FabricClientGameTest {
 		golem.setPersistenceRequired();
 		sturdy(golem);
 		level.addFreshEntity(golem);
+		if (wet) WaterCombat.soak(golem, 30f, false);
 	}
 
 	private static void sturdy(LivingEntity e) {

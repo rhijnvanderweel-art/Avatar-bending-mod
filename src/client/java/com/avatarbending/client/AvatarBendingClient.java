@@ -222,7 +222,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 		Looks.register();
 		AvatarClientFx.register();
 		com.avatarbending.client.fx.AvatarMovesClientFx.register();
-		com.avatarbending.client.fx.ClashFx.register();
 		com.avatarbending.client.fx.SanctuaryClientFx.register();
 		com.avatarbending.client.fx.SanctuaryDoorFx.register();
 		com.avatarbending.client.fx.OasisClientFx.register();

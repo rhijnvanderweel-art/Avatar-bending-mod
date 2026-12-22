@@ -15,6 +15,7 @@ import com.avatarbending.bender.BenderData;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.KeyBindings;
 import com.avatarbending.client.gui.Sprites;
+import com.avatarbending.client.gui.Symbols;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.hud.FightingHud;
 import com.avatarbending.client.sound.ClientSounds;
@@ -99,10 +100,10 @@ final class HotbarTab implements SkillTreeScreen.Tab {
 			AbilityDef[] defs = FightingHud.slotDefs(d, i);
 			boolean beingDragged = dragging && dragFrom == i;
 			if (defs[0] != null && !beingDragged) {
-				Ui.sprite(g, Sprites.ability(defs[0]), sx + 3, slotsY + 3, 16, 16);
+				Symbols.draw(g, Sprites.ability(defs[0]), sx + 3, slotsY + 3, 16, 16);
 				if (defs[1] != null) {
 					g.fill(sx + 11, slotsY + 11, sx + 20, slotsY + 20, 0xFF0F0E13);
-					Ui.sprite(g, Sprites.ability(defs[1]), sx + 12, slotsY + 12, 8, 8);
+					Symbols.draw(g, Sprites.ability(defs[1]), sx + 12, slotsY + 12, 8, 8);
 				}
 			}
 			if (i == 0) Ui.sprite(g, Sprites.LOCK, sx - 3, slotsY - 3, 7, 8);
@@ -124,7 +125,7 @@ final class HotbarTab implements SkillTreeScreen.Tab {
 				for (int k = 0; k < subs.size() && k < 2; k++) {
 					int sx = bx + k * (NODE + 4);
 					Ui.sprite(g, Sprites.NODE, sx, slotsY, NODE, NODE, 0xFFC3B8E6);
-					Ui.sprite(g, Sprites.ability(subs.get(k)), sx + 3, slotsY + 3, 16, 16);
+					Symbols.draw(g, Sprites.ability(subs.get(k)), sx + 3, slotsY + 3, 16, 16);
 					if (Ui.inside(mx, my, sx, slotsY, NODE, NODE)) {
 						s.hover("sub" + k);
 						s.showTooltip(Component.translatable("screen.avatarbending.hotbar.sub").append(": ")
@@ -151,7 +152,7 @@ final class HotbarTab implements SkillTreeScreen.Tab {
 			if (hover && e.usable) g.fill(ex - 2, ey - 2, ex + (w - 12) / 2 - 2, ey + NODE + 2, 0x30FFFFFF);
 			Ui.sprite(g, e.usable ? Sprites.NODE : Sprites.NODE_LOCKED, ex, ey, NODE, NODE);
 			if (e.def != null && !(dragging && dragFrom < 0 && e.def.id().equals(dragId))) {
-				Ui.sprite(g, Sprites.ability(e.def), ex + 3, ey + 3, 16, 16, e.usable ? Ui.WHITE : 0xFF5A5A5A);
+				Symbols.draw(g, Sprites.ability(e.def), ex + 3, ey + 3, 16, 16, e.usable ? Ui.WHITE : 0xFF5A5A5A);
 			}
 			if (!e.usable) Ui.sprite(g, Sprites.LOCK, ex + 14, ey + 13, 7, 8);
 			if (inBar) Ui.sprite(g, Sprites.CHECK, ex + 14, ey + 14, 8, 7);
@@ -181,7 +182,7 @@ final class HotbarTab implements SkillTreeScreen.Tab {
 			AbilityDef def = Abilities.byId(dragId);
 			if (def != null) {
 				g.nextStratum();
-				Ui.sprite(g, Sprites.ability(def), mx - 8, my - 8, 16, 16);
+				Symbols.draw(g, Sprites.ability(def), mx - 8, my - 8, 16, 16);
 			}
 		}
 	}

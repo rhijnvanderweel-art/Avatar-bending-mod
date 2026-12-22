@@ -5,6 +5,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 
 import com.avatarbending.AvatarBending;
+import com.avatarbending.ability.Abilities;
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.Passives;
@@ -59,12 +60,16 @@ public final class Sprites {
 		return AvatarBending.id(path);
 	}
 
-	/** The ability's symbol; water abilities show their dark blue full-moon symbol while their full-moon versions are active. */
+	/**
+	 * The ability's symbol. The water moves show their full-moon symbol, and Inferno Blast its noon symbol, while that is what
+	 * they would do.
+	 */
 	public static Identifier ability(AbilityDef def) {
-		if (def.element() == Element.WATER && !def.isSub() && def.activation() != AbilityDef.ActivationType.PASSIVE
-				&& !com.avatarbending.ability.Abilities.isFormMove(def)) {
-			LocalPlayer p = Minecraft.getInstance().player;
-			if (p != null && Passives.moonlit(p)) return id(def.iconPath() + "_moon");
+		LocalPlayer p = Minecraft.getInstance().player;
+		if (p != null) {
+			if (def.element() == Element.WATER && !def.isSub() && def.activation() != AbilityDef.ActivationType.PASSIVE && !Abilities.isFormMove(def)
+					&& Passives.moonlit(p)) return id(def.iconPath() + "_moon");
+			if (def == Abilities.INFERNO_BLAST && Passives.sunlit(p)) return id(def.iconPath() + "_noon");
 		}
 		return id(def.iconPath());
 	}

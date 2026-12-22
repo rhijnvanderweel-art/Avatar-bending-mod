@@ -24,6 +24,7 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.ClientState;
 import com.avatarbending.client.extension.ClientExtensions;
 import com.avatarbending.client.gui.Sprites;
+import com.avatarbending.client.gui.Symbols;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.input.FightingInput;
 import com.avatarbending.client.input.Keys;
@@ -180,10 +181,10 @@ public final class FightingHud {
 		int iy = y0 + 3;
 		AbilityDef main = defs[0];
 		if (main == null) return;
-		Ui.sprite(g, Sprites.ability(main), ix, iy, 16, 16);
+		Symbols.draw(g, Sprites.ability(main), ix, iy, 16, 16);
 		if (defs[1] != null) {
 			g.fill(ix + 8, iy + 8, ix + 17, iy + 17, 0xFF0F0E13);
-			Ui.sprite(g, Sprites.ability(defs[1]), ix + 9, iy + 9, 8, 8);
+			Symbols.draw(g, Sprites.ability(defs[1]), ix + 9, iy + 9, 8, 8);
 		}
 		// full power (decision 115): water slots glow moon-white at full moon, Inferno Blast glows gold at high noon
 		boolean moon = pub.visual(com.avatarbending.bender.Passives.MOONLIT) != 0 && main.element() == Element.WATER && !main.isSub()

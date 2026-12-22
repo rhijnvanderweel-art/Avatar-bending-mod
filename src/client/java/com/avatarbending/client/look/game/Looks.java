@@ -27,6 +27,7 @@ import com.avatarbending.client.look.Ground;
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.Paint;
 import com.avatarbending.client.look.Stage;
+import com.avatarbending.client.render.ClashRenderer;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.registry.ModAttachments;
 
@@ -268,6 +269,7 @@ public final class Looks {
 			EntityLook<?> look = ENTITIES.get(e.getType());
 			if (look != null && e.distanceToSqr(cam) < far * far) draw(look, e, partial, cam);
 		}
+		ClashRenderer.draw(CLEAR, level, partial, cam);
 		STAGE.draw(CLEAR, VEILED, partial, cam.x, cam.y, cam.z);
 		LookRenderer.submit(VEILED, pose, collector, true);
 		LookRenderer.submit(CLEAR, pose, collector, false);
@@ -281,7 +283,7 @@ public final class Looks {
 		Paint p = GROUND.veiled(at.x, y, at.z) ? VEILED : CLEAR;
 		// what is still half in the ground is lit like the air over it
 		p.light = Math.max(GROUND.light(at.x, y, at.z), GROUND.light(at.x, y + 1, at.z));
-		look.draw(p, (T) e, (float) (at.x - cam.x), (float) (at.y - cam.y), (float) (at.z - cam.z), e.tickCount + partial, partial);
+		look.draw(p, (T) e, (float) (at.x - cam.x), (float) (at.y - cam.y), (float) (at.z - cam.z), Math.max(0f, e.tickCount - 1 + partial), partial);
 	}
 
 	/** The clock of every look, in ticks; the shaders count the same way. */

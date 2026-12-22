@@ -6,13 +6,11 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.bender.PublicBenderState;
-import com.avatarbending.client.render.Vfx;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
@@ -25,29 +23,10 @@ import com.avatarbending.registry.ModAttachments;
  * shares ({@link #spawn}). What air looks like is drawn by {@code client.look.game.AirLooks} (decision 139).
  */
 public final class AirClientFx {
-	private static final RandomSource RANDOM = RandomSource.create();
 	private static int budget;
 	private static final Set<String> liveLoops = new HashSet<>();
 
 	private AirClientFx() {
-	}
-
-	// ================================================================== the sprites wind is made of (decision 128)
-
-	/** A curl of wind that opens up and fades. */
-	public static Vfx.Sprite wisp(Vec3 at, float size, int life, float alpha) {
-		return Vfx.spawn(Vfx.Kind.WISP, at, life).size(size, 1.9f).drag(0.9f, 0f).alpha(alpha).fade(0.12f, 0.4f)
-				.spin(RANDOM.nextFloat() * 6.283f, (RANDOM.nextBoolean() ? 1 : -1) * (0.12f + RANDOM.nextFloat() * 0.15f));
-	}
-
-	/** A streak of wind flying along {@code vel}, longer the faster it goes. */
-	public static Vfx.Sprite streak(Vec3 at, Vec3 vel, float width, int life, float alpha) {
-		return Vfx.spawn(Vfx.Kind.STREAK, at, life).vel(vel).size(width, 1f).stretch(2.2f).drag(0.92f, 0f).alpha(alpha).fade(0.1f, 0.45f);
-	}
-
-	/** A shock ring racing out across {@code normal}: from {@code size} to {@code size * grow} in {@code life} ticks. */
-	public static Vfx.Sprite ring(Vec3 at, Vec3 normal, float size, float grow, int life, float alpha) {
-		return Vfx.spawn(Vfx.Kind.RING, at, life).normal(normal).size(size, grow).alpha(alpha).fade(0f, 0.3f).spin(RANDOM.nextFloat() * 6.283f, 0.05f);
 	}
 
 	// ================================================================== per tick

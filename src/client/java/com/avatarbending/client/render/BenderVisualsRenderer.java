@@ -98,8 +98,7 @@ public final class BenderVisualsRenderer {
 		ClientExtensions.renderVisuals(pose, collector, now, cam, level);
 		com.avatarbending.client.fx.SanctuaryDoorFx.render(pose, collector, now, cam);
 		com.avatarbending.client.earth.SeismicClient.render(pose, collector, now, cam);
-		ClashRenderer.render(pose, collector, cam, pt, level);
-		// decision 128: the soft sprites fire, air and clashes are made of
+		// decision 128: the soft sprites of the avatar's moves, lightning and the rest
 		Vfx.render(pose, collector, cam, pt);
 		// decision 139: the basic moves
 		com.avatarbending.client.look.game.Looks.draw(pose, collector, level, pt, cam);

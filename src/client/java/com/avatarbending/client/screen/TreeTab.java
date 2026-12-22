@@ -18,6 +18,7 @@ import com.avatarbending.bender.Element;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.bender.SubElement;
 import com.avatarbending.client.gui.Sprites;
+import com.avatarbending.client.gui.Symbols;
 import com.avatarbending.client.gui.Ui;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
@@ -373,7 +374,7 @@ final class TreeTab implements SkillTreeScreen.Tab {
 	private void drawNode(GuiGraphicsExtractor g, Node n) {
 		boolean dim = n.state == State.LOCKED || n.state == State.NOT_CHOSEN;
 		Ui.sprite(g, dim ? Sprites.NODE_LOCKED : Sprites.NODE, n.x, n.y, NODE, NODE);
-		Ui.sprite(g, n.icon(), n.x + 3, n.y + 3, 16, 16, dim ? 0xFF5A5A5A : n.state == State.NEXT ? 0xFFB0B0B0 : Ui.WHITE);
+		Symbols.draw(g, n.icon(), n.x + 3, n.y + 3, 16, 16, dim ? 0xFF5A5A5A : n.state == State.NEXT ? 0xFFB0B0B0 : Ui.WHITE);
 		switch (n.state) {
 			case LOCKED -> Ui.sprite(g, Sprites.LOCK, n.x + 14, n.y + 13, 7, 8);
 			case NEXT, AVAILABLE -> Ui.sprite(g, Sprites.NODE_RING, n.x - 2, n.y - 2, 26, 26,
@@ -397,7 +398,7 @@ final class TreeTab implements SkillTreeScreen.Tab {
 		g.fill(ix + 2, iy + 2, ix + iw - 2, iy + 3, Ui.opaque(n.color()));
 		// big symbol (the 16x16 icon drawn at 2x)
 		g.fill(ix + 7, iy + 8, ix + 41, iy + 42, 0xFF0F0E13);
-		Ui.sprite(g, n.icon(), ix + 8, iy + 9, 32, 32);
+		Symbols.draw(g, n.icon(), ix + 8, iy + 9, 32, 32);
 		boolean closeHover = Ui.inside(mx, my, ix + iw - 13, iy + 5, 9, 9);
 		Ui.sprite(g, Sprites.CLOSE, ix + iw - 13, iy + 5, 9, 9, closeHover ? Ui.WHITE : 0xFFC0C0C0);
 		if (closeHover) s.hover("close");

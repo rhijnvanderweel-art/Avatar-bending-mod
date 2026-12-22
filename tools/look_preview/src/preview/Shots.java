@@ -22,6 +22,7 @@ final class Shots {
 		if (name.startsWith("water/")) return WaterShots.make(name);
 		if (name.startsWith("air/")) return AirShots.make(name);
 		if (name.startsWith("earth/")) return EarthShots.make(name);
+		if (name.startsWith("clash/")) return DuelShots.make(name);
 		return switch (name) {
 			case "fire/fireball" -> new Shot() {
 				{
@@ -35,7 +36,7 @@ final class Shots {
 					if (t < rel) return;
 					float z = 0.9f + (t - rel) * 1.1f;
 					Vector3f o = Main.ORIGIN;
-					Comet.draw(p, -0.32f - o.x, 1.35f - o.y, z - o.z, 0, 0, 1, 0.35f, Math.min(1f, (t - rel) / 3f), Ink.FIRE, 7, t);
+					Comet.draw(p, -0.32f - o.x, 1.35f - o.y, z - o.z, 0, 0, 1, 0.35f, Math.min(1f, (t - rel) / 3f), (t - rel) * 1.5f, Ink.FIRE, 7, t);
 				}
 			};
 			case "fire/fireball_close" -> new Shot() {
@@ -46,7 +47,7 @@ final class Shots {
 				@Override
 				void draw(Paint p, float t) {
 					Vector3f o = Main.ORIGIN;
-					Comet.draw(p, -o.x, 1.35f - o.y, 1.6f - o.z, 0, 0, 1, 0.35f, 1f, Ink.FIRE, 7, t);
+					Comet.draw(p, -o.x, 1.35f - o.y, 1.6f - o.z, 0, 0, 1, 0.35f, 1f, 9f, Ink.FIRE, 7, t);
 				}
 			};
 			case "fire/burst" -> new Shot() {

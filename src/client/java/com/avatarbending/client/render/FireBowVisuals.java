@@ -6,17 +6,14 @@ import java.util.Map;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.fire.FireBow;
@@ -179,38 +176,5 @@ public final class FireBowVisuals {
 
 	private static Ink ink(Sample s) {
 		return s.blue ? Ink.BLUE_FIRE : Ink.FIRE;
-	}
-
-	// ------------------------------------------------------------------ strips of flame (the beam clash uses them)
-
-	/** A strip from {@code a} to {@code b} that turns about its own line to face the camera (at the origin). */
-	static void ribbon(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, float width, float u0, float u1, float vLen,
-			float vOff, int rgb, int alpha) {
-		ribbon(p, buffer, a, b, width, u0, u1, vLen, vOff, rgb, alpha, false);
-	}
-
-	/**
-	 * Like the other, but with {@code across} the texture's middle row runs across the strip (a soft round blob
-	 * becomes a soft line: bright in the middle, fading to both edges).
-	 */
-	static void ribbon(PoseStack.Pose p, VertexConsumer buffer, Vec3 a, Vec3 b, float width, float u0, float u1, float vLen,
-			float vOff, int rgb, int alpha, boolean across) {
-		Vec3 d = b.subtract(a);
-		Vec3 mid = a.add(b).scale(0.5);
-		Vec3 side = d.cross(mid);
-		if (side.lengthSqr() < 1e-8) side = d.cross(new Vec3(0, 1, 0));
-		if (side.lengthSqr() < 1e-8) return;
-		side = side.normalize().scale(width * 0.5);
-		Vec3[] v = {a.subtract(side), a.add(side), b.add(side), b.subtract(side)};
-		float[][] uv = across ? new float[][] {{0f, 0.5f}, {1f, 0.5f}, {1f, 0.5f}, {0f, 0.5f}}
-				: new float[][] {{u0, vOff}, {u1, vOff}, {u1, vOff + vLen}, {u0, vOff + vLen}};
-		int color = (alpha & 0xFF) << 24 | (rgb & 0xFFFFFF);
-		for (int pass = 0; pass < 2; pass++) {
-			for (int k = 0; k < 4; k++) {
-				int i = pass == 0 ? k : 3 - k;
-				buffer.addVertex(p, (float) v[i].x, (float) v[i].y, (float) v[i].z).setColor(color).setUv(uv[i][0], uv[i][1])
-						.setOverlay(OverlayTexture.NO_OVERLAY).setLight(WindModels.FULL_BRIGHT).setNormal(p, 0f, 1f, 0f);
-			}
-		}
 	}
 }

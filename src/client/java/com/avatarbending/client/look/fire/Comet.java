@@ -19,11 +19,12 @@ public final class Comet {
 
 	/**
 	 * Draws one at {@code (x, y, z)} flying along the unit {@code (dx, dy, dz)}: {@code r} the head's radius, {@code tail}
-	 * how long the body behind it is (0 a ball at rest, 1 in full flight).
+	 * how long the body behind it is (0 a ball at rest, 1 in full flight), though never longer than the {@code flown} blocks
+	 * it has come: no fire hangs behind the bender's back when it leaves the fist.
 	 */
-	public static void draw(Paint p, float x, float y, float z, float dx, float dy, float dz, float r, float tail, Ink ink, int seed, float t) {
+	public static void draw(Paint p, float x, float y, float z, float dx, float dy, float dz, float r, float tail, float flown, Ink ink, int seed, float t) {
 		// from the nose back along the flight, the end swaying
-		float len = r * (1.2f + 4.6f * tail);
+		float len = r * 1.2f + Math.min(r * 4.6f * tail, flown);
 		line(x, y, z, dx, dy, dz, r, len, 0.55f * tail, seed, t);
 		float nose = 2f * r / LINE.length();
 		p.use(Layer.FLAME, 6, ink).grain(Paint.G16).seed(seed).tone(0.57f, 0.34f + 0.12f * tail, 0.45f);

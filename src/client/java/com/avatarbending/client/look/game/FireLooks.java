@@ -128,7 +128,7 @@ final class FireLooks {
 		public void draw(Paint p, FireProjectile e, float x, float y, float z, float t, float partial) {
 			Vec3 v = e.getDeltaMovement();
 			float sp = (float) v.length(), k = sp < 1e-4f ? 0f : 1f / sp;
-			Comet.draw(p, x, y, z, (float) v.x * k, (float) v.y * k, sp < 1e-4f ? 1f : (float) v.z * k, radius(e) * Rand.out(0.5f + t * 0.25f, 2f), Rand.clamp01(t / 3f),
+			Comet.draw(p, x, y, z, (float) v.x * k, (float) v.y * k, sp < 1e-4f ? 1f : (float) v.z * k, radius(e) * Rand.out(0.5f + t * 0.25f, 2f), Rand.clamp01(t / 3f), sp * t,
 					Looks.fire(FireModels.isBlue(e.color())), e.getId() & 0x7FFF, t);
 		}
 
@@ -138,14 +138,17 @@ final class FireLooks {
 			Ink ink = Looks.fire(FireModels.isBlue(e.color()));
 			float r = radius(e);
 			int q = s.seed();
+			// what it sheds lies on the way it came, never behind the hand it left
+			double way = Math.max(0, e.tickCount - 0.6);
 			for (int i = 0; i < 2; i++) {
-				double back = 1.5 + Rand.f(q, i) * 1.2;
+				double back = Math.min(way, 1.5 + Rand.f(q, i) * 1.2);
 				s.motes.add(Motes.Kind.LICK, ink, e.getX() - v.x * back + Rand.s(q, i + 2) * r * 0.5, e.getY() - v.y * back + Rand.s(q, i + 4) * r * 0.5, e.getZ() - v.z * back + Rand.s(q, i + 6) * r * 0.5,
 						v.x * 0.16, v.y * 0.16 + 0.015, v.z * 0.16, r * Rand.in(q, i + 8, 0.25f, 0.45f), 6 + 5 * Rand.f(q, i + 10));
 			}
-			s.motes.add(Motes.Kind.EMBER, ink, e.getX() - v.x, e.getY() - v.y, e.getZ() - v.z, v.x * 0.2 + Rand.s(q, 12) * 0.08, v.y * 0.2 + 0.04, v.z * 0.2 + Rand.s(q, 13) * 0.08,
+			double near = Math.min(way, 1);
+			s.motes.add(Motes.Kind.EMBER, ink, e.getX() - v.x * near, e.getY() - v.y * near, e.getZ() - v.z * near, v.x * 0.2 + Rand.s(q, 12) * 0.08, v.y * 0.2 + 0.04, v.z * 0.2 + Rand.s(q, 13) * 0.08,
 					0.045f + 0.04f * Rand.f(q, 14), 12 + 10 * Rand.f(q, 15));
-			if ((q & 1) == 0) {
+			if (way >= 3 && (q & 1) == 0) {
 				s.motes.add(Motes.Kind.SMOKE, Ink.SMOKE, e.getX() - v.x * 3, e.getY() - v.y * 3, e.getZ() - v.z * 3, v.x * 0.04, 0.025, v.z * 0.04, r * 0.75f, 16 + 10 * Rand.f(q, 16));
 			}
 		}

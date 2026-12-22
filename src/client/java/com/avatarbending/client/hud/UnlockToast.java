@@ -11,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
 import com.avatarbending.client.gui.Sprites;
+import com.avatarbending.client.gui.Symbols;
 import com.avatarbending.client.gui.Ui;
 
 /** "Ability unlocked!" / "Avatar slot available" toast with the ability symbol. Its sounds are played by Feedback. */
@@ -43,7 +44,7 @@ public final class UnlockToast implements Toast {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, Font font, long fullyVisibleForMs) {
 		Ui.sprite(g, Sprites.TOAST_UNLOCK, 0, 0, width(), height());
-		Ui.sprite(g, icon, 8, 8, 16, 16);
+		Symbols.draw(g, icon, 8, 8, 16, 16);
 		List<FormattedCharSequence> lines = font.split(body, width() - 36);
 		if (lines.size() <= 1) {
 			g.text(font, title, 30, 7, titleColor, false);

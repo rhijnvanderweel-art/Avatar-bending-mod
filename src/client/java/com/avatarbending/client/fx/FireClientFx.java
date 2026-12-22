@@ -15,7 +15,6 @@ import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.render.DaggerVisuals;
 import com.avatarbending.client.render.FireBowVisuals;
 import com.avatarbending.client.render.FireVisualsRenderer;
-import com.avatarbending.client.render.Vfx;
 import com.avatarbending.client.sound.ClientSounds;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.FireProjectile;
@@ -35,10 +34,6 @@ public final class FireClientFx {
 	/** Fire's colours: the glow round it, its white-hot heart, what a flame cools to, embers new and old, its smoke. */
 	public static final int GLOW = 0xFF7A1E, GLOW_BLUE = 0x3F7CFF;
 	public static final int HOT = 0xFFF0C8, HOT_BLUE = 0xDCF2FF;
-	private static final int COOL = 0xFF7448, COOL_BLUE = 0x6A82FF;
-	private static final int EMBER_NEW = 0xFFE29A, EMBER_NEW_BLUE = 0xCDEBFF;
-	private static final int EMBER_OLD = 0xFF4610, EMBER_OLD_BLUE = 0x3060FF;
-	private static final int SMOKE_NEW = 0x2B2826, SMOKE_OLD = 0x5C5854;
 
 	private FireClientFx() {
 	}
@@ -66,26 +61,6 @@ public final class FireClientFx {
 				spawn(level, spark(blue), fx.x() + rnd(0.5), fx.y() + rnd(0.8), fx.z() + rnd(0.5), rnd(0.1), rnd(0.1), rnd(0.1));
 			}
 		});
-	}
-
-	// ================================================================== the sprites fire is made of (decision 128)
-
-	/** A licking flame of half width {@code size}: it grows by {@code grow}, rises a little and cools from white-hot. */
-	public static Vfx.Sprite fireSprite(boolean blue, Vec3 at, float size, float grow, int life) {
-		return Vfx.spawn(Vfx.Kind.flame(blue), at, life).size(size, grow).aspect(1.3f).drag(0.9f, 0.01f).color(0xFFFFFF, blue ? COOL_BLUE : COOL)
-				.fade(0.06f, 0.45f).spin(RANDOM.nextFloat() * 6.283f, 0.35f);
-	}
-
-	/** Dark smoke rolling up and spreading; {@code alpha} its thickness. */
-	public static Vfx.Sprite smokeSprite(boolean blue, Vec3 at, float size, int life, float alpha) {
-		return Vfx.spawn(Vfx.Kind.SMOKE, at, life).size(size, 2.8f).drag(0.92f, 0.005f).color(blue ? 0x282A30 : SMOKE_NEW, blue ? 0x585C66 : SMOKE_OLD)
-				.alpha(alpha).fade(0.18f, 0.35f).spin(RANDOM.nextFloat() * 6.283f, (RANDOM.nextFloat() - 0.5f) * 0.08f);
-	}
-
-	/** An ember: a streak of light flying off and slowly falling, cooling to red. */
-	public static Vfx.Sprite emberSprite(boolean blue, Vec3 at, Vec3 vel, int life) {
-		return Vfx.spawn(Vfx.Kind.SPARK, at, life).vel(vel).size(0.028f + RANDOM.nextFloat() * 0.025f, 0.7f).stretch(1.6f).drag(0.93f, -0.006f)
-				.color(blue ? EMBER_NEW_BLUE : EMBER_NEW, blue ? EMBER_OLD_BLUE : EMBER_OLD).fade(0f, 0.4f);
 	}
 
 	// ================================================================== per tick (after AirClientFx reset the budget)

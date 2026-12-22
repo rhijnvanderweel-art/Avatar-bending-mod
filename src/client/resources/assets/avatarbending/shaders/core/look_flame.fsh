@@ -110,11 +110,11 @@ void main() {
         if (gone > 0.0 && n < gone * 1.15) discard;
         h = 1.0 - min(1.0, abs(vUv.x) / max(vSize.x, 1e-3)) * 0.45 + hot;
     } else if (f == 10) {
-        // the four-pointed star of the ability symbols: a white heart and golden arms, solid
+        // the four-pointed star of the ability symbols: a white heart and golden arms, solid; the hotter, the more of it white
         vec2 z = abs(vec2(p.x, p.y * 2.0 - 1.0));
         float d = pow(z.x, 0.5) + pow(z.y, 0.5);
         if (d > 1.0) discard;
-        fragColor = fogged(vec4(d < 0.66 ? ink(5) : ink(d < 0.90 ? 6 : 3), 1.0));
+        fragColor = fogged(vec4(d < 0.66 + 0.4 * hot ? ink(5) : ink(d < 0.90 ? 6 : 3), 1.0));
         return;
     } else {
         // a flat sheet of fire running along v (rings and carpets): licks on its outer edge (x = 1)

@@ -22,7 +22,6 @@ import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
-import com.avatarbending.net.Fx;
 import com.avatarbending.net.Payloads;
 import com.avatarbending.net.ServerNet;
 import com.avatarbending.sound.BendingSounds;
@@ -87,7 +86,6 @@ public final class BeamClash {
 		root(b.user, true);
 		Vec3 p = clash.point();
 		BendingSounds.play(level, p, "clash.start", 1.5f);
-		Fx.send(level, "clash.start", p, Vec3.ZERO, 2f, 0);
 		AnimationSync.play(a.user, "common/clash_hold");
 		AnimationSync.play(b.user, "common/clash_hold");
 		clash.broadcast(true, 0);
@@ -205,7 +203,6 @@ public final class BeamClash {
 		progress = Math.max(-1, Math.min(1, progress));
 		Vec3 p = point();
 		if (age % 5 == 0) stances();
-		if (age % 4 == 0) Fx.send(level, "clash.point", p, Vec3.ZERO, (float) (1.5 + (a.radius + b.radius)), 0);
 		if (age % 10 == 5) {
 			// the ground shakes for everyone near, harder the closer the clash is to being decided
 			com.avatarbending.ability.avatar.Cinematics.shake(level, p, c.d("shakeRadius"), (float) (c.d("shakeStrength") * (0.5 + 0.5 * Math.abs(progress))), 12);
@@ -237,7 +234,6 @@ public final class BeamClash {
 		root(b.user, false);
 		broadcast(false, winner == null ? 0 : winner == a ? 1 : 2);
 		if (winner == null) {
-			Fx.send(level, "clash.draw", p, Vec3.ZERO, 3f, 0);
 			BendingSounds.play(level, p, "clash.end", 1.6f);
 			for (Beams.Beam beam : new Beams.Beam[] {a, b}) {
 				Vec3 away = beam.user.position().subtract(p);
@@ -250,8 +246,6 @@ public final class BeamClash {
 			Bender attacker = Benders.of(winner.user);
 			if (winner.user instanceof ServerPlayer wp) com.avatarbending.advancement.Achievements.fire(wp, com.avatarbending.advancement.Achievements.BEAM_CLASH_WON);
 			Vec3 axis = axisFor(winner);
-			Fx.send(level, "clash.win", originOf(winner), axis, (float) originOf(winner).distanceTo(loser.user.position()) + 8f,
-					winner == a ? 1 : 2);
 			BendingSounds.play(level, loser.user.position(), "clash.end", 1.8f);
 			if (attacker != null && !winner.owner.harmless()) {
 				BendingDamage.pierce(attacker, loser.user, winner.def, BendingDamage.Kind.of(winner.def.element()), c.f("obliterateDamage"));
