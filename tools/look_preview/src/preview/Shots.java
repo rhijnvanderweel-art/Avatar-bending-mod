@@ -19,6 +19,7 @@ import com.avatarbending.client.look.fire.Torrent;
 /** The moves the preview can show, by name. */
 final class Shots {
 	static Shot make(String name) {
+		if (name.startsWith("water/")) return WaterShots.make(name);
 		return switch (name) {
 			case "fire/fireball" -> new Shot() {
 				{

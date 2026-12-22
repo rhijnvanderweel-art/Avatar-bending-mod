@@ -14,7 +14,7 @@ public final class Motes {
 		SMOKE(-0.004f, 0.90f, false, false),
 		DROP(0.045f, 0.985f, true, true),
 		FOAM(0.02f, 0.92f, true, true),
-		MIST(-0.002f, 0.90f, false, false),
+		MIST(-0.002f, 0.90f, false, true),
 		SHARD(0.045f, 0.98f, true, false),
 		FROST(0.004f, 0.90f, false, true),
 		STAR(0f, 0.86f, false, true),
@@ -163,6 +163,9 @@ public final class Motes {
 			float t = (age[i] + partial) / life[i];
 			if (t >= 1f) continue;
 			float s = size[i], left = 1f - t;
+			// right before the eye they would only stand in the way: they fade out there
+			float close = Rand.smooth(0.45f + s, 1.5f + s * 2f, (float) Math.sqrt(px * px + py * py + pz * pz));
+			if (close < 0.05f) continue;
 			int sd = seed[i];
 			switch (k) {
 				case EMBER -> p.use(Layer.FLAME, 3, ink).grain(Paint.G32).tone(0.5f + left * 0.2f, 0.5f, 0.5f).life(Math.min(1f, left * 1.6f))
@@ -172,16 +175,16 @@ public final class Motes {
 					p.use(Layer.FLAME, 1, ink).grain(Paint.G24).seed(sd).tone(0.55f - t * 0.25f, 0.55f, 0.3f).life(Math.min(1f, left * 1.35f));
 					lean(p, px, py, pz, vx[i], vy[i] + 0.06f, vz[i], w, w * 3.1f);
 				}
-				case SMOKE -> p.use(Layer.DUST, 0, ink).grain(Paint.G16).seed(sd).tone(1f, 1f, 1f).life(left)
+				case SMOKE -> p.use(Layer.DUST, 0, ink).grain(Paint.G16).seed(sd).tone(1f, 1f, 1f).life(Math.min(left, close))
 						.face(px, py, pz, s * (0.5f + t * 0.9f), s * (0.5f + t * 0.9f), 0f);
 				case DUST -> {
-					tint(p.use(Layer.DUST, 0, ink), tint[i], p.light).grain(Paint.G16).seed(sd).life(left);
+					tint(p.use(Layer.DUST, 0, ink), tint[i], p.light).grain(Paint.G16).seed(sd).life(Math.min(left, close));
 					float w = s * (0.45f + 0.75f * Rand.out(t, 2.2f));
 					p.face(px, py, pz, w, w, 0f);
 				}
 				case MIST -> {
 					float w = s * (0.6f + 0.9f * Rand.out(t, 2f));
-					p.use(Layer.DUST, 1, ink).grain(Paint.G16).seed(sd).tone(p.light, p.light, p.light).life(left).face(px, py, pz, w, w, 0f);
+					p.use(Layer.WIND, 3, ink).grain(w < 0.5f ? Paint.G24 : Paint.G16).seed(sd).tone(p.light, 1f, 0.5f).life(left * close).face(px, py, pz, w, w, 0f);
 				}
 				case DROP -> {
 					float v = (float) Math.sqrt(vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i]);
@@ -189,7 +192,7 @@ public final class Motes {
 					p.use(Layer.WATER, 3, ink).grain(Paint.G32).seed(sd).tone(p.light, 0.3f, 0.5f);
 					lean(p, px, py, pz, vx[i], vy[i], vz[i], w, w * (2f + Math.min(3f, v * 5f)));
 				}
-				case FOAM -> p.use(Layer.WATER, 4, ink).grain(Paint.G24).seed(sd).tone(p.light, 1f, 0.5f).life(left).face(px, py, pz, s, s, 0f);
+				case FOAM -> p.use(Layer.WATER, 4, ink).grain(Paint.G24).seed(sd).tone(p.light, 1f, 0.5f).life(Math.min(left, close)).face(px, py, pz, s, s, 0f);
 				case SHARD -> {
 					float a = sd * 0.37f + (age[i] + partial) * 0.32f * (1f + (sd & 3) * 0.2f) * Math.min(1f, Math.abs(vx[i]) + Math.abs(vy[i]) + Math.abs(vz[i]) > 0.03f ? 1f : 0f);
 					float cx = (float) (Math.cos(a) * Math.cos(sd)), cy = (float) Math.sin(a), cz = (float) (Math.cos(a) * Math.sin(sd));

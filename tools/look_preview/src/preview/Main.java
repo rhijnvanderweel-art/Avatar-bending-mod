@@ -25,7 +25,10 @@ public final class Main {
 		for (int c : Ink.picture()) ink.putInt(c);
 		Files.write(out.resolve("inks.bin"), ink.array());
 		for (int i = 1; i < args.length; i++) {
-			Shot s = Shots.make(args[i]);
+			// "@night" after a shot's name shows it at midnight
+			boolean night = args[i].endsWith("@night");
+			Shot s = Shots.make(night ? args[i].substring(0, args[i].length() - 6) : args[i]);
+			if (night) s.day = 0f;
 			long begin = System.nanoTime();
 			int quads = 0;
 			try (Out o = new Out(out.resolve(args[i].replace('/', '_') + ".look"))) {

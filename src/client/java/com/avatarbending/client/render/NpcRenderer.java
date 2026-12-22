@@ -45,7 +45,6 @@ public class NpcRenderer extends HumanoidMobRenderer<BenderNpc, NpcRenderer.Stat
 		addLayer(new DaggerLayer<>(this));
 		addLayer(new FireBowLayer<>(this));
 		addLayer(new EarthLayers<>(this));
-		addLayer(new WaterLayers<>(this));
 		addLayer(new BlessingLayer(this));
 	}
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Looks at bending moves without the game (decision 139): compiles the effects engine and the looks (client/look, plain
 # Java and JOML), plays the named shots (src/preview/Shots.java) and renders them with the mod's own shaders.
-#   tools/look_preview/run.sh <out dir> <shot> ...        pictures land in <out dir>/<shot>.png
+#   tools/look_preview/run.sh <out dir> <shot>[@night] ...        pictures land in <out dir>/<shot>.png
 # Needs javac, curl once (two small libraries) and Python with numpy, Pillow and moderngl (software OpenGL is fine).
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"

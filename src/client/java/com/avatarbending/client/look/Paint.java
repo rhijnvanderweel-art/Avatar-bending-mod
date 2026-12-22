@@ -34,7 +34,7 @@ public final class Paint {
 	public float light = 1f;
 
 	private Layer layer = Layer.FLAME;
-	private int form, ink, grain = G16, seed;
+	private int form, ink, grain = G16, seed, sheer;
 	private boolean closed;
 	private float twist, spin;
 	private float r = 0.5f, g = 0.5f, b = 0.5f, a0 = 1f, a1 = 1f;
@@ -71,7 +71,7 @@ public final class Paint {
 		this.form = form;
 		this.ink = ink.ordinal();
 		grain = G16;
-		seed = 0;
+		seed = sheer = 0;
 		closed = false;
 		twist = spin = 0f;
 		r = g = b = 0.5f;
@@ -87,6 +87,12 @@ public final class Paint {
 
 	public Paint seed(int seed) {
 		this.seed = seed & 0x7FFF;
+		return this;
+	}
+
+	/** How well one sees through it (water and wind): 0 hardly .. 3 almost not there. */
+	public Paint sheer(int sheer) {
+		this.sheer = Math.max(0, Math.min(3, sheer));
 		return this;
 	}
 
@@ -126,7 +132,7 @@ public final class Paint {
 	}
 
 	private int code() {
-		return (closed ? 1 << 12 : 0) | grain << 9 | form << 4 | ink;
+		return sheer << 13 | (closed ? 1 << 12 : 0) | grain << 9 | form << 4 | ink;
 	}
 
 	private static int size(float half, float len) {
@@ -244,7 +250,10 @@ public final class Paint {
 		band(p, half, null);
 	}
 
-	/** A band along a line whose flat side faces {@code normal} (or, with null, the eye). */
+	/**
+	 * A band along a line whose flat side faces {@code normal} (or, with null, the eye). Its corners carry the direction
+	 * across the band (towards x = 1), so a shader can light it as if it were round.
+	 */
 	public void band(Path p, Along half, Vector3f normal) {
 		if (p.size < 2) return;
 		Mesh m = mesh(layer);
@@ -278,14 +287,12 @@ public final class Paint {
 			oy = sy;
 			oz = sz;
 			float w = half.at(f), a = a0 + (a1 - a0) * f;
-			float el = 1f / Math.max(1e-6f, len(ex, ey, ez));
 			if (i > 0 && (w > 1e-4f || lu > 1e-4f)) {
 				int s0 = size(lu, len), s1 = size(w, len);
-				float nx = ex * el, ny = ey * el, nz = ez * el;
-				corner(m, lx - lsx * lu, ly - lsy * lu, lz - lsz * lu, -lu, lv, la, s0, nx, ny, nz);
-				corner(m, lx + lsx * lu, ly + lsy * lu, lz + lsz * lu, lu, lv, la, s0, nx, ny, nz);
-				corner(m, p.x[i] + sx * w, p.y[i] + sy * w, p.z[i] + sz * w, w, p.at[i], a, s1, nx, ny, nz);
-				corner(m, p.x[i] - sx * w, p.y[i] - sy * w, p.z[i] - sz * w, -w, p.at[i], a, s1, nx, ny, nz);
+				corner(m, lx - lsx * lu, ly - lsy * lu, lz - lsz * lu, -lu, lv, la, s0, lsx, lsy, lsz);
+				corner(m, lx + lsx * lu, ly + lsy * lu, lz + lsz * lu, lu, lv, la, s0, lsx, lsy, lsz);
+				corner(m, p.x[i] + sx * w, p.y[i] + sy * w, p.z[i] + sz * w, w, p.at[i], a, s1, sx, sy, sz);
+				corner(m, p.x[i] - sx * w, p.y[i] - sy * w, p.z[i] - sz * w, -w, p.at[i], a, s1, sx, sy, sz);
 			}
 			lx = p.x[i];
 			ly = p.y[i];
@@ -342,6 +349,16 @@ public final class Paint {
 		skin(rows, cols, false, width, length, null);
 	}
 
+	/** The same, seen from both sides (water shows only its outside otherwise). */
+	public void curtain(int rows, int cols, float width, float length) {
+		closed = false;
+		both = true;
+		skin(rows, cols, false, width, length, null);
+		both = false;
+	}
+
+	private boolean both;
+
 	/** Sets one point of the sheet {@link #sheet} is about to draw. */
 	public void point(int row, int col, int cols, float x, float y, float z) {
 		int k = row * (cols + 1) + col;
@@ -386,12 +403,21 @@ public final class Paint {
 				grid(m, i * w + j + 1, u1, v0, al, size);
 				grid(m, i * w + w + j + 1, u1, v1, ah, size);
 				grid(m, i * w + w + j, u0, v1, ah, size);
+				if (!both) continue;
+				back(m, i * w + j + 1, u1, v0, al, size);
+				back(m, i * w + j, u0, v0, al, size);
+				back(m, i * w + w + j, u0, v1, ah, size);
+				back(m, i * w + w + j + 1, u1, v1, ah, size);
 			}
 		}
 	}
 
 	private void grid(Mesh m, int k, float u, float v, float a, int size) {
 		corner(m, gx[k], gy[k], gz[k], u, v, a, size, gn[k * 3], gn[k * 3 + 1], gn[k * 3 + 2]);
+	}
+
+	private void back(Mesh m, int k, float u, float v, float a, int size) {
+		corner(m, gx[k], gy[k], gz[k], u, v, a, size, -gn[k * 3], -gn[k * 3 + 1], -gn[k * 3 + 2]);
 	}
 
 	/** One flat triangle or quad of a cut body with its own direction; {@code half} is its half width at each end. */

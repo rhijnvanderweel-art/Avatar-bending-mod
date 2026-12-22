@@ -33,6 +33,7 @@ import com.avatarbending.client.mixin.RenderTypeInvoker;
 final class LookTypes {
 	private static final Identifier INKS = AvatarBending.id("look/inks");
 	private static final RenderType[] TYPES = new RenderType[Layer.values().length];
+	private static boolean inked;
 
 	private LookTypes() {
 	}
@@ -41,7 +42,7 @@ final class LookTypes {
 	static RenderType of(Layer layer) {
 		RenderType type = TYPES[layer.ordinal()];
 		if (type == null) {
-			if (layer == Layer.values()[0] || TYPES[0] == null) inks();
+			if (!inked) inks();
 			type = TYPES[layer.ordinal()] = make(layer);
 		}
 		return type;
@@ -49,6 +50,7 @@ final class LookTypes {
 
 	/** The inks as a small picture on the graphics card, one row each. */
 	private static void inks() {
+		inked = true;
 		int[] tones = Ink.picture();
 		NativeImage image = new NativeImage(Ink.WIDTH, tones.length / Ink.WIDTH, false);
 		for (int i = 0; i < tones.length; i++) image.setPixel(i % Ink.WIDTH, i / Ink.WIDTH, tones[i]);

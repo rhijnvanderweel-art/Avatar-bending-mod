@@ -72,6 +72,7 @@ public final class Looks {
 	/** Every element's looks. */
 	public static void register() {
 		FireLooks.register();
+		WaterLooks.register();
 	}
 
 	/** Gives a visual flag its look: {@code in} and {@code out} are the ticks it takes to come and to go. */
@@ -87,6 +88,26 @@ public final class Looks {
 	/** Gives an entity type its look (its renderer then draws nothing itself). */
 	static <T extends Entity> void entity(EntityType<T> type, EntityLook<T> look) {
 		ENTITIES.put(type, look);
+	}
+
+	/** Whoever wears {@code visual} nearest to a place, within {@code within} blocks: a burst from the server names nobody. */
+	static Worn near(String visual, double x, double y, double z, double within) {
+		Worn best = null;
+		double least = within * within;
+		for (Worn w : WORN) {
+			if (!w.on || !w.kind.id().equals(visual)) continue;
+			double d = w.entity.distanceToSqr(x, y, z);
+			if (d < least) {
+				least = d;
+				best = w;
+			}
+		}
+		return best;
+	}
+
+	/** Everyone wearing something right now. */
+	static List<Worn> all() {
+		return WORN;
 	}
 
 	/** Plays a look at a place in the world. */

@@ -13,7 +13,7 @@ void main() {
     float sd = seed(), gone = 1.0 - vColor.a;
     int f = form();
     vec3 c;
-    if (f == 0 || f == 1) {
+    if (f == 0) {
         // a drawn cloud: heaped round lobes, each lit from above, that shrink away one after the other
         vec2 q = vec2(s.p.x, s.p.y * 2.0 - 1.0);
         float turn = sd * 2.7, best = -1.0;
@@ -33,8 +33,6 @@ void main() {
             }
         }
         if (best < 0.0) discard;
-        // mist is see-through made of pixels: every other one is left out as it thins
-        if (f == 1 && hash2(floor(s.uv * s.grain) + floor(sd)) < 0.30 + gone * 0.6) discard;
         float grit = fbm2(q * 4.0 + sd) - 0.5;
         float l = 0.46 + 0.40 * n.y - 0.14 * n.x + 0.16 * n.z + 0.16 * q.y + grit * 0.30;
         c = ink(l > 0.86 ? 4 : l > 0.58 ? 3 : l > 0.30 ? 2 : 1);

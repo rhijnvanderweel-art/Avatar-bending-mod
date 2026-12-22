@@ -47,15 +47,10 @@ import com.avatarbending.client.render.BoulderRenderer;
 import com.avatarbending.client.render.DustCloudRenderer;
 import com.avatarbending.client.render.EarthLayers;
 import com.avatarbending.client.render.DaggerLayer;
-import com.avatarbending.client.render.IceSpikeRenderer;
 import com.avatarbending.client.render.NpcRenderer;
 import com.avatarbending.client.render.SunLensRenderer;
 import com.avatarbending.client.render.TwisterRenderer;
-import com.avatarbending.client.render.WaterBlobRenderer;
-import com.avatarbending.client.render.WaterLayers;
 import com.avatarbending.client.render.EarthWaveRenderer;
-import com.avatarbending.client.render.WaterSpoutRenderer;
-import com.avatarbending.client.render.WaterWaveRenderer;
 import com.avatarbending.client.water.LocalRestraint;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.entity.BendingEffectEntity;
@@ -169,13 +164,13 @@ public class AvatarBendingClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.TWISTER, TwisterRenderer::new);
 		// drawn by the looks (decision 139), in world space
 		EntityRendererRegistry.register(ModEntities.FIRE_PROJECTILE, NoopRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WATER_SPOUT, NoopRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WATER_WAVE, NoopRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, NoopRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WATER_BLOB, NoopRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_BOULDER, BoulderRenderer::new);
 		EntityRendererRegistry.register(ModEntities.DUST_CLOUD, DustCloudRenderer::new);
-		EntityRendererRegistry.register(ModEntities.WATER_SPOUT, WaterSpoutRenderer::new);
-		EntityRendererRegistry.register(ModEntities.WATER_WAVE, WaterWaveRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_WAVE, EarthWaveRenderer::new);
-		EntityRendererRegistry.register(ModEntities.ICE_SPIKE, IceSpikeRenderer::new);
-		EntityRendererRegistry.register(ModEntities.WATER_BLOB, WaterBlobRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SPIRIT_FISH, SpiritFishRenderer::new);
 		EntityRendererRegistry.register(ModEntities.AVATAR_SPIRIT, com.avatarbending.client.render.AvatarSpiritRenderer::new);
 		// the Avatar State's giant moves (decision 109)
@@ -195,7 +190,6 @@ public class AvatarBendingClient implements ClientModInitializer {
 				helper.register(new com.avatarbending.client.render.FireBowLayer<>(avatar));
 				helper.register(new com.avatarbending.client.render.GliderLayer<>(avatar));
 				helper.register(new EarthLayers<>(avatar));
-				helper.register(new WaterLayers<>(avatar));
 				helper.register(new AvatarEyesLayer<>(avatar));
 			}
 		});

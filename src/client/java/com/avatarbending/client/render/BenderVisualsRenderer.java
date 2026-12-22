@@ -99,7 +99,6 @@ public final class BenderVisualsRenderer {
 		double cull = BendingConfig.local().d("client.fxCullDistance");
 		Entity viewer = mc.getCameraEntity();
 		boolean firstPerson = mc.options.getCameraType().isFirstPerson();
-		WaterVisualsRenderer.beginFrame();
 		for (Entity e : level.entitiesForRendering()) {
 			if (!(e instanceof LivingEntity le) || e.distanceToSqr(cam) > cull * cull) continue;
 			PublicBenderState pub = le.getAttached(ModAttachments.PUBLIC);
@@ -118,7 +117,7 @@ public final class BenderVisualsRenderer {
 			if (pub.visual("air.sky_tempest") != 0) tempest(pose, collector, at.subtract(cam), age, self);
 			FireVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
 			EarthVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
-			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt, self);
+			WaterVisualsRenderer.bender(pose, collector, le, pub, cam, pt);
 			AvatarVisuals.bender(pose, collector, le, pub, cam, pt, self);
 		}
 		double now = level.getGameTime() + (double) pt;

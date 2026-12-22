@@ -16,9 +16,9 @@ import net.minecraft.world.phys.Vec3;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.render.DaggerLayer;
 
-/** Draws nothing: notes where the fists of a bending body ended up once every animation has posed it ({@link Hands}). */
+/** Draws nothing: notes where the fists and shoulders of a bending body ended up once every animation has posed it ({@link Hands}). */
 public class HandsLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
-	private final Vector3f fist = new Vector3f();
+	private final Vector3f fist = new Vector3f(), shoulder = new Vector3f();
 
 	public HandsLayer(RenderLayerParent<S, M> parent) {
 		super(parent);
@@ -35,8 +35,9 @@ public class HandsLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
 			pose.pushPose();
 			getParentModel().translateToHand(state, arm, pose);
 			pose.last().pose().transformPosition(fist.set(right ? -1f / 16f : 1f / 16f, 10f / 16f, 0f));
+			pose.last().pose().transformPosition(shoulder.set(0f, 0f, 0f));
 			pose.popPose();
-			Hands.note(entity, right, cam.x + fist.x, cam.y + fist.y, cam.z + fist.z);
+			Hands.note(entity, right, cam, fist, shoulder);
 		}
 	}
 }

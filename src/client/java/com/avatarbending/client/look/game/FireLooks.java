@@ -3,7 +3,6 @@ package com.avatarbending.client.look.game;
 import org.joml.Vector3f;
 
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -96,15 +95,8 @@ final class FireLooks {
 
 	/** Leaves a scorch mark if there is a block right behind the point; true if there is. */
 	private static boolean scorch(ClientLevel level, Payloads.Fx fx, float size) {
-		Vec3 back = new Vec3(fx.dx(), fx.dy(), fx.dz());
-		if (back.lengthSqr() < 1e-6) return false;
-		back = back.normalize();
-		// the face that was struck: the axis the flight ran into
-		Vec3 behind = new Vec3(fx.x(), fx.y(), fx.z()).subtract(back.scale(0.3));
-		if (level.getBlockState(BlockPos.containing(behind)).isAir()) return false;
-		double fx0 = Math.abs(fx.x() - Math.rint(fx.x())), fy = Math.abs(fx.y() - Math.rint(fx.y())), fz = Math.abs(fx.z() - Math.rint(fx.z()));
-		Vec3 n = fy <= fx0 && fy <= fz ? new Vec3(0, Math.signum(back.y) == 0 ? 1 : Math.signum(back.y), 0)
-				: fx0 <= fz ? new Vec3(back.x < 0 ? -1 : 1, 0, 0) : new Vec3(0, 0, back.z < 0 ? -1 : 1);
+		Vec3 n = Struck.face(level, new Vec3(fx.x(), fx.y(), fx.z()), new Vec3(fx.dx(), fx.dy(), fx.dz()));
+		if (n == null) return false;
 		Looks.play(new Scorch(size * 1.05f, (float) n.x, (float) n.y, (float) n.z, FireModels.isBlue(fx.color())), fx.x(), fx.y(), fx.z());
 		return true;
 	}
