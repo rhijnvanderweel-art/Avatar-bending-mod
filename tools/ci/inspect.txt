@@ -1,5 +1,8 @@
-javap net.minecraft.client.input.KeyEvent
-javap net.minecraft.client.input.InputWithModifiers
-javapg com.mojang.blaze3d.platform.Window Gui|Width|Height
-javap net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
-src net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
+javap net.minecraft.client.model.geom.ModelPart
+src net.minecraft.client.model.geom.ModelPart
+javap net.minecraft.world.level.material.FogType
+src net.minecraft.client.renderer.entity.player.AvatarRenderer
+javap net.minecraft.client.renderer.feature.ModelPartFeatureRenderer
+javap net.minecraft.client.player.LocalPlayer
+javapg net.minecraft.client.Options (?i)fov|bob
+javap net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState
