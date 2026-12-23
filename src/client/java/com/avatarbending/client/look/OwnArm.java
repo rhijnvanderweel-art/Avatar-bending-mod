@@ -23,6 +23,8 @@ public final class OwnArm {
 	private static final float NEAR = 0.70f, LOWEST = 0.56f, HIGHEST = 0.32f, WIDEST = 0.90f;
 	/** How far under the middle of the picture a fist right in front of the eye stays; the further out it is, the less. */
 	private static final float OPEN = 0.40f;
+	/** How far below its place an arm that swings back sinks, in parts of its distance: the fist just out of the picture. */
+	private static final float SUNK = 0.26f;
 	/** A blow is the shoulder driven forward: seen from this near by, it is driven this much further. */
 	private static final float DRIVE = 1.6f;
 	/** From the pivot to the fist and the length of the whole arm, in the arm's own space. */
@@ -65,20 +67,21 @@ public final class OwnArm {
 	/**
 	 * Turns and moves a posed arm so its fist can be seen: a body holds its hands at its belt or over its head, where its own
 	 * eyes would not see them. A hanging arm becomes a forearm that reaches into the picture from below (a player's arm has no
-	 * elbow to do that with); one that swings back is left where it is, out of sight.
+	 * elbow to do that with); one that swings back sinks out of the picture below, or its shoulder would be seen ahead.
 	 */
 	private static Matrix4f shown(Matrix4f arm, boolean right, Hold hold) {
 		// which way the arm points: its own y
 		Vector3f d = VB.set(arm.m10(), arm.m11(), arm.m12());
-		float k = 1f - step(0.30f, 0.65f, d.z);
-		if (k <= 0f) return arm;
 		Vector3f f = arm.transformPosition(VA.set(0f, REACH, 0f));
 		// one that is spread out sideways would come from the middle of the picture: it becomes a forearm reaching outwards
-		float s = right ? 1f : -1f, low = step(0.15f, 0.75f, -d.y) * k, wide = step(0.30f, 0.80f, s * d.x) * k, turn = Math.max(low, wide);
+		float s = right ? 1f : -1f, back = step(0.05f, 0.55f, d.z), low = step(0.15f, 0.75f, -d.y), wide = step(0.30f, 0.80f, s * d.x) * (1f - back);
+		float turn = Math.max(back, Math.max(low, wide));
 		if (turn > 0f) {
 			Vector3f to = new Vector3f(d.x * 0.35f + s * (-0.30f + 0.42f * wide), 0.42f + 0.20f * wide, -1f).normalize();
-			to.set(d.x + (to.x - d.x) * turn, d.y + (to.y - d.y) * turn, d.z + (to.z - d.z) * turn).normalize();
-			arm.rotateAroundLocal(QA.rotationTo(d, to), f.x, f.y, f.z);
+			to.set(d.x + (to.x - d.x) * turn, d.y + (to.y - d.y) * turn, d.z + (to.z - d.z) * turn);
+			// right between two opposite ways lies nothing: over the top, then
+			if (to.lengthSquared() < 0.04f) to.y += 0.5f;
+			arm.rotateAroundLocal(QA.rotationTo(d, to.normalize()), f.x, f.y, f.z);
 		}
 		float near = NEAR * hold.bulk, z = most(-f.z, near, 0.10f);
 		float out = hold.apart * (float) Math.pow(near / z, 3.0) * z;
@@ -87,7 +90,7 @@ public final class OwnArm {
 		float open = OPEN * hold.bulk * (float) Math.pow(near / z, 1.5);
 		float top = -open + (HIGHEST + open) * step(0.35f * open, 2f * open, Math.abs(x) / z);
 		float y = -most(-most(f.y, -LOWEST * z, 0.08f), -top * z, 0.08f);
-		return arm.translateLocal(k * (x - f.x), k * (y - f.y), k * (-z - f.z));
+		return arm.translateLocal(x - f.x, y - f.y - back * SUNK * z, -z - f.z);
 	}
 
 	private static float step(float a, float b, float v) {

@@ -1,216 +1,92 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Jet take-off (decision 128): a deep crouch with the fists pulled back, then the legs drive down and straighten as the fire bursts out of the feet, the body leaning into the flight, arms swept back.",
+  "_comment": "Fire Jet take-off: a deep crouch with the fists drawn back, then the legs drive down straight as the fire bursts from the feet and the right fist is thrown up along the flight.",
   "length": 8,
   "layer": "full",
   "blend_in": 1,
   "blend_out": 3,
-  "cues": {},
+  "attach_arms": true,
+  "over_hips": true,
   "bones": {
+    "root": [
+      {"t": 0, "rot": [0, 0, 0]},
+      {"t": 0.5, "rot": [0, 0, 0], "pos": [0.0, 0.35, 0.03], "ease": "linear"},
+      {"t": 1.5, "rot": [0, 0, 0], "pos": [0.0, 1.94, 0.16], "ease": "linear"},
+      {"t": 2, "rot": [0, 0, 0], "pos": [0.0, 2.31, 0.21], "ease": "linear"},
+      {"t": 3.25, "rot": [0, 0, 0], "pos": [0.0, 0.85, 0.18], "ease": "linear"},
+      {"t": 3.5, "rot": [0, 0, 0], "pos": [0.0, -0.32, 0.11], "ease": "linear"},
+      {"t": 4.25, "rot": [0, 0, 0], "pos": [0.0, -1.45, 0.0], "ease": "linear"},
+      {"t": 8, "rot": [0, 0, 0], "ease": "linear"}
+    ],
     "body": [
-      {
-        "t": 0,
-        "rot": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          18,
-          0,
-          0
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 6,
-        "rot": [
-          24,
-          0,
-          0
-        ],
-        "ease": "ease_in_quad"
-      },
-      {
-        "t": 8,
-        "rot": [
-          22,
-          0,
-          0
-        ]
-      }
-    ],
-    "right_leg": [
-      {
-        "t": 0,
-        "rot": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          -38,
-          0,
-          4
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 5,
-        "rot": [
-          16,
-          0,
-          3
-        ],
-        "ease": "ease_in_quad"
-      },
-      {
-        "t": 8,
-        "rot": [
-          12,
-          0,
-          2
-        ]
-      }
-    ],
-    "left_leg": [
-      {
-        "t": 0,
-        "rot": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          -34,
-          0,
-          -4
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 5,
-        "rot": [
-          18,
-          0,
-          -3
-        ],
-        "ease": "ease_in_quad"
-      },
-      {
-        "t": 8,
-        "rot": [
-          14,
-          0,
-          -2
-        ]
-      }
+      {"t": 0, "rot": [0, 0, 0]},
+      {"t": 0.5, "rot": [3.6, 0.2, 0], "ease": "linear"},
+      {"t": 1.75, "rot": [25.9, 0.6, 0], "ease": "linear"},
+      {"t": 2.25, "rot": [30.2, -0.3, 0], "ease": "linear"},
+      {"t": 2.5, "rot": [28.8, -1.9, 0], "ease": "linear"},
+      {"t": 3.5, "rot": [16.7, -8.7, 0], "ease": "linear"},
+      {"t": 4, "rot": [7.7, -13.9, 0], "ease": "linear"},
+      {"t": 4.5, "rot": [4.3, -15.8, 0], "ease": "linear"},
+      {"t": 5, "rot": [4.2, -15.3, 0], "ease": "linear"},
+      {"t": 6.25, "rot": [8, -4, 0], "ease": "linear"},
+      {"t": 8, "rot": [12, 0, -4], "ease": "linear"}
     ],
     "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          28,
-          0,
-          14
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 6,
-        "rot": [
-          42,
-          0,
-          18
-        ],
-        "ease": "ease_in_quad"
-      },
-      {
-        "t": 8,
-        "rot": [
-          38,
-          0,
-          16
-        ]
-      }
+      {"t": 0, "rot": [-3.4, 0.1, 3.4]},
+      {"t": 0.5, "rot": [0.4, -0.1, 4.5], "ease": "linear"},
+      {"t": 2, "rot": [24.8, -2.6, 12.9], "pos": [0.16, -0.63, -0.3], "ease": "linear"},
+      {"t": 2.5, "rot": [26.4, -1.7, 15.3], "pos": [0.22, -0.71, -0.37], "ease": "linear"},
+      {"t": 2.75, "rot": [22.8, -0.2, 16.8], "pos": [0.23, -0.69, -0.3], "ease": "linear"},
+      {"t": 3, "rot": [5.8, 1.5, 20], "pos": [0.21, -0.57, -0.06], "ease": "linear"},
+      {"t": 3.25, "rot": [-31.3, 5.2, 25.3], "pos": [0.12, -0.27, 0.18], "ease": "linear"},
+      {"t": 3.5, "rot": [-63.9, 10.4, 26.7], "pos": [0.02, -0.03, 0.08], "ease": "linear"},
+      {"t": 3.75, "rot": [-77.1, 15, 25.3], "pos": [-0.01, 0.02, -0.08], "ease": "linear"},
+      {"t": 3.751, "rot": [85.6, -174.1, -156.4], "pos": [-0.04, -0.05, -0.41], "ease": "step"},
+      {"t": 4, "rot": [85.6, -174.1, -156.4], "pos": [-0.04, -0.05, -0.41], "ease": "linear"},
+      {"t": 4.001, "rot": [53.8, 179.5, -159.8], "pos": [0.0, -0.64, -0.79], "ease": "step"},
+      {"t": 4.25, "rot": [53.8, 179.5, -159.8], "pos": [0.0, -0.64, -0.79], "ease": "linear"},
+      {"t": 4.5, "rot": [30.9, 176.3, -164.2], "pos": [0.1, -1.25, -0.69], "ease": "linear"},
+      {"t": 4.75, "rot": [16.8, 175, -167.6], "pos": [0.18, -1.61, -0.45], "ease": "linear"},
+      {"t": 5, "rot": [10.3, 173.9, -169.2], "pos": [0.22, -1.76, -0.3], "ease": "linear"},
+      {"t": 5.25, "rot": [9.2, 172, -169.7], "pos": [0.22, -1.77, -0.27], "ease": "linear"},
+      {"t": 5.5, "rot": [10.8, 168.8, -174.2], "pos": [0.04, -1.48, -0.26], "ease": "linear"},
+      {"t": 5.501, "rot": [14.1, 163.9, 175.2], "pos": [-0.16, -0.83, -0.19], "ease": "step"},
+      {"t": 5.75, "rot": [14.1, 163.9, 175.2], "pos": [-0.16, -0.83, -0.19], "ease": "linear"},
+      {"t": 6, "rot": [17.7, 157.6, 160.1], "ease": "linear"},
+      {"t": 6.25, "rot": [20.1, 149.8, 144.4], "pos": [0.56, 0.52, 0.23], "ease": "linear"},
+      {"t": 6.5, "rot": [22.3, 137.7, 133.8], "pos": [1.32, 0.69, 0.41], "ease": "linear"},
+      {"t": 7, "rot": [29, 108.8, 121.9], "pos": [2.32, 0.16, 0.35], "ease": "linear"},
+      {"t": 7.25, "rot": [2.8, 94.5, 80.5], "pos": [2.49, -0.54, 0.01], "ease": "linear"},
+      {"t": 7.5, "rot": [61.9, 80.1, 122], "pos": [2.28, -1.29, -0.41], "ease": "linear"},
+      {"t": 7.75, "rot": [53.6, 71, 99.7], "pos": [1.92, -1.74, -0.71], "ease": "linear"},
+      {"t": 8, "rot": [44, 64.5, 84], "pos": [1.75, -1.88, -0.81], "ease": "linear"}
     ],
     "left_arm": [
-      {
-        "t": 0,
-        "rot": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          28,
-          0,
-          -14
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 6,
-        "rot": [
-          42,
-          0,
-          -18
-        ],
-        "ease": "ease_in_quad"
-      },
-      {
-        "t": 8,
-        "rot": [
-          38,
-          0,
-          -16
-        ]
-      }
+      {"t": 0, "rot": [-3.4, -0.1, -3.4]},
+      {"t": 0.75, "rot": [1.4, -0.5, -5.5], "pos": [-0.01, -0.08, 0.0], "ease": "linear"},
+      {"t": 1.75, "rot": [16.2, 0.5, -11.8], "pos": [-0.09, -0.44, -0.13], "ease": "linear"},
+      {"t": 2.75, "rot": [26.5, 7.2, -16.6], "pos": [-0.25, -0.76, -0.4], "ease": "linear"},
+      {"t": 4, "rot": [21.2, 17.8, -18], "pos": [-0.46, -1.31, -0.54], "ease": "linear"},
+      {"t": 4.75, "rot": [17.9, 19.9, -18.9], "pos": [-0.56, -1.52, -0.52], "ease": "linear"},
+      {"t": 6.75, "rot": [20, 7.4, -25.5], "pos": [-0.68, -1.31, -0.53], "ease": "linear"},
+      {"t": 8, "rot": [13.7, 5.4, -28.5], "pos": [-0.36, -0.63, -0.18], "ease": "linear"}
     ],
-    "head": [
-      {
-        "t": 0,
-        "rot": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 3,
-        "rot": [
-          12,
-          0,
-          0
-        ]
-      },
-      {
-        "t": 8,
-        "rot": [
-          -14,
-          0,
-          0
-        ]
-      }
+    "right_leg": [
+      {"t": 0, "rot": [0, 0, 0]},
+      {"t": 1, "rot": [3.3, 0.3, 1.7], "pos": [0.0, -0.73, 0.02], "ease": "linear"},
+      {"t": 2, "rot": [8.4, -0.1, 4.2], "ease": "linear"},
+      {"t": 4.25, "rot": [8.5, -9, -1.4], "pos": [0.07, 0.0, -0.5], "ease": "linear"},
+      {"t": 5.25, "rot": [8.7, -7.9, -1.6], "pos": [0.05, 0.0, -0.44], "ease": "linear"},
+      {"t": 6.25, "rot": [5.7, -2.4, -0.5], "pos": [0.0, 0.0, -0.13], "ease": "linear"},
+      {"t": 8, "rot": [-4.1, 0.1, 1.5], "ease": "linear"}
+    ],
+    "left_leg": [
+      {"t": 0, "rot": [0, 0, 0]},
+      {"t": 2, "rot": [-8.4, -0.1, -4.2], "ease": "linear"},
+      {"t": 3, "rot": [-8.5, -3.9, -3.2], "pos": [-0.01, 0.0, 0.2], "ease": "linear"},
+      {"t": 3.25, "rot": [-7.1, -4.7, -2.8], "pos": [-0.02, 0.0, 0.25], "ease": "linear"},
+      {"t": 3.75, "rot": [2.8, -7, -1.1], "pos": [-0.04, 0.0, 0.39], "ease": "linear"},
+      {"t": 4.25, "rot": [6.2, -9.1, -0.9], "pos": [-0.07, 0.0, 0.5], "ease": "linear"},
+      {"t": 8, "rot": [13.2, -0.1, 0.5], "ease": "linear"}
     ]
   }
 }

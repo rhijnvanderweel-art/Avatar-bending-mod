@@ -30,7 +30,7 @@ final class EarthShots {
 			static final float H = 0.8f;
 
 			{
-				Dummy d = dummy(0, 0, 0, 0, 2).play("earth/boulder_raise", 0, THROW).play("earth/boulder_throw", THROW);
+				Dummy d = dummy(0, 0, 0, 0, 2).play("earth/boulder_raise", 0).play("earth/boulder_hold", 14).play("earth/boulder_throw", THROW);
 				d.hidden = own = self;
 				if (self) see(0, 1.62f, 0, 0, 1.62f, 10, 70);
 				when(RELEASE, THROW + 13, 3);

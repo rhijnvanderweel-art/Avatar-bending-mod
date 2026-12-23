@@ -12,6 +12,7 @@ import com.avatarbending.ability.Aim;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
+import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.config.ConfigTree;
@@ -27,6 +28,9 @@ import com.avatarbending.world.BlockJobs;
  * cooldown starts.
  */
 final class BoulderThrow extends ActiveAbility {
+	/** When the hands have heaved it up and go over to bearing it (decision 139), in ticks since the start. */
+	private static final int BORNE = 14;
+	private static final String HOLD = "earth/boulder_hold";
 	private EarthBoulder boulder;
 	private boolean thrown;
 
@@ -134,6 +138,7 @@ final class BoulderThrow extends ActiveAbility {
 			if (age > 30) finish(EndReason.FINISHED);
 			return;
 		}
+		if (age == BORNE && !thrown) playAnim(HOLD);
 		// one boulder at a time: the ability (and so the cooldown) waits until the thrown boulder has landed too
 		if (thrown ? boulder.isRemoved() : boulder.isRemoved() || !boulder.floating()) finish(EndReason.FINISHED);
 	}
@@ -141,6 +146,7 @@ final class BoulderThrow extends ActiveAbility {
 	@Override
 	protected void onEnd(EndReason reason) {
 		if (!thrown) {
+			AnimationSync.stopIfPlaying(entity(), HOLD);
 			if (boulder != null && !boulder.isRemoved()) boulder.sink();
 			if (boulder != null) fired(false);
 		}

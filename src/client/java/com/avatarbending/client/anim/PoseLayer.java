@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -52,7 +53,20 @@ public final class PoseLayer {
 		}
 
 		Instance alone() {
-			return from.length == 0 ? this : new Instance(def, startTick, seed, targetId, stopTick, NONE);
+			return cut(0);
+		}
+
+		/** This one with only so many generations of what it replaced behind it. */
+		Instance cut(int depth) {
+			if (from.length == 0) return this;
+			Instance[] kept = depth <= 0 ? NONE : from.clone();
+			for (int i = 0; i < kept.length; i++) kept[i] = kept[i].cut(depth - 1);
+			return new Instance(def, startTick, seed, targetId, stopTick, kept);
+		}
+
+		/** This one as it stands when another takes its place: what lies under it only counts while it is blending in. */
+		Instance replaced(long at) {
+			return at - startTick < def.blendIn ? cut(2) : alone();
 		}
 	}
 
@@ -61,6 +75,8 @@ public final class PoseLayer {
 	private static final Channel[] ORDER = {Channel.LOWER, Channel.UPPER, Channel.FULL, Channel.OVERLAY};
 
 	private static final Map<Integer, EnumMap<Channel, Instance>> PLAYING = new HashMap<>();
+	/** How firmly each of them stands, last tick and now: 1 still on the ground, 0 walking, in the air or carried. */
+	private static final Map<Integer, float[]> STANDING = new HashMap<>();
 
 	/** A sampled pose: per bone a rotation (radians), position offset (pixels), blend weight and mode. */
 	public static final class Pose {
@@ -72,7 +88,7 @@ public final class PoseLayer {
 		final float[] fpWeight = new float[2];
 		/** Weight of the animations that attach the shoulders to the torso (see AnimationDef.attachArms). */
 		float attach;
-		/** Weight of the animations whose arms follow the head (see AnimationDef.aimArms). */
+		/** How far the arms follow the head (see AnimationDef.aim). */
 		float aim;
 		/** How much of the torso's lean comes from animations that bend it at the hips (see AnimationDef.overHips). */
 		float hips;
@@ -126,15 +142,15 @@ public final class PoseLayer {
 		EnumMap<Channel, Instance> map = PLAYING.computeIfAbsent(entityId, id -> new EnumMap<>(Channel.class));
 		List<Instance> from = new java.util.ArrayList<>(2);
 		Instance same = map.remove(def.channel);
-		if (same != null) from.add(same.alone());
+		if (same != null) from.add(same.replaced(startTick));
 		if (def.channel == Channel.FULL) {
 			Instance upper = map.remove(Channel.UPPER);
 			Instance lower = map.remove(Channel.LOWER);
-			if (upper != null) from.add(upper.alone());
-			if (lower != null) from.add(lower.alone());
+			if (lower != null) from.add(lower.replaced(startTick));
+			if (upper != null) from.add(upper.replaced(startTick));
 		} else if (def.channel == Channel.UPPER || def.channel == Channel.LOWER) {
 			Instance full = map.remove(Channel.FULL);
-			if (full != null) from.add(full.alone());
+			if (full != null) from.add(full.replaced(startTick));
 		}
 		map.put(def.channel, new Instance(def, startTick, seed, targetId, Long.MAX_VALUE, from.toArray(NONE)));
 	}
@@ -150,6 +166,13 @@ public final class PoseLayer {
 
 	public static void clear() {
 		PLAYING.clear();
+		STANDING.clear();
+	}
+
+	private static float standing(Entity e) {
+		if (!(e instanceof LivingEntity l)) return 1f;
+		if (!l.onGround() || l.isPassenger() || l.isVisuallySwimming() || l.isCrouching()) return 0f;
+		return 1f - Mth.clamp((l.walkAnimation.speed(1f) - 0.08f) * 4f, 0f, 1f);
 	}
 
 	private static long now() {
@@ -161,10 +184,11 @@ public final class PoseLayer {
 	public static void tick() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) {
-			PLAYING.clear();
+			clear();
 			return;
 		}
 		long now = mc.level.getGameTime();
+		STANDING.keySet().removeIf(id -> !PLAYING.containsKey(id));
 		for (Iterator<Map.Entry<Integer, EnumMap<Channel, Instance>>> it = PLAYING.entrySet().iterator(); it.hasNext(); ) {
 			Map.Entry<Integer, EnumMap<Channel, Instance>> e = it.next();
 			Entity entity = mc.level.getEntity(e.getKey());
@@ -172,12 +196,30 @@ public final class PoseLayer {
 				it.remove();
 				continue;
 			}
+			float firm = standing(entity);
+			float[] stood = STANDING.computeIfAbsent(e.getKey(), id -> new float[] {firm, firm});
+			stood[0] = stood[1];
+			stood[1] += Mth.clamp(firm - stood[1], -0.34f, 0.25f);
 			// a frozen creature is drawn at the frame it froze in, so its animations must outlive their real end
 			if (entity instanceof LivingEntity living && FrozenPoses.frozen(living)) continue;
+			if (entity instanceof LivingEntity living) face(living, e.getValue().values());
 			e.getValue().values().removeIf(i -> weight(i, now, 0) <= 0 && now - i.startTick > i.def.blendIn + 1);
 			// once blended in, what it replaced is no longer needed
 			e.getValue().replaceAll((c, i) -> i.from.length > 0 && now - i.startTick > i.def.blendIn ? i.alone() : i);
 			if (e.getValue().isEmpty()) it.remove();
+		}
+	}
+
+	/**
+	 * Turns the body to where its bender looks while they do a move (decision 139), as a swing of the hand does in the game
+	 * itself: a stance and a blow go along the look. A guard they merely stand in leaves the body to the game.
+	 */
+	private static void face(LivingEntity e, Iterable<Instance> playing) {
+		if (e.isPassenger()) return;
+		for (Instance i : playing) {
+			if (i.stopTick != Long.MAX_VALUE || !(i.def.aims() || i.def.stance && !i.def.loop)) continue;
+			e.yBodyRot += Mth.wrapDegrees(e.yHeadRot - e.yBodyRot) * 0.5f;
+			return;
 		}
 	}
 
@@ -224,19 +266,16 @@ public final class PoseLayer {
 		float[] p = SCRATCH_P.get();
 		float maxArmPitch = BendingConfig.get().f("animation.maxArmPitchDegrees");
 		float maxBodyYaw = BendingConfig.get().f("animation.maxBodyYawDegrees");
+		float[] stood = STANDING.get(entity.getId());
+		float firm = stood == null ? standing(entity) : Mth.lerp(partialTick, stood[0], stood[1]);
 		for (Channel c : ORDER) {
 			Instance inst = map.get(c);
 			if (inst == null) continue;
 			float w = weight(inst, now, partialTick);
-			// what this animation replaced: full strength on the bones both pose (the new one blends over it), fading
-			// out on the bones only the old one posed
-			if (w < 1) {
-				for (Instance old : inst.from) {
-					float ow = weight(old, now, partialTick);
-					if (ow > 0) layer(pose, old, inst.def, now, partialTick, ow, w, r, p, maxArmPitch, maxBodyYaw);
-				}
-			}
-			if (w > 0) layer(pose, inst, null, now, partialTick, w, 0f, r, p, maxArmPitch, maxBodyYaw);
+			// one that carries the legs (a ride) keeps them: no stance over it
+			if (c == Channel.LOWER && !inst.def.stance) firm *= 1f - w;
+			if (w < 1) under(pose, inst, w, KEPT, 1f, now, partialTick, firm, r, p, maxArmPitch, maxBodyYaw);
+			if (w > 0) layer(pose, inst, KEPT, 1f, now, partialTick, w, firm, r, p, maxArmPitch, maxBodyYaw);
 		}
 		return pose.isEmpty() ? null : pose;
 	}
@@ -244,25 +283,56 @@ public final class PoseLayer {
 	private static final ThreadLocal<float[]> SCRATCH_R = ThreadLocal.withInitial(() -> new float[3]);
 	private static final ThreadLocal<float[]> SCRATCH_P = ThreadLocal.withInitial(() -> new float[3]);
 
+	/** Every bone kept whole: nothing takes the place of the animation on top. */
+	private static final float[] KEPT = new float[Bone.values().length];
+
+	static {
+		java.util.Arrays.fill(KEPT, 1f);
+	}
+
 	/**
-	 * Adds one animation to a pose with weight {@code w}. For an animation being replaced, {@code successor} is the one
-	 * replacing it and {@code successorWeight} how far that has blended in: bones the successor does not pose fade out
-	 * by that much.
+	 * Adds what an animation took the place of, as strongly as it stood at that very moment: on the bones both pose, the new
+	 * one blends over it, so nothing sinks back to the game's own pose in between; on the bones only the old one posed it
+	 * fades out as the new one ({@code w}) comes in. {@code keep}: what is left of each bone (and {@code whole}: of the
+	 * rest) under the animations further up.
 	 */
-	private static void layer(Pose pose, Instance inst, AnimationDef successor, long now, float partialTick, float w, float successorWeight,
+	private static void under(Pose pose, Instance inst, float w, float[] keep, float whole, long now, float partialTick, float firm,
 			float[] r, float[] p, float maxArmPitch, float maxBodyYaw) {
+		if (inst.from.length == 0) return;
+		float[] left = keep.clone();
+		for (Bone bone : Bone.values()) if (!inst.def.bones.containsKey(bone)) left[bone.ordinal()] *= 1 - w;
+		for (Instance old : inst.from) {
+			float ow = weight(old, inst.startTick, 0f);
+			if (ow < 1) under(pose, old, ow, left, whole * (1 - w), now, partialTick, firm, r, p, maxArmPitch, maxBodyYaw);
+			if (ow > 0) layer(pose, old, left, whole * (1 - w), now, partialTick, ow, firm, r, p, maxArmPitch, maxBodyYaw);
+		}
+	}
+
+	/**
+	 * Adds one animation to a pose with weight {@code w}; for one that is being replaced, {@code keep} is what is left of each
+	 * bone and {@code whole} what is left of the animation itself. {@code firm}: how firmly the entity stands, for the moves
+	 * whose legs take a stance.
+	 */
+	private static void layer(Pose pose, Instance inst, float[] keep, float whole, long now, float partialTick, float w,
+			float firm, float[] r, float[] p, float maxArmPitch, float maxBodyYaw) {
 		float t = time(inst, now, partialTick);
 		for (Bone bone : inst.def.bones.keySet()) {
 			if (!inst.def.sample(inst.def.bones, bone, t, r, p)) continue;
-			float bw = successor != null && !successor.bones.containsKey(bone) ? w * (1 - successorWeight) : w;
+			float bw = w * keep[bone.ordinal()];
+			if (inst.def.stance) {
+				if (bone == Bone.RIGHT_LEG || bone == Bone.LEFT_LEG) bw *= firm;
+				else if (bone == Bone.ROOT) for (int a = 0; a < 3; a++) p[a] *= firm;
+			}
 			if (bw <= 0) continue;
 			int k = bone.ordinal();
 			clamp(bone, r, maxArmPitch, maxBodyYaw);
 			// a higher channel fades in over what a lower channel already posed, instead of snapping to it
-			boolean layered = pose.weight[k] > 0;
+			boolean layered = pose.weight[k] > 0, limb = bone == Bone.RIGHT_ARM || bone == Bone.LEFT_ARM || bone == Bone.RIGHT_LEG || bone == Bone.LEFT_LEG;
+			if (layered && limb) Limb.blend(pose.rot[k], r[0] * DEG, r[1] * DEG, r[2] * DEG, bw);
 			for (int a = 0; a < 3; a++) {
 				float nr = r[a] * DEG;
-				pose.rot[k][a] = layered ? pose.rot[k][a] + (nr - pose.rot[k][a]) * bw : nr;
+				if (!layered) pose.rot[k][a] = nr;
+				else if (!limb) pose.rot[k][a] += (nr - pose.rot[k][a]) * bw;
 				pose.pos[k][a] = layered ? pose.pos[k][a] + (p[a] - pose.pos[k][a]) * bw : p[a];
 			}
 			pose.weight[k] = Math.max(pose.weight[k], bw);
@@ -270,14 +340,14 @@ public final class PoseLayer {
 			if (bone == Bone.BODY) pose.hips += ((inst.def.overHips ? 1f : 0f) - pose.hips) * (layered ? bw : 1f);
 			if (bone == Bone.RIGHT_ARM || bone == Bone.LEFT_ARM) {
 				int arm = bone == Bone.RIGHT_ARM ? 0 : 1;
+				if (arm == 0 || !inst.def.bones.containsKey(Bone.RIGHT_ARM)) pose.aim += (inst.def.aim(t) - pose.aim) * bw;
 				pose.own[arm] = shownOnOwnArms(inst.def.id) ? Math.max(pose.own[arm], bw) : pose.own[arm] * (1 - bw);
 			}
 		}
-		float aw = successor != null && !successor.attachArms ? w * (1 - successorWeight) : w;
-		if (inst.def.attachArms) pose.attach = Math.max(pose.attach, aw);
-		float aimW = successor != null && !successor.aimArms ? w * (1 - successorWeight) : w;
-		if (inst.def.aimArms) pose.aim = Math.max(pose.aim, aimW);
-		sampleFirstPerson(inst, t, successor != null ? w * (1 - successorWeight) : w, pose, r, p);
+		// shoulders on the torso: as for the bones, kept while the next one attaches them as well
+		if (inst.def.attachArms) pose.attach += (1f - pose.attach) * w * Math.max(keep[Bone.RIGHT_ARM.ordinal()], keep[Bone.LEFT_ARM.ordinal()]);
+		else if (inst.def.bones.containsKey(Bone.RIGHT_ARM) && inst.def.bones.containsKey(Bone.LEFT_ARM)) pose.attach *= 1f - w;
+		sampleFirstPerson(inst, t, w * whole, pose, r, p);
 	}
 
 	private static void sampleFirstPerson(Instance inst, float t, float w, Pose pose, float[] r, float[] p) {
@@ -330,19 +400,22 @@ public final class PoseLayer {
 
 	// ------------------------------------------------------------------ applying
 
+	/** How much of the look's own bow the torso takes over in a move whose arms aim. */
+	private static final float NOD = 0.3f;
+
 	/** Writes a pose over a humanoid model after vanilla's setupAnim. */
 	public static void apply(HumanoidModel<?> model, Pose pose) {
+		float up = model.head.xRot * pose.aim, aside = model.head.yRot * pose.aim, nod = up * NOD * pose.hips;
 		applyPart(model.root(), pose, Bone.ROOT);
 		applyPart(model.head, pose, Bone.HEAD);
 		applyPart(model.body, pose, Bone.BODY);
-		// attached shoulders: the arm pivots turn with the torso and the torso's twist carries the arms with it
+		model.body.xRot += nod;
+		// attached shoulders: the arms hang where the torso's turn takes its shoulders, and its twist carries them along
 		float a = pose.attach;
 		float by = model.body.yRot;
 		if (a > 0) {
-			model.rightArm.x += (-Mth.cos(by) * 5f - model.rightArm.x) * a;
-			model.rightArm.z += (Mth.sin(by) * 5f - model.rightArm.z) * a;
-			model.leftArm.x += (Mth.cos(by) * 5f - model.leftArm.x) * a;
-			model.leftArm.z += (-Mth.sin(by) * 5f - model.leftArm.z) * a;
+			shoulder(model.rightArm, model.body, -5f, a);
+			shoulder(model.leftArm, model.body, 5f, a);
 		}
 		applyPart(model.rightArm, pose, Bone.RIGHT_ARM);
 		applyPart(model.leftArm, pose, Bone.LEFT_ARM);
@@ -350,23 +423,28 @@ public final class PoseLayer {
 			model.rightArm.yRot += by * a;
 			model.leftArm.yRot += by * a;
 		}
-		// aimed arms: they follow the look up, down and aside (the head's own angles, relative to the body)
-		float aim = pose.aim;
-		if (aim > 0) {
-			model.rightArm.xRot += model.head.xRot * aim;
-			model.leftArm.xRot += model.head.xRot * aim;
-			model.rightArm.yRot += model.head.yRot * aim;
-			model.leftArm.yRot += model.head.yRot * aim;
+		if (pose.aim > 0) {
+			aim(model.rightArm, up, aside);
+			aim(model.leftArm, up, aside);
 		}
 		applyPart(model.rightLeg, pose, Bone.RIGHT_LEG);
 		applyPart(model.leftLeg, pose, Bone.LEFT_LEG);
-		if (pose.hips > 0) bendAtHips(model, pose);
+		if (pose.hips > 0) bendAtHips(model, pose, nod);
+	}
+
+	/** Turns an arm about its shoulder the way the look turns from straight ahead: {@code up} its pitch, {@code aside} its yaw. */
+	private static void aim(ModelPart arm, float up, float aside) {
+		Matrix3f m = new Matrix3f().rotationY(aside).rotateX(up).rotateZ(arm.zRot).rotateY(arm.yRot).rotateX(arm.xRot);
+		// back to a part's own turns: about x, then y, then z
+		arm.xRot = (float) Math.atan2(m.m12, m.m22);
+		arm.yRot = (float) Math.asin(Math.clamp(-m.m02, -1f, 1f));
+		arm.zRot = (float) Math.atan2(m.m01, m.m00);
 	}
 
 	/** The model's torso turns about the neck: moves it and what hangs on it so it turns about its lower end instead. */
-	private static void bendAtHips(HumanoidModel<?> model, Pose pose) {
+	private static void bendAtHips(HumanoidModel<?> model, Pose pose, float nod) {
 		int k = Bone.BODY.ordinal();
-		float w = pose.weight[k], x = pose.rot[k][0] * w, y = pose.rot[k][1] * w, z = pose.rot[k][2] * w;
+		float w = pose.weight[k], x = pose.rot[k][0] * w + nod, y = pose.rot[k][1] * w, z = pose.rot[k][2] * w;
 		// where the turn takes the middle of the hips, 12 pixels under the neck
 		float down = 12f * Mth.cos(x), back = 12f * Mth.sin(x), side = back * Mth.sin(y);
 		float dx = (Mth.sin(z) * down - Mth.cos(z) * side) * pose.hips, dy = (12f - Mth.cos(z) * down - Mth.sin(z) * side) * pose.hips, dz = -back * Mth.cos(y) * pose.hips;
@@ -374,6 +452,15 @@ public final class PoseLayer {
 		shift(model.body, dx, dy, dz);
 		shift(model.rightArm, dx, dy, dz);
 		shift(model.leftArm, dx, dy, dz);
+	}
+
+	/** Moves an arm's pivot to where it is on the turned torso: {@code side} pixels beside and 2 under the neck. */
+	private static void shoulder(ModelPart arm, ModelPart body, float side, float w) {
+		float sx = Mth.sin(body.xRot), cx = Mth.cos(body.xRot), sy = Mth.sin(body.yRot), cy = Mth.cos(body.yRot), sz = Mth.sin(body.zRot), cz = Mth.cos(body.zRot);
+		float x = cy * side + sy * sx * 2f, y = cx * 2f, z = cy * sx * 2f - sy * side;
+		arm.x += (body.x + cz * x - sz * y - arm.x) * w;
+		arm.y += (body.y + sz * x + cz * y - arm.y) * w;
+		arm.z += (body.z + z - arm.z) * w;
 	}
 
 	private static void shift(ModelPart part, float x, float y, float z) {

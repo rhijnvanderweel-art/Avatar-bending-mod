@@ -19,7 +19,7 @@ CLASSES="$(mktemp -d)"
 trap 'find "$CLASSES" -type f -delete; find "$CLASSES" -depth -type d -empty -delete' EXIT
 quiet() { "$@" 2> >(grep -v '^Picked up' >&2); }
 quiet javac -nowarn -proc:none -d "$CLASSES" -cp "$CP" \
-	"$ROOT"/src/main/java/com/avatarbending/anim/{AnimationDef,Easing}.java \
+	"$ROOT"/src/main/java/com/avatarbending/anim/{AnimationDef,Easing}.java "$ROOT"/src/client/java/com/avatarbending/client/anim/Limb.java \
 	$(find "$ROOT/src/client/java/com/avatarbending/client/look" -name '*.java' -not -path '*/game/*') "$HERE"/src/preview/*.java
 quiet java -XX:ErrorFile="$OUT/crash.log" -Danims="$ROOT/src/main/resources/data/avatarbending/bending_animation" -cp "$CLASSES:$CP" preview.Main "$OUT" "$@"
 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe python3 "$HERE/render.py" "$OUT" "$@"

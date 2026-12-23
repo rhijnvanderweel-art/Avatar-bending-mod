@@ -31,6 +31,8 @@ public final class Gust {
 		float grow = Rand.smooth(0f, 3f, t);
 		if (grow < 0.05f) return;
 		Breeze.square(dx, dy, dz, SIDE, UP);
+		// right before the eye it stays small enough to see past
+		r = p.room(x, y, z, r);
 		float spin = t * 0.42f, tail = Math.min(flown + 0.3f, r * 3.6f), q = r * (0.45f + 0.55f * grow);
 		for (int k = 0; k < 3; k++) {
 			float a1 = k * TAU / 3f + spin + seed, reach = q * (0.50f + 0.05f * k), curl = q * (0.40f - 0.03f * k), lag = q * 0.45f * k;
@@ -49,7 +51,8 @@ public final class Gust {
 			Breeze.open(p, x, y, z, ax, ay, az, OUT.set(ox, oy, oz));
 			Breeze.curl(LINE, ax, ay, az, OUT.x, OUT.y, OUT.z, curl, 1.35f, 26);
 			LINE.done();
-			Breeze.stroke(p, LINE, r * 0.155f, 0.85f, 1f, 0, seed + k * 7);
+			// no wider than its curl can take: a stroke that overlaps itself is a disc
+			Breeze.stroke(p, LINE, curl * 0.40f, 0.85f, 1f, 0, seed + k * 7);
 		}
 		// the wave of pressed air before it
 		for (int k = 0; k < 2; k++) {

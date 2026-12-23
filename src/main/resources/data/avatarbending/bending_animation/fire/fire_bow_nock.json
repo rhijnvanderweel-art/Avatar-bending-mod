@@ -1,128 +1,49 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Fire Bow nock: the right hand lifts the new arrow from the stomach to the string and sets it ('nock').",
+  "_comment": "Fire Bow nock: the right hand brings the new arrow up from the hip and sets it on the string ('nock').",
   "length": 8,
   "layer": "upper",
   "blend_in": 1,
   "blend_out": 4,
   "attach_arms": true,
+  "over_hips": true,
+  "stance": true,
   "aim_arms": true,
-  "events": {
-    "nock": 6
-  },
-  "cues": {
-    "nock": "fire.bow_nock"
-  },
+  "events": {"nock": 6},
+  "cues": {"nock": "fire.bow_nock"},
   "bones": {
-    "body": [
-      {
-        "t": 0,
-        "rot": [
-          0.0,
-          35,
-          0
-        ]
-      },
-      {
-        "t": 4,
-        "rot": [
-          0.0,
-          38,
-          0
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 6,
-        "rot": [
-          0.0,
-          40,
-          0
-        ],
-        "ease": "ease_out_back"
-      },
-      {
-        "t": 8,
-        "rot": [
-          0.0,
-          40,
-          0
-        ],
-        "ease": "ease_in_out_sine"
-      }
+    "root": [
+      {"t": 0, "rot": [0, 0, 0], "pos": [-0.6, 0.7, 0.8]},
+      {"t": 6, "rot": [0, 0, 0], "pos": [-0.6, 0.66, 0.83], "ease": "linear"},
+      {"t": 8, "rot": [0, 0, 0], "pos": [-0.6, 0.69, 1.0], "ease": "linear"}
     ],
-    "left_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -72,
-          -29,
-          0
-        ]
-      },
-      {
-        "t": 4,
-        "rot": [
-          -72,
-          -32,
-          0
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 6,
-        "rot": [
-          -72,
-          -34,
-          0
-        ],
-        "ease": "ease_out_back"
-      },
-      {
-        "t": 8,
-        "rot": [
-          -72,
-          -34,
-          0
-        ],
-        "ease": "ease_in_out_sine"
-      }
+    "body": [
+      {"t": 0, "rot": [4, 36, 0]},
+      {"t": 4, "rot": [3.8, 38.4, 0], "ease": "linear"},
+      {"t": 6, "rot": [2, 42, 0], "ease": "linear"},
+      {"t": 8, "rot": [2, 42, 0], "ease": "linear"}
     ],
     "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -44,
-          -65,
-          2
-        ]
-      },
-      {
-        "t": 4,
-        "rot": [
-          -60,
-          -58,
-          0
-        ],
-        "ease": "ease_out_quad"
-      },
-      {
-        "t": 6,
-        "rot": [
-          -66,
-          -67,
-          0
-        ],
-        "ease": "ease_out_back"
-      },
-      {
-        "t": 8,
-        "rot": [
-          -64,
-          -66,
-          0
-        ],
-        "ease": "ease_in_out_sine"
-      }
+      {"t": 0, "rot": [-38.1, -42.2, -17.9]},
+      {"t": 0.75, "rot": [-40.4, -42.5, -17.7], "ease": "linear"},
+      {"t": 3, "rot": [-56, -44.3, -15.8], "pos": [0.08, 0.17, -0.27], "ease": "linear"},
+      {"t": 4.5, "rot": [-57.1, -46.8, -15.6], "pos": [0.08, 0.15, -0.26], "ease": "linear"},
+      {"t": 6, "rot": [-58.8, -57.5, -21.6], "pos": [0.03, 0.03, -0.06], "ease": "linear"},
+      {"t": 8, "rot": [-57.2, -54.7, -21.7], "pos": [0.04, 0.05, -0.1], "ease": "linear"}
+    ],
+    "left_arm": [
+      {"t": 0, "rot": [-71.4, -31.8, 5.9]},
+      {"t": 6, "rot": [-72.1, -38, 5.7], "ease": "linear"},
+      {"t": 8, "rot": [-72.1, -38, 5.6], "ease": "linear"}
+    ],
+    "right_leg": [
+      {"t": 0, "rot": [16.3, 20.5, 8.2], "pos": [0.36, 0.0, 1.12]},
+      {"t": 6, "rot": [15.7, 24, 9.5], "pos": [0.49, 0.0, 1.27], "ease": "linear"},
+      {"t": 8, "rot": [14.9, 24.1, 9.2], "pos": [0.49, 0.0, 1.27], "ease": "linear"}
+    ],
+    "left_leg": [
+      {"t": 0, "rot": [-22, 19.4, -12], "pos": [-0.36, 0.0, -1.12]},
+      {"t": 6, "rot": [-21.9, 22.8, -13.8], "pos": [-0.49, 0.0, -1.27], "ease": "linear"},
+      {"t": 8, "rot": [-22.7, 22.6, -14.1], "pos": [-0.49, 0.0, -1.27], "ease": "linear"}
     ]
   }
 }

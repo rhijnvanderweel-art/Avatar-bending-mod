@@ -76,15 +76,21 @@ public final class AnimationDef {
 	 */
 	public final boolean attachArms;
 	/**
-	 * The arms follow where the head looks, like vanilla's bow pose (Fire Bow, decision 121): the head's pitch and its
-	 * turn from the body are added to both arms, so a pose authored looking straight ahead aims up, down and aside.
+	 * How far the arms follow where the head looks, over time: ticks and weights in turn, empty when they do not (decisions
+	 * 121 and 139). Both arms turn about their shoulders as the look does, so a pose authored looking straight ahead aims
+	 * up, down and aside. {@code "aim_arms"} is true, a weight, or a list of [tick, weight] pairs.
 	 */
-	public final boolean aimArms;
+	private final float[] aim;
 	/**
 	 * A torso that leans bends at the hips instead of the neck (decision 139): it, the head and the arms are moved along
 	 * so its lower end stays on the legs. So in every animation of the four elements that does not place the legs itself.
 	 */
 	public final boolean overHips;
+	/**
+	 * The legs take a stance of this move only while the bender stands still on the ground (decision 139): walking, they
+	 * walk under it. So the move can be done on the run and still has its footwork.
+	 */
+	public final boolean stance;
 
 	private AnimationDef(String id, String rawJson, JsonObject o) {
 		this.id = id;
@@ -96,7 +102,8 @@ public final class AnimationDef {
 		this.loop = o.has("loop") && o.get("loop").getAsBoolean();
 		this.hold = o.has("hold") && o.get("hold").getAsBoolean();
 		this.attachArms = o.has("attach_arms") && o.get("attach_arms").getAsBoolean();
-		this.aimArms = o.has("aim_arms") && o.get("aim_arms").getAsBoolean();
+		this.aim = weights(o.get("aim_arms"));
+		this.stance = o.has("stance") && o.get("stance").getAsBoolean();
 
 		Map<String, Float> ev = new HashMap<>();
 		if (o.has("events")) {
@@ -143,6 +150,22 @@ public final class AnimationDef {
 	public float releaseTick() {
 		Float t = events.get("release");
 		return t == null ? length / 2 : t;
+	}
+
+	/** Whether the arms ever follow the look. */
+	public boolean aims() {
+		return aim.length > 0;
+	}
+
+	/** How far the arms follow the look at time {@code t} (0 to 1). */
+	public float aim(float t) {
+		if (aim.length == 0) return 0f;
+		if (loop && length > 0) t = t % length;
+		if (t <= aim[0]) return aim[1];
+		for (int k = 2; k < aim.length; k += 2) {
+			if (t <= aim[k]) return aim[k - 1] + (aim[k + 1] - aim[k - 1]) * (t - aim[k - 2]) / Math.max(1e-4f, aim[k] - aim[k - 2]);
+		}
+		return aim[aim.length - 1];
 	}
 
 	public boolean owns(Bone bone) {
@@ -199,6 +222,22 @@ public final class AnimationDef {
 			out.put(bone, List.copyOf(keys));
 		}
 		return Collections.unmodifiableMap(out);
+	}
+
+	/** A weight over time as ticks and weights in turn: from true, a number or a list of pairs. */
+	private static float[] weights(JsonElement e) {
+		if (e == null) return new float[0];
+		if (!e.isJsonArray()) {
+			float w = e.getAsJsonPrimitive().isBoolean() ? e.getAsBoolean() ? 1f : 0f : e.getAsFloat();
+			return w == 0 ? new float[0] : new float[] {0f, w};
+		}
+		JsonArray a = e.getAsJsonArray();
+		float[] out = new float[a.size() * 2];
+		for (int k = 0; k < a.size(); k++) {
+			out[2 * k] = a.get(k).getAsJsonArray().get(0).getAsFloat();
+			out[2 * k + 1] = a.get(k).getAsJsonArray().get(1).getAsFloat();
+		}
+		return out;
 	}
 
 	private static float[] vec(JsonArray a) {

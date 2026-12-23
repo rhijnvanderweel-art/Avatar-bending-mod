@@ -60,7 +60,12 @@ final class FireLooks {
 				A.set(w.right).add(w.left).mul(0.5f).add(w.dir.x * ahead - w.dir.x * w.dir.y / flat * up, w.dir.y * ahead + flat * up, w.dir.z * ahead - w.dir.z * w.dir.y / flat * up);
 				Puffs.held(p, A.x, A.y, A.z, 0.30f, w.grow, Looks.fire(w.blue), w.seed);
 			} else {
-				Puffs.held(p, w.feet.x, w.feet.y + w.height + 0.7f, w.feet.z, 0.7f, w.grow, Looks.fire(w.blue), w.seed);
+				// over the fists, on the line the arms point along: it goes with the coil and the leap
+				A.set(w.right).add(w.left).mul(0.5f);
+				B.set(w.rightShoulder).add(w.leftShoulder).mul(-0.5f).add(A);
+				float far = B.length();
+				if (far > 0.05f) A.add(B.mul(0.52f / far));
+				Puffs.held(p, A.x, A.y, A.z, 0.7f, w.grow, Looks.fire(w.blue), w.seed);
 			}
 		});
 		Looks.worn("fire.fire_jet", 3, 3, 128, new Flight());

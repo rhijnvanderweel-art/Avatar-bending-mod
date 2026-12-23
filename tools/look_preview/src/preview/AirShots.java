@@ -216,7 +216,7 @@ final class AirShots {
 				d.hidden = self;
 				own = self;
 				if (self) see(0, 1.62f, 0, 0, 1.62f, 10, 70);
-				when(4, 15, 1);
+				when(self ? 5 : 4, self ? 10.5f : 15, self ? 0.5f : 1);
 			}
 
 			@Override

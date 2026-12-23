@@ -1,90 +1,50 @@
 {
-  "_comment": "Rotations in degrees (x = pitch: negative lifts an arm/leg forward, y = yaw, z = roll), t in ticks. Frost Barrage held (loop): hands open at chest height, palms down, floating gently with the spikes.",
+  "_comment": "Frost Barrage held (loop): the open hands ride slowly up and down with the floating spikes, one after the other, the weight behind.",
   "length": 30,
-  "loop": true,
   "layer": "upper",
+  "loop": true,
   "blend_in": 2,
   "blend_out": 4,
+  "attach_arms": true,
+  "over_hips": true,
+  "stance": true,
   "bones": {
+    "root": [
+      {"t": 0, "rot": [0, 0, 0], "pos": [-0.64, 0.62, 0.99]},
+      {"t": 6.75, "rot": [0, 0, 0], "pos": [-1.0, 0.54, 0.7], "ease": "linear"},
+      {"t": 14, "rot": [0, 0, 0], "pos": [-0.62, 0.51, 0.4], "ease": "linear"},
+      {"t": 21.75, "rot": [0, 0, 0], "pos": [-0.1, 0.63, 0.8], "ease": "linear"},
+      {"t": 30, "rot": [0, 0, 0], "pos": [-0.64, 0.62, 0.99], "ease": "linear"}
+    ],
+    "body": [
+      {"t": 0, "rot": [2, 0.3, 0]},
+      {"t": 7.75, "rot": [2, 4.9, 0], "ease": "linear"},
+      {"t": 22, "rot": [2, -5, 0], "ease": "linear"},
+      {"t": 30, "rot": [2, 0.3, 0], "ease": "linear"}
+    ],
     "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -46,
-          -24,
-          18
-        ]
-      },
-      {
-        "t": 15,
-        "rot": [
-          -50,
-          -22,
-          22
-        ]
-      },
-      {
-        "t": 30,
-        "rot": [
-          -46,
-          -24,
-          18
-        ]
-      }
+      {"t": 0, "rot": [-71.6, 10.8, 15], "pos": [0.18, -0.18, 0.64]},
+      {"t": 7.75, "rot": [-79.2, 9.8, 17.5], "pos": [0.12, -0.04, 0.39], "ease": "linear"},
+      {"t": 22.25, "rot": [-65.2, 13.4, 13], "pos": [0.23, -0.4, 0.94], "ease": "linear"},
+      {"t": 30, "rot": [-71.6, 10.8, 15], "pos": [0.18, -0.18, 0.64], "ease": "linear"}
     ],
     "left_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -46,
-          24,
-          -18
-        ]
-      },
-      {
-        "t": 15,
-        "rot": [
-          -50,
-          22,
-          -22
-        ]
-      },
-      {
-        "t": 30,
-        "rot": [
-          -46,
-          24,
-          -18
-        ]
-      }
-    ]
-  },
-  "first_person": {
-    "right_arm": [
-      {
-        "t": 0,
-        "rot": [
-          -18,
-          -6,
-          6
-        ]
-      },
-      {
-        "t": 15,
-        "rot": [
-          -20,
-          -6,
-          8
-        ]
-      },
-      {
-        "t": 30,
-        "rot": [
-          -18,
-          -6,
-          6
-        ]
-      }
+      {"t": 0, "rot": [-71.5, -11.2, -15.6], "pos": [-0.18, -0.18, 0.64]},
+      {"t": 8, "rot": [-65.2, -13.2, -13.3], "pos": [-0.23, -0.39, 0.93], "ease": "linear"},
+      {"t": 22, "rot": [-79.3, -9.8, -16.8], "pos": [-0.12, -0.04, 0.39], "ease": "linear"},
+      {"t": 30, "rot": [-71.5, -11.2, -15.6], "pos": [-0.18, -0.18, 0.64], "ease": "linear"}
+    ],
+    "right_leg": [
+      {"t": 0, "rot": [11.9, 0.1, 1.3]},
+      {"t": 7.75, "rot": [12.7, 2.9, 0.2], "pos": [0.01, 0.0, 0.16], "ease": "linear"},
+      {"t": 22, "rot": [13.6, -3.4, 3.2], "pos": [0.01, 0.0, -0.17], "ease": "linear"},
+      {"t": 30, "rot": [11.9, 0.1, 1.3], "ease": "linear"}
+    ],
+    "left_leg": [
+      {"t": 0, "rot": [-20.1, -0.4, -3.6]},
+      {"t": 7.75, "rot": [-17.8, 2, -6.1], "pos": [-0.01, 0.0, -0.16], "ease": "linear"},
+      {"t": 22, "rot": [-20.2, -3, 0.1], "pos": [-0.01, 0.0, 0.17], "ease": "linear"},
+      {"t": 30, "rot": [-20.1, -0.4, -3.6], "ease": "linear"}
     ]
   }
 }

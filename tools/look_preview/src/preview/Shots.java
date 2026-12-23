@@ -83,7 +83,113 @@ final class Shots {
 		};
 	}
 
+	/** Fire Slam as others see it: the ball over the fists, thrown from the top of the leap. */
+	private static Shot slam(float x, float y, float z, float ax, float ay, float az, float fov, int until) {
+		return new Shot() {
+			final Dummy d = dummy(0, 0, 0, 0, 0);
+
+			{
+				d.play("fire/fire_slam", 0);
+				see(x, y, z, ax, ay, az, fov).when(0, until, until > 30 ? 2 : 1);
+			}
+
+			@Override
+			void tick(int t) {
+				if (t == 6) stage.play(new Puffs.Gather(Ink.FIRE, 0.7f)).at(0, 2.5, 0);
+				if (t == 17) {
+					stage.play(new Boom(Ink.FIRE, 3.6f, 0, 1, 0, true)).at(0, 0.05, 3);
+					stage.play(new Crown(Ink.FIRE, 3.6f)).at(0, 0.0, 3);
+					stage.play(new Scorch(3.2f, 0, 1, 0, false)).at(0, 0.0, 3);
+				}
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+				Vector3f o = Main.ORIGIN;
+				if (t >= 6 && t < 14) {
+					Vector3f a = d.hand(true).add(d.hand(false)).mul(0.5f), b = d.shoulder(true).add(d.shoulder(false)).mul(-0.5f).add(a);
+					a.add(b.mul(0.52f / b.length()));
+					Puffs.held(p, a.x - o.x, a.y - o.y, a.z - o.z, 0.7f, Rand.clamp01((t - 5) / 9f), Ink.FIRE, 5);
+				} else if (t >= 14 && t < 17) {
+					float k = 1.2f * (t - 14);
+					Vector3f v = new Vector3f(0, -2.5f, 2.8f).normalize();
+					com.avatarbending.client.look.fire.Comet.draw(p, v.x * k - o.x, 2.5f + v.y * k - o.y, 0.2f + v.z * k - o.z, v.x, v.y, v.z, 0.84f * Rand.out(0.5f + (t - 14) * 0.25f, 2f), Rand.clamp01((t - 14) / 3f), k, Ink.FIRE, 5, t - 14);
+				}
+			}
+		};
+	}
+
+	/** The bow in an archer's hands as others see it: formed, drawn, let go, a new arrow kneaded and nocked, put away. */
+	private static Shot bowHeld(float x, float y, float z) {
+		return new Shot() {
+			final Dummy d = dummy(0, 0, 0, 0, 0);
+
+			{
+				d.play("fire/fire_bow_form", 0).play("fire/fire_bow_hold", 16).play("fire/fire_bow_draw", 24).play("fire/fire_bow_release", 44)
+						.play("fire/fire_bow_reload", 57).play("fire/fire_bow_nock", 113).play("fire/fire_bow_hold", 121).play("fire/fire_bow_off", 128);
+				see(x, y, z, 0, 1.25f, 0.1f, 50).when(0, 138, 6);
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+				Vector3f o = Main.ORIGIN;
+				if (t > 129) return;
+				float pull = t >= 24 && t < 45 ? Rand.smooth(24, 32, t) : 0f, grow = Rand.back(Rand.clamp01(t / 12f));
+				Matrix4f frame = new Matrix4f().translation(-o.x, -o.y, -o.z).mul(d.part[3]).translate(1 / 16f, 10 / 16f, 0).rotateX((float) Math.toRadians(-90)).rotateZ((float) Math.toRadians(-10));
+				Vector3f fist = new Matrix4f().translation(-o.x, -o.y, -o.z).mul(d.part[2]).transformPosition(new Vector3f(-1 / 16f, 10 / 16f, 0));
+				Vector3f hand = new Matrix4f(frame).invert().transformPosition(fist);
+				Vector3f nock = new Vector3f(0f, 0f, Bow.TIP_Z).lerp(new Vector3f(hand.x, hand.y, Math.min(hand.z, Bow.TIP_Z)), pull);
+				Vector3f from = new Vector3f(nock).add(0.03f, 0f, 0f), dir = new Vector3f(0.035f, 0.03f, 0.05f).sub(nock).normalize();
+				Paint.Move m = p.move(frame);
+				Bow.draw(p, grow, pull, nock, t, Ink.FIRE, 5);
+				if (t > 12 && t < 45 || t > 119) Bow.arrow(p, from, dir, Rand.clamp01((t - 12) / 5f), Rand.clamp01((t - 32) / 12f), t, Ink.FIRE, 9);
+				m.back();
+				if (t >= 69 && t < 119) {
+					Matrix4f palm = new Matrix4f().translation(-o.x, -o.y, -o.z).mul(d.part[2]).translate(-1 / 16f, 11 / 16f, 0).rotate(new org.joml.Quaternionf().rotationTo(0f, 0f, 1f, 0f, 1f, 0f));
+					float g = Rand.clamp01((t - 69) / 40f);
+					Paint.Move k = p.move(palm);
+					Bow.arrow(p, new Vector3f(0f, 0f, -Bow.ARROW * 0.5f * g), new Vector3f(0, 0, 1), g, 0f, t, Ink.FIRE, 13);
+					k.back();
+				}
+			}
+		};
+	}
+
+	/**
+	 * Only the body's motion: {@code body/air.gust} or a chain {@code body/water.tide_shield_start>water.tide_shield_loop}, seen
+	 * from the front right ({@code side/...}: right from the side, {@code back/...}: over the left shoulder). {@code up/...} and
+	 * {@code down/...} show it from the side with the bender looking up or down, {@code turn/...} with the head turned aside.
+	 */
+	private static Shot body(String name) {
+		String[] ids = name.substring(name.indexOf('/') + 1).split(">");
+		int skin = ids[0].startsWith("water") ? 1 : ids[0].startsWith("earth") ? 2 : ids[0].startsWith("air") ? 3 : 0;
+		return new Shot() {
+			{
+				Dummy d = dummy(0, 0, 0, 0, skin);
+				float at = 0;
+				for (int i = 0; i < ids.length; i++) {
+					String id = ids[i].replace('.', '/');
+					float end = at + d.length(id);
+					d.play(id, at, i < ids.length - 1 ? end : Float.MAX_VALUE);
+					at = end;
+				}
+				if (name.startsWith("up/")) d.headPitch = -50;
+				if (name.startsWith("down/")) d.headPitch = 50;
+				if (name.startsWith("turn/")) d.headYaw = 35;
+				if (name.startsWith("side/") || name.startsWith("up/") || name.startsWith("down/")) see(-3.6f, 1.2f, 0.35f, 0, 1.0f, 0.35f, 46);
+				else if (name.startsWith("back/")) see(1.9f, 2.2f, -2.9f, 0, 1.0f, 0.4f, 50);
+				else see(-2.3f, 1.55f, 3.0f, 0, 1.0f, 0.25f, 50);
+				when(0, at + 2, Math.max(1, (float) Math.ceil(at / 20f)));
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+			}
+		};
+	}
+
 	static Shot make(String name) {
+		if (name.matches("(body|side|back|up|down|turn)/.*")) return body(name);
 		if (name.startsWith("water/")) return WaterShots.make(name);
 		if (name.startsWith("air/")) return AirShots.make(name);
 		if (name.startsWith("earth/")) return EarthShots.make(name);
@@ -187,6 +293,9 @@ final class Shots {
 					m.back();
 				}
 			};
+			case "fire/bow_held" -> bowHeld(3.0f, 1.9f, 3.0f);
+			case "fire/bow_held_side" -> bowHeld(4.2f, 1.7f, 0.3f);
+			case "fire/bow_held_back" -> bowHeld(1.6f, 2.3f, -3.6f);
 			case "fire/bow_self" -> bow();
 			case "fire/shot" -> new Shot() {
 				{
@@ -250,28 +359,8 @@ final class Shots {
 					Jets.wave(p, new Vector3f(0, 2.05f, 1.35f).sub(o), new Vector3f(0, 0, 1), Rand.clamp01(t / 14f), Ink.FIRE, 3);
 				}
 			};
-			case "fire/slam" -> new Shot() {
-				{
-					dummy(0, 0, 0, 0, 0).play("fire/fire_slam", 0);
-					see(8.5f, 5f, -6.5f, 0, 1.8f, 2.4f, 60).when(0, 46, 2);
-				}
-
-				@Override
-				void tick(int t) {
-					if (t == 0) stage.play(new Puffs.Gather(Ink.FIRE, 0.7f)).at(0, 2.5, 0);
-					if (t == 18) {
-						stage.play(new Boom(Ink.FIRE, 3.6f, 0, 1, 0, true)).at(0, 0.05, 4);
-						stage.play(new Crown(Ink.FIRE, 3.6f)).at(0, 0.0, 4);
-						stage.play(new Scorch(3.2f, 0, 1, 0, false)).at(0, 0.0, 4);
-					}
-				}
-
-				@Override
-				void draw(Paint p, float t) {
-					Vector3f o = Main.ORIGIN;
-					if (t < 12) Puffs.held(p, -o.x, 2.5f - o.y, -o.z, 0.7f, Rand.clamp01(t / 9f), Ink.FIRE, 5);
-				}
-			};
+			case "fire/slam" -> slam(8.5f, 5f, -6.5f, 0, 1.8f, 2.4f, 60, 46);
+			case "fire/slam_near" -> slam(4.6f, 2.4f, 2.6f, 0, 1.3f, 0.8f, 55, 24);
 			case "fire/slam_self" -> new Shot() {
 				final Dummy d = dummy(0, 0, 0, 0, 0);
 

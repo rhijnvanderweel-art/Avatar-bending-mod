@@ -64,6 +64,7 @@ EASE = {
     "ease_in_expo": lambda x: 0 if x == 0 else 2 ** (10 * x - 10),
     "ease_out_expo": lambda x: 1 if x == 1 else 1 - 2 ** (-10 * x),
     "ease_in_back": lambda x: C3 * x ** 3 - C1 * x * x,
+    "step": lambda x: 0 if x < 1 else 1,
     "ease_out_back": lambda x: 1 + C3 * (x - 1) ** 3 + C1 * (x - 1) ** 2,
 }
 
@@ -182,11 +183,10 @@ def placers(pose: dict, attach: bool, part_defs=None):
         rot, pos = pose.get(name, ([0, 0, 0], [0, 0, 0]))
         parts[name] = [list(pivot), [math.radians(a) for a in rot], list(pos), origin, size, col]
     if attach:
-        by = parts["body"][1][1]
-        parts["right_arm"][0][0] = -math.cos(by) * 5
-        parts["right_arm"][0][2] = math.sin(by) * 5
-        parts["left_arm"][0][0] = math.cos(by) * 5
-        parts["left_arm"][0][2] = -math.sin(by) * 5
+        bx, by, bz = parts["body"][1]
+        turn = rot_zyx(bz, by, bx)
+        parts["right_arm"][0] = app(turn, [-5, 2, 0])
+        parts["left_arm"][0] = app(turn, [5, 2, 0])
         parts["right_arm"][1][1] += by
         parts["left_arm"][1][1] += by
     if pose.get("bend"):
