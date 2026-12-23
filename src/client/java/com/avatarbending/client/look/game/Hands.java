@@ -8,6 +8,7 @@ import org.joml.Vector3f;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -86,6 +87,30 @@ public final class Hands {
 		float pitch = (float) Math.toDegrees(Math.asin(Mth.clamp(-dir.y, -1f, 1f)));
 		OwnArm.world(SEEN, OwnArms.wide(), e.getViewYRot(partial), pitch, THERE).add(eye);
 		return out.lerp(THERE, Math.min(1f, w * 3f));
+	}
+
+	private static final Vector3f EYE = new Vector3f(), LOOK = new Vector3f(), FIST = new Vector3f();
+	/** Further from the hands than this nothing was thrown by them. */
+	private static final float REACH = 1.7f;
+
+	/**
+	 * From a place (relative to the camera) to the nearer fist of {@code e}, into {@code out}: the server lets a thrown thing
+	 * go from a spot of its own, this is how far that is from the hand that threw it. Zero when no hand is near.
+	 */
+	static Vector3f from(LivingEntity e, float x, float y, float z, float partial, Vector3f out) {
+		Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position(), at = e.getEyePosition(partial).subtract(cam), look = e.getViewVector(partial);
+		EYE.set((float) at.x, (float) at.y, (float) at.z);
+		LOOK.set((float) look.x, (float) look.y, (float) look.z);
+		boolean self = Looks.eyes(e);
+		float least = REACH * REACH * e.getScale() * e.getScale();
+		out.set(0f);
+		for (int side = 0; side < 2; side++) {
+			fist(e, side == 1, self, cam, EYE, LOOK, partial, FIST).sub(x, y, z);
+			if (FIST.lengthSquared() >= least) continue;
+			least = FIST.lengthSquared();
+			out.set(FIST);
+		}
+		return out;
 	}
 
 	/**

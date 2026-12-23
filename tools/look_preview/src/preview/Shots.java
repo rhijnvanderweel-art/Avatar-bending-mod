@@ -17,6 +17,7 @@ import com.avatarbending.client.look.fire.Jets;
 import com.avatarbending.client.look.fire.OwnBow;
 import com.avatarbending.client.look.fire.Puffs;
 import com.avatarbending.client.look.fire.Scorch;
+import com.avatarbending.client.look.fire.Skin;
 import com.avatarbending.client.look.fire.Torrent;
 
 /** The moves the preview can show, by name. */
@@ -188,6 +189,33 @@ final class Shots {
 		};
 	}
 
+	/** Ember Skin: a firebender standing in fire that cannot hold on to them. */
+	private static Shot skin(boolean self) {
+		return new Shot() {
+			{
+				Dummy d = dummy(0, 0, 0, 0, 0);
+				d.hidden = own = self;
+				if (self) see(0, 1.62f, 0, 0, 1.0f, 3, 70);
+				else see(1.9f, 1.7f, 2.7f, 0, 1.0f, 0, 50);
+				when(0, 45, 3);
+			}
+
+			private float heat(float t) {
+				return Rand.smooth(0f, 6f, t) * (1f - Rand.smooth(34f, 44f, t));
+			}
+
+			@Override
+			void tick(int t) {
+				Skin.tick(stage, 0, 0, 0, 1.8f, heat(t), Ink.FIRE);
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+				Skin.draw(p, new Vector3f(0, 0, 0).sub(Main.ORIGIN), 1.8f, heat(t), self, Ink.FIRE, 5);
+			}
+		};
+	}
+
 	static Shot make(String name) {
 		if (name.matches("(body|side|back|up|down|turn)/.*")) return body(name);
 		if (name.startsWith("water/")) return WaterShots.make(name);
@@ -277,6 +305,8 @@ final class Shots {
 					Guard.draw(p, new Vector3f(0, 1.27f, 0.75f).sub(o), new Vector3f(0, 0, 1), 1.05f, Math.min(1f, (t - 4) / 5f), Ink.FIRE, false, 5);
 				}
 			};
+			case "fire/skin" -> skin(false);
+			case "fire/skin_self" -> skin(true);
 			case "fire/bow" -> new Shot() {
 				{
 					see(1.05f, 1.75f, 1.0f, 0, 1.5f, 0.1f, 55).when(0, 44, 4);
@@ -401,10 +431,10 @@ final class Shots {
 					float rel = 5f;
 					if (t <= rel) return;
 					Vector3f o = Main.ORIGIN;
+					// let go by the server 0.8 blocks ahead of the eye; the fist is a little nearer and lower
 					float gone = (t - rel) * 1.7f;
-					from.set(-0.30f, 1.36f, 0.6f);
-					Vector3f way = new Vector3f(0, 1.62f, 14).sub(from).normalize();
-					Comet.draw(p, from.x + way.x * gone - o.x, from.y + way.y * gone - o.y, from.z + way.z * gone - o.z, way.x, way.y, way.z, 0.30f, Math.min(1f, (t - rel) / 3f), gone, Ink.FIRE, 7, t);
+					from.set(0.02f, -0.12f, -0.15f);
+					Comet.thrown(p, -0.32f - o.x, 1.37f - o.y, 0.8f + gone - o.z, from, 0, 0, 1.7f, 0.35f, Ink.FIRE, 7, t - rel);
 				}
 			};
 			case "fire/puffs" -> new Shot() {

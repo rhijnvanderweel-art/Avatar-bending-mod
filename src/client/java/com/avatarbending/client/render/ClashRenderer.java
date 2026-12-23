@@ -135,12 +135,12 @@ public final class ClashRenderer {
 		return false;
 	}
 
-	/** The clash the local player is in (or, with {@code finishing}, was in and is watching the end of), or null. */
 	/** True while the local player is in a beam clash that is still being fought (their jump key pushes the beam). */
 	public static boolean inClash() {
 		return mine(false) != null;
 	}
 
+	/** The clash the local player is in (or, with {@code finishing}, was in and is watching the end of), or null. */
 	private static Clash mine(boolean finishing) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return null;

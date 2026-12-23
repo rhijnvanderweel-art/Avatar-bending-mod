@@ -71,7 +71,8 @@ public final class Rubble {
 				if (next > count) next = 0;
 				continue;
 			}
-			if (light[i] < 0f || (age[i] + i & 7) == 0) light[i] = ground.light(x[i], y[i] + 0.2, z[i]);
+			// a piece begins inside the ground it breaks out of: the air over it is what lights it
+			if (light[i] < 0f || (age[i] + i & 7) == 0) light[i] = Math.max(ground.light(x[i], y[i] + 0.2, z[i]), ground.light(x[i], y[i] + 1.2, z[i]));
 			ox[i] = x[i];
 			oy[i] = y[i];
 			oz[i] = z[i];

@@ -33,7 +33,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import abx  # noqa: E402
-from build_fire_bow import BLUE, ORANGE, flame_texture, save_png, to_blender  # noqa: E402
+from flame_kit import BLUE, ORANGE, flame_texture, save_png, to_blender  # noqa: E402
 
 import bpy  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
@@ -504,8 +504,8 @@ def build_phoenix() -> Mesh:
 def build() -> None:
     bird = build_phoenix()
     bird.write(MESH / "phoenix.abm")
-    save_png(flame_texture(ORANGE), TEX / "bow_flame.png")
-    save_png(flame_texture(BLUE), TEX / "bow_flame_blue.png")
+    save_png(flame_texture(ORANGE), TEX / "phoenix_flame.png")
+    save_png(flame_texture(BLUE), TEX / "phoenix_flame_blue.png")
 
     scene = abx.reset_scene("phoenix")
     abx.setup_render(scene, 480, 360, 24)
@@ -529,7 +529,7 @@ def build() -> None:
     for n, (variant, frame, view) in enumerate(shots):
         key = (variant, frame)
         if key not in built:
-            built[key] = to_blender(bird, f"phoenix_{variant}_{frame}", frame, TEX / ("bow_flame.png" if variant == "orange" else "bow_flame_blue.png"))
+            built[key] = to_blender(bird, f"phoenix_{variant}_{frame}", frame, TEX / ("phoenix_flame.png" if variant == "orange" else "phoenix_flame_blue.png"))
         for k, o in built.items():
             o.hide_render = k != key
         at, target = views[view]

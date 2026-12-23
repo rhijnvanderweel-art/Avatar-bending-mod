@@ -75,7 +75,7 @@ final class AirLooks {
 		Looks.entity(ModEntities.DUST_CLOUD, new Cloud());
 
 		FxPlayer.register("air.burst", (level, fx, q) -> {
-			Vec3 at = at(fx), dir = dir(fx), face = Struck.face(level, at, dir), n = face != null ? face : dir;
+			Vec3 at = at(fx), dir = dir(fx), face = Struck.face(at, dir), n = face != null ? face : dir;
 			Looks.play(new Gust.Burst(size(fx, 0.8f), (float) n.x, (float) n.y, (float) n.z, dust(level, fx)), fx.x(), fx.y(), fx.z());
 		});
 		FxPlayer.register("air.fade", (level, fx, q) -> Looks.play(new Gust.Fade(size(fx, 0.9f), fx.dx(), fx.dy(), fx.dz()), fx.x(), fx.y(), fx.z()));

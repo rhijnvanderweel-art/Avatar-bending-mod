@@ -1,5 +1,7 @@
 package com.avatarbending.client.look.fire;
 
+import org.joml.Vector3fc;
+
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.Layer;
 import com.avatarbending.client.look.Paint;
@@ -37,6 +39,24 @@ public final class Comet {
 		// its light
 		float strength = Rand.lerp(0.95f, 0.45f, p.light) + 0.06f * (float) Math.sin(t * 1.7f);
 		p.use(Layer.GLOW, 0, ink).grain(Paint.G8).life(strength).face(x, y, z, r * 3.4f, r * 3.4f, 0f);
+	}
+
+	/** Ticks a thrown ball takes to come from the fist to its own path and size. */
+	private static final float OUT = 4.5f;
+
+	/**
+	 * A ball thrown {@code t} ticks ago, which is at {@code (x, y, z)} and flies {@code (vx, vy, vz)} blocks a tick: it leaves
+	 * the fist, {@code off} from there when it was let go, small, swells, and bends over to the line it really flies.
+	 */
+	public static void thrown(Paint p, float x, float y, float z, Vector3fc off, float vx, float vy, float vz, float r, Ink ink, int seed, float t) {
+		float s = Rand.clamp01(t / OUT), left = 1f - s * s * (3f - 2f * s), turn = 6f * s * (1f - s) / OUT;
+		float dx = vx - off.x() * turn, dy = vy - off.y() * turn, dz = vz - off.z() * turn, l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+		if (l < 1e-4f) {
+			dz = 1f;
+			l = 1f;
+		}
+		draw(p, x + off.x() * left, y + off.y() * left, z + off.z() * left, dx / l, dy / l, dz / l, r * Rand.lerp(0.30f, 1f, Rand.out(t / OUT, 2f)), Rand.clamp01(t / 3f),
+				(float) Math.sqrt(vx * vx + vy * vy + vz * vz) * t, ink, seed, t);
 	}
 
 	private static void line(float x, float y, float z, float dx, float dy, float dz, float r, float len, float sway, int seed, float t) {

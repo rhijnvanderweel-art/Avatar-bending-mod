@@ -30,6 +30,8 @@ public abstract class LivingEntityRendererMixin {
 		FrozenPoses.apply(entity, state);
 		// a creature possessed by Puppet Master is drawn where its bloodbender is, with no delay (decision 115)
 		com.avatarbending.client.render.PossessedBodies.pin(entity, state, partialTick);
+		// whoever a Rising Pillar carries up is drawn on its top, not trailing behind inside the stone (decision 139)
+		com.avatarbending.client.look.game.Looks.place(entity, state, partialTick);
 		long frozenAt = FrozenPoses.frozenAt(entity);
 		if (state instanceof HumanoidRenderState humanoid) {
 			state.setData(PoseLayer.POSE, frozenAt >= 0 ? PoseLayer.sampleAt(entity, frozenAt, 0f) : PoseLayer.sample(entity, partialTick));

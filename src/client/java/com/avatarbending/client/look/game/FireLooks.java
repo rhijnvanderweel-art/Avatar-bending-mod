@@ -1,11 +1,17 @@
 package com.avatarbending.client.look.game;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 import org.joml.Vector3f;
 
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.bender.Passives;
 import com.avatarbending.client.fire.FireJetPose;
 import com.avatarbending.client.fx.Cinema;
 import com.avatarbending.client.fx.FxPlayer;
@@ -22,6 +28,7 @@ import com.avatarbending.client.look.fire.Jets;
 import com.avatarbending.client.look.fire.Puffs;
 import com.avatarbending.client.look.fire.Scorch;
 import com.avatarbending.client.look.fire.Shot;
+import com.avatarbending.client.look.fire.Skin;
 import com.avatarbending.client.look.fire.Torrent;
 import com.avatarbending.client.render.ClashRenderer;
 import com.avatarbending.client.render.FireModels;
@@ -69,6 +76,7 @@ final class FireLooks {
 			}
 		});
 		Looks.worn("fire.fire_jet", 3, 3, 128, new Flight());
+		Looks.worn(Passives.EMBER_SKIN, 1, 8, new Unburnt());
 
 		FxPlayer.register("fire.burst", FireLooks::burst);
 		FxPlayer.register("fire.explosion", FireLooks::explosion);
@@ -108,7 +116,7 @@ final class FireLooks {
 
 	/** Leaves a scorch mark if there is a block right behind the point; true if there is. */
 	private static boolean scorch(ClientLevel level, Payloads.Fx fx, float size) {
-		Vec3 n = Struck.face(level, new Vec3(fx.x(), fx.y(), fx.z()), new Vec3(fx.dx(), fx.dy(), fx.dz()));
+		Vec3 n = Struck.face(new Vec3(fx.x(), fx.y(), fx.z()), new Vec3(fx.dx(), fx.dy(), fx.dz()));
 		if (n == null) return false;
 		Looks.play(new Scorch(size * 1.05f, (float) n.x, (float) n.y, (float) n.z, FireModels.isBlue(fx.color())), fx.x(), fx.y(), fx.z());
 		return true;
@@ -133,6 +141,9 @@ final class FireLooks {
 
 	/** Fireball, and the ball of a Fire Slam. */
 	private static final class Ball implements Looks.EntityLook<FireProjectile> {
+		/** How far from the hand that threw it a ball was let go. */
+		private final Map<FireProjectile, Vector3f> thrown = new WeakHashMap<>();
+
 		private static float radius(FireProjectile e) {
 			return Math.max(0.25f, e.size() * 0.5f) * (e.kind() == FireProjectile.SLAM ? 1.3f : 1f);
 		}
@@ -140,9 +151,21 @@ final class FireLooks {
 		@Override
 		public void draw(Paint p, FireProjectile e, float x, float y, float z, float t, float partial) {
 			Vec3 v = e.getDeltaMovement();
+			Ink ink = Looks.fire(FireModels.isBlue(e.color()));
+			if (e.kind() != FireProjectile.SLAM) {
+				Vector3f off = thrown.get(e);
+				if (off == null) {
+					off = new Vector3f();
+					// one that only now comes into sight left its hand long ago
+					if (t < 2f && e.ownerEntity() instanceof LivingEntity owner) Hands.from(owner, x, y, z, partial, off);
+					thrown.put(e, off);
+				}
+				Comet.thrown(p, x, y, z, off, (float) v.x, (float) v.y, (float) v.z, radius(e), ink, e.getId() & 0x7FFF, t);
+				return;
+			}
 			float sp = (float) v.length(), k = sp < 1e-4f ? 0f : 1f / sp;
 			Comet.draw(p, x, y, z, (float) v.x * k, (float) v.y * k, sp < 1e-4f ? 1f : (float) v.z * k, radius(e) * Rand.out(0.5f + t * 0.25f, 2f), Rand.clamp01(t / 3f), sp * t,
-					Looks.fire(FireModels.isBlue(e.color())), e.getId() & 0x7FFF, t);
+					ink, e.getId() & 0x7FFF, t);
 		}
 
 		@Override
@@ -213,6 +236,34 @@ final class FireLooks {
 			Torrent.Kind kind = kind(w);
 			Vec3 eye = w.entity.getEyePosition();
 			Torrent.tick(s, eye.x, eye.y, eye.z, w.dir, c.f("range"), c.f("coneRadius"), kind, ink(w, kind), w.self, w.age);
+		}
+	}
+
+	/** Ember Skin: fire running off a firebender who stands in it. The flag is always there; the fire is what counts. */
+	private static final class Unburnt implements Looks.WornLook {
+		/** How much of it is running up them, this tick and the last. */
+		private static final class Heat {
+			float now, before;
+		}
+
+		private static float heat(Worn w) {
+			return w.memory instanceof Heat h ? Mth.lerp(w.partial, h.before, h.now) * w.grow : 0f;
+		}
+
+		@Override
+		public void draw(Paint p, Worn w) {
+			float heat = heat(w);
+			if (heat > 0.03f) Skin.draw(p, w.feet, w.height, heat, w.self, Looks.fire(w.blue), w.seed);
+		}
+
+		@Override
+		public void tick(Stage s, Worn w) {
+			Heat h = w.memory instanceof Heat had ? had : new Heat();
+			w.memory = h;
+			boolean burning = w.entity.isInLava() || w.entity.level().getBlockState(w.entity.blockPosition()).is(BlockTags.FIRE);
+			h.before = h.now;
+			h.now = Mth.clamp(h.now + (burning ? 0.2f : -0.08f), 0f, 1f);
+			if (h.now > 0f) Skin.tick(s, w.entity.getX(), w.entity.getY(), w.entity.getZ(), w.entity.getBbHeight(), h.now, Looks.fire(w.blue));
 		}
 	}
 

@@ -67,6 +67,35 @@ public final class Boulder {
 
 	private static final Matrix4f TILT = new Matrix4f();
 
+	/** How much smaller it is in its own bender's eyes while it hangs right before them. */
+	private static final float SMALLER = 0.28f;
+
+	/** How much of its size its own bender sees, {@code near} 0 to 1 how near it hangs ({@link #near}). */
+	public static float seen(float near) {
+		return 1f - SMALLER * near;
+	}
+
+	/** 1 for a block hanging right before the eye, 0 for one far enough off to look past. */
+	public static float near(float far) {
+		return 1f - Rand.smooth(2.4f, 4.4f, far);
+	}
+
+	/**
+	 * Right before its own bender it would hide all they aim at, so in their eyes it hangs lower and they look over it: by how
+	 * many blocks, for one whose middle is at {@code (x, y, z)} from the eye, {@code h} half a side, looked along the unit
+	 * {@code (lx, ly, lz)}. Its middle is {@code room} above the ground, and it never goes into that.
+	 */
+	public static float duck(float x, float y, float z, float h, float lx, float ly, float lz, float room) {
+		float a = x * lx + y * ly + z * lz, level = 1f - ly * ly;
+		if (a < 0.2f || level < 0.08f) return 0f;
+		// from the crosshair's line to its middle: how far up the view, and how far to a side
+		float qx = x - lx * a, qy = y - ly * a, qz = z - lz * a, l = (float) Math.sqrt(level), up = (-qx * lx * ly + qy * level - qz * lz * ly) / l;
+		float side = (float) Math.sqrt(Math.max(0f, qx * qx + qy * qy + qz * qz - up * up)), free = 1.15f * h + 0.09f * a;
+		// looking down at something under it needs none of this
+		float need = Math.max(0f, up + free) * (1f - Rand.smooth(h, 1.7f * h, side)) * (1f - Rand.smooth(0.6f * free, free, up));
+		return Math.min(need / l, Math.max(0f, room - h));
+	}
+
 	/** The small blocks round it, {@code loose} 0 to 1 how far they have been left behind. */
 	private static void moons(Paint p, float x, float y, float z, float h, Soil soil, float grow, float loose, float t, int seed) {
 		for (int i = 0; i < 7; i++) {

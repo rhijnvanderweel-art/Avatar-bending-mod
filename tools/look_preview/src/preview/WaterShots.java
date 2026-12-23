@@ -126,9 +126,12 @@ final class WaterShots {
 			};
 			case "water/wave" -> wave(4.5f, 2.2f, false).see(-5.5f, 3.0f, 3.5f, 0, 1.0f, 2.5f, 60);
 			case "water/wave_front" -> wave(4.5f, 2.2f, false).see(3.5f, 2.2f, 9.5f, 0, 1.0f, 2.5f, 60);
+			case "water/wave_back" -> wave(5.4f, 2.4f, false).see(-3.2f, 4.6f, -6.0f, 0.3f, 1.0f, 1.5f, 55);
 			case "water/wave_moon" -> wave(12f, 5.5f, true).see(-15f, 7.0f, 10f, 0, 2.5f, 2.5f, 60);
-			case "water/wave_self" -> ridden(4.5f, 2.2f, false);
-			case "water/wave_moon_self" -> ridden(12f, 5.5f, true);
+			case "water/wave_self" -> ridden(4.5f, 2.2f, false, 0f);
+			case "water/wave_moon_self" -> ridden(12f, 5.5f, true, 0f);
+			case "water/wave_behind" -> ridden(5.4f, 2.4f, false, 4f);
+			case "water/wave_moon_behind" -> ridden(12f, 5.5f, true, 4f);
 			case "water/wave_charge" -> charge(false, false).see(3.4f, 2.2f, 3.4f, 0, 1.0f, -0.6f, 58);
 			case "water/wave_charge_side" -> charge(false, false).see(-5.2f, 1.9f, 0.6f, 0, 1.0f, -0.6f, 58);
 			case "water/wave_charge_moon" -> charge(true, false).see(4.6f, 2.6f, 5.0f, 0, 1.3f, -0.8f, 60);
@@ -326,12 +329,12 @@ final class WaterShots {
 		};
 	}
 
-	/** The wave through its rider's own eyes. */
-	private static Shot ridden(float width, float height, boolean moon) {
+	/** The wave through its rider's own eyes, or from {@code behind} blocks behind them. */
+	private static Shot ridden(float width, float height, boolean moon, float behind) {
 		return new Shot() {
 			{
 				Dummy d = dummy(0, height * 0.85f, 0, 0, 1).play("water/crashing_wave_release", 0, 9).play("water/crashing_wave_ride", 9);
-				d.hidden = own = true;
+				d.hidden = own = behind == 0f;
 				when(2, 41, 3);
 			}
 
@@ -354,10 +357,13 @@ final class WaterShots {
 			void draw(Paint p, float t) {
 				float z = z(t), fall = Rand.smooth(30, 42, t), grow = Rand.smooth(0, 5, t);
 				dummies.get(0).pos.z = z;
-				cam.set(0, height * 0.85f + 1.62f, z);
+				cam.set(0, height * 0.85f + 1.62f, z - behind);
 				aim.set(0, height * 0.85f + 1.62f, z + 10);
 				Vector3f o = Main.ORIGIN.set(cam);
-				Wave.ride(p, -o.x, -o.y, z + fall * height * 0.8f - o.z, 0, 1, width, height, Math.min(1.25f, grow + fall * 0.5f), grow * (1 - 0.92f * fall), 1f - fall * 0.9f, ink, 5);
+				if (behind > 0f) {
+					if (moon) Wave.draw(p, -o.x, -o.y, z - height * 0.95f - o.z, 0, 1, width * 0.86f, height * 0.72f * (1 - fall) * grow, 1f, 1f - fall, ink, 9);
+					Wave.draw(p, -o.x, -o.y, z + fall * height * 0.8f - o.z, 0, 1, width, height * (1 - 0.92f * fall) * grow, Math.min(1.25f, grow + fall * 0.5f), 1f - fall * 0.9f, ink, 5);
+				} else Wave.ride(p, -o.x, -o.y, z + fall * height * 0.8f - o.z, 0, 1, width, height, Math.min(1.25f, grow + fall * 0.5f), grow * (1 - 0.92f * fall), 1f - fall * 0.9f, ink, 5);
 			}
 		};
 	}

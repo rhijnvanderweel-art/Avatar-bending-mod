@@ -14,6 +14,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -244,6 +245,10 @@ public final class Looks {
 		return e == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
 	}
 
+	static boolean eyes(Entity e) {
+		return first(Minecraft.getInstance(), e);
+	}
+
 	// ------------------------------------------------------------------ every frame
 
 	/** Draws everything; {@code pose} is the camera's. Called once a frame, after the bodies. */
@@ -289,6 +294,11 @@ public final class Looks {
 	/** The clock of every look, in ticks; the shaders count the same way. */
 	private static float time(ClientLevel level, float partial) {
 		return level.getGameTime() % 24000L + partial;
+	}
+
+	/** Moves a body's picture to where the looks have it (the rider of a Rising Pillar); asked for every body, every frame. */
+	public static void place(LivingEntity e, LivingEntityRenderState state, float partial) {
+		EarthLooks.carry(e, state, partial);
 	}
 
 	// ------------------------------------------------------------------ what is held

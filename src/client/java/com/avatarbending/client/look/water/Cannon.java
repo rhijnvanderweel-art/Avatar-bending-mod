@@ -66,20 +66,31 @@ public final class Cannon {
 	}
 
 	/**
-	 * The jet from between the palms to {@code end}. {@code radius} is its real one: at the palms it is narrow, so the
-	 * bender can see past it.
+	 * The jet from between the palms to {@code end}, pressed out of the ball they still hold. {@code radius} is its real one:
+	 * at the palms it is narrow, so the bender can see past it.
 	 */
 	public static void jet(Paint p, Vector3f right, Vector3f left, Vector3f dir, Vector3f end, float radius, float grow, boolean moon, boolean self, Ink ink, int seed) {
-		// in its bender's own eyes it comes up from below, so it never stands in the way
-		middle(right, left, dir, self ? -0.42f : 0.18f);
-		if (self) M.y -= 0.30f;
+		float k0 = (moon ? 1.35f : 1f) * (self ? 0.72f : 1f), ball = (self ? 0.235f : 0.29f) * k0 * (0.6f + 0.4f * grow) * (1f + 0.05f * (float) Math.sin(p.time * 1.9f));
+		middle(right, left, dir, 0.16f + 0.18f * k0);
 		float mx = M.x, my = M.y, mz = M.z, dx = end.x - mx, dy = end.y - my, dz = end.z - mz, len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
 		if (len < 0.3f || grow <= 0.02f) return;
-		float t = p.time, narrow = self ? 0.26f : 0.45f, open = self ? 7f : 1.8f;
+		float t = p.time, narrow = self ? 0.22f : 0.42f, open = self ? 7f : 2.2f;
 		dx /= len;
 		dy /= len;
 		dz /= len;
 		F.set(mx, my, mz, dx, dy, dz);
+		// the ball it is pressed out of, and two ribbons racing round the mouth of the jet, one each way
+		Flow.ball(p, mx, my, mz, ball, 0.35f, 1f, 1f, 0, ink, seed + 30);
+		for (int i = 0; i < 2; i++) {
+			float way = i == 0 ? 1f : -1f, from = way * t * (0.85f - 0.2f * i) + i * 3f, q = ball * (1.42f + 0.30f * i), ahead = ball * (0.25f + 0.75f * i), w = 0.036f * k0;
+			LINE.clear();
+			for (int j = 0; j <= 18; j++) {
+				F.round(ahead, q, from + way * j / 18f * 4.5f, A);
+				LINE.add(A);
+			}
+			LINE.done();
+			Flow.strand(p, LINE, w, f -> w * (float) Math.sqrt(f) * (f > 0.92f ? Flow.round((1f - f) / 0.08f) : 1f) + 0.004f, 0.4f, 1f, 1f, ink, seed + 31 + i);
+		}
 		float r = radius * (0.75f + 0.25f * grow);
 		// how wide the whole jet is at a distance from the palms
 		int n = Math.min(44, 10 + (int) (len * 2f));

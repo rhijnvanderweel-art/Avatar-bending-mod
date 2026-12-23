@@ -160,7 +160,7 @@ final class WaterLooks {
 
 	/** Water landing: a crown standing off what it struck, or thrown back the way it came when that was no block. */
 	private static void splash(ClientLevel level, Vec3 at, Vec3 back, float size, Ink ink, boolean glint) {
-		Vec3 out = back.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : back, face = Struck.face(level, at, out);
+		Vec3 out = back.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : back, face = Struck.face(at, out);
 		double y = at.y;
 		if (face != null && face.y > 0) {
 			double floor = Looks.ground().floor(at.x, at.y + 0.3, at.z);
@@ -216,7 +216,7 @@ final class WaterLooks {
 
 	private static void shatter(ClientLevel level, Payloads.Fx fx, float q) {
 		boolean fell = fx.color() == IceSpike.FALL, big = fx.scale() >= 1.5f;
-		Vec3 at = at(fx), back = fell ? new Vec3(0, 1, 0) : dir(fx).scale(-1), face = Struck.face(level, at, back), n = face != null ? face : back;
+		Vec3 at = at(fx), back = fell ? new Vec3(0, 1, 0) : dir(fx).scale(-1), face = Struck.face(at, back), n = face != null ? face : back;
 		double y = at.y;
 		if (fell) {
 			double floor = Looks.ground().floor(at.x, at.y + 0.5, at.z);

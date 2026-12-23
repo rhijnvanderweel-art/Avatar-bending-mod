@@ -22,12 +22,12 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Cracks torn into the ground (decisions 121, 122: Stomp Burst): jagged dark lines running out from a point in every
- * direction, forking, narrowing towards their ends. They lie on the top of the ground block by block and, where the
+ * Cracks torn into the ground: jagged dark lines running out from a point in every direction, forking, narrowing towards
+ * their ends. They lie on the top of the ground block by block and, where the
  * ground steps up or down, run down or up the step's face, so they follow uneven ground; a step too high, a drop or
  * water ends a crack. They race out in a few ticks, stay, then fade. Each crack is worked out once from the burst's
- * seed and the blocks under it, so every client draws the same cracks. Stomp Burst's dust sprays out of them
- * ({@link #points}).
+ * seed and the blocks under it, so every client draws the same cracks. Written for Stomp Burst (decisions 121, 122), whose
+ * cracks the looks draw since decision 139; the giants and the spirits still leave these.
  */
 public final class GroundCracks {
 	/** One crack line: its points, the direction its width spreads in along each segment, and its width at the start. */
@@ -154,16 +154,6 @@ public final class GroundCracks {
 			return by + top;
 		}
 		return Double.NaN;
-	}
-
-	/** Points along the cracks round {@code centre} still standing (for the dust that sprays out of them). */
-	public static List<Vec3> points(Vec3 centre, double within) {
-		List<Vec3> out = new ArrayList<>();
-		for (Cracks c : ALL) {
-			if (c.centre.distanceToSqr(centre) > within * within) continue;
-			for (Line l : c.lines) out.addAll(l.pts);
-		}
-		return out;
 	}
 
 	static void render(PoseStack pose, SubmitNodeCollector collector, double now, Vec3 cam, ClientLevel level) {

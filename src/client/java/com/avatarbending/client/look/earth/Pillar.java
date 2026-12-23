@@ -40,6 +40,17 @@ public final class Pillar extends Act {
 		return Math.abs(x - bx) < 1.1 && Math.abs(z - bz) < 1.1 && Math.abs(y - by) < 1.5;
 	}
 
+	/** True for a body {@code wide} blocks across that the stone is carrying up: it stands on it, or trails behind inside it. */
+	public boolean carries(double px, double py, double pz, double wide) {
+		double r = 0.99 + wide * 0.5;
+		return top > 0 && still < 12 && Math.abs(px - x) < r && Math.abs(pz - z) < r && py > y - 1.5 && py < y + top + 0.5;
+	}
+
+	/** How high its top is drawn, {@code part} of a tick on. */
+	public double top(float part) {
+		return y + Rand.lerp(before, top, part) + 0.02;
+	}
+
 	@Override
 	public void tick(Stage s) {
 		before = top;

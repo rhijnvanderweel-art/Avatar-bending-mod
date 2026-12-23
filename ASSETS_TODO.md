@@ -421,7 +421,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
-| `src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png` | 64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122) |
 | `src/main/resources/assets/avatarbending/textures/entity/air/wind.png` | 64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam) |
 | `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_glow.png` | 32x32 soft white bloom (premultiplied gaussian): the Avatar State's faint aura round the body |
 | `src/main/resources/assets/avatarbending/textures/entity/avatar/eye_neon_core.png` | 24x16 neon glow round one 2 x 1 pixel Avatar State eye (0.5 skin pixels out; premultiplied white) |
@@ -431,36 +430,22 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/blood/blood.png` | 64x64 seamless dark-red thread texture (bloodbending strings) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/dust.png` | 64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust) |
 | `src/main/resources/assets/avatarbending/textures/entity/earth/rock.png` | 64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave |
-| `src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png` | 64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/fire.png` | 64x64 seamless flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/fire_blue.png` | 64x64 seamless blue flame texture for the 3D fire effects (fireballs, slashes, streams, daggers, guard), scrolled upwards |
 | `src/main/resources/assets/avatarbending/textures/entity/fire/lightning.png` | 64x64 seamless lightning filament texture (white, tinted in code) for bolts and charge arcs |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/moon_halo.png` | 64x64 soft round glow without rings, tinted in code (emissive, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/moon_veins.png` | 128x128 red glowing cracks over the summoned moon (emissive, premultiplied) |
 | `src/main/resources/assets/avatarbending/textures/entity/sky/summoned_moon.png` | 128x128 full moon disc with seas, craters and rays (Moon Call) |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/crescent.png` | 256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/drop.png` | 64x32 flying drop of water stretched along its flight, head to the right (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/dust.png` | 512x256: 8 grainy dust puffs (white, tinted in code); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band.png` | 128x128 curtain of flame tiling left to right, orange fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band_blue.png` | 128x128 curtain of flame tiling left to right, blue fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/flame.png` | 512x256 flipbook: 8 frames of a licking flame, orange fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/flame_blue.png` | 512x256 flipbook: 8 frames of a licking flame, blue fire; smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/flare.png` | 128x128 star flare of a flash (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/foam.png` | 512x256: 8 clumps of foam (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/glow.png` | 128x128 soft round light (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/rim.png` | 256x256 edge of a ball of air, the silhouette of a sphere (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/ring.png` | 256x256 shock ring (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/rock.png` | 256x128: 8 chips of rock (grey, tinted in code); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/scorch.png` | 128x128 scorch mark (drawn darkening the ground); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/shard.png` | 256x128: 8 shards of ice (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/smoke.png` | 512x256: 8 smoke puffs (white, tinted in code); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/spark.png` | 64x32 spark with a tail, stretched along its flight (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/splash.png` | 512x256: 8 splashes thrown up (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/streak.png` | 256x32 wind streak, head to the right (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/swirl.png` | 256x256 whirl of air (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/vfx/wind_band.png` | 256x64 band of wind streaks tiling left to right (white); smooth effect texture, decision 128 |
 | `src/main/resources/assets/avatarbending/textures/entity/vfx/wisp.png` | 512x256: 8 curls of wind (white); smooth effect texture, decision 128 |
-| `src/main/resources/assets/avatarbending/textures/entity/water/ice.png` | 64x64 seamless ice texture (ice spikes, Icefall, frozen creatures) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png` | 128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/water.png` | 64x64 seamless flowing water texture for the 3D water effects (spout, whip, shield, wave, blob) |
 | `src/main/resources/assets/avatarbending/textures/misc/sun_beam.png` | 16x64 shaft of noon sunlight below the sun lens (translucent, tiles vertically) |
@@ -484,7 +469,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 
 | File | What it is |
 |---|---|
-| `src/main/resources/assets/avatarbending/textures/entity/earth/boulder.png` | 64x64 rough rock plates with cracks, flecks and moss (boulders, gauntlets, chips) (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/entity/koh/faceless.png` | 16x16 a stolen face: smooth skin with nothing on it (Koh, decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/koizilla/water_form.png` | 256x256 surface of the Koizilla's water form (decision 128) |
 | `src/main/resources/assets/avatarbending/textures/entity/koizilla/whirlpool.png` | 512x512 turning sea of the Koizilla's whirlpool, painted in polar form (decision 128) |
@@ -492,7 +476,6 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/entity/spirit/la.png` | 32x32 La koi texture (box model in SpiritFishRenderer) |
 | `src/main/resources/assets/avatarbending/textures/entity/spirit/tui.png` | 32x32 Tui koi texture (box model in SpiritFishRenderer) |
 | `src/main/resources/assets/avatarbending/textures/entity/trials/orb_core.png` | 32x32 the trials' shining orb's body: a solid white ball with a pearly rim and a soft edge (decision 135) |
-| `src/main/resources/assets/avatarbending/textures/entity/water/crystal.png` | 64x64 ice crystal with facet lines and bright edges (Frost Barrage, Deep Freeze) (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/flow.png` | 64x64 flowing see-through water, streaks along v (the water revamp's tubes and sheets) (decision 130) |
 | `src/main/resources/assets/avatarbending/textures/entity/water/foam.png` | 64x64 white foam lace with holes (crests, rims, jet heads) (decision 130) |
 
@@ -823,9 +806,10 @@ Regenerate placeholders: `python3 tools/gen_textures.py`, `python3 tools/gen_sou
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/exp_fill.png` | 30x5 bending exp bar fill (tinted gold) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/inset.png` | 16x16 nine-slice recessed area (info panel, lists) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/lock.png` | 7x8 lock glyph (locked node, fixed base slot) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png` | 22x22 skill tree node (unlocked) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png` | 22x22 skill tree node (locked) |
-| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png` | 26x26 ring around a selected / available node (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png` | 22x22 round slot for a symbol (empty hotbar slot, the Avatar's element choices) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_halo.png` | 30x30 ring round a chosen, picked or available symbol (tinted) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png` | 22x22 round slot for a symbol (locked) |
+| `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png` | 26x26 frame round a key that waits for a press (tinted) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png` | 32x32 nine-slice window frame (skill tree) |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle.png` | 8x20 slider handle |
 | `src/main/resources/assets/avatarbending/textures/gui/sprites/screen/slider_handle_hover.png` | 8x20 slider handle (hover) |

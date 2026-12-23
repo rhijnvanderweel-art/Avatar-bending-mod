@@ -12,11 +12,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
-import com.avatarbending.AvatarBending;
 import com.avatarbending.ability.fire.FireBow;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.look.Ink;
@@ -35,8 +33,6 @@ import com.avatarbending.config.ConfigTree;
  */
 public final class FireBowVisuals {
 	public static final String ID = "fire.fire_bow";
-	static final Identifier FLAME = AvatarBending.id("textures/entity/fire/bow_flame.png");
-	static final Identifier FLAME_BLUE = AvatarBending.id("textures/entity/fire/bow_flame_blue.png");
 	/** Where the string meets the tips in bow space, behind the grip, and how long an arrow is. */
 	static final float TIP_Z = Bow.TIP_Z, ARROW_LENGTH = Bow.ARROW;
 	/** Ticks the draw animation takes to bring the string fully back (fire/fire_bow_draw). */

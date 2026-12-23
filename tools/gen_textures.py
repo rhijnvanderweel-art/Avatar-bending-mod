@@ -1072,55 +1072,6 @@ def gen_effect_textures() -> None:
     save(dust, dpath)
     register(dpath, "Effects", "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)")
 
-    # Stomp Burst's dust (decision 122): four billowing white puffs (2x2, 32 px each) for camera-facing sprites,
-    # nearly opaque inside, soft at the rim, lit from the upper left with grey in the folds
-    srnd = random.Random(122)
-    puffs = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    for cell in range(4):
-        ox, oy = (cell % 2) * 32, (cell // 2) * 32
-        lobes = [(16.0, 16.0, 9.5)]
-        for _ in range(7):
-            ang = srnd.uniform(0, math.tau)
-            d = srnd.uniform(4.5, 7.5)
-            lobes.append((16 + math.cos(ang) * d, 16 + math.sin(ang) * d, srnd.uniform(4.5, 6.8)))
-        for y in range(32):
-            for x in range(32):
-                px, py = x + 0.5, y + 0.5
-                # how far inside the nearest lobe (positive inside), and the shading of the lobe it is in
-                inside, shade = -9.0, 0.0
-                for cx, cy, r in lobes:
-                    dd = r - math.hypot(px - cx, py - cy)
-                    if dd > inside:
-                        inside = dd
-                        nx, ny = (px - cx) / r, (py - cy) / r
-                        shade = max(0.0, min(1.0, 0.62 - 0.38 * nx - 0.45 * ny))
-                if inside <= -1.5:
-                    continue
-                edge = max(0.0, min(1.0, (inside + 1.5) / 4.0))
-                a = int(250 * edge ** 0.8)
-                g = int(208 + 46 * shade)
-                puffs.putpixel((ox + x, oy + y), (g, g, max(0, g - 4), a))
-    spath = TEX / "entity/air/stomp_dust.png"
-    save(puffs, spath)
-    register(spath, "Effects", "64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122)")
-
-    # stone armour in the vanilla 64x32 armour layout: plated rock all over, an eye slit in the helmet front
-    arm = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
-    for y in range(32):
-        for x in range(64):
-            base = rock.getpixel((x, y))
-            plate = (x // 4 + y // 4) % 2 == 0
-            k = 1.0 if plate else 0.86
-            edge = (x % 4 == 0 or y % 4 == 0)
-            if edge:
-                k *= 0.7
-            arm.putpixel((x, y), (int(base[0] * k), int(base[1] * k), int(base[2] * k), 255))
-    for x in range(9, 15):  # helmet front face is (8..16, 8..16); the eyes sit on row 12
-        arm.putpixel((x, 12), (0, 0, 0, 0))
-    apath = TEX / "entity/earth/stone_armor.png"
-    save(arm, apath)
-    register(apath, "Effects", "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit")
-
     # water: deep blue body with lighter ripple bands and bright glints, see-through (scrolled along by the renderer)
     water = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     w1, w2, w3 = (rnd.uniform(0, math.tau) for _ in range(3))
@@ -1180,28 +1131,9 @@ def gen_effect_textures() -> None:
     save(tsu, tpath)
     register(tpath, "Effects", "128x128 seamless near-white water detail for Ocean's Wrath's tsunami (the model's colours tint it, decision 122)")
 
-    # ice: pale cyan, mostly see-through, with white frost cracks and bright facets
-    ice = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    i1, i2 = rnd.uniform(0, math.tau), rnd.uniform(0, math.tau)
-    for y in range(64):
-        for x in range(64):
-            u, v = x / 64 * math.tau, y / 64 * math.tau
-            n = 0.5 + 0.25 * math.sin(2 * u + 3 * v + i1) + 0.15 * math.sin(5 * u - 2 * v + i2)
-            n += rnd.uniform(-0.04, 0.04)
-            ice.putpixel((x, y), (int(170 + 50 * n), int(214 + 30 * n), 255, int(120 + 60 * n)))
-    for _ in range(16):  # frost cracks
-        x, y = rnd.uniform(0, 64), rnd.uniform(0, 64)
-        ang = rnd.uniform(0, math.tau)
-        for _ in range(rnd.randint(5, 14)):
-            ang += rnd.uniform(-0.5, 0.5)
-            x, y = (x + math.cos(ang)) % 64, (y + math.sin(ang)) % 64
-            ice.putpixel((int(x), int(y)), (248, 252, 255, 230))
-    for _ in range(24):
-        x, y = rnd.randrange(64), rnd.randrange(64)
-        ice.putpixel((x, y), (255, 255, 255, 250))
-    ipath = TEX / "entity/water/ice.png"
-    save(ice, ipath)
-    register(ipath, "Effects", "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)")
+    # the old ice was drawn here (gone since decision 139): as many random numbers go by as it used, so the blood below
+    # keeps the very threads it has
+    rnd.getrandbits(32 * 8680)
 
     # blood: thin dark-red threads on transparency (the strings of Puppet Master), scrolled along the threads
     blood = Image.new("RGBA", (64, 64), (0, 0, 0, 0))

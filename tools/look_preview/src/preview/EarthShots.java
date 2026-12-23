@@ -27,7 +27,9 @@ final class EarthShots {
 	private static Shot boulder(boolean self) {
 		return new Shot() {
 			static final int RELEASE = 8, UP = 8, THROW = 30;
-			static final float H = 0.8f;
+			/** Half its size, and how far before its bender it comes up. */
+			static final float H = 0.8f, Z = 1.4f;
+			private float near = -1f, nearBefore, low, lowBefore;
 
 			{
 				Dummy d = dummy(0, 0, 0, 0, 2).play("earth/boulder_raise", 0).play("earth/boulder_hold", 14).play("earth/boulder_throw", THROW);
@@ -38,18 +40,37 @@ final class EarthShots {
 
 			@Override
 			void tick(int t) {
-				if (t == RELEASE) stage.play(new Upheaval(2.4f, 1f, Fake.MEADOW, 40)).at(0, 0, 3);
-				if (t > RELEASE + UP && t < THROW) Boulder.tick(stage, 0, 1.6, 3, 0, 0, 0, H, Fake.MEADOW, false);
-				if (t > THROW) Boulder.tick(stage, 0, 1.6, 3 + (t - THROW) * 1.5, 0, 0, 1.5, H, Fake.MEADOW, true);
+				if (t == RELEASE) stage.play(new Upheaval(2.4f, 1f, Fake.MEADOW, 40)).at(0, 0, Z);
+				if (t >= RELEASE && self) duck(y(t), t < THROW, t < RELEASE + UP ? 0.9f : 0.42f);
+				if (t > RELEASE + UP && t < THROW) Boulder.tick(stage, 0, 1.6 - low, Z, 0, 0, 0, H * Boulder.seen(near), Fake.MEADOW, false);
+				if (t > THROW) Boulder.tick(stage, 0, 1.6 - low, Z + (t - THROW) * 1.5, 0, 0, 1.5, H * Boulder.seen(near), Fake.MEADOW, true);
+			}
+
+			private float y(float t) {
+				float grow = Rand.clamp01((t - RELEASE) / UP);
+				return Rand.lerp(-H, 1.6f, 1f - (1f - grow) * (1f - grow)) + (grow < 1f ? 0f : 0.08f * (float) Math.sin(t * 0.15f));
+			}
+
+			/** As {@code EarthLooks} does it in the game. */
+			private void duck(float y, boolean waits, float ease) {
+				float n = waits ? Boulder.near((float) Math.hypot(Z, y - 1.62f)) : 0f, l = waits ? n * Boulder.duck(0, y - 1.62f, Z, H * Boulder.seen(n), 0, 0, 1, y) : 0f;
+				if (near < 0f) {
+					near = n;
+					low = l;
+				}
+				nearBefore = near;
+				lowBefore = low;
+				near += (n - near) * ease;
+				low += (l - low) * ease;
 			}
 
 			@Override
 			void draw(Paint p, float t) {
 				if (t < RELEASE) return;
 				Vector3f o = Main.ORIGIN;
-				float grow = Rand.clamp01((t - RELEASE) / UP), y = Rand.lerp(-H, 1.6f, Rand.back(grow)) + (grow < 1f ? 0f : 0.08f * (float) Math.sin(t * 0.15f));
-				if (t < THROW) Boulder.held(p, -o.x, y - o.y, 3f - o.z, H, Fake.MEADOW, grow, t, 9);
-				else Boulder.thrown(p, -o.x, y - o.y, 3f + (t - THROW) * 1.5f - o.z, 0, 0, 1.5f, H, Fake.MEADOW, (t - THROW) * 1.5f, 9);
+				float grow = Rand.clamp01((t - RELEASE) / UP), part = t - (float) Math.floor(t), y = y(t) - Rand.lerp(lowBefore, low, part), h = H * Boulder.seen(Rand.lerp(nearBefore, Math.max(0f, near), part));
+				if (t < THROW) Boulder.held(p, -o.x, y - o.y, Z - o.z, h, Fake.MEADOW, grow, t, 9);
+				else Boulder.thrown(p, -o.x, y - o.y, Z + (t - THROW) * 1.5f - o.z, 0, 0, 1.5f, h, Fake.MEADOW, (t - THROW) * 1.5f, 9);
 			}
 		};
 	}

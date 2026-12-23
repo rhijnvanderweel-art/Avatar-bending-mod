@@ -865,11 +865,6 @@
   "description": "16x16 wisp cap, glowing mushrooms (cross plant) (spirit wilds, decision 128)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/air/stomp_dust.png",
-  "category": "Effects",
-  "description": "64x64: four billowing white dust puffs, 32 px each (Stomp Burst's dust sprites, decision 122)"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/entity/air/wind.png",
   "category": "Effects",
   "description": "64x64 seamless wind streak texture for the 3D air effects (ball, sphere, blades, twister, beam)"
@@ -905,11 +900,6 @@
   "description": "64x64 seamless dark-red thread texture (bloodbending strings)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/boulder.png",
-  "category": "Entities",
-  "description": "64x64 rough rock plates with cracks, flecks and moss (boulders, gauntlets, chips) (decision 130)"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/entity/earth/dust.png",
   "category": "Effects",
   "description": "64x64 seamless dust cloud texture (Dust Veil cloud, Sky Crash and wave dust)"
@@ -918,11 +908,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/earth/rock.png",
   "category": "Effects",
   "description": "64x64 seamless rock texture for boulders, stone gauntlets, rock chunks and the earth wave"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/earth/stone_armor.png",
-  "category": "Effects",
-  "description": "64x32 stone armour (Stone Armor), vanilla armour UV layout, transparent eye slit"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/equipment/humanoid/waterskin.png",
@@ -1170,21 +1155,6 @@
   "description": "32x32 the trials' shining orb's body: a solid white ball with a pearly rim and a soft edge (decision 135)"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/crescent.png",
-  "category": "Effects",
-  "description": "256x128 blade of compressed air flying up the texture (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/drop.png",
-  "category": "Effects",
-  "description": "64x32 flying drop of water stretched along its flight, head to the right (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/dust.png",
-  "category": "Effects",
-  "description": "512x256: 8 grainy dust puffs (white, tinted in code); smooth effect texture, decision 128"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/fire_band.png",
   "category": "Effects",
   "description": "128x128 curtain of flame tiling left to right, orange fire; smooth effect texture, decision 128"
@@ -1210,39 +1180,14 @@
   "description": "128x128 star flare of a flash (white); smooth effect texture, decision 128"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/foam.png",
-  "category": "Effects",
-  "description": "512x256: 8 clumps of foam (white); smooth effect texture, decision 128"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/glow.png",
   "category": "Effects",
   "description": "128x128 soft round light (white); smooth effect texture, decision 128"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/rim.png",
-  "category": "Effects",
-  "description": "256x256 edge of a ball of air, the silhouette of a sphere (white); smooth effect texture, decision 128"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/ring.png",
   "category": "Effects",
   "description": "256x256 shock ring (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/rock.png",
-  "category": "Effects",
-  "description": "256x128: 8 chips of rock (grey, tinted in code); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/scorch.png",
-  "category": "Effects",
-  "description": "128x128 scorch mark (drawn darkening the ground); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/shard.png",
-  "category": "Effects",
-  "description": "256x128: 8 shards of ice (white); smooth effect texture, decision 128"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/smoke.png",
@@ -1255,34 +1200,9 @@
   "description": "64x32 spark with a tail, stretched along its flight (white); smooth effect texture, decision 128"
  },
  {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/splash.png",
-  "category": "Effects",
-  "description": "512x256: 8 splashes thrown up (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/streak.png",
-  "category": "Effects",
-  "description": "256x32 wind streak, head to the right (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/swirl.png",
-  "category": "Effects",
-  "description": "256x256 whirl of air (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/wind_band.png",
-  "category": "Effects",
-  "description": "256x64 band of wind streaks tiling left to right (white); smooth effect texture, decision 128"
- },
- {
   "path": "src/main/resources/assets/avatarbending/textures/entity/vfx/wisp.png",
   "category": "Effects",
   "description": "512x256: 8 curls of wind (white); smooth effect texture, decision 128"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/water/crystal.png",
-  "category": "Entities",
-  "description": "64x64 ice crystal with facet lines and bright edges (Frost Barrage, Deep Freeze) (decision 130)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/flow.png",
@@ -1293,11 +1213,6 @@
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/foam.png",
   "category": "Entities",
   "description": "64x64 white foam lace with holes (crests, rims, jet heads) (decision 130)"
- },
- {
-  "path": "src/main/resources/assets/avatarbending/textures/entity/water/ice.png",
-  "category": "Effects",
-  "description": "64x64 seamless ice texture (ice spikes, Icefall, frozen creatures)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/entity/water/tsunami.png",

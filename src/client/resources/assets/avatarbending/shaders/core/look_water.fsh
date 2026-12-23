@@ -120,7 +120,8 @@ void main() {
         // the crest breaks white: tongues of foam hang down its back and drip off the lip
         float tongue = noise2(vec2(x * 2.9 + sd * 2.0, t * 0.04)) * 0.60 + noise2(vec2(x * 7.7 + sd, 3.0 + t * 0.03)) * 0.40;
         float l = lightOn(s.normal), ends = abs(s.p.x);
-        float back = 0.432 - tongue * tongue * 0.36, under = 0.500 + tongue * tongue * 0.10;
+        // (down its back it ends in round heaps, not in fingers: whoever rides it has that under their feet)
+        float heaps = noise2(vec2(x * 1.7 + sd * 3.0, t * 0.03)), back = 0.418 - heaps * heaps * 0.17 - tongue * tongue * 0.05, under = 0.500 + tongue * tongue * 0.10;
         if (y > back && y < under) {
             // heaps of foam, each white on top and blue in its folds
             float heap = l * 0.45 + 0.40 - w.x * 0.95 + run * 0.4;
@@ -136,12 +137,23 @@ void main() {
             return;
         }
         if (y <= back) {
-            // its back: a cyan band under the foam, long streaks, then the blue of deep water
-            float near = back - y;
-            if (near < 0.018) put(4, 0.95);
-            else if (run > 0.25) put(5, 0.96);
-            else if (near < 0.045 || run > 0.13) put(3, 0.94);
-            else put(run < -0.17 || y < 0.05 ? 1 : 2, 0.92);
+            // its back: a cyan band under the foam, lace torn off the crest, a few long strokes with pointed ends sinking
+            // away behind it, and the blue of deep water
+            float near = back - y, up = y / 0.432, lane = x * 1.15 + 0.42 * sin(v * 0.62 + sd) + bend * 0.45;
+            float lace = borders(vec2(x * 1.55 + bend * 0.4 + sd, v * 0.85 + t * 0.045 * speed));
+            if (near < 0.018) { put(4, 0.95); return; }
+            if (lace < 0.085 * (1.0 - smoothstep(0.02, 0.21, near))) { put(lace < 0.045 ? 5 : 4, 0.95); return; }
+            int tone = near < 0.040 + 0.03 * run ? 3 : up < 0.16 + 0.25 * run || run < -0.20 ? 1 : 2;
+            for (int k = 0; k < 2; k++) {
+                float at = lane * (k == 0 ? 1.0 : 1.9) + float(k) * 7.3, id = floor(at), h1 = hash1(id * 5.31 + sd + float(k)), h2 = hash1(id * 9.17 + sd * 1.7);
+                // each starts under the crest and is left behind; then another one comes
+                float go = fract(h2 + t * 0.0065 * speed * (0.8 + 0.4 * h1)), long_ = 0.26 + 0.24 * h1, mid = 1.12 - 1.35 * go, d = (up - mid) / long_;
+                if (abs(d) > 1.0) continue;
+                float wide = (k == 0 ? 0.27 : 0.17) * (1.0 - d * d) * (0.6 + 0.6 * h1), off = fract(at) - 0.5 - 0.16 * d;
+                if (abs(off) < wide) tone = k == 1 || abs(off) < wide * 0.42 && h1 > 0.35 ? (h1 > 0.35 ? 5 : 3) : 3;
+                else if (off > 0.0 && off < wide + 0.10 && tone == 2) tone = 1;
+            }
+            put(tone, tone == 5 ? 0.96 : 0.93);
             return;
         }
         // the hollow: lit through under the lip, blue where it is deepest, white lines drawn up into the crest

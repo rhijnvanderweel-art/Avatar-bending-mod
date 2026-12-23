@@ -35,6 +35,8 @@ import com.avatarbending.entity.PhoenixEntity;
  */
 public class PhoenixRenderer extends EntityRenderer<PhoenixEntity, PhoenixRenderer.State> {
 	private static final Identifier MODEL = AvatarBending.id("models/mesh/phoenix.abm");
+	private static final Identifier FLAME = AvatarBending.id("textures/entity/fire/phoenix_flame.png");
+	private static final Identifier FLAME_BLUE = AvatarBending.id("textures/entity/fire/phoenix_flame_blue.png");
 	/** The frames of the wing beat and of the stoop in the mesh (tools/blender/build_phoenix.py: FLAP, DIVE). */
 	public static final int BEAT_FRAMES = 24, STOOP_FRAMES = 12;
 
@@ -124,7 +126,7 @@ public class PhoenixRenderer extends EntityRenderer<PhoenixEntity, PhoenixRender
 		WindModels.rotate(pose, Axis.ZP.rotationDegrees(state.roll));
 		float s = Math.max(0.05f, state.scale * (0.15f + 0.85f * state.grow));
 		pose.scale(s, s, s);
-		Identifier tex = state.blue ? FireBowVisuals.FLAME_BLUE : FireBowVisuals.FLAME;
+		Identifier tex = state.blue ? FLAME_BLUE : FLAME;
 		float beat = state.beat, stoop = state.stoop;
 		// the stoop's tremble runs at its own, quicker pace
 		float tremble = t * 0.9f;

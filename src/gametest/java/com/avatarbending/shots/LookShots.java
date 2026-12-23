@@ -37,8 +37,10 @@ import com.avatarbending.ability.AbilityRunner;
 import com.avatarbending.ability.ActiveAbility;
 import com.avatarbending.ability.EndReason;
 import com.avatarbending.ability.InputAction;
+import com.avatarbending.bender.Benders;
 import com.avatarbending.bender.Element;
 import com.avatarbending.bender.ElementService;
+import com.avatarbending.bender.Passives;
 import com.avatarbending.bender.PlayerBender;
 import com.avatarbending.bender.Stamina;
 import com.avatarbending.net.ServerNetworking;
@@ -70,11 +72,12 @@ public class LookShots implements FabricClientGameTest {
 		Vec3 eye = new Vec3(4, 2.4, 1), aim = new Vec3(0, 1.2, 3);
 		int[] at = {4, 8, 12, 16, 24, 32};
 		int fov = 60, off;
-		boolean own, behind, moon, noon, night, wet;
+		boolean own, behind, moon, noon, night, wet, inFire;
 		float pitch = 4f;
 		double target = 8, up;
 		String ground;
 		boolean pool;
+		int gapFrom, gapTo;
 		/** Who stands against them, how far ahead, and when that one lets the button go. */
 		AbilityDef other;
 		double otherAhead;
@@ -181,6 +184,20 @@ public class LookShots implements FabricClientGameTest {
 			return this;
 		}
 
+		/** The ground is gone from here to there, three blocks deep. */
+		Take gap(int from, int to) {
+			gapFrom = from;
+			gapTo = to;
+			return this;
+		}
+
+		/** Ember Skin: nothing is bent, the firebender only stands in fire. */
+		Take inFire() {
+			inFire = true;
+			target = 0;
+			return this;
+		}
+
 		/**
 		 * A second bender this far ahead faces the first with a blast of their own, letting go of the button at {@code
 		 * letGo} (0: never): the two beams clash. {@link #off} is then when the second one gives in.
@@ -271,6 +288,8 @@ public class LookShots implements FabricClientGameTest {
 			take("fire_daggers-own", Abilities.FIRE_DAGGERS).own().golem(3).left(16, 25, 35, 47).at(6, 12, 19, 28, 40, 53),
 			take("inferno_blast", Abilities.INFERNO_BLAST).see(11, 5.8, -2, 0, 1.4, 6, 62).golem(9).go(40).at(9, 12, 16, 28, 41, 46),
 			take("inferno_blast-own", Abilities.INFERNO_BLAST).own().golem(9).go(40).at(9, 12, 16, 28, 41, 46),
+			take("ember_skin", Abilities.FIREBALL).inFire().see(2.4, 2.0, 2.8, 0, 1.0, 0, 55).at(4, 12, 20),
+			take("ember_skin-own", Abilities.FIREBALL).inFire().own().at(12, 20),
 			take("inferno_blast-noon", Abilities.INFERNO_BLAST).noon().see(30, 18, -16, 0, 4, 18, 62).golem(12).go(44).at(17, 22, 34),
 			// earth
 			take("stone_wall", Abilities.STONE_WALL).see(6.5, 3.6, -2.6, 0, 1.4, 3.4, 65).left(30).go(48).at(4, 7, 12, 26, 32, 38),
@@ -279,7 +298,7 @@ public class LookShots implements FabricClientGameTest {
 			take("boulder_throw", Abilities.BOULDER_THROW).see(6.6, 3.2, 1.0, 0, 1.4, 4.0, 65).left(24).at(8, 14, 22, 27, 30, 34),
 			take("boulder_throw-own", Abilities.BOULDER_THROW).own().left(24).at(8, 14, 22, 27, 30, 34),
 			take("rising_pillar", Abilities.RISING_PILLAR).see(8, 6.4, -9, 0, 5, 0, 65).golem(0).pitch(80).go(34).at(5, 8, 12, 18, 26, 36),
-			take("rising_pillar-bridge", Abilities.RISING_PILLAR).see(7.5, 5.4, -3, 0, 0.6, 6, 66).golem(0).pitch(14).at(5, 10, 18, 30),
+			take("rising_pillar-bridge", Abilities.RISING_PILLAR).see(8, 5.0, -3.5, 0, 0, 7, 66).golem(0).pitch(0).gap(2, 16).at(14, 20, 23, 26, 32, 48),
 			take("stone_armor", Abilities.STONE_ARMOR).see(1.8, 1.8, 3.6, 0, 1.0, 0, 50).golem(0).off(34).at(5, 9, 13, 24, 36, 40),
 			take("stone_armor-own", Abilities.STONE_ARMOR).own().golem(0).at(9, 24),
 			take("stone_fists", Abilities.STONE_FISTS).see(2.4, 1.9, 3.0, 0, 1.1, 0.5, 55).golem(2.6).left(16, 26, 36).at(5, 10, 20, 30, 42, 52),
@@ -383,6 +402,7 @@ public class LookShots implements FabricClientGameTest {
 		});
 		if (t.ground != null) fill(server, s, 12, -2, -1, t.ground);
 		if (t.pool) fill(server, s, 4, -2, -1, "water");
+		if (t.gapTo > 0) server.runCommand(String.format("fill %d %d %d %d %d %d minecraft:air", s.getX() - 9, s.getY() - 3, s.getZ() + t.gapFrom, s.getX() + 9, s.getY() - 1, s.getZ() + t.gapTo));
 		server.runOnServer(srv -> {
 			TimeConditions.setMoon(t.moon ? TimeConditions.Override.FORCE : TimeConditions.Override.AUTO);
 			TimeConditions.setNoon(t.noon ? TimeConditions.Override.FORCE : TimeConditions.Override.AUTO);
@@ -408,7 +428,15 @@ public class LookShots implements FabricClientGameTest {
 		ActiveAbility[] running = {null};
 		server.runOnServer(srv -> {
 			ServerPlayer p = player(srv.getPlayerList().getPlayers());
-			ActiveAbility a = AbilityRunner.forceStart(t.own ? new PlayerBender(p) : dummy(p.level(), element, start, 0f, t.pitch).bender(), t.def, false, t.moon, t.noon);
+			BenderNpc npc = t.own ? null : dummy(p.level(), element, start, 0f, t.pitch);
+			// what the full moon does to a waterbender's looks goes by a flag that only players get in the game
+			if (npc != null && t.moon) flag(npc, Passives.MOONLIT);
+			if (t.inFire) {
+				if (npc != null) flag(npc, Passives.EMBER_SKIN);
+				p.level().setBlockAndUpdate(BlockPos.containing(start), Blocks.FIRE.defaultBlockState());
+				return;
+			}
+			ActiveAbility a = AbilityRunner.forceStart(npc == null ? new PlayerBender(p) : npc.bender(), t.def, false, t.moon, t.noon);
 			running[0] = a;
 			if (a == null) {
 				AvatarBending.LOGGER.info("Shots: {} did not start", t.name);
@@ -475,6 +503,10 @@ public class LookShots implements FabricClientGameTest {
 		level.addFreshEntity(npc);
 		Stamina.refill(npc.bender());
 		return npc;
+	}
+
+	private static void flag(LivingEntity e, String visual) {
+		Benders.setPublic(e, Benders.publicState(e).withVisual(visual, 1));
 	}
 
 	private static void golem(ServerLevel level, Vec3 at, boolean wet) {

@@ -8,10 +8,13 @@ import org.joml.Vector3f;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -126,6 +129,18 @@ final class EarthLooks {
 		return Soils.plain(level, EarthMaterial.of(fx.color()), BlockPos.containing(fx.x(), fx.y(), fx.z()));
 	}
 
+	/**
+	 * Draws a body that a Rising Pillar is carrying up on the pillar's top: the server sets it a block higher every tick, and
+	 * the picture of anyone else but the player themselves follows that a few ticks late, inside the stone.
+	 */
+	static void carry(LivingEntity e, LivingEntityRenderState state, float partial) {
+		Pillar on = Looks.stage().find(Pillar.class, p -> p.carries(e.getX(), state.y, e.getZ(), e.getBbWidth()));
+		if (on == null || state.y >= on.top(partial)) return;
+		state.y = on.top(partial);
+		BlockPos at = BlockPos.containing(state.x, state.y + 0.5, state.z);
+		state.lightCoords = e.level().getBrightness(LightLayer.BLOCK, at) << 4 | e.level().getBrightness(LightLayer.SKY, at) << 20;
+	}
+
 	// ------------------------------------------------------------------ the wall
 
 	/** One pillar of a Stone Wall: {@code dx} blocks from its middle, {@code dy} blocks high. */
@@ -216,6 +231,8 @@ final class EarthLooks {
 			int id = -1;
 			Soil soil;
 			float flown, before;
+			/** In its own bender's eyes: how near it hangs and how far down, so they can look over it. */
+			float near = -1f, nearBefore, low, lowBefore;
 		}
 
 		private final Map<EarthBoulder, Kept> stones = new WeakHashMap<>();
@@ -236,7 +253,8 @@ final class EarthLooks {
 		@Override
 		public void draw(Paint p, EarthBoulder e, float x, float y, float z, float t, float partial) {
 			Kept k = of(e);
-			float h = e.size() * 0.5f;
+			float h = e.size() * 0.5f * Boulder.seen(Rand.lerp(k.nearBefore, Math.max(0f, k.near), partial));
+			y -= Rand.lerp(k.lowBefore, k.low, partial);
 			int seed = e.getId() & 0x7FFF;
 			Vec3 v = e.getDeltaMovement();
 			if (flies(e) && v.lengthSqr() > 1e-4) Boulder.thrown(p, x, y, z, (float) v.x, (float) v.y, (float) v.z, h, k.soil, Rand.lerp(k.before, k.flown, partial), seed);
@@ -249,7 +267,32 @@ final class EarthLooks {
 			Vec3 v = e.getDeltaMovement();
 			k.before = k.flown;
 			if (flies(e)) k.flown += (float) v.length();
-			Boulder.tick(s, e.getX(), e.getY(), e.getZ(), v.x, v.y, v.z, e.size() * 0.5f, k.soil, flies(e));
+			duck(e, k);
+			Boulder.tick(s, e.getX(), e.getY() - k.low, e.getZ(), v.x, v.y, v.z, e.size() * 0.5f * Boulder.seen(k.near), k.soil, flies(e));
+		}
+
+		/** Out of its own bender's sight line while it waits; thrown, it comes up to the line it really flies. */
+		private static void duck(EarthBoulder e, Kept k) {
+			float near = 0f, low = 0f;
+			if (!flies(e) && e.ownerEntity() instanceof LivingEntity owner && Looks.eyes(owner)) {
+				Vec3 to = e.position().subtract(owner.getEyePosition()), look = owner.getViewVector(1f);
+				near = Boulder.near((float) to.length());
+				if (near > 0f) {
+					double floor = Looks.ground().floor(e.getX(), e.getY(), e.getZ());
+					low = near * Boulder.duck((float) to.x, (float) to.y, (float) to.z, e.size() * 0.5f * Boulder.seen(near), (float) look.x, (float) look.y, (float) look.z,
+							Double.isNaN(floor) ? e.size() : (float) (e.getY() - floor));
+				}
+			}
+			if (k.near < 0f) {
+				k.near = near;
+				k.low = low;
+			}
+			k.nearBefore = k.near;
+			k.lowBefore = k.low;
+			// while it comes up it is held down at once, or it would rise past the crosshair first
+			float ease = e.state() == EarthBoulder.RISING ? 0.9f : 0.42f;
+			k.near += (near - k.near) * ease;
+			k.low += (low - k.low) * ease;
 		}
 	}
 

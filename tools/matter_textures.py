@@ -1,12 +1,11 @@
 """
-Round 22 art (decision 130; original): the tileable textures of the water and earth revamp, laid over the smooth
-shapes the client builds for the water and earth moves (client/render/organic/Organic.java).
+Round 22 art (decision 130; original): the tileable textures of the giant tubes of water the Avatar State's water moves
+roll out in (client/render/organic/Organic.java). The basic moves used them too until decision 139 gave those water of
+their own (client/look/water).
 
-- water/flow.png: see-through blue water flowing one way, long brighter streaks and darker troughs, so a tube or a
-  sheet with its texture scrolling along looks like water running;
-- water/foam.png: white lace of foam with holes in it, for crests, rims and the heads of jets;
-- water/crystal.png: pale cyan ice with long facet lines and bright edges (Frost Barrage, Deep Freeze);
-- earth/boulder.png: grey-brown rock in rough plates with dark cracks and a few pale flecks (boulders, gauntlets, chips).
+- water/flow.png: see-through blue water flowing one way, long brighter streaks and darker troughs, so a tube with its
+  texture scrolling along looks like water running;
+- water/foam.png: white lace of foam with holes in it, for crests, rims and the heads of jets.
 
 All are computed on a torus (they tile) from smooth noise. Called from tools/gen_textures.py (generate(TEX, register)).
 """
@@ -80,48 +79,9 @@ def foam() -> Image.Image:
     return Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
 
 
-def crystal() -> Image.Image:
-    """Ice crystal: pale cyan, long facet lines along v, bright edges and a few frosty flecks."""
-    yy, xx = np.mgrid[0:S, 0:S]
-    facets = np.abs(np.sin((xx + 3 * _noise(3120, 6.0)) * 2 * math.pi / 16))
-    v = 0.55 * facets + 0.3 * _noise(3121, (8.0, 2.0)) + 0.15 * _noise(3122, 1.0)
-    rgba = _ramp(v, [(0.0, "#5fa8d8", 150), (0.4, "#8fd0f0", 170), (0.75, "#c8f0ff", 195), (0.92, "#f0fcff", 225), (1.0, "#ffffff", 245)])
-    edge = facets < 0.08
-    rgba[edge] = (255, 255, 255, 240)
-    return Image.fromarray(rgba.astype(np.uint8), "RGBA")
-
-
-def boulder() -> Image.Image:
-    """Rock: rough plates lit from the top left, dark cracks between them, pale flecks and a little moss."""
-    rng = np.random.default_rng(3130)
-    pts = rng.random((18, 2)) * S
-    yy, xx = np.mgrid[0:S, 0:S] + 0.5
-    d = []
-    for px, py in pts:
-        dx = np.minimum(np.abs(xx - px), S - np.abs(xx - px))
-        dy = np.minimum(np.abs(yy - py), S - np.abs(yy - py))
-        d.append(np.hypot(dx, dy))
-    d = np.sort(np.stack(d), axis=0)
-    plate = np.clip(d[1] - d[0], 0, 8) / 8
-    h = 0.6 * plate + 0.4 * _noise(3131, 2.0)
-    lit = h + 1.5 * ((np.roll(h, -1, 1) - np.roll(h, 1, 1)) + (np.roll(h, -1, 0) - np.roll(h, 1, 0)))
-    lit = (lit - lit.min()) / max(1e-9, lit.max() - lit.min())
-    rgba = _ramp(lit, [(0.0, "#3a352f", 255), (0.3, "#5a534a", 255), (0.6, "#7a7266", 255), (0.85, "#9b9385", 255),
-                       (1.0, "#b8b0a2", 255)])
-    rgba[(d[1] - d[0]) < 0.9] = hexc("#23201c")
-    moss = _noise(3132, 4.0) > 0.82
-    rgba[moss & (lit > 0.5)] = hexc("#5f7a3f")
-    for _ in range(14):
-        x, y = int(rng.integers(0, S)), int(rng.integers(0, S))
-        rgba[y, x] = hexc("#d8d0c0")
-    return Image.fromarray(rgba.astype(np.uint8), "RGBA")
-
-
 TEXTURES = {
     "entity/water/flow": (flow, "flowing see-through water, streaks along v (the water revamp's tubes and sheets)"),
     "entity/water/foam": (foam, "white foam lace with holes (crests, rims, jet heads)"),
-    "entity/water/crystal": (crystal, "ice crystal with facet lines and bright edges (Frost Barrage, Deep Freeze)"),
-    "entity/earth/boulder": (boulder, "rough rock plates with cracks, flecks and moss (boulders, gauntlets, chips)"),
 }
 
 
