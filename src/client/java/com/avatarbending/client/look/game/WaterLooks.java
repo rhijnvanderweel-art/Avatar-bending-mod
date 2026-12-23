@@ -101,7 +101,7 @@ final class WaterLooks {
 		FxPlayer.register("water.spike_launch", (level, fx, q) -> Looks.play(new Ice.Loose(fx.scale() >= 1.5f, fx.dx(), fx.dy(), fx.dz(), fx.scale()), fx.x(), fx.y(), fx.z()));
 		FxPlayer.register("water.spike_shatter", WaterLooks::shatter);
 		FxPlayer.register("water.wave_full", (level, fx, q) -> splash(level, at(fx).add(0, -0.95, 0), new Vec3(0, 1, 0), fx.scale(), Ink.MOON_WATER, true));
-		FxPlayer.register("water.wave_trail", (level, fx, q) -> Looks.play(new Wave.Wet(ink(fx.color() == 1), fx.dx(), fx.dz(), fx.scale()), fx.x(), fx.y(), fx.z()));
+		FxPlayer.register("water.wave_trail", (level, fx, q) -> Looks.play(new Wave.Wet(ink(fx.color() == 1 || moon(level, fx)), fx.dx(), fx.dz(), fx.scale()), fx.x(), fx.y(), fx.z()));
 		FxPlayer.register("water.wave_crash", WaterLooks::crash);
 		FxPlayer.register("water.cannon_charge", (level, fx, q) -> Drops.gather(Looks.stage(), fx.x(), fx.y() - 0.6, fx.z(), 0.7f + 0.3f * fx.scale(), Math.max(1, Math.round(3 * q)), ink(fx.color() == 1)));
 		FxPlayer.register("water.cannon_burst", (level, fx, q) -> {
@@ -232,7 +232,7 @@ final class WaterLooks {
 
 	/** The wave breaks on a wall: it throws itself down before it, and spray climbs the wall. */
 	private static void crash(ClientLevel level, Payloads.Fx fx, float q) {
-		Ink ink = ink(fx.color() == 1);
+		Ink ink = ink(fx.color() == 1 || moon(level, fx));
 		double floor = Looks.ground().floor(fx.x() - fx.dx(), fx.y(), fx.z() - fx.dz()), y = Double.isNaN(floor) ? fx.y() - 1 : floor;
 		Looks.play(new Wave.Crash(ink, fx.dx(), fx.dz(), fx.scale()), fx.x(), y, fx.z());
 		int n = Math.max(1, Math.round(fx.scale() / 2.6f));

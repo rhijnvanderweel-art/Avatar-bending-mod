@@ -127,7 +127,8 @@ public final class Gust {
 
 		@Override
 		public void draw(Paint p, float ox, float oy, float oz, float t) {
-			float k = t / life;
+			// (whoever it bursts right in front of still sees something)
+			float k = t / life, size = p.room(ox + nx * 0.2f, oy + ny * 0.2f, oz + nz * 0.2f, this.size);
 			Breeze.square(nx, ny, nz, SIDE, UP);
 			if (t < 4.5f) Breeze.star(p, ox + nx * 0.12f, oy + ny * 0.12f, oz + nz * 0.12f, size * 0.62f * Rand.hump(t / 4.5f + 0.05f, 0.3f), 0f);
 			int arms = 5;

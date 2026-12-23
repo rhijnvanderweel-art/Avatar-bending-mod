@@ -216,7 +216,7 @@ public final class Wave {
 
 	private static final Vector3f[] K = {new Vector3f(), new Vector3f(), new Vector3f(), new Vector3f()};
 
-	/** Foam and puddles a passing wave leaves on the ground, drying from their edges. */
+	/** What a passing wave leaves on the ground: a thin sheet of water with a scalloped edge of foam, as on a beach. It dries. */
 	public static final class Wet extends Act {
 		private final Ink ink;
 		private final float dx, dz, width;
@@ -231,21 +231,10 @@ public final class Wave {
 
 		@Override
 		public void draw(Paint p, float ox, float oy, float oz, float t) {
-			float dry = 1f - Rand.smooth(0.25f, 1f, t / life), come = Rand.out(Rand.clamp01(t / 5f), 2f), half = width * 0.48f;
-			for (int i = 0; i < 2; i++) {
-				float u = (i == 0 ? -0.42f : 0.42f) * half + Rand.s(seed, i) * half * 0.3f, f = Rand.s(seed, i + 40) * 0.7f;
-				Flow.puddle(p, ox + dx * f - dz * u, oy + 0.02f + 0.004f * i, oz + dz * f + dx * u, 0f, 1f, 0f, (0.7f + 0.16f * width) * come, dry * 0.9f, ink, seed + i);
-			}
-			// the lace of foam a wave leaves behind: it creeps on a little, then breaks up
-			LINE.clear();
-			int n = 30;
-			for (int j = 0; j <= n; j++) {
-				float u = j / (float) n * 2f - 1f, f = 0.5f * come - 0.55f * u * u + 0.20f * (float) Math.sin(u * width * 1.4f + seed) + 0.09f * (float) Math.sin(u * width * 3.7f + seed * 1.7f);
-				LINE.add(ox + dx * f - dz * u * half, oy + 0.035f, oz + dz * f + dx * u * half);
-			}
-			LINE.done();
-			p.use(Layer.WATER, Flow.BAND, ink).grain(Paint.G16).seed(seed).tone(p.light, 0.95f, 0.1f).life(dry);
-			p.band(LINE, f -> 0.13f * come * (float) Math.sqrt(Math.max(0f, Math.sin(f * 3.1416f))) * (0.65f + 0.45f * (float) Math.sin(f * width * 5f + seed)), UP);
+			// it runs on a little after the wave, then sinks into the ground
+			float dry = 1f - Rand.smooth(0.25f, 1f, t / life), come = Rand.out(Rand.clamp01(t / 6f), 2f), half = width * 0.50f, deep = (1.35f + 0.05f * width) * (0.55f + 0.45f * come), on = 0.45f * come - 0.45f;
+			p.use(Layer.WATER, Flow.SWASH, ink).grain(Paint.G16).seed(seed).tone(p.light, 1f, 0.25f).life(dry);
+			p.card(ox + dx * on, oy + 0.018f + 0.003f * (seed & 7), oz + dz * on, -dz * half, 0f, dx * half, dx * deep, 0f, dz * deep);
 		}
 	}
 

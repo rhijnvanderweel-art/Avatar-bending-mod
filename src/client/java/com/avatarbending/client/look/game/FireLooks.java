@@ -253,7 +253,7 @@ final class FireLooks {
 		@Override
 		public void draw(Paint p, Worn w) {
 			float heat = heat(w);
-			if (heat > 0.03f) Skin.draw(p, w.feet, w.height, heat, w.self, Looks.fire(w.blue), w.seed);
+			if (heat > 0.03f) Skin.draw(p, w.feet, w.height, heat, w.self ? w.dir : null, Looks.fire(w.blue), w.seed);
 		}
 
 		@Override

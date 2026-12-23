@@ -155,6 +155,8 @@ final class EarthShots {
 		return new Shot() {
 			static final float LONG = 14f;
 			final float dx = -(float) Math.sin(turn), dz = -(float) Math.cos(turn);
+			final java.util.Set<String> used = new java.util.HashSet<>();
+			final java.util.List<java.util.List<int[]>> steps = new java.util.ArrayList<>();
 
 			{
 				Dummy d = dummy(0, 0, 0, (float) Math.toDegrees(-turn), 2).play("earth/stone_wall_start", 0, 7).play("earth/stone_wall_end", 14);
@@ -166,13 +168,18 @@ final class EarthShots {
 			@Override
 			void tick(int t) {
 				float fx = -dx * LONG, fz = -dz * LONG;
+				// as the server does it: four steps of half a block a tick, those that bring no new stone left out
+				if (t == 4) for (float s = 0f; s <= LONG + 1f; s += 0.5f) {
+					java.util.List<int[]> step = new java.util.ArrayList<>();
+					for (int w = -1; w <= 1; w += 2) {
+						int[] at = {(int) Math.floor(fx + dx * s - dz * w * 0.5f), (int) Math.floor(fz + dz * s + dx * w * 0.5f)};
+						if (used.add(at[0] + " " + at[1])) step.add(at);
+					}
+					if (!step.isEmpty()) steps.add(step);
+				}
 				if (t == 4) stage.play(new Pillar.Bridge(dx, dz, LONG, 2f, fx, fz, new Soil(Fake.ROCK, Fake.ROCK, Fake.ROCK, 0x707070), (x, y, z) -> stands((int) Math.floor(fx) + x, y, (int) Math.floor(fz) + z)))
 						.at(Math.floor(fx), 0, Math.floor(fz));
-				if (t >= 4) for (int g = 0; g < 4; g++) {
-					float s = ((t - 4) * 4 + g) * 0.5f;
-					if (s > LONG + 1) continue;
-					for (int w = -1; w <= 1; w += 2) block((int) Math.floor(fx + dx * s - dz * w * 0.5f), 0, (int) Math.floor(fz + dz * s + dx * w * 0.5f), 2);
-				}
+				if (t > 4) for (int g = 0; g < 4 && !steps.isEmpty(); g++) for (int[] at : steps.remove(0)) block(at[0], 0, at[1], 2);
 			}
 
 			@Override

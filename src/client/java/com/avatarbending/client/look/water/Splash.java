@@ -54,7 +54,8 @@ public final class Splash extends Act {
 
 	@Override
 	public void draw(Paint p, float ox, float oy, float oz, float t) {
-		float k = t / life, s = size;
+		// (whoever it breaks right in front of still sees something)
+		float k = t / life, s = p.room(ox + nx * size * 0.3f, oy + ny * size * 0.3f, oz + nz * size * 0.3f, size);
 		if (glint && t < 4f) Flow.star(p, ox + nx * 0.1f, oy + ny * 0.1f, oz + nz * 0.1f, s * 1.1f * Rand.hump(t / 4f + 0.04f, 0.3f), 0f, ink);
 		// the outer crown rises, opens and falls; the inner one follows, taller and thinner
 		float up = Rand.hump(Math.min(0.999f, 0.10f + k * 0.98f), 0.42f), open = Rand.out(k * 1.3f, 2.2f), gone = Rand.smooth(0.42f, 0.98f, k);
@@ -64,10 +65,10 @@ public final class Splash extends Act {
 			float up2 = Rand.hump(Math.min(0.999f, 0.08f + k2 * 0.98f), 0.36f);
 			Flow.crown(p, ox, oy, oz, nx, ny, nz, s * (0.10f + 0.20f * k2), s * 1.35f * up2, s * (0.05f + 0.16f * k2), 1f - Rand.smooth(0.36f, 0.9f, k2), ink, seed + 7);
 		}
-		if (ground) Flow.puddle(p, ox + nx * 0.02f, oy + ny * 0.02f, oz + nz * 0.02f, nx, ny, nz, s * (0.5f + 0.6f * open), 1f - Rand.smooth(0.6f, 1f, k), ink, seed);
+		if (ground) Flow.puddle(p, ox + nx * 0.02f, oy + ny * 0.02f, oz + nz * 0.02f, nx, ny, nz, size * (0.5f + 0.6f * open), 1f - Rand.smooth(0.6f, 1f, k), ink, seed);
 		if (ground && k < 0.85f) {
-			float w = s * 2.3f;
-			p.use(Layer.MARK, 3, ink).grain(s > 1.6f ? Paint.G12 : Paint.G16).seed(seed).tone(0.3f + 0.7f * p.light, Rand.out(k / 0.85f, 2f), 0f).life(1f - Rand.smooth(0.4f, 0.85f, k));
+			float w = size * 2.3f;
+			p.use(Layer.MARK, 3, ink).grain(size > 1.6f ? Paint.G12 : Paint.G16).seed(seed).tone(0.3f + 0.7f * p.light, Rand.out(k / 0.85f, 2f), 0f).life(1f - Rand.smooth(0.4f, 0.85f, k));
 			lie(p, ox, oy, oz, nx, ny, nz, w, 0.03f);
 		}
 	}

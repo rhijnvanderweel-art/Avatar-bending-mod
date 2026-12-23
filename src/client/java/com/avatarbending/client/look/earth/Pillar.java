@@ -148,10 +148,12 @@ public final class Pillar extends Act {
 	/** The bridge: it stands at its far end and grows towards its bender, two stones wide. */
 	public static final class Bridge extends Act {
 		private static final int MOST = 260;
+		/** A stone begins to swing up this many ticks before the real one is set down, which is then never seen bare. */
+		private static final float AHEAD = 4f;
 
 		private final Soil soil;
 		private final Cells cells;
-		private final float dx, dz, pace;
+		private final float dx, dz, long_, speed;
 		/** Its stones in the order they come: blocks east and south of its own place, and when. */
 		private final int[] cx = new int[MOST], cz = new int[MOST];
 		private final float[] when = new float[MOST];
@@ -160,20 +162,23 @@ public final class Pillar extends Act {
 		private int n;
 
 		/**
-		 * {@code (dx, dz)} the unit way it grows, {@code long_} how far, {@code pace} blocks a tick; {@code (fx, fz)} is where
-		 * in its first block it begins (0 to 1). The stones are the ones the server places.
+		 * {@code (dx, dz)} the unit way it grows, {@code long_} how far, {@code pace} as the server has it: twice as many
+		 * steps of half a block a tick, leaving out those that bring no new stone (so a straight bridge grows faster than a
+		 * slanting one). It begins at {@code (fromX, fromZ)}. The stones are the ones the server places.
 		 */
 		public Bridge(float dx, float dz, float long_, float pace, double fromX, double fromZ, Soil soil, Cells cells) {
 			this.dx = dx;
 			this.dz = dz;
-			this.pace = pace;
+			this.long_ = long_ + 1f;
 			this.soil = soil;
 			this.cells = cells;
 			int bx = (int) Math.floor(fromX), bz = (int) Math.floor(fromZ);
 			fx = (float) (fromX - bx);
 			fz = (float) (fromZ - bz);
-			float s = 0f;
+			float s = 0f, last = 0f;
+			int steps = 0;
 			for (int k = 0; s <= long_ + 1f; k++, s = k * 0.5f) {
+				boolean any = false;
 				for (int w = -1; w <= 1; w += 2) {
 					int px = (int) Math.floor(fx + dx * s - dz * w * 0.5f), pz = (int) Math.floor(fz + dz * s + dx * w * 0.5f);
 					boolean had = false;
@@ -181,10 +186,13 @@ public final class Pillar extends Act {
 					if (had || n >= MOST) continue;
 					cx[n] = px;
 					cz[n] = pz;
-					when[n++] = s / pace;
+					when[n++] = last = steps / (2f * pace);
+					any = true;
 				}
+				if (any) steps++;
 			}
-			life = (long_ + 1f) / pace + 34f;
+			speed = this.long_ / Math.max(1f, last);
+			life = last + 34f;
 		}
 
 		@Override
@@ -197,6 +205,8 @@ public final class Pillar extends Act {
 		public void tick(Stage s) {
 			for (int i = 0; i < n; i++) {
 				float t = age - when[i];
+				// where something stands already the server leaves it as it is
+				if (age <= 1f && when[i] > 1f && s.ground.solid(x + cx[i] + 0.5, y + 0.5, z + cz[i] + 0.5)) state[i] = 2;
 				if (t < 1f || state[i] != 0) continue;
 				if (cells.stands(cx[i], 0, cz[i])) {
 					state[i] = 1;
@@ -205,17 +215,17 @@ public final class Pillar extends Act {
 					// crumbs fall from under it, where there is room under it
 					int q = s.seed();
 					if (!s.ground.solid(px, y - 0.5, pz)) s.rubble.add(soil.body(), px + Rand.s(q, 0) * 0.4, y - 0.3, pz + Rand.s(q, 1) * 0.4, Rand.s(q, 2) * 0.04, 0.0, Rand.s(q, 3) * 0.04, Rand.in(q, 4, 0.05f, 0.12f), 34);
-				} else if (t > 8f) state[i] = 2;
+				} else if (t > 6f) state[i] = 2;
 			}
 		}
 
 		@Override
 		public void draw(Paint p, float ox, float oy, float oz, float t) {
 			for (int i = 0; i < n; i++) {
-				float a = t - when[i] + 1.5f;
+				float a = t - when[i] + AHEAD;
 				// a stone the server did not place (something stood there already) is not drawn
-				if (a <= 0f || a > 26f || state[i] == 2 || state[i] == 0 && a > 5f) continue;
-				float k = Rand.clamp01(a / 5f), up = Rand.back(k), in = Rand.smooth(14f, 24f, a), half = Rand.lerp(0.555f, 0.499f, in) * (0.45f + 0.55f * k), swing = (1f - up) * 1.1f;
+				if (a <= 0f || a > 28f || state[i] == 2 || state[i] == 0 && a > AHEAD + 4f) continue;
+				float k = Rand.clamp01(a / 5f), up = Rand.back(k), in = Rand.smooth(16f, 26f, a), half = Rand.lerp(0.555f, 0.499f, in) * (0.45f + 0.55f * k), swing = (1f - up) * 1.1f;
 				Paint.Move m = p.move(TURN.translation(ox + cx[i] + 0.5f, oy + 0.5f - 1.7f * (1f - up), oz + cz[i] + 0.5f).rotate(swing, dz, 0f, -dx));
 				float cut = 0.07f * (1f - in) + 0.003f;
 				STONE.start(seed + i * 9, 0.025f * (1f - in)).grid(-0.5f, 0.5f, -0.5f);
@@ -223,11 +233,11 @@ public final class Pillar extends Act {
 				float root = (0.35f + 0.45f * Rand.f(seed, i)) * (1f - in);
 				if (root > 0.03f) STONE.level(-half - root, 0.16f, 0.18f, 0.06f, soil.rock()).level(-half - root * 0.45f, half * 0.66f, half * 0.62f, 0.12f, soil.rock());
 				STONE.level(-half, half, half, cut, soil.body()).level(half - 0.05f, half, half, cut, soil.top()).level(half, half - 0.045f * (1f - in), half - 0.045f * (1f - in), cut, soil.top());
-				STONE.draw(p, Ink.JADE, a < 7f ? 3 : a < 13f ? 1 : 0, 1f, 1f);
+				STONE.draw(p, Ink.JADE, a < 9f ? 3 : a < 15f ? 1 : 0, 1f, 1f);
 				m.back();
 			}
 			// a cream stroke runs along each side with its head
-			float head = Math.min(t * pace + 0.6f, when[Math.max(0, n - 1)] * pace + 1f), dry = Rand.smooth(life - 26f, life - 16f, t), tail = Math.max(0f, head - 8.5f * (1f - dry));
+			float head = Math.min((t + 2f) * speed, long_), dry = Rand.smooth(life - 26f, life - 16f, t), tail = Math.max(0f, head - 8.5f * (1f - dry));
 			if (head - tail < 0.3f || dry >= 1f) return;
 			for (int side = -1; side <= 1; side += 2) {
 				LINE.clear();

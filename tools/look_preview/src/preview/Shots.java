@@ -195,7 +195,7 @@ final class Shots {
 			{
 				Dummy d = dummy(0, 0, 0, 0, 0);
 				d.hidden = own = self;
-				if (self) see(0, 1.62f, 0, 0, 1.0f, 3, 70);
+				if (self) see(0, 1.62f, 0, 0, 1.62f, 3, 70);
 				else see(1.9f, 1.7f, 2.7f, 0, 1.0f, 0, 50);
 				when(0, 45, 3);
 			}
@@ -211,7 +211,7 @@ final class Shots {
 
 			@Override
 			void draw(Paint p, float t) {
-				Skin.draw(p, new Vector3f(0, 0, 0).sub(Main.ORIGIN), 1.8f, heat(t), self, Ink.FIRE, 5);
+				Skin.draw(p, new Vector3f(0, 0, 0).sub(Main.ORIGIN), 1.8f, heat(t), self ? new Vector3f(aim).sub(cam) : null, Ink.FIRE, 5);
 			}
 		};
 	}

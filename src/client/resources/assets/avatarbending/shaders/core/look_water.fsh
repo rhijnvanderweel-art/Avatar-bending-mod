@@ -137,21 +137,24 @@ void main() {
             return;
         }
         if (y <= back) {
-            // its back: a cyan band under the foam, lace torn off the crest, a few long strokes with pointed ends sinking
-            // away behind it, and the blue of deep water
-            float near = back - y, up = y / 0.432, lane = x * 1.15 + 0.42 * sin(v * 0.62 + sd) + bend * 0.45;
-            float lace = borders(vec2(x * 1.55 + bend * 0.4 + sd, v * 0.85 + t * 0.045 * speed));
+            // its back: rings of light falling behind the crest, long swelling bands of two blues bowed as the water runs, and
+            // a few pointed strokes left behind
+            float near = back - y, up = y / 0.432, sway = 0.55 * sin(v * 0.95 + sd + x * 0.35) + bend * 0.55;
             if (near < 0.018) { put(4, 0.95); return; }
-            if (lace < 0.085 * (1.0 - smoothstep(0.02, 0.21, near))) { put(lace < 0.045 ? 5 : 4, 0.95); return; }
-            int tone = near < 0.040 + 0.03 * run ? 3 : up < 0.16 + 0.25 * run || run < -0.20 ? 1 : 2;
+            // (the rings follow the foam's edge, further off and thinner each time, and break up)
+            float ring = near + 0.020 * n2 + 0.012 * sin(x * 3.1 + sd), torn = noise2(vec2(x * 1.35 + sd * 1.9, t * 0.02));
+            bool first = abs(ring - 0.066) < 0.0085 && torn > 0.36, second = abs(ring - 0.128) < 0.0065 && torn < 0.52;
+            if (first || second) { put(first && abs(ring - 0.066) < 0.0045 ? 5 : 4, 0.95); return; }
+            float lane = x * 0.80 + sway, body = noise2(vec2(lane * 1.7 + sd, v * 0.16 + t * 0.020 * speed));
+            int tone = near < 0.040 + 0.03 * run ? 3 : body < 0.42 - 0.12 * up ? 1 : body > 0.86 - 0.16 * up ? 3 : 2;
             for (int k = 0; k < 2; k++) {
-                float at = lane * (k == 0 ? 1.0 : 1.9) + float(k) * 7.3, id = floor(at), h1 = hash1(id * 5.31 + sd + float(k)), h2 = hash1(id * 9.17 + sd * 1.7);
+                float at = lane * (k == 0 ? 1.0 : 1.7) + float(k) * 7.3, id = floor(at), h1 = hash1(id * 5.31 + sd + float(k)), h2 = hash1(id * 9.17 + sd * 1.7);
+                if (h1 < 0.16) continue;
                 // each starts under the crest and is left behind; then another one comes
-                float go = fract(h2 + t * 0.0065 * speed * (0.8 + 0.4 * h1)), long_ = 0.26 + 0.24 * h1, mid = 1.12 - 1.35 * go, d = (up - mid) / long_;
+                float go = fract(h2 + t * 0.0065 * speed * (0.8 + 0.4 * h1)), long_ = 0.20 + 0.16 * h1, mid = 1.02 - 1.25 * go, d = (up - mid) / long_;
                 if (abs(d) > 1.0) continue;
-                float wide = (k == 0 ? 0.27 : 0.17) * (1.0 - d * d) * (0.6 + 0.6 * h1), off = fract(at) - 0.5 - 0.16 * d;
-                if (abs(off) < wide) tone = k == 1 || abs(off) < wide * 0.42 && h1 > 0.35 ? (h1 > 0.35 ? 5 : 3) : 3;
-                else if (off > 0.0 && off < wide + 0.10 && tone == 2) tone = 1;
+                float wide = (k == 0 ? 0.20 : 0.13) * (1.0 - d * d) * (0.6 + 0.6 * h1), off = fract(at) - 0.5 - 0.22 * d;
+                if (abs(off) < wide) tone = k == 1 && h1 > 0.66 ? 5 : abs(off) < wide * 0.35 && h1 > 0.5 ? 4 : 3;
             }
             put(tone, tone == 5 ? 0.96 : 0.93);
             return;
@@ -209,6 +212,30 @@ void main() {
         if (lip < 0.09) put(5, 0.98);
         else if (lip < 0.17) put(4, 0.95 * mix(0.6, 1.0, sh));
         else shade(0.30 + run * 1.3 - (1.0 - y) * 0.25 + (gl_FrontFacing ? 0.12 : -0.25));
+        return;
+    }
+    if (f == 6) {
+        // the swash behind a wave: a thin sheet running out over the ground, with a scalloped edge of foam where it turns
+        float x = s.uv.x, y = s.p.y, long_ = s.half_.y * 2.0, side = abs(s.p.x);
+        float bow = 0.150 * abs(sin(x * 1.15 + sd)) + 0.055 * abs(sin(x * 2.7 + sd * 2.3)) + 0.42 * side * side * side;
+        float front = 0.985 - bow, back = 0.05 + 0.38 * noise2(vec2(x * 2.6 + sd, 1.7)) + 0.30 * side * side + 0.60 * gone * gone;
+        float far = (front - y) * long_;
+        if (far < 0.0 || y < back) discard;
+        vec2 w = cells(vec2(x, y * long_) * 4.6 + sd);
+        bool whole_ = w.x < (1.0 - gone) * 0.95;
+        float lace = 0.085 + 0.130 * noise2(vec2(x * 2.1 + sd, 4.0));
+        // the foam itself, and the thin line an earlier reach of it left
+        if (far < lace && whole_) {
+            put(far < lace * 0.72 ? 5 : 4, 0.95);
+            return;
+        }
+        float old = far - 0.42 - 0.10 * sin(x * 1.9 + sd * 1.3);
+        if (abs(old) < 0.032 && whole_ && noise2(vec2(x * 1.6 + sd, 9.0)) > 0.42) {
+            put(4, 0.72);
+            return;
+        }
+        float run = noise2(vec2(x * 5.4 + sd, y * long_ * 0.55 - t * 0.02));
+        put(run > 0.70 ? 3 : run > 0.34 ? 2 : 1, (run > 0.70 ? 0.42 : 0.34) * left);
         return;
     }
     if (f == 8) {

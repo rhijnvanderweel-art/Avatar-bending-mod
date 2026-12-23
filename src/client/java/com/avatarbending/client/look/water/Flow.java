@@ -14,7 +14,7 @@ import com.avatarbending.client.look.Rand;
  */
 public final class Flow {
 	/** The water shader's forms. */
-	public static final int BODY = 0, BAND = 1, DROP = 3, CLOT = 4, CROWN = 5, FROTH = 7, SWIRL = 8, PUDDLE = 12;
+	public static final int BODY = 0, BAND = 1, DROP = 3, CLOT = 4, CROWN = 5, SWASH = 6, FROTH = 7, SWIRL = 8, PUDDLE = 12;
 
 	private static final Path LINE = new Path();
 
