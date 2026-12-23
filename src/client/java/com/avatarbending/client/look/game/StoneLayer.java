@@ -41,7 +41,11 @@ public class StoneLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
 		model.root().translateAndRotate(pose);
 		for (int i = 0; i < parts.length; i++) {
 			boolean arm = i == Armor.RIGHT_ARM || i == Armor.LEFT_ARM;
-			if (parts[i].visible && (armor != null || arm)) stones(pose, collector, light, parts[i], i, armor, fists);
+			if (!parts[i].visible || armor == null && !arm) continue;
+			pose.pushPose();
+			parts[i].translateAndRotate(pose);
+			stones(pose, collector, light, i, armor, fists, false);
+			pose.popPose();
 		}
 		pose.popPose();
 	}
@@ -51,24 +55,26 @@ public class StoneLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
 		Worn armor = Looks.wearing(mc.player.getId(), ARMOR), fists = Looks.wearing(mc.player.getId(), FISTS);
-		if (armor != null || fists != null) stones(pose, collector, light, arm, right ? Armor.RIGHT_ARM : Armor.LEFT_ARM, armor, fists);
-	}
-
-	private static void stones(PoseStack pose, SubmitNodeCollector collector, int light, ModelPart part, int which, Worn armor, Worn fists) {
-		float partial = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		if (armor == null && fists == null) return;
 		pose.pushPose();
-		part.translateAndRotate(pose);
-		Looks.held(pose, collector, light, p -> {
-			if (armor != null) Armor.draw(p, which, EarthLooks.gear(armor).soil, armor.age + partial, armor.value, armor.seed);
-			if (fists != null && (which == Armor.RIGHT_ARM || which == Armor.LEFT_ARM)) fist(p, which == Armor.RIGHT_ARM, fists, partial);
-		});
+		// (an arm that does its move has its place in the stack already)
+		if (!OwnArms.drawing()) arm.translateAndRotate(pose);
+		stones(pose, collector, light, right ? Armor.RIGHT_ARM : Armor.LEFT_ARM, armor, fists, true);
 		pose.popPose();
 	}
 
-	private static void fist(Paint p, boolean right, Worn w, float partial) {
+	private static void stones(PoseStack pose, SubmitNodeCollector collector, int light, int which, Worn armor, Worn fists, boolean own) {
+		float partial = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		Looks.held(pose, collector, light, p -> {
+			if (armor != null) Armor.draw(p, which, EarthLooks.gear(armor).soil, armor.age + partial, armor.value, armor.seed);
+			if (fists != null && (which == Armor.RIGHT_ARM || which == Armor.LEFT_ARM)) fist(p, which == Armor.RIGHT_ARM, fists, partial, own);
+		});
+	}
+
+	private static void fist(Paint p, boolean right, Worn w, float partial, boolean own) {
 		EarthLooks.Gear g = EarthLooks.gear(w);
 		float t = w.age + partial;
-		Fists.draw(p, right, g.soil, t, Rand.lerp(g.before, g.guard, partial), punch(w, right, partial), t, w.seed + (right ? 2 : 3));
+		Fists.draw(p, right, g.soil, t, Rand.lerp(g.before, g.guard, partial), punch(w, right, partial), t, w.seed + (right ? 2 : 3), own);
 	}
 
 	/** How hot a fist is from its blow, 0 to 1: it lights up as it lands. */

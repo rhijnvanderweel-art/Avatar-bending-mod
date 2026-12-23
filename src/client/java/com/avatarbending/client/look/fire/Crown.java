@@ -29,11 +29,20 @@ public final class Crown extends Act {
 			float up = Rand.back(Math.min(1f, k * 3f)) * (1f - Rand.smooth(0.5f, 1f, k) * 0.7f);
 			for (int i = 0; i < n; i++) {
 				float a = (i + 0.5f * q + Rand.s(seed, i + q * 40) * 0.3f) * 6.2831855f / n, c = (float) Math.cos(a), s = (float) Math.sin(a);
-				float h = size * Rand.in(seed, i + q * 40 + 100, 0.55f, 0.95f) * (1.05f - 0.22f * q) * up, w = size * 0.13f * (1f - 0.35f * k);
+				// those before one's own feet stay low
+				float near = ground(p, ox + c * r, oz + s * r);
+				if (near < 0.05f) continue;
+				float h = size * Rand.in(seed, i + q * 40 + 100, 0.55f, 0.95f) * (1.05f - 0.22f * q) * up * near, w = size * 0.13f * (1f - 0.35f * k) * (0.4f + 0.6f * near);
 				float lean = 0.18f + 0.22f * q, turn = Rand.s(seed, i + q * 40 + 200) * 0.25f;
 				Flames.curl(p, ox + c * r, oy - 0.05f, oz + s * r, c * h * lean, h * 0.8f, s * h * lean, (c * 0.30f - s * turn) * h, h * 0.2f, (s * 0.30f + c * turn) * h, w, 1f - Rand.smooth(0.45f, 1f, k) * 0.95f, 0.22f - 0.5f * k, ink,
 						seed + i + q * 50);
 			}
 		}
+	}
+
+	/** 0 .. 1: how far from the eye this place on the ground is. */
+	private static float ground(Paint p, float x, float z) {
+		float dx = x - p.cam.x, dz = z - p.cam.z;
+		return Rand.smooth(1.2f, 4.2f, (float) Math.sqrt(dx * dx + dz * dz));
 	}
 }

@@ -1912,17 +1912,22 @@
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node.png",
   "category": "Screens",
-  "description": "22x22 skill tree node (unlocked)"
+  "description": "22x22 round slot for a symbol (empty hotbar slot, the Avatar's element choices)"
+ },
+ {
+  "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_halo.png",
+  "category": "Screens",
+  "description": "30x30 ring round a chosen, picked or available symbol (tinted)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_locked.png",
   "category": "Screens",
-  "description": "22x22 skill tree node (locked)"
+  "description": "22x22 round slot for a symbol (locked)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/node_ring.png",
   "category": "Screens",
-  "description": "26x26 ring around a selected / available node (tinted)"
+  "description": "26x26 frame round a key that waits for a press (tinted)"
  },
  {
   "path": "src/main/resources/assets/avatarbending/textures/gui/sprites/screen/panel.png",

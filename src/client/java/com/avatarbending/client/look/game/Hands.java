@@ -3,19 +3,23 @@ package com.avatarbending.client.look.game;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
+import com.avatarbending.client.look.OwnArm;
+
 /**
  * Where every bender's fists really are this frame (decision 139), so fire, water and wind leave the hands of the
  * animation and not a guessed spot beside the body. {@link HandsLayer} notes them while the bodies are drawn; the looks are
- * drawn right after. In first person the fists are the two low corners of the view; a bender whose body was not drawn
- * gets a fair guess.
+ * drawn right after. In first person the fists are where {@link OwnArms} draws them, or the two low corners of the view
+ * when they do nothing; a bender whose body was not drawn gets a fair guess.
  */
 public final class Hands {
 	/** Which entity a render state is of, put there by LivingEntityRendererMixin. */
@@ -50,7 +54,7 @@ public final class Hands {
 	/** The top of an arm, for what is wound round it: as noted, or a fair guess; in first person just outside the view. */
 	static Vector3f shoulder(LivingEntity e, boolean right, boolean self, Vec3 cam, Vector3f eye, Vector3f dir, float partial, Vector3f out) {
 		float side = right ? 1f : -1f;
-		if (self) return corner(e, side, eye, dir, partial, 0.10f, 0.55f, 0.67f, out);
+		if (self) return seen(e, right, true, eye, dir, partial, corner(e, side, eye, dir, partial, 0.10f, 0.55f, 0.67f, out));
 		double[] f = FISTS.get(e.getId() * 2 + (right ? 1 : 0));
 		if (f != null && frame - f[3] <= 1) {
 			out.set((float) (f[4] - cam.x), (float) (f[5] - cam.y), (float) (f[6] - cam.z));
@@ -69,13 +73,28 @@ public final class Hands {
 		return out.set(eye.x + dir.x * ahead + rx * wide * side - ux * low, eye.y + dir.y * ahead - uy * low, eye.z + dir.z * ahead + rz * wide * side - uz * low);
 	}
 
+	private static final Matrix4f ARM = new Matrix4f();
+	private static final Vector3f SEEN = new Vector3f(), THERE = new Vector3f();
+
+	/** In first person: from {@code out}, a corner of the view, to where the player's own arm is drawn doing its move. */
+	private static Vector3f seen(LivingEntity e, boolean right, boolean shoulder, Vector3f eye, Vector3f dir, float partial, Vector3f out) {
+		LocalPlayer p = OwnArms.self(e);
+		float w = p == null ? 0f : OwnArms.arm(p, right, 0f, partial, ARM);
+		if (w <= 0f) return out;
+		if (shoulder) OwnArm.shoulder(ARM, SEEN);
+		else OwnArm.fist(ARM, right, SEEN);
+		float pitch = (float) Math.toDegrees(Math.asin(Mth.clamp(-dir.y, -1f, 1f)));
+		OwnArm.world(SEEN, OwnArms.wide(), e.getViewYRot(partial), pitch, THERE).add(eye);
+		return out.lerp(THERE, Math.min(1f, w * 3f));
+	}
+
 	/**
 	 * A fist of {@code e}, relative to the camera, into {@code out}. {@code eye} and {@code dir} are its eye (relative to
 	 * the camera) and look this frame.
 	 */
 	static Vector3f fist(LivingEntity e, boolean right, boolean self, Vec3 cam, Vector3f eye, Vector3f dir, float partial, Vector3f out) {
 		float side = right ? 1f : -1f;
-		if (self) return corner(e, side, eye, dir, partial, 0.95f, 0.40f, 0.42f, out);
+		if (self) return seen(e, right, false, eye, dir, partial, corner(e, side, eye, dir, partial, 0.95f, 0.40f, 0.42f, out));
 		double[] f = FISTS.get(e.getId() * 2 + (right ? 1 : 0));
 		if (f != null && frame - f[3] <= 1) {
 			out.set((float) (f[0] - cam.x), (float) (f[1] - cam.y), (float) (f[2] - cam.z));

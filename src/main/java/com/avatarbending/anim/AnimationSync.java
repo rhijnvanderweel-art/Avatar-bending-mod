@@ -51,6 +51,17 @@ public final class AnimationSync {
 		ServerNet.sendToTrackingAndSelf(entity, new Payloads.AnimStop(entity.getId(), channel));
 	}
 
+	/** Stops an animation only if it is still the one playing on its channel: another move may have taken over since. */
+	public static void stopIfPlaying(Entity entity, String animId) {
+		Map<String, Playing> map = PLAYING.get(entity.getUUID());
+		if (map == null) return;
+		for (Playing p : map.values()) {
+			if (!p.animId.equals(animId)) continue;
+			stop(entity, p.channel);
+			return;
+		}
+	}
+
 	public static void stopAll(Entity entity) {
 		Map<String, Playing> map = PLAYING.remove(entity.getUUID());
 		if (map == null) return;

@@ -3,6 +3,7 @@ package com.avatarbending.client.render;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -20,6 +21,7 @@ import com.avatarbending.ability.fire.FireBow;
 import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.look.Ink;
 import com.avatarbending.client.look.fire.Bow;
+import com.avatarbending.client.look.fire.OwnBow;
 import com.avatarbending.client.look.game.Looks;
 import com.avatarbending.config.BendingConfig;
 import com.avatarbending.config.ConfigTree;
@@ -142,9 +144,10 @@ public final class FireBowVisuals {
 
 	/**
 	 * Draws the bow under {@code pose} (already in bow space: y up the bow, z towards the target, the grip at the
-	 * origin), its string, and the arrow on it. {@code drawHand} is where the drawing hand is in bow space.
+	 * origin), its string, and the arrow on it. {@code drawHand} is where the drawing hand is in bow space, {@code rest}
+	 * where the arrow lies over the grip.
 	 */
-	static void drawBow(PoseStack pose, SubmitNodeCollector collector, Sample s, Vector3f drawHand) {
+	static void drawBow(PoseStack pose, SubmitNodeCollector collector, Sample s, Vector3f drawHand, Vector3f rest) {
 		float g = grow(s), pull = pull(s), charge = charge(s);
 		// the nock: at rest the middle of the string; drawn, it follows the hand back (never in front of the rest)
 		Vector3f nock = new Vector3f(0f, 0f, TIP_Z).lerp(new Vector3f(drawHand.x, drawHand.y, Math.min(drawHand.z, TIP_Z)), pull);
@@ -157,7 +160,7 @@ public final class FireBowVisuals {
 		Ink ink = ink(s);
 		// the arrow lies from the nock over the grip (beside it, on the arrow rest), point forward
 		Vector3f from = new Vector3f(nock).add(0.03f, 0f, 0f);
-		Vector3f dir = new Vector3f(0.035f, 0.03f, 0.05f).sub(nock);
+		Vector3f dir = new Vector3f(rest).sub(nock);
 		if (dir.lengthSquared() < 1e-4f) dir.set(0f, 0f, 1f);
 		dir.normalize();
 		float arrow = !arrowOnString(s) ? 0f : s.phase == FireBow.FORMING ? Mth.clamp((s.since - (num("formTicks") - 4f)) / 4f, 0f, 1f) : 1f;
@@ -172,6 +175,22 @@ public final class FireBowVisuals {
 		if (grow <= 0.02f) return;
 		Vector3f nock = new Vector3f(0f, 0f, -ARROW_LENGTH * 0.5f * grow), dir = new Vector3f(0f, 0f, 1f);
 		Looks.held(pose, collector, p -> Bow.arrow(p, nock, dir, grow, 0f, s.age, ink(s), 13));
+	}
+
+	/** The bow as its own archer sees it (decision 139): {@code pose} is the view's space, {@link OwnBow} says where it is. */
+	public static void own(PoseStack pose, SubmitNodeCollector collector, Sample s) {
+		Matrix4f frame = OwnBow.frame(pull(s), new Matrix4f());
+		Vector3f drawn = new Matrix4f(frame).invert().transformPosition(OwnBow.jaw());
+		pose.pushPose();
+		pose.mulPose(frame);
+		drawBow(pose, collector, s, drawn, OwnBow.rest());
+		float forming = arrowInHand(s);
+		if (forming > 0f) {
+			// the new arrow forms right on the string
+			pose.translate(0.03f, 0f, TIP_Z + ARROW_LENGTH * 0.5f);
+			arrow(pose, collector, s, forming);
+		}
+		pose.popPose();
 	}
 
 	private static Ink ink(Sample s) {

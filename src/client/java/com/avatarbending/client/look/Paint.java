@@ -32,6 +32,8 @@ public final class Paint {
 	public float time;
 	/** How light it is here, 0 to 1 (fire and light ignore it). */
 	public float light = 1f;
+	/** What a hand or an arm carries: it never breaks up for being near the eye. */
+	public boolean held;
 
 	private Layer layer = Layer.FLAME;
 	private int form, ink, grain = G16, seed, sheer;
@@ -49,7 +51,17 @@ public final class Paint {
 		cam.set(cx, cy, cz);
 		this.time = time;
 		this.light = light;
+		held = false;
 		return this;
+	}
+
+	/**
+	 * How big something round at this place may be, if it would like to be {@code size}, for whoever stands right beside
+	 * it: never so big that nothing else is left to see. The others see all of it.
+	 */
+	public float room(float x, float y, float z, float size) {
+		float dx = x - cam.x, dy = y - cam.y, dz = z - cam.z;
+		return Math.min(size, 0.42f * (float) Math.sqrt(dx * dx + dy * dy + dz * dz));
 	}
 
 	public Mesh mesh(Layer layer) {
@@ -145,7 +157,7 @@ public final class Paint {
 	}
 
 	private int code() {
-		return sheer << 13 | (closed ? 1 << 12 : 0) | grain << 9 | form << 4 | ink;
+		return (held ? 1 << 15 : 0) | sheer << 13 | (closed ? 1 << 12 : 0) | grain << 9 | form << 4 | ink;
 	}
 
 	private static int size(float half, float len) {

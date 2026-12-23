@@ -48,15 +48,17 @@ public final class Boom extends Act {
 			for (int i = 0; i < n; i++) {
 				int k = age * 7 + i;
 				m.add(Motes.Kind.SMOKE, Ink.SMOKE, x + Rand.s(seed, k) * 0.55 * size + nx * 0.3 * size, y + ny * 0.35 * size + Rand.f(seed, k + 1) * 0.45 * size, z + Rand.s(seed, k + 2) * 0.55 * size + nz * 0.3 * size,
-						Rand.s(seed, k + 3) * 0.03, 0.045 + 0.03 * Rand.f(seed, k + 4), Rand.s(seed, k + 5) * 0.03, 0.42f * size * Rand.in(seed, k + 6, 0.7f, 1.15f), 18 + 14 * Rand.f(seed, k + 7));
+						Rand.s(seed, k + 3) * 0.03, 0.06 + 0.04 * Rand.f(seed, k + 4), Rand.s(seed, k + 5) * 0.03, 0.36f * size * Rand.in(seed, k + 6, 0.7f, 1.15f), 18 + 14 * Rand.f(seed, k + 7));
 			}
 		}
 	}
 
 	@Override
 	public void draw(Paint p, float ox, float oy, float oz, float t) {
-		float s = size, k = t / life;
-		float cx = ox + nx * s * 0.25f, cy = oy + ny * s * 0.25f, cz = oz + nz * s * 0.25f;
+		float k = t / life;
+		float cx = ox + nx * size * 0.25f, cy = oy + ny * size * 0.25f, cz = oz + nz * size * 0.25f;
+		// whoever set it off stands right beside it: for them it stays small enough to see past
+		float s = p.room(cx, cy, cz, size);
 		// the flash
 		if (t < 3.5f) {
 			float f = Rand.hump(t / 3.6f + 0.05f, 0.35f);
@@ -91,8 +93,8 @@ public final class Boom extends Act {
 		}
 		// the ring along the surface it struck
 		if (surface && k < 0.6f) {
-			float w = s * 2.6f;
-			p.use(Layer.MARK, 3, ink).grain(s > 2f ? Paint.G8 : Paint.G16).seed(seed).tone(1f, Rand.out(k / 0.6f, 2f), 1f).life(1f - Rand.smooth(0.3f, 0.6f, k));
+			float w = size * 2.6f;
+			p.use(Layer.MARK, 3, ink).grain(size > 2f ? Paint.G8 : Paint.G16).seed(seed).tone(1f, Rand.out(k / 0.6f, 2f), 1f).life(1f - Rand.smooth(0.3f, 0.6f, k));
 			onSurface(p, ox, oy, oz, w);
 		}
 	}

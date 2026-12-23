@@ -10,7 +10,7 @@ layout(location = 0) out vec4 fragColor;
 
 void main() {
     Spot s = spot();
-    float sd = seed(), gone = 1.0 - vColor.a;
+    float sd = seed(), gone = 1.0 - vColor.a * whole(s);
     int f = form();
     vec3 c;
     if (f <= 1) {

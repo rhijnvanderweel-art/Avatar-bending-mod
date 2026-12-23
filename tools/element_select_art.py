@@ -161,14 +161,9 @@ def cards(d):
         letters = np.zeros(inside.shape, bool)
         letters[222:250, 40:140] = (like(c, NAME, 3) | like(c, NAME_SHADOW, 3))[222:250, 40:140]
         letters = ndimage.binary_dilation(letters)
-        if name == "water":
-            # the sea's glints run on under the name: its rows continue from both sides
-            for to, start, step in ((40, 39, -1), (72, 141, 1), (104, 175, -1)):
-                wide = 32 if to < 104 else 36
-                art[222:250, to:to + wide] = art[222:250, start:start + step * wide:step]
-        else:
-            smooth = fill(art, letters, across=0.6, down=0.4)
-            art = np.where(letters[..., None], smooth + grain(rng, inside.shape, 0.9), art)
+        # (the sea's glints lie flat: they run on through the letters along their rows)
+        smooth = fill(art, letters, across=1.0 if name == "water" else 0.6, down=0.02 if name == "water" else 0.4)
+        art = np.where(letters[..., None], smooth + grain(rng, inside.shape, 0.9), art)
         # the line under the frame: the design's halves lie half a pixel apart
         art = line(art, c)
         rgba = np.dstack([art.clip(0, 255), np.where(cut[name], 0, 255)]).astype(np.uint8)
@@ -358,6 +353,22 @@ def streaks(rng, drawn, art, behind, veil):
     return out
 
 
+def spires(rng, full):
+    """The design's outermost pines end in flat stumps: each gets the thin top a pine has."""
+    for x0, x1, y, high in ((FIRST - 5, FIRST + 4, 353, 19), (47, 52, 349, 17), (1084, 1089, 364, 16), (1093, 1099, 360, 19)):
+        middle, wide = (x0 + x1) / 2.0, (x1 - x0) / 2.0 + 0.5
+        for k in range(high):
+            # every bough starts narrow under the one above it
+            bough = 0.62 + 0.38 * ((k % 6) / 5.0)
+            half = wide * (k / high) ** 0.8 * bough + rng.uniform(-0.3, 0.3)
+            a, b = int(round(middle - half)), int(round(middle + half))
+            full[y - high + k, max(0, a):b + 1] = (18, 37, 47) + grain(rng, (1,), 0.9)[0]
+    # the wood behind the last card ends in a straight side, and the pine beside it is cut open: two whole ones before them
+    whole = pines(rng, full.shape[:2], ((1077, 371, 446, 14), (FIRST + 1076, 362, 446, 17)))
+    whole[:, FIRST + 1077:] = False
+    full[whole] = (np.array([18, 37, 47]) + grain(rng, whole.shape, 0.9))[whole]
+
+
 def background(d):
     rng = np.random.default_rng(1390)
     art, seen = landscape(d)
@@ -388,6 +399,10 @@ def background(d):
     off = np.where(hole[..., None], 0.0, (art - drawn).clip(-9, 9))
     off = fill(off, behind & inner)
     full = np.where((behind & inner)[..., None], drawn + off, full)
+    # the thin line left of the name lies on a row the screen lost: it is the right one's mirror image
+    full[66, 331:370] = (219, 182, 116)
+    hole[66, 331:370] = False
+    spires(rng, full)
     # what the design cuts off left and right goes on as in a mirror
     full[:, :FIRST] = full[:, 2 * FIRST - 1:FIRST - 1:-1]
     last = FIRST + 1076

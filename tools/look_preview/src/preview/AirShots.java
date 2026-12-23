@@ -274,7 +274,7 @@ final class AirShots {
 
 			@Override
 			void draw(Paint p, float t) {
-				Vector3f o = Main.ORIGIN, h = self ? new Vector3f(-0.40f, -0.42f, 0.95f) : d.hand(true).sub(o);
+				Vector3f o = Main.ORIGIN, h = d.hand(true).sub(o);
 				Blade.charge(p, new Vector3f(-o.x, -o.y, -o.z), 1.8f, h, Rand.clamp01(t / 40f), Rand.clamp01(t / 5f), self, 5);
 			}
 		};
@@ -302,7 +302,7 @@ final class AirShots {
 			@Override
 			void draw(Paint p, float t) {
 				Vector3f o = Main.ORIGIN;
-				Vector3f r = self ? new Vector3f(-0.34f, 1.24f, 0.62f).sub(o) : d.hand(true).sub(o), l = self ? new Vector3f(0.34f, 1.24f, 0.62f).sub(o) : d.hand(false).sub(o);
+				Vector3f r = d.hand(true).sub(o), l = d.hand(false).sub(o);
 				float grow = Rand.clamp01(t / 8f);
 				Vortex.draw(p, r, l, new Vector3f(-o.x, 1.45f - o.y, reach - o.z), 0.9f, grow, self, 5);
 				if (!self) Vortex.caught(p, -o.x, 0.15f - o.y, 2.7f - o.z, 0.55f, 1.8f, grow, 9);

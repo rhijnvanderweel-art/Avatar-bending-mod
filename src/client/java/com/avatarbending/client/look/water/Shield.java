@@ -33,13 +33,14 @@ public final class Shield {
 		float t = p.time, open = Rand.back(grow);
 		F.set(at, dir);
 		if (moon) moon(p, radius * open, wear, self, 0f, ink, seed);
-		else plate(p, radius * open, 1f - wear * 0.27f, self ? 2 : 0, 0.075f, ink, seed, 0.9f + 0.6f * (1f - grow), t);
+		// (its own bender looks at the hollow side: bulging as much, its edges would seem to bend inwards)
+		else plate(p, radius * open, 1f - wear * 0.27f, self ? 2 : 0, self ? -0.02f : 0.075f, ink, seed, 0.9f + 0.6f * (1f - grow), t);
 	}
 
 	/** The plate, bulging forward by {@code bulge} of its size. */
 	private static void plate(Paint p, float r, float whole, int sheer, float bulge, Ink ink, int seed, float speed, float t) {
 		int n = 12;
-		p.use(Layer.WATER, PLATE, ink).grain(Paint.G16).seed(seed).tone(p.light, 0.5f, speed * 0.4f).life(whole).sheer(sheer);
+		p.use(Layer.WATER, PLATE, ink).grain(sheer == 0 ? Paint.G16 : Paint.G48).seed(seed).tone(p.light, 0.5f, speed * 0.4f).life(whole).sheer(sheer);
 		for (int i = 0; i <= n; i++) {
 			float y = i / (float) n * 2f - 1f;
 			for (int j = 0; j <= n; j++) {
@@ -164,14 +165,16 @@ public final class Shield {
 		public void draw(Paint p, float ox, float oy, float oz, float t) {
 			float k = t / life;
 			if (burst || k > 0.62f) return;
+			// right before the eye it is the bender's own: thin enough to look through
+			boolean own = ox * ox + oy * oy + oz * oz < 3f * size * size;
 			if (moon) {
 				F.set(ox, oy, oz, nx, ny, nz);
-				moon(p, size, 0, false, Math.min(1f, k * 1.6f), ink, seed);
+				moon(p, size, 0, own, Math.min(1f, k * 1.6f), ink, seed);
 				return;
 			}
 			// the plate sags, grows long and tears
 			F.set(ox, oy - 1.9f * k * k * size, oz, nx, ny, nz);
-			plate(p, size * (1f + 0.15f * k), 1f - k * 1.55f, 0, 0.075f * (1f - k), ink, seed, 0.6f, p.time);
+			plate(p, size * (1f + 0.15f * k), 1f - k * 1.55f, own ? 2 : 0, own ? -0.02f : 0.075f * (1f - k), ink, seed, 0.6f, p.time);
 		}
 	}
 }

@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import org.joml.Matrix4f;
+
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
 import net.minecraft.client.Minecraft;
@@ -22,6 +24,7 @@ import com.avatarbending.anim.AnimationDef.Channel;
 import com.avatarbending.anim.AnimationDef.Keyframe;
 import com.avatarbending.anim.AnimationRegistry;
 import com.avatarbending.anim.Easing;
+import com.avatarbending.client.look.OwnArm;
 import com.avatarbending.client.render.FrozenPoses;
 import com.avatarbending.config.BendingConfig;
 
@@ -71,6 +74,27 @@ public final class PoseLayer {
 		float attach;
 		/** Weight of the animations whose arms follow the head (see AnimationDef.aimArms). */
 		float aim;
+		/** How much of the torso's lean comes from animations that bend it at the hips (see AnimationDef.overHips). */
+		float hips;
+		/** How far the moves shown on a bender's own arms pose the right and the left one (decision 139). */
+		final float[] own = new float[2];
+
+		public float own(boolean right) {
+			return own[right ? 0 : 1];
+		}
+
+		/**
+		 * An arm of this pose as its own bender sees it: from the arm's space to the view's (see {@link OwnArm}). The arms
+		 * are fixed to the view, so what makes them follow the head on the body is left out.
+		 */
+		public Matrix4f ownArm(boolean right, boolean main, float down, OwnArm.Hold hold, Matrix4f out) {
+			int k = (right ? Bone.RIGHT_ARM : Bone.LEFT_ARM).ordinal(), b = Bone.BODY.ordinal(), root = Bone.ROOT.ordinal();
+			float side = right ? -5f : 5f, by = rot[b][1] * weight[b];
+			float x = side + (side * Mth.cos(by) - side) * attach, z = -side * Mth.sin(by) * attach;
+			// the body's own lunge drives the arm on as well: the eye stays where it is
+			z += pos[k][2] + pos[root][2] * weight[root];
+			return OwnArm.at(right, main, down, x + pos[k][0], 2f + pos[k][1], z, rot[k][0], rot[k][1] + by * attach, rot[k][2], hold, own(right), out);
+		}
 
 		/**
 		 * The blade in a fist (decision 125; see {@link Bone#RIGHT_BLADE}): fills {@code out} with swing, plane and roll
@@ -243,6 +267,11 @@ public final class PoseLayer {
 			}
 			pose.weight[k] = Math.max(pose.weight[k], bw);
 			pose.additive[k] = inst.def.additive.contains(bone);
+			if (bone == Bone.BODY) pose.hips += ((inst.def.overHips ? 1f : 0f) - pose.hips) * (layered ? bw : 1f);
+			if (bone == Bone.RIGHT_ARM || bone == Bone.LEFT_ARM) {
+				int arm = bone == Bone.RIGHT_ARM ? 0 : 1;
+				pose.own[arm] = shownOnOwnArms(inst.def.id) ? Math.max(pose.own[arm], bw) : pose.own[arm] * (1 - bw);
+			}
 		}
 		float aw = successor != null && !successor.attachArms ? w * (1 - successorWeight) : w;
 		if (inst.def.attachArms) pose.attach = Math.max(pose.attach, aw);
@@ -260,6 +289,15 @@ public final class PoseLayer {
 			for (int a = 0; a < 3; a++) pose.fpRot[k][a] = r[a] * DEG * scale;
 			pose.fpWeight[k] = Math.max(pose.fpWeight[k], w);
 		}
+	}
+
+	/**
+	 * The moves whose real animation is seen on one's own arms (decision 139): those of the four elements and the beam
+	 * clash. The glider, the sub-elements and the Avatar State keep the game's hand with their {@code first_person} keys.
+	 */
+	private static boolean shownOnOwnArms(String id) {
+		return id.startsWith("air/") && !id.startsWith("air/staff_glide") && !id.startsWith("air/staff_boost") || id.startsWith("water/") || id.startsWith("fire/")
+				|| id.startsWith("earth/") || id.startsWith("common/clash_") || id.startsWith("common/stance_");
 	}
 
 	private static float time(Instance inst, long now, float partialTick) {
@@ -322,6 +360,26 @@ public final class PoseLayer {
 		}
 		applyPart(model.rightLeg, pose, Bone.RIGHT_LEG);
 		applyPart(model.leftLeg, pose, Bone.LEFT_LEG);
+		if (pose.hips > 0) bendAtHips(model, pose);
+	}
+
+	/** The model's torso turns about the neck: moves it and what hangs on it so it turns about its lower end instead. */
+	private static void bendAtHips(HumanoidModel<?> model, Pose pose) {
+		int k = Bone.BODY.ordinal();
+		float w = pose.weight[k], x = pose.rot[k][0] * w, y = pose.rot[k][1] * w, z = pose.rot[k][2] * w;
+		// where the turn takes the middle of the hips, 12 pixels under the neck
+		float down = 12f * Mth.cos(x), back = 12f * Mth.sin(x), side = back * Mth.sin(y);
+		float dx = (Mth.sin(z) * down - Mth.cos(z) * side) * pose.hips, dy = (12f - Mth.cos(z) * down - Mth.sin(z) * side) * pose.hips, dz = -back * Mth.cos(y) * pose.hips;
+		shift(model.head, dx, dy, dz);
+		shift(model.body, dx, dy, dz);
+		shift(model.rightArm, dx, dy, dz);
+		shift(model.leftArm, dx, dy, dz);
+	}
+
+	private static void shift(ModelPart part, float x, float y, float z) {
+		part.x += x;
+		part.y += y;
+		part.z += z;
 	}
 
 	private static void applyPart(ModelPart part, Pose pose, Bone bone) {

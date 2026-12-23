@@ -337,6 +337,29 @@ class Renderer:
         self.ubo["DynamicTransforms"].write(view.T.astype("f4").tobytes() + struct.pack("<4f", 1, 1, 1, 1))
         self.ubo["Projection"].write(proj.T.astype("f4").tobytes())
         self.ubo["Globals"].write(struct.pack("<3if3ff2f2i", 0, 0, 0, 0.0, 0, 0, 0, ((t + 1000) % 24000) / 24000.0, self.w, self.h, 0, 0))
+        self.layers(r)
+        if r.i():
+            # the own arms: over everything, with the hands' own field of view
+            self.fbo.color_mask = (False,) * 4
+            self.fbo.clear()
+            self.fbo.color_mask = (True,) * 4
+            self.fbo.use()
+            self.skins[r.i()].use(0)
+            hands = perspective(70, self.w / self.h)
+            for part in self.parts[2:4]:
+                self.skin["mvp"].write(hands.T.astype("f4").tobytes())
+                self.skin["model"].write(r.mat().T.astype("f4").tobytes())
+                self.skin["eye"] = (0.0, 0.0, 0.0)
+                self.skin["day"] = day
+                part.render()
+            # and what they carry
+            self.ubo["DynamicTransforms"].write(np.eye(4).astype("f4").tobytes() + struct.pack("<4f", 1, 1, 1, 1))
+            self.ubo["Projection"].write(hands.T.astype("f4").tobytes())
+            self.layers(r)
+        data = np.frombuffer(self.fbo.read(components=3), "u1").reshape(self.h, self.w, 3)[::-1]
+        return t, data
+
+    def layers(self, r):
         self.ink.use(0)
         self.atlas.use(1)
         for name in LAYERS:
@@ -349,8 +372,6 @@ class Renderer:
                 print("no shader for", name)
                 continue
             self.layer(name, f, k)
-        data = np.frombuffer(self.fbo.read(components=3), "u1").reshape(self.h, self.w, 3)[::-1]
-        return t, data
 
     def layer(self, name, f, k):
         c, n = self.ctx, len(f)

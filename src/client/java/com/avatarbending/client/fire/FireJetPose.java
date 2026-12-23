@@ -65,6 +65,13 @@ public final class FireJetPose {
 		model.body.xRot = Mth.lerp(w, model.body.xRot, 0f);
 		model.body.yRot = Mth.lerp(w, model.body.yRot, 0f);
 		model.body.zRot = Mth.lerp(w, model.body.zRot, 0f);
+		// every part back where it belongs on a straight body (a leaning torso has moved them, PoseLayer.bendAtHips)
+		place(model.head, w, 0f, 0f, 0f);
+		place(model.body, w, 0f, 0f, 0f);
+		place(model.rightArm, w, -5f, 2f, 0f);
+		place(model.leftArm, w, 5f, 2f, 0f);
+		place(model.rightLeg, w, -1.9f, 12f, 0f);
+		place(model.leftLeg, w, 1.9f, 12f, 0f);
 		// the right fist leads, straight out over the head; the left arm lies along the side
 		float sway = Mth.sin(state.ageInTicks * 0.35f) * 0.03f;
 		pose(model.rightArm, w, (float) -Math.PI + 0.05f, 0f, -0.06f + sway);
@@ -72,6 +79,12 @@ public final class FireJetPose {
 		// the legs together, pointed back, one bent a little
 		pose(model.rightLeg, w, 0.04f + sway, 0f, 0.03f);
 		pose(model.leftLeg, w, 0.18f - sway, 0f, -0.03f);
+	}
+
+	private static void place(net.minecraft.client.model.geom.ModelPart part, float w, float x, float y, float z) {
+		part.x = Mth.lerp(w, part.x, x);
+		part.y = Mth.lerp(w, part.y, y);
+		part.z = Mth.lerp(w, part.z, z);
 	}
 
 	private static void pose(net.minecraft.client.model.geom.ModelPart part, float w, float x, float y, float z) {

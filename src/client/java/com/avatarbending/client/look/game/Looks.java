@@ -319,6 +319,7 @@ public final class Looks {
 		if (level == null) return;
 		Matrix4f at = new Matrix4f(pose.last().pose());
 		HELD.begin(0f, 0f, 0f, time(level, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)), light);
+		HELD.held = true;
 		Paint.Move move = HELD.move(at);
 		look.draw(HELD);
 		move.back();

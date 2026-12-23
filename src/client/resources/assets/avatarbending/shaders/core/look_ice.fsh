@@ -18,7 +18,7 @@ void put(vec3 c) {
 
 void main() {
     Spot s = spot();
-    float t = ticks(), sd = seed(), gone = 1.0 - vColor.a;
+    float t = ticks(), sd = seed(), gone = 1.0 - vColor.a * whole(s);
     int f = form();
     if (f == 1) {
         // a snowflake: six feathered arms round a white heart; g: how far it has opened

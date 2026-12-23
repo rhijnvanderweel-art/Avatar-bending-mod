@@ -20,7 +20,7 @@ void main() {
     Spot s = spot();
     float t = ticks(), sd = seed();
     float hot = vColor.r * 2.0 - 1.0, rag = vColor.g * 2.0, speed = vColor.b * 4.0;
-    float gone = 1.0 - vColor.a;
+    float left = vColor.a * whole(s), gone = 1.0 - left;
     float h;
     int f = form();
     if (f == 0 || f == 6 || f == 7) {
@@ -47,12 +47,15 @@ void main() {
         }
         if (gone > 0.0 && n < gone * 1.12 - 0.06) discard;
         if (!gl_FrontFacing) {
-            fragColor = fogged(vec4(ink(n > 0.55 ? 2 : 1), 1.0));
+            // its inside is where it burns: white hot at the root, going over into red towards its end
+            h = 0.92 - s.p.y * 0.70 + (n - 0.5) * 0.85 + hot * 0.6 - gone * 0.5;
+            fragColor = fogged(vec4(heatTone(max(h, 0.16)), 1.0));
             return;
         }
-        float face = clamp(s.facing, 0.0, 1.0);
+        // (looking into its end every side lies along the view: there the flames burn as bright as they are)
+        float end = smoothstep(0.60, 0.94, s.end), face = mix(clamp(s.facing, 0.0, 1.0), 0.62, end);
         h = sqrt(face) * 1.12 - 0.22 + (n - 0.5) * (0.35 + 0.75 * rag) + hot - gone * 0.55;
-        if (f != 0) h -= s.p.y * 0.62 + smoothstep(0.16, 0.0, edge - s.p.y) * 0.25;
+        if (f != 0) h -= s.p.y * mix(0.62, 0.34, end) + smoothstep(0.16, 0.0, edge - s.p.y) * 0.25;
         if (gone > 0.0 && n < gone * 1.12 + 0.03) h = min(h, 0.1);
         fragColor = fogged(vec4(heatTone(h), 1.0));
         return;
@@ -78,7 +81,7 @@ void main() {
     } else if (f == 3) {
         // an ember: a little diamond, white in the middle
         float d = abs(p.x) + abs(p.y * 2.0 - 1.0);
-        if (d > vColor.a) discard;
+        if (d > left) discard;
         h = 1.0 - d * 0.9 + hot;
     } else if (f == 4) {
         // a puff seen as a round flame, rolling: noise eats it from its edge inwards
@@ -101,7 +104,7 @@ void main() {
         float along = s.uv.y * fq - q * 0.95 - t * 0.055 * speed + sd, id = floor(along), k = fract(along);
         float lone = noise2(vec2(id * 5.3 + sd, t * 0.11 * speed)), ends = sin(clamp(p.y, 0.0, 1.0) * 3.14159);
         float reach = (0.30 + 0.75 * lone) * pow(1.0 - abs(2.0 * k - 1.0), 0.75) * (0.35 + 0.65 * ends) + 0.10;
-        reach *= vColor.a;
+        reach *= left;
         if (q > reach || p.y > 1.0 || p.y < 0.0) discard;
         h = 0.98 - q / max(reach, 1e-3) * 0.55 - q * 0.5 + hot;
     } else if (f == 9) {

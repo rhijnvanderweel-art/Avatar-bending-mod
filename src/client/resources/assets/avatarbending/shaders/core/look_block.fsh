@@ -6,6 +6,7 @@
 // bent light shines out of its cracks. Colour: the light of the place times the block's tint; alpha: how much is left before it crumbles.
 // UV1 is the first pixel of the picture; the seed's lowest four bits are the picture's width (as a power of two).
 
+#define BLOCKS
 #include <avatarbending:look.glsl>
 
 uniform sampler2D Sampler1; // the game's one big picture of all blocks
@@ -44,13 +45,13 @@ void main() {
     }
     c *= vColor.rgb * shade;
     if (heat > 0.0) {
-        // cracks right through it, and the light of the bending in them
-        vec2 at2 = s.uv + 0.22 * vec2(noise2(s.uv * 3.0 + sd), noise2(s.uv * 3.0 + sd + 31.0)), w = cells(at2 * 1.45 + sd * vec2(1.7, 2.3));
-        float beat = 0.82 + 0.18 * sin(t * 0.22 + sd * 4.0), px = 1.0 / s.grain;
-        float wide = (0.026 + 0.080 * heat) * beat * clamp(noise2(s.uv * 1.9 + sd + 57.0) * 4.0 - 1.55, 0.0, 1.25);
-        if (wide < 0.012) w.y = 1.0;
-        if (w.y < wide) c = ink(w.y < wide * 0.42 ? 5 : w.y < wide * 0.76 ? 4 : 3);
-        else if (w.y < wide + px * 1.6) c *= 0.55;
+        // cracks right through it, and the light of the bending in them: never thinner than a texel, or they fall apart
+        vec2 at2 = s.uv + 0.22 * vec2(noise2(s.uv * 3.0 + sd), noise2(s.uv * 3.0 + sd + 31.0));
+        float d = borders(at2 * 1.45 + sd * vec2(1.7, 2.3)), one = 1.45 / s.grain;
+        float beat = 0.82 + 0.18 * sin(t * 0.22 + sd * 4.0), open = clamp(noise2(s.uv * 1.9 + sd + 57.0) * 4.0 - 1.75 + 0.45 * heat, 0.0, 1.2);
+        float wide = open < 0.10 ? 0.0 : max((0.014 + 0.050 * heat) * beat * open, 0.62 * one);
+        if (d < wide) c = ink(d < wide - 0.55 * one || heat > 0.9 ? 5 : heat > 0.5 ? 4 : 3);
+        else if (wide > 0.0 && d < wide + 0.85 * one) c *= 0.52;
     }
     fragColor = fogged(vec4(c, 1.0));
 }

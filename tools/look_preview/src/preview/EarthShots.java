@@ -229,9 +229,19 @@ final class EarthShots {
 					stroke(p, left.line(o.x, o.y, o.z, t), 6);
 				}
 				float since = t - start - hit, hot = hit < 0 ? 0f : since < 0f ? Rand.smooth(-3f, 0f, since) : 1f - Rand.smooth(1f, 7f, since);
-				for (int i = 2; i < 4; i++) {
+				for (int i = 2; i < 4 && !own; i++) {
 					Paint.Move m = p.move(new org.joml.Matrix4f().translation(-o.x, -o.y, -o.z).mul(d.part[i]));
-					Fists.draw(p, i == 2, Fake.MEADOW, t, move.endsWith("block") ? Rand.clamp01((t - start) / 4f) : 0f, (i == 2) == striking ? hot : 0f, t, 5 + i);
+					Fists.draw(p, i == 2, Fake.MEADOW, t, move.endsWith("block") ? Rand.clamp01((t - start) / 4f) : 0f, (i == 2) == striking ? hot : 0f, t, 5 + i, false);
+					m.back();
+				}
+			}
+
+			@Override
+			void held(Paint p, float t) {
+				float since = t - start - hit, hot = hit < 0 ? 0f : since < 0f ? Rand.smooth(-3f, 0f, since) : 1f - Rand.smooth(1f, 7f, since);
+				for (int i = 0; i < 2; i++) {
+					Paint.Move m = p.move(d.arm[i]);
+					Fists.draw(p, i == 0, Fake.MEADOW, t, move.endsWith("block") ? Rand.clamp01((t - start) / 4f) : 0f, (i == 0) == striking ? hot : 0f, t, 7 + i, true);
 					m.back();
 				}
 			}
@@ -240,6 +250,13 @@ final class EarthShots {
 				if (line != null) Grit.leaf(p, line, 0.17f, Rand.smooth(0.45f, 1.3f, line.length()), seed);
 			}
 		};
+	}
+
+	/** A shot seen through its bender's own eyes. */
+	private static Shot self(Shot s) {
+		s.dummies.get(0).hidden = s.own = true;
+		s.dummies.get(0).hold = com.avatarbending.client.look.OwnArm.Hold.STONES;
+		return s.see(0, 1.62f, 0, 0, 1.62f, 10, 70);
 	}
 
 	/** The stones of a suit coming off: let go, or broken. */
@@ -394,7 +411,7 @@ final class EarthShots {
 				if (t < ON) return;
 				Vector3f o = Main.ORIGIN;
 				float apart = Rand.clamp01((t - OFF) / 24f), full = Rand.smooth(0f, 14f, t - ON) * (1f - apart);
-				com.avatarbending.client.look.Haze.draw(p, -o.x, -o.y, -o.z, R, H, t - ON, full, apart, Ink.DUST, Veil.hue(0x977051), own, 5);
+				com.avatarbending.client.look.Haze.draw(p, -o.x, -o.y, -o.z, R, H, t - ON, full, apart, Ink.HAZE, Veil.hue(0x977051), own, 5);
 				Veil.swirls(p, -o.x, -o.y, -o.z, R, H, t - ON, full, own, 5);
 			}
 		};
@@ -497,6 +514,11 @@ final class EarthShots {
 			case "earth/fists_1" -> fists("earth/stone_fists_combo_1", 30).see(2.2f, 1.8f, 2.4f, 0, 1.1f, 0.5f, 50).when(30, 41, 1);
 			case "earth/fists_2" -> fists("earth/stone_fists_combo_2", 30).see(2.2f, 1.8f, 2.4f, 0, 1.1f, 0.5f, 50).when(30, 41, 1);
 			case "earth/fists_3" -> fists("earth/stone_fists_combo_3", 30).see(2.2f, 1.8f, 2.4f, 0, 1.1f, 0.5f, 50).when(30, 41, 1);
+			case "earth/fists_self" -> self(fists("earth/stone_fists_loop", 0)).when(2, 28, 2);
+			case "earth/fists_self_1" -> self(fists("earth/stone_fists_combo_1", 30)).when(30, 41, 1);
+			case "earth/fists_self_2" -> self(fists("earth/stone_fists_combo_2", 30)).when(30, 41, 1);
+			case "earth/fists_self_3" -> self(fists("earth/stone_fists_combo_3", 30)).when(30, 41, 1);
+			case "earth/fists_self_block" -> self(fists("earth/stone_fists_block", 30)).when(30, 41, 1);
 			case "earth/shed" -> shed(false);
 			case "earth/shed_broken" -> shed(true);
 			case "earth/fists_block" -> fists("earth/stone_fists_block", 30).see(1.4f, 1.7f, 2.9f, 0, 1.0f, 0.2f, 45).when(30, 41, 1);

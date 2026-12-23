@@ -53,7 +53,15 @@ final class FireLooks {
 		});
 		// the ball is thrown the moment the flag goes: nothing of it stays in the air behind it
 		Looks.worn("fire.fire_slam", 9, 1, (p, w) -> {
-			if (w.on) Puffs.held(p, w.feet.x, w.feet.y + w.height + 0.7f, w.feet.z, 0.7f, w.grow, Looks.fire(w.blue), w.seed);
+			if (!w.on) return;
+			if (w.self) {
+				// one's own is seen between the fists that raise it
+				float flat = (float) Math.sqrt(Math.max(0.01f, 1f - w.dir.y * w.dir.y)), up = 0.30f, ahead = 0.15f;
+				A.set(w.right).add(w.left).mul(0.5f).add(w.dir.x * ahead - w.dir.x * w.dir.y / flat * up, w.dir.y * ahead + flat * up, w.dir.z * ahead - w.dir.z * w.dir.y / flat * up);
+				Puffs.held(p, A.x, A.y, A.z, 0.30f, w.grow, Looks.fire(w.blue), w.seed);
+			} else {
+				Puffs.held(p, w.feet.x, w.feet.y + w.height + 0.7f, w.feet.z, 0.7f, w.grow, Looks.fire(w.blue), w.seed);
+			}
 		});
 		Looks.worn("fire.fire_jet", 3, 3, 128, new Flight());
 

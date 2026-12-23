@@ -60,8 +60,10 @@ bool broken(vec2 p, float gone) {
 void main() {
     Spot s = spot();
     float t = ticks(), sd = seed(), sh = sheer();
-    float foam = vColor.g, speed = vColor.b * 4.0, gone = 1.0 - vColor.a;
+    float foam = vColor.g, speed = vColor.b * 4.0;
     int f = form();
+    // (the shields are held right before the eye)
+    float left = vColor.a * (f == 10 || f == 11 ? 1.0 : whole(s)), gone = 1.0 - left;
     vec3 eye = -normalize(s.pos);
     if (f == 0 || f == 1) {
         // a stream: a closed body (0), or a flat band that is lit as if it were round (1)
@@ -88,7 +90,8 @@ void main() {
         float l = lightOn(n) + run * 0.95;
         // the thin dark rim round it
         float rim = f == 0 ? 0.30 : clamp(1.3 / (wide * s.grain), 0.0, 0.8);
-        rim = f == 0 ? rim : sqrt(max(0.0, 1.0 - (1.0 - rim) * (1.0 - rim))) * 0.92;
+        // (looking into the end of a stream there is no rim to see)
+        rim = f == 0 ? rim * (1.0 - smoothstep(0.62, 0.95, s.end)) : sqrt(max(0.0, 1.0 - (1.0 - rim) * (1.0 - rim))) * 0.92;
         if (foam > 0.0) {
             vec2 w = cells(vec2(a * 1.5, s.uv.y * 1.9 - t * 0.17 * speed) + sd);
             float froth = foam * 1.35 + run * 0.9 - 0.34 + 0.12 * l;
@@ -241,8 +244,11 @@ void main() {
         // the Tide Shield: the symbol's five-cornered plate, a white rim round a curling wave
         vec2 q = vec2(s.p.x, s.p.y * 2.0 - 1.0) * 1.03;
         vec2 m = vec2(abs(q.x), q.y);
-        float d = max(dot(m, vec2(0.502, 0.865)) - 0.865, max(dot(m, vec2(0.962, -0.273)) - 0.769, dot(m, vec2(0.649, -0.761)) - 0.761));
-        float ripple = 0.022 * sin(atan(q.y, q.x) * 9.0 - t * 0.35);
+        // (its corners rounded, as water has them)
+        float d = -0.075 * log2(exp2(-(0.865 - dot(m, vec2(0.502, 0.865))) / 0.075) + exp2(-(0.769 - dot(m, vec2(0.962, -0.273))) / 0.075)
+                + exp2(-(0.761 - dot(m, vec2(0.649, -0.761))) / 0.075));
+        d = -d;
+        float ripple = 0.012 * sin(atan(q.y, q.x) * 9.0 - t * 0.35);
         float px = 1.0 / (s.half_.x * s.grain), rim = max(0.085, px * 2.2) + 0.02 * foam;
         if (d + ripple > 0.0) discard;
         // blows tear holes in it, with foam round them
@@ -292,9 +298,9 @@ void main() {
         float edge = (0.36 + 0.44 * noise2(round_ * 1.25 + sd) + 0.20 * noise2(round_ * 3.1 + sd * 1.7)) * (1.0 - gone * gone * 0.7);
         if (r > edge) discard;
         float line = noise2(vec2(q.x * 3.0 + sd, q.y * 13.0 - t * 0.02));
-        if (r > edge - 1.4 / (s.half_.x * s.grain)) put(4, 0.62 * vColor.a);
-        else if (line > 0.84) put(4, 0.60 * vColor.a);
-        else put(line > 0.60 ? 2 : 1, 0.40 * vColor.a);
+        if (r > edge - 1.4 / (s.half_.x * s.grain)) put(4, 0.62 * left);
+        else if (line > 0.84) put(4, 0.60 * left);
+        else put(line > 0.60 ? 2 : 1, 0.40 * left);
         return;
     }
     if (f == 11) {

@@ -25,6 +25,7 @@ public enum Ink {
 	/** The gold the symbols set off their other colours with. */
 	GOLD(0x4A2A12, 0x8E5520, 0xD98A34, 0xFFB760, 0xFFD995, 0xFFFDE5, 0xFFB760),
 	/** White dust driven by wind: a cloud with teal shadows. */
+	HAZE(0x6B5B50, 0x938072, 0xBDA995, 0xE0D0BB, 0xF8EEDD, 0xFFFFFF, 0xFFFFFF),
 	CLOUD(0x5E93A4, 0x92C1CB, 0xC2E1E4, 0xE4F4F2, 0xF9FEFB, 0xFFFFFF, 0xFFB760);
 
 	/** Tones per ink in {@link #picture()} (six tones, the accent and a spare one, to keep the width a power of two). */

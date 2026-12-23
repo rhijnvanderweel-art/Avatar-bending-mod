@@ -53,6 +53,9 @@ public final class AnimationDef {
 	public record Keyframe(float t, float[] rot, float[] pos, Easing ease) {
 	}
 
+	/** The groups whose leaning torsos stay on their legs by themselves (see {@link #overHips}). */
+	private static final Set<String> ELEMENTS = Set.of("air/", "water/", "fire/", "earth/", "common/");
+
 	public final String id;
 	public final String rawJson;
 	public final float length;
@@ -77,6 +80,11 @@ public final class AnimationDef {
 	 * turn from the body are added to both arms, so a pose authored looking straight ahead aims up, down and aside.
 	 */
 	public final boolean aimArms;
+	/**
+	 * A torso that leans bends at the hips instead of the neck (decision 139): it, the head and the arms are moved along
+	 * so its lower end stays on the legs. So in every animation of the four elements that does not place the legs itself.
+	 */
+	public final boolean overHips;
 
 	private AnimationDef(String id, String rawJson, JsonObject o) {
 		this.id = id;
@@ -110,6 +118,15 @@ public final class AnimationDef {
 			for (JsonElement e : o.getAsJsonArray("additive")) add.add(Bone.byName(e.getAsString()));
 		}
 		this.additive = Collections.unmodifiableSet(add);
+		this.overHips = o.has("over_hips") ? o.get("over_hips").getAsBoolean() : ELEMENTS.contains(id.substring(0, id.indexOf('/') + 1)) && !placed(Bone.RIGHT_LEG) && !placed(Bone.LEFT_LEG);
+	}
+
+	/** Whether this animation moves a bone from where it is, not only turns it. */
+	private boolean placed(Bone bone) {
+		for (Keyframe k : bones.getOrDefault(bone, List.of())) {
+			for (float v : k.pos()) if (Math.abs(v) > 0.01f) return true;
+		}
+		return false;
 	}
 
 	public static AnimationDef parse(String id, String rawJson, JsonObject o) {

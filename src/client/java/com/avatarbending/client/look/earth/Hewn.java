@@ -21,11 +21,13 @@ public final class Hewn {
 	private final float[] px = new float[LEVELS * RING], py = new float[LEVELS * RING], pz = new float[LEVELS * RING];
 	private final float[] at = new float[12], uv = new float[8];
 	private int n, seed, pale;
+	private boolean fine;
 	private float rough, ou, ov, ow, mx, mz;
 
 	/** Begins a body; {@code rough} is how far its corners may lie off the square, in blocks. */
 	public Hewn start(int seed, float rough) {
 		n = pale = 0;
+		fine = false;
 		this.seed = seed;
 		this.rough = rough;
 		ou = ov = ow = mx = mz = 0f;
@@ -43,6 +45,12 @@ public final class Hewn {
 	/** Dressed stone, pale as in the symbols: its top (1), or all of it (2). */
 	public Hewn pale(int how) {
 		pale = how;
+		return this;
+	}
+
+	/** A small thing seen close: its cracks are drawn twice as fine as the pictures of the blocks. */
+	public Hewn fine() {
+		fine = true;
 		return this;
 	}
 
@@ -99,7 +107,7 @@ public final class Hewn {
 
 	private void pen(Paint p, Stuff s, int form, Ink glow, int heat, float dim, float life) {
 		float l = p.light * dim;
-		p.block(form, s, glow, heat).seed(seed).tone(l, l, l).life(life);
+		p.block(form, s, glow, heat).grain(fine ? Paint.G32 : Paint.G16).seed(seed).tone(l, l, l).life(life);
 	}
 
 	private void cap(Paint p, int k, boolean under) {

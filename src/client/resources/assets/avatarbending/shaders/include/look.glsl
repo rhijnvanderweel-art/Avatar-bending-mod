@@ -68,6 +68,27 @@ vec2 cells(vec2 p) {
     return vec2(a, b - a);
 }
 
+/** The distance to the nearest border between two cells: cracks as wide everywhere as they should be. */
+float borders(vec2 p) {
+    vec2 i = floor(p), f = fract(p), home = vec2(0.0), at = vec2(0.0);
+    float a = 8.0;
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            vec2 g = vec2(float(x), float(y)), r = g + vec2(hash2(i + g), hash2(i + g + 41.7)) - f;
+            float d = dot(r, r);
+            if (d < a) { a = d; at = r; home = g; }
+        }
+    }
+    a = 8.0;
+    for (int y = -2; y <= 2; y++) {
+        for (int x = -2; x <= 2; x++) {
+            vec2 g = home + vec2(float(x), float(y)), r = g + vec2(hash2(i + g), hash2(i + g + 41.7)) - f, way = r - at;
+            if (dot(way, way) > 1e-5) a = min(a, dot(0.5 * (at + r), normalize(way)));
+        }
+    }
+    return a;
+}
+
 // ------------------------------------------------------------------ pixels
 
 const float GRAINS[8] = float[8](8.0, 12.0, 16.0, 24.0, 32.0, 48.0, 64.0, 96.0);
@@ -78,18 +99,25 @@ struct Spot {
     vec3 pos;     // camera-relative
     vec3 normal;
     float facing; // 1 looking straight at the surface, 0 along it; below 0 from behind
+    float end;    // 1 looking along the way v runs (into the end of a stream), 0 across it
     vec2 half_;   // half the width and the length, in blocks
     float grain;  // texels to a block here
 };
 
 /**
- * Where this pixel lies, moved to the middle of its texel. Far away the texels grow, so a small shape never shimmers.
+ * Where this pixel lies, moved to the middle of its texel. Far away the texels grow, so a small shape never shimmers;
+ * very near they shrink (BLOCKS keeps those of the world's own pictures).
  * The position and the direction of the surface are carried along to the texel's middle by their slopes on the screen.
  */
 Spot spot() {
     Spot s;
     vec2 dx = dFdx(vUv), dy = dFdy(vUv);
     float grain = GRAINS[(vCode.x >> 9) & 7];
+#ifndef BLOCKS
+    // right before the eye a texel would be as big as a tile: the nearer, the finer
+    float tile = 1.0 / (grain * max(0.05, length(vPos)) * 0.028);
+    if (tile > 1.0) grain *= exp2(ceil(log2(tile)));
+#endif
     float foot = max(length(vec2(dx.x, dy.x)), length(vec2(dx.y, dy.y))) * grain;
     if (foot > 1.0) grain /= exp2(ceil(log2(foot)));
     s.grain = grain;
@@ -103,13 +131,26 @@ Spot spot() {
         float most = 48.0;
         if (len > most) move *= most / len;
     }
-    s.pos = vPos + dFdx(vPos) * move.x + dFdy(vPos) * move.y;
+    vec3 px = dFdx(vPos), py = dFdy(vPos), run = py * dx.x - px * dy.x;
+    s.pos = vPos + px * move.x + py * move.y;
+    float far = length(run) * length(vPos);
+    s.end = far > 1e-12 ? abs(dot(run, vPos)) / far : 0.0;
     vec3 n = vNormal + dFdx(vNormal) * move.x + dFdy(vNormal) * move.y;
     s.normal = normalize(dot(n, n) > 1e-6 ? n : vec3(0.0, 1.0, 0.0));
     s.facing = dot(s.normal, -normalize(s.pos));
     s.half_ = max(vSize, vec2(1e-3));
     s.p = vec2(s.uv.x / s.half_.x, s.uv.y / s.half_.y);
     return s;
+}
+
+/**
+ * 1 whole .. 0 gone: what comes too near the eye for its size breaks up, so nothing ever lies over the view like a sheet.
+ * What a hand holds (bit 15) never does.
+ */
+float whole(Spot s) {
+    if (((vCode.x >> 15) & 1) != 0) return 1.0;
+    float r = min(0.55, closedShape() ? s.half_.x / 3.14159 : s.half_.x);
+    return smoothstep(0.10 + 0.9 * r, 0.30 + 2.1 * r, length(s.pos));
 }
 
 // ------------------------------------------------------------------ inks

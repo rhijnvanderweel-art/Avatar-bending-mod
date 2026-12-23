@@ -1,8 +1,10 @@
 package preview;
 
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import com.avatarbending.client.look.Ink;
+import com.avatarbending.client.look.OwnArm;
 import com.avatarbending.client.look.Paint;
 import com.avatarbending.client.look.Rand;
 import com.avatarbending.client.look.fire.Boom;
@@ -12,12 +14,75 @@ import com.avatarbending.client.look.fire.Crown;
 import com.avatarbending.client.look.fire.Daggers;
 import com.avatarbending.client.look.fire.Guard;
 import com.avatarbending.client.look.fire.Jets;
+import com.avatarbending.client.look.fire.OwnBow;
 import com.avatarbending.client.look.fire.Puffs;
 import com.avatarbending.client.look.fire.Scorch;
 import com.avatarbending.client.look.fire.Torrent;
 
 /** The moves the preview can show, by name. */
 final class Shots {
+	/** Fire Daggers through their bender's own eyes: lit, held up, then a strike of the combo (0: none). */
+	private static Shot daggers(int strike) {
+		return new Shot() {
+			final Dummy d = dummy(0, 0, 0, 0, 0).play("fire/fire_daggers_start", 0, 8).play("fire/fire_daggers_loop", 8);
+
+			{
+				if (strike > 0) d.play("fire/fire_daggers_combo_" + strike, 30);
+				d.hidden = own = true;
+				d.hold = OwnArm.Hold.BLADES;
+				see(0, 1.62f, 0, 0, 1.62f, 10, 70);
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+			}
+
+			@Override
+			void held(Paint p, float t) {
+				float grow = Rand.clamp01(t / 6f);
+				for (int i = 0; i < 2; i++) {
+					float[] b = d.blade[i];
+					Paint.Move m = p.move(Daggers.own(d.arm[i], i == 0, b[0], new Matrix4f()));
+					Daggers.draw(p, 0.85f * (1f + b[3]) * grow, grow, b[4], t + 7.3f * i, Ink.FIRE, i == 0 ? 5 : 11);
+					m.back();
+				}
+			}
+		};
+	}
+
+	/** The Fire Bow through its archer's own eyes: formed, an arrow on it, drawn. */
+	private static Shot bow() {
+		return new Shot() {
+			final Dummy d = dummy(0, 0, 0, 0, 0);
+
+			{
+				d.hidden = own = true;
+				see(0, 1.62f, 0, 0, 1.62f, 10, 70).when(2, 46, 4);
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+			}
+
+			@Override
+			void held(Paint p, float t) {
+				float pull = Rand.smooth(20, 28, t);
+				Matrix4f frame = OwnBow.frame(pull, new Matrix4f());
+				for (int i = 0; i < 2; i++) {
+					OwnBow.arm(i == 0, pull, d.arm[i]);
+					OwnArm.flesh(d.arm[i], i == 0, 0.8f, OwnArm.stretch(d.arm[i]), d.flesh[i]);
+				}
+				Vector3f hand = new Matrix4f(frame).invert().transformPosition(OwnBow.jaw());
+				Vector3f nock = new Vector3f(0f, 0f, Bow.TIP_Z).lerp(new Vector3f(hand.x, hand.y, Math.min(hand.z, Bow.TIP_Z)), pull);
+				Vector3f from = new Vector3f(nock).add(0.03f, 0f, 0f), dir = OwnBow.rest().sub(nock).normalize();
+				Paint.Move m = p.move(frame);
+				Bow.draw(p, Rand.back(Rand.clamp01(t / 12f)), pull, nock, t, Ink.FIRE, 5);
+				Bow.arrow(p, from, dir, Rand.clamp01((t - 12) / 5f), Rand.clamp01((t - 28) / 12f), t, Ink.FIRE, 9);
+				m.back();
+			}
+		};
+	}
+
 	static Shot make(String name) {
 		if (name.startsWith("water/")) return WaterShots.make(name);
 		if (name.startsWith("air/")) return AirShots.make(name);
@@ -122,6 +187,7 @@ final class Shots {
 					m.back();
 				}
 			};
+			case "fire/bow_self" -> bow();
 			case "fire/shot" -> new Shot() {
 				{
 					see(7.5f, 4f, -2f, 0, 1.4f, 7, 60).when(0, 22, 2);
@@ -149,6 +215,11 @@ final class Shots {
 					m.back();
 				}
 			};
+			case "fire/daggers_self" -> daggers(0).when(2, 28, 2);
+			case "fire/daggers_self_1" -> daggers(1).when(30, 41, 1);
+			case "fire/daggers_self_2" -> daggers(2).when(30, 41, 1);
+			case "fire/daggers_self_3" -> daggers(3).when(30, 41, 1);
+			case "fire/daggers_self_4" -> daggers(4).when(30, 45, 1);
 			case "fire/jets" -> new Shot() {
 				{
 					dummy(0, 0.6f, 0, 0, 0).play("fire/fire_jet_loop", 0);
@@ -201,6 +272,52 @@ final class Shots {
 					if (t < 12) Puffs.held(p, -o.x, 2.5f - o.y, -o.z, 0.7f, Rand.clamp01(t / 9f), Ink.FIRE, 5);
 				}
 			};
+			case "fire/slam_self" -> new Shot() {
+				final Dummy d = dummy(0, 0, 0, 0, 0);
+
+				{
+					d.play("fire/fire_slam", 0);
+					d.hidden = own = true;
+					see(0, 1.62f, 0, 0, 1.0f, 10, 70).when(2, 46, 3);
+				}
+
+				@Override
+				void tick(int t) {
+					if (t == 16) {
+						stage.play(new Boom(Ink.FIRE, 3.6f, 0, 1, 0, true)).at(0, 0.05, 3);
+						stage.play(new Crown(Ink.FIRE, 3.6f)).at(0, 0.0, 3);
+						stage.play(new Scorch(3.2f, 0, 1, 0, false)).at(0, 0.0, 3);
+					}
+				}
+
+				@Override
+				void draw(Paint p, float t) {
+					Vector3f o = Main.ORIGIN, r = d.hand(true), l = d.hand(false);
+					float in = Rand.clamp01(t / 9f);
+					if (t < 14) Puffs.held(p, (r.x + l.x) * 0.5f - o.x, (r.y + l.y) * 0.5f + 0.30f - o.y, (r.z + l.z) * 0.5f + 0.15f - o.z, 0.30f, in, Ink.FIRE, 5);
+				}
+			};
+			case "fire/fireball_self" -> new Shot() {
+				final Dummy d = dummy(0, 0, 0, 0, 0);
+				final Vector3f from = new Vector3f();
+
+				{
+					d.play("fire/fireball_r", 0);
+					d.hidden = own = true;
+					see(0, 1.62f, 0, 0, 1.62f, 10, 70).when(1, 12, 1);
+				}
+
+				@Override
+				void draw(Paint p, float t) {
+					float rel = 5f;
+					if (t <= rel) return;
+					Vector3f o = Main.ORIGIN;
+					float gone = (t - rel) * 1.7f;
+					from.set(-0.30f, 1.36f, 0.6f);
+					Vector3f way = new Vector3f(0, 1.62f, 14).sub(from).normalize();
+					Comet.draw(p, from.x + way.x * gone - o.x, from.y + way.y * gone - o.y, from.z + way.z * gone - o.z, way.x, way.y, way.z, 0.30f, Math.min(1f, (t - rel) / 3f), gone, Ink.FIRE, 7, t);
+				}
+			};
 			case "fire/puffs" -> new Shot() {
 				{
 					see(0, 1.6f, -4.2f, 0, 1.2f, 0, 55).when(0, 11, 1);
@@ -224,10 +341,12 @@ final class Shots {
 	}
 
 	private static Shot torrent(Torrent.Kind kind, Ink ink, String start, String loop, float range, float radius, boolean self) {
+		// the fire leaves the fists on the animation's release
+		int out = kind == Torrent.Kind.STREAM ? 4 : 10;
 		return new Shot() {
 			{
-				dummy(0, 0, 0, 0, 0).play(start, 0).play(loop, 8);
-				when(6, 28, 2);
+				dummy(0, 0, 0, 0, 0).play(start, 0).play(loop, out + 2);
+				when(out, out + 22, 2);
 				if (self) {
 					own = true;
 					dummies.get(0).hidden = true;
@@ -237,16 +356,16 @@ final class Shots {
 
 			@Override
 			void tick(int t) {
-				if (t > 10) Torrent.tick(stage, 0, 1.62, 0, new Vector3f(0, 0, 1), range, radius, kind, ink, self, t);
+				if (t > out + 4) Torrent.tick(stage, 0, 1.62, 0, new Vector3f(0, 0, 1), range, radius, kind, ink, self, t);
 			}
 
 			@Override
 			void draw(Paint p, float t) {
-				if (t < 6) return;
+				if (t < out) return;
 				Vector3f o = Main.ORIGIN;
 				Dummy d = dummies.get(0);
-				Vector3f r = self ? new Vector3f(-0.4f, 1.2f, 0.95f) : d.hand(true), l = self ? new Vector3f(0.4f, 1.2f, 0.95f) : d.hand(false);
-				Torrent.draw(p, r.sub(o), l.sub(o), new Vector3f(0, 1.62f, 0).sub(o), new Vector3f(0, 0, 1), range, radius, Math.min(1f, (t - 6) / 5f), kind, ink, self, 3);
+				Vector3f r = d.hand(true), l = d.hand(false);
+				Torrent.draw(p, r.sub(o), l.sub(o), new Vector3f(0, 1.62f, 0).sub(o), new Vector3f(0, 0, 1), range, radius, Math.min(1f, (t - out) / 5f), kind, ink, self, 3);
 			}
 		};
 	}

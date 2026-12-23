@@ -48,7 +48,7 @@ void main() {
         a = floor(a * a * 8.0 + 0.5) / 8.0 * 0.7;
         tone = ink(3);
     }
-    a *= vColor.a * (1.0 - fogAmount());
+    a *= vColor.a * whole(s) * (1.0 - fogAmount());
     if (a < 0.004) discard;
 #ifdef OIT_ALPHA_ONLY
     executeAlphaOnlyPhase(gl_FragCoord.z, a);

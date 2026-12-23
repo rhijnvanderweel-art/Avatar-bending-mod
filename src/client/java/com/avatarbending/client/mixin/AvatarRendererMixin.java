@@ -22,13 +22,13 @@ import net.minecraft.resources.Identifier;
 import com.avatarbending.ability.blood.PossessionData;
 import com.avatarbending.bender.Benders;
 import com.avatarbending.registry.ModAttachments;
-import com.avatarbending.bender.PublicBenderState;
 import com.avatarbending.client.anim.PoseLayer;
-import com.avatarbending.client.render.CombatArms;
 import com.avatarbending.client.render.DaggerLayer;
+import com.avatarbending.client.render.DaggerVisuals;
+import com.avatarbending.client.look.game.OwnArms;
 import com.avatarbending.client.look.game.StoneLayer;
 
-/** Possessing bloodbenders wear the possessed player's skin and name. First person: the local player's arm follows the same bending animation (first_person keys or scaled arms) and holds a fire dagger while Fire Daggers is on. */
+/** Possessing bloodbenders wear the possessed player's skin and name. First person: the player's own arms do the bending animation (OwnArms; the sub-elements and the Avatar State move the game's hand by their first_person keys), with the blades of Fire Daggers and the stone on them. */
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin {
 	/** Puppet Master possession: the bloodbender looks like the player whose body they took (skin and name tag; decision 107). */
@@ -63,17 +63,15 @@ public abstract class AvatarRendererMixin {
 		if (mc.player == null) return;
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		PlayerModel model = (PlayerModel) ((AvatarRenderer<?>) (Object) this).getModel();
+		boolean right = arm == model.rightArm;
 		PoseLayer.Pose pose = PoseLayer.sample(mc.player, pt);
-		// the combat guard places the arm itself (CombatArms); otherwise the bending animation moves it
-		if (pose != null && !CombatArms.drawing) PoseLayer.applyFirstPersonArm(arm, pose, arm == model.rightArm);
-		PublicBenderState pub = Benders.publicState(mc.player);
+		// an arm that does its move has its place already; otherwise the animation moves the game's hand
+		if (OwnArms.drawing()) OwnArms.flesh(arm, right);
+		else if (pose != null) PoseLayer.applyFirstPersonArm(arm, pose, right);
 		// the blades burn on, grow and go out by their own clock, so they are asked for whether the flag is on or not
-		com.avatarbending.client.render.DaggerVisuals.Sample daggers = com.avatarbending.client.render.DaggerVisuals.sample(mc.player, pub, pose, pt);
-		if (daggers != null) {
-			DaggerLayer.firstPerson(poseStack, collector, arm, arm == model.rightArm, com.avatarbending.client.render.DaggerVisuals.firstPerson(daggers,
-					CombatArms.drawing ? CombatArms.thrust(true) : 0f, CombatArms.drawing ? CombatArms.thrust(false) : 0f));
-		}
+		DaggerVisuals.Sample daggers = DaggerVisuals.sample(mc.player, Benders.publicState(mc.player), pose, pt);
+		if (daggers != null) DaggerLayer.firstPerson(poseStack, collector, arm, right, daggers);
 		// Stone Armor and Stone Fists (decision 139)
-		StoneLayer.firstPerson(poseStack, collector, light, arm, arm == model.rightArm);
+		StoneLayer.firstPerson(poseStack, collector, light, arm, right);
 	}
 }

@@ -104,6 +104,11 @@ def clamp(bone: str, r):
     return r
 
 
+def over_hips(anim: dict) -> bool:
+    """Whether its torso bends at the hips (AnimationDef.overHips): unless the animation places the legs itself."""
+    return anim.get("over_hips", not any(abs(v) > 0.01 for leg in ("right_leg", "left_leg") for k in anim.get("bones", {}).get(leg, []) for v in k.get("pos", ())))
+
+
 def pose_of(layers: list[tuple[dict, float]]) -> tuple[dict, bool]:
     """Pose from (animation, time) layers, lowest first (like the pose layer's channels)."""
     pose = {}
@@ -113,6 +118,8 @@ def pose_of(layers: list[tuple[dict, float]]) -> tuple[dict, bool]:
             s = sample(anim, bone, t)
             if s:
                 pose[bone] = (clamp(bone, s[0]), s[1])
+                if bone == "body":
+                    pose["bend"] = over_hips(anim)
         attach = attach or anim.get("attach_arms", False)
     return pose, attach
 
@@ -182,6 +189,12 @@ def placers(pose: dict, attach: bool, part_defs=None):
         parts["left_arm"][0][2] = -math.sin(by) * 5
         parts["right_arm"][1][1] += by
         parts["left_arm"][1][1] += by
+    if pose.get("bend"):
+        # the torso turns about its lower end: it takes the head and the arms along (PoseLayer.bendAtHips)
+        b = parts["body"][1]
+        hip = app(rot_zyx(b[2], b[1], b[0]), [0, 12, 0])
+        for name in ("head", "body", "right_arm", "left_arm"):
+            parts[name][2] = [parts[name][2][i] + (0, 12, 0)[i] - hip[i] for i in range(3)]
     root_rot, root_pos = pose.get("root", ([0, 0, 0], [0, 0, 0]))
     rr = rot_zyx(*[math.radians(a) for a in reversed(root_rot)])
 

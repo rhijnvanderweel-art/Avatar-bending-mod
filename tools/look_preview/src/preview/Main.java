@@ -29,10 +29,11 @@ public final class Main {
 			boolean night = args[i].endsWith("@night");
 			Shot s = Shots.make(night ? args[i].substring(0, args[i].length() - 6) : args[i]);
 			if (night) s.day = 0f;
+			if (s.own && !s.dummies.isEmpty()) s.dummies.get(0).own = true;
 			long begin = System.nanoTime();
 			int quads = 0;
 			try (Out o = new Out(out.resolve(args[i].replace('/', '_') + ".look"))) {
-				Paint p = new Paint();
+				Paint p = new Paint(), held = new Paint();
 				int ticked = -1, frames = 0;
 				for (float t = s.from; t <= s.to + 1e-3f; t += s.step) frames++;
 				o.i(frames);
@@ -53,7 +54,10 @@ public final class Main {
 					ORIGIN.set(s.cam);
 					s.draw(p, t);
 					s.stage.draw(p, p, t - ticked, s.cam.x, s.cam.y, s.cam.z);
-					quads = Math.max(quads, frame(o, s, p, t));
+					held.begin(0, 0, 0, t, s.light(0, 0, 0));
+					held.held = true;
+					if (s.own) s.held(held, t);
+					quads = Math.max(quads, frame(o, s, p, held, t));
 				}
 			}
 			System.out.printf("%-28s most corners in a frame: %6d   %.2f s%n", args[i], quads, (System.nanoTime() - begin) / 1e9);
@@ -63,7 +67,7 @@ public final class Main {
 	/** The eye's place: looks draw relative to it. */
 	static final Vector3f ORIGIN = new Vector3f();
 
-	private static int frame(Out o, Shot s, Paint p, float t) throws IOException {
+	private static int frame(Out o, Shot s, Paint p, Paint held, float t) throws IOException {
 		o.f(t);
 		o.v(s.cam);
 		o.v(s.aim);
@@ -80,6 +84,18 @@ public final class Main {
 			o.i(s.skins.get(i));
 			o.m(s.boxes.get(i));
 		}
+		int all = meshes(o, p);
+		Dummy me = s.own && !s.dummies.isEmpty() ? s.dummies.get(0) : null;
+		o.i(me == null ? 0 : 1);
+		if (me != null) {
+			o.i(me.skin);
+			for (Matrix4f m : me.flesh) o.m(m);
+			all += meshes(o, held);
+		}
+		return all;
+	}
+
+	private static int meshes(Out o, Paint p) throws IOException {
 		int all = 0;
 		for (Layer l : Layer.values()) {
 			Mesh m = p.mesh(l);

@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.minecraft.client.CameraType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -233,6 +234,7 @@ public class LookShots implements FabricClientGameTest {
 			take("deep_freeze-moon", Abilities.DEEP_FREEZE).wet().moon().see(-7, 4.2, 0, 0, 1.0, 5.5, 64).golem(6).at(8, 12, 20),
 			take("crashing_wave", Abilities.CRASHING_WAVE).see(-8, 3.6, 4.5, 0, 1.0, 4.0, 64).go(40).at(14, 38, 47, 51, 55, 62),
 			take("crashing_wave-own", Abilities.CRASHING_WAVE).own().go(40).at(14, 38, 47, 51, 55, 62),
+			take("crashing_wave-ride", Abilities.CRASHING_WAVE).behind().golem(0).go(40).at(47, 52, 60),
 			take("crashing_wave-moon", Abilities.CRASHING_WAVE).moon().see(-17, 8, 9, 0, 2.4, 5, 64).go(40).at(20, 48, 56),
 			take("icefall", Abilities.ICEFALL).see(-9, 4.2, 2.0, 0, 3.4, 6.5, 70).at(6, 14, 22, 28, 32, 40),
 			take("icefall-own", Abilities.ICEFALL).own().at(6, 16, 26, 30, 36, 44),
@@ -253,6 +255,7 @@ public class LookShots implements FabricClientGameTest {
 			take("flame_stream-own", Abilities.FLAME_STREAM).own().golem(5).go(36).at(5, 8, 14, 24, 37, 42),
 			take("flame_stream-night", Abilities.FLAME_STREAM).night().see(6.5, 3.4, -0.6, 0, 1.1, 3.8, 62).golem(5).go(36).at(12, 24),
 			take("fire_jet", Abilities.FIRE_JET).see(4.4, 6.0, 4.0, 0, 5.4, 0, 60).up(4).golem(0).at(6, 14, 24),
+			take("fire_jet-behind", Abilities.FIRE_JET).behind().up(4).golem(0).pitch(-12).at(6, 14, 24),
 			take("flame_guard", Abilities.FLAME_GUARD).see(2.8, 2.2, 4.2, 0, 1.15, 0.4, 58).golem(0).at(2, 4, 6, 9, 13, 17),
 			take("flame_guard-own", Abilities.FLAME_GUARD).own().at(2, 4, 6, 9, 13, 17),
 			take("fire_bow", Abilities.FIRE_BOW).see(2.0, 1.9, 2.0, 0, 1.4, 0.2, 58).right(20).go(44).at(8, 16, 24, 40, 44, 46),
@@ -283,6 +286,7 @@ public class LookShots implements FabricClientGameTest {
 			take("earth_lift-own", Abilities.EARTH_LIFT).own().golem(0).pitch(16).go(36).right(70).at(8, 28, 40, 50, 74, 80),
 			take("earth_wave", Abilities.EARTH_WAVE).see(6.5, 3.6, 5.5, 0, 1.0, 0.6, 62).golem(0).off(40).at(6, 10, 16, 26, 36, 43),
 			take("earth_wave-own", Abilities.EARTH_WAVE).behind().golem(0).off(40).at(10, 20, 34),
+			take("earth_wave-ride", Abilities.EARTH_WAVE).own().golem(0).off(40).at(6, 14, 24, 36),
 			take("earth_wave-snow", Abilities.EARTH_WAVE).see(6.5, 3.6, 5.5, 0, 1.0, 0.6, 62).golem(0).on("snow_block").off(40).at(12, 24),
 			// two beams meeting: seen from the side as the two benders see it, close by, and won
 			take("clash", Abilities.INFERNO_BLAST).see(-12, 4.4, 8, 0, 1.2, 8, 66).against(Abilities.WATER_CANNON, 16, 24).off(60).at(28, 32, 44, 58, 63, 70),
@@ -427,7 +431,11 @@ public class LookShots implements FabricClientGameTest {
 			if (tick > now) context.waitTicks(tick - now);
 			now = Math.max(now, tick);
 			String name = String.format(Locale.ROOT, "k%02d-%s-%03d", n, t.name, tick);
-			context.runOnClient(mc -> mc.gui.toastManager().clear());
+			context.runOnClient(mc -> {
+				mc.gui.toastManager().clear();
+				// "Press Left Shift to dismount" stays up long after the ride
+				if (mc.player != null) mc.player.sendOverlayMessage(Component.empty());
+			});
 			context.takeScreenshot(TestScreenshotOptions.of(name).withSize(WIDTH, HEIGHT).disableCounterPrefix());
 		}
 		int seen = now;

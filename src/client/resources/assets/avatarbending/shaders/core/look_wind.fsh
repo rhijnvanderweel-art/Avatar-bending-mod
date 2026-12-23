@@ -48,14 +48,14 @@ void brush(float l, float face, float rim, float k) {
 
 void main() {
     Spot s = spot();
-    float t = ticks(), sd = seed(), full = vColor.g, speed = vColor.b * 4.0, gone = 1.0 - vColor.a;
+    float t = ticks(), sd = seed(), full = vColor.g, speed = vColor.b * 4.0, left = vColor.a * whole(s), gone = 1.0 - left;
     int f = form();
     vec3 eye = -normalize(s.pos);
     if (f == 0) {
         // a short dash of wind: pointed at both ends, its head (v = 1) thicker
         float y = s.p.y, w = pow(max(0.0, sin(3.14159 * pow(y, 1.5))), 0.8) * (1.0 - gone * 0.6);
         if (abs(s.p.x) > w) discard;
-        put(abs(s.p.x) < w * 0.55 ? 5 : 3, 0.85 * vColor.a);
+        put(abs(s.p.x) < w * 0.55 ? 5 : 3, 0.85 * left);
         return;
     }
     if (f == 1) {
@@ -71,7 +71,8 @@ void main() {
         vec3 n = s.normal * x + eye * sqrt(max(0.0, 1.0 - x * x));
         float rim = clamp(1.5 / (s.half_.x * s.grain), 0.0, 0.7);
         rim = sqrt(max(0.0, 1.0 - (1.0 - rim) * (1.0 - rim))) * 0.9;
-        brush(lightOn(n) * 0.85 + (bristle - 0.5) * 0.75, sqrt(max(0.0, 1.0 - x * x)), rim, mix(0.72, 1.0, full));
+        // (whitest at its head, where the brush is wet)
+        brush(lightOn(n) * 0.85 + (bristle - 0.5) * 0.75 + 0.30 * smoothstep(0.62, 1.0, y), sqrt(max(0.0, 1.0 - x * x)), rim, mix(0.72, 1.0, full));
         return;
     }
     if (f == 2) {
@@ -82,11 +83,13 @@ void main() {
         float ends = min(s.p.y, 1.0 - s.p.y);
         if (n + x * 0.95 < 0.62 + gone * 1.2 - full * 0.30 || ends < 0.004) discard;
         float px = 1.0 / (s.half_.x * 2.0 * s.grain);
+        // leaving the hand, only its edge and a few strokes: what lies behind them would be a film over the view
+        float film = smoothstep(0.9, 3.4, length(s.pos));
         if (x > 1.0 - max(0.12, px * 1.6)) put(5, 0.98);
-        else if (x > 1.0 - max(0.26, px * 3.0)) put(4, 0.92);
-        else if (n > 0.66) put(5, 0.80);
-        else if (x > 0.45) put(3, 0.72);
-        else put(n > 0.5 ? 3 : 2, 0.50);
+        else if (x > 1.0 - max(0.26, px * 3.0)) put(4, 0.92 * mix(0.45, 1.0, film));
+        else if (n > 0.66) put(5, 0.80 * mix(0.65, 1.0, film));
+        else if (x > 0.45) put(3, 0.72 * film);
+        else put(n > 0.5 ? 3 : 2, 0.50 * film);
         return;
     }
     if (f == 3) {

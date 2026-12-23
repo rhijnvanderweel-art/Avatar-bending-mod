@@ -104,7 +104,7 @@ public final class Armor {
 			float hx = s.hx * PX, hy = s.hy * PX, hz = s.hz * PX, worn = Math.min(0.045f, 0.30f * Math.min(hx, Math.min(hy, hz)));
 			boolean fresh = t < FLIGHT + 7f;
 			int heat = fresh ? t < FLIGHT + 3f ? 2 : 1 : wear >= 3 ? 2 : wear == 2 ? 1 : 0;
-			STONE.block(hx, hy, hz, worn, rock, rock, seed + i * 13, 0.006f).pale(s.pale).draw(p, fresh ? Ink.JADE : Ink.EARTH, heat, 1f, 1f);
+			STONE.block(hx, hy, hz, worn, rock, rock, seed + i * 13, 0.006f).pale(s.pale).fine().draw(p, fresh ? Ink.JADE : Ink.EARTH, heat, 1f, 1f);
 			m.back();
 		}
 	}

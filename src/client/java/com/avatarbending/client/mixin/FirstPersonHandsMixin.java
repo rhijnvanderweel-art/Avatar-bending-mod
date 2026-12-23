@@ -14,18 +14,16 @@ import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
-import com.avatarbending.client.render.CombatArms;
+import com.avatarbending.client.look.game.OwnArms;
 
-/** First person: with Stone Fists or Fire Daggers up, both empty hands are drawn in a guard (see CombatArms). */
+/** First person: empty hands do the real animation of a move, and the Fire Bow is held in both (see OwnArms). */
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class FirstPersonHandsMixin {
 	@Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)
-	private void avatarbending$combatArms(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks,
+	private void avatarbending$ownArms(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks,
 			float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack,
 			SubmitNodeCollector collector, int lightCoords, CallbackInfo ci) {
 		if (state.isScoping) return;
-		if (CombatArms.submit(poseStack, collector, lightCoords, playerState.avatarRenderState, hand, itemStack, inverseArmHeight, partialTicks)) {
-			ci.cancel();
-		}
+		if (OwnArms.submit(poseStack, collector, lightCoords, playerState.avatarRenderState, hand, itemStack, inverseArmHeight, partialTicks)) ci.cancel();
 	}
 }

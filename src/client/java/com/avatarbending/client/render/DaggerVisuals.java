@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -37,9 +36,6 @@ public final class DaggerVisuals {
 	public static final String ID = "fire.fire_daggers";
 	/** The blade at rest: trailing back along the outside of the forearm (keep in sync with tools/gen_combat_anims.py). */
 	private static final float[] REST = {152f, 62f, 0f, 0f, 0f};
-	/** The blade at rest in first person: swept outwards and a little forward from the fist (swing, plane). */
-	private static final float[] FP_REST = {60f, 30f};
-	private static final float DEG = (float) (Math.PI / 180.0);
 
 	/** Where one blade points this frame (degrees) and how stretched and hot it is. */
 	public record Blade(float swing, float plane, float roll, float stretch, float flare) {
@@ -103,21 +99,6 @@ public final class DaggerVisuals {
 		return new Sample(grow, e.tickCount + pt, t.blue, blade(pose, true), blade(pose, false));
 	}
 
-	/**
-	 * The same daggers as the player holding them sees them: the animations' blade tracks are made for a body seen from
-	 * outside (trailing along the forearm, the blade would run off the bottom of the picture), so in first person each
-	 * blade rests swept outwards from its fist, low and to the side, and whips forward to point at the crosshair as
-	 * far as its arm's stab has gone ({@code thrust} 0..1, from CombatArms).
-	 */
-	public static Sample firstPerson(Sample s, float rightThrust, float leftThrust) {
-		return new Sample(s.grow, s.age, s.blue, firstPersonBlade(rightThrust), firstPersonBlade(leftThrust));
-	}
-
-	private static Blade firstPersonBlade(float thrust) {
-		float k = Mth.clamp(thrust, 0f, 1f);
-		return new Blade(FP_REST[0] * (1f - k), FP_REST[1], 0f, 0.32f * k, k);
-	}
-
 	/** The blade the playing animations ask for, blended over the resting blade by how strongly they pose it. */
 	private static Blade blade(PoseLayer.Pose pose, boolean right) {
 		float[] v = REST.clone();
@@ -135,31 +116,29 @@ public final class DaggerVisuals {
 	 */
 	public static void draw(PoseStack pose, SubmitNodeCollector collector, Sample s, boolean right) {
 		Blade b = right ? s.right : s.left;
+		draw(pose, collector, s, right, Daggers.place(right, b.swing, b.plane, b.roll, new Matrix4f()));
+	}
+
+	/**
+	 * The same on the bender's own arm in their own view ({@code arm}: from the arm's space to the view's): the animations'
+	 * blade tracks are made for a body seen from outside, so here a blade stands up before its fist and comes down on what
+	 * is in the middle of the picture as it strikes.
+	 */
+	public static void own(PoseStack pose, SubmitNodeCollector collector, Sample s, boolean right, Matrix4f arm) {
+		Matrix4f blade = Daggers.own(arm, right, (right ? s.right : s.left).swing, new Matrix4f());
+		draw(pose, collector, s, right, new Matrix4f(arm).invert().mul(blade));
+	}
+
+	private static void draw(PoseStack pose, SubmitNodeCollector collector, Sample s, boolean right, Matrix4f place) {
+		Blade b = right ? s.right : s.left;
 		float age = s.age + (right ? 0f : 7.3f);
 		// the fire breathes: its length is never quite the same from one moment to the next
 		float breath = 1f + 0.045f * Mth.sin(age * 0.9f) + 0.03f * Mth.sin(age * 2.3f + 1.1f);
 		float len = num("bladeLength") * (1f + b.stretch) * s.grow * breath;
 		if (len < 0.02f) return;
 		pose.pushPose();
-		place(pose, right, b);
+		pose.mulPose(place);
 		Looks.held(pose, collector, p -> Daggers.draw(p, len, s.grow, b.flare, age, s.blue ? Ink.BLUE_FIRE : Ink.FIRE, right ? 5 : 11));
 		pose.popPose();
-	}
-
-	/** From the arm's space to the blade's: the fist at the origin, z along the blade, y towards its back. */
-	private static void place(PoseStack pose, boolean right, Blade b) {
-		float o = right ? -1f : 1f;
-		float phi = b.swing * DEG, psi = b.plane * DEG;
-		// the side of the fist the blade swings to: from the little-finger side (+z) round to the outside of the arm
-		Vector3f side = new Vector3f(o * Mth.sin(psi), 0f, Mth.cos(psi));
-		Vector3f d = new Vector3f(side).mul(Mth.sin(phi)).add(0f, Mth.cos(phi), 0f);
-		Vector3f back = new Vector3f(side).mul(-Mth.cos(phi)).add(0f, Mth.sin(phi), 0f);
-		if (b.roll != 0f) back.rotateAxis(b.roll * DEG, d.x, d.y, d.z);
-		Vector3f thin = new Vector3f(back).cross(d);
-		// it leaves the end of the fist when it runs on along the arm, and the fist's side when it trails back
-		float w = Mth.clamp((b.swing - 30f) / 80f, 0f, 1f);
-		w = w * w * (3f - 2f * w);
-		pose.translate((o + side.x * 2.3f * w) / 16f, (10f - 0.9f * w) / 16f, side.z * 2.3f * w / 16f);
-		pose.mulPose(new Matrix4f(thin.x, thin.y, thin.z, 0f, back.x, back.y, back.z, 0f, d.x, d.y, d.z, 0f, 0f, 0f, 0f, 1f));
 	}
 }

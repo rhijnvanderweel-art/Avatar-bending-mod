@@ -32,10 +32,15 @@ public final class Wall {
 	 * {@code cut} is how much its corners are cut off.
 	 */
 	static void pillar(Paint p, float x, float y, float z, float low, float top, float hx, float hz, float cut, float deep, float cap, Soil soil, int heat, float life, int seed) {
+		pillar(p, x, y, z, low, top, hx, hz, cut, deep, cap, soil, heat, life, seed, 0);
+	}
+
+	/** The same, its top (1) or all of it (2) dressed pale as in the symbols. */
+	static void pillar(Paint p, float x, float y, float z, float low, float top, float hx, float hz, float cut, float deep, float cap, Soil soil, int heat, float life, int seed, int pale) {
 		if (top - low < 0.04f) return;
 		Paint.Move m = p.move(x, y, z);
 		float r = top - deep, t = top - Hewn.TURF, c = top - 0.30f;
-		STONE.start(seed, 0.018f).grid(-0.5f, top, -0.5f);
+		STONE.start(seed, 0.018f).grid(-0.5f, top, -0.5f).pale(pale);
 		if (r > low + 0.12f) {
 			STONE.level(low, hx + 0.030f, hz + 0.030f, cut, soil.rock());
 			// a groove where one course of stone lies on the next

@@ -35,6 +35,10 @@ abstract class Shot implements Ground {
 	/** Draws what is not on the stage, {@code t} ticks in. */
 	abstract void draw(Paint p, float t);
 
+	/** Through its own eyes: what the bender's own arms carry, in the view's space (x right, y up, looking down -z). */
+	void held(Paint p, float t) {
+	}
+
 	Dummy dummy(float x, float y, float z, float yaw, int skin) {
 		Dummy d = new Dummy(x, y, z, yaw, skin);
 		dummies.add(d);

@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.avatarbending.ability.AbilityDef;
 import com.avatarbending.ability.water.WaterAbilities;
+import com.avatarbending.anim.AnimationSync;
 import com.avatarbending.bender.Bender;
 import com.avatarbending.bender.Progression;
 import com.avatarbending.combat.FallGuard;
@@ -58,6 +59,11 @@ public class WaterWave extends BendingEffectEntity implements StandingRide {
 	private int wallTolerance;
 	private double steerDegrees;
 	private LivingEntity rider;
+	/** Whoever stands on it like a surfer by now (decision 139). */
+	private LivingEntity surfer;
+	private static final String SURF = "water/crashing_wave_ride";
+	/** When the push of the release is over and the surfer's stance begins, in ticks. */
+	private static final int SURF_FROM = 8;
 	private int stateAge;
 	/** Ticks in a row with no ground under the wave (it pours off a cliff). */
 	private int airTicks;
@@ -162,6 +168,7 @@ public class WaterWave extends BendingEffectEntity implements StandingRide {
 	@Override
 	protected void serverTick(ServerLevel level) {
 		stateAge++;
+		surf();
 		switch (state()) {
 			case ROLLING -> roll(level);
 			case CRASHING -> {
@@ -175,6 +182,27 @@ public class WaterWave extends BendingEffectEntity implements StandingRide {
 			default -> {
 			}
 		}
+	}
+
+	/** Its rider stands like a surfer from the moment the push of the release is over until they step off. */
+	private void surf() {
+		boolean on = rider != null && rider.getVehicle() == this;
+		if (on && surfer == null && life >= SURF_FROM) {
+			surfer = rider;
+			AnimationSync.play(surfer, SURF);
+		} else if (!on && surfer != null) {
+			AnimationSync.stopIfPlaying(surfer, SURF);
+			surfer = null;
+		}
+	}
+
+	@Override
+	public void remove(RemovalReason reason) {
+		if (surfer != null) {
+			AnimationSync.stopIfPlaying(surfer, SURF);
+			surfer = null;
+		}
+		super.remove(reason);
 	}
 
 	private void roll(ServerLevel level) {

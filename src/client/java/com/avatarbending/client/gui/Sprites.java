@@ -37,6 +37,8 @@ public final class Sprites {
 	public static final Identifier TAB_SELECTED = id("screen/tab_selected");
 	public static final Identifier NODE = id("screen/node");
 	public static final Identifier NODE_LOCKED = id("screen/node_locked");
+	/** The ring round a symbol; the square frame is the one round a key that waits for a press. */
+	public static final Identifier NODE_HALO = id("screen/node_halo");
 	public static final Identifier NODE_RING = id("screen/node_ring");
 	public static final Identifier EXP_BACKGROUND = id("screen/exp_background");
 	public static final Identifier EXP_FILL = id("screen/exp_fill");

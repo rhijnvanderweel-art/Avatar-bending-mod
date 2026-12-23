@@ -246,34 +246,58 @@ def tab(state: str) -> Image.Image:
     return img
 
 
-def node() -> Image.Image:
-    """22x22 skill node: bronze-edged stone square with an 18px well (icon at 3,3)."""
+def medal(rim, rim_light, rim_dark, inside=WELL) -> Image.Image:
+    """22x22 round place for a symbol, after the symbols' own medallions (decision 139): a dark disc in a thin ring that
+    catches the light at its top left."""
     img = blank(22, 22)
-    rect(img, 0, 0, 22, 22, OUT)
-    rect(img, 1, 1, 21, 21, BRONZE)
-    rect(img, 1, 1, 21, 2, BRONZE_L)
-    rect(img, 1, 1, 2, 21, BRONZE_L)
-    rect(img, 1, 20, 21, 21, BRONZE_D)
-    rect(img, 20, 1, 21, 21, BRONZE_D)
-    well(img, 2, 2, 18)
-    for x, y in ((0, 0), (21, 0), (0, 21), (21, 21)):
-        img.putpixel((x, y), CLEAR)
+    for y in range(22):
+        for x in range(22):
+            dx, dy = x - 10.5, y - 10.5
+            r = (dx * dx + dy * dy) ** 0.5
+            if r > 11.0:
+                continue
+            if r > 10.0:
+                c = OUT
+            elif r > 9.0:
+                c = rim_light if dx + dy < -5 else rim_dark if dx + dy > 6 else rim
+            elif r > 8.0:
+                c = WELL_SH if dx + dy < 4 else WELL_HL
+            else:
+                c = inside
+            img.putpixel((x, y), c)
     return img
 
 
+def node() -> Image.Image:
+    """An empty slot, and what the element symbols of the Avatar's first choice stand on."""
+    return medal(BRONZE, BRONZE_HL, BRONZE_D)
+
+
 def node_locked() -> Image.Image:
-    img = blank(22, 22)
-    rect(img, 0, 0, 22, 22, OUT)
-    rect(img, 1, 1, 21, 21, hexc("#3a3840"))
-    rect(img, 1, 1, 21, 2, hexc("#4a4852"))
-    well(img, 2, 2, 18)
-    for x, y in ((0, 0), (21, 0), (0, 21), (21, 21)):
-        img.putpixel((x, y), CLEAR)
+    return medal(hexc("#3a3840"), hexc("#565362"), hexc("#2a2830"), WELL_SH)
+
+
+def node_halo() -> Image.Image:
+    """30x30 white ring round a symbol, with a diamond on each side as the symbols' own frames have (tinted: what can be
+    learned next pulses in the element's colour, the chosen one stands in white)."""
+    img = blank(30, 30)
+    for y in range(30):
+        for x in range(30):
+            r = ((x - 14.5) ** 2 + (y - 14.5) ** 2) ** 0.5
+            if 12.6 < r <= 13.7:
+                img.putpixel((x, y), hexc("#ffffff"))
+            elif 13.7 < r <= 14.6:
+                img.putpixel((x, y), (255, 255, 255, 84))
+    for cx, cy in ((14.5, 1.5), (14.5, 27.5), (1.5, 14.5), (27.5, 14.5)):
+        for y in range(30):
+            for x in range(30):
+                if abs(x - cx) + abs(y - cy) <= 2.1:
+                    img.putpixel((x, y), hexc("#ffffff"))
     return img
 
 
 def node_ring() -> Image.Image:
-    """26x26 white ring with corner accents around a node (tinted: available = pulsing element color, selected = white)."""
+    """26x26 white frame with corner accents round the key that is waiting for a press (tinted)."""
     img = blank(26, 26)
     frame(img, 0, 0, 26, 26, (255, 255, 255, 120))
     frame(img, 1, 1, 25, 25, hexc("#ffffff"))
@@ -409,9 +433,10 @@ def generate(tex: Path, register: Callable[[Path, str, str], None]) -> None:
         put(f"screen/button_{state}", button(state), ui, f"40x20 nine-slice button ({state})", 4)
     for state in ("normal", "hover", "selected"):
         put(f"screen/tab_{state}", tab(state), ui, f"32x22 nine-slice tab ({state})", 5)
-    put("screen/node", node(), ui, "22x22 skill tree node (unlocked)")
-    put("screen/node_locked", node_locked(), ui, "22x22 skill tree node (locked)")
-    put("screen/node_ring", node_ring(), ui, "26x26 ring around a selected / available node (tinted)")
+    put("screen/node", node(), ui, "22x22 round slot for a symbol (empty hotbar slot, the Avatar's element choices)")
+    put("screen/node_locked", node_locked(), ui, "22x22 round slot for a symbol (locked)")
+    put("screen/node_halo", node_halo(), ui, "30x30 ring round a chosen, picked or available symbol (tinted)")
+    put("screen/node_ring", node_ring(), ui, "26x26 frame round a key that waits for a press (tinted)")
     put("screen/exp_background", exp_background(), ui, "32x7 nine-slice bending exp bar track", 2)
     put("screen/exp_fill", exp_fill(), ui, "30x5 bending exp bar fill (tinted gold)")
     put("screen/lock", lock(), ui, "7x8 lock glyph (locked node, fixed base slot)")

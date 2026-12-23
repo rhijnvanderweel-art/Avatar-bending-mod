@@ -83,6 +83,38 @@ public final class Wave {
 		if (curl > 0.35f) claws(p, x, y, z, dx, dz, width, deep, height, curl, life, ink, seed + 3);
 	}
 
+	/**
+	 * The wave as its own rider sees it, with the eye at the origin. The crest comes up just far enough for its foam to lie
+	 * along the lower edge of the view, and on both sides a horn of water rises past the rider and curls in, like the claws
+	 * of a painted wave. {@code grow} 0 to 1; everyone else sees {@link #draw}.
+	 */
+	public static void ride(Paint p, float x, float y, float z, float dx, float dz, float width, float height, float curl, float grow, float life, Ink ink, int seed) {
+		float high = Math.min(height * 1.7f, (-0.50f - 0.05f * height - y) / 1.03f) * (0.35f + 0.65f * grow);
+		draw(p, x + dx * 0.25f, y, z + dz * 0.25f, dx, dz, Math.max(width, high * 1.9f), high, curl, life, ink, seed);
+		if (life < 0.35f) return;
+		for (int side = -1; side <= 1; side += 2) {
+			horn(p, side, dx, dz, 1f, 0f, grow, life, ink, seed + 60 + side);
+			horn(p, side, dx, dz, 0.62f, 0.45f, grow, life, ink, seed + 70 + side);
+		}
+	}
+
+	/** One horn beside the rider: up past the shoulder, over, and curled in on itself. {@code big} its size, {@code on} how much further ahead it stands. */
+	private static void horn(Paint p, int side, float dx, float dz, float big, float on, float grow, float life, Ink ink, int seed) {
+		float t = p.time, rx = -dz * side, rz = dx * side, breath = (float) Math.sin(t * 0.16f + seed), size = 0.34f * big * (1f + 0.10f * breath), wide = 1.42f + 0.34f * on;
+		LINE.clear();
+		int n = 34;
+		for (int i = 0; i <= n; i++) {
+			// up out of the crest, then a spiral of a turn and a quarter closing on itself
+			float f = i / (float) n * Math.max(0.05f, grow), k = Math.min(1f, f / 0.45f), a = Math.max(0f, f - 0.45f) / 0.55f * (6.4f + 0.5f * breath), q = size * (1f - 0.74f * Math.min(1f, a / 6.9f));
+			float out = wide - 0.45f * (1f - k) * (1f - k) + size - (f < 0.45f ? 0f : size - (float) Math.cos(a) * q), up = f < 0.45f ? -1.30f + (1.30f - 0.16f - 0.30f * (1f - big)) * (float) Math.pow(k, 1.25) : -0.16f - 0.30f * (1f - big) + (float) Math.sin(a) * q;
+			float ahead = 0.55f + 1.25f * k + 0.05f * a + on, w = 0.025f * (float) Math.sin(f * 11f - t * 0.45f + seed);
+			LINE.add(rx * (out + w) + dx * ahead, up + w, rz * (out + w) + dz * ahead);
+		}
+		LINE.done();
+		float r = 0.21f * big;
+		Flow.body(p, LINE, 16, r, (f, a) -> r * (float) Math.pow(1f - f, 0.6) * (1f + 0.10f * (float) Math.sin(f * 15f - t * 0.8f)) + 0.006f, 0.4f, 1.6f, life, 0, ink, seed);
+	}
+
 	/** The foam claws of the painted waves: short hooks of water curling down off the lip, no two alike. */
 	private static void claws(Paint p, float x, float y, float z, float dx, float dz, float width, float deep, float height, float curl, float life, Ink ink, int seed) {
 		float t = p.time, rx = -dz, rz = dx, half = width * 0.5f;
@@ -237,6 +269,17 @@ public final class Wave {
 			int q = s.seed();
 			float u = Rand.s(q, 0) * 0.9f, f = -1.2f * height;
 			s.motes.add(Motes.Kind.FOAM, ink, x + dx * f + rx * u * half, y + 0.12, z + dz * f + rz * u * half, 0, 0.02, 0, 0.12f + 0.10f * Rand.f(q, 1), 12);
+		}
+	}
+
+	/** What flies past the rider's own eyes at {@code (x, y, z)} while the wave runs on at {@code speed}: spray off both horns, never through the middle of the view. */
+	public static void past(Stage s, double x, double y, double z, float dx, float dz, float speed, Ink ink) {
+		float rx = -dz, rz = dx;
+		for (int i = 0; i < 4; i++) {
+			int q = s.seed();
+			float side = (i & 1) == 0 ? 1f : -1f, out = side * Rand.in(q, 0, 0.95f, 1.9f), on = Rand.in(q, 1, 1.9f, 3.4f), v = speed * Rand.in(q, 2, 0.45f, 0.8f);
+			s.motes.add(i == 3 ? Motes.Kind.FOAM : Motes.Kind.DROP, ink, x + dx * on + rx * out, y - Rand.in(q, 3, 0.25f, 1.0f), z + dz * on + rz * out, dx * v + rx * side * 0.03, 0.09 + 0.13 * Rand.f(q, 4), dz * v + rz * side * 0.03,
+					i == 3 ? 0.06f + 0.05f * Rand.f(q, 5) : 0.03f + 0.035f * Rand.f(q, 5), 12);
 		}
 	}
 

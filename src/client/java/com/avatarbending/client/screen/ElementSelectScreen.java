@@ -111,7 +111,7 @@ public class ElementSelectScreen extends BendingScreen {
 		for (int i = 0; i < ALL.length; i++) {
 			float x = left + f * (CARD_X + CARD_STEP * i), y = top + f * CARD_Y;
 			// a lifted card is taller at its top: the mouse does not fall off it
-			if (mx >= x && mx < x + f * CARD_W && my >= y - f * 5f * out[i] && my < y + f * CARD_H) return i;
+			if (mx >= x && mx < x + f * CARD_W && my >= y - f * 8f * out[i] && my < y + f * CARD_H) return i;
 		}
 		return -1;
 	}
@@ -226,8 +226,8 @@ public class ElementSelectScreen extends BendingScreen {
 		Element e = ALL[i];
 		float in = ease((age - 0.08f - 0.06f * i) / 0.42f);
 		if (in <= 0.01f) return;
-		float o = out[i], s = f * (1f + 0.075f * o);
-		float cx = left + f * (CARD_X + CARD_STEP * i + CARD_W / 2f), cy = top + f * (CARD_Y + CARD_H / 2f - 3.5f * o + 16f * (1f - in));
+		float o = out[i], s = f * (1f + 0.06f * o);
+		float cx = left + f * (CARD_X + CARD_STEP * i + CARD_W / 2f), cy = top + f * (CARD_Y + CARD_H / 2f - 5.4f * o + 16f * (1f - in));
 		boolean chosenOne = e == picked;
 		g.pose().pushMatrix();
 		g.pose().translate(cx, cy);

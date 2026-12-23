@@ -7,6 +7,7 @@ import java.util.Map;
 
 import org.joml.Vector3f;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -409,6 +410,11 @@ final class WaterLooks {
 
 	/** The wave rolling, breaking on a wall, or running out. */
 	private static final class Breaker implements Looks.EntityLook<WaterWave> {
+		/** Ridden by the player who looks at it through their own eyes. */
+		private static boolean ownRide(WaterWave e) {
+			return e.getFirstPassenger() instanceof LivingEntity r && OwnArms.self(r) != null && !Minecraft.getInstance().gameRenderer.mainCamera().isDetached();
+		}
+
 		@Override
 		public void draw(Paint p, WaterWave e, float x, float y, float z, float t, float partial) {
 			double yaw = Math.toRadians(Mth.rotLerp(partial, e.yRotO, e.getYRot()));
@@ -419,6 +425,10 @@ final class WaterLooks {
 			if (e.big()) Wave.draw(p, x - dx * height * 0.95f, y, z - dz * height * 0.95f, dx, dz, width * 0.86f, height * 0.72f * (1f - fall) * grow, 1f, 1f - fall, ink, seed + 4);
 			// it breathes as it rolls: the lip hangs a little lower, then gathers itself again
 			float curl = grow * (0.95f + 0.08f * (float) Math.sin(t * 0.32f));
+			if (ownRide(e)) {
+				Wave.ride(p, x + dx * fall * height * 0.8f, y, z + dz * fall * height * 0.8f, dx, dz, width, height, Math.min(1.25f, curl + fall * 0.5f), grow * (1f - 0.92f * fall), 1f - fall * 0.9f, ink, seed);
+				return;
+			}
 			Wave.draw(p, x + dx * fall * height * 0.8f, y, z + dz * fall * height * 0.8f, dx, dz, width, height * (1f - 0.92f * fall) * grow, Math.min(1.25f, curl + fall * 0.5f), 1f - fall * 0.9f, ink, seed);
 		}
 
@@ -430,6 +440,10 @@ final class WaterLooks {
 			if (e.state() == WaterWave.ROLLING) {
 				float speed = (float) Math.hypot(e.getX() - e.xo, e.getZ() - e.zo);
 				Wave.spray(s, e.getX(), e.getY(), e.getZ(), dx, dz, e.size(), e.height(), speed, ink);
+				if (ownRide(e)) {
+					Vec3 eye = e.getFirstPassenger().getEyePosition();
+					Wave.past(s, eye.x, eye.y, eye.z, dx, dz, speed, ink);
+				}
 			} else if (e.state() == WaterWave.FADING && e.stateAge() == 1) {
 				// rolled out, it breaks
 				Looks.play(new Wave.Crash(ink, dx, dz, e.size()), e.getX() + dx * e.height() * 0.5, e.getY(), e.getZ() + dz * e.height() * 0.5);

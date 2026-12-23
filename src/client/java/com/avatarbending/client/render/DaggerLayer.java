@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.world.entity.HumanoidArm;
 
 import com.avatarbending.bender.PublicBenderState;
+import com.avatarbending.client.look.game.OwnArms;
 
 /**
  * Fire Daggers: a blade of fire from each fist, drawn for every viewer from the bender's public visual flag (and on
@@ -42,8 +43,12 @@ public class DaggerLayer<S extends HumanoidRenderState, M extends HumanoidModel<
 		}
 	}
 
-	/** First person: the blade on a visible arm, using the arm's final pose (CombatArms places the arm). */
+	/** First person: the blade on a visible arm. */
 	public static void firstPerson(PoseStack pose, SubmitNodeCollector collector, ModelPart arm, boolean right, DaggerVisuals.Sample s) {
+		if (OwnArms.drawing()) {
+			DaggerVisuals.own(pose, collector, s, right, OwnArms.arm());
+			return;
+		}
 		pose.pushPose();
 		arm.translateAndRotate(pose);
 		DaggerVisuals.draw(pose, collector, s, right);

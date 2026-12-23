@@ -115,7 +115,7 @@ final class TreeTab implements SkillTreeScreen.Tab {
 		for (Node n : nodes) {
 			if (n.key().equals(selectedKey)) selected = n;
 		}
-		if (selected != null) Ui.sprite(g, Sprites.NODE_RING, selected.x - 2, selected.y - 2, 26, 26, Ui.WHITE);
+		if (selected != null) Symbols.halo(g, selected.x, selected.y, Ui.WHITE);
 		if (hover != null) {
 			s.hover(hover.key());
 			if (!infoOpen() || selected != hover) s.showTooltip(name(hover));
@@ -373,13 +373,17 @@ final class TreeTab implements SkillTreeScreen.Tab {
 
 	private void drawNode(GuiGraphicsExtractor g, Node n) {
 		boolean dim = n.state == State.LOCKED || n.state == State.NOT_CHOSEN;
-		Ui.sprite(g, dim ? Sprites.NODE_LOCKED : Sprites.NODE, n.x, n.y, NODE, NODE);
-		Symbols.draw(g, n.icon(), n.x + 3, n.y + 3, 16, 16, dim ? 0xFF5A5A5A : n.state == State.NEXT ? 0xFFB0B0B0 : Ui.WHITE);
+		int tint = dim ? 0xFF5A5A5A : n.state == State.NEXT ? 0xFFB0B0B0 : Ui.WHITE;
+		if (n.def != null) {
+			Symbols.medal(g, n.icon(), n.x, n.y, tint);
+		} else {
+			Ui.sprite(g, dim ? Sprites.NODE_LOCKED : Sprites.NODE, n.x, n.y, NODE, NODE);
+			Symbols.draw(g, n.icon(), n.x + 3, n.y + 3, 16, 16, tint);
+		}
 		switch (n.state) {
 			case LOCKED -> Ui.sprite(g, Sprites.LOCK, n.x + 14, n.y + 13, 7, 8);
-			case NEXT, AVAILABLE -> Ui.sprite(g, Sprites.NODE_RING, n.x - 2, n.y - 2, 26, 26,
-					Ui.alpha(n.color(), 0.4f + 0.6f * Ui.pulse(1100)));
-			case CHOSEN -> Ui.sprite(g, Sprites.NODE_RING, n.x - 2, n.y - 2, 26, 26, Ui.opaque(Ui.shade(n.color(), 0.2f)));
+			case NEXT, AVAILABLE -> Symbols.halo(g, n.x, n.y, Ui.alpha(n.color(), 0.4f + 0.6f * Ui.pulse(1100)));
+			case CHOSEN -> Symbols.halo(g, n.x, n.y, Ui.opaque(Ui.shade(n.color(), 0.2f)));
 			default -> {
 			}
 		}
@@ -396,9 +400,9 @@ final class TreeTab implements SkillTreeScreen.Tab {
 		g.nextStratum();
 		Ui.sprite(g, Sprites.INSET, ix, iy, iw, ih);
 		g.fill(ix + 2, iy + 2, ix + iw - 2, iy + 3, Ui.opaque(n.color()));
-		// big symbol (the 16x16 icon drawn at 2x)
-		g.fill(ix + 7, iy + 8, ix + 41, iy + 42, 0xFF0F0E13);
-		Symbols.draw(g, n.icon(), ix + 8, iy + 9, 32, 32);
+		// the symbol at half its own size, big enough to see every stroke of it
+		if (n.def != null) Symbols.draw(g, n.icon(), ix + 6, iy + 7, 38, 38);
+		else Symbols.draw(g, Sprites.element(n.element), ix + 9, iy + 10, 32, 32);
 		boolean closeHover = Ui.inside(mx, my, ix + iw - 13, iy + 5, 9, 9);
 		Ui.sprite(g, Sprites.CLOSE, ix + iw - 13, iy + 5, 9, 9, closeHover ? Ui.WHITE : 0xFFC0C0C0);
 		if (closeHover) s.hover("close");

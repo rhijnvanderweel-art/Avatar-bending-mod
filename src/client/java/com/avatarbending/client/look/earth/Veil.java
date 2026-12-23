@@ -54,7 +54,7 @@ public final class Veil {
 			for (int i = 0; i < n; i++) {
 				int q = s.seed();
 				float a = (i + Rand.f(q, 0)) / n * Grit.TAU, c = (float) Math.cos(a), k = (float) Math.sin(a);
-				s.motes.add(Motes.Kind.DUST, Ink.DUST, Breeze.pale(soil.dust()), x + c * d, y + 0.3 + 0.12 * age * Rand.f(q, 1), z + k * d, c * v, 0.05 + 0.03 * Rand.f(q, 2), k * v, (0.35f + 0.075f * age) * Rand.in(q, 3, 0.8f, 1.3f), 16);
+				s.motes.add(Motes.Kind.DUST, Ink.HAZE, hue(soil.dust()), x + c * d, y + 0.3 + 0.12 * age * Rand.f(q, 1), z + k * d, c * v, 0.05 + 0.03 * Rand.f(q, 2), k * v, (0.35f + 0.075f * age) * Rand.in(q, 3, 0.8f, 1.3f), 16);
 			}
 		}
 
@@ -88,11 +88,11 @@ public final class Veil {
 	public static void swirls(Paint p, float x, float y, float z, float r, float h, float t, float full, boolean through, int seed) {
 		if (full < 0.3f) return;
 		int n = Math.max(3, Math.min(6, Math.round(r * 0.42f)));
-		float big = 0.55f + 0.05f * r, wide = r * 0.94f + 0.72f + 0.05f * r;
+		float big = 0.55f + 0.05f * r, wide = r * 1.12f + 0.55f;
 		for (int i = 0; i < n; i++) {
 			float turn = t / 58f + i / (float) n, u = turn - (float) Math.floor(turn);
 			int q = seed + 37 * i + 101 * (int) Math.floor(turn);
-			float start = (i + 0.8f * Rand.f(q, 1)) / n * Grit.TAU + t * 0.003f, sweep = 0.75f + 0.25f * Rand.f(q, 2), up = h * Rand.in(q, 3, 0.26f, 0.62f), rise = h * Rand.in(q, 4, 0.02f, 0.12f);
+			float start = (i + 0.8f * Rand.f(q, 1)) / n * Grit.TAU + t * 0.003f, sweep = 0.75f + 0.25f * Rand.f(q, 2), up = h * Rand.in(q, 3, 0.16f, 0.40f), rise = h * Rand.in(q, 4, 0.02f, 0.10f);
 			float head = Rand.out(u / 0.42f, 1.6f), tail = Rand.smooth(0.52f, 1f, u), shown = Rand.smooth(0.3f, 0.8f, full) * (through ? 0.55f : 1f);
 			if (head - tail < 0.05f) continue;
 			for (int k = 0; k < 2; k++) {

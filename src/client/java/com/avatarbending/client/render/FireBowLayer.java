@@ -18,11 +18,13 @@ import net.minecraft.world.entity.HumanoidArm;
  * Fire Bow in the hands (decision 121), for every humanoid (players and NPC firebenders): the bow of fire stands
  * upright across the left fist with its back along the arm, so it points wherever the bow arm points (the Fire Bow
  * animations aim the arms where the bender looks). The string runs to the right fist while drawing; while reloading a
- * new arrow grows in the right palm. First person is drawn by CombatArms.
+ * new arrow grows in the right palm. First person is drawn by OwnArms.
  */
 public class FireBowLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
 	/** Degrees the bow leans over towards the right, like an archer's cant. */
 	private static final float CANT = -10f;
+	/** Where the arrow lies over the grip, in bow space. */
+	private static final Vector3f REST = new Vector3f(0.035f, 0.03f, 0.05f);
 
 	public FireBowLayer(RenderLayerParent<S, M> parent) {
 		super(parent);
@@ -44,7 +46,7 @@ public class FireBowLayer<S extends HumanoidRenderState, M extends HumanoidModel
 
 		pose.pushPose();
 		toBow(model, state, pose);
-		FireBowVisuals.drawBow(pose, collector, s, drawHand);
+		FireBowVisuals.drawBow(pose, collector, s, drawHand, REST);
 		pose.popPose();
 
 		float forming = FireBowVisuals.arrowInHand(s);

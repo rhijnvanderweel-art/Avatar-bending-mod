@@ -127,6 +127,8 @@ final class WaterShots {
 			case "water/wave" -> wave(4.5f, 2.2f, false).see(-5.5f, 3.0f, 3.5f, 0, 1.0f, 2.5f, 60);
 			case "water/wave_front" -> wave(4.5f, 2.2f, false).see(3.5f, 2.2f, 9.5f, 0, 1.0f, 2.5f, 60);
 			case "water/wave_moon" -> wave(12f, 5.5f, true).see(-15f, 7.0f, 10f, 0, 2.5f, 2.5f, 60);
+			case "water/wave_self" -> ridden(4.5f, 2.2f, false);
+			case "water/wave_moon_self" -> ridden(12f, 5.5f, true);
 			case "water/wave_charge" -> charge(false, false).see(3.4f, 2.2f, 3.4f, 0, 1.0f, -0.6f, 58);
 			case "water/wave_charge_side" -> charge(false, false).see(-5.2f, 1.9f, 0.6f, 0, 1.0f, -0.6f, 58);
 			case "water/wave_charge_moon" -> charge(true, false).see(4.6f, 2.6f, 5.0f, 0, 1.3f, -0.8f, 60);
@@ -223,7 +225,7 @@ final class WaterShots {
 				Vector3f o = Main.ORIGIN;
 				Dummy d = dummies.get(0);
 				for (int k = 1; k >= -1; k -= 2) {
-					Vector3f h = self ? new Vector3f(-0.4f * k, 1.2f, 0.95f) : d.hand(k > 0);
+					Vector3f h = d.hand(k > 0);
 					h.sub(o);
 					Vector3f shoulder = self ? new Vector3f(-0.55f * k, 0.95f, 0.1f).sub(o) : d.part[k > 0 ? 2 : 3].transformPosition(new Vector3f(0, 0, 0)).sub(o);
 					float grow = Rand.smooth(2, 12, t);
@@ -284,7 +286,7 @@ final class WaterShots {
 			void draw(Paint p, float t) {
 				Vector3f o = Main.ORIGIN;
 				Dummy d = dummies.get(0);
-				Vector3f r = self ? new Vector3f(-0.4f, 1.2f, 0.95f) : d.hand(true);
+				Vector3f r = d.hand(true);
 				r.sub(o);
 				Vector3f shoulder = self ? new Vector3f(-0.55f, 0.95f, 0.1f).sub(o) : d.part[2].transformPosition(new Vector3f(0, 0, 0)).sub(o);
 				float grow = Rand.smooth(2, 12, t), away = 0;
@@ -298,7 +300,7 @@ final class WaterShots {
 	private static Shot wave(float width, float height, boolean moon) {
 		return new Shot() {
 			{
-				dummy(0, height * 0.85f, 0, 0, 1).play("water/crashing_wave_release", 0);
+				dummy(0, height * 0.85f, 0, 0, 1).play("water/crashing_wave_release", 0, 9).play("water/crashing_wave_ride", 9);
 				when(0, 33, 3);
 			}
 
@@ -320,6 +322,42 @@ final class WaterShots {
 				float z = Math.min(t, 20) * 0.12f, fall = Rand.smooth(20, 32, t), grow = Rand.smooth(0, 5, t);
 				if (moon) Wave.draw(p, -o.x, -o.y, z - height * 0.95f - o.z, 0, 1, width * 0.86f, height * 0.72f * (1 - fall) * grow, 1f, 1f - fall, ink, 9);
 				Wave.draw(p, -o.x, -o.y, z + fall * height * 0.8f - o.z, 0, 1, width, height * (1 - 0.92f * fall) * grow, Math.min(1.25f, grow + fall * 0.5f), 1f - fall * 0.9f, ink, 5);
+			}
+		};
+	}
+
+	/** The wave through its rider's own eyes. */
+	private static Shot ridden(float width, float height, boolean moon) {
+		return new Shot() {
+			{
+				Dummy d = dummy(0, height * 0.85f, 0, 0, 1).play("water/crashing_wave_release", 0, 9).play("water/crashing_wave_ride", 9);
+				d.hidden = own = true;
+				when(2, 41, 3);
+			}
+
+			private final Ink ink = moon ? Ink.MOON_WATER : Ink.WATER;
+
+			private float z(float t) {
+				return Math.min(t, 30) * 0.6f - 6f;
+			}
+
+			@Override
+			void tick(int t) {
+				if (t < 30) {
+					Wave.spray(stage, 0, 0, z(t), 0, 1, width, height, 0.6f, ink);
+					Wave.past(stage, 0, height * 0.85 + 1.62, z(t), 0, 1, 0.6f, ink);
+				}
+				if (t == 30) stage.play(new Wave.Crash(ink, 0, 1, width)).at(0, 0, z(t) + height * 0.5);
+			}
+
+			@Override
+			void draw(Paint p, float t) {
+				float z = z(t), fall = Rand.smooth(30, 42, t), grow = Rand.smooth(0, 5, t);
+				dummies.get(0).pos.z = z;
+				cam.set(0, height * 0.85f + 1.62f, z);
+				aim.set(0, height * 0.85f + 1.62f, z + 10);
+				Vector3f o = Main.ORIGIN.set(cam);
+				Wave.ride(p, -o.x, -o.y, z + fall * height * 0.8f - o.z, 0, 1, width, height, Math.min(1.25f, grow + fall * 0.5f), grow * (1 - 0.92f * fall), 1f - fall * 0.9f, ink, 5);
 			}
 		};
 	}
@@ -347,7 +385,7 @@ final class WaterShots {
 			void draw(Paint p, float t) {
 				Vector3f o = Main.ORIGIN;
 				Dummy d = dummies.get(0);
-				Vector3f r = self ? new Vector3f(-0.4f, 1.2f, 0.95f) : d.hand(true), l = self ? new Vector3f(0.4f, 1.2f, 0.95f) : d.hand(false);
+				Vector3f r = d.hand(true), l = d.hand(false);
 				Wave.charge(p, new Vector3f(0, 0, 0).sub(o), 0, 1, r.sub(o), l.sub(o), Rand.clamp01(t / (moon ? 80f : 40f)), Rand.clamp01(t / 6f), moon && t >= 80, moon, self, ink, 5);
 			}
 		};
@@ -377,7 +415,7 @@ final class WaterShots {
 			void draw(Paint p, float t) {
 				Vector3f o = Main.ORIGIN;
 				Dummy d = dummies.get(0);
-				Vector3f r = self ? new Vector3f(-0.4f, 1.2f, 0.95f) : d.hand(true), l = self ? new Vector3f(0.4f, 1.2f, 0.95f) : d.hand(false);
+				Vector3f r = d.hand(true), l = d.hand(false);
 				r.sub(o);
 				l.sub(o);
 				if (t < 42) Cannon.charge(p, r, l, new Vector3f(0, 0, 1), Rand.clamp01(t / 40f), moon, self, ink, 3);

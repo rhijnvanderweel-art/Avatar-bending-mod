@@ -391,7 +391,7 @@ final class AirLooks {
 				Haze.draw(p, x, y, z, e.size(), e.height(), e.sprayAge(partial), full, apart, Ink.CLOUD, 0xFFFFFF, through, seed);
 				return;
 			}
-			Haze.draw(p, x, y, z, e.size(), e.height(), t, full, apart, Ink.DUST, Veil.hue(ground(e).dust()), through, seed);
+			Haze.draw(p, x, y, z, e.size(), e.height(), t, full, apart, Ink.HAZE, Veil.hue(ground(e).dust()), through, seed);
 			Veil.swirls(p, x, y, z, e.size(), e.height(), t, full, through, seed);
 		}
 

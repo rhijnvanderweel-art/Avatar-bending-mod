@@ -22,9 +22,10 @@ public final class Vortex {
 	private Vortex() {
 	}
 
-	/** How wide the tunnel is {@code f} of the way out. */
-	private static float wide(float f, float mouth) {
-		return 0.16f + (mouth - 0.16f) * (float) Math.pow(f, 0.85);
+	/** How wide the tunnel is {@code f} of the way out; its own bender looks into it, so there it opens round their hands too. */
+	private static float wide(float f, float mouth, boolean self) {
+		float hands = self ? 0.40f : 0.16f;
+		return hands + (mouth - hands) * (float) Math.pow(f, self ? 0.6 : 0.85);
 	}
 
 	/**
@@ -42,7 +43,7 @@ public final class Vortex {
 		// it unrolls from the hands outwards
 		float out = Rand.out(grow, 1.8f), reach = len * out;
 		Breeze.square(D.x, D.y, D.z, SIDE, UP);
-		float near = self ? 0.05f : 0f, thin = self ? 0.8f : 1f;
+		float near = self ? 0.05f : 0f, thin = self ? 1.05f : 1.25f;
 		// the heart, its head at the hands
 		LINE.clear();
 		for (int i = 0; i <= 20; i++) {
@@ -51,8 +52,21 @@ public final class Vortex {
 		}
 		LINE.done();
 		Breeze.stroke(p, LINE, 0.08f * thin, f -> thin * (0.030f + 0.052f * f) * (f > 0.97f ? Breeze.round((1f - f) / 0.03f) : 1f), 0.9f, 1f, grow, 0, seed);
+		// two strands coming off the tunnel, one into each palm
+		for (int side = -1; side <= 1; side += 2) {
+			Vector3f palm = side > 0 ? right : left;
+			LINE.clear();
+			for (int i = 0; i <= 18; i++) {
+				float f = 0.46f * (1f - i / 18f), d = reach * f, a = side * 1.5708f + t * 0.24f * -1f - f * 9f, q = wide(f, mouth, self) * 0.55f * out, on = Rand.smooth(0f, 0.30f, f);
+				float c = (float) Math.cos(a) * q, s = (float) Math.sin(a) * q;
+				LINE.add(Rand.lerp(palm.x, M.x + SIDE.x * c + UP.x * s, on) + D.x * d, Rand.lerp(palm.y, M.y + SIDE.y * c + UP.y * s, on) + D.y * d,
+						Rand.lerp(palm.z, M.z + SIDE.z * c + UP.z * s, on) + D.z * d);
+			}
+			LINE.done();
+			Breeze.stroke(p, LINE, 0.085f, f -> (self ? 0.7f : 1f) * (0.030f + 0.055f * (1f - f)) * (f > 0.96f ? Breeze.round((1f - f) / 0.04f) : 1f), 0.8f, 1.2f, grow, 0, seed + 60 + side);
+		}
 		// strokes racing home down the tunnel
-		int n = self ? 6 : 8;
+		int n = self ? 7 : 8;
 		for (int k = 0; k < n; k++) {
 			float h = Rand.f(seed, k), u = (t * 0.030f + k / (float) n + h * 0.12f) % 1f;
 			float head = 1f - u * 1.35f, tail = head + 0.42f;
@@ -62,7 +76,7 @@ public final class Vortex {
 			float a0 = k * 2.4f + t * 0.13f, in = Rand.smooth(0f, 0.10f, u) * (1f - Rand.smooth(0.86f, 1f, u));
 			LINE.clear();
 			for (int i = 0; i <= 26; i++) {
-				float f = tail + (head - tail) * i / 26f, a = a0 - f * 8.5f, q = wide(f, mouth) * (0.92f + 0.12f * h) * out, d = reach * f, c = (float) Math.cos(a) * q, s = (float) Math.sin(a) * q;
+				float f = tail + (head - tail) * i / 26f, a = a0 - f * 8.5f, q = wide(f, mouth, self) * (0.92f + 0.12f * h) * out, d = reach * f, c = (float) Math.cos(a) * q, s = (float) Math.sin(a) * q;
 				LINE.add(M.x + D.x * d + SIDE.x * c + UP.x * s, M.y + D.y * d + SIDE.y * c + UP.y * s, M.z + D.z * d + SIDE.z * c + UP.z * s);
 			}
 			LINE.done();
@@ -72,7 +86,7 @@ public final class Vortex {
 		// the rings, tilted this way and that, sliding home
 		int rings = self ? 4 : 6;
 		for (int k = 0; k < rings; k++) {
-			float u = (t * 0.021f + k / (float) rings) % 1f, f = 1f - u, q = wide(f, mouth) * 1.22f * out, d = reach * f, sway = 0.32f * (k % 2 == 0 ? 1 : -1);
+			float u = (t * 0.021f + k / (float) rings) % 1f, f = 1f - u, q = wide(f, mouth, self) * 1.22f * out, d = reach * f, sway = 0.32f * (k % 2 == 0 ? 1 : -1);
 			if (f < near + 0.04f) continue;
 			float ax = D.x + SIDE.x * sway + UP.x * sway * 0.6f, ay = D.y + SIDE.y * sway + UP.y * sway * 0.6f, az = D.z + SIDE.z * sway + UP.z * sway * 0.6f, l = 1f / (float) Math.sqrt(ax * ax + ay * ay + az * az);
 			float fade = Rand.smooth(0f, 0.12f, u) * Rand.smooth(near + 0.02f, near + 0.16f, f);

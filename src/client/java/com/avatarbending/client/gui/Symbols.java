@@ -51,6 +51,19 @@ public final class Symbols {
 		draw(g, id, x, y, w, h, Ui.WHITE);
 	}
 
+	/** The size a move's medallion has in the skill tree and the hotbar tab, in slots 22 wide: its own ring is the slot's. */
+	private static final int MEDAL = 24;
+
+	/** A move's medallion on a slot of 22 by 22 that starts at (x, y). */
+	public static void medal(GuiGraphicsExtractor g, Identifier id, int x, int y, int argb) {
+		draw(g, id, x - 1, y - 1, MEDAL, MEDAL, argb);
+	}
+
+	/** The ring round the slot at (x, y) that says "this one". */
+	public static void halo(GuiGraphicsExtractor g, int x, int y, int argb) {
+		Ui.sprite(g, Sprites.NODE_HALO, x - 4, y - 4, 30, 30, argb);
+	}
+
 	/**
 	 * A part of a picture of its own (not a sprite of the game's sheet) at any size, such as the cards of the element selection:
 	 * from (u, v) of the picture, {@code partW} by {@code partH} of its pixels; a negative part is mirrored.
