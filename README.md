@@ -44,7 +44,7 @@ The jar of every commit is on the repository's **Actions** page: open the latest
 ## Getting started
 
 1. Join a world. A chat line tells you to press **G** to choose your element.
-2. Pick a card (Air, Water, Fire, Earth or the Avatar), read it, then press **Become …**. The choice is permanent (an operator can change it with `/element`). Then choose how your hotbar works: **keys** (number keys 1–7 cast abilities, the mouse wheel moves through your items) or **scroll** (keys and wheel select a slot, right click casts); you can change it later in the skill tree's settings.
+2. Move over the five cards (Air, Water, Fire, Earth and the Avatar: the one under the mouse comes forward), click the one you want, then press **Become …**. The choice is permanent (an operator can change it with `/element`). Then choose how your hotbar works: **keys** (number keys 1–7 cast abilities, the mouse wheel moves through your items) or **scroll** (keys and wheel select a slot, right click casts); you can change it later in the skill tree's settings.
 3. Press **R** to enter fighting mode. Your hotbar turns into the bending bar: seven ability slots, your stamina bar and your element's badge. Your normal hotbar moves to the side (Alt + mouse wheel still changes the held item).
 4. Select a slot with **1–7** (or the mouse wheel) and **right click** to bend. Some abilities are a tap, some you hold, some you charge and release, some you switch on and off.
 5. Bending earns bending exp, and ordinary experience helps a little: every 5 points of vanilla experience you pick up (orbs from mobs and ores, smelting, trading, breeding, fishing) give 1 bending exp, at most 50 in each Minecraft day of play. New abilities unlock as you go; press **K** for the skill tree to see them, read what they do and place them in your fighting hotbar.
@@ -76,6 +76,8 @@ Every ability costs stamina (held abilities drain it while held); it refills whe
 
 ## The elements
 
+**How bending looks.** Every move of the four elements is drawn in the style of its symbol: bold shapes in a few flat tones with curled ends, crescents and golden glints, in pixels like the game's own. Fire is living ink that twists and tears, water runs in ribbons and freezes into cut crystal (violet with golden stars under the full moon), air is strokes of a brush, and earth is the real blocks of the ground you stand on. The whole body moves along, after the martial art behind each element, and in first person you see both your arms do it.
+
 Slot 1 is your element's permanent base slot: a tap and a hold of right click are two different abilities there. **Slot 1 is free**: it comes with your element, as do the passives (and Water Spout), which are never in the hotbar. The other abilities unlock with bending exp and go into slots 2–7.
 
 ### Air
@@ -98,19 +100,17 @@ Slot 1 is your element's permanent base slot: a tap and a hold of right click ar
 |---|---|
 | Water Bond (passive) | Rain and cold biomes always give you enough water |
 | Water Spout | Comes with waterbending, like Water Bond: double jump in a big body of water: a column of water rises out of it and carries you |
-| Water Whip | Slot 1, tap to turn it on and off: a whip of water from your hand (left click lashes); under the full moon two tentacles with a four-hit combo |
+| Water Whip | Slot 1, tap to turn it on and off: a long ribbon of water from your hand (left click cracks it); under the full moon two tentacles with a four-hit combo |
 | Tide Shield | Hold: a wall of water that blocks hits and projectiles |
-| Deep Freeze | Tap: freeze a wet target solid (a block of hacked ice with crystals grows up round them) |
+| Deep Freeze | Tap: freeze a wet target solid (clear ice with crystals closes round them) |
 | Crashing Wave | Charge: a wave that you can ride |
 | Icefall | Tap: water rises, freezes into spikes and smashes down in front of you |
 | Frost Barrage | Toggle: fire ice spikes with right click |
 | Water Cannon | Hold: charge and fire a beam of water |
 
-The water is drawn as real water: smooth bodies that flow, heave and churn, with foam on their crests and rims (the whip is one rope of water cracking into foam, the cannon a churning jet with a spiral round it, the shield a rippling lens, the wave one sheet curling over), and ice as faceted crystals.
-
 Waterbenders pull water out of the air almost anywhere, through walls. Only in deserts, badlands and the Nether do water abilities need a source: still water within 24 blocks (walls don't matter), rain, a cold biome, or a full waterskin worn on your chest. Under the **full moon** they become their stronger full-moon variants (a toast tells you, and their slots glow).
 
-**Beam clashes**: when two opposing beams meet (Gale Cannon, Inferno Blast, Water Cannon), both benders are held in a side view: mash **Space** to push; the winner's beam blasts through the loser. The beams are streams of their element that swell and thin with the struggle, and each push sends a surge down your beam. A **stronger blast** (noon, full moon, the Avatar State) is drawn thicker, is named on the meter, and bears down on the weaker one by itself, so the weaker side has to out-mash it just to hold. The benders show it too: braced while it is even, leaning in and driving forward when ahead, bent back when behind; the loser is blown off their feet as the winner's blast goes through.
+**Beam clashes**: when two opposing beams meet (Gale Cannon, Inferno Blast, Water Cannon), both benders are held in a side view: mash **Space** to push; the winner's beam blasts through the loser. The two streams press into one knot of light that moves with the struggle, swelling and thinning, and each push sends a surge down your beam. A **stronger blast** (noon, full moon, the Avatar State) is drawn thicker, is named on the meter, and bears down on the weaker one by itself, so the weaker side has to out-mash it just to hold. The benders show it too: braced while it is even, leaning in and driving forward when ahead, bent back when behind; the loser is blown off their feet as the winner's blast goes through.
 
 ### Fire
 
@@ -123,7 +123,7 @@ Waterbenders pull water out of the air almost anywhere, through walls. Only in d
 | Flame Guard | Tap at the right moment: a brief shield of fire that blocks any attack (not Lightning Strike) and turns its damage back on the attacker |
 | Fire Bow | Toggle: pull a bow of living fire out of a flame. Hold right click to draw (the longer, the stronger and farther), let go to loose a thin straight beam of fire that goes through every creature in its way and sets them alight, but stops at blocks and never lights them; it hangs in the air a moment. A new arrow forms in your hand in about four seconds. Sneak + right click puts the bow away. Blue-fire benders draw a blue bow. In first person you hold the bow in both hands, as big as others see it, pointing where you shoot |
 | Fire Slam | Tap: gather a fireball and slam it down; it explodes where it hits the ground or someone |
-| Fire Daggers | Toggle: a curved blade of living fire from each fist, trailing along your forearms. Left click stabs in a four-hit combo: a quick stab, a lunge that carries you forward, an overhand plunge, then both blades driven in and torn apart |
+| Fire Daggers | Toggle: a long thin blade of fire from each fist, trailing along your forearms. Left click stabs in a four-hit combo: a quick stab, a lunge that carries you forward, an overhand plunge, then both blades driven in and torn apart |
 | Inferno Blast | Hold: a huge stream of fire; at **noon** with the sun advantage it becomes Inferno Blast (Noon): it starts small and spreads into a huge blast, lasts its full 10 seconds while held and drains your whole stamina bar when you let go, and carves through terrain |
 
 Fire bending sets targets alight only briefly (far shorter than lava or a fire block), so it cannot stack up burn damage. About one in ten firebenders is born with **blue fire** (a notice tells you; you can refuse it for good in the settings). Animals killed by fire bending drop cooked meat.
@@ -137,13 +137,13 @@ Fire bending sets targets alight only briefly (far shorter than lava or a fire b
 | Stone Wall | Slot 1, hold: raise a wall of earth; left click while it stands to push it forward into anyone in its way |
 | Boulder Throw | Slot 1, tap to raise a boulder, left click to throw it |
 | Rising Pillar | Look down and hold: rise on a pillar of earth (also in mid-air). Look ahead: a flat stone bridge forms from the point you look at back to you |
-| Stone Armor | Toggle: a rough suit of rock climbs up your body (much less damage, slower) |
-| Stone Fists | Toggle: stone fists (left click combo, hold left click to block) |
+| Stone Armor | Toggle: a suit of hewn stones flies up onto your body (much less damage, slower) |
+| Stone Fists | Toggle: great fists of stone (left click combo, hold left click to block) |
 | Dust Veil | Toggle: a huge cloud of dust; inside, nobody but you (players and creatures alike) sees further than 2 blocks, and name tags vanish |
 | Earth Lift | Hold on earth: the ground shakes in a circle that grows to 5 blocks across; let go and that piece tears out and hangs in front of you, following your look. Look at a tree instead and the whole tree comes. Right click again to drop it: it falls on whoever is under it and its blocks land where it falls |
 | Earth Wave | Toggle: ride a wave of earth (it rolls up and down single steps) |
 
-Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined. Boulders, rock chips, the stone fists and the Titan Wall look as they did in the mod's first versions, with the game's own dust and block crumbs; the Earth Wave heaves up blocks of its ground and Earth Lift carries the real blocks it tore out.
+Earth raised by bending is temporary: it goes back when you let go, and it cannot be mined. Boulders, walls, pillars, the armor, the fists and the Earth Wave are made of the blocks of the ground they came out of, and Earth Lift carries the very blocks it tore out.
 
 ### Sub-bending
 
@@ -350,4 +350,4 @@ Placeholder textures, sounds, structures, language and achievements are generate
 
 ## Art and credits
 
-All textures, models, structures and sounds are original placeholders made for this mod by the generator scripts; nothing is copied from the show or from other mods. The one exception, at the owner's request, is the four official element symbols, redrawn as pixel art. *Avatar: The Last Airbender* belongs to its owners; this is a fan project.
+All textures, models, structures and sounds are original placeholders made for this mod by the generator scripts; nothing is copied from the show or from other mods. The element selection screen and the ability symbols are the owner's own designs (`reference/design/`). The one exception, at the owner's request, is the four official element symbols, redrawn as pixel art. *Avatar: The Last Airbender* belongs to its owners; this is a fan project.

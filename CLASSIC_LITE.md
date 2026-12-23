@@ -5,8 +5,8 @@ This file describes **the classic lite edition** of the Avatar Bending mod (`ava
 test it, and the rules the owner set. It combines the two roles of `CLAUDE.md` (rules, workflow, traps) and `NOTES.md`
 (the map of the code), but leaves out everything that classic lite does not contain.
 
-- **Snapshot**: written after round 29 and rewritten for round 30 (decision 138), on branch
-  `claude/upbeat-bohr-qtwwwm`. Later rounds may have changed things. Where this file and the code disagree, the code
+- **Snapshot**: written after round 29, rewritten for round 30 (decision 138) and brought up to date with round 31
+  (decision 139: the basic moves look and move new), on branch `claude/upbeat-bohr-qtwwwm`. Later rounds may have changed things. Where this file and the code disagree, the code
   wins. Update this file when you change classic lite.
 - **Same code, four jars.** Classic lite is not a separate project. One source tree builds four jars. Since round 30
   classic lite is the shared mod built **without** three removable extensions, so nothing of them is in it: no class,
@@ -15,7 +15,7 @@ test it, and the rules the owner set. It combines the two roles of `CLAUDE.md` (
 - **More detail**: `NOTES.md` has the generated appendices: every ability (A), animation file (B), sound cue (C),
   config default (D), registry entry and packet (E), tool (F) and a one-line description of every class (G). Read
   them against the "left out" list in section 1.3: they cover all four editions (appendix E names what each extension
-  registers). `PLAN.md` §18 has the numbered design decisions (1 to 138).
+  registers). `PLAN.md` §18 has the numbered design decisions (1 to 139).
 
 ---
 
@@ -217,8 +217,8 @@ call into them from shared code.
 
 Shared pieces that classic lite **does** use, though they were built for a left-out feature:
 
-- `client/render/SoftGlow`, `Vfx` and `MatterFx`;
-- `client/render/organic/*` (the water shapes);
+- `client/render/SoftGlow` and `Vfx`;
+- `client/render/organic/*` (water shapes, used by bloodbending's and the Avatar State's water);
 - `PartPiece.fillWins` (structure blending);
 - `world/Soil`;
 - `debug/StructurePlacer`;
@@ -275,7 +275,9 @@ Shared pieces that classic lite **does** use, though they were built for a left-
 - **One config file**: see section 0, point 6.
 - **Art**, verbatim from the owner: *"Images are visual reference only. Do not copy artwork from the show or
   textures and UI assets from other mods."* The official element symbols in `reference/symbols/` are the one allowed
-  exception. All art is original, made by scripts in `tools/`. The owner cares a lot about good character skins
+  exception. The owner's **own designs** in `reference/design/` (round 31: the element selection screen and the sheet of
+  ability symbols) are used as they are, because the owner asked for it. All other art is original, made by scripts in
+  `tools/`. The owner cares a lot about good character skins
   (Hama, Iroh); ordinary benders can be low detail.
 - **Animations are top priority**: every ability move gets a real animation, and damage, sound and particles land on
   the animation's event frame.
@@ -293,7 +295,10 @@ Shared pieces that classic lite **does** use, though they were built for a left-
   call `fired(hit)` once they really did something (exp), respect `harmless()` (animtest must change nothing), and
   clean up everything in `onEnd`.
 - Visuals:
-  - persistent looks come from `setVisual(n)`, through `PublicBenderState`, to a client layer or renderer;
+  - the looks of the basic moves live in `client/look/` (round 31, section 5.8): plain Java that knows nothing of
+    Minecraft, so the offline preview can draw them; `client/look/game/` hangs them on the game;
+  - persistent looks come from `setVisual(n)`, through `PublicBenderState`, to a look (`Looks.worn`), a client layer or
+    a renderer;
   - one-shot bursts go through `Fx.send(...)` to `FxPlayer`;
   - moving things are `BendingEffectEntity` subclasses.
 - NPC AI only presses keys the way a player would. A toggle that fires on a **right** press does nothing for NPCs:
@@ -390,8 +395,13 @@ Don't delete releases.
   game's run folder (`deleteGameTestRunDir`) when the next client starts.
 - **Getting the pictures**: they are printed into the job's log as base64. Run `tools/ci/unfold_log.py`, then
   `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
-- **Which tests run for classic lite**: `AbilityShots` (the moves, also in first person) and `BlueFireChecks`.
-  `KoizillaShots`, `SpiritWildsShots`, `EntranceShots` and `TrialsShots` show left-out features (full edition only).
+- **Only some of it** (round 31): `[shots:LookShots]` runs just that test class (several with commas between them) and
+  the short `BlueFireChecks`, in the full jar only; `[shots:LookShots:fire|gust]` only the takes of `LookShots` whose
+  name matches the pattern (no `]` in it). Plain `[shots]` still runs everything in both jars.
+- **Which tests run for classic lite**: `LookShots` (every basic move as a strip of pictures, from outside and through
+  the bender's own eyes, by day, at noon and under the full moon), `ScreenShots` (the element selection, the skill tree
+  and the HUD), `AbilityShots` (the Avatar's and other moves) and `BlueFireChecks`. `KoizillaShots`, `SpiritWildsShots`,
+  `EntranceShots` and `TrialsShots` show left-out features (full edition only).
 - **Known limits**:
   - 26.3 opens its window with SDL3; under Xvfb only EGL works (`SDL_VIDEO_FORCE_EGL=1`).
   - A shot taken 20 ticks after raising the view distance shows only fog; wait about 100 ticks.
@@ -422,8 +432,10 @@ One validated push beats three speculative ones: before a code push, reread your
 ### 4.1 First steps and controls
 
 1. On joining, a chat line says to press **G**.
-2. `ElementSelectScreen` shows five cards: Air, Water, Fire, Earth and the Avatar. "Become …" is permanent
-   (`ElementService.chooseFromScreen` refuses a second pick; only `/element` changes it).
+2. `ElementSelectScreen` shows the owner's own design (round 31): a painted landscape with the lettering "Avatar
+   Spiritbound" and five cards, Air, Water, Fire, Earth and the Avatar. The card under the mouse grows a bit, below it
+   stands what that element is good at, a click picks it and "Become …" is permanent (`ElementService.chooseFromScreen`
+   refuses a second pick; only `/element` changes it). The mod itself is still called "Avatar Bending".
 3. The player picks a hotbar scheme:
    - **keys**: number keys 1–7 cast;
    - **scroll**: keys and wheel select a slot, right click casts.
@@ -518,6 +530,13 @@ Activation types:
 - **toggle**: on and off; left click is its action;
 - **trigger**: started by its own input, not by a slot.
 
+**How they look** (round 31, decision 139): every ability of the four elements was drawn new from scratch, with a new
+body motion, in the style of the owner's ability symbols: bold shapes in a few flat tones, crescents, curled ends and
+golden glints, in pixels of the game's kind. Fire is living ink, water runs in ribbons (violet with golden stars under
+the full moon) and freezes into cut crystal, air is strokes of a brush, earth is the real blocks of its ground. What
+they do, their numbers and their moments did not change. Sub-bending and the Avatar State's moves kept their looks.
+Section 5.8 says where the drawing lives.
+
 **Air** (`ability/air/`; passive **Light Step**: 3/10 fall damage):
 
 - **Gust** (tap): a fast wave of wind that knocks back the same distance, armour or not.
@@ -548,8 +567,8 @@ Activation types:
   target (**Wet**). While the whip is out no other ability starts. Under the full moon (with the moon advantage) it
   becomes two tentacles with a four-hit combo; in first person the lash comes from the own tentacle.
 - **Tide Shield** (hold): a wall of water that stops bending, projectiles and people. Fire wears it down faster.
-- **Deep Freeze** (tap): freezes a Wet target solid (a Blender ice shell grows round them; `Freezes`), or a patch of
-  water into ice. Firebenders thaw sooner.
+- **Deep Freeze** (tap): freezes a Wet target solid (clear ice with crystals closes round them; `Freezes`), or a patch
+  of water into ice. Firebenders thaw sooner.
 - **Crashing Wave** (charge): a breaking wave that sweeps enemies along. Jump just before release to ride it; walls
   stop it.
 - **Icefall** (tap): water lifts, freezes into spikes and smashes down (about 1.5 s).
@@ -573,9 +592,10 @@ own damage type):
 - **Fire Bow** (toggle): a bow of living fire, phases in its visual flag.
   - Hold right click to draw, let go to loose a thin beam that pierces every creature and stops at blocks.
   - A new arrow forms in about 4 s. Sneak + right click puts it away.
-  - Drawn in both hands in first person (`CombatArms.bow`); Blender meshes.
+  - Two blades of light wrapped in flame, held in both hands in first person (`look/fire/Bow`, `OwnBow`, `OwnArms`).
 - **Fire Slam** (tap): a fireball slammed down. It explodes where it hits, breaking and burning blocks.
-- **Fire Daggers** (toggle): a blade of fire from each fist (`DaggerVisuals`, Blender mesh, blade tracks). Left
+- **Fire Daggers** (toggle): a long thin blade of fire from each fist (`look/fire/Daggers`, placed by `DaggerVisuals`
+  with the animation's blade tracks). Left
   click runs a four-hit combo: stab, lunge, overhand plunge, then both blades driven in and torn apart (`rip`). No
   fire particles (round 22).
 - **Inferno Blast** (hold): a planted double-fisted blast that sets blocks alight; you cannot move meanwhile.
@@ -601,7 +621,7 @@ own damage type):
   left alone.
 - **Rising Pillar** (hold): look down for a pillar under you (formed at once in mid-air); look ahead for a flat stone
   bridge from the aimed point back to you.
-- **Stone Armor** (toggle): a suit of rock (Blender shell meshes). 65% less damage, four times slower; too much damage
+- **Stone Armor** (toggle): a suit of hewn stones that flies up onto the body. 65% less damage, four times slower; too much damage
   breaks it.
 - **Stone Fists** (toggle): stone gauntlets. Left click runs a punch combo, hold left click to block.
 - **Dust Veil** (toggle): a huge dust cloud.
@@ -616,9 +636,9 @@ own damage type):
   - Holding it costs stamina.
 - **Earth Wave** (toggle): ride a rolling wave of earth (`EarthWaveMount`). It rolls up and down single steps, throws
   anyone in its way, and does not work on water.
-- **Looks**: earth is drawn the way the owner liked it first (round 25: boulders, gauntlets, rock chips, Titan Wall
-  and the game's own dust). The Earth Wave heaves real ground blocks on the world's grid (`EarthWaveRenderer`,
-  `EarthMaterial`), and Earth Lift carries real blocks.
+- **Looks**: everything earth raises wears the real pictures of the blocks of its ground (`look/game/Soils`,
+  `EarthMaterial`), cut into worked stones (`look/earth/Hewn`); dust is flat-toned puffs. Earth Lift carries real blocks.
+  The Titan Wall of the Avatar State kept round 20's look.
 
 **Sub-bending** (`ability/lightning/`, `ability/blood/`; a 2-slot sub bar):
 
@@ -952,7 +972,9 @@ src/main/java/com/avatarbending/      common code (both sides)
   world/ (+ structure/ sanctuary/ oasis/ raid/ | entrance/ feature/: not in classic lite)
 src/client/java/com/avatarbending/client/   client-only code
   AvatarBendingClient, ClientState; extension/ (the hooks); air/ anim/ earth/ fire/ fx/ gui/ hud/ input/ mixin/ net/
+  look/ (+ air/ water/ fire/ earth/: the basic moves' drawing, without Minecraft; game/: what ties it to the game)
   render/ (+ model/ organic/) screen/ sound/ water/ | fog/ koh/ koizilla/ wilds/ trials/ talk/: not in classic lite
+src/client/resources/assets/avatarbending/shaders/   the looks' own shaders (core/look*.vsh/.fsh, include/) and the symbols'
 src/gametest/   client screenshot tests (only with -PclientShots)
 src/main/resources/
   fabric.mod.json, avatarbending.mixins.json, avatarbending_defaults.json, avatarbending_old_defaults.json
@@ -961,8 +983,10 @@ src/main/resources/
   data/avatarbending/    bending_animation sound_cue advancement structure worldgen loot_table tags dimension
                          dimension_type damage_type recipe function (+ the wilds' and trials' data, left out)
 src/client/resources/avatarbending.client.mixins.json
-tools/          Python generators, previews and CI helpers (tools/ci/); tools/blender/ Blender scripts
-reference/      the owner's images (visual reference only) and the official element symbols
+tools/          Python generators, previews and CI helpers (tools/ci/); tools/blender/ Blender scripts;
+                tools/look_preview/ draws the basic moves' looks and motions outside the game
+reference/      the owner's images (visual reference only), the official element symbols, and design/: the owner's own
+                designs of the selection screen and the ability symbols
 trailer/        a scripted Blender trailer (decision 117), separate from the mod
 docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSETS_TODO.md IMAGES.md CLASSIC_LITE.md
 ```
@@ -988,9 +1012,9 @@ docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSE
 **Client** (`AvatarBendingClient.onInitializeClient`):
 
 1. `Keys.register`, `ClientNetworking.register`, the effect registrations;
-2. one end-of-tick hook: `FightingInput`, `PoseLayer`, `FrozenPoses`, `ShellGrowth`, `ClientSounds`, `ScooterRide`,
-   `GliderFlight`, `TsunamiClient`, `FireJetClient`, `ClientExtensions.tick` (nothing in classic lite), `TsunamiView`,
-   `ClashRenderer`, and the config save.
+2. one end-of-tick hook: `FightingInput`, `PoseLayer`, `FrozenPoses`, `ClientSounds`, `ScooterRide`, `GliderFlight`,
+   `TsunamiClient`, `FireJetClient`, `ClientExtensions.tick` (nothing in classic lite), `TsunamiView`, `ClashRenderer`,
+   `Looks` (last of all: what the looks follow has moved by then), and the config save.
 3. HUD elements through `HudElementRegistry`:
    - the fighting hotbar replaces `VanillaHudElements.HOTBAR`;
    - stamina, glider meter and spirit ring after it;
@@ -1025,8 +1049,8 @@ docs: CLAUDE.md NOTES.md PLAN.md PROGRESS.md TESTING.md README.md SOUNDS.md ASSE
    - shields, spheres, Tide Shield, Flame Guard reflection, PvP and team checks;
    - walls stop hits (decision 87).
 
-   Particles go out as `Fx.send(...)` → `Payloads.Fx` → `client/fx/FxPlayer`; persistent looks come from
-   `setVisual(n)` → `PublicBenderState` flags → client layers and renderers.
+   Bursts go out as `Fx.send(...)` → `Payloads.Fx` → `client/fx/FxPlayer`; persistent looks come from
+   `setVisual(n)` → `PublicBenderState` flags → `Looks` (the basic moves), client layers and renderers.
 6. **Stamina, exp, cooldown**: `spend(cost)` for extra stamina; hold and toggle upkeep is drained per tick.
    `fired(hit)` awards exp once per use; `startCooldown()` usually runs on release or end.
 7. **End**: `finish(EndReason)` always runs the same cleanup: loops stop, visual flags clear, owned entities go, the
@@ -1105,7 +1129,7 @@ would.
 - **`DamageReducers`**: Stone Armor, Stone Fists blocking, the benders' blessing, possession's 40% cut, the full-moon
   ice. Hooked in `LivingEntityMixin` and `PlayerMixin` (`actuallyHurt`).
 - **Smaller helpers**: `FallGuard` (cancels the next fall damage), `Hover` (holds an entity in mid-air), `CutsceneGuard`.
-- **Beam clashes** (`Beams`, `BeamClash`, `ClashSimulator`; client `ClashRenderer`, `ClashFx`):
+- **Beam clashes** (`Beams`, `BeamClash`, `ClashSimulator`; client `ClashRenderer`, drawn by `look/Duel`):
   - Gale Cannon, Inferno Blast and Water Cannon call `Beams.update` every tick. Two opposing beams that meet start a
     clash; both benders are rooted and shown from the side.
   - Jump presses (`Payloads.ClashPush`) move `progress` -1..1. The stronger blast drifts on its own
@@ -1144,37 +1168,44 @@ would.
   `DustCloud`, `EarthWaveMount`, `WaterSpout`, `WaterWave`, `IceSpike`, `WaterBlob`, `LiftedEarth` (with
   `BlockLump`), `SpiritFish`, `AvatarSpirit`, and the Avatar State's `MaelstromEntity`, `TsunamiEntity`,
   `TsunamiDebris`, `PhoenixEntity`, `CometEntity`, `TitanWallEntity`, `EarthenMoonEntity`.
-- **Renderers** (`client/render/`):
-  - **World-space**, drawn from public visual flags: `BenderVisualsRenderer`, `FireVisualsRenderer`,
-    `EarthVisualsRenderer`, `WaterVisualsRenderer`, `AvatarVisuals`, `AvatarMovesRenderer`.
-  - **Body layers**: `DaggerLayer`, `EarthLayers`, `WaterLayers`, `AvatarEyesLayer`, `FireBowLayer`, `GliderLayer`,
-    `BlessingLayer`.
-  - **Fire and air** use soft sprites: `Vfx`, textures from `tools/vfx_textures.py`, capped by
-    `client.maxVfxSprites`. They go through `SoftGlow.over` (the translucent entity type), so ice and water no longer
-    paint over them.
-  - **Water** is smooth living shapes rebuilt every frame: `client/render/organic/Organic`, `WaterShapes`; spray
-    and drops come from `MatterFx`.
-  - **Earth** is round 20's box models (`EarthModels`) and the game's own particles, plus real blocks for Earth Wave
-    and Earth Lift (`EarthMaterial`, `BlockCubes`, `LumpCubes`).
+- **The basic moves' looks** (`client/look/`, round 31, decision 139; the whole story is `NOTES.md` §4.41):
+  - `client/look/` with `air/`, `water/`, `fire/` and `earth/` is plain Java and JOML that **imports nothing of
+    Minecraft**: the offline preview (`tools/look_preview/run.sh <out dir> <shot> ...`) compiles and draws the very same
+    classes. A look strokes its shapes with a `Paint` in an `Ink` (the tones of the owner's symbols) onto a `Layer`.
+  - The shaders (`src/client/resources/assets/avatarbending/shaders/core/look_*.fsh`) paint them: every surface is
+    snapped to texels, so it is pixel art of the game's kind at any distance.
+  - `client/look/game/` ties it to the game. `Looks` is the hub: `worn` (a visual flag), `moving` (an animation),
+    `entity` (a bending entity) and `play` (a burst); `AirLooks`, `WaterLooks`, `FireLooks` and `EarthLooks` say which
+    look hangs on what. `Hands` knows where every fist really is; `OwnArms` draws both arms in first person.
+  - Solid shapes (fire, ice, stone, dust) are drawn before the see-through blocks and write depth, so fire over ice,
+    water and glass is right; water, wind and light are blended and drawn after them.
+- **Renderers** (`client/render/`), for what was not remade and what is held:
+  - **World-space**, drawn from public visual flags: `BenderVisualsRenderer` (it also draws `Looks`),
+    `FireVisualsRenderer`, `EarthVisualsRenderer`, `WaterVisualsRenderer`, `AvatarVisuals`, `AvatarMovesRenderer`.
+  - **Body layers**: `HandsLayer` (draws nothing: notes the fists), `StoneLayer` (the suit and the stone fists),
+    `DaggerLayer`, `FireBowLayer`, `AvatarEyesLayer`, `GliderLayer`, `BlessingLayer`.
+  - The Avatar State's moves, bloodbending, lightning and the bosses' own attacks still use `EarthModels`,
+    `render/organic/`, `Vfx` and `SoftGlow.over` (the translucent entity type, so ice and water do not paint over it).
 - **Blender assets** (`tools/blender/`, outputs never hand-edited):
-  - meshes `.abm`: the tsunami, Stone Armor, the freeze, the Fire Bow, the fire dagger, the phoenix, the glider, the
-    statues;
+  - meshes `.abm`: the tsunami, the phoenix, the glider, the statues (the Fire Bow, the dagger, the Stone Armor and the
+    ice went in round 31);
   - voxels `.abv`: the Earthen Moon;
   - cutscenes `cutscene/*.json`: `sky_maelstrom`, `gale_cannon`, `comet_fall`, `titan_wall`, `avatar_state`,
     `sanctuary_door`, and the Earthen Moon's.
 
   They are loaded by `client/render/model/MeshAsset`, `VoxelAsset` and `client/fx/CutsceneTrack`; a bad file logs one
   warning and falls back.
-- **Particles**: the mod's own particle types (`ModParticles`), white sprites tinted in code. Spawned by
-  `client/fx/*ClientFx`, bursts dispatched by `FxPlayer`. Quality, caps and culling are in the `client` config
-  section.
+- **Particles**: the mod's own particle types (`ModParticles`), white sprites tinted in code, for what was not remade
+  (the basic moves have their own `Motes` and `Rubble` in `client/look/`). Spawned by `client/fx/*ClientFx`, bursts
+  dispatched by `FxPlayer`. Quality, caps and culling are in the `client` config section (`client.fxCullDistance` 80);
+  `sound.fxRange` 72 is how far from a burst players are told about it.
 
 ### 5.9 The animation system (`anim/`, `client/anim/PoseLayer`)
 
 The mod's own data-driven pose layer (no library supports 26.3); players and NPCs animate the same way.
 
-**Files**: `data/avatarbending/bending_animation/<group>/<name>.json`, id `<group>/<name>`. There are 147 in the
-classic lite jar: air 25, avatar 21, blood 4, common 9, earth 26, fire 27, lightning 4, water 31 (the Koizilla's one
+**Files**: `data/avatarbending/bending_animation/<group>/<name>.json`, id `<group>/<name>`. There are 149 in the
+classic lite jar: air 25, avatar 21, blood 4, common 9, earth 27, fire 27, lightning 4, water 32 (the Koizilla's one
 file is not in it). `NOTES.md` appendix B lists every file with its motion.
 
 ```jsonc
@@ -1185,6 +1216,9 @@ file is not in it). `NOTES.md` appendix B lists every file with its motion.
   "blend_in": 2, "blend_out": 4,// smoothstep blending ticks
   "loop": false, "hold": false, // loop until stopped / keep the last frame (charge poses)
   "attach_arms": false,         // shoulders follow the torso twist (punches)
+  "stance": false,              // true: the legs only while the bender stands still on the ground; walking, they walk
+  "aim_arms": false,            // true, a weight or [tick, weight] pairs: how far the arms turn with the look up and down
+  "over_hips": true,            // a leaning torso bends at the hips, not at the neck (on by itself where no leg is placed)
   "additive": ["head"],         // bones added on top of vanilla instead of replacing it
   "events": { "release": 4 },   // the server calls onEvent(name) on that tick
   "cues":   { "release": "fire.fireball" },   // the sound cue played on that tick
@@ -1213,17 +1247,20 @@ file is not in it). `NOTES.md` appendix B lists every file with its motion.
   `AnimDefs` sends every definition's raw JSON to clients, so both sides time animations alike.
 - **Client**: `PoseLayer` samples per entity and frame. `LivingEntityRendererMixin` stores the sample on the render
   state; `HumanoidModelMixin` applies it after vanilla `setupAnim` (players, NPCs, armour). First person goes through
-  `AvatarRendererMixin`, `FirstPersonHandsMixin` and `CombatArms`. `FrozenPoses` freezes a frozen creature's pose;
+  `FirstPersonHandsMixin`, `look/game/OwnArms` and `AvatarRendererMixin`: both arms doing the real motion. An animation that takes over from
+  another blends straight into it (`Limb`), without sinking back in between. `FrozenPoses` freezes a frozen creature's pose;
   `FireJetPose` turns the root in flight.
 - **Generated sets** (edit the generator, not the JSON):
-  - Stone Fists, Fire Daggers and `common/clash_*`: `tools/gen_combat_anims.py`;
-  - Air Scooter: `tools/gen_scooter_anims.py`;
+  - the 83 motions of the four elements' basic moves: `tools/gen_element_anims.py`, a few key poses in plain terms each,
+    turned into a clip by `tools/choreo.py` (it refuses to change a clip's events and carries its sound cues over);
+  - Stone Fists' and Fire Daggers' combos and `common/clash_*`: `tools/gen_combat_anims.py`;
   - the full-moon tentacle combo: `tools/blender/build_tentacle_combo.py`.
 
   The rest is hand-edited JSON.
 - **Checking poses**:
   - offline: `tools/pose_preview.py <anim ids> --times 0,2,4 [--views front,right] [--blade]` draws the player model
-    with the game's maths;
+    with the game's maths; `tools/look_preview/run.sh <out dir> body/<group>/<animation>` plays one as a strip (also
+    `side/`, `back/`, `turn/`), and a move's own shot shows it with its fire, water, wind or stone;
   - in game: `/bending debug animtest <id>` and `/bending debug slowmo <f>`.
 
 ### 5.10 Sounds (`sound/`, `client/sound/`, `tools/sound_defs.py`, `tools/gen_sounds.py`)
@@ -1318,7 +1355,7 @@ file is not in it). `NOTES.md` appendix B lists every file with its motion.
   - `UnlockToast` and `Feedback` (hints and sounds);
   - `GliderFlight.hud`, `ClashRenderer.hud`, `Cinema.hud`, `SanctuaryClientFx.hud`, `TsunamiView.hud`.
 - **Screens** (`client/screen/`, base `BendingScreen` with `PixelButton`s):
-  - `ElementSelectScreen`;
+  - `ElementSelectScreen` (the owner's design, taken apart by `tools/element_select_art.py`; decision 139);
   - `SkillTreeScreen` (`TreeTab`: a linear path or the branching avatar tree with Avatar State pages; `HotbarTab`,
     `KeysTab`, `SettingsTab`, `HotbarSchemeScreen`);
   - `MinigameScreen`, `SpiritDialogueScreen`, `IrohDialogueScreen`, `SeismicScreen`.
@@ -1326,8 +1363,9 @@ file is not in it). `NOTES.md` appendix B lists every file with its motion.
   `ScreenOpener` opens them by name: `element_select`, `skill_tree`, `spirit_minigame`, `spirit_dialogue`,
   `iroh_dialogue`, ...
 - **`ClientState`** is what the local client knows about its own bender.
-- **Art**: all GUI art is original pixel art from `tools/ui_textures.py`. The element medallions use the official
-  symbols (`tools/official_symbols.py`).
+- **Art**: GUI art is original pixel art from `tools/ui_textures.py`. The element medallions use the official symbols
+  (`tools/official_symbols.py`). The ability symbols are cut pixel for pixel from the owner's sheet
+  (`tools/ability_icons.py`), 64 pixels wide, and drawn by `client/gui/Symbols` through a shader of their own.
 
 ### 5.15 Config (`config/`)
 
@@ -1374,16 +1412,16 @@ Client (`avatarbending.client.mixins.json`):
 | Mixin | What it does |
 |---|---|
 | `AbstractSoundInstanceMixin` | Volume slider |
-| `AvatarRendererMixin` | Disguise, first-person arm |
+| `AvatarRendererMixin` | Disguise; the first-person arm with the daggers or the stone on it |
 | `CameraMixin` | Cutscenes, phoenix camera, glider |
 | `ClientInputAccess`, `KeyboardInputMixin` | Restraints |
 | `EntityRendererMixin` | Dust Veil and possession hiding |
-| `FirstPersonHandsMixin` | Guard arms |
+| `FirstPersonHandsMixin` | Both arms doing the real motion in first person, the Fire Bow in both hands |
 | `FogRendererMixin` | Dust Veil fog, tsunami murk |
 | `GameRendererMixin` | Scooter bank, hand hiding, glider FOV |
 | `HumanoidModelMixin` | Applies poses and Fire Jet's pose |
 | `LightmapExtractorMixin`, `SkyRendererMixin` | Moon Call |
-| `LivingEntityRendererMixin` | Samples poses |
+| `LivingEntityRendererMixin` | Samples poses; a bender carried by a Rising Pillar is drawn on its top |
 | `MinecraftMixin` | Fighting clicks |
 | `MouseHandlerMixin` | Slot wheel |
 | `SoundOptionsScreenMixin` | The volume slider |
@@ -1467,16 +1505,18 @@ block entity" warning while placing the air temple cave (run #456).
 4. Add the config section `abilities.<el>.<name>` with `_comment`, `cooldown`, `staminaCost` and every number. Add
    `exp.thresholds` if the count changed. Run `tools/gen_config_history.py`.
 5. Texts: `tools/lang_base.py`, then `python3 tools/gen_lang.py`.
-6. Icon: an `@glyph("<id>")` in `tools/ability_icons.py`, then `python3 tools/gen_textures.py` (it fails if an
-   ability has no symbol).
-7. Animations in `data/avatarbending/bending_animation/<el>/` with events and cues; preview them with
-   `tools/pose_preview.py`.
+6. Symbol: `tools/ability_icons.py` (a cell of the owner's sheet, or one drawn in its style), then
+   `python3 tools/gen_textures.py` (it fails if an ability has no symbol).
+7. Animations: a clip in `tools/gen_element_anims.py` (key poses, events, cues), then run it; look at it with
+   `tools/look_preview/run.sh <out dir> body/<el>/<name>`.
 8. Sounds: `S(...)` and `Cue(...)` in `tools/sound_defs.py` (and an `@sound` in `gen_sounds.py` if synthesized).
    Then run `python3 tools/gen_sounds.py && python3 tools/sound_defs.py && python3 tools/gen_lang.py`.
 9. NPC use: a profile in `npc/NpcMoves.PROFILES` and the id in `npc.abilities.<variant>`. NPCs only left-click
    toggles.
-10. Client visuals: a renderer or layer driven by `setVisual` or an effect entity; bursts through `Fx.send` +
-    `FxPlayer`.
+10. Its look: a class in `client/look/<el>/` (no Minecraft imports), a shot in `tools/look_preview/src/preview/` to
+    judge it, one line in the element's `*Looks` that hangs it on its flag, entity, animation or burst, and a take in
+    `src/gametest/.../LookShots`. Write it with the strokes the element shares (`Flames`, `Flow`, `Ice`, `Breeze`,
+    `Grit`, `Hewn`).
 11. `GameplayTest` picks the new ability up automatically: make sure it can be driven (hold, release, left click),
     and that it ends cleanly.
 12. Docs: PLAN decision, PROGRESS, TESTING ("2 players", "Animation review"), README, then
@@ -1486,7 +1526,7 @@ block entity" warning while placing the air temple cave (run #456).
 **Other changes:**
 
 - **Texts**: `tools/lang_base.py` → `tools/gen_lang.py`. Never edit `en_us.json`.
-- **Textures**: the generator scripts (`gen_textures.py` calls `ui_textures`, `ability_icons`, `item_textures`,
+- **Textures**: the generator scripts (`gen_textures.py` calls `ui_textures`, `element_select_art`, `ability_icons`, `item_textures`,
   `spirit_textures`, `quest_textures`, `sanctuary_textures`, `oasis_textures`, `npc_skins`, `official_symbols`,
   `vfx_textures`, `matter_textures`, ...). Then `gen_assets_todo.py`. Review the PNGs with Read before committing.
 - **Structures**: section 5.12. **Achievements**: `tools/gen_advancements.py`, then `tools/gen_editions.py`.
@@ -1529,7 +1569,7 @@ block entity" warning while placing the air temple cave (run #456).
 | `ASSETS_TODO.md` | `tools/gen_assets_todo.py` |
 | the `NOTES.md` appendix (between `generated:begin`/`end`) | `tools/gen_notes_index.py` |
 | `models/mesh/*.abm`, `models/voxel/*.abv`, `cutscene/*.json`, `tools/blender/blend/`, `tools/blender/previews/` | `tools/blender/*.py` |
-| Stone Fists, Fire Daggers, clash, Air Scooter animations; the full-moon tentacle combo | `tools/gen_combat_anims.py`, `tools/gen_scooter_anims.py`; `tools/blender/build_tentacle_combo.py` |
+| the motions of the four elements' moves; the Stone Fists and Fire Daggers combos and the clash; the full-moon tentacle combo | `tools/gen_element_anims.py`; `tools/gen_combat_anims.py`; `tools/blender/build_tentacle_combo.py` |
 | the spirit wilds' and the trials' data (left out of classic lite; every brewing recipe is the Peaceful's) | `tools/gen_spirit_wilds.py`, `tools/gen_trials.py`, `tools/gen_brewing.py` |
 
 ---
@@ -1648,6 +1688,10 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
   are taken out of the config file; a player saved in a missing level wakes at their respawn point; the oasis seal no
   longer makes world generation warn. Release: "Avatar Bending test build c59daa0", CI run #466,
   https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1695cd9193c9262d0272
+- **Round 31** (decision 139): every basic move of the four elements drawn new from scratch with its own shaders
+  (`client/look/`), new body motions for all of them, both arms in first person, the beam clash, and the owner's own
+  designs for the element selection screen and the ability symbols. No rule or number of a move changed.
+  LITE_JARS_LINE
 
 ---
 
@@ -1655,10 +1699,13 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
 
 - **Unseen by the owner**:
   - most animations, effects, sounds and screens since round 20;
-  - rounds 25 to 30 entirely (the earth's old looks, fire over ice, Fire Jet's pose, vanilla exp, the free first
-    ability, the water slot order, the classic jars, the jars without a trace).
+  - rounds 25 to 31 entirely (Fire Jet's pose, vanilla exp, the free first ability, the water slot order, the classic
+    jars, the jars without a trace, and round 31's new looks, motions, selection screen and symbols, which were judged in
+    the shots job's pictures from the real game).
 
   Keep writing "implemented, not visually verified / not heard".
+- **Round 31's looks in a crowd**: how many of the new moves at once a slow computer can draw is not measured; the
+  heaviest are the full-moon Crashing Wave and the Earth Wave.
 - **Seen only offline**: the Blender models and cutscenes, in Blender renders with stand-ins. The camera roll's
   direction is assumed.
 - **Gameplay**:
@@ -1701,7 +1748,7 @@ The full list, including the wilds-only traps, is in `CLAUDE.md`.
   - appendix G: every class.
 
   Skip what section 1.3 lists as left out.
-- **`PLAN.md`** §18: decisions 1–138. Those about the left-out features are 126–132 in part, 135 in part, 137 and 138.
+- **`PLAN.md`** §18: decisions 1–139. Those about the left-out features are 126–132 in part, 135 in part, 137 and 138.
 - **`PROGRESS.md`** and **`TESTING.md`**: per round, what was done and what to check in game.
 - **`README.md`**: the player's manual. Its sections on the Koizilla, the spirit wilds, the element entrances and the
   trials do not apply to classic lite.

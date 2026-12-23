@@ -4,8 +4,8 @@ This file is loaded automatically into every new session. It has the rules, the 
 map of the code is `NOTES.md`**. It covers every system, how a bend works end to end, the animation format, NPCs,
 structures, recipes for common changes, history and known issues. Its generated appendix lists every ability, every
 animation file with its motion, every sound cue, every config default, every registry entry and packet, and a
-one-line description of all 530 classes. Read the relevant NOTES.md section before you change a system.
-`PLAN.md` §18 has the numbered design decisions (137 so far).
+one-line description of all 597 classes. Read the relevant NOTES.md section before you change a system.
+`PLAN.md` §18 has the numbered design decisions (139 so far).
 
 **`CLASSIC_LITE.md`** describes the whole mod as the classic lite jar has it (no Koizilla, no spirit wilds, no trials):
 the rules, the CI steps for that jar, every system it contains and the traps (since round 30 nothing of the rest is in it).
@@ -43,14 +43,15 @@ URLs no longer answer). The work is on branch `claude/avatar-bending-mod`; `main
   (plains, dunes, the rare Fog of Lost Souls with its insanity, the Lantern Marsh, the Elder Grove, the Petal Drifts,
   the Still Mirror, the Drifting Isles, the Prism Garden, the Glowcap Hollows, the Ink-Wash Vale), rivers, eight kinds
   of wild spirit, Wan Shi Tong's library (`spirit/library/`) and Koh's lair (`spirit/koh/`).
-- Water drawn as smooth living shapes (round 22, `client/render/organic/`), earth with the real blocks of its ground
-  (round 23, `EarthMaterial`, `VoxelRock`), fire and air with soft sprites. Earth slot 6 is Earth Lift (round 23).
+- The looks of the basic moves (round 31): drawn from scratch in the style of the owner's ability symbols by an engine of
+  our own (`client/look/`, own shaders), with new body motions; earth wears the real blocks of its ground. The rest
+  (Avatar State, sub-bending, bosses, Koizilla) keeps the older looks. Earth slot 6 is Earth Lift (round 23).
 - The trials of the Avatar (round 27, `trials/`): the Potion of Trials (dragon egg and four diamonds) takes a
   bender to their own instance of the dimension `avatarbending:trials`, items kept safe, bending off; a playful white orb;
   the air, water, earth and fire trials; all four passed make them the Avatar with bending exp 0. In the full and lite jars, not the classic ones (round 29).
 - 58 achievements.
 
-All 12 planned phases and thirty request rounds after them are finished.
+All 12 planned phases and thirty-one request rounds after them are finished.
 
 **Four editions** (decisions 132, 137 and 138; NOTES.md §4.40): every build makes four jars from the same code.
 - The **full jar**, `avatarbending-*.jar` ("Avatar Bending").
@@ -126,6 +127,20 @@ file (`ConfigTree.dropRetired`). A player saved in a level the jar does not have
 pictures (`kept-screenshots/`: Loom clears the game's run folder when the next client starts). Not yet seen by the
 owner. Its jars (commit `c59daa0`, CI run #466 passed): the draft release "Avatar Bending test build c59daa0",
 https://github.com/rhijnvanderweel-art/Avatar-bending-mod/releases/tag/untagged-1695cd9193c9262d0272
+
+**Round 31** (decision 139, NOTES.md §4.41): **the basic bending moves new from scratch to look at**, on the owner's
+request ("Don't update them, just make completely new abilities, as long as they do the same thing"), only the four
+elements' basic moves (no sub-bending, no Avatar State moves), and **the owner's own designs** (`reference/design/`) for
+the element selection screen and the ability symbols. What is new:
+- `client/look/`: every basic move painted by strokes, bodies and blocks with our own shaders, in the inks of the symbols;
+  plain Java without Minecraft, so `tools/look_preview` draws the very same code offline. `client/look/game/` hangs it on
+  flags, entities, animations and bursts. Solid fire, ice, stone and dust; blended water, wind and light.
+- 83 body motions written with `tools/choreo.py` in `tools/gen_element_anims.py`; both arms in first person (`OwnArms`).
+- The selection screen (`tools/element_select_art.py` takes the picture apart; the card under the mouse grows) and 64
+  symbols cut pixel for pixel from the owner's sheet (`tools/ability_icons.py`, `client/gui/Symbols`).
+- No rule or number of a move changed. The mod keeps its name; "Avatar Spiritbound" stands only on that screen.
+- Judged in the offline preview and in the shots job's pictures from the real game (`LookShots`, `ScreenShots`). Not yet
+  seen by the owner. CLAUDE_JARS_LINE
 
 **Round 23**: requests round 23 (decision 131) is done (NOTES.md §4.33, PROGRESS.md "Requests round 23"), the
 owner's play of round 22: **earth drawn with real blocks** of its ground (the boulder a lump of small blocks, the Earth
@@ -227,7 +242,7 @@ Round 17 (decision 125, NOTES.md §4.27): Fire Daggers as Blender blades of livi
 real phoenix and its blast wave; beam clashes redrawn; Ocean's Wrath 2400 wide; **the config follows changed
 defaults** (`BendingConfig`, `tools/gen_config_history.py`: rerun it whenever a default changes). A hotfix after it
 (`58eccd3`) let the tsunami packet carry 129 columns (it allowed 64 and disconnected every client).
-**Rounds 17 to 30 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
+**Rounds 17 to 31 live on branch `claude/upbeat-bohr-qtwwwm`** (the branch those sessions were given), on top of
 round 16 of `claude/avatar-bending-mod`. They have not been brought into `claude/avatar-bending-mod`: ask the owner,
 or fast-forward it if they say so, before building on the older branch.
 **Why the owner may never have seen some earlier changes**: until round 17 a config file kept the numbers it was
@@ -266,7 +281,7 @@ All art and sounds are generated placeholders.
   - update `TESTING.md`: a new section whose checks include **"2 players"** and **"Animation review"**
     subsections;
   - update `README.md` when players would notice the change;
-  - add a numbered decision to `PLAN.md` §18 (next number: **139**);
+  - add a numbered decision to `PLAN.md` §18 (next number: **140**);
   - then commit and push.
 - **Decide, don't ask.** Make reasonable design choices yourself and record them as PLAN.md decisions. Ask the
   owner only about things that are truly theirs to decide.
@@ -276,7 +291,8 @@ All art and sounds are generated placeholders.
   `python3 tools/gen_config_history.py` (decision 125: it lets configs from before round 17 pick the change up).
 - **Art**, verbatim from the owner: *"Images are visual reference only. Do not copy artwork from the show or
   textures and UI assets from other mods."* The official element symbols in `reference/symbols/` are the one
-  allowed exception. All art is original pixel art made by the scripts in `tools/`. The owner cares a lot about
+  allowed exception, and the owner's own designs in `reference/design/` are used as they are (round 31, on their
+  request). All other art is original pixel art made by the scripts in `tools/`. The owner cares a lot about
   good character skins (Hama, Iroh); ordinary benders can be low detail.
 - **Animations are top priority**:
   - Every ability move gets a real animation.
@@ -301,8 +317,11 @@ All art and sounds are generated placeholders.
 - Common code is in `src/main/java`, client-only code in `src/client/java` (split source sets). Mixins are listed
   in `src/main/resources/avatarbending.mixins.json` and `src/client/resources/avatarbending.client.mixins.json`.
 - Python 3 tools in `tools/` need Pillow, numpy and scipy (`tools/requirements.txt`). Sounds also need ffmpeg.
-- Blender (decision 113): `tools/blender/` scripts model the tsunami, the Earthen Moon, the Fire Bow, the fire dagger
-  and the phoenix (flame meshes share `build_fire_bow.py`'s helpers and textures) and shoot the cutscenes. They
+- The looks of the basic moves are previewed offline (decision 139): `tools/look_preview/run.sh <out dir> <shot>...`
+  compiles `client/look/` with `javac` and renders it with the mod's own shaders in software OpenGL (needs `moderngl`,
+  and `glslangValidator` to check the shaders). Look at the strips it writes with Read before pushing a look.
+- Blender (decision 113): `tools/blender/` scripts model the tsunami, the Earthen Moon and the phoenix (its flame
+  helpers are in `flame_kit.py`) and shoot the cutscenes. They
   run with Blender as a Python module (`bpy` 5.2.3 from PyPI, needs Python 3.13, ~400 MB): make a venv in the
   scratchpad, `pip install -r tools/requirements-blender.txt`, then `python tools/blender/build_all.py`. blender.org
   is blocked; PyPI works (resume a stalled wheel download with `curl -C -`). Only Cycles renders headless. Look at
@@ -348,7 +367,10 @@ builds run on **GitHub Actions**:
   with SDL3: under Xvfb only EGL works (`SDL_VIDEO_FORCE_EGL=1`); it tries OpenGL, then Vulkan (lavapipe), and if both
   fail it waits on an error box for ever (the job's watchdog stops it). The pictures are printed into the job's log as
   base64 (artifacts cannot be downloaded here): save the shots job's log (see above), `tools/ci/unfold_log.py`, then `python3 tools/ci/extract_shots.py <unfolded log> <dir>`, and look at them with Read.
-  Change what is shown in `KoizillaShots` (a view distance under 8 puts the giant in fog).
+  Change what is shown in `KoizillaShots` (a view distance under 8 puts the giant in fog), `LookShots` (every basic
+  move as a strip of pictures) and `ScreenShots` (decision 139). `[shots]` runs every test in the full and the classic
+  lite jar (13 minutes or more); `[shots:LookShots]` only that test class (several with commas), full jar only;
+  `[shots:LookShots:fire|gust]` only the takes whose name matches (no `]` in the pattern).
 - **Download link** for the owner: the account's artifact storage is full (uploads no longer fail the build, but
   they may not exist). Put `[release]` in the round's last commit message, and nowhere else: the workflow finds the
   text anywhere in a message, its body too (round 29's checkpoint made an extra draft by naming it). The build job then
@@ -367,7 +389,7 @@ Write code against the real API, not from memory: 26.x changed many signatures.
 2. Write the questions into `tools/ci/inspect.txt`, one per line. Commands:
    - `javap <class>`: member signatures.
    - `javapg <class> <regex>`: only matching members.
-   - `src <class>`: decompiled source (Vineflower).
+   - `src <class>`: decompiled source (Vineflower); it sometimes comes back empty, then ask `javap`.
    - `srcpkg`, `ls <pkg/path>`, `grep <regex>`.
    - `fjavap` and `fgrep`: the same for Fabric API classes.
    - `res` and `lsres`: jar resources.
@@ -525,6 +547,29 @@ Write code against the real API, not from memory: 26.x changed many signatures.
     oasis seal's parts did). Return one for every state and tick only the ones that matter.
   - Python 3.13's `re` refuses a global flag such as `(?i)` anywhere but at the start: joined patterns need the
     scoped form `(?i:...)` (`gen_editions.py`'s `scoped`).
+- Decision 139 (our own rendering, `client/look/game/LookTypes`, `LookRenderer`):
+  - Pipelines: `com.mojang.renderpearl.api.pipeline.*`, `com.mojang.renderpearl.api.GpuFormat`,
+    `com.mojang.blaze3d.vertex.DefaultVertexFormat`, `net.minecraft.client.renderer.BindGroupLayouts`. Our own need no
+    registering: `ShaderManager` loads every `assets/<ns>/shaders/**.vsh` and `.fsh`; an include is
+    `assets/<ns>/shaders/include/<name>.glsl`, written `#include <avatarbending:name.glsl>`. `RenderType.create` is
+    reached with an invoker mixin (`RenderTypeInvoker`).
+  - Phases: a type without blending is drawn in the solid phase, a blended one before the see-through terrain; later
+    than that only through Fabric's direct phase (`SubmitRenderPhases.AFTER_TERRAIN`, `CustomFeatureRenderer.Submit`).
+    A blended type without an order-independent set throws once the player turns improved transparency on.
+  - Frame order: entities, block entities, Fabric's `COLLECT_SUBMITS` (`BenderVisualsRenderer.submit`, `Looks.draw`),
+    later the hand. Submit lambdas run later in the frame. In the hand pass vertices end up relative to the camera in
+    world axes, with a projection and a depth of their own; inside `submitArmWithItem` the pose stack is the view (x
+    right, y up, -z ahead).
+  - Packets are handled before the tick in a frame: an entity's real age on a client is `tickCount - 1 + partial`.
+  - A drawn body is moved by changing `x`, `y`, `z` and `lightCoords` of its `LivingEntityRenderState` at the tail of
+    `LivingEntityRenderer.extractRenderState`. The light inside a block is 0: ask it in the air over the real blocks, not
+    where the picture is (a bender carried up by a Rising Pillar was black).
+  - JOML's matrix fields are `m<column><row>`. `Matrix4f.get(ByteBuffer)` crashes a plain Java 21 run: use
+    `get(new float[16])`.
+  - `Entity.isPassengerOfSameVehicle` is not in 26.3 (`BendingDamage.sameRide`).
+  - A client game test drives screens with `context.getInput()` (`setCursorPos`, `pressMouse`, `pressKey`,
+    `resizeWindow`); `waitForChunksRender()` never ends when the render distance is 8 while the world is made (use 5,
+    raise it afterwards).
 
 ## Conventions in the code
 
@@ -544,8 +589,12 @@ Write code against the real API, not from memory: 26.x changed many signatures.
 - Damage goes through `BendingDamage`. Block changes go through `BlockJobs` or `TempBlocks`, never `setBlock`
   directly. Light comes from `TempLights`. Delayed work uses `Scheduler.later`. Velocity changes use `util/Motion`
   so the moved player's own client gets them.
-- Visuals: persistent looks come from `setVisual(n)` → `PublicBenderState` → a client layer or renderer. One-shot
-  bursts go through `Fx.send(...)` → `FxPlayer`. Moving things are `BendingEffectEntity` subclasses.
+- Visuals: persistent looks come from `setVisual(n)` → `PublicBenderState` → a look (`Looks.worn`), a client layer or a
+  renderer. One-shot bursts go through `Fx.send(...)` → `FxPlayer`. Moving things are `BendingEffectEntity` subclasses.
+- Looks of the basic moves (decision 139): classes in `client/look/` and its element packages import **nothing of
+  Minecraft** (the offline preview compiles them); only `client/look/game/` does. Use `Rand` (the same numbers every
+  frame), never `Math.random`; use the strokes the element shares (`Flames`, `Flow`, `Ice`, `Breeze`, `Grit`, `Hewn`) and
+  the inks of `Ink`. Judge a change with `tools/look_preview`, then with a `LookShots` run.
 - Generated files: **never hand-edit** `en_us.json` (from `tools/lang_base.py` + `gen_lang.py`), `sounds.json` and
   `sound_cue/` (from `tools/sound_defs.py`), the structure `.nbt` and worldgen JSON (from
   `tools/gen_structures.py`), advancements (`gen_advancements.py`), `editions/` and `src/main/resources/fabric.mod.json`
@@ -555,10 +604,11 @@ Write code against the real API, not from memory: 26.x changed many signatures.
   or the NOTES.md appendix (`gen_notes_index.py`), or the
   Blender outputs (`models/mesh/*.abm`, `models/voxel/*.abv`, `cutscene/*.json`, `tools/blender/blend/`,
   `tools/blender/previews/`; from `tools/blender/*.py`). Change the generator and rerun it.
-- Animations are hand-edited JSON in `data/avatarbending/bending_animation/<group>/`, except Stone Fists, Fire
-  Daggers and the beam clash's `common/clash_*` (`tools/gen_combat_anims.py`) and Air Scooter
-  (`tools/gen_scooter_anims.py`). Check poses offline with
-  `tools/pose_preview.py`. The Koizilla's animations are code: run the real poser outside the game with
+- Animations are JSON in `data/avatarbending/bending_animation/<group>/`. The 83 motions of the four elements' basic
+  moves come from `tools/gen_element_anims.py` (key poses in plain terms, turned into clips by `tools/choreo.py`), the
+  Stone Fists and Fire Daggers combos and the beam clash's `common/clash_*` from `tools/gen_combat_anims.py`, the
+  full-moon tentacle combo from `tools/blender/build_tentacle_combo.py`; the rest is hand-edited. Check poses offline
+  with `tools/pose_preview.py` or `tools/look_preview/run.sh <out dir> body/<group>/<name>`. The Koizilla's animations are code: run the real poser outside the game with
   `tools/koizilla_frames/run.sh` (decision 127; it found blows landing late and short) before pushing a change to it.
 - NPC AI only presses keys the way a player would. A toggle that fires on a *right* press won't work for NPCs (they
   strike with left clicks).

@@ -1911,3 +1911,61 @@ Status of every phase from `PLAN.md`. Animations are marked **implemented, not v
 - **The classic jars hold no trace of the trials either**: the owner asked this for the jars without the Koizilla and the spirit wilds; the classic jars were held to the same rule.
 - **Two shared pieces go along**: the conversation box (Wan Shi Tong, Koh and the trials' orb) and the element stones (the entrances' and trial rooms' glyphs, runes, crystals and passage stone). Each is left out only when both the spirit wilds and the trials are, so only in the classic lite jar.
 - **Source code is published with the full jar only**: a sources jar of a smaller edition would only show what it leaves out.
+
+## Requests round 31 (the basic bending moves new from scratch to look at, the owner's selection screen and ability symbols)
+
+**Done** (decision 139)
+
+- **All 33 basic abilities look completely new**, for whoever bends and for whoever watches, players and NPCs alike. They do exactly what they did: reach, damage, cost, cooldown and the frame each thing happens on are the same. They are painted in one style, that of the owner's ability symbols: bold shapes in a few flat tones, curled ends, crescents and golden four-point glints, in square pixels like the game's own.
+  - **Fire** is living ink. Fireball: a comet with a white-hot head that tears into tongues. Flame Stream: two strands that twist into one roaring body. Inferno Blast: the same, huge, with golden wheels at the fists and a whole sun behind them at noon. Fire Jet: a jet from each sole and a bow wave of flame round the flyer. Flame Guard: a wheel of crescents. Fire Bow: two blades of light wrapped in climbing flame, a golden arrow, a thin beam that cools in the air. Fire Slam: a gathered sun, then a crown of fire. Fire Daggers: long thin blades of gold light along the forearms, without sparks (decision 130). Ember Skin: fire that winds round a firebender who stands in it and lets go in embers. Blue fire and the noon sun have their own colours.
+  - **Water** is ribbons, **ice** is cut crystal. Water Whip: one long ribbon that cracks at its tip. Tide Shield: its symbol standing in the air. Deep Freeze: a snowflake that springs open, then clear ice with crystals round its victim. Crashing Wave: a breaker with a crest of foam, a hollow face and a thin sheet of water left behind on the ground. Icefall: a whirl that grows spikes. Frost Barrage: two-toned lances waiting on a ring of frozen water. Water Cannon: a ball between the palms, let go as a wound jet. Water Spout: a waisted pillar with ribbons round it. Under the **full moon** all of it is violet with golden stars and has shapes of its own: two tentacles, a shield with six turning arms, a second wave behind the first, twin twisted beams and spouts, three great spikes round a star.
+  - **Air** is brush strokes. Gust: three strokes that wind round each other and end in curls. Vortex Beam: a white heart in a tunnel of rings. Air Scooter: a wound-up ball. Gale Slash and Staff Slash: crescents with brushed wings. Stomp Burst: eight rays over the ground, cracks that shine, then the thick dust. Twister: loop upon loop of brushed wind. Wind Sphere: three tilted rounds. Sky Tempest: a pinwheel of four curled arms. The wind also follows the hands through every airbending motion, and Light Step's soft landing shows now.
+  - **Earth** is the real blocks of its ground, cut square, with dust and light in the cracks. Stone Wall: pillars that shoot up side by side. Boulder Throw: a square block torn out with its turf and a root of rock, small blocks circling it. Rising Pillar: one great pillar growing course by course, or a bridge whose stones roll up and lock. Stone Armor: a suit of hewn stones that flies up out of the ground. Stone Fists: great fists built of blocks. Dust Veil: a cloud heaped up like a thunderhead. Earth Lift: the real ground coming out in a ring of light. Earth Wave: the ground rising in square pillars under its rider, like keys being played.
+  - **The clash of two beams** is drawn anew with them: two streams that press into a knot of light, swell with every push and break through.
+- **Not touched**, as asked: lightning, bloodbending and the Avatar State's ten giant moves. The Koizilla too.
+- **One's own view** of every move: both arms do the real motion in first person, with the fists low and never over the crosshair, and the fire, water or wind leaves those very fists. The boulder one holds up hangs lower and smaller for oneself; bursts right before the eye keep small enough to see past.
+- **The element selection screen** is the owner's picture: the painted sky, the "Avatar Spiritbound" lettering, five framed cards. The card under the mouse grows a bit and lifts; picking one washes the whole screen in its colour; then the button at the bottom confirms. The Avatar's card stays in every jar.
+- **The ability symbols** are the owner's sheet, pixel for pixel: 64 symbols with their full-moon and noon versions, in the hotbar, the skill tree and the unlock toasts, clean at every GUI scale. The sheet has none for the Koizilla's seven moves; those are drawn in its style (full and classic jars only).
+- **An effects engine of our own** draws the moves (`client/look/`): shapes built in code every frame and painted by the mod's own shaders, instead of soft sprites and Blender meshes. Fire, ice, dust and stone are solid and write depth, so fire cannot vanish over ice or water any more (decision 133), and nothing turns into a flat pale wedge in first person (decision 129).
+- **Seen in the game's own pictures and put right before anyone played it.** The CI's shots job runs a real client that plays every move and photographs it from the side, from behind and in the bender's own view (`LookShots`), and the screens (`ScreenShots`). It showed:
+  - whoever rode a wave of water or earth sat on it: they stand now;
+  - the body sank half-way back to the standing pose between two motions;
+  - Gust's strokes were too wide right before the eye;
+  - the back of the Crashing Wave had white stripes that read as cracks, and its trail looked like scales;
+  - a fireball began beside the hand that threw it, and one's own boulder covered the crosshair;
+  - the bow and one's own arms were partly outside the picture;
+  - whoever a Rising Pillar carried was drawn inside the stone on other players' screens;
+  - the stones of the bridge came after its real blocks, and showed where the bridge ends in a hill;
+  - loose stones stayed dark after an Earth Lift;
+  - a scorch mark hung in the air on a burning block in a clash;
+  - Ember Skin still had its old look.
+- **Seen from further away**: bursts are sent to players within 72 blocks (was 32) and drawn within 80 (was 48), since a boulder or a Fire Bow's shot often lands further off than that.
+- **For whoever works on it next**: `tools/look_preview` plays the looks of all the moves without the game, with the mod's own shaders; `LookShots` photographs any of them in the game; `tools/gen_element_anims.py` holds every body motion as a few readable poses. NOTES.md §4.41.
+
+**Animations** (implemented, not visually verified)
+
+- **83 body motions choreographed anew** (`tools/gen_element_anims.py`): every tap, charge, release, loop and end of the basic moves of air, water, fire and earth, after the martial art behind each element (Ba Gua, Tai Chi, Northern Shaolin, Hung Gar). Whole-body moves: feet that step, hips that lead, a torso that bends at the hips. Two are new: carrying the raised boulder (`earth/boulder_hold`) and riding the Crashing Wave (`water/crashing_wave_ride`).
+- The events (the frames on which something happens) are the same in every one of them.
+- **A move done on the run keeps the legs running** (`stance`); the arms follow the look up and down for the time of the blow (`aim_arms`); one motion flows into the next without the body standing up in between.
+- Fire Daggers, Stone Fists, the beam clash and the full-moon tentacles keep their round 17 and earlier motions, with the new looks on them.
+
+**Sounds**
+
+- None new or changed: every moment that is shown already had its own sound on the same frame, and the cues were carried over to the new motions (implemented, not heard).
+
+**Not done / known issues**
+
+- **Not played by the owner yet.** What is known comes from the offline preview and the shots job's still pictures (a software-rendered client on a flat world by day and by night). How the moves flow at a real frame rate, and what a big fight costs in frames, has not been seen. The heaviest look (the full-moon Crashing Wave) is about 8,000 squares a frame, most moves are 300 to 2,000.
+- **Never tried together with a shader mod**: the looks have shaders of their own.
+- **The bosses' own attacks** (Hama's and Iroh's telegraphed ones, `npc.boss_*`), the Avatar State, bloodbending and lightning keep their older, softer look beside the new moves.
+- **In one's own view** a Stone Wall raised right in front fills the view, Inferno Blast at full power fills much of it, and at the end of an Earth Wave ride the camera drops through the settling blocks for a moment. That is what these moves do.
+- The flames on burning creatures and the fire over one's own view are Minecraft's own.
+- All sounds are still generated placeholders.
+- **The jars:** THE_JARS_LINE
+
+**Deviations**
+
+- **"Avatar Spiritbound" stands only on the selection screen**, as the owner's picture has it. The mod itself is still called "Avatar Bending" (jars, mod list, menus): a new name is the owner's to decide.
+- **The texts on the cards** are one short line per element, as in the picture; the longer descriptions are gone from the screen (the abilities are described in the skill tree).
+- **The clash, Light Step's landing and Ember Skin** were remade as well: they belong to the basic moves and would have stood out.
+- **The sub-bending and Avatar State symbols** changed too, since the owner's sheet has them; only their symbols, not their moves.

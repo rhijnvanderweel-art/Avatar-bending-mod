@@ -137,7 +137,7 @@ final class EarthLooks {
 		Pillar on = Looks.stage().find(Pillar.class, p -> p.carries(e.getX(), state.y, e.getZ(), e.getBbWidth()));
 		if (on == null || state.y >= on.top(partial)) return;
 		state.y = on.top(partial);
-		BlockPos at = BlockPos.containing(state.x, state.y + 0.5, state.z);
+		BlockPos at = BlockPos.containing(state.x, on.air(), state.z);
 		state.lightCoords = e.level().getBrightness(LightLayer.BLOCK, at) << 4 | e.level().getBrightness(LightLayer.SKY, at) << 20;
 	}
 

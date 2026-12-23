@@ -238,8 +238,6 @@ public final class Wave {
 		}
 	}
 
-	private static final Vector3f UP = new Vector3f(0f, 1f, 0f);
-
 	/** Spray thrown off the lip, and foam left behind at the foot; once a tick. */
 	public static void spray(Stage s, double x, double y, double z, float dx, float dz, float width, float height, float speed, Ink ink) {
 		float rx = -dz, rz = dx, half = width * 0.5f;

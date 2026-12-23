@@ -51,6 +51,13 @@ public final class Pillar extends Act {
 		return y + Rand.lerp(before, top, part) + 0.02;
 	}
 
+	/** The middle of the first air over the real stone, which stands a little higher than what is drawn: where the light is. */
+	public double air() {
+		int up = top;
+		while (up < top + 8 && stands(up)) up++;
+		return y + up + 0.5;
+	}
+
 	@Override
 	public void tick(Stage s) {
 		before = top;

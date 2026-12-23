@@ -1444,3 +1444,59 @@ Setup: one of the jars alone in the mods folder (never two of them together), a 
   - **full or classic jar**: Koh crawling, the fog's grey and the insanity vignette in the Fog of Lost Souls, Wan Shi Tong's talk box;
   - **full or lite jar**: the trials' orb and its talk box, the air trial's rings;
   - **every jar**: the bending HUD, the stamina bar and the camera are drawn as before.
+
+## Requests round 31 (the basic moves new from scratch to look at, the owner's selection screen and ability symbols)
+
+Setup: a world in creative with cheats on, by day. `/element <you> <element>` gives an element, `/bending debug unlockall` every ability, `/bending creative nostamina true` and `/bending creative nocooldowns true` free bending. Do every move three times: in first person, from behind (F5 once) and from the front (F5 twice). `/bending debug moon force` and `/bending debug noon force` give the full moon and noon (`auto` ends them), `/bending debug slowmo 0.3` slows the body motions down (`off` ends it).
+
+**The new screens**
+
+- [ ] **Element selection** (a new world, `G`): the screen looks like your own picture: the painted sky, "Avatar Spiritbound", five framed cards. Move the mouse over the cards: the one under it gets a bit bigger and lifts, the others go back. Below the cards stands what that element is good at.
+- [ ] **Picking**: click a card: the whole screen gets that element's colour; the button below says "Become ...". Click another card to change your mind; nothing is chosen until you press the button. The arrow keys and Enter work too.
+- [ ] **Sizes**: the screen looks right in a small window, full screen and at GUI scales 1 to 4 (Options, Video Settings): nothing overlaps, letters are sharp.
+- [ ] **Ability symbols**: the hotbar in fighting mode, the skill tree (`K`), the hotbar tab and the toast of a new ability all show the symbols of your own sheet, sharp, in round slots. Under the full moon waterbending shows its violet ones, at noon Inferno Blast its noon one.
+
+**The moves**: each does what it did before; only the look and the body motion are new.
+
+- [ ] **Fireball, Flame Stream, Inferno Blast**: a comet that tears into tongues; two strands of fire that twist into one; a huge one with golden wheels at the fists, and a sun behind them at noon. In first person the fire leaves your fists and you still see where you aim.
+- [ ] **Fire Jet**: a jet from each sole, a bow wave of flame round you at speed, flown lying like a flying hero.
+- [ ] **Flame Guard, Fire Slam**: a wheel of burning crescents; a gathered sun, then a crown of fire where it lands.
+- [ ] **Fire Bow**: two blades of light wrapped in flame; both hands on it in first person; the arrow grows while you draw; the shot is a thin beam that cools in the air.
+- [ ] **Fire Daggers**: long thin blades of gold light along your forearms, no sparks round them; four different stabs.
+- [ ] **Ember Skin**: stand in fire or lava as a firebender: fire winds round you; in first person it only licks up in the lower corners.
+- [ ] **Blue fire** (`/bending debug bluefire true`): every fire move is blue, sparks and light too.
+- [ ] **Water Whip**: a long ribbon that cracks at its tip on a left click; full moon: two tentacles, and yours reach the crosshair.
+- [ ] **Tide Shield, Deep Freeze**: the symbol's plate standing in the air; a snowflake that springs open and clear ice with crystals round the victim.
+- [ ] **Crashing Wave**: charge and let go: a breaker with a crest of foam and a hollow face; you stand on it like a surfer; it leaves a thin sheet of water with an edge of foam that dries. At its end it breaks.
+- [ ] **Icefall, Frost Barrage**: a whirl that grows spikes and comes down; two-toned lances on a ring of frozen water, gone from the ground within a second.
+- [ ] **Water Cannon, Water Spout**: a ball between your palms that pours out as a wound jet; a waisted pillar with ribbons.
+- [ ] **Full moon**: all water moves are violet with golden stars: a shield with six turning arms, a second wave, twin twisted beams and spouts, three great spikes. The water is not dark at night.
+- [ ] **Gust, Gale Slash, Staff Slash**: strokes that wind and end in curls; crescents with brushed wings.
+- [ ] **Vortex Beam, Twister, Wind Sphere, Air Scooter, Sky Tempest**: a tunnel of rings; loops of brushed wind; three tilted rounds you can see through; a wound-up ball under you; a pinwheel of four arms.
+- [ ] **Stomp Burst**: eight rays over the ground, cracks that shine and follow the steps in the ground, and half a second later the thick white dust nobody but you can see through.
+- [ ] **Stone Wall, Rising Pillar, the bridge**: pillars side by side; one great pillar under you; look ahead and stones roll up and lock into a bridge that comes towards you, together with the real blocks (never after them). Try it on grass, stone, sand and snow: they are made of what lies there.
+- [ ] **Boulder Throw**: a square block torn out with its turf, small blocks circling it; in first person your view stays free while you hold it.
+- [ ] **Stone Armor, Stone Fists, Dust Veil**: a suit of hewn stones flying up onto you; great fists of blocks; a heaped-up cloud.
+- [ ] **Earth Lift, Earth Wave**: the ground comes out in a ring of light and lands again with its blocks; the ground rises under you like keys being played.
+- [ ] **Light Step**: fall from 8 blocks as an airbender: a soft swirl under your feet.
+- [ ] **Fire over ice, water and glass**: shoot fire across a frozen lake, the sea and through a glass wall: it shows whole in front of them, and is seen through what stands before it.
+- [ ] **Video settings**: Fast, Fancy and Fabulous graphics (Options, Video Settings, improved transparency on and off): water, wind and light look the same.
+- [ ] **What was not touched** still works and looks as it did: lightning, bloodbending, the Avatar State's giant moves, the Koizilla (full and classic jars).
+- [ ] **Speed**: the frame rate (F3) in a fight with two or three benders is about what it was with the previous jar.
+
+**2 players**
+
+- [ ] Each watches the other do every move: the same shapes, starting from the other's hands, at the right moment; also from 60 blocks away.
+- [ ] The other one's legs keep running when they bend while running, and stand in the move's own stance when they stand still.
+- [ ] Watch the other ride a Crashing Wave and an Earth Wave: they stand on it. Let them raise a Rising Pillar with you close beside them: whoever it carries stands on top of the stone for the other, not in it.
+- [ ] Stomp Burst and Dust Veil: the other one cannot see through the dust, its bender can.
+- [ ] A beam clash (Inferno Blast against Water Cannon; alone: `/bending creative clash water`): two streams press into one knot of light, it moves with the pushes, and the winner's breaks through.
+- [ ] An NPC bender of each element uses the same new looks and motions.
+
+**Animation review**
+
+- [ ] Each of the 83 new motions (`/bending debug animtest <ability id>`, or an animation's own id such as `air/gust`): the blow comes on the frame the fire, water, wind or stone leaves; the hips and feet move with it; no arm bends through the body.
+- [ ] Two moves right after each other: the body goes from one into the next without standing up in between.
+- [ ] Look up and down while bending: the arms follow for the time of the blow, then come back.
+- [ ] First person: both arms come in from below, never cover the crosshair, and the hands are where the fire or water is.
+- [ ] The boulder is carried with both arms up while you walk; the wave's rider stands low with the arms out.
